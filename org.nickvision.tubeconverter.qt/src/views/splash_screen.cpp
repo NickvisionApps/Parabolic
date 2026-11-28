@@ -1,0 +1,116 @@
+#include "views/splash_screen.h"
+#include <QAbstractButton>
+#include <QCheckBox>
+#include <QColor>
+#include <QEventLoop>
+#include <QGuiApplication>
+#include <QIcon>
+#include <QLinearGradient>
+#include <QMessageBox>
+#include <QPaintEvent>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPen>
+#include <QPoint>
+#include <QRect>
+#include <QScreen>
+#include <QSize>
+#include <QString>
+#include <QTimer>
+#include <QWidget>
+#include <Qt>
+#include "application.h"
+#include "configuration.h"
+#include "translation.h"
+#include "ui_splash_screen.h"
+
+namespace parabolic::qt::views
+{
+    SplashScreen::SplashScreen(QWidget* parent)
+        : QWidget{ parent, Qt::SplashScreen | Qt::FramelessWindowHint },
+          m_ui{ new Ui::SplashScreen() }
+    {
+        m_ui->setupUi(this);
+        const application::Product& product{ application::State::instance().product() };
+        m_ui->lbl_icon->setPixmap(QIcon(":/org.nickvision.tubeconverter.svg").pixmap(QSize(96, 96), devicePixelRatioF()));
+        m_ui->lbl_name->setText(QString::fromStdString(product.name()));
+        m_ui->lbl_version->setText(QString::fromStdString(product.version().to_string()));
+        m_ui->lbl_copyright->setText(QString::fromUtf8("© 2021-2026 Nickvision"));
+        setAttribute(Qt::WA_TranslucentBackground);
+        setFixedSize(640, 400);
+        move(QGuiApplication::primaryScreen()->availableGeometry().center() - rect().center());
+    }
+
+    SplashScreen::~SplashScreen()
+    {
+        delete m_ui;
+    }
+
+    void SplashScreen::run()
+    {
+        show();
+        m_ui->lbl_status->setText(
+                QString::fromStdString(application::State::instance().translator()._("Loading configuration...")));
+        configuration::Configuration& configuration{ application::State::instance().configuration() };
+        if (configuration.show_disclaimer_on_startup())
+        {
+            const translation::Translator& translator{ application::State::instance().translator() };
+            QMessageBox disclaimer{ this };
+            QCheckBox* chk_show{ new QCheckBox(translator._("Don't show this message again"), &disclaimer) };
+            disclaimer.setIcon(QMessageBox::Information);
+            disclaimer.setWindowTitle(translator._("Legal Copyright Disclaimer"));
+            disclaimer.setText(translator._("Legal Copyright Disclaimer"));
+            disclaimer.setInformativeText(
+                    translator._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of "
+                                 "Parabolic do not endorse, and are not responsible for, the use of this application in "
+                                 "means that will violate these laws."));
+            disclaimer.setCheckBox(chk_show);
+            disclaimer.setStandardButtons(QMessageBox::Ok);
+            disclaimer.button(QMessageBox::Ok)->setText(translator._("I understand"));
+            disclaimer.exec();
+            configuration.set_show_disclaimer_on_startup(!chk_show->isChecked());
+        }
+        m_ui->lbl_status->setText(
+                QString::fromStdString(application::State::instance().translator()._("Checking for updates...")));
+        QEventLoop loop;
+        QTimer::singleShot(1000, &loop, &QEventLoop::quit);
+        loop.exec();
+        close();
+    }
+
+    void SplashScreen::paintEvent(QPaintEvent*)
+    {
+        const int left_width{ 280 };
+        QPainter painter{ this };
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        QPainterPath clip;
+        clip.addRoundedRect(rect(), 14, 14);
+        painter.setClipPath(clip);
+        painter.fillRect(QRect{ 0, 0, left_width, height() }, QColor{ 0x0b, 0x1d, 0x33 });
+        QLinearGradient gradient{ QPoint{ left_width, 0 }, QPoint{ width(), height() } };
+        gradient.setColorAt(0.0, QColor{ 0x2b, 0x3a, 0x8f });
+        gradient.setColorAt(0.55, QColor{ 0x5b, 0x3f, 0xa8 });
+        gradient.setColorAt(1.0, QColor{ 0x1f, 0x8f, 0xb5 });
+        painter.fillRect(QRect{ left_width, 0, width() - left_width, height() }, gradient);
+        painter.setClipRect(QRect{ left_width, 0, width() - left_width, height() });
+        painter.setClipPath(clip, Qt::IntersectClip);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor{ 255, 255, 255, 18 });
+        painter.drawEllipse(QPointF{ width() - 40.0, 70.0 }, 110.0, 110.0);
+        painter.setBrush(QColor{ 0x7d, 0xf0, 0xd0, 26 });
+        painter.drawEllipse(QPointF{ left_width + 70.0, height() - 40.0 }, 90.0, 90.0);
+        painter.setBrush(Qt::NoBrush);
+        for (int i{ 0 }; i < 14; i++)
+        {
+            QPainterPath curve;
+            curve.moveTo(left_width + (i * 12.0), height() + 10.0);
+            curve.quadTo(left_width + ((width() - left_width) / 2.0) + (i * 4.0),
+                         (-height() * 0.9) + (i * 22.0),
+                         width() - (i * 8.0) + 20.0,
+                         height() + 10.0);
+            painter.setPen(QPen{ QColor{ 255, 255, 255, 24 + (i * 7) }, 1.5 });
+            painter.drawPath(curve);
+        }
+    }
+}

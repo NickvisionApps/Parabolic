@@ -13,6 +13,7 @@ qt_add_executable("${PROJECT_NAME}.qt" WIN32 MACOSX_BUNDLE
     "include/views/keyring_dialog.h"
     "include/views/main_window.h"
     "include/views/settings_dialog.h"
+    "include/views/splash_screen.h"
     "src/app.cpp"
     "src/controls/keyring_credential_dialog.cpp"
     "src/controls/keyring_credential_dialog.ui"
@@ -35,7 +36,9 @@ qt_add_executable("${PROJECT_NAME}.qt" WIN32 MACOSX_BUNDLE
     "src/views/main_window.cpp"
     "src/views/main_window.ui"
     "src/views/settings_dialog.cpp"
-    "src/views/settings_dialog.ui")
+    "src/views/settings_dialog.ui"
+    "src/views/splash_screen.cpp"
+    "src/views/splash_screen.ui")
 qt_add_resources("${PROJECT_NAME}.qt" "resources"
     PREFIX "/"
     BASE "${CMAKE_SOURCE_DIR}/resources"

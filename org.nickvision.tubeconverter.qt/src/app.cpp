@@ -1,9 +1,6 @@
 #include "app.h"
-#include <QAbstractButton>
 #include <QApplication>
-#include <QCheckBox>
 #include <QIcon>
-#include <QMessageBox>
 #include <QObject>
 #include <QStyleHints>
 #include <QWidget>
@@ -17,6 +14,7 @@
 #include "helpers/translation_notifier.h"
 #include "translation.h"
 #include "views/main_window.h"
+#include "views/splash_screen.h"
 
 namespace parabolic::qt
 {
@@ -74,27 +72,10 @@ namespace parabolic::qt
 
     int App::run()
     {
+        views::SplashScreen splash;
+        splash.run();
         views::MainWindow window;
         window.show();
-        configuration::Configuration& configuration{ application::State::instance().configuration() };
-        if (configuration.show_disclaimer_on_startup())
-        {
-            const translation::Translator& translator{ application::State::instance().translator() };
-            QMessageBox disclaimer{ &window };
-            QCheckBox* chk_show{ new QCheckBox(translator._("Don't show this message again"), &disclaimer) };
-            disclaimer.setIcon(QMessageBox::Information);
-            disclaimer.setWindowTitle(translator._("Legal Copyright Disclaimer"));
-            disclaimer.setText(translator._("Legal Copyright Disclaimer"));
-            disclaimer.setInformativeText(
-                    translator._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of "
-                                 "Parabolic do not endorse, and are not responsible for, the use of this application in "
-                                 "means that will violate these laws."));
-            disclaimer.setCheckBox(chk_show);
-            disclaimer.setStandardButtons(QMessageBox::Ok);
-            disclaimer.button(QMessageBox::Ok)->setText(translator._("I understand"));
-            disclaimer.exec();
-            configuration.set_show_disclaimer_on_startup(!chk_show->isChecked());
-        }
         return exec();
     }
 
