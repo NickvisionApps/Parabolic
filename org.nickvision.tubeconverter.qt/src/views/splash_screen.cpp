@@ -64,22 +64,21 @@ namespace parabolic::qt::views
         configuration::Configuration& configuration{ application::State::instance().configuration() };
         if (configuration.show_disclaimer_on_startup())
         {
-            m_ui->pnl_disclaimer->setGeometry(296, height(), 328, 200);
-            m_ui->pnl_disclaimer->show();
-            QPropertyAnimation slide{ m_ui->pnl_disclaimer, "geometry" };
+            QPoint shown{ m_ui->pnl_disclaimer->pos() };
+            QPropertyAnimation slide{ m_ui->pnl_disclaimer, "pos" };
             slide.setDuration(350);
             slide.setEasingCurve(QEasingCurve::OutCubic);
-            slide.setStartValue(QRect{ 296, height(), 328, 200 });
-            slide.setEndValue(QRect{ 296, height() - 216, 328, 200 });
+            slide.setStartValue(QPoint{ shown.x(), height() });
+            slide.setEndValue(shown);
+            m_ui->pnl_disclaimer->show();
             slide.start();
             QEventLoop confirm_loop;
             connect(m_ui->btn_disclaimer_confirm, &QPushButton::clicked, &confirm_loop, &QEventLoop::quit);
             confirm_loop.exec();
+            connect(&slide, &QPropertyAnimation::finished, &confirm_loop, &QEventLoop::quit);
             slide.setDirection(QAbstractAnimation::Backward);
-            QEventLoop hide_loop;
-            connect(&slide, &QPropertyAnimation::finished, &hide_loop, &QEventLoop::quit);
             slide.start();
-            hide_loop.exec();
+            confirm_loop.exec();
             m_ui->pnl_disclaimer->hide();
             configuration.set_show_disclaimer_on_startup(!m_ui->chk_disclaimer_hide->isChecked());
         }
