@@ -3,8 +3,10 @@
 #include <curl/curl.h>
 #include <format>
 #include <memory>
+#include <random>
 #include <semver.hpp>
 #include <string>
+#include <vector>
 #include "configuration.h"
 #include "discovery.h"
 #include "download.h"
@@ -257,6 +259,42 @@ namespace parabolic::application
     const Product& State::product() const
     {
         return *m_product;
+    }
+
+    std::string State::tip() const
+    {
+        static std::mt19937 generator{ std::random_device{}() };
+        std::vector<std::string> tips{
+            m_translator->_("Paste a playlist link in the Add Download dialog to set up every video in it at once."),
+            m_translator->_("Add a batch file in the Add Download dialog to set up downloads for every link in it at once."),
+            m_translator->_("Some sites need you to be signed in. In Settings, under Extractor, choose a file (or browser) for "
+                            "Parabolic to borrow cookies from."),
+            m_translator->_("Choose preferred codecs in Settings, under Discovery, to narrow the formats shown when adding a "
+                            "download."),
+            m_translator->_("Parabolic tells real subtitles from auto-generated ones. Choose which to show in Settings, under "
+                            "Discovery."),
+            m_translator->_(
+                    "Turn on SponsorBlock in Settings, under Extractor, to cut sponsored segments out of YouTube videos."),
+            m_translator->_("Limit download speed in Settings, under Extractor, so Parabolic doesn't use all your bandwidth."),
+            m_translator->_(
+                    "If downloads feel slow, try aria2 in Settings, under Downloads. It can be faster in some regions."),
+            m_translator->_(
+                    "Parabolic can keep your computer awake during downloads. Turn it on in Settings, under Downloads."),
+            m_translator->_("Embed thumbnails and metadata so your downloads look right in any media player. Find both in "
+                            "Settings, under Extractor."),
+            m_translator->_("Crop audio thumbnails to squares in Settings, under Extractor, so cover art looks right in music "
+                            "players."),
+            m_translator->_("Turn on Remove Source Data in Settings, under Extractor, to clear metadata that identifies where "
+                            "a file came from."),
+            m_translator->_("Parabolic can translate embedded titles and chapters into your language. Turn it on in Settings, "
+                            "under Extractor."),
+            m_translator->_("Choose how long Parabolic keeps your download history in Settings, or set it to Never."),
+            m_translator->_(
+                    "Save your own yt-dlp postprocessing arguments in Settings, then pick them when you add a download."),
+            m_translator->_("Save website logins in the Keyring so Parabolic can download videos that need an account."),
+        };
+        std::uniform_int_distribution<std::size_t> distribution{ 0, tips.size() - 1 };
+        return m_translator->_("Tip: {}", tips[distribution(generator)]);
     }
 
     const translation::Translator& State::translator() const

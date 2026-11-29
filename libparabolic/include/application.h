@@ -66,6 +66,7 @@ namespace parabolic::application
         [[nodiscard]] history::Store& history() const;
         [[nodiscard]] keyring::Store& keyring() const;
         [[nodiscard]] const Product& product() const;
+        [[nodiscard]] std::string tip() const;
         [[nodiscard]] const translation::Translator& translator() const;
         [[nodiscard]] const update::Updater& updater() const;
         State& operator=(const State&) = delete;
