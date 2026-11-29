@@ -24,6 +24,7 @@
 #include <QWidget>
 #include <Qt>
 #include <array>
+#include <cstdint>
 #include "application.h"
 #include "configuration.h"
 #include "translation.h"
@@ -31,7 +32,7 @@
 
 namespace
 {
-    enum class IconType
+    enum class IconType : std::uint8_t
     {
         Download,
         Video,
@@ -113,17 +114,19 @@ namespace parabolic::qt::views
         close();
     }
 
-    void SplashScreen::paintEvent(QPaintEvent* event)
+    void SplashScreen::paintEvent(QPaintEvent* /*event*/)
     {
-        static constexpr std::array<Icon, 9> ICONS{ { { IconType::Download, 340.0, 70.0, 46.0, -12.0, 110 },
-                                                      { IconType::Video, 560.0, 62.0, 56.0, 10.0, 110 },
-                                                      { IconType::Audio, 460.0, 150.0, 44.0, 14.0, 100 },
-                                                      { IconType::Waveform, 596.0, 170.0, 50.0, 0.0, 100 },
-                                                      { IconType::Video, 336.0, 206.0, 42.0, -8.0, 95 },
-                                                      { IconType::Download, 520.0, 252.0, 52.0, 8.0, 105 },
-                                                      { IconType::Audio, 598.0, 312.0, 48.0, -10.0, 110 },
-                                                      { IconType::Waveform, 392.0, 326.0, 44.0, 0.0, 95 },
-                                                      { IconType::Video, 484.0, 352.0, 38.0, 12.0, 100 } } };
+        static constexpr std::array<Icon, 9> ICONS{
+            { { .type = IconType::Download, .x = 340.0, .y = 70.0, .size = 46.0, .angle = -12.0, .alpha = 110 },
+              { .type = IconType::Video, .x = 560.0, .y = 62.0, .size = 56.0, .angle = 10.0, .alpha = 110 },
+              { .type = IconType::Audio, .x = 460.0, .y = 150.0, .size = 44.0, .angle = 14.0, .alpha = 100 },
+              { .type = IconType::Waveform, .x = 596.0, .y = 170.0, .size = 50.0, .angle = 0.0, .alpha = 100 },
+              { .type = IconType::Video, .x = 336.0, .y = 206.0, .size = 42.0, .angle = -8.0, .alpha = 95 },
+              { .type = IconType::Download, .x = 520.0, .y = 252.0, .size = 52.0, .angle = 8.0, .alpha = 105 },
+              { .type = IconType::Audio, .x = 598.0, .y = 312.0, .size = 48.0, .angle = -10.0, .alpha = 110 },
+              { .type = IconType::Waveform, .x = 392.0, .y = 326.0, .size = 44.0, .angle = 0.0, .alpha = 95 },
+              { .type = IconType::Video, .x = 484.0, .y = 352.0, .size = 38.0, .angle = 12.0, .alpha = 100 } }
+        };
         const int left_width{ 280 };
         QPainter painter{ this };
         painter.setRenderHint(QPainter::Antialiasing);
