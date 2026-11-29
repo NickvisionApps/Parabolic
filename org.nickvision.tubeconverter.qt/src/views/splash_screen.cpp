@@ -12,6 +12,7 @@
 #include <QPainterPath>
 #include <QPen>
 #include <QPoint>
+#include <QPointF>
 #include <QPropertyAnimation>
 #include <QPushButton>
 #include <QRect>
@@ -84,7 +85,7 @@ namespace parabolic::qt::views
         }
         m_ui->lbl_status->setText(QString::fromStdString(translator._("Checking for updates...")));
         QEventLoop loop;
-        QTimer::singleShot(500, &loop, &QEventLoop::quit);
+        QTimer::singleShot(5000, &loop, &QEventLoop::quit);
         loop.exec();
         close();
     }
@@ -100,16 +101,16 @@ namespace parabolic::qt::views
         painter.setClipPath(clip);
         painter.fillRect(QRect{ 0, 0, left_width, height() }, palette().window());
         QLinearGradient gradient{ QPoint{ left_width, 0 }, QPoint{ width(), height() } };
-        gradient.setColorAt(0.0, QColor{ 0x2b, 0x3a, 0x8f });
-        gradient.setColorAt(0.55, QColor{ 0x5b, 0x3f, 0xa8 });
-        gradient.setColorAt(1.0, QColor{ 0x1f, 0x8f, 0xb5 });
+        gradient.setColorAt(0.0, QColor{ 0x7a, 0x0b, 0x16 });
+        gradient.setColorAt(0.55, QColor{ 0xb0, 0x16, 0x22 });
+        gradient.setColorAt(1.0, QColor{ 0xd0, 0x2a, 0x30 });
         painter.fillRect(QRect{ left_width, 0, width() - left_width, height() }, gradient);
         painter.setClipRect(QRect{ left_width, 0, width() - left_width, height() });
         painter.setClipPath(clip, Qt::IntersectClip);
         painter.setPen(Qt::NoPen);
         painter.setBrush(QColor{ 255, 255, 255, 18 });
         painter.drawEllipse(QPointF{ width() - 40.0, 70.0 }, 110.0, 110.0);
-        painter.setBrush(QColor{ 0x7d, 0xf0, 0xd0, 26 });
+        painter.setBrush(QColor{ 0xff, 0x8a, 0x70, 24 });
         painter.drawEllipse(QPointF{ left_width + 70.0, height() - 40.0 }, 90.0, 90.0);
         painter.setBrush(Qt::NoBrush);
         for (int i{ 0 }; i < 14; i++)
