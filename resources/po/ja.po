@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 18:39-0500\n"
+"POT-Creation-Date: 2026-11-28 18:49-0500\n"
 "PO-Revision-Date: 2026-02-27 16:32+0000\n"
 "Last-Translator: sotohi <c6h4ohcooc6h5@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -1009,20 +1009,21 @@ msgstr "ffmpge のスレッド数を制限"
 msgid "Arguments will be shown for selection in the download discovery dialog."
 msgstr "引数はダウンロード追加ダイアログで選択できます"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:53
-msgid "Loading configuration..."
-msgstr ""
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:39
+#, fuzzy
+msgid "Starting application..."
+msgstr "ダウンロードを開始しています..."
 
 #: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:59
 msgid "Don't show this message again"
 msgstr "二度とこのメッセージを表示しない"
 
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:61
 #: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:62
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:63
 msgid "Legal Copyright Disclaimer"
 msgstr "著作権に関する法的免責事項"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:65
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:64
 msgid ""
 "Videos on YouTube and other sites may be subject to DMCA protection. The "
 "authors of Parabolic do not endorse, and are not responsible for, the use of "
@@ -1032,11 +1033,11 @@ msgstr ""
 "す。Parabolic はこれらの法律に違反する形での本アプリケーションの使用を推奨せ"
 "ず、またその使用について一切の責任を負いません。"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:69
 msgid "I understand"
 msgstr "理解しました"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:75
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "アップデートをチェック"
@@ -1746,9 +1747,6 @@ msgstr "アップデートをチェック"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "ファイルが既に存在し、上書きが無効になっています。"
-
-#~ msgid "Starting download..."
-#~ msgstr "ダウンロードを開始しています..."
 
 #, csharp-format
 #~ msgid "{0:0.00} GiB"

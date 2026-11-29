@@ -27,14 +27,16 @@
 namespace parabolic::qt::views
 {
     SplashScreen::SplashScreen(QWidget* parent)
-        : QWidget{ parent, Qt::SplashScreen | Qt::FramelessWindowHint },
+        : QWidget{ parent, Qt::Window | Qt::FramelessWindowHint },
           m_ui{ new Ui::SplashScreen() }
     {
         m_ui->setupUi(this);
         const application::Product& product{ application::State::instance().product() };
+        const translation::Translator& translator{ application::State::instance().translator() };
         m_ui->lbl_icon->setPixmap(QIcon(":/org.nickvision.tubeconverter.svg").pixmap(QSize(96, 96), devicePixelRatioF()));
         m_ui->lbl_name->setText(QString::fromStdString(product.name()));
         m_ui->lbl_version->setText(QString::fromStdString(product.version().to_string()));
+        m_ui->lbl_status->setText(QString::fromStdString(translator._("Starting application...")));
         m_ui->lbl_copyright->setText(QString::fromUtf8("© 2021-2026 Nickvision"));
         setAttribute(Qt::WA_TranslucentBackground);
         setFixedSize(640, 400);
@@ -49,12 +51,10 @@ namespace parabolic::qt::views
     void SplashScreen::run()
     {
         show();
-        m_ui->lbl_status->setText(
-                QString::fromStdString(application::State::instance().translator()._("Loading configuration...")));
+        const translation::Translator& translator{ application::State::instance().translator() };
         configuration::Configuration& configuration{ application::State::instance().configuration() };
         if (configuration.show_disclaimer_on_startup())
         {
-            const translation::Translator& translator{ application::State::instance().translator() };
             QMessageBox disclaimer{ this };
             QCheckBox* chk_show{ new QCheckBox(translator._("Don't show this message again"), &disclaimer) };
             disclaimer.setIcon(QMessageBox::Information);
@@ -70,8 +70,7 @@ namespace parabolic::qt::views
             disclaimer.exec();
             configuration.set_show_disclaimer_on_startup(!chk_show->isChecked());
         }
-        m_ui->lbl_status->setText(
-                QString::fromStdString(application::State::instance().translator()._("Checking for updates...")));
+        m_ui->lbl_status->setText(QString::fromStdString(translator._("Checking for updates...")));
         QEventLoop loop;
         QTimer::singleShot(1000, &loop, &QEventLoop::quit);
         loop.exec();
