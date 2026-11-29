@@ -241,17 +241,66 @@
        </layout>
       </item>
       <item>
-       <spacer name="content_spacer">
+       <spacer name="tip_spacer">
         <property name="orientation">
          <enum>Qt::Vertical</enum>
         </property>
+        <property name="sizeType">
+         <enum>QSizePolicy::Expanding</enum>
+        </property>
         <property name="sizeHint" stdset="0">
          <size>
-          <width>40</width>
-          <height>20</height>
+          <width>20</width>
+          <height>24</height>
          </size>
         </property>
        </spacer>
+      </item>
+      <item>
+       <widget class="QFrame" name="card_tip">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Minimum"/>
+        </property>
+        <layout class="QHBoxLayout" name="tip_layout">
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>14</number>
+         </property>
+         <property name="rightMargin">
+          <number>16</number>
+         </property>
+         <property name="bottomMargin">
+          <number>14</number>
+         </property>
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item alignment="Qt::AlignVCenter">
+          <widget class="oclero::qlementine::IconWidget" name="ico_tip"/>
+         </item>
+         <item>
+          <widget class="oclero::qlementine::Label" name="lbl_tip">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Minimum"/>
+           </property>
+           <property name="role">
+            <enum>oclero::qlementine::TextRole::Default</enum>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::MarkdownText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
       </item>
      </layout>
     </widget>
@@ -286,6 +335,11 @@
    <class>oclero::qlementine::PillButton</class>
    <extends>QPushButton</extends>
    <header location="global">oclero/qlementine/widgets/PillButton.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>oclero::qlementine::IconWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">oclero/qlementine/widgets/IconWidget.hpp</header>
   </customwidget>
  </customwidgets>
  <resources/>

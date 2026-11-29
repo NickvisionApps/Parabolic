@@ -4,15 +4,25 @@
 #include <QIcon>
 #include <QMessageBox>
 #include <QObject>
+#include <QPaintEvent>
+#include <QPainter>
+#include <QPainterPath>
 #include <QPalette>
+#include <QPen>
+#include <QPoint>
+#include <QPointF>
 #include <QPushButton>
+#include <QRectF>
+#include <QShowEvent>
 #include <QSize>
+#include <QSizeF>
 #include <QString>
 #include <QToolButton>
 #include <QWidget>
 #include <Qt>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
+#include <oclero/qlementine/style/Theme.hpp>
 #include "app.h"
 #include "application.h"
 #include "helpers/translation_notifier.h"
@@ -36,6 +46,9 @@ namespace parabolic::qt::pages
                 oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
                                                                        oclero::qlementine::icons::Icons16::Misc_Library),
                                                                oclero::qlementine::appStyle()->theme().iconSizeMedium));
+        m_ui->ico_tip->setIconSize(QSize(20, 20));
+        m_ui->ico_tip->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_LightBulbOn)));
         m_ui->btn_about->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Info)));
         m_ui->btn_whats_new->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
@@ -59,6 +72,28 @@ namespace parabolic::qt::pages
     HomePage::~HomePage()
     {
         delete m_ui;
+    }
+
+    void HomePage::paintEvent(QPaintEvent* /*event*/)
+    {
+        const oclero::qlementine::Theme& theme{ oclero::qlementine::appStyle()->theme() };
+        QRectF bounds{ QRectF{ QPointF{ m_ui->card_tip->mapTo(this, QPoint{ 0, 0 }) }, QSizeF{ m_ui->card_tip->size() } }
+                               .adjusted(0.5, 0.5, -0.5, -0.5) };
+        QPainterPath card;
+        card.addRoundedRect(bounds, 10, 10);
+        QPainter painter{ this };
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.fillPath(card, theme.backgroundColorMain2);
+        painter.setPen(QPen{ theme.borderColor, 1.0 });
+        painter.drawPath(card);
+        painter.setClipPath(card);
+        painter.fillRect(QRectF{ bounds.left(), bounds.top(), 4.0, bounds.height() }, theme.primaryColor);
+    }
+
+    void HomePage::showEvent(QShowEvent* event)
+    {
+        QWidget::showEvent(event);
+        m_ui->lbl_tip->setText(QString::fromStdString(application::State::instance().tip()));
     }
 
     void HomePage::translate()

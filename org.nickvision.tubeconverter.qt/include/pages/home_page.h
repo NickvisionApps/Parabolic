@@ -1,6 +1,8 @@
 #ifndef HOMEPAGE_H
 #define HOMEPAGE_H
 
+#include <QPaintEvent>
+#include <QShowEvent>
 #include <QWidget>
 
 namespace Ui
@@ -27,6 +29,10 @@ namespace parabolic::qt::pages
         void add_download_requested();
         void keyring_requested();
         void tag_music_library_requested();
+
+    protected:
+        void paintEvent(QPaintEvent* event) override;
+        void showEvent(QShowEvent* event) override;
 
     private:
         Q_SLOT void translate();

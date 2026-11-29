@@ -294,7 +294,7 @@ namespace parabolic::application
             m_translator->_("Save website logins in the Keyring so Parabolic can download videos that need an account."),
         };
         std::uniform_int_distribution<std::size_t> distribution{ 0, tips.size() - 1 };
-        return m_translator->_("Tip: {}", tips[distribution(generator)]);
+        return m_translator->_("**Tip:** {}", tips[distribution(generator)]);
     }
 
     const translation::Translator& State::translator() const
