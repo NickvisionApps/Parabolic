@@ -53,7 +53,7 @@
       <item>
        <widget class="QLabel" name="lbl_name">
         <property name="styleSheet">
-         <string notr="true">color: white; font-size: 20px; font-weight: bold;</string>
+         <string notr="true">font-size: 20px; font-weight: bold;</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -61,9 +61,9 @@
        </widget>
       </item>
       <item>
-       <widget class="QLabel" name="lbl_version">
-        <property name="styleSheet">
-         <string notr="true">color: rgba(255, 255, 255, 170); font-size: 11px;</string>
+       <widget class="oclero::qlementine::Label" name="lbl_version">
+        <property name="role">
+         <enum>oclero::qlementine::TextRole::Caption</enum>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -78,9 +78,9 @@
        </spacer>
       </item>
       <item>
-       <widget class="QLabel" name="lbl_status">
-        <property name="styleSheet">
-         <string notr="true">color: rgba(255, 255, 255, 170); font-size: 9px;</string>
+       <widget class="oclero::qlementine::Label" name="lbl_status">
+        <property name="role">
+         <enum>oclero::qlementine::TextRole::Caption</enum>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -88,9 +88,9 @@
        </widget>
       </item>
       <item>
-       <widget class="QLabel" name="lbl_copyright">
-        <property name="styleSheet">
-         <string notr="true">color: rgba(255, 255, 255, 120); font-size: 9px;</string>
+       <widget class="oclero::qlementine::Label" name="lbl_copyright">
+        <property name="role">
+         <enum>oclero::qlementine::TextRole::Caption</enum>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -156,6 +156,13 @@
    </layout>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>oclero::qlementine::Label</class>
+   <extends>QLabel</extends>
+   <header location="global">oclero/qlementine/widgets/Label.hpp</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

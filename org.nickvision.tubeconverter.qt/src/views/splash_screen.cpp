@@ -98,7 +98,7 @@ namespace parabolic::qt::views
         QPainterPath clip;
         clip.addRoundedRect(rect(), 14, 14);
         painter.setClipPath(clip);
-        painter.fillRect(QRect{ 0, 0, left_width, height() }, QColor{ 0x0b, 0x1d, 0x33 });
+        painter.fillRect(QRect{ 0, 0, left_width, height() }, palette().window());
         QLinearGradient gradient{ QPoint{ left_width, 0 }, QPoint{ width(), height() } };
         gradient.setColorAt(0.0, QColor{ 0x2b, 0x3a, 0x8f });
         gradient.setColorAt(0.55, QColor{ 0x5b, 0x3f, 0xa8 });
