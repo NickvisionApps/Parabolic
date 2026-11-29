@@ -1,6 +1,5 @@
 #include "pages/home_page.h"
 #include <QApplication>
-#include <QCommandLinkButton>
 #include <QIcon>
 #include <QMessageBox>
 #include <QObject>
@@ -38,14 +37,6 @@ namespace parabolic::qt::pages
         m_ui->setupUi(this);
         setBackgroundRole(QPalette::Base);
         m_ui->lbl_icon->setPixmap(QIcon(":/org.nickvision.tubeconverter.svg").pixmap(QSize(64, 64), devicePixelRatioF()));
-        m_ui->btn_add_download->setIcon(
-                oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                                                       oclero::qlementine::icons::Icons16::Document_New),
-                                                               oclero::qlementine::appStyle()->theme().iconSizeMedium));
-        m_ui->btn_tag_music_library->setIcon(
-                oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                                                       oclero::qlementine::icons::Icons16::Misc_Library),
-                                                               oclero::qlementine::appStyle()->theme().iconSizeMedium));
         m_ui->ico_tip->setIconSize(QSize(20, 20));
         m_ui->ico_tip->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_LightBulbOn)));
@@ -53,19 +44,12 @@ namespace parabolic::qt::pages
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Info)));
         m_ui->btn_whats_new->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Stars)));
-        m_ui->btn_keyring->setIcon(
-                oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                                                       oclero::qlementine::icons::Icons16::Misc_Password),
-                                                               oclero::qlementine::appStyle()->theme().iconSizeMedium));
         translate();
         connect(qobject_cast<App*>(QApplication::instance())->translation_notifier(),
                 &helpers::TranslationNotifier::translation_changed,
                 this,
                 &HomePage::translate);
         connect(m_ui->btn_about, &QToolButton::clicked, this, &HomePage::about_requested);
-        connect(m_ui->btn_add_download, &QCommandLinkButton::clicked, this, &HomePage::add_download_requested);
-        connect(m_ui->btn_tag_music_library, &QCommandLinkButton::clicked, this, &HomePage::tag_music_library_requested);
-        connect(m_ui->btn_keyring, &QCommandLinkButton::clicked, this, &HomePage::keyring_requested);
         connect(m_ui->btn_whats_new, &QPushButton::clicked, this, &HomePage::whats_new);
     }
 
@@ -102,13 +86,6 @@ namespace parabolic::qt::pages
         m_ui->lbl_greeting->setText(QString::fromStdString(application::State::instance().greeting()));
         m_ui->lbl_subtitle->setText(translator._("What would you like to do today?"));
         m_ui->btn_about->setToolTip(translator._("About"));
-        m_ui->lbl_start->setText(translator._("Start"));
-        m_ui->btn_add_download->setText(translator._("Add Download"));
-        m_ui->btn_add_download->setDescription(translator._("Create a new video or audio download."));
-        m_ui->btn_tag_music_library->setText(translator._("Tag Library"));
-        m_ui->btn_tag_music_library->setDescription(translator._("Open a music library for tagging."));
-        m_ui->btn_keyring->setText(translator._("Keyring"));
-        m_ui->btn_keyring->setDescription(translator._("Manage credentials for your websites."));
         m_ui->btn_whats_new->setText(translator._("What's New?"));
     }
 

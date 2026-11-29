@@ -26,9 +26,6 @@ namespace parabolic::qt::pages
 
     Q_SIGNALS:
         void about_requested();
-        void add_download_requested();
-        void keyring_requested();
-        void tag_music_library_requested();
 
     protected:
         void paintEvent(QPaintEvent* event) override;
