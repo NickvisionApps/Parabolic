@@ -1,4 +1,5 @@
 #include "application.h"
+#include <ctime>
 #include <curl/curl.h>
 #include <format>
 #include <memory>
@@ -11,6 +12,7 @@
 #include "keyring.h"
 #include "translation.h"
 #include "update.h"
+#include "user.h"
 
 namespace parabolic::application
 {
@@ -214,6 +216,31 @@ namespace parabolic::application
     {
         m_downloads->set_options(m_configuration->download_options());
         return *m_downloads;
+    }
+
+    std::string State::greeting() const
+    {
+        std::time_t now{ std::time(nullptr) };
+        std::tm local{};
+#ifdef _WIN32
+        localtime_s(&local, &now);
+#else
+        localtime_r(&now, &local);
+#endif
+        std::string name{ user::full_name() };
+        if (local.tm_hour < 6)
+        {
+            return m_translator->_p("Night", "Good Morning, {}!", name.substr(0, name.find(' ')));
+        }
+        if (local.tm_hour < 12)
+        {
+            return m_translator->_p("Morning", "Good Morning, {}!", name.substr(0, name.find(' ')));
+        }
+        if (local.tm_hour < 18)
+        {
+            return m_translator->_("Good Afternoon, {}!", name.substr(0, name.find(' ')));
+        }
+        return m_translator->_("Good Evening, {}!", name.substr(0, name.find(' ')));
     }
 
     history::Store& State::history() const

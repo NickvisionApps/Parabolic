@@ -62,6 +62,7 @@ namespace parabolic::application
         [[nodiscard]] configuration::Configuration& configuration() const;
         [[nodiscard]] discovery::Manager& discovery() const;
         [[nodiscard]] download::Manager& downloads() const;
+        [[nodiscard]] std::string greeting() const;
         [[nodiscard]] history::Store& history() const;
         [[nodiscard]] keyring::Store& keyring() const;
         [[nodiscard]] const Product& product() const;

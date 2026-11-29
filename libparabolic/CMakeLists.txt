@@ -27,6 +27,7 @@ add_library("lib${SHORT_NAME}" SHARED
     "include/translation.h"
     "include/update.h"
     "include/url.h"
+    "include/user.h"
     "include/video.h"
     "include/ytdlp.h"
     "src/application.cpp"
@@ -53,6 +54,7 @@ add_library("lib${SHORT_NAME}" SHARED
     "src/translation.cpp"
     "src/update.cpp"
     "src/url.cpp"
+    "src/user.cpp"
     "src/video.cpp"
     "src/ytdlp.cpp")
 target_include_directories("lib${SHORT_NAME}" PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -76,7 +78,7 @@ find_package(semver CONFIG REQUIRED)
 find_package(SQLiteCpp REQUIRED)
 target_link_libraries("lib${SHORT_NAME}" PUBLIC cpr::cpr CURL::libcurl Intl::Intl nlohmann_json::nlohmann_json OpenSSL::SSL OpenSSL::Crypto reproc++ sago::platform_folders semver::semver SQLiteCpp)
 if (WIN32)
-    target_link_libraries("lib${SHORT_NAME}" PUBLIC Advapi32)
+    target_link_libraries("lib${SHORT_NAME}" PUBLIC Advapi32 Netapi32 Secur32)
 elseif (APPLE)
     find_library(CF_LIBRARY CoreFoundation REQUIRED)
     find_library(SECURITY_LIBRARY Security REQUIRED)
