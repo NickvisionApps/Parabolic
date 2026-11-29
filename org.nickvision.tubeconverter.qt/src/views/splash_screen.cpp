@@ -16,16 +16,39 @@
 #include <QPropertyAnimation>
 #include <QPushButton>
 #include <QRect>
+#include <QRectF>
 #include <QScreen>
 #include <QSize>
 #include <QString>
 #include <QTimer>
 #include <QWidget>
 #include <Qt>
+#include <array>
 #include "application.h"
 #include "configuration.h"
 #include "translation.h"
 #include "ui_splash_screen.h"
+
+namespace
+{
+    enum class IconType
+    {
+        Download,
+        Video,
+        Audio,
+        Waveform
+    };
+
+    struct Icon
+    {
+        IconType type;
+        double x;
+        double y;
+        double size;
+        double angle;
+        int alpha;
+    };
+}
 
 namespace parabolic::qt::views
 {
@@ -85,13 +108,22 @@ namespace parabolic::qt::views
         }
         m_ui->lbl_status->setText(QString::fromStdString(translator._("Checking for updates...")));
         QEventLoop loop;
-        QTimer::singleShot(5000, &loop, &QEventLoop::quit);
+        QTimer::singleShot(500, &loop, &QEventLoop::quit);
         loop.exec();
         close();
     }
 
-    void SplashScreen::paintEvent(QPaintEvent*)
+    void SplashScreen::paintEvent(QPaintEvent* event)
     {
+        static constexpr std::array<Icon, 9> ICONS{ { { IconType::Download, 340.0, 70.0, 46.0, -12.0, 110 },
+                                                      { IconType::Video, 560.0, 62.0, 56.0, 10.0, 110 },
+                                                      { IconType::Audio, 460.0, 150.0, 44.0, 14.0, 100 },
+                                                      { IconType::Waveform, 596.0, 170.0, 50.0, 0.0, 100 },
+                                                      { IconType::Video, 336.0, 206.0, 42.0, -8.0, 95 },
+                                                      { IconType::Download, 520.0, 252.0, 52.0, 8.0, 105 },
+                                                      { IconType::Audio, 598.0, 312.0, 48.0, -10.0, 110 },
+                                                      { IconType::Waveform, 392.0, 326.0, 44.0, 0.0, 95 },
+                                                      { IconType::Video, 484.0, 352.0, 38.0, 12.0, 100 } } };
         const int left_width{ 280 };
         QPainter painter{ this };
         painter.setRenderHint(QPainter::Antialiasing);
@@ -123,6 +155,55 @@ namespace parabolic::qt::views
                          height() + 10.0);
             painter.setPen(QPen{ QColor{ 255, 255, 255, 24 + (i * 7) }, 1.5 });
             painter.drawPath(curve);
+        }
+        for (const Icon& icon : ICONS)
+        {
+            const QColor color{ 255, 255, 255, icon.alpha };
+            QPainterPath shape;
+            QPainterPath fill;
+            switch (icon.type)
+            {
+            case IconType::Download:
+                shape.moveTo(0, -30);
+                shape.lineTo(0, 15);
+                shape.moveTo(-18, -3);
+                shape.lineTo(0, 15);
+                shape.lineTo(18, -3);
+                shape.moveTo(-30, 10);
+                shape.lineTo(-30, 32);
+                shape.lineTo(30, 32);
+                shape.lineTo(30, 10);
+                break;
+            case IconType::Video:
+                shape.addRoundedRect(QRectF{ -38, -26, 76, 52 }, 10, 10);
+                fill.moveTo(-8, -12);
+                fill.lineTo(14, 0);
+                fill.lineTo(-8, 12);
+                fill.closeSubpath();
+                break;
+            case IconType::Audio:
+                shape.moveTo(2, 18);
+                shape.lineTo(2, -30);
+                shape.quadTo(34, -26, 20, -2);
+                fill.addEllipse(QPointF{ -12, 20 }, 14, 10);
+                break;
+            case IconType::Waveform:
+                for (int bar{ 0 }; bar < 5; bar++)
+                {
+                    const double half{ 10.0 + (((bar * 3) % 5) * 7.0) };
+                    shape.moveTo((bar - 2) * 14.0, -half);
+                    shape.lineTo((bar - 2) * 14.0, half);
+                }
+                break;
+            }
+            painter.save();
+            painter.translate(icon.x, icon.y);
+            painter.rotate(icon.angle);
+            painter.scale(icon.size / 100.0, icon.size / 100.0);
+            painter.setPen(QPen{ color, 7.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin });
+            painter.drawPath(shape);
+            painter.fillPath(fill, color);
+            painter.restore();
         }
     }
 }
