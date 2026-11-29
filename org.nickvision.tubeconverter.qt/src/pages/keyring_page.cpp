@@ -1,14 +1,16 @@
-#include "views/keyring_dialog.h"
+#include "pages/keyring_page.h"
 #include <QAction>
 #include <QApplication>
 #include <QDialog>
-#include <QKeySequence>
 #include <QMessageBox>
 #include <QObject>
-#include <QShortcut>
+#include <QPalette>
+#include <QShowEvent>
+#include <QStackedWidget>
 #include <QString>
 #include <QTableWidget>
 #include <QTableWidgetItem>
+#include <QToolButton>
 #include <QWidget>
 #include <cstddef>
 #include <expected>
@@ -18,48 +20,54 @@
 #include <vector>
 #include "app.h"
 #include "application.h"
+#include "controls/empty_state.h"
 #include "controls/keyring_credential_dialog.h"
 #include "helpers/translation_notifier.h"
 #include "keyring.h"
 #include "translation.h"
-#include "ui_keyring_dialog.h"
+#include "ui_keyring_page.h"
 
-namespace parabolic::qt::views
+namespace parabolic::qt::pages
 {
-    KeyringDialog::KeyringDialog(QWidget* parent)
-        : QDialog{ parent },
-          m_ui{ new Ui::KeyringDialog() }
+    KeyringPage::KeyringPage(QAction* add_credential, QAction* edit_credential, QAction* remove_credential, QWidget* parent)
+        : QWidget{ parent },
+          m_add_credential{ add_credential },
+          m_edit_credential{ edit_credential },
+          m_remove_credential{ remove_credential },
+          m_ui{ new Ui::KeyringPage() }
     {
         m_ui->setupUi(this);
-        m_ui->act_add_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Document_New)));
-        m_ui->act_edit_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Pen)));
-        m_ui->act_remove_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Trash)));
-        m_ui->btn_add->setDefaultAction(m_ui->act_add_credential);
-        m_ui->btn_edit->setDefaultAction(m_ui->act_edit_credential);
-        m_ui->btn_remove->setDefaultAction(m_ui->act_remove_credential);
+        setBackgroundRole(QPalette::Base);
+        m_ui->empty_state->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Password)));
+        m_ui->btn_empty_add->setDefaultAction(m_add_credential);
+        m_ui->tbl_credentials->addAction(m_add_credential);
+        m_ui->tbl_credentials->addAction(m_edit_credential);
+        m_ui->tbl_credentials->addAction(m_remove_credential);
         translate();
-        reload();
         connect(qobject_cast<App*>(QApplication::instance())->translation_notifier(),
                 &helpers::TranslationNotifier::translation_changed,
                 this,
-                &KeyringDialog::translate);
-        connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QDialog::reject);
-        connect(m_ui->act_add_credential, &QAction::triggered, this, &KeyringDialog::add_credential);
-        connect(m_ui->act_edit_credential, &QAction::triggered, this, &KeyringDialog::edit_credential);
-        connect(m_ui->act_remove_credential, &QAction::triggered, this, &KeyringDialog::remove_credential);
-        connect(m_ui->tbl_credentials, &QTableWidget::itemDoubleClicked, this, &KeyringDialog::edit_credential);
-        connect(m_ui->tbl_credentials, &QTableWidget::itemSelectionChanged, this, &KeyringDialog::credential_selection_changed);
+                &KeyringPage::translate);
+        connect(m_add_credential, &QAction::triggered, this, &KeyringPage::add_credential);
+        connect(m_edit_credential, &QAction::triggered, this, &KeyringPage::edit_credential);
+        connect(m_remove_credential, &QAction::triggered, this, &KeyringPage::remove_credential);
+        connect(m_ui->tbl_credentials, &QTableWidget::itemDoubleClicked, this, &KeyringPage::edit_credential);
+        connect(m_ui->tbl_credentials, &QTableWidget::itemSelectionChanged, this, &KeyringPage::credential_selection_changed);
     }
 
-    KeyringDialog::~KeyringDialog()
+    KeyringPage::~KeyringPage()
     {
         delete m_ui;
     }
 
-    void KeyringDialog::add_credential()
+    void KeyringPage::showEvent(QShowEvent* event)
+    {
+        QWidget::showEvent(event);
+        reload();
+    }
+
+    void KeyringPage::add_credential()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
         std::vector<std::string> names;
@@ -84,13 +92,13 @@ namespace parabolic::qt::views
         reload();
     }
 
-    void KeyringDialog::credential_selection_changed()
+    void KeyringPage::credential_selection_changed()
     {
-        m_ui->act_edit_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
-        m_ui->act_remove_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
+        m_edit_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
+        m_remove_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
     }
 
-    void KeyringDialog::edit_credential()
+    void KeyringPage::edit_credential()
     {
         int row{ m_ui->tbl_credentials->currentRow() };
         if (row < 0)
@@ -123,7 +131,7 @@ namespace parabolic::qt::views
         reload();
     }
 
-    void KeyringDialog::reload()
+    void KeyringPage::reload()
     {
         m_credentials = application::State::instance().keyring().get_all();
         m_ui->tbl_credentials->setRowCount(static_cast<int>(m_credentials.size()));
@@ -139,10 +147,11 @@ namespace parabolic::qt::views
                                            2,
                                            new QTableWidgetItem(QString::fromStdString(m_credentials[i].username())));
         }
+        m_ui->stk_content->setCurrentIndex(m_credentials.empty() ? 0 : 1);
         credential_selection_changed();
     }
 
-    void KeyringDialog::remove_credential()
+    void KeyringPage::remove_credential()
     {
         int row{ m_ui->tbl_credentials->currentRow() };
         if (row < 0)
@@ -169,16 +178,14 @@ namespace parabolic::qt::views
         reload();
     }
 
-    void KeyringDialog::translate()
+    void KeyringPage::translate()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
-        setWindowTitle(translator._("Keyring"));
-        m_ui->lbl_description->setText(
+        m_ui->lbl_title->setText(translator._("Credentials"));
+        m_ui->empty_state->setTitle(translator._("No Credentials"));
+        m_ui->empty_state->setDescription(
                 translator._("Add, delete, and modify credentials for validating websites. These will show in the add download "
                              "dialog for selection."));
-        m_ui->act_add_credential->setText(translator._("Add"));
-        m_ui->act_edit_credential->setText(translator._("Edit"));
-        m_ui->act_remove_credential->setText(translator._("Remove"));
         m_ui->tbl_credentials->setHorizontalHeaderLabels(
                 { translator._("Name"), translator._("URL"), translator._("Username") });
     }

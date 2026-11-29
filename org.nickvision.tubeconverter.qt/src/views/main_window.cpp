@@ -24,11 +24,11 @@
 #include "configuration.h"
 #include "helpers/translation_notifier.h"
 #include "pages/downloads_page.h"
+#include "pages/history_page.h"
 #include "pages/home_page.h"
+#include "pages/keyring_page.h"
 #include "translation.h"
 #include "ui_main_window.h"
-#include "views/history_dialog.h"
-#include "views/keyring_dialog.h"
 #include "views/settings_dialog.h"
 
 namespace parabolic::qt::views
@@ -43,28 +43,23 @@ namespace parabolic::qt::views
         setLeadingWidget(m_ui->navigation_view->sidebar());
         setContentCornerRadius(12);
         titleBar()->setContentWidget(m_ui->toolbar);
-        pages::HomePage* home_page{ new pages::HomePage(m_ui->navigation_view) };
-        m_ui->navigation_view->addPage(home_page,
-                                       {},
-                                       oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                               oclero::qlementine::icons::Icons16::Navigation_Home)));
-        m_ui->navigation_view->addPage(new pages::DownloadsPage(m_ui->navigation_view),
-                                       {},
-                                       oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                               oclero::qlementine::icons::Icons16::Action_Download)));
         m_ui->act_toggle_sidebar->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_UiPanelLeftCollapse)));
         m_ui->act_add_download->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Download)));
+        m_ui->act_add_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Document_New)));
-        m_ui->act_history->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Clock)));
-        m_ui->act_keyring->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Password)));
+        m_ui->act_edit_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Pen)));
+        m_ui->act_remove_credential->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Trash)));
         m_ui->act_settings->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_Settings)));
         QWidget* spacer{ new QWidget(m_ui->toolbar) };
         spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-        m_ui->toolbar->insertWidget(m_ui->act_history, spacer);
+        m_ui->toolbar->insertWidget(m_ui->act_settings, spacer);
+        addAction(m_ui->act_history);
+        addAction(m_ui->act_keyring);
 #ifdef __APPLE__
         m_ui->act_history->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Y));
 #else
@@ -75,6 +70,26 @@ namespace parabolic::qt::views
         app_menu->addAction(m_ui->act_about);
         app_menu->addAction(m_ui->act_settings);
 #endif
+        pages::HomePage* home_page{ new pages::HomePage(m_ui->navigation_view) };
+        m_ui->navigation_view->addPage(home_page,
+                                       {},
+                                       oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
+                                               oclero::qlementine::icons::Icons16::Navigation_Home)));
+        m_ui->navigation_view->addPage(new pages::KeyringPage(m_ui->act_add_credential,
+                                                              m_ui->act_edit_credential,
+                                                              m_ui->act_remove_credential,
+                                                              m_ui->navigation_view),
+                                       {},
+                                       oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
+                                               oclero::qlementine::icons::Icons16::Misc_Password)));
+        m_ui->navigation_view->addPage(new pages::DownloadsPage(m_ui->navigation_view),
+                                       {},
+                                       oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
+                                               oclero::qlementine::icons::Icons16::Action_Download)));
+        m_ui->navigation_view->addBottomPage(new pages::HistoryPage(m_ui->navigation_view),
+                                             {},
+                                             oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
+                                                     oclero::qlementine::icons::Icons16::Misc_Clock)));
         translate();
         connect(qobject_cast<App*>(QApplication::instance())->translation_notifier(),
                 &helpers::TranslationNotifier::translation_changed,
@@ -82,6 +97,10 @@ namespace parabolic::qt::views
                 &MainWindow::translate);
         connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QWidget::close);
         connect(home_page, &pages::HomePage::about_requested, this, &MainWindow::about);
+        connect(m_ui->navigation_view,
+                &oclero::qlementine::NavigationView::currentIndexChanged,
+                this,
+                &MainWindow::page_changed);
         connect(m_ui->act_about, &QAction::triggered, this, &MainWindow::about);
         connect(m_ui->act_add_download, &QAction::triggered, this, &MainWindow::add_download);
         connect(m_ui->act_history, &QAction::triggered, this, &MainWindow::history);
@@ -99,6 +118,7 @@ namespace parabolic::qt::views
         {
             m_ui->navigation_view->sidebar()->toggleCompact();
         }
+        page_changed();
     }
 
     MainWindow::~MainWindow()
@@ -150,19 +170,26 @@ namespace parabolic::qt::views
 
     void MainWindow::add_download() const
     {
-        m_ui->navigation_view->setCurrentIndex(1);
+        m_ui->navigation_view->setCurrentIndex(2);
     }
 
     void MainWindow::history()
     {
-        HistoryDialog dialog{ this };
-        dialog.exec();
+        m_ui->navigation_view->setCurrentIndex(3);
     }
 
     void MainWindow::keyring()
     {
-        KeyringDialog dialog{ this };
-        dialog.exec();
+        m_ui->navigation_view->setCurrentIndex(1);
+    }
+
+    void MainWindow::page_changed()
+    {
+        const bool on_keyring{ m_ui->navigation_view->currentIndex() == 1 };
+        m_ui->act_keyring_separator->setVisible(on_keyring);
+        m_ui->act_add_credential->setVisible(on_keyring);
+        m_ui->act_edit_credential->setVisible(on_keyring);
+        m_ui->act_remove_credential->setVisible(on_keyring);
     }
 
     void MainWindow::settings()
@@ -188,23 +215,23 @@ namespace parabolic::qt::views
         const translation::Translator& translator{ application::State::instance().translator() };
         setWindowTitle(translator._p("AppName", "Parabolic"));
         m_ui->navigation_view->sidebar()->setItemText(0, translator._("Home"));
-        m_ui->navigation_view->sidebar()->setItemText(1, translator._("Downloads"));
+        m_ui->navigation_view->sidebar()->setItemText(1, translator._("Keyring"));
+        m_ui->navigation_view->sidebar()->setItemText(2, translator._("Downloads"));
+        m_ui->navigation_view->sidebar()->setItemText(3, translator._("History"));
         m_ui->act_toggle_sidebar->setText(translator._("Toggle Sidebar"));
         m_ui->act_toggle_sidebar->setToolTip(m_ui->navigation_view->sidebar()->compact() ? translator._("Expand Sidebar")
                                                                                          : translator._("Collapse Sidebar"));
         m_ui->act_about->setText(translator._("About"));
         m_ui->act_add_download->setText(translator._("Add Download"));
         m_ui->act_add_download->setToolTip(translator._("Add Download"));
+        m_ui->act_add_credential->setText(translator._("Add"));
+        m_ui->act_add_credential->setToolTip(translator._("Add Credential"));
+        m_ui->act_edit_credential->setText(translator._("Edit"));
+        m_ui->act_edit_credential->setToolTip(translator._("Edit Credential"));
+        m_ui->act_remove_credential->setText(translator._("Remove"));
+        m_ui->act_remove_credential->setToolTip(translator._("Remove Credential"));
         m_ui->act_history->setText(translator._("History"));
-        m_ui->act_history->setToolTip(QString::fromStdString(
-                translator._("{} ({})",
-                             translator._("History"),
-                             m_ui->act_history->shortcut().toString(QKeySequence::NativeText).toStdString())));
         m_ui->act_keyring->setText(translator._("Keyring"));
-        m_ui->act_keyring->setToolTip(QString::fromStdString(
-                translator._("{} ({})",
-                             translator._("Keyring"),
-                             m_ui->act_keyring->shortcut().toString(QKeySequence::NativeText).toStdString())));
         m_ui->act_settings->setText(translator._("Settings"));
         m_ui->act_settings->setToolTip(QString::fromStdString(
                 translator._("{} ({})",

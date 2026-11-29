@@ -23,8 +23,10 @@
    </property>
    <addaction name="act_toggle_sidebar"/>
    <addaction name="act_add_download"/>
-   <addaction name="act_history"/>
-   <addaction name="act_keyring"/>
+   <addaction name="act_keyring_separator"/>
+   <addaction name="act_add_credential"/>
+   <addaction name="act_edit_credential"/>
+   <addaction name="act_remove_credential"/>
    <addaction name="act_settings"/>
   </widget>
   <action name="act_about">
@@ -35,13 +37,21 @@
     <enum>QAction::AboutRole</enum>
    </property>
   </action>
+  <action name="act_add_credential"/>
   <action name="act_add_download"/>
+  <action name="act_edit_credential"/>
   <action name="act_history"/>
   <action name="act_keyring">
    <property name="shortcut">
     <string>Ctrl+K</string>
    </property>
   </action>
+  <action name="act_keyring_separator">
+   <property name="separator">
+    <bool>true</bool>
+   </property>
+  </action>
+  <action name="act_remove_credential"/>
   <action name="act_settings">
    <property name="shortcut">
     <string>Ctrl+,</string>

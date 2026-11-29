@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 23:03-0500\n"
+"POT-Creation-Date: 2026-11-28 23:22-0500\n"
 "PO-Revision-Date: 2026-04-20 23:20+0000\n"
 "Last-Translator: Indie Gozal <83010300+diego-gz@users.noreply.github.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/nickvision-"
@@ -200,7 +200,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:189
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:216
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -222,7 +222,7 @@ msgstr "Kredensial"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:88
 #: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:73
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:183
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
 msgid "Name"
 msgstr "Nama"
 
@@ -256,7 +256,7 @@ msgid "{}:"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:89
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:183
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 msgid "URL"
 msgstr "URL"
@@ -268,7 +268,7 @@ msgid "Optional"
 msgstr "Pengaturan"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:91
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:183
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
 msgid "Username"
 msgstr "Nama pengguna"
 
@@ -406,139 +406,155 @@ msgstr "Argumen"
 msgid "An argument with this name already exists."
 msgstr "Argumen dengan nama tersebut sudah ada"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:87
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:88
 msgid "What would you like to do today?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:88
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:195
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:89
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:224
 #, fuzzy
 msgid "About"
 msgstr "Tentang {0}"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:97
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:98
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:90
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:99
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:100
 msgid "What's New?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/history_dialog.cpp:37
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:198
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:201
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
-#, fuzzy
-msgid "History"
-msgstr "Riwayat"
-
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:80
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:106
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:119
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:165
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:88
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:127
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:174
 msgid "Error"
 msgstr "Kesalahan"
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:81
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:120
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:166
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:89
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:115
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:128
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:175
 #, fuzzy, c++-format
 msgid "System keyring error: {}"
 msgstr "Tidur selama {0}"
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:155
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:164
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:232
 #, fuzzy
 msgid "Remove Credential"
 msgstr "Tidak Ada Kredensial"
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:156
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:165
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:369
 #, c++-format
 msgid "Are you sure you want to remove \"{}\"?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:175
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:203
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:206
-msgid "Keyring"
-msgstr "Keyring"
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:184
+#, fuzzy
+msgid "Credentials"
+msgstr "Kredensial"
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:177
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
+#, fuzzy
+msgid "No Credentials"
+msgstr "Kredensial"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
 msgid ""
 "Add, delete, and modify credentials for validating websites. These will show "
 "in the add download dialog for selection."
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:179
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Add"
-msgstr "Tambah"
-
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:180
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
-msgid "Edit"
-msgstr "Ubah"
-
-#: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:181
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:661
-msgid "Remove"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:132
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:152
 #, fuzzy
 msgctxt "AppName"
 msgid "About Paraboloc"
 msgstr "Tentang Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:140
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:160
 msgid "Issues"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:144
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:164
 #, fuzzy
 msgid "Discussions"
 msgstr "Diskusi"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:183
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:193
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:210
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:222
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:183
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:194
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:210
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:223
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:190
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:217
 msgid "Home"
 msgstr "Beranda"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:191
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:218
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:234
+msgid "Keyring"
+msgstr "Keyring"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:219
 #, fuzzy
 msgid "Downloads"
 msgstr "Unduhan"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:192
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:220
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:233
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
+#, fuzzy
+msgid "History"
+msgstr "Riwayat"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:221
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:196
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:197
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:225
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:226
 msgid "Add Download"
 msgstr "Tambah Unduhan"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:200
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:205
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:210
-#, c++-format
-msgid "{} ({})"
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:227
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
+msgid "Add"
+msgstr "Tambah"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:228
+msgid "Add Credential"
+msgstr "Tambah Kredensial"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:229
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
+msgid "Edit"
+msgstr "Ubah"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:230
+#, fuzzy
+msgid "Edit Credential"
+msgstr "Tambah Kredensial"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:231
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:661
+msgid "Remove"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:208
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:211
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:235
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:238
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
 msgstr "Pengaturan"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:237
+#, c++-format
+msgid "{} ({})"
+msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:286
 msgid "Cookies File"
@@ -1148,9 +1164,6 @@ msgstr "Periksa Pembaruan"
 #, fuzzy
 #~ msgid "Unable to update the credential."
 #~ msgstr "Nonaktifkan Keyring?"
-
-#~ msgid "Credentials"
-#~ msgstr "Kredensial"
 
 #, fuzzy
 #~ msgid "Text Files"
@@ -2110,9 +2123,6 @@ msgstr "Periksa Pembaruan"
 #~ msgid "No Credentials Found"
 #~ msgstr "Tidak ada kredensial"
 
-#~ msgid "Add Credential"
-#~ msgstr "Tambah Kredensial"
-
 #, fuzzy
 #~ msgid "Update Available"
 #~ msgstr "Folder Penyimpanan (tidak sah)"
@@ -2193,10 +2203,6 @@ msgstr "Periksa Pembaruan"
 #, fuzzy
 #~ msgid "New Credential"
 #~ msgstr "Tidak ada kredensial"
-
-#, fuzzy
-#~ msgid "Edit Credential"
-#~ msgstr "Tambah Kredensial"
 
 #, fuzzy
 #~ msgid "Documentation"
