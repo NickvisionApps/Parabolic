@@ -62,6 +62,7 @@ namespace parabolic::qt::views
         const translation::Translator& translator{ application::State::instance().translator() };
         m_ui->lbl_icon->setPixmap(QIcon(":/org.nickvision.tubeconverter.svg").pixmap(QSize(96, 96), devicePixelRatioF()));
         m_ui->lbl_name->setText(QString::fromStdString(product.name()));
+        m_ui->lbl_description->setText(QString::fromStdString(product.description()));
         m_ui->lbl_version->setText(QString::fromStdString(product.version().to_string()));
         m_ui->lbl_status->setText(QString::fromStdString(translator._("Starting application...")));
         m_ui->lbl_disclaimer_title->setText(translator._("Legal Copyright Disclaimer"));
