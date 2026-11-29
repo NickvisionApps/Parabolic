@@ -77,6 +77,7 @@ namespace parabolic::qt::pages
     void HomePage::showEvent(QShowEvent* event)
     {
         QWidget::showEvent(event);
+        m_ui->lbl_greeting->setText(QString::fromStdString(application::State::instance().greeting()));
         m_ui->lbl_tip->setText(QString::fromStdString(application::State::instance().tip()));
     }
 
@@ -87,6 +88,7 @@ namespace parabolic::qt::pages
         m_ui->lbl_subtitle->setText(translator._("What would you like to do today?"));
         m_ui->btn_about->setToolTip(translator._("About"));
         m_ui->btn_whats_new->setText(translator._("What's New?"));
+        m_ui->lbl_tip->setText(QString::fromStdString(application::State::instance().tip()));
     }
 
     void HomePage::whats_new()
