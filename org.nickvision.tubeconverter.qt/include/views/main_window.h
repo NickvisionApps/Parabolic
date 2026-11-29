@@ -37,7 +37,6 @@ namespace parabolic::qt::views
         Q_SLOT void tag_music_library() const;
         Q_SLOT void toggle_sidebar() const;
         Q_SLOT void translate();
-        Q_SLOT void whats_new();
         Ui::MainWindow* m_ui{ nullptr };
     };
 }

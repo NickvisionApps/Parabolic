@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 21:17-0500\n"
+"POT-Creation-Date: 2026-11-28 22:13-0500\n"
 "PO-Revision-Date: 2026-04-18 14:09+0000\n"
 "Last-Translator: Andrey Nazarenko <andrey.naz4renko@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,6 +19,28 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.17.1-dev\n"
+
+#: libparabolic/src/application.cpp:233
+#, fuzzy, c++-format
+msgctxt "Night"
+msgid "Good Morning, {}!"
+msgstr "Доброй ночи!"
+
+#: libparabolic/src/application.cpp:237
+#, fuzzy, c++-format
+msgctxt "Morning"
+msgid "Good Morning, {}!"
+msgstr "Доброе утро!"
+
+#: libparabolic/src/application.cpp:241
+#, fuzzy, c++-format
+msgid "Good Afternoon, {}!"
+msgstr "Добрый день!"
+
+#: libparabolic/src/application.cpp:243
+#, fuzzy, c++-format
+msgid "Good Evening, {}!"
+msgstr "Добрый вечер!"
 
 #: libparabolic/src/file.cpp:147 libparabolic/src/file.cpp:230
 msgid "Audio Description"
@@ -77,7 +99,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:221
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:212
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -282,84 +304,58 @@ msgstr "Аргумент"
 msgid "An argument with this name already exists."
 msgstr "Аргумент с таким именем уже существует"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:95
-#, c++-format
-msgid "Version {}"
-msgstr "Версия {}"
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:68
+msgid "What would you like to do today?"
+msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:97
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:69
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:219
+#, fuzzy
+msgid "About"
+msgstr "О приложении {0}"
+
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:70
 msgid "Start"
 msgstr "Начало"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:98
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:232
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:233
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:71
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:220
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:221
 msgid "Add Download"
 msgstr "Добавить загрузку"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:99
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:72
 msgid "Create a new video or audio download."
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:100
-msgid "Tag Music Library"
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:73
+msgid "Tag Library"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:101
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:74
 msgid "Open a music library for tagging."
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:102
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:75
 #: org.nickvision.tubeconverter.qt/src/views/keyring_dialog.cpp:175
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:239
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:242
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:227
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:230
 msgid "Keyring"
 msgstr "Связка ключей"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:103
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:76
 msgid "Manage credentials for your websites."
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:104
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:222
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:77
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:85
+#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:86
 msgid "What's New?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:105
-msgid "Help"
-msgstr "Справка"
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:106
-#, fuzzy
-msgid "GitHub Repository"
-msgstr "Репозиторий GitHub"
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:107
-msgid "Browse the source code."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:108
-#, fuzzy
-msgid "Report an Issue"
-msgstr "Сообщить об ошибке"
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:109
-msgid "File a bug or feature request."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:110
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:165
-#, fuzzy
-msgid "Discussions"
-msgstr "Обсуждения"
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:111
-msgid "Chat with the developer community."
-msgstr ""
-
 #: org.nickvision.tubeconverter.qt/src/views/history_dialog.cpp:37
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:234
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:237
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:222
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:225
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
 #, fuzzy
 msgid "History"
@@ -413,62 +409,57 @@ msgstr "Редактировать"
 msgid "Remove"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:153
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:145
 #, fuzzy
 msgctxt "AppName"
 msgid "About Paraboloc"
 msgstr "О приложении"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:161
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:153
 msgid "Issues"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:214
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:229
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:157
+#, fuzzy
+msgid "Discussions"
+msgstr "Обсуждения"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:206
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:217
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:214
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:230
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:206
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:218
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:224
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:213
 msgid "Home"
 msgstr "Главная"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:225
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:214
 #, fuzzy
 msgid "Downloads"
 msgstr "Загрузки"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:226
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:215
 msgid "Tagger"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:227
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:526
-msgid "Updates"
-msgstr "Обновления"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:228
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:216
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:231
-#, fuzzy
-msgid "About"
-msgstr "О приложении {0}"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:236
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:241
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:246
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:224
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:229
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:234
 #, c++-format
 msgid "{} ({})"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:244
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:247
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:232
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:235
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
@@ -549,6 +540,10 @@ msgstr "Локализация"
 msgctxt "Language"
 msgid "System"
 msgstr "Системная"
+
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:526
+msgid "Updates"
+msgstr "Обновления"
 
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:527
 msgid "Automatically Check for Updates"
@@ -1015,16 +1010,16 @@ msgstr "Ограничивать количество потоков, выдел
 msgid "Arguments will be shown for selection in the download discovery dialog."
 msgstr "Список аргументов отобразится в диалоге добавления загрузки"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:66
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
 #, fuzzy
 msgid "Starting application..."
 msgstr "Начинается загрузка..."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:68
 msgid "Legal Copyright Disclaimer"
 msgstr "Юридическое предупреждение об авторских правах"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:69
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
 msgid ""
 "Videos on YouTube and other sites may be subject to DMCA protection. The "
 "authors of Parabolic do not endorse, and are not responsible for, the use of "
@@ -1035,18 +1030,33 @@ msgstr ""
 "использование данного приложения в целях нарушения действующего "
 "законодательства."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:72
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
 msgid "Don't show this message again"
 msgstr "Больше не показывать данное сообщение"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:74
 msgid "I understand"
 msgstr "Понимаю"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:110
+#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:111
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Проверить обновления"
+
+#, c++-format
+#~ msgid "Version {}"
+#~ msgstr "Версия {}"
+
+#~ msgid "Help"
+#~ msgstr "Справка"
+
+#, fuzzy
+#~ msgid "GitHub Repository"
+#~ msgstr "Репозиторий GitHub"
+
+#, fuzzy
+#~ msgid "Report an Issue"
+#~ msgstr "Сообщить об ошибке"
 
 #, fuzzy
 #~ msgid "Unable to add the credential."
@@ -3015,20 +3025,6 @@ msgstr "Проверить обновления"
 
 #~ msgid "More options for configuring the download."
 #~ msgstr "Больше опций для настройки загрузки."
-
-#~ msgctxt "Night"
-#~ msgid "Good Morning!"
-#~ msgstr "Доброй ночи!"
-
-#~ msgctxt "Morning"
-#~ msgid "Good Morning!"
-#~ msgstr "Доброе утро!"
-
-#~ msgid "Good Afternoon!"
-#~ msgstr "Добрый день!"
-
-#~ msgid "Good Evening!"
-#~ msgstr "Добрый вечер!"
 
 #~ msgid ""
 #~ "Nicholas Logozzo https://github.com/nlogozzo\n"

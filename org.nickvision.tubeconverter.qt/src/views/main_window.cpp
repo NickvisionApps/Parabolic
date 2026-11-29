@@ -10,7 +10,6 @@
 #include <QShortcut>
 #include <QSizePolicy>
 #include <QString>
-#include <QTextDocument>
 #include <QToolBar>
 #include <QWidget>
 #include <Qt>
@@ -27,7 +26,6 @@
 #include "pages/downloads_page.h"
 #include "pages/home_page.h"
 #include "pages/tagger_page.h"
-#include "pages/updates_page.h"
 #include "translation.h"
 #include "ui_main_window.h"
 #include "views/history_dialog.h"
@@ -42,8 +40,6 @@ namespace parabolic::qt::views
     {
         m_ui->setupUi(this);
         m_ui->container->setWindowFlags(Qt::Widget);
-        m_ui->txt_changelog->document()->setDocumentMargin(0);
-        m_ui->txt_changelog->document()->setIndentWidth(16);
         setCentralWidget(m_ui->container);
         setLeadingWidget(m_ui->navigation_view->sidebar());
         setContentCornerRadius(12);
@@ -61,10 +57,6 @@ namespace parabolic::qt::views
                                        {},
                                        oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
                                                oclero::qlementine::icons::Icons16::Misc_Tag)));
-        m_ui->navigation_view->addBottomPage(new pages::UpdatesPage(m_ui->navigation_view),
-                                             {},
-                                             oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                                     oclero::qlementine::icons::Icons16::Action_Update)));
         m_ui->act_toggle_sidebar->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_UiPanelLeftCollapse)));
         m_ui->act_add_download->setVisible(false);
@@ -95,10 +87,10 @@ namespace parabolic::qt::views
                 this,
                 &MainWindow::translate);
         connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QWidget::close);
+        connect(home_page, &pages::HomePage::about_requested, this, &MainWindow::about);
         connect(home_page, &pages::HomePage::add_download_requested, this, &MainWindow::add_download);
         connect(home_page, &pages::HomePage::keyring_requested, this, &MainWindow::keyring);
         connect(home_page, &pages::HomePage::tag_music_library_requested, this, &MainWindow::tag_music_library);
-        connect(home_page, &pages::HomePage::whats_new_requested, this, &MainWindow::whats_new);
         connect(m_ui->navigation_view,
                 &oclero::qlementine::NavigationView::currentIndexChanged,
                 this,
@@ -165,7 +157,7 @@ namespace parabolic::qt::views
         dialog.addSocialMediaLink(translator._("Discussions"),
                                   QString::fromStdString(product.discussions_url()),
                                   oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
-                                          oclero::qlementine::icons::Icons16::Brand_Github)));
+                                          oclero::qlementine::icons::Icons16::Misc_Comment)));
         dialog.exec();
     }
 
@@ -217,14 +209,10 @@ namespace parabolic::qt::views
     void MainWindow::translate()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
-        const application::Product& product{ application::State::instance().product() };
         setWindowTitle(translator._p("AppName", "Parabolic"));
-        m_ui->dock_whats_new->setWindowTitle(translator._("What's New?"));
-        m_ui->txt_changelog->setMarkdown(QString::fromStdString(product.changelog()));
         m_ui->navigation_view->sidebar()->setItemText(0, translator._("Home"));
         m_ui->navigation_view->sidebar()->setItemText(1, translator._("Downloads"));
         m_ui->navigation_view->sidebar()->setItemText(2, translator._("Tagger"));
-        m_ui->navigation_view->sidebar()->setItemText(3, translator._("Updates"));
         m_ui->act_toggle_sidebar->setText(translator._("Toggle Sidebar"));
         m_ui->act_toggle_sidebar->setToolTip(m_ui->navigation_view->sidebar()->compact() ? translator._("Expand Sidebar")
                                                                                          : translator._("Collapse Sidebar"));
@@ -246,10 +234,5 @@ namespace parabolic::qt::views
                 translator._("{} ({})",
                              translator._("Settings"),
                              m_ui->act_settings->shortcut().toString(QKeySequence::NativeText).toStdString())));
-    }
-
-    void MainWindow::whats_new()
-    {
-        m_ui->dock_whats_new->setVisible(!m_ui->dock_whats_new->isVisible());
     }
 }
