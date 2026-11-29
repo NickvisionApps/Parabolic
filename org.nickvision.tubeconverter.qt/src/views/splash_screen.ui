@@ -108,6 +108,53 @@
     </spacer>
    </item>
   </layout>
+  <widget class="QFrame" name="pnl_disclaimer">
+   <property name="visible">
+    <bool>false</bool>
+   </property>
+   <property name="geometry">
+    <rect>
+     <x>296</x>
+     <y>400</y>
+     <width>328</width>
+     <height>200</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">#pnl_disclaimer { background-color: palette(window); border-radius: 10px; }</string>
+   </property>
+   <layout class="QVBoxLayout" name="disclaimer_layout">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="lbl_disclaimer_title">
+      <property name="styleSheet">
+       <string notr="true">font-size: 12pt; font-weight: bold;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="lbl_disclaimer_text">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Expanding"/>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QCheckBox" name="chk_disclaimer_hide"/>
+    </item>
+    <item>
+     <widget class="QPushButton" name="btn_disclaimer_confirm"/>
+    </item>
+   </layout>
+  </widget>
  </widget>
  <resources/>
  <connections/>

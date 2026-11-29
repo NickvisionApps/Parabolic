@@ -1,17 +1,19 @@
 #include "views/splash_screen.h"
-#include <QAbstractButton>
+#include <QAbstractAnimation>
 #include <QCheckBox>
 #include <QColor>
+#include <QEasingCurve>
 #include <QEventLoop>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QLinearGradient>
-#include <QMessageBox>
 #include <QPaintEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPen>
 #include <QPoint>
+#include <QPropertyAnimation>
+#include <QPushButton>
 #include <QRect>
 #include <QScreen>
 #include <QSize>
@@ -37,6 +39,13 @@ namespace parabolic::qt::views
         m_ui->lbl_name->setText(QString::fromStdString(product.name()));
         m_ui->lbl_version->setText(QString::fromStdString(product.version().to_string()));
         m_ui->lbl_status->setText(QString::fromStdString(translator._("Starting application...")));
+        m_ui->lbl_disclaimer_title->setText(translator._("Legal Copyright Disclaimer"));
+        m_ui->lbl_disclaimer_text->setText(
+                translator._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of "
+                             "Parabolic do not endorse, and are not responsible for, the use of this application in "
+                             "means that will violate these laws."));
+        m_ui->chk_disclaimer_hide->setText(translator._("Don't show this message again"));
+        m_ui->btn_disclaimer_confirm->setText(translator._("I understand"));
         m_ui->lbl_copyright->setText(QString::fromUtf8("© 2021-2026 Nickvision"));
         setAttribute(Qt::WA_TranslucentBackground);
         setFixedSize(640, 400);
@@ -55,24 +64,28 @@ namespace parabolic::qt::views
         configuration::Configuration& configuration{ application::State::instance().configuration() };
         if (configuration.show_disclaimer_on_startup())
         {
-            QMessageBox disclaimer{ this };
-            QCheckBox* chk_show{ new QCheckBox(translator._("Don't show this message again"), &disclaimer) };
-            disclaimer.setIcon(QMessageBox::Information);
-            disclaimer.setWindowTitle(translator._("Legal Copyright Disclaimer"));
-            disclaimer.setText(translator._("Legal Copyright Disclaimer"));
-            disclaimer.setInformativeText(
-                    translator._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of "
-                                 "Parabolic do not endorse, and are not responsible for, the use of this application in "
-                                 "means that will violate these laws."));
-            disclaimer.setCheckBox(chk_show);
-            disclaimer.setStandardButtons(QMessageBox::Ok);
-            disclaimer.button(QMessageBox::Ok)->setText(translator._("I understand"));
-            disclaimer.exec();
-            configuration.set_show_disclaimer_on_startup(!chk_show->isChecked());
+            m_ui->pnl_disclaimer->setGeometry(296, height(), 328, 200);
+            m_ui->pnl_disclaimer->show();
+            QPropertyAnimation slide{ m_ui->pnl_disclaimer, "geometry" };
+            slide.setDuration(350);
+            slide.setEasingCurve(QEasingCurve::OutCubic);
+            slide.setStartValue(QRect{ 296, height(), 328, 200 });
+            slide.setEndValue(QRect{ 296, height() - 216, 328, 200 });
+            slide.start();
+            QEventLoop confirm_loop;
+            connect(m_ui->btn_disclaimer_confirm, &QPushButton::clicked, &confirm_loop, &QEventLoop::quit);
+            confirm_loop.exec();
+            slide.setDirection(QAbstractAnimation::Backward);
+            QEventLoop hide_loop;
+            connect(&slide, &QPropertyAnimation::finished, &hide_loop, &QEventLoop::quit);
+            slide.start();
+            hide_loop.exec();
+            m_ui->pnl_disclaimer->hide();
+            configuration.set_show_disclaimer_on_startup(!m_ui->chk_disclaimer_hide->isChecked());
         }
         m_ui->lbl_status->setText(QString::fromStdString(translator._("Checking for updates...")));
         QEventLoop loop;
-        QTimer::singleShot(1000, &loop, &QEventLoop::quit);
+        QTimer::singleShot(500, &loop, &QEventLoop::quit);
         loop.exec();
         close();
     }

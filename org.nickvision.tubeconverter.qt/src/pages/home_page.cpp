@@ -53,7 +53,6 @@ namespace parabolic::qt::pages
                 oclero::qlementine::appStyle()->makeThemedIcon(oclero::qlementine::icons::iconPath(
                                                                        oclero::qlementine::icons::Icons16::Misc_Password),
                                                                oclero::qlementine::appStyle()->theme().iconSizeMedium));
-        m_ui->btn_whats_new->setBadgeVisible(true);
         translate();
         connect(qobject_cast<App*>(QApplication::instance())->translation_notifier(),
                 &helpers::TranslationNotifier::translation_changed,
@@ -114,7 +113,6 @@ namespace parabolic::qt::pages
 
     void HomePage::whats_new()
     {
-        m_ui->btn_whats_new->setBadgeVisible(false);
         whats_new_requested();
     }
 }
