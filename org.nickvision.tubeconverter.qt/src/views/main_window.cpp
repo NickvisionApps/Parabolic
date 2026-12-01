@@ -22,7 +22,6 @@
 #include <oclero/qlementine/widgets/AboutDialog.hpp>
 #include <oclero/qlementine/widgets/NavigationSidebar.hpp>
 #include <oclero/qlementine/widgets/NavigationView.hpp>
-#include <oclero/qlementine/widgets/UnifiedDialog.hpp>
 #include <oclero/qlementine/widgets/UnifiedWindow.hpp>
 #include <utility>
 #include "app.h"
@@ -350,14 +349,12 @@ namespace parabolic::qt::views
     void MainWindow::whats_new()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
-        oclero::qlementine::UnifiedDialog::messageBox(this,
-                                                      QMessageBox::Information,
-                                                      translator._("What's New?"),
-                                                      translator._("What's New?"),
-                                                      QString::fromStdString(
-                                                              application::State::instance().product().changelog()),
-                                                      QDialogButtonBox::Ok,
-                                                      QDialogButtonBox::NoButton,
-                                                      Qt::MarkdownText);
+        QMessageBox box{ QMessageBox::Information,
+                         QString::fromStdString(translator._("What's New?")),
+                         QString::fromStdString(application::State::instance().product().changelog()),
+                         QMessageBox::Ok,
+                         this };
+        box.setTextFormat(Qt::MarkdownText);
+        box.exec();
     }
 }
