@@ -1,7 +1,6 @@
 #include "pages/home_page.h"
 #include <QApplication>
 #include <QIcon>
-#include <QMessageBox>
 #include <QObject>
 #include <QPaintEvent>
 #include <QPainter>
@@ -50,7 +49,7 @@ namespace parabolic::qt::pages
                 this,
                 &HomePage::translate);
         connect(m_ui->btn_about, &QToolButton::clicked, this, &HomePage::about_requested);
-        connect(m_ui->btn_whats_new, &QPushButton::clicked, this, &HomePage::whats_new);
+        connect(m_ui->btn_whats_new, &QPushButton::clicked, this, &HomePage::whats_new_requested);
     }
 
     HomePage::~HomePage()
@@ -89,18 +88,5 @@ namespace parabolic::qt::pages
         m_ui->btn_about->setToolTip(translator._("About"));
         m_ui->btn_whats_new->setText(translator._("What's New?"));
         m_ui->lbl_tip->setText(QString::fromStdString(application::State::instance().tip()));
-    }
-
-    void HomePage::whats_new()
-    {
-        const translation::Translator& translator{ application::State::instance().translator() };
-        QMessageBox message{ this };
-        message.setIcon(QMessageBox::Information);
-        message.setWindowTitle(translator._("What's New?"));
-        message.setText(translator._("What's New?"));
-        message.setTextFormat(Qt::MarkdownText);
-        message.setInformativeText(QString::fromStdString(application::State::instance().product().changelog()));
-        message.setStandardButtons(QMessageBox::Ok);
-        message.exec();
     }
 }

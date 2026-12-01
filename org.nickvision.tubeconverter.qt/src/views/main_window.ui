@@ -23,10 +23,6 @@
    </property>
    <addaction name="act_toggle_sidebar"/>
    <addaction name="act_add_download"/>
-   <addaction name="act_keyring_separator"/>
-   <addaction name="act_add_credential"/>
-   <addaction name="act_edit_credential"/>
-   <addaction name="act_remove_credential"/>
    <addaction name="act_settings"/>
   </widget>
   <action name="act_about">
@@ -37,21 +33,45 @@
     <enum>QAction::AboutRole</enum>
    </property>
   </action>
-  <action name="act_add_credential"/>
-  <action name="act_add_download"/>
-  <action name="act_edit_credential"/>
-  <action name="act_history"/>
-  <action name="act_keyring">
+  <action name="act_add_credential">
    <property name="shortcut">
-    <string>Ctrl+K</string>
+    <string>Ctrl+Shift+N</string>
    </property>
   </action>
+  <action name="act_add_download">
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="act_copy"/>
+  <action name="act_cut"/>
+  <action name="act_edit_credential"/>
   <action name="act_keyring_separator">
    <property name="separator">
     <bool>true</bool>
    </property>
   </action>
-  <action name="act_remove_credential"/>
+  <action name="act_minimize">
+   <property name="shortcut">
+    <string>Ctrl+M</string>
+   </property>
+  </action>
+  <action name="act_quit">
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::QuitRole</enum>
+   </property>
+  </action>
+  <action name="act_paste"/>
+  <action name="act_redo"/>
+  <action name="act_remove_credential">
+   <property name="shortcut">
+    <string>Del</string>
+   </property>
+  </action>
+  <action name="act_select_all"/>
   <action name="act_settings">
    <property name="shortcut">
     <string>Ctrl+,</string>
@@ -61,6 +81,9 @@
    </property>
   </action>
   <action name="act_toggle_sidebar"/>
+  <action name="act_undo"/>
+  <action name="act_whats_new"/>
+  <action name="act_zoom"/>
  </widget>
  <customwidgets>
   <customwidget>

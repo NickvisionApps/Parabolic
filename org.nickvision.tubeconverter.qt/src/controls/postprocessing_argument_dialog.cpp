@@ -47,6 +47,7 @@ namespace parabolic::qt::controls
                 &PostprocessingArgumentDialog::translate);
         connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QDialog::reject);
         connect(m_ui->txt_name, &QLineEdit::textChanged, this, &PostprocessingArgumentDialog::validate);
+        connect(m_ui->txt_arguments, &QLineEdit::textChanged, this, &PostprocessingArgumentDialog::validate);
     }
 
     PostprocessingArgumentDialog::~PostprocessingArgumentDialog()
@@ -105,6 +106,7 @@ namespace parabolic::qt::controls
         const translation::Translator& translator{ application::State::instance().translator() };
         std::string name{ m_ui->txt_name->text().trimmed().toStdString() };
         bool is_taken{ std::ranges::contains(m_taken_names, name) };
+        bool has_arguments{ !m_ui->txt_arguments->text().trimmed().isEmpty() };
         QString error;
         if (name.empty() && m_ui->txt_name->isModified())
         {
@@ -114,6 +116,10 @@ namespace parabolic::qt::controls
         {
             error = translator._("An argument with this name already exists.");
         }
+        else if (!has_arguments && m_ui->txt_arguments->isModified())
+        {
+            error = translator._("An argument is required.");
+        }
         bool was_visible{ m_ui->lbl_error->isVisibleTo(this) };
         m_ui->lbl_error->setText(error);
         m_ui->lbl_error->setVisible(!error.isEmpty());
@@ -121,6 +127,6 @@ namespace parabolic::qt::controls
         {
             adjustSize();
         }
-        m_ui->buttons->button(QDialogButtonBox::Ok)->setEnabled(!name.empty() && !is_taken);
+        m_ui->buttons->button(QDialogButtonBox::Ok)->setEnabled(!name.empty() && !is_taken && has_arguments);
     }
 }

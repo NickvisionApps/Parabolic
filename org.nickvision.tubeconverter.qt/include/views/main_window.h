@@ -1,7 +1,9 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QAction>
 #include <QCloseEvent>
+#include <QMenu>
 #include <QWidget>
 #include <oclero/qlementine/widgets/UnifiedWindow.hpp>
 
@@ -30,12 +32,18 @@ namespace parabolic::qt::views
     private:
         Q_SLOT void about();
         Q_SLOT void add_download() const;
-        Q_SLOT void history();
-        Q_SLOT void keyring();
         Q_SLOT void page_changed();
         Q_SLOT void settings();
         Q_SLOT void toggle_sidebar() const;
         Q_SLOT void translate();
+        Q_SLOT void whats_new();
+        QAction* m_toolbar_spacer{ nullptr };
+        QMenu* m_file_menu{ nullptr };
+        QMenu* m_edit_menu{ nullptr };
+        QMenu* m_view_menu{ nullptr };
+        QMenu* m_keyring_menu{ nullptr };
+        QMenu* m_window_menu{ nullptr };
+        QMenu* m_help_menu{ nullptr };
         Ui::MainWindow* m_ui{ nullptr };
     };
 }

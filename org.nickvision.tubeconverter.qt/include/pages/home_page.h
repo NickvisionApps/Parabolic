@@ -26,6 +26,7 @@ namespace parabolic::qt::pages
 
     Q_SIGNALS:
         void about_requested();
+        void whats_new_requested();
 
     protected:
         void paintEvent(QPaintEvent* event) override;
@@ -33,7 +34,6 @@ namespace parabolic::qt::pages
 
     private:
         Q_SLOT void translate();
-        Q_SLOT void whats_new();
         Ui::HomePage* m_ui{ nullptr };
     };
 }
