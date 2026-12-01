@@ -701,7 +701,11 @@ void NavigationSidebar::drawItemForeground(QPainter& p, const Item& item) const 
   auto iconRect = QRect{};
   if (hasIcon) {
     iconRect = QRect{ QPoint{ contentX, rect.y() + (rect.height() - iconSize.height()) / 2 }, iconSize };
-    p.drawPixmap(iconRect, item.icon.pixmap(iconSize.height(), QIcon::Normal, QIcon::Off));
+    const auto pixmap = item.icon.pixmap(iconSize.height(), QIcon::Normal, QIcon::Off);
+    const auto iconColor = qlementineStyle ? (item.enabled ? qlementineStyle->theme().primaryColor
+                                                           : qlementineStyle->theme().primaryColorDisabled)
+                                           : itemFgColor;
+    p.drawPixmap(iconRect, colorizePixmap(pixmap, iconColor));
     textLeft += iconSize.width() + itemSpacing;
   }
 
