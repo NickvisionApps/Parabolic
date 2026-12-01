@@ -135,7 +135,7 @@ namespace parabolic::application
         m_product->set_repo_owner("NickvisionApps");
         m_product->set_repo_name("Parabolic");
         m_product->set_description("Download web video and audio");
-        m_product->set_version(semver::from_string("2026.11.0-next"));
+        m_product->set_version(semver::from_string("2026.12.0-next"));
         m_product->set_changelog(R"(- Rewrote Parabolic from C# to C++ and Qt6
 - Improved the storage of credentials directly to the system's keyring
 - Fixed an issue where cropping audio thumbnails failed)");
