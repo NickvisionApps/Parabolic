@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:45-0500\n"
+"POT-Creation-Date: 2026-11-30 22:17-0500\n"
 "PO-Revision-Date: 2026-05-14 08:11+0000\n"
 "Last-Translator: jlnord006 <nordhagen.julian@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -43,101 +43,102 @@ msgstr "God kveld."
 
 #: libparabolic/src/application.cpp:268
 msgid ""
-"Paste a playlist link in the Add Download dialog to set up every video in it "
-"at once."
+"Paste a playlist URL when adding a download to configure every item in it at "
+"once."
 msgstr ""
 
 #: libparabolic/src/application.cpp:269
 msgid ""
-"Add a batch file in the Add Download dialog to set up downloads for every "
-"link in it at once."
+"Use a batch file when adding a download to configure every URL in it at once."
 msgstr ""
 
 #: libparabolic/src/application.cpp:270
 msgid ""
-"Some sites need you to be signed in. In Settings, under Extractor, choose a "
-"file (or browser) for Parabolic to borrow cookies from."
+"Some sites require you to be signed in. Choose a cookies browser or file in "
+"Settings, under Extractor, to use your signed-in session."
 msgstr ""
 
 #: libparabolic/src/application.cpp:272
 msgid ""
-"Choose preferred codecs in Settings, under Discovery, to narrow the formats "
-"shown when adding a download."
+"Choose preferred codecs, subtitle format, and frame rate in Settings, under "
+"Discovery, to prioritize matching formats when adding a download."
 msgstr ""
 
 #: libparabolic/src/application.cpp:274
 msgid ""
-"Parabolic tells real subtitles from auto-generated ones. Choose which to "
-"show in Settings, under Discovery."
+"Parabolic can differentiate real and auto-generated subtitles. Choose "
+"whether to show auto-generated subtitles when adding a download in Settings, "
+"under Discovery."
 msgstr ""
 
-#: libparabolic/src/application.cpp:277
+#: libparabolic/src/application.cpp:276
 msgid ""
-"Turn on SponsorBlock in Settings, under Extractor, to cut sponsored segments "
-"out of YouTube videos."
+"Configure SponsorBlock in Settings, under Extractor, to try to remove "
+"sponsored segments from YouTube videos."
 msgstr ""
 
-#: libparabolic/src/application.cpp:278
+#: libparabolic/src/application.cpp:279
 msgid ""
-"Limit download speed in Settings, under Extractor, so Parabolic doesn't use "
-"all your bandwidth."
+"Limit download speed in Settings, under Extractor, to keep Parabolic from "
+"using all of your bandwidth."
 msgstr ""
 
 #: libparabolic/src/application.cpp:280
 msgid ""
-"If downloads feel slow, try aria2 in Settings, under Downloads. It can be "
-"faster in some regions."
+"If downloads are slow, try using aria2 in Settings, under Downloads. It may "
+"be faster in some regions."
 msgstr ""
 
 #: libparabolic/src/application.cpp:282
 msgid ""
-"Parabolic can keep your computer awake during downloads. Turn it on in "
-"Settings, under Downloads."
+"Parabolic can prevent your computer from sleeping during downloads. "
+"Configure it in Settings, under Downloads."
 msgstr ""
 
-#: libparabolic/src/application.cpp:283
+#: libparabolic/src/application.cpp:284
 msgid ""
-"Embed thumbnails and metadata so your downloads look right in any media "
-"player. Find both in Settings, under Extractor."
+"Embed metadata and thumbnails into your downloads so they display correctly "
+"in media players. Configure both in Settings, under Extractor."
 msgstr ""
 
-#: libparabolic/src/application.cpp:285
+#: libparabolic/src/application.cpp:286
 msgid ""
-"Crop audio thumbnails to squares in Settings, under Extractor, so cover art "
-"looks right in music players."
+"Crop thumbnails of audio files to squares in Settings, under Extractor, so "
+"cover art displays correctly in music players."
 msgstr ""
 
-#: libparabolic/src/application.cpp:287
+#: libparabolic/src/application.cpp:288
+#, fuzzy
 msgid ""
-"Turn on Remove Source Data in Settings, under Extractor, to clear metadata "
-"that identifies where a file came from."
-msgstr ""
+"Configure Remove Source Data in Settings, under Extractor, to clear metadata "
+"fields containing identifying download information."
+msgstr "Fjern data om nedlastingen fra filen."
 
-#: libparabolic/src/application.cpp:289
+#: libparabolic/src/application.cpp:290
 msgid ""
-"Parabolic can translate embedded titles and chapters into your language. "
-"Turn it on in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:291
-msgid ""
-"Choose how long Parabolic keeps your download history in Settings, or set it "
-"to Never."
+"Parabolic can translate embedded metadata and chapters to the app's language "
+"on supported sites. Configure it in Settings, under Extractor."
 msgstr ""
 
 #: libparabolic/src/application.cpp:293
 msgid ""
-"Save your own yt-dlp postprocessing arguments in Settings, then pick them "
-"when you add a download."
+"Configure how long, if at all, Parabolic keeps your download history in "
+"Settings, under General."
 msgstr ""
 
 #: libparabolic/src/application.cpp:294
 msgid ""
-"Save website logins in the Keyring so Parabolic can download videos that "
-"need an account."
+"Save custom postprocessing arguments in Settings, under Postprocessing, to "
+"select them when adding a download."
 msgstr ""
 
-#: libparabolic/src/application.cpp:297
+#: libparabolic/src/application.cpp:296
+msgid ""
+"Save website credentials in the Keyring to download media from sites that "
+"require signing in."
+msgstr ""
+
+#: libparabolic/src/application.cpp:299
 #, c++-format
 msgid "**Tip:** {}"
 msgstr ""
@@ -199,7 +200,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -417,8 +418,8 @@ msgid "What would you like to do today?"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:410
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:414
 msgid "What's New?"
 msgstr ""
 
@@ -438,8 +439,8 @@ msgid "System keyring error: {}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:164
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:378
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:381
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
 #, fuzzy
 msgid "Remove Credential"
 msgstr "innlogginger"
@@ -469,139 +470,139 @@ msgstr ""
 "Opprett, lagre og rediger innloggingene dine til nettsteder du laster ned "
 "fra."
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:268
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:369
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "Om Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:276
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
 msgid "Issues"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:284
 #, fuzzy
 msgid "Discussions"
 msgstr "Diskusjon"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:351
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:363
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:351
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
 msgid "Home"
 msgstr "Hjem"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:363
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:399
 msgid "Keyring"
 msgstr "Nøkkelring"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
 #, fuzzy
 msgid "Downloads"
 msgstr "Nedlastinger"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
 #, fuzzy
 msgid "History"
 msgstr "Logg"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:366
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:366
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:369
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
 msgid "Add Download"
 msgstr "Legg til nedlasting"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:372
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:405
 #, c++-format
 msgid "{} ({})"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:378
 msgid "Add Credential"
 msgstr "Legg til innlogging"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:381
 msgid "Edit Credential"
 msgstr "Rediger innlogging"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
 msgid "Minimize"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
 msgid "Quit"
 msgstr "Avslutt"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
 msgid "Zoom"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
 msgid "Copy"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
 msgid "Cut"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
 msgid "Paste"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
 msgid "Redo"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
 msgid "Select All"
 msgstr "Marker alt"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
 msgid "Undo"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
 msgid "File"
 msgstr "Fil"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
 msgid "Edit"
 msgstr "Rediger"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
 msgid "Help"
 msgstr "Hjelp"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
 msgid "View"
 msgstr "Vis"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:402
 msgid "Window"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:399
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:402
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:403
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:406
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
