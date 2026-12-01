@@ -15,7 +15,6 @@
 #include <QSize>
 #include <QSizeF>
 #include <QString>
-#include <QToolButton>
 #include <QWidget>
 #include <Qt>
 #include <oclero/qlementine/icons/Icons16.hpp>
@@ -39,8 +38,6 @@ namespace parabolic::qt::pages
         m_ui->ico_tip->setIconSize(QSize(20, 20));
         m_ui->ico_tip->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_LightBulbOn)));
-        m_ui->btn_about->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
-                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Info)));
         m_ui->btn_whats_new->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Stars)));
         translate();
@@ -48,7 +45,6 @@ namespace parabolic::qt::pages
                 &helpers::TranslationNotifier::translation_changed,
                 this,
                 &HomePage::translate);
-        connect(m_ui->btn_about, &QToolButton::clicked, this, &HomePage::about_requested);
         connect(m_ui->btn_whats_new, &QPushButton::clicked, this, &HomePage::whats_new_requested);
     }
 
@@ -85,7 +81,6 @@ namespace parabolic::qt::pages
         const translation::Translator& translator{ application::State::instance().translator() };
         m_ui->lbl_greeting->setText(QString::fromStdString(application::State::instance().greeting()));
         m_ui->lbl_subtitle->setText(translator._("What would you like to do today?"));
-        m_ui->btn_about->setToolTip(translator._("About"));
         m_ui->btn_whats_new->setText(translator._("What's New?"));
         m_ui->lbl_tip->setText(QString::fromStdString(application::State::instance().tip()));
     }

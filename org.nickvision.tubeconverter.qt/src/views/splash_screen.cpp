@@ -75,7 +75,6 @@ namespace parabolic::qt::views
         m_ui->lbl_copyright->setText(QString::fromUtf8("© 2021-2026 Nickvision"));
         setAttribute(Qt::WA_TranslucentBackground);
         setFixedSize(640, 400);
-        move(QGuiApplication::primaryScreen()->availableGeometry().center() - rect().center());
     }
 
     SplashScreen::~SplashScreen()
@@ -85,9 +84,13 @@ namespace parabolic::qt::views
 
     void SplashScreen::run()
     {
-        show();
         const translation::Translator& translator{ application::State::instance().translator() };
         configuration::Configuration& configuration{ application::State::instance().configuration() };
+        configuration::WindowGeometry geometry{ configuration.window_geometry() };
+        QScreen* screen{ QGuiApplication::screenAt(
+                QPoint{ geometry.x() + (geometry.width() / 2), geometry.y() + (geometry.height() / 2) }) };
+        move((screen != nullptr ? screen : QGuiApplication::primaryScreen())->availableGeometry().center() - rect().center());
+        show();
         if (configuration.show_disclaimer_on_startup())
         {
             QPoint shown{ m_ui->pnl_disclaimer->pos() };

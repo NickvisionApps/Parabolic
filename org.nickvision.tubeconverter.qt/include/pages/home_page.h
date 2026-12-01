@@ -25,7 +25,6 @@ namespace parabolic::qt::pages
         HomePage& operator=(HomePage&&) = delete;
 
     Q_SIGNALS:
-        void about_requested();
         void whats_new_requested();
 
     protected:

@@ -14,16 +14,15 @@
 #include <QSizePolicy>
 #include <QString>
 #include <QToolBar>
+#include <QToolButton>
 #include <QWidget>
 #include <Qt>
-#include <array>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <oclero/qlementine/widgets/AboutDialog.hpp>
 #include <oclero/qlementine/widgets/NavigationSidebar.hpp>
 #include <oclero/qlementine/widgets/NavigationView.hpp>
 #include <oclero/qlementine/widgets/UnifiedWindow.hpp>
-#include <utility>
 #include "app.h"
 #include "application.h"
 #include "configuration.h"
@@ -63,26 +62,12 @@ namespace parabolic::qt::views
         QWidget* spacer{ new QWidget(m_ui->toolbar) };
         spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
         m_toolbar_spacer = m_ui->toolbar->insertWidget(m_ui->act_settings, spacer);
-#ifdef __APPLE__
-        QMenuBar* menu_bar{ new QMenuBar(nullptr) };
-        QMenu* app_menu{ menu_bar->addMenu(QString()) };
-        app_menu->addAction(m_ui->act_about);
-        app_menu->addAction(m_ui->act_settings);
-        m_ui->act_settings->setIconVisibleInMenu(false);
-#else
-        QMenuBar* menu_bar{ new QMenuBar(m_ui->toolbar) };
-        m_ui->toolbar->insertWidget(m_ui->act_toggle_sidebar, menu_bar);
-#endif
-        m_file_menu = menu_bar->addMenu(QString());
+        QMenu* main_menu{ new QMenu(this) };
+        m_file_menu = main_menu->addMenu(QString());
         m_file_menu->addAction(m_ui->act_add_download);
-#ifndef __APPLE__
         m_file_menu->addSeparator();
         m_file_menu->addAction(m_ui->act_quit);
-#endif
-        m_edit_menu = menu_bar->addMenu(QString());
-#ifndef __APPLE__
-        m_edit_menu->addAction(m_ui->act_settings);
-#else
+        m_edit_menu = main_menu->addMenu(QString());
         m_edit_menu->addAction(m_ui->act_undo);
         m_edit_menu->addAction(m_ui->act_redo);
         m_edit_menu->addSeparator();
@@ -96,41 +81,56 @@ namespace parabolic::qt::views
         m_ui->act_copy->setShortcut(QKeySequence::Copy);
         m_ui->act_paste->setShortcut(QKeySequence::Paste);
         m_ui->act_select_all->setShortcut(QKeySequence::SelectAll);
-        for (const auto& [action, method] :
-             std::array<std::pair<QAction*, const char*>, 6>{ { { m_ui->act_undo, "undo" },
-                                                                { m_ui->act_redo, "redo" },
-                                                                { m_ui->act_cut, "cut" },
-                                                                { m_ui->act_copy, "copy" },
-                                                                { m_ui->act_paste, "paste" },
-                                                                { m_ui->act_select_all, "selectAll" } } })
-        {
-            connect(action,
-                    &QAction::triggered,
-                    this,
-                    [method]
-                    {
-                        if (QWidget * focus{ QApplication::focusWidget() })
-                        {
-                            QMetaObject::invokeMethod(focus, method);
-                        }
-                    });
-        }
-        m_view_menu = menu_bar->addMenu(QString());
+        m_view_menu = main_menu->addMenu(QString());
         m_view_menu->addAction(m_ui->act_toggle_sidebar);
-#endif
-        m_keyring_menu = menu_bar->addMenu(QString());
+        m_keyring_menu = main_menu->addMenu(QString());
         m_keyring_menu->addAction(m_ui->act_add_credential);
         m_keyring_menu->addAction(m_ui->act_edit_credential);
         m_keyring_menu->addAction(m_ui->act_remove_credential);
-#ifdef __APPLE__
-        m_window_menu = menu_bar->addMenu(QString());
+        m_window_menu = main_menu->addMenu(QString());
         m_window_menu->addAction(m_ui->act_minimize);
         m_window_menu->addAction(m_ui->act_zoom);
-#endif
-        m_help_menu = menu_bar->addMenu(QString());
+        m_help_menu = main_menu->addMenu(QString());
         m_help_menu->addAction(m_ui->act_whats_new);
-#ifndef __APPLE__
+        m_help_menu->addSeparator();
         m_help_menu->addAction(m_ui->act_about);
+#ifdef __APPLE__
+        m_ui->act_settings->setIconVisibleInMenu(false);
+        QMenuBar* menu_bar{ new QMenuBar(nullptr) };
+        menu_bar->addMenu(QString())->addAction(m_ui->act_settings);
+        for (QAction* menu : main_menu->actions())
+        {
+            menu_bar->addMenu(menu->menu());
+        }
+#else
+        m_ui->act_quit->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Close)));
+        m_ui->act_undo->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Undo)));
+        m_ui->act_redo->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Redo)));
+        m_ui->act_cut->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Cut)));
+        m_ui->act_copy->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Copy)));
+        m_ui->act_paste->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_Paste)));
+        m_ui->act_select_all->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_SelectAll)));
+        m_ui->act_minimize->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_WindowsMinimize)));
+        m_ui->act_zoom->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Action_WindowsMaximize)));
+        m_ui->act_whats_new->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Stars)));
+        m_ui->act_about->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Info)));
+        QAction* menu_action{ new QAction(this) };
+        menu_action->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_MenuBurger)));
+        menu_action->setMenu(main_menu);
+        m_ui->toolbar->insertAction(m_ui->act_settings, menu_action);
+        qobject_cast<QToolButton*>(m_ui->toolbar->widgetForAction(menu_action))->setPopupMode(QToolButton::InstantPopup);
 #endif
         pages::HomePage* home_page{ new pages::HomePage(m_ui->navigation_view) };
         m_ui->navigation_view->addPage(home_page,
@@ -158,16 +158,58 @@ namespace parabolic::qt::views
                 this,
                 &MainWindow::translate);
         connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QWidget::close);
-        connect(home_page, &pages::HomePage::about_requested, this, &MainWindow::about);
         connect(home_page, &pages::HomePage::whats_new_requested, this, &MainWindow::whats_new);
         connect(m_ui->navigation_view,
                 &oclero::qlementine::NavigationView::currentIndexChanged,
                 this,
                 &MainWindow::page_changed);
         connect(m_ui->act_about, &QAction::triggered, this, &MainWindow::about);
+        connect(m_ui->act_add_credential, &QAction::triggered, this, &MainWindow::add_credential);
         connect(m_ui->act_add_download, &QAction::triggered, this, &MainWindow::add_download);
+        connect(m_ui->act_copy,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("copy");
+                });
+        connect(m_ui->act_cut,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("cut");
+                });
         connect(m_ui->act_minimize, &QAction::triggered, this, &QWidget::showMinimized);
         connect(m_ui->act_quit, &QAction::triggered, this, &QWidget::close);
+        connect(m_ui->act_paste,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("paste");
+                });
+        connect(m_ui->act_redo,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("redo");
+                });
+        connect(m_ui->act_select_all,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("selectAll");
+                });
+        connect(m_ui->act_undo,
+                &QAction::triggered,
+                this,
+                [this]
+                {
+                    invoke_method_on_focus("undo");
+                });
         connect(m_ui->act_whats_new, &QAction::triggered, this, &MainWindow::whats_new);
         connect(m_ui->act_zoom,
                 &QAction::triggered,
@@ -246,18 +288,35 @@ namespace parabolic::qt::views
         dialog.exec();
     }
 
+    void MainWindow::add_credential() const
+    {
+        m_ui->navigation_view->setCurrentIndex(1);
+    }
+
     void MainWindow::add_download() const
     {
         m_ui->navigation_view->setCurrentIndex(2);
     }
 
+    void MainWindow::invoke_method_on_focus(const char* method)
+    {
+        if (QWidget * focus{ QApplication::focusWidget() })
+        {
+            QMetaObject::invokeMethod(focus, method);
+        }
+    }
+
     void MainWindow::page_changed()
     {
-        const bool on_keyring{ m_ui->navigation_view->currentIndex() == 1 };
-        m_keyring_menu->menuAction()->setVisible(on_keyring);
-        m_ui->act_add_credential->setEnabled(on_keyring);
-        if (on_keyring)
+        if (m_ui->navigation_view->currentIndex() == 1)
         {
+            if (m_secondary_add_shortcut == nullptr)
+            {
+                m_secondary_add_shortcut = new QShortcut(QKeySequence("Ctrl+Shift+N"), this);
+                m_secondary_remove_shortcut = new QShortcut(QKeySequence("Del"), this);
+                connect(m_secondary_add_shortcut, &QShortcut::activated, m_ui->act_add_credential, &QAction::trigger);
+                connect(m_secondary_remove_shortcut, &QShortcut::activated, m_ui->act_remove_credential, &QAction::trigger);
+            }
             m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_keyring_separator);
             m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_add_credential);
             m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_edit_credential);
@@ -265,6 +324,10 @@ namespace parabolic::qt::views
         }
         else
         {
+            delete m_secondary_add_shortcut;
+            delete m_secondary_remove_shortcut;
+            m_secondary_add_shortcut = nullptr;
+            m_secondary_remove_shortcut = nullptr;
             m_ui->toolbar->removeAction(m_ui->act_keyring_separator);
             m_ui->toolbar->removeAction(m_ui->act_add_credential);
             m_ui->toolbar->removeAction(m_ui->act_edit_credential);
@@ -309,18 +372,18 @@ namespace parabolic::qt::views
                 translator._("{} ({})",
                              translator._("Add Download"),
                              m_ui->act_add_download->shortcut().toString(QKeySequence::NativeText).toStdString())));
-        m_ui->act_add_credential->setText(translator._("Add"));
+        m_ui->act_add_credential->setText(translator._("Add Credential"));
         m_ui->act_add_credential->setToolTip(QString::fromStdString(
                 translator._("{} ({})",
                              translator._("Add Credential"),
-                             m_ui->act_add_credential->shortcut().toString(QKeySequence::NativeText).toStdString())));
-        m_ui->act_edit_credential->setText(translator._("Edit"));
+                             QKeySequence("Ctrl+Shift+N").toString(QKeySequence::NativeText).toStdString())));
+        m_ui->act_edit_credential->setText(translator._("Edit Credential"));
         m_ui->act_edit_credential->setToolTip(translator._("Edit Credential"));
-        m_ui->act_remove_credential->setText(translator._("Remove"));
-        m_ui->act_remove_credential->setToolTip(QString::fromStdString(
-                translator._("{} ({})",
-                             translator._("Remove Credential"),
-                             m_ui->act_remove_credential->shortcut().toString(QKeySequence::NativeText).toStdString())));
+        m_ui->act_remove_credential->setText(translator._("Remove Credential"));
+        m_ui->act_remove_credential->setToolTip(
+                QString::fromStdString(translator._("{} ({})",
+                                                    translator._("Remove Credential"),
+                                                    QKeySequence("Del").toString(QKeySequence::NativeText).toStdString())));
         m_ui->act_minimize->setText(translator._("Minimize"));
         m_ui->act_quit->setText(translator._("Quit"));
         m_ui->act_whats_new->setText(translator._("What's New?"));
@@ -335,10 +398,8 @@ namespace parabolic::qt::views
         m_edit_menu->setTitle(translator._("Edit"));
         m_keyring_menu->setTitle(translator._("Keyring"));
         m_help_menu->setTitle(translator._("Help"));
-#ifdef __APPLE__
         m_view_menu->setTitle(translator._("View"));
         m_window_menu->setTitle(translator._("Window"));
-#endif
         m_ui->act_settings->setText(translator._("Settings"));
         m_ui->act_settings->setToolTip(QString::fromStdString(
                 translator._("{} ({})",
