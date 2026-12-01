@@ -129,7 +129,7 @@ namespace parabolic::qt::views
         menu_action->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_MenuBurger)));
         menu_action->setMenu(main_menu);
-        m_ui->toolbar->insertAction(m_ui->act_settings, menu_action);
+        m_ui->toolbar->addAction(menu_action);
         qobject_cast<QToolButton*>(m_ui->toolbar->widgetForAction(menu_action))->setPopupMode(QToolButton::InstantPopup);
 #endif
         pages::HomePage* home_page{ new pages::HomePage(m_ui->navigation_view) };
@@ -269,7 +269,7 @@ namespace parabolic::qt::views
         const translation::Translator& translator{ application::State::instance().translator() };
         const application::Product& product{ application::State::instance().product() };
         oclero::qlementine::AboutDialog dialog{ this };
-        dialog.setWindowTitle(translator._p("AppName", "About Paraboloc"));
+        dialog.setWindowTitle(translator._p("AppName", "About Parabolic"));
         dialog.setIcon(QIcon(":/org.nickvision.tubeconverter.svg"));
         dialog.setApplicationName(QString::fromStdString(product.short_name()));
         dialog.setApplicationVersion(QString::fromStdString(product.version().to_string()));
