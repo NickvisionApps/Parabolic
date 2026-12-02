@@ -317,10 +317,6 @@ namespace parabolic::qt::views
                 connect(m_secondary_add_shortcut, &QShortcut::activated, m_ui->act_add_credential, &QAction::trigger);
                 connect(m_secondary_remove_shortcut, &QShortcut::activated, m_ui->act_remove_credential, &QAction::trigger);
             }
-            m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_keyring_separator);
-            m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_add_credential);
-            m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_edit_credential);
-            m_ui->toolbar->insertAction(m_toolbar_spacer, m_ui->act_remove_credential);
         }
         else
         {
@@ -328,10 +324,6 @@ namespace parabolic::qt::views
             delete m_secondary_remove_shortcut;
             m_secondary_add_shortcut = nullptr;
             m_secondary_remove_shortcut = nullptr;
-            m_ui->toolbar->removeAction(m_ui->act_keyring_separator);
-            m_ui->toolbar->removeAction(m_ui->act_add_credential);
-            m_ui->toolbar->removeAction(m_ui->act_edit_credential);
-            m_ui->toolbar->removeAction(m_ui->act_remove_credential);
             m_ui->act_edit_credential->setEnabled(false);
             m_ui->act_remove_credential->setEnabled(false);
         }
@@ -373,13 +365,16 @@ namespace parabolic::qt::views
                              translator._("Add Download"),
                              m_ui->act_add_download->shortcut().toString(QKeySequence::NativeText).toStdString())));
         m_ui->act_add_credential->setText(translator._("Add Credential"));
+        m_ui->act_add_credential->setIconText(translator._("Add"));
         m_ui->act_add_credential->setToolTip(QString::fromStdString(
                 translator._("{} ({})",
                              translator._("Add Credential"),
                              QKeySequence("Ctrl+Shift+N").toString(QKeySequence::NativeText).toStdString())));
         m_ui->act_edit_credential->setText(translator._("Edit Credential"));
+        m_ui->act_edit_credential->setIconText(translator._("Edit"));
         m_ui->act_edit_credential->setToolTip(translator._("Edit Credential"));
         m_ui->act_remove_credential->setText(translator._("Remove Credential"));
+        m_ui->act_remove_credential->setIconText(translator._("Delete"));
         m_ui->act_remove_credential->setToolTip(
                 QString::fromStdString(translator._("{} ({})",
                                                     translator._("Remove Credential"),

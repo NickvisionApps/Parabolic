@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 22:26-0500\n"
+"POT-Creation-Date: 2026-12-01 22:08-0500\n"
 "PO-Revision-Date: 2026-02-14 14:09+0000\n"
 "Last-Translator: Fjuro <fjuro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -200,7 +200,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -222,7 +222,7 @@ msgstr "Údaj"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:88
 #: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Name"
 msgstr "Název"
 
@@ -256,7 +256,7 @@ msgid "{}:"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 msgid "URL"
 msgstr "Adresa URL"
@@ -268,7 +268,7 @@ msgid "Optional"
 msgstr "Možnosti"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:91
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Username"
 msgstr "Uživatelské jméno"
 
@@ -415,50 +415,58 @@ msgid "What would you like to do today?"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:414
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
 msgid "What's New?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:88
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:101
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:127
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:174
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:140
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:200
 msgid "Error"
 msgstr "Chyba"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:115
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:102
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:128
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:175
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:141
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:201
 #, fuzzy, c++-format
 msgid "System keyring error: {}"
 msgstr "Čekání po dobu {0}"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:164
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
+#, fuzzy
+msgid "(None)"
+msgstr "Žádné"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
 #, fuzzy
 msgid "Remove Credential"
 msgstr "Žádné údaje"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:165
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:191
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:369
 #, fuzzy, c++-format
 msgid "Are you sure you want to remove \"{}\"?"
 msgstr "Opravdu chcete odstranit tento argument?"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:184
-#, fuzzy
-msgid "Credentials"
-msgstr "Údaj"
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:232
+msgid "Search..."
+msgstr "Hledat…"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:233
+msgid "No Credentials Found"
+msgstr "Nenalezeny žádné údaje"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:234
 #, fuzzy
 msgid "No Credentials"
 msgstr "Údaje"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:236
 #, fuzzy
 msgid ""
 "Add, delete, and modify credentials for validating websites. These will show "
@@ -466,7 +474,7 @@ msgid ""
 msgstr "Přidávejte, odstraňujte a upravujte své údaje pro ověřování webů"
 
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:369
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -481,123 +489,133 @@ msgstr ""
 msgid "Discussions"
 msgstr "Diskuze"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
 msgid "Home"
 msgstr "Domů"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:363
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:399
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
 msgid "Keyring"
 msgstr "Klíčenka"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
 msgid "Downloads"
 msgstr "Stahování"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
 #, fuzzy
 msgid "History"
 msgstr "Historie"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:366
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
 msgid "Add Download"
 msgstr "Přidat stahování"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:372
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:405
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
 #, c++-format
 msgid "{} ({})"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:378
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
 msgid "Add Credential"
 msgstr "Přidat údaje"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:381
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
+msgid "Add"
+msgstr "Přidat"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
 msgid "Edit Credential"
 msgstr "Upravit údaj"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Minimize"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Quit"
-msgstr "Opustit"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Copy"
-msgstr "Kopírovat"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-msgid "Cut"
-msgstr ""
-
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Select All"
-msgstr "Vybrat vše"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "File"
-msgstr "Soubor"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
 msgid "Edit"
 msgstr "Upravit"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
+msgid "Delete"
+msgstr "Odstranit"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
+msgid "Minimize"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
+msgid "Quit"
+msgstr "Opustit"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+msgid "Zoom"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
+msgid "Cut"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
+msgid "Paste"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
+msgid "Redo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
+msgid "Select All"
+msgstr "Vybrat vše"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
+msgid "Undo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
+msgid "File"
+msgstr "Soubor"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
 msgid "Help"
 msgstr "Nápověda"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
 msgid "View"
 msgstr "Zobrazit"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:402
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
 msgid "Window"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:403
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:406
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
@@ -1138,10 +1156,6 @@ msgstr "Omezit počet vláken používaných službou ffmpeg"
 msgid "Arguments will be shown for selection in the download discovery dialog."
 msgstr "Argumenty budou zobrazeny k výběru v dialogu přidání stahování"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Add"
-msgstr "Přidat"
-
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:661
 msgid "Remove"
 msgstr ""
@@ -1178,6 +1192,10 @@ msgstr "Rozumím"
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Zkontrolovat aktualizace"
+
+#, fuzzy
+#~ msgid "Credentials"
+#~ msgstr "Údaj"
 
 #, fuzzy
 #~ msgid "About"
@@ -1303,9 +1321,6 @@ msgstr "Zkontrolovat aktualizace"
 #, fuzzy
 #~ msgid "Quit Parabolic"
 #~ msgstr "O aplikaci Parabolic"
-
-#~ msgid "Delete"
-#~ msgstr "Odstranit"
 
 #~ msgid "Close"
 #~ msgstr "Zavřít"
@@ -2024,9 +2039,6 @@ msgstr "Zkontrolovat aktualizace"
 #~ msgid "Configure Download"
 #~ msgstr "Nastavit stahování"
 
-#~ msgid "Search..."
-#~ msgstr "Hledat…"
-
 #~ msgid "Sort"
 #~ msgstr "Seřadit"
 
@@ -2276,9 +2288,6 @@ msgstr "Zkontrolovat aktualizace"
 
 #~ msgid "Use"
 #~ msgstr "Použít"
-
-#~ msgid "No Credentials Found"
-#~ msgstr "Nenalezeny žádné údaje"
 
 #~ msgid "Update Available"
 #~ msgstr "Dostupná aktualizace"

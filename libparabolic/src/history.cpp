@@ -95,10 +95,10 @@ namespace parabolic::history
     Store::Store(std::string_view app_name)
 #ifdef _WIN32
         : m_database{ std::filesystem::path(string_manip::wstr(sago::getConfigHome())) / app_name / "history.db",
-                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE }
+                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX }
 #else
         : m_database{ std::filesystem::path(sago::getConfigHome()) / app_name / "history.db",
-                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE }
+                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX }
 #endif
     {
         m_database.exec("CREATE TABLE IF NOT EXISTS " TABLE_NAME

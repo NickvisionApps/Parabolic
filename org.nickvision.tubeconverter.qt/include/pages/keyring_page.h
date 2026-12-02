@@ -35,6 +35,7 @@ namespace parabolic::qt::pages
         Q_SLOT void edit_credential();
         Q_SLOT void reload();
         Q_SLOT void remove_credential();
+        Q_SLOT void search();
         Q_SLOT void translate();
         QAction* m_add_credential{ nullptr };
         QAction* m_edit_credential{ nullptr };

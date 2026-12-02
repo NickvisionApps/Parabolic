@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 22:26-0500\n"
+"POT-Creation-Date: 2026-12-01 22:08-0500\n"
 "PO-Revision-Date: 2026-05-14 08:11+0000\n"
 "Last-Translator: Ricardo Simões <xmcorporation@gmail.com>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
@@ -205,7 +205,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -227,7 +227,7 @@ msgstr "Credencial"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:88
 #: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Name"
 msgstr "Nome"
 
@@ -261,7 +261,7 @@ msgid "{}:"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 msgid "URL"
 msgstr "URL"
@@ -273,7 +273,7 @@ msgid "Optional"
 msgstr "Opções Avançadas"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:91
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Username"
 msgstr "Nome de utilizador"
 
@@ -421,50 +421,58 @@ msgid "What would you like to do today?"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:414
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
 msgid "What's New?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:88
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:101
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:127
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:174
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:140
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:200
 msgid "Error"
 msgstr "Erro"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:115
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:102
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:128
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:175
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:141
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:201
 #, fuzzy, c++-format
 msgid "System keyring error: {}"
 msgstr "Dormir por {0}"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:164
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
+#, fuzzy
+msgid "(None)"
+msgstr "Nenhuma"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
 #, fuzzy
 msgid "Remove Credential"
 msgstr "Sem Credenciais"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:165
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:191
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:369
 #, fuzzy, c++-format
 msgid "Are you sure you want to remove \"{}\"?"
 msgstr "Tem certeza que deseja apagar este argumento?"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:184
-#, fuzzy
-msgid "Credentials"
-msgstr "Credencial"
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:232
+msgid "Search..."
+msgstr "Procurar..."
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:233
+msgid "No Credentials Found"
+msgstr "Credencias Não Encontradas"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:234
 #, fuzzy
 msgid "No Credentials"
 msgstr "Credenciais"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:236
 #, fuzzy
 msgid ""
 "Add, delete, and modify credentials for validating websites. These will show "
@@ -472,7 +480,7 @@ msgid ""
 msgstr "Adicione, remova, e modifique credencias para validação de websites"
 
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:369
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -487,123 +495,133 @@ msgstr ""
 msgid "Discussions"
 msgstr "Discussões"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
 msgid "Home"
 msgstr "Início"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:363
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:399
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
 msgid "Keyring"
 msgstr "Chaveiro"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
 msgid "Downloads"
 msgstr "Descargas"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
 #, fuzzy
 msgid "History"
 msgstr "Histórico"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:366
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
 msgid "Add Download"
 msgstr "Adicionar Transferência"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:372
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:405
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
 #, c++-format
 msgid "{} ({})"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:378
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
 msgid "Add Credential"
 msgstr "Adicionar Credencial"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:381
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
+msgid "Add"
+msgstr "Adicionar"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
 msgid "Edit Credential"
 msgstr "Editar Credencial"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Minimize"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Quit"
-msgstr "Desistir"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Copy"
-msgstr "Copiar"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-msgid "Cut"
-msgstr ""
-
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Select All"
-msgstr "Selecionar todos"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "File"
-msgstr "Ficheiro"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
 msgid "Edit"
 msgstr "Editar"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
+msgid "Delete"
+msgstr "Apagar"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
+msgid "Minimize"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
+msgid "Quit"
+msgstr "Desistir"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+msgid "Zoom"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
+msgid "Copy"
+msgstr "Copiar"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
+msgid "Cut"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
+msgid "Paste"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
+msgid "Redo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
+msgid "Select All"
+msgstr "Selecionar todos"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
+msgid "Undo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
+msgid "File"
+msgstr "Ficheiro"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
 msgid "Help"
 msgstr "Ajuda"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
 msgid "View"
 msgstr "Ver"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:402
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
 msgid "Window"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:403
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:406
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
@@ -1158,10 +1176,6 @@ msgid "Arguments will be shown for selection in the download discovery dialog."
 msgstr ""
 "Os argumentos serão exibidos para seleção na janela de adicionar descargas"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Add"
-msgstr "Adicionar"
-
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:661
 msgid "Remove"
 msgstr ""
@@ -1197,6 +1211,10 @@ msgstr "Percebo"
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Verificar se há atualizações"
+
+#, fuzzy
+#~ msgid "Credentials"
+#~ msgstr "Credencial"
 
 #, fuzzy
 #~ msgid "About"
@@ -1320,9 +1338,6 @@ msgstr "Verificar se há atualizações"
 #, fuzzy
 #~ msgid "Quit Parabolic"
 #~ msgstr "Sobre o Parabolic"
-
-#~ msgid "Delete"
-#~ msgstr "Apagar"
 
 #~ msgid "Close"
 #~ msgstr "Fechar"
@@ -2047,9 +2062,6 @@ msgstr "Verificar se há atualizações"
 #~ msgid "Configure Download"
 #~ msgstr "Configurar Download"
 
-#~ msgid "Search..."
-#~ msgstr "Procurar..."
-
 #~ msgid "Sort"
 #~ msgstr "Ordenação"
 
@@ -2280,9 +2292,6 @@ msgstr "Verificar se há atualizações"
 
 #~ msgid "Use"
 #~ msgstr "Usar"
-
-#~ msgid "No Credentials Found"
-#~ msgstr "Credencias Não Encontradas"
 
 #, fuzzy
 #~ msgid "Update Available"

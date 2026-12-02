@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 22:26-0500\n"
+"POT-Creation-Date: 2026-12-01 22:08-0500\n"
 "PO-Revision-Date: 2026-04-22 06:09+0000\n"
 "Last-Translator: Galaxy Hazard <tplinkusers@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -203,7 +203,7 @@ msgid "{}x{}"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -225,7 +225,7 @@ msgstr "凭据"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:88
 #: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Name"
 msgstr "名称"
 
@@ -259,7 +259,7 @@ msgid "{}:"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 msgid "URL"
 msgstr "URL"
@@ -271,7 +271,7 @@ msgid "Optional"
 msgstr "选项"
 
 #: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:91
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:239
 msgid "Username"
 msgstr "用户名"
 
@@ -422,57 +422,66 @@ msgid "What would you like to do today?"
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:414
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
 msgid "What's New?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:88
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:101
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:127
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:174
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:140
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:200
 msgid "Error"
 msgstr "错误"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:89
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:115
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:102
 #: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:128
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:175
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:141
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:201
 #, fuzzy, c++-format
 msgid "System keyring error: {}"
 msgstr "暂停 {0} 秒"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:164
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
+#, fuzzy
+msgid "(None)"
+msgstr "无"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:190
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
 #, fuzzy
 msgid "Remove Credential"
 msgstr "没有凭据"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:165
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:191
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:369
 #, c++-format
 msgid "Are you sure you want to remove \"{}\"?"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:184
-#, fuzzy
-msgid "Credentials"
-msgstr "凭据"
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:232
+msgid "Search..."
+msgstr "搜索..."
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:233
+#, fuzzy
+msgid "No Credentials Found"
+msgstr "没有凭据"
+
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:234
 #, fuzzy
 msgid "No Credentials"
 msgstr "凭证"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
+#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:236
 msgid ""
 "Add, delete, and modify credentials for validating websites. These will show "
 "in the add download dialog for selection."
 msgstr ""
 
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:369
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -487,126 +496,136 @@ msgstr ""
 msgid "Discussions"
 msgstr "讨论"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
 msgid "Expand Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
 msgid "Collapse Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
 msgid "Home"
 msgstr "主页"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:363
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:399
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
 msgid "Keyring"
 msgstr "密钥环"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
 msgid "Downloads"
 msgstr "下载"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:530
 #, fuzzy
 msgid "History"
 msgstr "历史"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:366
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
 msgid "Add Download"
 msgstr "添加下载"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:372
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:405
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
 #, c++-format
 msgid "{} ({})"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:378
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
 #, fuzzy
 msgid "Add Credential"
 msgstr "没有凭据"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:381
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
+msgid "Add"
+msgstr "添加"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
 #, fuzzy
 msgid "Edit Credential"
 msgstr "没有凭据"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Minimize"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Quit"
-msgstr "退出"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Copy"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-msgid "Cut"
-msgstr ""
-
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
 #: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Select All"
-msgstr "全选"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "File"
-msgstr "文件"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
 msgid "Edit"
 msgstr "编辑"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
+msgid "Delete"
+msgstr "删除"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
+msgid "Minimize"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
+msgid "Quit"
+msgstr "退出"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
+msgid "Zoom"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
+msgid "Copy"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
+msgid "Cut"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
+msgid "Paste"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
+msgid "Redo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
+msgid "Select All"
+msgstr "全选"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
+msgid "Undo"
+msgstr ""
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
+#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
+msgid "File"
+msgstr "文件"
+
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
 msgid "Help"
 msgstr "帮助"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
 #, fuzzy
 msgid "View"
 msgstr "查看日志"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:402
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
 msgid "Window"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:403
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:406
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
+#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:486
 #, fuzzy
 msgid "Settings"
@@ -1143,10 +1162,6 @@ msgstr "限制 ffmpeg 使用的线程数"
 msgid "Arguments will be shown for selection in the download discovery dialog."
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Add"
-msgstr "添加"
-
 #: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:661
 msgid "Remove"
 msgstr ""
@@ -1181,6 +1196,10 @@ msgstr "已知晓"
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "检查更新"
+
+#, fuzzy
+#~ msgid "Credentials"
+#~ msgstr "凭据"
 
 #, fuzzy
 #~ msgid "About"
@@ -1298,9 +1317,6 @@ msgstr "检查更新"
 #, fuzzy
 #~ msgid "Quit Parabolic"
 #~ msgstr "关于 Parabolic"
-
-#~ msgid "Delete"
-#~ msgstr "删除"
 
 #~ msgid "Close"
 #~ msgstr "关闭"
@@ -1998,9 +2014,6 @@ msgstr "检查更新"
 #~ msgid "Configure Download"
 #~ msgstr "配置下载"
 
-#~ msgid "Search..."
-#~ msgstr "搜索..."
-
 #~ msgid "Sort"
 #~ msgstr "分类"
 
@@ -2146,10 +2159,6 @@ msgstr "检查更新"
 #, fuzzy
 #~ msgid "Playlist Items"
 #~ msgstr "播放列表"
-
-#, fuzzy
-#~ msgid "No Credentials Found"
-#~ msgstr "没有凭据"
 
 #, fuzzy
 #~ msgid "Update Available"
