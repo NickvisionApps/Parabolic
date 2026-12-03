@@ -7,6 +7,7 @@
 #include <QLineEdit>
 #include <QObject>
 #include <QPalette>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QShortcut>
 #include <QString>
@@ -18,6 +19,7 @@
 #include <vector>
 #include "app.h"
 #include "application.h"
+#include "controls/icon_selector.h"
 #include "helpers/translation_notifier.h"
 #include "keyring.h"
 #include "translation.h"
@@ -39,11 +41,15 @@ namespace parabolic::qt::controls
         m_ui->lbl_error->setPalette(error_palette);
         m_ui->txt_password->addAction(m_ui->act_toggle_password, QLineEdit::TrailingPosition);
         translate();
+        m_ui->icon_selector->setPath(credential.icon().empty() ? QString(oclero::qlementine::icons::iconPath(
+                                                                         oclero::qlementine::icons::Icons16::Misc_Password))
+                                                               : QString::fromStdString(credential.icon()));
         m_ui->txt_name->setText(QString::fromStdString(credential.name()));
         m_ui->txt_name->setReadOnly(!credential.name().empty());
         m_ui->txt_url->setText(QString::fromStdString(credential.url()));
         m_ui->txt_username->setText(QString::fromStdString(credential.username()));
         m_ui->txt_password->setText(QString::fromStdString(credential.password()));
+        m_ui->txt_note->setPlainText(QString::fromStdString(credential.note()));
         m_ui->buttons->button(QDialogButtonBox::Ok)
                 ->setEnabled(!credential.name().empty() && !std::ranges::contains(m_taken_names, credential.name()) &&
                              !m_ui->txt_password->text().isEmpty());
@@ -65,10 +71,13 @@ namespace parabolic::qt::controls
 
     keyring::Credential KeyringCredentialDialog::credential() const
     {
-        return { m_ui->txt_name->text().trimmed().toStdString(),
-                 m_ui->txt_url->text().trimmed().toStdString(),
-                 m_ui->txt_username->text().trimmed().toStdString(),
-                 m_ui->txt_password->text().toStdString() };
+        keyring::Credential credential{ m_ui->txt_name->text().trimmed().toStdString(),
+                                        m_ui->txt_url->text().trimmed().toStdString(),
+                                        m_ui->txt_username->text().trimmed().toStdString(),
+                                        m_ui->txt_password->text().toStdString() };
+        credential.set_icon(m_ui->icon_selector->path().toStdString());
+        credential.set_note(m_ui->txt_note->toPlainText().trimmed().toStdString());
+        return credential;
     }
 
     void KeyringCredentialDialog::toggle_password(bool checked)
@@ -91,6 +100,10 @@ namespace parabolic::qt::controls
         m_ui->lbl_username->setText(QString::fromStdString(translator._("{}:", translator._("Username"))));
         m_ui->txt_username->setPlaceholderText(translator._("Optional"));
         m_ui->lbl_password->setText(QString::fromStdString(translator._("{}:", translator._("Password"))));
+        m_ui->lbl_icon->setText(QString::fromStdString(translator._("{}:", translator._("Icon"))));
+        m_ui->icon_selector->setToolTip(translator._("Choose Icon"));
+        m_ui->lbl_note->setText(QString::fromStdString(translator._("{}:", translator._("Note"))));
+        m_ui->txt_note->setPlaceholderText(translator._("Optional"));
         toggle_password(m_ui->act_toggle_password->isChecked());
         validate();
     }

@@ -7,16 +7,16 @@
   </property>
   <layout class="QVBoxLayout" name="root_layout">
    <property name="leftMargin">
-    <number>32</number>
+    <number>16</number>
    </property>
    <property name="topMargin">
-    <number>32</number>
+    <number>16</number>
    </property>
    <property name="rightMargin">
-    <number>32</number>
+    <number>16</number>
    </property>
    <property name="bottomMargin">
-    <number>32</number>
+    <number>16</number>
    </property>
    <property name="spacing">
     <number>20</number>
@@ -108,8 +108,240 @@
         </layout>
        </item>
        <item>
+        <widget class="QFrame" name="line_actions">
+         <property name="frameShape">
+          <enum>QFrame::HLine</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Sunken</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="details">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Maximum"/>
+         </property>
+         <layout class="QHBoxLayout" name="details_layout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item alignment="Qt::AlignTop">
+           <widget class="oclero::qlementine::IconWidget" name="icon_details">
+            <property name="iconSize">
+             <size>
+              <width>48</width>
+              <height>48</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QStackedWidget" name="stk_details">
+            <widget class="QWidget" name="page_details_none">
+             <layout class="QVBoxLayout" name="details_none_layout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="oclero::qlementine::Label" name="lbl_details_none_title">
+                <property name="role">
+                 <enum>oclero::qlementine::TextRole::H5</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="oclero::qlementine::Label" name="lbl_details_none_description">
+                <property name="role">
+                 <enum>oclero::qlementine::TextRole::Caption</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="spacer_details_none">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="page_details">
+             <layout class="QVBoxLayout" name="details_info_layout">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="oclero::qlementine::Label" name="lbl_details_name">
+                <property name="role">
+                 <enum>oclero::qlementine::TextRole::H5</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QFormLayout" name="details_form_layout">
+                <property name="horizontalSpacing">
+                 <number>8</number>
+                </property>
+                <property name="verticalSpacing">
+                 <number>4</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="oclero::qlementine::Label" name="lbl_details_url_title">
+                  <property name="role">
+                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QLabel" name="lbl_details_url">
+                  <property name="textInteractionFlags">
+                   <set>Qt::TextSelectableByMouse</set>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="oclero::qlementine::Label" name="lbl_details_username_title">
+                  <property name="role">
+                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLabel" name="lbl_details_username">
+                  <property name="textInteractionFlags">
+                   <set>Qt::TextSelectableByMouse</set>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="oclero::qlementine::Label" name="lbl_details_created_title">
+                  <property name="role">
+                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLabel" name="lbl_details_created">
+                  <property name="textInteractionFlags">
+                   <set>Qt::TextSelectableByMouse</set>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="oclero::qlementine::Label" name="lbl_details_modified_title">
+                  <property name="role">
+                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QLabel" name="lbl_details_modified">
+                  <property name="textInteractionFlags">
+                   <set>Qt::TextSelectableByMouse</set>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0">
+                 <widget class="oclero::qlementine::Label" name="lbl_details_note_title">
+                  <property name="role">
+                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="1">
+                 <widget class="QLabel" name="lbl_details_note">
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                  <property name="textInteractionFlags">
+                   <set>Qt::TextSelectableByMouse</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="spacer_details">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>0</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignRight|Qt::AlignTop">
+           <widget class="oclero::qlementine::Label" name="lbl_count">
+            <property name="role">
+             <enum>oclero::qlementine::TextRole::Caption</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
         <widget class="QStackedWidget" name="stk_results">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Expanding"/>
+         </property>
          <widget class="QTableWidget" name="tbl_credentials">
+          <property name="autoFillBackground">
+           <bool>true</bool>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
           <property name="contextMenuPolicy">
            <enum>Qt::ActionsContextMenu</enum>
           </property>
@@ -155,6 +387,16 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>oclero::qlementine::IconWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">oclero/qlementine/widgets/IconWidget.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>oclero::qlementine::Label</class>
+   <extends>QLabel</extends>
+   <header location="global">oclero/qlementine/widgets/Label.hpp</header>
+  </customwidget>
   <customwidget>
    <class>parabolic::qt::controls::EmptyState</class>
    <extends>QWidget</extends>

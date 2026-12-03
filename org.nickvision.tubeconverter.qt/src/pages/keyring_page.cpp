@@ -2,9 +2,13 @@
 #include <QAction>
 #include <QApplication>
 #include <QCollator>
+#include <QDateTime>
 #include <QDialog>
 #include <QFont>
+#include <QHeaderView>
+#include <QIcon>
 #include <QLineEdit>
+#include <QLocale>
 #include <QMessageBox>
 #include <QObject>
 #include <QPalette>
@@ -15,12 +19,15 @@
 #include <QTableWidgetItem>
 #include <QToolButton>
 #include <QWidget>
+#include <Qt>
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <expected>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <string>
+#include <utility>
 #include <vector>
 #include "app.h"
 #include "application.h"
@@ -53,6 +60,8 @@ namespace parabolic::qt::pages
                                     QLineEdit::LeadingPosition);
         m_ui->empty_search->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
                 oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_Search)));
+        m_ui->tbl_credentials->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+        m_ui->tbl_credentials->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
         m_ui->tbl_credentials->addAction(m_add_credential);
         m_ui->tbl_credentials->addAction(m_edit_credential);
         m_ui->tbl_credentials->addAction(m_remove_credential);
@@ -107,8 +116,38 @@ namespace parabolic::qt::pages
 
     void KeyringPage::credential_selection_changed()
     {
-        m_edit_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
-        m_remove_credential->setEnabled(m_ui->tbl_credentials->currentRow() >= 0);
+        int row{ m_ui->tbl_credentials->currentRow() };
+        m_edit_credential->setEnabled(row >= 0);
+        m_remove_credential->setEnabled(row >= 0);
+        m_ui->stk_details->setCurrentIndex(row >= 0 ? 1 : 0);
+        m_ui->icon_details->setIcon(oclero::qlementine::appStyle()->makeThemedIcon(
+                row >= 0 && !m_credentials[static_cast<std::size_t>(row)].icon().empty()
+                        ? QString::fromStdString(m_credentials[static_cast<std::size_t>(row)].icon())
+                        : QString(oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Misc_Password))));
+        if (row < 0)
+        {
+            return;
+        }
+        const translation::Translator& translator{ application::State::instance().translator() };
+        const keyring::Credential& credential{ m_credentials[static_cast<std::size_t>(row)] };
+        m_ui->lbl_details_name->setText(QString::fromStdString(credential.name()));
+        for (const auto& [label, time] : { std::pair{ m_ui->lbl_details_created, &credential.created_on() },
+                                           std::pair{ m_ui->lbl_details_modified, &credential.modified_on() } })
+        {
+            label->setText(QLocale().toString(QDateTime::fromStdTimePoint(
+                                                      std::chrono::time_point_cast<std::chrono::milliseconds>(*time))
+                                                      .toLocalTime(),
+                                              QLocale::ShortFormat));
+        }
+        for (const auto& [label, value] : { std::pair{ m_ui->lbl_details_url, &credential.url() },
+                                            std::pair{ m_ui->lbl_details_username, &credential.username() },
+                                            std::pair{ m_ui->lbl_details_note, &credential.note() } })
+        {
+            label->setText(QString::fromStdString(value->empty() ? translator._("(None)") : *value));
+            QFont font{ label->font() };
+            font.setItalic(value->empty());
+            label->setFont(font);
+        }
     }
 
     void KeyringPage::edit_credential()
@@ -159,9 +198,15 @@ namespace parabolic::qt::pages
         m_ui->tbl_credentials->setRowCount(static_cast<int>(m_credentials.size()));
         for (std::size_t i{ 0 }; i < m_credentials.size(); i++)
         {
-            m_ui->tbl_credentials->setItem(static_cast<int>(i),
-                                           0,
-                                           new QTableWidgetItem(QString::fromStdString(m_credentials[i].name())));
+            m_ui->tbl_credentials
+                    ->setItem(static_cast<int>(i),
+                              0,
+                              new QTableWidgetItem(oclero::qlementine::appStyle()->makeThemedIcon(
+                                                           m_credentials[i].icon().empty()
+                                                                   ? QString(oclero::qlementine::icons::iconPath(
+                                                                             oclero::qlementine::icons::Icons16::Misc_Password))
+                                                                   : QString::fromStdString(m_credentials[i].icon())),
+                                                   QString::fromStdString(m_credentials[i].name())));
             for (int column{ 1 }; column < 3; column++)
             {
                 const std::string& value{ column == 1 ? m_credentials[i].url() : m_credentials[i].username() };
@@ -206,15 +251,16 @@ namespace parabolic::qt::pages
 
     void KeyringPage::search()
     {
+        const translation::Translator& translator{ application::State::instance().translator() };
         QString query{ m_ui->txt_search->text() };
-        bool has_results{ false };
+        std::size_t results{ 0 };
         for (std::size_t i{ 0 }; i < m_credentials.size(); i++)
         {
             bool matches{ QString::fromStdString(m_credentials[i].name()).contains(query, Qt::CaseInsensitive) ||
                           QString::fromStdString(m_credentials[i].url()).contains(query, Qt::CaseInsensitive) ||
                           QString::fromStdString(m_credentials[i].username()).contains(query, Qt::CaseInsensitive) };
             m_ui->tbl_credentials->setRowHidden(static_cast<int>(i), !matches);
-            has_results = has_results || matches;
+            results += matches ? 1 : 0;
         }
         int row{ m_ui->tbl_credentials->currentRow() };
         if (row >= 0 && m_ui->tbl_credentials->isRowHidden(row))
@@ -222,7 +268,18 @@ namespace parabolic::qt::pages
             m_ui->tbl_credentials->clearSelection();
             m_ui->tbl_credentials->setCurrentItem(nullptr);
         }
-        m_ui->stk_results->setCurrentIndex(has_results ? 0 : 1);
+        m_ui->stk_results->setCurrentIndex(results > 0 ? 0 : 1);
+        m_ui->details->setVisible(results > 0);
+        m_ui->lbl_count->setText(
+                QString::fromStdString(query.isEmpty() ? translator._n("{} credential",
+                                                                       "{} credentials",
+                                                                       static_cast<unsigned long>(m_credentials.size()),
+                                                                       m_credentials.size())
+                                                       : translator._n("{} of {} credential",
+                                                                       "{} of {} credentials",
+                                                                       static_cast<unsigned long>(m_credentials.size()),
+                                                                       results,
+                                                                       m_credentials.size())));
         credential_selection_changed();
     }
 
@@ -231,6 +288,13 @@ namespace parabolic::qt::pages
         const translation::Translator& translator{ application::State::instance().translator() };
         m_ui->txt_search->setPlaceholderText(translator._("Search..."));
         m_ui->empty_search->setTitle(translator._("No Credentials Found"));
+        m_ui->lbl_details_none_title->setText(translator._("No Credential Selected"));
+        m_ui->lbl_details_none_description->setText(translator._("Select a credential to view its details."));
+        m_ui->lbl_details_url_title->setText(QString::fromStdString(translator._("{}:", translator._("URL"))));
+        m_ui->lbl_details_username_title->setText(QString::fromStdString(translator._("{}:", translator._("Username"))));
+        m_ui->lbl_details_created_title->setText(translator._("Created On:"));
+        m_ui->lbl_details_modified_title->setText(translator._("Last Modified On:"));
+        m_ui->lbl_details_note_title->setText(QString::fromStdString(translator._("{}:", translator._("Note"))));
         m_ui->empty_state->setTitle(translator._("No Credentials"));
         m_ui->empty_state->setDescription(
                 translator._("Add, delete, and modify credentials for validating websites. These will show in the add download "
