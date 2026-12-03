@@ -144,7 +144,7 @@ namespace parabolic::application
         m_discovery = std::make_unique<discovery::Manager>();
         m_downloads = std::make_unique<download::Manager>();
         m_history = std::make_unique<history::Store>(m_product->name());
-        m_keyring = std::make_unique<keyring::Store>(m_product->id());
+        m_keyring = std::make_unique<keyring::Store>(m_product->id(), m_product->name());
 #ifdef _WIN32
 #ifdef _M_ARM64
         m_updater = std::make_unique<update::Updater>(m_product->repo_owner(),

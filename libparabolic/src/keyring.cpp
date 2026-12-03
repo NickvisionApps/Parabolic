@@ -1,17 +1,21 @@
 #include "keyring.h"
+#include <SQLiteCpp/SQLiteCpp.h>
+#include <chrono>
 #include <cstddef>
 #include <expected>
+#include <compare>
+#include <filesystem>
 #include <mutex>
 #include <nlohmann/json_fwd.hpp>
-#include <optional>
+#include <sago/platform_folders.h>
 #include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
-#include "environment.h"
 #ifdef _WIN32
 #include <wincred.h>
 #include <windows.h>
+#include "environment.h"
 #include "string_manip.h"
 #elifdef __APPLE__
 #include <CoreFoundation/CoreFoundation.h>
@@ -20,6 +24,8 @@
 #elifdef __linux__
 #include <libsecret/secret.h>
 #endif
+
+#define TABLE_NAME "metadata"
 
 #ifdef __APPLE__
 namespace
@@ -100,9 +106,88 @@ namespace parabolic::keyring
         m_password = password;
     }
 
-    Store::Store(std::string_view app_id)
-        : m_app_id{ app_id }
+    const std::string& Credential::icon() const
     {
+        return m_icon;
+    }
+
+    void Credential::set_icon(const std::string& icon)
+    {
+        m_icon = icon;
+    }
+
+    const std::string& Credential::note() const
+    {
+        return m_note;
+    }
+
+    void Credential::set_note(const std::string& note)
+    {
+        m_note = note;
+    }
+
+    const std::chrono::system_clock::time_point& Credential::created_on() const
+    {
+        return m_created_on;
+    }
+
+    void Credential::set_created_on(const std::chrono::system_clock::time_point& created_on)
+    {
+        m_created_on = created_on;
+    }
+
+    const std::chrono::system_clock::time_point& Credential::modified_on() const
+    {
+        return m_modified_on;
+    }
+
+    void Credential::set_modified_on(const std::chrono::system_clock::time_point& modified_on)
+    {
+        m_modified_on = modified_on;
+    }
+
+    std::strong_ordering Credential::operator<=>(const Credential& rhs) const
+    {
+        if (m_name != rhs.m_name)
+        {
+            return m_name <=> rhs.m_name;
+        }
+        if (m_created_on < rhs.m_created_on)
+        {
+            return std::strong_ordering::less;
+        }
+        if (m_created_on > rhs.m_created_on)
+        {
+            return std::strong_ordering::greater;
+        }
+        if (m_modified_on < rhs.m_modified_on)
+        {
+            return std::strong_ordering::less;
+        }
+        if (m_modified_on > rhs.m_modified_on)
+        {
+            return std::strong_ordering::greater;
+        }
+        return std::strong_ordering::equal;
+    }
+
+    bool Credential::operator==(const Credential& rhs) const
+    {
+        return m_name == rhs.m_name;
+    }
+
+    Store::Store(std::string_view app_id, std::string_view app_name)
+#ifdef _WIN32
+        : m_database{ std::filesystem::path(string_manip::wstr(sago::getConfigHome())) / app_name / "k.db",
+                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX },
+#else
+        : m_database{ std::filesystem::path(sago::getConfigHome()) / app_name / "k.db",
+                      SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX },
+#endif
+          m_app_id{ app_id }
+    {
+        m_database.exec("CREATE TABLE IF NOT EXISTS " TABLE_NAME
+                        " (name TEXT PRIMARY KEY, icon TEXT, note TEXT, created_on INTEGER, modified_on INTEGER)");
     }
 
     std::expected<void, std::string> Store::add(const Credential& credential)
@@ -134,7 +219,6 @@ namespace parabolic::keyring
         {
             return std::unexpected(environment::last_system_error());
         }
-        return {};
 #elifdef __APPLE__
         CFStringRef service_ref{ CFStringCreateWithCString(nullptr, m_app_id.c_str(), kCFStringEncodingUTF8) };
         CFStringRef name_ref{ CFStringCreateWithCString(nullptr, credential.name().c_str(), kCFStringEncodingUTF8) };
@@ -176,7 +260,6 @@ namespace parabolic::keyring
             }
             return std::unexpected(message);
         }
-        return {};
 #else
         GError* error{ nullptr };
         char* existing{ secret_password_lookup_sync(&KEYRING_SCHEMA,
@@ -219,8 +302,25 @@ namespace parabolic::keyring
             g_error_free(error);
             return std::unexpected(message);
         }
-        return {};
 #endif
+        try
+        {
+            SQLite::Statement query{ m_database,
+                                     "INSERT INTO " TABLE_NAME
+                                     "(name, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?)" };
+            query.bind(1, credential.name());
+            query.bind(2, credential.icon());
+            query.bind(3, credential.note());
+            query.bind(4, std::chrono::duration_cast<std::chrono::seconds>(credential.created_on().time_since_epoch()).count());
+            query.bind(5,
+                       std::chrono::duration_cast<std::chrono::seconds>(credential.modified_on().time_since_epoch()).count());
+            query.exec();
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return std::unexpected<std::string>(e.what());
+        }
+        return {};
     }
 
     std::expected<Credential, std::string> Store::get(const std::string& name) const
@@ -243,7 +343,6 @@ namespace parabolic::keyring
                                item->UserName ? string_manip::str(item->UserName) : std::string{},
                                string_manip::str(password) };
         CredFree(item);
-        return credential;
 #elifdef __APPLE__
         CFStringRef service_ref{ CFStringCreateWithCString(nullptr, m_app_id.c_str(), kCFStringEncodingUTF8) };
         CFStringRef name_ref{ CFStringCreateWithCString(nullptr, name.c_str(), kCFStringEncodingUTF8) };
@@ -289,7 +388,6 @@ namespace parabolic::keyring
                                                       static_cast<std::size_t>(CFDataGetLength(password_data)) }
                                        : std::string{} };
         CFRelease(result);
-        return credential;
 #else
         GHashTable* attributes{ g_hash_table_new(g_str_hash, g_str_equal) };
         g_hash_table_insert(attributes, const_cast<char*>("application"), const_cast<char*>(m_app_id.c_str()));
@@ -313,25 +411,44 @@ namespace parabolic::keyring
         {
             return std::unexpected<std::string>("The credential could not be found.");
         }
-        std::optional<Credential> credential;
-        if (items)
+        SecretItem* item{ static_cast<SecretItem*>(items->data) };
+        GHashTable* item_attributes{ secret_item_get_attributes(item) };
+        SecretValue* value{ secret_item_get_secret(item) };
+        const char* url{ static_cast<const char*>(g_hash_table_lookup(item_attributes, "url")) };
+        const char* username{ static_cast<const char*>(g_hash_table_lookup(item_attributes, "username")) };
+        const char* password{ value ? secret_value_get_text(value) : nullptr };
+        Credential credential{ name, url ? url : "", username ? username : "", password ? password : "" };
+        if (value)
         {
-            SecretItem* item{ static_cast<SecretItem*>(items->data) };
-            GHashTable* item_attributes{ secret_item_get_attributes(item) };
-            SecretValue* value{ secret_item_get_secret(item) };
-            const char* url{ static_cast<const char*>(g_hash_table_lookup(item_attributes, "url")) };
-            const char* username{ static_cast<const char*>(g_hash_table_lookup(item_attributes, "username")) };
-            const char* password{ value ? secret_value_get_text(value) : nullptr };
-            credential = Credential{ name, url ? url : "", username ? username : "", password ? password : "" };
-            if (value)
-            {
-                secret_value_unref(value);
-            }
-            g_hash_table_unref(item_attributes);
+            secret_value_unref(value);
         }
+        g_hash_table_unref(item_attributes);
         g_list_free_full(items, g_object_unref);
-        return *credential;
 #endif
+        try
+        {
+            SQLite::Statement query{ m_database,
+                                     "SELECT icon, note, created_on, modified_on FROM " TABLE_NAME " WHERE name = ?" };
+            query.bind(1, name);
+            if (query.executeStep())
+            {
+                credential.set_icon(query.getColumn(0).getString());
+                credential.set_note(query.getColumn(1).getString());
+                credential.set_created_on(
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(2).getInt64() } });
+                credential.set_modified_on(
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
+            }
+            else
+            {
+                return std::unexpected<std::string>("The credential could not be found.");
+            }
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return std::unexpected<std::string>(e.what());
+        }
+        return credential;
     }
 
     std::vector<Credential> Store::get_all() const
@@ -415,6 +532,27 @@ namespace parabolic::keyring
             g_list_free_full(items, g_object_unref);
         }
 #endif
+        for (Credential& credential : credentials)
+        {
+            try
+            {
+                SQLite::Statement query{ m_database,
+                                         "SELECT icon, note, created_on, modified_on FROM " TABLE_NAME " WHERE name = ?" };
+                query.bind(1, credential.name());
+                if (query.executeStep())
+                {
+                    credential.set_icon(query.getColumn(0).getString());
+                    credential.set_note(query.getColumn(1).getString());
+                    credential.set_created_on(
+                            std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(2).getInt64() } });
+                    credential.set_modified_on(
+                            std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
+                }
+            }
+            catch (const SQLite::Exception&)
+            {
+            }
+        }
         return credentials;
     }
 
@@ -430,7 +568,6 @@ namespace parabolic::keyring
         {
             return std::unexpected(environment::last_system_error());
         }
-        return {};
 #elifdef __APPLE__
         CFStringRef service_ref{ CFStringCreateWithCString(nullptr, m_app_id.c_str(), kCFStringEncodingUTF8) };
         CFStringRef name_ref{ CFStringCreateWithCString(nullptr, name.c_str(), kCFStringEncodingUTF8) };
@@ -454,7 +591,6 @@ namespace parabolic::keyring
             }
             return std::unexpected(message);
         }
-        return {};
 #else
         GError* error{ nullptr };
         bool removed{ secret_password_clear_sync(&KEYRING_SCHEMA,
@@ -475,8 +611,18 @@ namespace parabolic::keyring
         {
             return std::unexpected<std::string>("The credential could not be found.");
         }
-        return {};
 #endif
+        try
+        {
+            SQLite::Statement query{ m_database, "DELETE FROM " TABLE_NAME " WHERE name = ?" };
+            query.bind(1, name);
+            query.exec();
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return std::unexpected<std::string>(e.what());
+        }
+        return {};
     }
 
     std::expected<void, std::string> Store::update(const Credential& credential)
@@ -508,7 +654,6 @@ namespace parabolic::keyring
         {
             return std::unexpected(environment::last_system_error());
         }
-        return {};
 #elifdef __APPLE__
         CFStringRef service_ref{ CFStringCreateWithCString(nullptr, m_app_id.c_str(), kCFStringEncodingUTF8) };
         CFStringRef name_ref{ CFStringCreateWithCString(nullptr, credential.name().c_str(), kCFStringEncodingUTF8) };
@@ -549,7 +694,6 @@ namespace parabolic::keyring
             }
             return std::unexpected(message);
         }
-        return {};
 #else
         GError* error{ nullptr };
         char* existing{ secret_password_lookup_sync(&KEYRING_SCHEMA,
@@ -606,8 +750,23 @@ namespace parabolic::keyring
             g_error_free(error);
             return std::unexpected(message);
         }
-        return {};
 #endif
+        try
+        {
+            SQLite::Statement query{ m_database,
+                                     "UPDATE " TABLE_NAME " SET icon = ?, note = ?, modified_on = ? WHERE name = ?" };
+            query.bind(1, credential.icon());
+            query.bind(2, credential.note());
+            query.bind(3,
+                       std::chrono::duration_cast<std::chrono::seconds>(credential.modified_on().time_since_epoch()).count());
+            query.bind(4, credential.name());
+            query.exec();
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return std::unexpected<std::string>(e.what());
+        }
+        return {};
     }
 
     void from_json(const nlohmann::json& json, Credential& credential)

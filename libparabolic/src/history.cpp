@@ -18,7 +18,7 @@
 #include "string_manip.h"
 #endif
 
-#define TABLE_NAME "history_cpp"
+#define TABLE_NAME "history"
 
 namespace parabolic::history
 {
@@ -94,10 +94,10 @@ namespace parabolic::history
 
     Store::Store(std::string_view app_name)
 #ifdef _WIN32
-        : m_database{ std::filesystem::path(string_manip::wstr(sago::getConfigHome())) / app_name / "history.db",
+        : m_database{ std::filesystem::path(string_manip::wstr(sago::getConfigHome())) / app_name / "h.db",
                       SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX }
 #else
-        : m_database{ std::filesystem::path(sago::getConfigHome()) / app_name / "history.db",
+        : m_database{ std::filesystem::path(sago::getConfigHome()) / app_name / "h.db",
                       SQLite::OPEN_READWRITE + SQLite::OPEN_CREATE + SQLite::OPEN_FULLMUTEX }
 #endif
     {
@@ -169,24 +169,31 @@ namespace parabolic::history
     {
         std::vector<Record> result;
         std::vector<std::string> marked;
-        SQLite::Statement query{ m_database, "SELECT url, title, path, downloaded_on FROM " TABLE_NAME };
-        while (query.executeStep())
+        try
         {
-            Record record{ query.getColumn(0).getString() };
-            record.set_title(query.getColumn(1).getString());
-            record.set_path(query.getColumn(2).getString());
-            record.set_downloaded_on(
-                    std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
-            if (m_options.length() != Length::Forever &&
-                std::chrono::duration_cast<std::chrono::hours>(std::chrono::system_clock::now() - record.downloaded_on())
-                                        .count() /
-                                24 >
-                        static_cast<int>(m_options.length()))
+            SQLite::Statement query{ m_database, "SELECT url, title, path, downloaded_on FROM " TABLE_NAME };
+            while (query.executeStep())
             {
-                marked.push_back(record.url());
-                continue;
+                Record record{ query.getColumn(0).getString() };
+                record.set_title(query.getColumn(1).getString());
+                record.set_path(query.getColumn(2).getString());
+                record.set_downloaded_on(
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
+                if (m_options.length() != Length::Forever &&
+                    std::chrono::duration_cast<std::chrono::hours>(std::chrono::system_clock::now() - record.downloaded_on())
+                                            .count() /
+                                    24 >
+                            static_cast<int>(m_options.length()))
+                {
+                    marked.push_back(record.url());
+                    continue;
+                }
+                result.push_back(record);
             }
-            result.push_back(record);
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return {};
         }
         if (!marked.empty())
         {
