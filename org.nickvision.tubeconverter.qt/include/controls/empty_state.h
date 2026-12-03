@@ -40,7 +40,6 @@ namespace parabolic::qt::controls
         void childEvent(QChildEvent* event) override;
 
     private:
-        bool m_ready{ false };
         QVBoxLayout* m_layout{ nullptr };
         oclero::qlementine::IconWidget* m_icon{ nullptr };
         oclero::qlementine::Label* m_title{ nullptr };

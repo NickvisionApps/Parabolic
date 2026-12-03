@@ -8,6 +8,7 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <Qt>
+#include <oclero/qlementine/Common.hpp>
 #include <oclero/qlementine/widgets/IconWidget.hpp>
 #include <oclero/qlementine/widgets/Label.hpp>
 
@@ -33,7 +34,6 @@ namespace parabolic::qt::controls
         m_description->setAlignment(Qt::AlignCenter);
         m_description->setWordWrap(true);
         m_description->hide();
-        m_ready = true;
     }
 
     const QIcon& EmptyState::icon() const
@@ -82,14 +82,14 @@ namespace parabolic::qt::controls
     void EmptyState::childEvent(QChildEvent* event)
     {
         QWidget::childEvent(event);
-        if (!m_ready || !event->added() || !event->child()->isWidgetType())
+        if (!event->added() || !event->child()->isWidgetType())
         {
             return;
         }
         QPointer<QWidget> child{ static_cast<QWidget*>(event->child()) };
         QMetaObject::invokeMethod(
                 this,
-                [this, child]()
+                [this, child]
                 {
                     if (child && m_layout->indexOf(child) < 0)
                     {
