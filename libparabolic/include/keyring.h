@@ -3,6 +3,7 @@
 
 #include <SQLiteCpp/SQLiteCpp.h>
 #include <chrono>
+#include <compare>
 #include <expected>
 #include <mutex>
 #include <nlohmann/json.hpp>
@@ -30,13 +31,12 @@ namespace parabolic::keyring
         [[nodiscard]] const std::string& note() const;
         void set_note(const std::string& note);
         [[nodiscard]] const std::chrono::system_clock::time_point& created_on() const;
-        void set_created_on(const std::chrono::system_clock::time_point& created_on);
         [[nodiscard]] const std::chrono::system_clock::time_point& modified_on() const;
-        void set_modified_on(const std::chrono::system_clock::time_point& modified_on);
         std::strong_ordering operator<=>(const Credential& rhs) const;
         bool operator==(const Credential& rhs) const;
         friend void from_json(const nlohmann::json& json, Credential& credential);
         friend void to_json(nlohmann::json& json, const Credential& credential);
+        friend class Store;
 
     private:
         std::string m_name;
@@ -46,7 +46,7 @@ namespace parabolic::keyring
         std::string m_icon;
         std::string m_note;
         std::chrono::system_clock::time_point m_created_on{ std::chrono::system_clock::now() };
-        std::chrono::system_clock::time_point m_modified_on{ std::chrono::system_clock::now() };
+        std::chrono::system_clock::time_point m_modified_on{ m_created_on };
     };
 
     class Store

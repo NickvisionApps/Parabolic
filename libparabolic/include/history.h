@@ -3,6 +3,7 @@
 
 #include <SQLiteCpp/SQLiteCpp.h>
 #include <chrono>
+#include <compare>
 #include <cstdint>
 #include <expected>
 #include <nlohmann/json_fwd.hpp>

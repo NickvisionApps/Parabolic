@@ -1,9 +1,11 @@
 #include "keyring.h"
 #include <SQLiteCpp/SQLiteCpp.h>
+#include <algorithm>
 #include <chrono>
-#include <cstddef>
-#include <expected>
 #include <compare>
+#include <cstddef>
+#include <cstdint>
+#include <expected>
 #include <filesystem>
 #include <mutex>
 #include <nlohmann/json_fwd.hpp>
@@ -131,19 +133,9 @@ namespace parabolic::keyring
         return m_created_on;
     }
 
-    void Credential::set_created_on(const std::chrono::system_clock::time_point& created_on)
-    {
-        m_created_on = created_on;
-    }
-
     const std::chrono::system_clock::time_point& Credential::modified_on() const
     {
         return m_modified_on;
-    }
-
-    void Credential::set_modified_on(const std::chrono::system_clock::time_point& modified_on)
-    {
-        m_modified_on = modified_on;
     }
 
     std::strong_ordering Credential::operator<=>(const Credential& rhs) const
@@ -306,8 +298,8 @@ namespace parabolic::keyring
         try
         {
             SQLite::Statement query{ m_database,
-                                     "INSERT INTO " TABLE_NAME
-                                     "(name, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?)" };
+                                     "INSERT OR REPLACE INTO " TABLE_NAME
+                                     " (name, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?)" };
             query.bind(1, credential.name());
             query.bind(2, credential.icon());
             query.bind(3, credential.note());
@@ -434,14 +426,10 @@ namespace parabolic::keyring
             {
                 credential.set_icon(query.getColumn(0).getString());
                 credential.set_note(query.getColumn(1).getString());
-                credential.set_created_on(
-                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(2).getInt64() } });
-                credential.set_modified_on(
-                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
-            }
-            else
-            {
-                return std::unexpected<std::string>("The credential could not be found.");
+                credential.m_created_on =
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(2).getInt64() } };
+                credential.m_modified_on =
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } };
             }
         }
         catch (const SQLite::Exception& e)
@@ -532,26 +520,28 @@ namespace parabolic::keyring
             g_list_free_full(items, g_object_unref);
         }
 #endif
-        for (Credential& credential : credentials)
+        try
         {
-            try
+            SQLite::Statement query{ m_database, "SELECT name, icon, note, created_on, modified_on FROM " TABLE_NAME };
+            while (query.executeStep())
             {
-                SQLite::Statement query{ m_database,
-                                         "SELECT icon, note, created_on, modified_on FROM " TABLE_NAME " WHERE name = ?" };
-                query.bind(1, credential.name());
-                if (query.executeStep())
+                std::vector<Credential>::iterator credential{
+                    std::ranges::find(credentials, query.getColumn(0).getString(), &Credential::name)
+                };
+                if (credential == credentials.end())
                 {
-                    credential.set_icon(query.getColumn(0).getString());
-                    credential.set_note(query.getColumn(1).getString());
-                    credential.set_created_on(
-                            std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(2).getInt64() } });
-                    credential.set_modified_on(
-                            std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } });
+                    continue;
                 }
+                credential->set_icon(query.getColumn(1).getString());
+                credential->set_note(query.getColumn(2).getString());
+                credential->m_created_on =
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(3).getInt64() } };
+                credential->m_modified_on =
+                        std::chrono::system_clock::time_point{ std::chrono::seconds{ query.getColumn(4).getInt64() } };
             }
-            catch (const SQLite::Exception&)
-            {
-            }
+        }
+        catch (const SQLite::Exception&)
+        {
         }
         return credentials;
     }
@@ -562,6 +552,16 @@ namespace parabolic::keyring
         if (name.empty())
         {
             return std::unexpected<std::string>("The credential name cannot be empty.");
+        }
+        try
+        {
+            SQLite::Statement query{ m_database, "DELETE FROM " TABLE_NAME " WHERE name = ?" };
+            query.bind(1, name);
+            query.exec();
+        }
+        catch (const SQLite::Exception& e)
+        {
+            return std::unexpected<std::string>(e.what());
         }
 #ifdef _WIN32
         if (CredDeleteW(string_manip::wstr(m_app_id + "/" + name).c_str(), CRED_TYPE_GENERIC, 0) == FALSE)
@@ -612,16 +612,6 @@ namespace parabolic::keyring
             return std::unexpected<std::string>("The credential could not be found.");
         }
 #endif
-        try
-        {
-            SQLite::Statement query{ m_database, "DELETE FROM " TABLE_NAME " WHERE name = ?" };
-            query.bind(1, name);
-            query.exec();
-        }
-        catch (const SQLite::Exception& e)
-        {
-            return std::unexpected<std::string>(e.what());
-        }
         return {};
     }
 
@@ -758,7 +748,8 @@ namespace parabolic::keyring
             query.bind(1, credential.icon());
             query.bind(2, credential.note());
             query.bind(3,
-                       std::chrono::duration_cast<std::chrono::seconds>(credential.modified_on().time_since_epoch()).count());
+                       std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
+                               .count());
             query.bind(4, credential.name());
             query.exec();
         }
@@ -803,13 +794,39 @@ namespace parabolic::keyring
         {
             credential.set_password(json.at("Password").get<std::string>());
         }
+        if (json.contains("icon") && json["icon"].is_string())
+        {
+            credential.set_icon(json.at("icon").get<std::string>());
+        }
+        if (json.contains("note") && json["note"].is_string())
+        {
+            credential.set_note(json.at("note").get<std::string>());
+        }
+        if (json.contains("created_on") && json["created_on"].is_number_integer())
+        {
+            credential.m_created_on =
+                    std::chrono::system_clock::time_point{ std::chrono::seconds{ json.at("created_on").get<std::int64_t>() } };
+        }
+        if (json.contains("modified_on") && json["modified_on"].is_number_integer())
+        {
+            credential.m_modified_on =
+                    std::chrono::system_clock::time_point{ std::chrono::seconds{ json.at("modified_on").get<std::int64_t>() } };
+        }
     }
 
     void to_json(nlohmann::json& json, const Credential& credential)
     {
-        json = nlohmann::json{ { "name", credential.name() },
-                               { "url", credential.url() },
-                               { "username", credential.username() },
-                               { "password", credential.password() } };
+        json = nlohmann::json{
+            { "name", credential.name() },
+            { "url", credential.url() },
+            { "username", credential.username() },
+            { "password", credential.password() },
+            { "icon", credential.icon() },
+            { "note", credential.note() },
+            { "created_on",
+              std::chrono::duration_cast<std::chrono::seconds>(credential.created_on().time_since_epoch()).count() },
+            { "modified_on",
+              std::chrono::duration_cast<std::chrono::seconds>(credential.modified_on().time_since_epoch()).count() }
+        };
     }
 }
