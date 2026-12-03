@@ -15,11 +15,11 @@
 #include <algorithm>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
+#include <oclero/qlementine/widgets/IconSelector.hpp>
 #include <string>
 #include <vector>
 #include "app.h"
 #include "application.h"
-#include "controls/icon_selector.h"
 #include "helpers/translation_notifier.h"
 #include "keyring.h"
 #include "translation.h"
@@ -41,9 +41,9 @@ namespace parabolic::qt::controls
         m_ui->lbl_error->setPalette(error_palette);
         m_ui->txt_password->addAction(m_ui->act_toggle_password, QLineEdit::TrailingPosition);
         translate();
-        m_ui->icon_selector->setPath(credential.icon().empty() ? QString(oclero::qlementine::icons::iconPath(
-                                                                         oclero::qlementine::icons::Icons16::Misc_Password))
-                                                               : QString::fromStdString(credential.icon()));
+        m_ui->icon_selector->setIconPath(credential.icon().empty() ? QString(oclero::qlementine::icons::iconPath(
+                                                                             oclero::qlementine::icons::Icons16::Misc_Password))
+                                                                   : QString::fromStdString(credential.icon()));
         m_ui->txt_name->setText(QString::fromStdString(credential.name()));
         m_ui->txt_name->setReadOnly(!credential.name().empty());
         m_ui->txt_url->setText(QString::fromStdString(credential.url()));
@@ -75,7 +75,7 @@ namespace parabolic::qt::controls
                                         m_ui->txt_url->text().trimmed().toStdString(),
                                         m_ui->txt_username->text().trimmed().toStdString(),
                                         m_ui->txt_password->text().toStdString() };
-        credential.set_icon(m_ui->icon_selector->path().toStdString());
+        credential.set_icon(m_ui->icon_selector->iconPath().toStdString());
         credential.set_note(m_ui->txt_note->toPlainText().trimmed().toStdString());
         return credential;
     }
@@ -102,6 +102,7 @@ namespace parabolic::qt::controls
         m_ui->lbl_password->setText(QString::fromStdString(translator._("{}:", translator._("Password"))));
         m_ui->lbl_icon->setText(QString::fromStdString(translator._("{}:", translator._("Icon"))));
         m_ui->icon_selector->setToolTip(translator._("Choose Icon"));
+        m_ui->icon_selector->setSearchPlaceholderText(translator._("Search..."));
         m_ui->lbl_note->setText(QString::fromStdString(translator._("{}:", translator._("Note"))));
         m_ui->txt_note->setPlaceholderText(translator._("Optional"));
         toggle_password(m_ui->act_toggle_password->isChecked());
