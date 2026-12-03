@@ -26,6 +26,13 @@ constexpr auto closeAnimationDurationFactor = .9;
 
 constexpr auto defaultFramePadding = 16;
 
+namespace {
+bool isWindowOpacitySupported() {
+  // The Wayland platform plugin doesn't support window opacity.
+  return !QApplication::platformName().startsWith(QLatin1String("wayland"));
+}
+} // namespace
+
 // Sert de conteneur au contenu du Popover.
 class Popover::PopoverFrame : public QWidget {
 private:
@@ -119,18 +126,21 @@ Popover::Popover(QWidget* parent)
   popoverLayout->addWidget(_frame);
 
   // Opacity animation.
+  const auto animated = _animated && isWindowOpacitySupported();
   const auto opacityAnimDuration =
-    _animated ? style->styleHint(QStyle::SH_Widget_Animation_Duration) * openAnimationDurationFactor : 0;
+    animated ? style->styleHint(QStyle::SH_Widget_Animation_Duration) * openAnimationDurationFactor : 0;
   constexpr auto startOpacity = 0.;
   const auto startOpacityVar = QVariant::fromValue<double>(startOpacity);
   _opacityAnimation.setDuration(opacityAnimDuration);
   _opacityAnimation.setStartValue(startOpacityVar);
   _opacityAnimation.setEndValue(startOpacityVar);
-  setWindowOpacity(startOpacity);
-  QObject::connect(&_opacityAnimation, &QVariantAnimation::valueChanged, this, [this]() {
-    const auto currentOpacity = _opacityAnimation.currentValue().toDouble();
-    setWindowOpacity(currentOpacity);
-  });
+  if (isWindowOpacitySupported()) {
+    setWindowOpacity(startOpacity);
+    QObject::connect(&_opacityAnimation, &QVariantAnimation::valueChanged, this, [this]() {
+      const auto currentOpacity = _opacityAnimation.currentValue().toDouble();
+      setWindowOpacity(currentOpacity);
+    });
+  }
   QObject::connect(&_opacityAnimation, &QVariantAnimation::finished, this, [this]() {
     if (_opened) {
       Q_EMIT opened();
@@ -881,9 +891,10 @@ QRect Popover::getFallbackGeometry() const {
 void Popover::startAnimation() {
   const auto currentOpacity = _opacityAnimation.currentValue().toDouble();
   _opacityAnimation.stop();
-  const auto duration = _animated ? style()->styleHint(QStyle::SH_Widget_Animation_Duration)
-                                      * (_opened ? openAnimationDurationFactor : closeAnimationDurationFactor)
-                                  : 0;
+  const auto animated = _animated && isWindowOpacitySupported();
+  const auto duration = animated ? style()->styleHint(QStyle::SH_Widget_Animation_Duration)
+                                     * (_opened ? openAnimationDurationFactor : closeAnimationDurationFactor)
+                                 : 0;
   _opacityAnimation.setDuration(duration);
   _opacityAnimation.setStartValue(QVariant::fromValue<double>(currentOpacity));
   _opacityAnimation.setEndValue(QVariant::fromValue<double>(_opened ? 1. : 0.));

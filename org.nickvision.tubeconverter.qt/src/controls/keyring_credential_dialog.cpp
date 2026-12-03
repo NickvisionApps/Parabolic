@@ -14,6 +14,7 @@
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <oclero/qlementine/widgets/IconSelector.hpp>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <vector>
 #include "app.h"
