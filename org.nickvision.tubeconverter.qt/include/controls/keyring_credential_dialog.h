@@ -1,8 +1,8 @@
 #ifndef KEYRINGCREDENTIALDIALOG_H
 #define KEYRINGCREDENTIALDIALOG_H
 
-#include <QDialog>
 #include <QWidget>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <vector>
 #include "keyring.h"
@@ -14,7 +14,7 @@ namespace Ui
 
 namespace parabolic::qt::controls
 {
-    class KeyringCredentialDialog : public QDialog
+    class KeyringCredentialDialog : public oclero::qlementine::Sheet
     {
         Q_OBJECT
 

@@ -74,6 +74,7 @@ set(SOURCES
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/RankingControl.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/RoundedFocusFrame.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/SegmentedControl.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/Sheet.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/StatusBadgeWidget.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/Switch.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/widgets/TitleBar.cpp
@@ -158,6 +159,7 @@ set(HEADERS
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/RankingControl.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/RoundedFocusFrame.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/SegmentedControl.hpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/Sheet.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/StatusBadgeWidget.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/Switch.hpp
   ${CMAKE_CURRENT_SOURCE_DIR}/include/oclero/qlementine/widgets/TitleBar.hpp

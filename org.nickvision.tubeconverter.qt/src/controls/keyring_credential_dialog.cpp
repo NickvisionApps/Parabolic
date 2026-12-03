@@ -2,13 +2,11 @@
 #include <QAction>
 #include <QApplication>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QObject>
 #include <QPalette>
 #include <QPlainTextEdit>
-#include <QPushButton>
 #include <QShortcut>
 #include <QString>
 #include <QWidget>
@@ -31,11 +29,13 @@ namespace parabolic::qt::controls
     KeyringCredentialDialog::KeyringCredentialDialog(const keyring::Credential& credential,
                                                      const std::vector<std::string>& taken_names,
                                                      QWidget* parent)
-        : QDialog{ parent },
+        : oclero::qlementine::Sheet{ parent },
           m_taken_names{ taken_names },
           m_ui{ new Ui::KeyringCredentialDialog() }
     {
-        m_ui->setupUi(this);
+        QWidget* content{ new QWidget(this) };
+        m_ui->setupUi(content);
+        setContentWidget(content);
         QPalette error_palette{ m_ui->lbl_error->palette() };
         error_palette.setColor(QPalette::WindowText, oclero::qlementine::appStyle()->theme().statusColorError);
         m_ui->lbl_error->setPalette(error_palette);
@@ -58,9 +58,8 @@ namespace parabolic::qt::controls
         m_ui->txt_username->setText(QString::fromStdString(credential.username()));
         m_ui->txt_password->setText(QString::fromStdString(credential.password()));
         m_ui->txt_note->setPlainText(QString::fromStdString(credential.note()));
-        m_ui->buttons->button(QDialogButtonBox::Ok)
-                ->setEnabled(!credential.name().empty() && !std::ranges::contains(m_taken_names, credential.name()) &&
-                             !m_ui->txt_password->text().isEmpty());
+        setPrimaryButtonEnabled(!credential.name().empty() && !std::ranges::contains(m_taken_names, credential.name()) &&
+                                !m_ui->txt_password->text().isEmpty());
         connect(qobject_cast<App*>(QApplication::instance())->translation_notifier(),
                 &helpers::TranslationNotifier::translation_changed,
                 this,
@@ -101,7 +100,9 @@ namespace parabolic::qt::controls
     void KeyringCredentialDialog::translate()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
-        setWindowTitle(translator._("Credential"));
+        setTitle(translator._("Credential"));
+        setPrimaryButtonText(translator._("Save"));
+        setCloseButtonText(translator._("Cancel"));
         m_ui->lbl_name->setText(QString::fromStdString(translator._("{}:", translator._("Name"))));
         m_ui->lbl_url->setText(QString::fromStdString(translator._("{}:", translator._("URL"))));
         m_ui->txt_url->setPlaceholderText(translator._("Optional"));
@@ -148,7 +149,6 @@ namespace parabolic::qt::controls
         {
             adjustSize();
         }
-        m_ui->buttons->button(QDialogButtonBox::Ok)
-                ->setEnabled(!name.empty() && !is_taken && is_url_valid && !m_ui->txt_password->text().isEmpty());
+        setPrimaryButtonEnabled(!name.empty() && !is_taken && is_url_valid && !m_ui->txt_password->text().isEmpty());
     }
 }

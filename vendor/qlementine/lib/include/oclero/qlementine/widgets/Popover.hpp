@@ -173,9 +173,11 @@ protected:
   void mouseReleaseEvent(QMouseEvent* e) override;
   void hideEvent(QHideEvent* e) override;
   void showEvent(QShowEvent* e) override;
+  void changeEvent(QEvent* e) override;
 
 private:
   void adjustSizeToContent();
+  void updateThemeColors();
   QMargins dropShadowMargins() const;
   void updateDropShadowMargins();
   void updateDropShadowCache();
@@ -221,7 +223,8 @@ private:
   qreal _radius{ 8. };
   QColor _backgroundColor{};
   QColor _borderColor{};
+  bool _backgroundColorOverridden{ false };
+  bool _borderColorOverridden{ false };
   std::function<QPoint(const QSize&)> _manualPositioningCb;
-  static const bool _shouldDrawDropShadow;
 };
 } // namespace oclero::qlementine

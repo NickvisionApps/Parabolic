@@ -26,12 +26,6 @@ constexpr auto closeAnimationDurationFactor = .9;
 
 constexpr auto defaultFramePadding = 16;
 
-#ifdef __APPLE__
-const bool Popover::_shouldDrawDropShadow = false;
-#else
-const bool Popover::_shouldDrawDropShadow = true;
-#endif
-
 // Sert de conteneur au contenu du Popover.
 class Popover::PopoverFrame : public QWidget {
 private:
@@ -96,13 +90,8 @@ Popover::Popover(QWidget* parent)
   setWindowFlag(Qt::WindowType::Popup, true);
   setWindowFlag(Qt::WindowType::FramelessWindowHint, true);
 
-  if (_shouldDrawDropShadow) {
-    // We draw the drop shadow ourselves.
-    setWindowFlag(Qt::WindowType::NoDropShadowWindowHint, true);
-  } else {
-    // Let the system draw the drop shadow.
-    setWindowFlag(Qt::WindowType::NoDropShadowWindowHint, false);
-  }
+  // We draw the drop shadow ourselves.
+  setWindowFlag(Qt::WindowType::NoDropShadowWindowHint, true);
 
   setBackgroundRole(QPalette::NoRole);
   setAutoFillBackground(false);
@@ -110,9 +99,7 @@ Popover::Popover(QWidget* parent)
   setWindowModality(Qt::WindowModality::NonModal);
   setFocusPolicy(Qt::FocusPolicy::NoFocus);
 
-  const auto& palette = this->palette();
-  _backgroundColor = palette.color(QPalette::ColorGroup::Active, QPalette::ColorRole::Window);
-  _borderColor = palette.color(QPalette::ColorGroup::Active, QPalette::ColorRole::Button);
+  updateThemeColors();
 
   const auto* style = this->style();
 
@@ -455,6 +442,7 @@ const QColor& Popover::backgroundColor() const {
 }
 
 void Popover::setBackgroundColor(const QColor& color) {
+  _backgroundColorOverridden = true;
   if (color != _backgroundColor) {
     _backgroundColor = color;
     Q_EMIT backgroundColorChanged();
@@ -467,6 +455,7 @@ const QColor& Popover::borderColor() const {
 }
 
 void Popover::setBorderColor(const QColor& color) {
+  _borderColorOverridden = true;
   if (color != _borderColor) {
     _borderColor = color;
     Q_EMIT borderColorChanged();
@@ -502,6 +491,34 @@ void Popover::togglePopover() {
   }
 }
 
+void Popover::changeEvent(QEvent* e) {
+  if (e->type() == QEvent::PaletteChange || e->type() == QEvent::StyleChange) {
+    updateThemeColors();
+  }
+  QWidget::changeEvent(e);
+}
+
+void Popover::updateThemeColors() {
+  // Follow the theme, unless the colors have been set explicitly.
+  const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
+  if (!_backgroundColorOverridden) {
+    const auto& color = qlementineStyle ? qlementineStyle->menuBackgroundColor() : palette().color(QPalette::Window);
+    if (color != _backgroundColor) {
+      _backgroundColor = color;
+      Q_EMIT backgroundColorChanged();
+      update();
+    }
+  }
+  if (!_borderColorOverridden) {
+    const auto& color = qlementineStyle ? qlementineStyle->menuBorderColor() : palette().color(QPalette::Mid);
+    if (color != _borderColor) {
+      _borderColor = color;
+      Q_EMIT borderColorChanged();
+      update();
+    }
+  }
+}
+
 void Popover::adjustSizeToContent() {
   if (_content) {
     _content->ensurePolished();
@@ -519,7 +536,7 @@ void Popover::paintEvent(QPaintEvent*) {
   const auto shapePixmap = getFrameShape();
 
   // Drop shadow.
-  if (_shouldDrawDropShadow) {
+  {
     // Update cache if necessary.
     const auto frameSize = _frame->size();
     const auto frameX = _frame->x();
@@ -606,29 +623,20 @@ QMargins Popover::dropShadowMargins() const {
 }
 
 void Popover::updateDropShadowMargins() {
-  if (_shouldDrawDropShadow) {
-    const auto spaceForShadow = qlementine::blurRadiusNecessarySpace(_dropShadowRadius);
-    const auto margins = QMargins{
-      static_cast<int>(std::ceil(spaceForShadow - _dropShadowOffset.x())), // left
-      static_cast<int>(std::ceil(spaceForShadow - _dropShadowOffset.y())), // top
-      static_cast<int>(std::ceil(spaceForShadow + _dropShadowOffset.x())), // right
-      static_cast<int>(std::ceil(spaceForShadow + _dropShadowOffset.y())), // bottom
-    };
-    layout()->setContentsMargins(margins);
-  } else {
-    layout()->setContentsMargins(0, 0, 0, 0);
-  }
+  const auto spaceForShadow = qlementine::blurRadiusNecessarySpace(_dropShadowRadius);
+  const auto margins = QMargins{
+    static_cast<int>(std::ceil(spaceForShadow - _dropShadowOffset.x())), // left
+    static_cast<int>(std::ceil(spaceForShadow - _dropShadowOffset.y())), // top
+    static_cast<int>(std::ceil(spaceForShadow + _dropShadowOffset.x())), // right
+    static_cast<int>(std::ceil(spaceForShadow + _dropShadowOffset.y())), // bottom
+  };
+  layout()->setContentsMargins(margins);
 }
 
 void Popover::updateDropShadowCache() {
-  if (_shouldDrawDropShadow) {
-    const auto framePixmap = getFrameShape();
-    _dropShadowCache.frameSize = _frame->size();
-    _dropShadowCache.shadowPixmap = qlementine::getDropShadowPixmap(framePixmap, _dropShadowRadius, _dropShadowColor);
-  } else {
-    _dropShadowCache.frameSize = { 0, 0 };
-    _dropShadowCache.shadowPixmap = {};
-  }
+  const auto framePixmap = getFrameShape();
+  _dropShadowCache.frameSize = _frame->size();
+  _dropShadowCache.shadowPixmap = qlementine::getDropShadowPixmap(framePixmap, _dropShadowRadius, _dropShadowColor);
 }
 
 void Popover::updateFrameMask() {
