@@ -1,17 +1,17 @@
 #ifndef ICONSELECTOR_H
 #define ICONSELECTOR_H
 
-#include <QFrame>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QListWidgetItem>
+#include <QSize>
 #include <QString>
-#include <QToolButton>
 #include <QWidget>
+#include <oclero/qlementine/widgets/PopoverButton.hpp>
 
 namespace parabolic::qt::controls
 {
-    class IconSelector : public QToolButton
+    class IconSelector : public oclero::qlementine::PopoverButton
     {
         Q_OBJECT
         Q_PROPERTY(QString path READ path WRITE setPath NOTIFY pathChanged)
@@ -23,6 +23,7 @@ namespace parabolic::qt::controls
         IconSelector(IconSelector&&) = delete;
         [[nodiscard]] const QString& path() const;
         void setPath(const QString& path);
+        [[nodiscard]] QSize sizeHint() const override;
         IconSelector& operator=(const IconSelector&) = delete;
         IconSelector& operator=(IconSelector&&) = delete;
 
@@ -35,7 +36,6 @@ namespace parabolic::qt::controls
         Q_SLOT void select(QListWidgetItem* item);
         Q_SLOT void translate();
         QString m_path;
-        QFrame* m_popup{ nullptr };
         QLineEdit* m_search{ nullptr };
         QListWidget* m_icons{ nullptr };
     };

@@ -9,16 +9,18 @@
 #include <QListView>
 #include <QListWidget>
 #include <QListWidgetItem>
+#include <QMargins>
 #include <QObject>
-#include <QPoint>
+#include <QPushButton>
 #include <QSize>
 #include <QString>
-#include <QToolButton>
 #include <QVBoxLayout>
 #include <QWidget>
 #include <Qt>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
+#include <oclero/qlementine/widgets/Popover.hpp>
+#include <oclero/qlementine/widgets/PopoverButton.hpp>
 #include "app.h"
 #include "application.h"
 #include "helpers/translation_notifier.h"
@@ -27,18 +29,19 @@
 namespace parabolic::qt::controls
 {
     IconSelector::IconSelector(QWidget* parent)
-        : QToolButton{ parent },
-          m_popup{ new QFrame(this, Qt::Popup) },
-          m_search{ new QLineEdit(m_popup) },
-          m_icons{ new QListWidget(m_popup) }
+        : oclero::qlementine::PopoverButton{ parent },
+          m_search{ new QLineEdit(this) },
+          m_icons{ new QListWidget(this) }
     {
-        QVBoxLayout* layout{ new QVBoxLayout(m_popup) };
+        QWidget* content{ new QWidget(this) };
+        QVBoxLayout* layout{ new QVBoxLayout(content) };
+        layout->setContentsMargins(0, 0, 0, 0);
         layout->setSpacing(8);
         layout->addWidget(m_search);
         layout->addWidget(m_icons);
-        m_popup->setAutoFillBackground(true);
-        m_popup->setFrameShape(QFrame::StyledPanel);
-        m_popup->setMinimumSize(360, 320);
+        content->setFixedSize(360, 320);
+        setPopoverContentWidget(content);
+        popover()->setPadding(QMargins(8, 8, 8, 8));
         m_search->setClearButtonEnabled(true);
         m_search->addAction(oclero::qlementine::appStyle()->makeThemedIcon(
                                     oclero::qlementine::icons::iconPath(oclero::qlementine::icons::Icons16::Navigation_Search)),
@@ -55,7 +58,7 @@ namespace parabolic::qt::controls
                 &helpers::TranslationNotifier::translation_changed,
                 this,
                 &IconSelector::translate);
-        connect(this, &QToolButton::clicked, this, &IconSelector::popup);
+        connect(this, &QPushButton::clicked, this, &IconSelector::popup);
         connect(m_search, &QLineEdit::textChanged, this, &IconSelector::search);
         connect(m_icons, &QListWidget::itemClicked, this, &IconSelector::select);
         connect(m_icons, &QListWidget::itemActivated, this, &IconSelector::select);
@@ -75,6 +78,13 @@ namespace parabolic::qt::controls
         m_path = path;
         setIcon(oclero::qlementine::appStyle()->makeThemedIcon(m_path));
         pathChanged(m_path);
+    }
+
+    QSize IconSelector::sizeHint() const
+    {
+        QSize size{ oclero::qlementine::PopoverButton::sizeHint() };
+        size.rwidth() += iconSize().width() + oclero::qlementine::appStyle()->theme().spacing;
+        return size;
     }
 
     void IconSelector::popup()
@@ -99,8 +109,6 @@ namespace parabolic::qt::controls
             }
         }
         m_search->clear();
-        m_popup->move(mapToGlobal(QPoint(0, height())));
-        m_popup->show();
         m_icons->setCurrentRow(-1);
         for (int i{ 0 }; i < m_icons->count(); i++)
         {
@@ -125,7 +133,7 @@ namespace parabolic::qt::controls
     void IconSelector::select(QListWidgetItem* item)
     {
         setPath(item->data(Qt::UserRole).toString());
-        m_popup->hide();
+        popover()->closePopover();
     }
 
     void IconSelector::translate()
