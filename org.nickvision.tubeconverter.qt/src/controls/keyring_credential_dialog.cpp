@@ -46,6 +46,14 @@ namespace parabolic::qt::controls
                                                                    : QString::fromStdString(credential.icon()));
         m_ui->txt_name->setText(QString::fromStdString(credential.name()));
         m_ui->txt_name->setReadOnly(!credential.name().empty());
+        if (credential.name().empty())
+        {
+            m_ui->txt_name->setFocus();
+        }
+        else
+        {
+            m_ui->txt_url->setFocus();
+        }
         m_ui->txt_url->setText(QString::fromStdString(credential.url()));
         m_ui->txt_username->setText(QString::fromStdString(credential.username()));
         m_ui->txt_password->setText(QString::fromStdString(credential.password()));

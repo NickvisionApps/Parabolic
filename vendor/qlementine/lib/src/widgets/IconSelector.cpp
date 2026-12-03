@@ -23,12 +23,12 @@ constexpr auto gridIconExtent = 16;
 constexpr auto gridCellExtent = 32;
 constexpr auto iconPathRole = Qt::UserRole;
 
-QIcon makeIcon(const QWidget* widget, const QString& path) {
+QIcon makeIcon(const QWidget* widget, const QString& path, const QSize& size) {
   if (path.isEmpty()) {
     return {};
   }
   if (const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(widget->style())) {
-    return qlementineStyle->makeThemedIcon(path);
+    return qlementineStyle->makeThemedIcon(path, size);
   }
   return QIcon(path);
 }
@@ -79,7 +79,8 @@ IconSelector::IconSelector(QWidget* parent)
         auto name = directory.relativeFilePath(path);
         name.chop(4);
         name.replace(QLatin1Char('-'), QLatin1Char(' '));
-        auto* item = new QListWidgetItem(makeIcon(this, path), QString(), _listWidget);
+        auto* item =
+          new QListWidgetItem(makeIcon(this, path, QSize(gridIconExtent, gridIconExtent)), QString(), _listWidget);
         item->setToolTip(name);
         item->setData(iconPathRole, path);
       }
@@ -122,7 +123,7 @@ const QString& IconSelector::iconPath() const {
 void IconSelector::setIconPath(const QString& iconPath) {
   if (iconPath != _iconPath) {
     _iconPath = iconPath;
-    setIcon(makeIcon(this, _iconPath));
+    setIcon(makeIcon(this, _iconPath, iconSize()));
     Q_EMIT iconPathChanged(_iconPath);
   }
 }

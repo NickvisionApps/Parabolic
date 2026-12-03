@@ -24,7 +24,7 @@ public:
   explicit IconSelector(QWidget* parent = nullptr);
   ~IconSelector() override = default;
 
-  /// Resource path of the selected icon. Empty means no icon is selected.
+  /// Resource path of the selected icon, rendered at iconSize(). Empty means no icon is selected.
   const QString& iconPath() const;
   Q_SLOT void setIconPath(const QString& iconPath);
 
