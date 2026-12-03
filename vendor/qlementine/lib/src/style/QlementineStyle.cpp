@@ -6555,6 +6555,7 @@ QColor const& QlementineStyle::tableLineColor() const {
 QColor const& QlementineStyle::colorForTextRole(TextRole role, MouseState const mouse) const {
   switch (role) {
     case TextRole::Caption:
+    case TextRole::Subtitle:
       return mouse == MouseState::Disabled ? _impl->theme.secondaryAlternativeColorDisabled
                                            : _impl->theme.secondaryAlternativeColor;
     case TextRole::H1:

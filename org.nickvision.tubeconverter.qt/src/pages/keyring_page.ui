@@ -23,7 +23,7 @@
    </property>
    <item>
     <widget class="QStackedWidget" name="stk_content">
-     <widget class="parabolic::qt::controls::EmptyState" name="empty_state">
+     <widget class="oclero::qlementine::EmptyState" name="empty_state">
       <property name="iconSize">
        <size>
         <width>48</width>
@@ -231,7 +231,7 @@
                 <item row="0" column="0">
                  <widget class="oclero::qlementine::Label" name="lbl_details_url_title">
                   <property name="role">
-                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                   <enum>oclero::qlementine::TextRole::Subtitle</enum>
                   </property>
                  </widget>
                 </item>
@@ -245,7 +245,7 @@
                 <item row="1" column="0">
                  <widget class="oclero::qlementine::Label" name="lbl_details_username_title">
                   <property name="role">
-                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                   <enum>oclero::qlementine::TextRole::Subtitle</enum>
                   </property>
                  </widget>
                 </item>
@@ -259,7 +259,7 @@
                 <item row="2" column="0">
                  <widget class="oclero::qlementine::Label" name="lbl_details_created_title">
                   <property name="role">
-                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                   <enum>oclero::qlementine::TextRole::Subtitle</enum>
                   </property>
                  </widget>
                 </item>
@@ -273,7 +273,7 @@
                 <item row="3" column="0">
                  <widget class="oclero::qlementine::Label" name="lbl_details_modified_title">
                   <property name="role">
-                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                   <enum>oclero::qlementine::TextRole::Subtitle</enum>
                   </property>
                  </widget>
                 </item>
@@ -287,7 +287,7 @@
                 <item row="4" column="0">
                  <widget class="oclero::qlementine::Label" name="lbl_details_note_title">
                   <property name="role">
-                   <enum>oclero::qlementine::TextRole::Caption</enum>
+                   <enum>oclero::qlementine::TextRole::Subtitle</enum>
                   </property>
                  </widget>
                 </item>
@@ -370,7 +370,7 @@
            <bool>false</bool>
           </attribute>
          </widget>
-         <widget class="parabolic::qt::controls::EmptyState" name="empty_search">
+         <widget class="oclero::qlementine::EmptyState" name="empty_search">
           <property name="iconSize">
            <size>
             <width>48</width>
@@ -398,9 +398,9 @@
    <header location="global">oclero/qlementine/widgets/Label.hpp</header>
   </customwidget>
   <customwidget>
-   <class>parabolic::qt::controls::EmptyState</class>
+   <class>oclero::qlementine::EmptyState</class>
    <extends>QWidget</extends>
-   <header location="global">controls/empty_state.h</header>
+   <header location="global">oclero/qlementine/widgets/EmptyState.hpp</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

@@ -26,12 +26,12 @@
 #include <expected>
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
+#include <oclero/qlementine/widgets/EmptyState.hpp>
 #include <string>
 #include <utility>
 #include <vector>
 #include "app.h"
 #include "application.h"
-#include "controls/empty_state.h"
 #include "controls/keyring_credential_dialog.h"
 #include "helpers/translation_notifier.h"
 #include "keyring.h"

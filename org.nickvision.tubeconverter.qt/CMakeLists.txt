@@ -2,7 +2,6 @@ qt_standard_project_setup()
 
 qt_add_executable("${PROJECT_NAME}.qt" WIN32 MACOSX_BUNDLE
     "include/app.h"
-    "include/controls/empty_state.h"
     "include/controls/keyring_credential_dialog.h"
     "include/controls/postprocessing_argument_dialog.h"
     "include/helpers/translation_notifier.h"
@@ -14,7 +13,6 @@ qt_add_executable("${PROJECT_NAME}.qt" WIN32 MACOSX_BUNDLE
     "include/views/settings_dialog.h"
     "include/views/splash_screen.h"
     "src/app.cpp"
-    "src/controls/empty_state.cpp"
     "src/controls/keyring_credential_dialog.cpp"
     "src/controls/keyring_credential_dialog.ui"
     "src/controls/postprocessing_argument_dialog.cpp"
