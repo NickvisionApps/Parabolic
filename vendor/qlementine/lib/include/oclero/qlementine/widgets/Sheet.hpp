@@ -135,6 +135,7 @@ protected:
 private:
   QMargins shadowMargins() const;
   void updateButtons();
+  void showOverlay();
 
   QVBoxLayout* _layout{ nullptr };
   QVBoxLayout* _bodyLayout{ nullptr };
@@ -145,6 +146,8 @@ private:
   QPushButton* _secondaryButton{ nullptr };
   QPushButton* _closeButton{ nullptr };
   QPointer<QWidget> _overlay;
+  QPointer<QWidget> _overlayTarget;
+  bool _overlayPending{ false };
   QVariantAnimation* _opacityAnimation{ nullptr };
   QPixmap _shadowPixmap;
   bool _primaryButtonClosesSheet{ true };

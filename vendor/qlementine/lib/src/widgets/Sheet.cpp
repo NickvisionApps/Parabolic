@@ -283,7 +283,23 @@ void Sheet::showEvent(QShowEvent* evt) {
   if (openSheet && openSheet != this) {
     window = openSheet;
   }
-  if (_overlayEnabled && window && !_overlay) {
+  // The overlay is shown after the first paint, so that building it doesn't delay the Sheet.
+  _overlayTarget = window;
+  _overlayPending = _overlayEnabled && window && !_overlay;
+
+  if (_opacityAnimation->duration() > 0) {
+    if (isWindowOpacitySupported()) {
+      setWindowOpacity(0.);
+    }
+    _opacityAnimation->start();
+  }
+
+  QDialog::showEvent(evt);
+}
+
+void Sheet::showOverlay() {
+  auto* window = _overlayTarget.data();
+  if (window && isVisible() && !_overlay) {
     const auto snapshot = window->grab();
     const auto blurredSnapshot = getBlurredPixmap(
       snapshot.scaled(snapshot.size() / backdropScaleFactor, Qt::IgnoreAspectRatio, Qt::SmoothTransformation),
@@ -306,25 +322,17 @@ void Sheet::showEvent(QShowEvent* evt) {
     }
     window->installEventFilter(this);
     auto* overlay = new SheetOverlay(backdrop, window);
+    const auto animating = _opacityAnimation->state() == QAbstractAnimation::Running;
+    overlay->setOpacity(animating ? _opacityAnimation->currentValue().toDouble() : 1.);
     overlay->setGeometry(window->rect());
     overlay->show();
     overlay->raise();
     _overlay = overlay;
   }
-
-  if (_opacityAnimation->duration() > 0) {
-    if (isWindowOpacitySupported()) {
-      setWindowOpacity(0.);
-    }
-    _opacityAnimation->start();
-  } else if (_overlay) {
-    static_cast<SheetOverlay*>(_overlay.data())->setOpacity(1.);
-  }
-
-  QDialog::showEvent(evt);
 }
 
 void Sheet::hideEvent(QHideEvent* evt) {
+  _overlayPending = false;
   _opacityAnimation->stop();
   if (_overlay) {
     _overlay->parentWidget()->removeEventFilter(this);
@@ -388,6 +396,11 @@ void Sheet::paintEvent(QPaintEvent*) {
   p.setBrush(Qt::NoBrush);
   p.drawRoundedRect(frameRect.marginsRemoved({ halfBorderWidth, halfBorderWidth, halfBorderWidth, halfBorderWidth }),
     frameRadius - halfBorderWidth, frameRadius - halfBorderWidth);
+
+  if (_overlayPending) {
+    _overlayPending = false;
+    QMetaObject::invokeMethod(this, &Sheet::showOverlay, Qt::QueuedConnection);
+  }
 }
 
 void Sheet::resizeEvent(QResizeEvent* evt) {
