@@ -48,10 +48,18 @@ int LoadingRing::minimum() const {
 
 void LoadingRing::setMinimum(int minimum) {
   if (minimum != _minimum) {
+    const auto previousMaximum = _maximum;
+    const auto previousValue = _value;
     _minimum = minimum;
     _maximum = std::max(_maximum, _minimum);
     _value = std::clamp(_value, _minimum, _maximum);
     Q_EMIT minimumChanged();
+    if (_maximum != previousMaximum) {
+      Q_EMIT maximumChanged();
+    }
+    if (_value != previousValue) {
+      Q_EMIT valueChanged();
+    }
     update();
   }
 }
@@ -62,10 +70,18 @@ int LoadingRing::maximum() const {
 
 void LoadingRing::setMaximum(int maximum) {
   if (maximum != _maximum) {
+    const auto previousMinimum = _minimum;
+    const auto previousValue = _value;
     _maximum = maximum;
     _minimum = std::min(_minimum, _maximum);
     _value = std::clamp(_value, _minimum, _maximum);
     Q_EMIT maximumChanged();
+    if (_minimum != previousMinimum) {
+      Q_EMIT minimumChanged();
+    }
+    if (_value != previousValue) {
+      Q_EMIT valueChanged();
+    }
     update();
   }
 }
@@ -121,7 +137,8 @@ void LoadingRing::paintEvent(QPaintEvent*) {
     const auto startAngle = 90. - progress * 720.;
     painter.drawArc(ringRect, static_cast<int>(startAngle * 16.), static_cast<int>(-sweepAngle * 16.));
   } else if (_maximum > _minimum && _value > _minimum) {
-    const auto ratio = static_cast<qreal>(_value - _minimum) / static_cast<qreal>(_maximum - _minimum);
+    const auto ratio = (static_cast<qreal>(_value) - static_cast<qreal>(_minimum))
+                       / (static_cast<qreal>(_maximum) - static_cast<qreal>(_minimum));
     painter.drawArc(ringRect, 90 * 16, static_cast<int>(-360. * 16. * ratio));
   }
 }

@@ -94,7 +94,7 @@ void EmptyState::childEvent(QChildEvent* evt) {
   QMetaObject::invokeMethod(
     this,
     [this, child]() {
-      if (child && _layout->indexOf(child) < 0) {
+      if (child && child->parentWidget() == this && _layout->indexOf(child) < 0) {
         _layout->insertWidget(_layout->count() - 1, child, 0, Qt::AlignHCenter);
       }
     },

@@ -1571,7 +1571,7 @@ QPixmap makeClearButtonPixmap(QSize const& size, QColor const& fgColor) {
 
 QPixmap makeCloseButtonPixmap(QSize const& size, QColor const& fgColor) {
   const auto w = size.width();
-  const auto h = size.width();
+  const auto h = size.height();
   constexpr auto intendedSize = 16.;
 
   const auto p1 = QPointF{ (3.5 / intendedSize) * w, (3.5 / intendedSize) * h };

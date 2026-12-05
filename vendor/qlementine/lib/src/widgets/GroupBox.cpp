@@ -10,6 +10,8 @@
 #include <QStyle>
 #include <QStyleOptionGroupBox>
 
+#include <algorithm>
+
 namespace oclero::qlementine {
 GroupBox::GroupBox(QWidget* parent)
   : GroupBox(QString{}, parent) {}
@@ -79,8 +81,13 @@ void GroupBox::updateContentsMargins() {
 void GroupBox::updateDescriptionGeometry() {
   QStyleOptionGroupBox option;
   initStyleOption(&option);
+  // Below the title and the checkbox, with the full width that QlementineStyle uses to reserve its height.
   const auto labelRect = style()->subControlRect(QStyle::CC_GroupBox, &option, QStyle::SC_GroupBoxLabel, this);
-  const auto width = labelRect.width();
-  _descriptionLabel->setGeometry(labelRect.x(), labelRect.y() + labelRect.height(), width, descriptionHeight(width));
+  const auto checkBoxRect = option.subControls.testFlag(QStyle::SC_GroupBoxCheckBox)
+                              ? style()->subControlRect(QStyle::CC_GroupBox, &option, QStyle::SC_GroupBoxCheckBox, this)
+                              : QRect();
+  const auto titleHeight = std::max(labelRect.height(), checkBoxRect.height());
+  const auto width = option.rect.width();
+  _descriptionLabel->setGeometry(option.rect.x(), option.rect.y() + titleHeight, width, descriptionHeight(width));
 }
 } // namespace oclero::qlementine
