@@ -20,6 +20,7 @@
 #include <QVariantAnimation>
 
 #include <cmath>
+#include <functional>
 
 namespace oclero::qlementine {
 namespace {
@@ -60,6 +61,27 @@ QPixmap makeBackdrop(QWidget* window, const QColor& dimColor) {
   backdropPainter.end();
   return backdrop;
 }
+
+// Draws above the children of the Sheet, with the given function.
+class SheetFrameOverlay : public QWidget {
+public:
+  SheetFrameOverlay(QWidget* parent, std::function<void(QPainter&)> paint)
+    : QWidget(parent)
+    , _paint(std::move(paint)) {
+    setAttribute(Qt::WA_TransparentForMouseEvents, true);
+    setAttribute(Qt::WA_NoSystemBackground, true);
+  }
+
+protected:
+  void paintEvent(QPaintEvent*) override {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    _paint(p);
+  }
+
+private:
+  std::function<void(QPainter&)> _paint;
+};
 
 class SheetOverlay : public QWidget {
 public:
@@ -108,12 +130,12 @@ Sheet::Sheet(QWidget* parent)
 
   _bodyLayout = new QVBoxLayout();
   _bodyLayout->setSpacing(contentSpacing);
-  _bodyLayout->setContentsMargins(contentPadding, contentPadding, contentPadding, contentPadding);
   _layout->addLayout(_bodyLayout, 1);
 
   _titleLabel = new Label(QString(), TextRole::H4, this);
   _titleLabel->hide();
   _bodyLayout->addWidget(_titleLabel);
+  updateBodyMargins();
 
   _buttonBox = new QDialogButtonBox(this);
   _buttonBox->setContentsMargins(contentPadding, footerVerticalPadding, contentPadding, footerVerticalPadding);
@@ -157,6 +179,25 @@ Sheet::Sheet(QWidget* parent)
     Q_EMIT closeButtonClicked();
     reject();
   });
+
+  // When the content fills the Sheet, it would cover the rounded corners and the border of the frame: erase the
+  // content outside of the rounded frame, then draw the frame again there.
+  _frameOverlay = new SheetFrameOverlay(this, [this](QPainter& p) {
+    const auto frameRect = QRectF(rect().marginsRemoved(shadowMargins()));
+    const auto radius = frameRadius();
+    QPainterPath innerPath;
+    innerPath.addRoundedRect(frameRect.marginsRemoved({ frameBorderWidth, frameBorderWidth, frameBorderWidth,
+                               frameBorderWidth }),
+      radius - frameBorderWidth, radius - frameBorderWidth);
+    QPainterPath ringPath;
+    ringPath.addRect(frameRect);
+    p.setClipPath(ringPath.subtracted(innerPath));
+    p.setCompositionMode(QPainter::CompositionMode_Source);
+    p.fillRect(rect(), Qt::transparent);
+    p.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    paintFrame(p);
+  });
+  _frameOverlay->setVisible(!_contentMarginsEnabled);
 }
 
 Sheet::~Sheet() {
@@ -207,6 +248,7 @@ void Sheet::setContentWidget(QWidget* widget) {
     if (_contentWidget) {
       _contentWidget->setParent(this);
       _bodyLayout->addWidget(_contentWidget, 1);
+      _frameOverlay->raise();
     }
     Q_EMIT contentWidgetChanged();
   }
@@ -318,6 +360,20 @@ void Sheet::setOverlayEnabled(bool enabled) {
   }
 }
 
+bool Sheet::contentMarginsEnabled() const {
+  return _contentMarginsEnabled;
+}
+
+void Sheet::setContentMarginsEnabled(bool enabled) {
+  if (enabled != _contentMarginsEnabled) {
+    _contentMarginsEnabled = enabled;
+    updateBodyMargins();
+    _frameOverlay->setVisible(!_contentMarginsEnabled);
+    _frameOverlay->raise();
+    Q_EMIT contentMarginsEnabledChanged();
+  }
+}
+
 void Sheet::showEvent(QShowEvent* evt) {
   // QDialogButtonBox makes its first accept button the default one when shown.
   updateButtons();
@@ -384,16 +440,30 @@ void Sheet::hideEvent(QHideEvent* evt) {
 }
 
 void Sheet::paintEvent(QPaintEvent*) {
+  QPainter p(this);
+  p.setRenderHint(QPainter::Antialiasing, true);
+  paintFrame(p);
+
+  if (_overlayPending) {
+    _overlayPending = false;
+    QMetaObject::invokeMethod(this, &Sheet::showOverlay, Qt::QueuedConnection);
+  }
+}
+
+qreal Sheet::frameRadius() const {
   const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
-  const auto frameRadius = qlementineStyle ? qlementineStyle->theme().borderRadius * 2. : defaultFrameRadius;
+  return qlementineStyle ? qlementineStyle->theme().borderRadius * 2. : defaultFrameRadius;
+}
+
+void Sheet::paintFrame(QPainter& p) {
+  const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
+  const auto radius = frameRadius();
   const auto& backgroundColor =
     qlementineStyle ? qlementineStyle->menuBackgroundColor() : palette().color(QPalette::Base);
   const auto& footerColor =
     qlementineStyle ? qlementineStyle->theme().backgroundColorMain2 : palette().color(QPalette::Window);
   const auto& borderColor = qlementineStyle ? qlementineStyle->menuBorderColor() : palette().color(QPalette::Mid);
   const auto frameRect = QRectF(rect().marginsRemoved(shadowMargins()));
-  QPainter p(this);
-  p.setRenderHint(QPainter::Antialiasing, true);
 
   // Drop shadow, drawn instead of the system one, which has a hard edge on translucent windows.
   if (_shadowPixmap.isNull()) {
@@ -406,7 +476,7 @@ void Sheet::paintEvent(QPaintEvent*) {
       framePainter.setRenderHint(QPainter::Antialiasing, true);
       framePainter.setPen(Qt::NoPen);
       framePainter.setBrush(Qt::black);
-      framePainter.drawRoundedRect(QRectF(QPointF(0., 0.), frameRect.size()), frameRadius, frameRadius);
+      framePainter.drawRoundedRect(QRectF(QPointF(0., 0.), frameRect.size()), radius, radius);
     }
     _shadowPixmap = getDropShadowPixmap(framePixmap, dropShadowRadius, QColor(0, 0, 0, dropShadowAlpha));
   }
@@ -415,7 +485,7 @@ void Sheet::paintEvent(QPaintEvent*) {
 
   // Background.
   QPainterPath framePath;
-  framePath.addRoundedRect(frameRect, frameRadius, frameRadius);
+  framePath.addRoundedRect(frameRect, radius, radius);
   p.setPen(Qt::NoPen);
   p.setBrush(backgroundColor);
   p.drawPath(framePath);
@@ -424,7 +494,7 @@ void Sheet::paintEvent(QPaintEvent*) {
   if (_buttonBox->isVisible()) {
     const auto footerTop = static_cast<qreal>(_buttonBox->geometry().top());
     p.save();
-    p.setClipPath(framePath);
+    p.setClipPath(framePath, Qt::IntersectClip);
     p.fillRect(QRectF(frameRect.left(), footerTop, frameRect.width(), frameRect.bottom() - footerTop), footerColor);
     p.setPen(QPen(borderColor, frameBorderWidth));
     p.drawLine(QPointF(frameRect.left(), footerTop + frameBorderWidth / 2.),
@@ -437,16 +507,12 @@ void Sheet::paintEvent(QPaintEvent*) {
   p.setPen(QPen(borderColor, frameBorderWidth));
   p.setBrush(Qt::NoBrush);
   p.drawRoundedRect(frameRect.marginsRemoved({ halfBorderWidth, halfBorderWidth, halfBorderWidth, halfBorderWidth }),
-    frameRadius - halfBorderWidth, frameRadius - halfBorderWidth);
-
-  if (_overlayPending) {
-    _overlayPending = false;
-    QMetaObject::invokeMethod(this, &Sheet::showOverlay, Qt::QueuedConnection);
-  }
+    radius - halfBorderWidth, radius - halfBorderWidth);
 }
 
 void Sheet::resizeEvent(QResizeEvent* evt) {
   _shadowPixmap = {};
+  _frameOverlay->setGeometry(rect());
   QDialog::resizeEvent(evt);
   if (isVisible()) {
     centerOnWindow();
@@ -505,10 +571,21 @@ void Sheet::centerOnWindow() {
   }
 }
 
+void Sheet::updateBodyMargins() {
+  // Without content margins, only the title keeps them, and the content leaves room for the border only.
+  const auto borderMargin = static_cast<int>(std::ceil(frameBorderWidth));
+  const auto margin = _contentMarginsEnabled ? contentPadding : borderMargin;
+  _bodyLayout->setContentsMargins(margin, margin, margin, margin);
+  const auto titleMargin = contentPadding - margin;
+  _titleLabel->setContentsMargins(titleMargin, titleMargin, titleMargin, 0);
+}
+
 void Sheet::updateButtons() {
+  // The close button is the default one when it is the only one.
+  const auto closeButtonOnly = _primaryButton->isHidden() && _secondaryButton->isHidden() && !_closeButton->isHidden();
   _primaryButton->setDefault(_defaultButton == Button::Primary);
   _secondaryButton->setDefault(_defaultButton == Button::Secondary);
-  _closeButton->setDefault(_defaultButton == Button::Close);
+  _closeButton->setDefault(_defaultButton == Button::Close || closeButtonOnly);
   _buttonBox->setVisible(!_primaryButton->isHidden() || !_secondaryButton->isHidden() || !_closeButton->isHidden());
 }
 } // namespace oclero::qlementine

@@ -71,6 +71,9 @@ namespace parabolic::qt::views
         QWidget* content{ new QWidget(this) };
         m_ui->setupUi(content);
         setContentWidget(content);
+        setContentMarginsEnabled(false);
+        m_ui->navigation_view->sidebar()->setHeaderWidget(m_ui->lbl_title);
+        m_ui->navigation_view->setContentFooterWidget(m_ui->footer);
         m_ui->navigation_view->sidebar()->setExpandedWidth(180);
         m_ui->navigation_view->addPage(m_ui->page_general,
                                        {},
@@ -246,6 +249,7 @@ namespace parabolic::qt::views
                 this,
                 &SettingsDialog::translate);
         connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this, &QDialog::reject);
+        connect(m_ui->btn_close, &QPushButton::clicked, this, &QDialog::reject);
     }
 
     SettingsDialog::~SettingsDialog()
@@ -487,8 +491,9 @@ namespace parabolic::qt::views
         std::string selected_language{ m_ui->cmb_language->currentIndex() > 0
                                                ? m_languages[static_cast<std::size_t>(m_ui->cmb_language->currentIndex()) - 1]
                                                : std::string{} };
-        setTitle(translator._("Settings"));
-        setCloseButtonText(translator._("Close"));
+        setWindowTitle(translator._("Settings"));
+        m_ui->lbl_title->setText(translator._("Settings"));
+        m_ui->btn_close->setText(translator._("Close"));
         m_ui->navigation_view->sidebar()->setItemText(0, translator._p("Settings", "General"));
         m_ui->navigation_view->sidebar()->setItemText(1, translator._p("Settings", "Discovery"));
         m_ui->navigation_view->sidebar()->setItemText(2, translator._p("Settings", "Downloads"));

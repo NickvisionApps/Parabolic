@@ -110,6 +110,7 @@ namespace parabolic::qt::pages
                                                    translator._("Error"),
                                                    QString::fromStdString(
                                                            translator._("System keyring error: {}", result.error())),
+                                                   {},
                                                    translator._("OK"));
             return;
         }
@@ -168,6 +169,7 @@ namespace parabolic::qt::pages
                                                    translator._("Error"),
                                                    QString::fromStdString(
                                                            translator._("System keyring error: {}", credential.error())),
+                                                   {},
                                                    translator._("OK"));
             return;
         }
@@ -183,6 +185,7 @@ namespace parabolic::qt::pages
                                                    translator._("Error"),
                                                    QString::fromStdString(
                                                            translator._("System keyring error: {}", result.error())),
+                                                   {},
                                                    translator._("OK"));
             return;
         }
@@ -254,6 +257,7 @@ namespace parabolic::qt::pages
                                                    translator._("Error"),
                                                    QString::fromStdString(
                                                            translator._("System keyring error: {}", result.error())),
+                                                   {},
                                                    translator._("OK"));
             return;
         }

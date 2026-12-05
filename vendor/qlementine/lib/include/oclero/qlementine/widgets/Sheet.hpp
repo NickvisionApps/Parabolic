@@ -10,6 +10,7 @@
 #include <QPointer>
 
 class QDialogButtonBox;
+class QPainter;
 class QPushButton;
 class QVariantAnimation;
 class QVBoxLayout;
@@ -40,6 +41,8 @@ class QLEMENTINE_EXPORT Sheet : public QDialog {
   Q_PROPERTY(oclero::qlementine::Sheet::Button defaultButton READ defaultButton WRITE setDefaultButton NOTIFY
       defaultButtonChanged)
   Q_PROPERTY(bool overlayEnabled READ overlayEnabled WRITE setOverlayEnabled NOTIFY overlayEnabledChanged)
+  Q_PROPERTY(bool contentMarginsEnabled READ contentMarginsEnabled WRITE setContentMarginsEnabled NOTIFY
+      contentMarginsEnabledChanged)
 
 public:
   /// Value returned by exec(). Primary is QDialog::Accepted and None is QDialog::Rejected.
@@ -107,13 +110,19 @@ public:
   bool secondaryButtonClosesSheet() const;
   Q_SLOT void setSecondaryButtonClosesSheet(bool closes);
 
-  /// Button triggered by the Enter key, and highlighted. Defaults to Button::Primary.
+  /// Button triggered by the Enter key, and highlighted. Defaults to Button::Primary. The close button is always the
+  /// default one when it is the only button shown.
   Button defaultButton() const;
   Q_SLOT void setDefaultButton(Button button);
 
   /// Whether the parent window is dimmed and blurred while the Sheet is open. Defaults to true.
   bool overlayEnabled() const;
   Q_SLOT void setOverlayEnabled(bool enabled);
+
+  /// Whether the content widget is inset by the padding of the Sheet. When false, it fills the Sheet above the buttons,
+  /// clipped to its rounded corners, for content with its own layout, such as a NavigationView. Defaults to true.
+  bool contentMarginsEnabled() const;
+  Q_SLOT void setContentMarginsEnabled(bool enabled);
 
 Q_SIGNALS:
   void titleChanged();
@@ -126,6 +135,7 @@ Q_SIGNALS:
   void secondaryButtonClosesSheetChanged();
   void defaultButtonChanged();
   void overlayEnabledChanged();
+  void contentMarginsEnabledChanged();
   void primaryButtonClicked();
   void secondaryButtonClicked();
   void closeButtonClicked();
@@ -141,6 +151,9 @@ protected:
 private:
   QMargins shadowMargins() const;
   void centerOnWindow();
+  void updateBodyMargins();
+  qreal frameRadius() const;
+  void paintFrame(QPainter& p);
   void updateButtons();
   void showOverlay();
   void updateOverlay();
@@ -154,6 +167,7 @@ private:
   QPushButton* _secondaryButton{ nullptr };
   QPushButton* _closeButton{ nullptr };
   QPointer<QWidget> _overlay;
+  QWidget* _frameOverlay{ nullptr };
   QPointer<QWidget> _overlayTarget;
   bool _overlayPending{ false };
   QVariantAnimation* _opacityAnimation{ nullptr };
@@ -162,5 +176,6 @@ private:
   bool _secondaryButtonClosesSheet{ true };
   Button _defaultButton{ Button::Primary };
   bool _overlayEnabled{ true };
+  bool _contentMarginsEnabled{ true };
 };
 } // namespace oclero::qlementine

@@ -6,8 +6,9 @@
 #include <oclero/qlementine/qlementine_export.h>
 #include <oclero/qlementine/widgets/NavigationSidebar.hpp>
 
-#include <QWidget>
+#include <QPointer>
 #include <QStackedWidget>
+#include <QWidget>
 
 namespace oclero::qlementine {
 /// A NavigationSidebar and a QStackedWidget, where selecting an item shows its page.
@@ -16,7 +17,7 @@ namespace oclero::qlementine {
 /// The sidebar can be moved out of the view, for instance with UnifiedWindow::setLeadingWidget(), to extend it up to
 /// the top of the window.
 /// A separator is drawn between the sidebar and the pages, unless the view is in a UnifiedWindow, or the sidebar was
-/// moved out of the view.
+/// moved out of the view. A footer can be shown under the pages, but not under the sidebar.
 class QLEMENTINE_EXPORT NavigationView : public QWidget {
   Q_OBJECT
 
@@ -46,9 +47,16 @@ public:
   int autoCompactWidth() const;
   Q_SLOT void setAutoCompactWidth(int width);
 
+  /// Widget shown under the pages, but not under the sidebar, such as buttons. It has the background of the sidebar
+  /// and a separator line on top, joined to the one next to the sidebar by a rounded corner.
+  /// The view takes ownership of the widget and deletes the previous one.
+  QWidget* contentFooterWidget() const;
+  void setContentFooterWidget(QWidget* widget);
+
 Q_SIGNALS:
   void currentIndexChanged();
   void autoCompactWidthChanged();
+  void contentFooterWidgetChanged();
 
 protected:
   void resizeEvent(QResizeEvent* e) override;
@@ -59,11 +67,16 @@ private:
   QVariant makePageData(QWidget* page);
   int availableWidth() const;
   void updateSeparatorVisibility();
+  void updateContentCorner();
 
 private:
   NavigationSidebar* _sidebar{ nullptr };
   QWidget* _separator{ nullptr };
   QStackedWidget* _stackedWidget{ nullptr };
+  QWidget* _footerSeparator{ nullptr };
+  QWidget* _contentFooter{ nullptr };
+  QWidget* _contentCorner{ nullptr };
+  QPointer<QWidget> _contentFooterWidget;
   int _autoCompactWidth{ 0 };
 };
 } // namespace oclero::qlementine

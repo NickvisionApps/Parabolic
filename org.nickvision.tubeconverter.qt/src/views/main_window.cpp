@@ -408,8 +408,8 @@ namespace parabolic::qt::views
         oclero::qlementine::Sheet::showMessage(this,
                                                translator._("What's New?"),
                                                QString::fromStdString(application::State::instance().product().changelog()),
-                                               translator._("OK"),
                                                {},
+                                               translator._("OK"),
                                                {},
                                                Qt::MarkdownText);
     }

@@ -25,6 +25,44 @@
     <widget class="oclero::qlementine::NavigationView" name="navigation_view"/>
    </item>
   </layout>
+  <widget class="oclero::qlementine::Label" name="lbl_title">
+   <property name="role">
+    <enum>oclero::qlementine::TextRole::H4</enum>
+   </property>
+   <property name="margin">
+    <number>8</number>
+   </property>
+  </widget>
+  <widget class="QWidget" name="footer">
+   <layout class="QHBoxLayout" name="footer_layout">
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>12</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>12</number>
+    </property>
+    <item>
+     <spacer name="footer_spacer">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+     </spacer>
+    </item>
+    <item>
+     <widget class="QPushButton" name="btn_close">
+      <property name="default">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
   <widget class="QScrollArea" name="page_general">
    <property name="frameShape">
     <enum>QFrame::NoFrame</enum>
