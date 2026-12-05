@@ -340,6 +340,7 @@ void Sheet::showEvent(QShowEvent* evt) {
   }
 
   QDialog::showEvent(evt);
+  centerOnWindow();
 }
 
 void Sheet::showOverlay() {
@@ -447,6 +448,9 @@ void Sheet::paintEvent(QPaintEvent*) {
 void Sheet::resizeEvent(QResizeEvent* evt) {
   _shadowPixmap = {};
   QDialog::resizeEvent(evt);
+  if (isVisible()) {
+    centerOnWindow();
+  }
 }
 
 void Sheet::changeEvent(QEvent* evt) {
@@ -487,6 +491,18 @@ QMargins Sheet::shadowMargins() const {
     spaceForShadow,
     static_cast<int>(std::ceil(spaceForShadow + dropShadowOffsetY)),
   };
+}
+
+void Sheet::centerOnWindow() {
+  // Center the visible frame, without the shadow margins, on the window, even when the Sheet changes size.
+  if (const auto* window = parentWidget() ? parentWidget()->window() : nullptr) {
+    auto windowRect = window->geometry();
+    if (const auto* windowSheet = qobject_cast<const Sheet*>(window)) {
+      windowRect = windowRect.marginsRemoved(windowSheet->shadowMargins());
+    }
+    const auto frameCenter = rect().marginsRemoved(shadowMargins()).center();
+    move(windowRect.center() - frameCenter);
+  }
 }
 
 void Sheet::updateButtons() {

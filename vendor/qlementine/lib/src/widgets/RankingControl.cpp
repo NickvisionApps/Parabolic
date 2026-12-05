@@ -29,7 +29,7 @@ constexpr auto placeholderAlpha = 110;
 RankingControl::RankingControl(QWidget* parent)
   : QWidget(parent) {
   setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-  setFocusPolicy(Qt::StrongFocus);
+  setFocusPolicy(Qt::TabFocus);
   setMouseTracking(true);
   setCursor(Qt::PointingHandCursor);
 

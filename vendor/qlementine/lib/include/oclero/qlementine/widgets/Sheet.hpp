@@ -140,6 +140,7 @@ protected:
 
 private:
   QMargins shadowMargins() const;
+  void centerOnWindow();
   void updateButtons();
   void showOverlay();
   void updateOverlay();
