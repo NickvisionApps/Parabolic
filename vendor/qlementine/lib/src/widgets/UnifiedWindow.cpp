@@ -305,11 +305,7 @@ void UnifiedWindow::setCentralWidget(QWidget* widget) {
     return;
   }
 
-  if (_impl->centralWidget) {
-    _impl->body->removeWidget(_impl->centralWidget.data());
-    _impl->centralWidget->hide();
-    _impl->centralWidget->setParent(nullptr);
-  }
+  delete _impl->centralWidget.data();
 
   _impl->centralWidget = widget;
   if (widget) {
@@ -328,11 +324,7 @@ void UnifiedWindow::setStatusBar(QStatusBar* statusBar) {
     return;
   }
 
-  if (_impl->statusBar) {
-    _impl->layout->removeWidget(_impl->statusBar.data());
-    _impl->statusBar->hide();
-    _impl->statusBar->setParent(nullptr);
-  }
+  delete _impl->statusBar.data();
 
   _impl->statusBar = statusBar;
   if (statusBar) {
@@ -377,10 +369,7 @@ void UnifiedWindow::setLeadingWidget(QWidget* widget) {
     return;
   }
 
-  if (_impl->leadingWidget) {
-    _impl->leadingWidget->hide();
-    _impl->leadingWidget->setParent(nullptr);
-  }
+  delete _impl->leadingWidget.data();
 
   _impl->leadingWidget = widget;
   if (widget) {

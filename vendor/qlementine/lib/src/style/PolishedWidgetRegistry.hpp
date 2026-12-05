@@ -3,9 +3,12 @@
 
 #pragma once
 
+#include <QCalendarWidget>
+#include <QFont>
 #include <QList>
 #include <QMap>
 #include <QSize>
+#include <QTextCharFormat>
 #include <Qt>
 
 class QObject;
@@ -18,9 +21,15 @@ public:
     QList<QObject*> eventFilters;
     Qt::FocusPolicy focusPolicy{ Qt::NoFocus };
     QSize minimumSize;
+    QSize maximumSize;
+    QFont font;
+    bool hasExplicitFont{ false };
     bool hover{ false };
     bool opaquePaintEvent{ false };
     bool mouseTracking{ false };
+    QCalendarWidget::HorizontalHeaderFormat calendarHeaderFormat{ QCalendarWidget::ShortDayNames };
+    QTextCharFormat calendarSaturdayFormat;
+    QTextCharFormat calendarSundayFormat;
   };
 
   Entry& ensure(QWidget* widget);

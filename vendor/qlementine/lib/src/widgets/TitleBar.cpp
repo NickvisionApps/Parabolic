@@ -230,11 +230,7 @@ void TitleBar::setContentWidget(QWidget* widget) {
     return;
   }
 
-  if (_impl->contentWidget) {
-    _impl->container->layout()->removeWidget(_impl->contentWidget.data());
-    _impl->contentWidget->hide();
-    _impl->contentWidget->setParent(nullptr);
-  }
+  delete _impl->contentWidget.data();
 
   _impl->contentWidget = widget;
   if (widget) {

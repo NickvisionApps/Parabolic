@@ -302,6 +302,9 @@ generate_export_header(${_export_header_target}
   STATIC_DEFINE QLEMENTINE_STATIC_DEFINE
 )
 
+# Whether a static target links to xcb: its consumers then need it too.
+set(QLEMENTINE_EXPORT_XCB OFF)
+
 # Configure all targets (shared and/or static)
 foreach(_target IN LISTS _targets_to_build)
   if(TARGET ${_target})
@@ -340,6 +343,10 @@ foreach(_target IN LISTS _targets_to_build)
         if(XCB_FOUND)
           target_link_libraries(${_target} PRIVATE PkgConfig::XCB)
           target_compile_definitions(${_target} PRIVATE QLEMENTINE_WITH_XCB)
+          get_target_property(_target_type ${_target} TYPE)
+          if(_target_type STREQUAL "STATIC_LIBRARY")
+            set(QLEMENTINE_EXPORT_XCB ON)
+          endif()
         endif()
       endif()
     endif()

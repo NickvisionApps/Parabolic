@@ -303,11 +303,16 @@ void unpolishWidget(QlementineStyle&, QWidget* widget, PolishedWidgetRegistry& r
     widget->setMouseTracking(entry->mouseTracking);
     widget->setFocusPolicy(entry->focusPolicy);
     widget->setMinimumSize(entry->minimumSize.expandedTo({ 0, 0 }));
+    widget->setMaximumSize(entry->maximumSize);
 
     if (shouldHaveBoldFont(widget)) {
-      auto font = QFont{ widget->font() };
-      font.setBold(false);
-      widget->setFont(font);
+      widget->setFont(entry->hasExplicitFont ? entry->font : QFont{});
+    }
+
+    if (auto* calendar = qobject_cast<QCalendarWidget*>(widget)) {
+      calendar->setHorizontalHeaderFormat(entry->calendarHeaderFormat);
+      calendar->setWeekdayTextFormat(Qt::Saturday, entry->calendarSaturdayFormat);
+      calendar->setWeekdayTextFormat(Qt::Sunday, entry->calendarSundayFormat);
     }
   }
 

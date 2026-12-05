@@ -7,7 +7,7 @@
 #include <QStyleHints>
 
 #ifdef _WIN32
-#  include <windows.h>
+#  include <Windows.h>
 #elif defined(QLEMENTINE_WITH_DBUS)
 #  include <QDBusArgument>
 #  include <QDBusConnection>

@@ -24,7 +24,7 @@ public:
 
   TitleBar* titleBar() const;
 
-  /// The window takes ownership of the new widget and releases the previous one without deleting it.
+  /// The window takes ownership of the new widget and deletes the previous one.
   QWidget* centralWidget() const;
   void setCentralWidget(QWidget* widget);
 
@@ -44,7 +44,7 @@ public:
 
   /// A status bar displayed at the bottom of the window, across its whole width, below the central widget and the
   /// leading widget. The leading widget stops above it.
-  /// The window takes ownership of the new status bar and releases the previous one without deleting it.
+  /// The window takes ownership of the new status bar and deletes the previous one.
   QStatusBar* statusBar() const;
   void setStatusBar(QStatusBar* statusBar);
 
@@ -53,7 +53,7 @@ public:
   /// least wide enough to contain the window controls displayed on the left. The title bar is displayed over it
   /// without background, and the caption buttons on the left (traffic lights on macOS) are drawn over it. The window
   /// keeps the top contents margin of the widget equal to the title bar height, so that its content starts below it.
-  /// The window takes ownership of the new widget and releases the previous one without deleting it.
+  /// The window takes ownership of the new widget and deletes the previous one.
   QWidget* leadingWidget() const;
   void setLeadingWidget(QWidget* widget);
 

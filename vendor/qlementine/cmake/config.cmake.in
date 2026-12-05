@@ -6,6 +6,11 @@ include(CMakeFindDependencyMacro)
 find_dependency(Qt6 REQUIRED COMPONENTS Core Widgets Svg)
 if(UNIX AND NOT APPLE)
   find_dependency(Qt6 OPTIONAL_COMPONENTS DBus)
+  # The static library links privately to xcb: recreate its imported target, used by the exported link interface.
+  if(@QLEMENTINE_EXPORT_XCB@)
+    find_dependency(PkgConfig)
+    pkg_check_modules(XCB REQUIRED IMPORTED_TARGET xcb)
+  endif()
 endif()
 
 check_required_components(@PROJECT_NAME@)

@@ -3,6 +3,7 @@
 
 #include "PolishedWidgetRegistry.hpp"
 
+#include <QCalendarWidget>
 #include <QObject>
 #include <QWidget>
 
@@ -13,9 +14,17 @@ PolishedWidgetRegistry::Entry& PolishedWidgetRegistry::ensure(QWidget* widget) {
     Entry entry;
     entry.focusPolicy = widget->focusPolicy();
     entry.minimumSize = widget->minimumSize();
+    entry.maximumSize = widget->maximumSize();
+    entry.font = widget->font();
+    entry.hasExplicitFont = widget->testAttribute(Qt::WA_SetFont);
     entry.hover = widget->testAttribute(Qt::WA_Hover);
     entry.opaquePaintEvent = widget->testAttribute(Qt::WA_OpaquePaintEvent);
     entry.mouseTracking = widget->hasMouseTracking();
+    if (const auto* calendar = qobject_cast<const QCalendarWidget*>(widget)) {
+      entry.calendarHeaderFormat = calendar->horizontalHeaderFormat();
+      entry.calendarSaturdayFormat = calendar->weekdayTextFormat(Qt::Saturday);
+      entry.calendarSundayFormat = calendar->weekdayTextFormat(Qt::Sunday);
+    }
     iter = _widgets.insert(widget, entry);
   }
   return iter.value();
