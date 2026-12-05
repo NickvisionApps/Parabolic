@@ -492,12 +492,17 @@ namespace parabolic::keyring
         CFRelease(service_ref);
 #else
         GError* error{ nullptr };
-        SecretCollection* collection{ secret_collection_for_alias_sync(
-                nullptr, SECRET_COLLECTION_DEFAULT, SECRET_COLLECTION_NONE, nullptr, &error) };
+        SecretService* service{ secret_service_get_sync(SECRET_SERVICE_NONE, nullptr, &error) };
+        SecretCollection* collection{ service ? secret_collection_for_alias_sync(service,
+                                                                                SECRET_COLLECTION_DEFAULT,
+                                                                                SECRET_COLLECTION_NONE,
+                                                                                nullptr,
+                                                                                &error)
+                                              : nullptr };
         if (collection && secret_collection_get_locked(collection))
         {
             GList* objects{ g_list_append(nullptr, collection) };
-            secret_service_unlock_sync(nullptr, objects, nullptr, nullptr, &error);
+            secret_service_unlock_sync(service, objects, nullptr, nullptr, &error);
             g_list_free(objects);
         }
         if (collection)
@@ -511,13 +516,17 @@ namespace parabolic::keyring
         }
         GHashTable* attributes{ g_hash_table_new(g_str_hash, g_str_equal) };
         g_hash_table_insert(attributes, const_cast<char*>("application"), const_cast<char*>(m_app_id.c_str()));
-        GList* items{ secret_service_search_sync(nullptr,
+        GList* items{ secret_service_search_sync(service,
                                                  &KEYRING_SCHEMA,
                                                  attributes,
                                                  static_cast<SecretSearchFlags>(SECRET_SEARCH_ALL | SECRET_SEARCH_UNLOCK),
                                                  nullptr,
                                                  &error) };
         g_hash_table_unref(attributes);
+        if (service)
+        {
+            g_object_unref(service);
+        }
         if (error)
         {
             g_error_free(error);
