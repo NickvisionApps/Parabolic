@@ -55,7 +55,7 @@ static const SecretSchema KEYRING_SCHEMA{ "org.nickvision.keyring",
                                             { "name", SECRET_SCHEMA_ATTRIBUTE_STRING },
                                             { "url", SECRET_SCHEMA_ATTRIBUTE_STRING },
                                             { "username", SECRET_SCHEMA_ATTRIBUTE_STRING },
-                                            { "NULL", SECRET_SCHEMA_ATTRIBUTE_STRING } } };
+                                            { nullptr, SECRET_SCHEMA_ATTRIBUTE_STRING } } };
 #endif
 
 namespace parabolic::keyring
@@ -491,9 +491,26 @@ namespace parabolic::keyring
         }
         CFRelease(service_ref);
 #else
+        GError* error{ nullptr };
+        SecretCollection* collection{ secret_collection_for_alias_sync(
+                nullptr, SECRET_COLLECTION_DEFAULT, SECRET_COLLECTION_NONE, nullptr, &error) };
+        if (collection && secret_collection_get_locked(collection))
+        {
+            GList* objects{ g_list_append(nullptr, collection) };
+            secret_service_unlock_sync(nullptr, objects, nullptr, nullptr, &error);
+            g_list_free(objects);
+        }
+        if (collection)
+        {
+            g_object_unref(collection);
+        }
+        if (error)
+        {
+            g_error_free(error);
+            error = nullptr;
+        }
         GHashTable* attributes{ g_hash_table_new(g_str_hash, g_str_equal) };
         g_hash_table_insert(attributes, const_cast<char*>("application"), const_cast<char*>(m_app_id.c_str()));
-        GError* error{ nullptr };
         GList* items{ secret_service_search_sync(nullptr,
                                                  &KEYRING_SCHEMA,
                                                  attributes,
