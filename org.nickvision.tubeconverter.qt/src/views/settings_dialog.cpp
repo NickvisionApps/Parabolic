@@ -11,7 +11,6 @@
 #include <QLineEdit>
 #include <QList>
 #include <QListWidget>
-#include <QMessageBox>
 #include <QObject>
 #include <QPalette>
 #include <QPushButton>
@@ -34,6 +33,7 @@
 #include <oclero/qlementine/style/ThemeManager.hpp>
 #include <oclero/qlementine/widgets/NavigationSidebar.hpp>
 #include <oclero/qlementine/widgets/NavigationView.hpp>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <optional>
 #include <string>
 #include <thread>
@@ -364,11 +364,13 @@ namespace parabolic::qt::views
             return;
         }
         const translation::Translator& translator{ application::State::instance().translator() };
-        if (QMessageBox::question(this,
-                                  translator._("Remove Argument"),
-                                  QString::fromStdString(translator._("Are you sure you want to remove \"{}\"?",
-                                                                      m_arguments[static_cast<std::size_t>(row)].name()))) !=
-            QMessageBox::Yes)
+        if (oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Remove Argument"),
+                                                   QString::fromStdString(
+                                                           translator._("Are you sure you want to remove \"{}\"?",
+                                                                        m_arguments[static_cast<std::size_t>(row)].name())),
+                                                   translator._("Remove"),
+                                                   translator._("Cancel")) != oclero::qlementine::Sheet::Result::Primary)
         {
             return;
         }

@@ -1,8 +1,8 @@
 #ifndef POSTPROCESSINGARGUMENTDIALOG_H
 #define POSTPROCESSINGARGUMENTDIALOG_H
 
-#include <QDialog>
 #include <QWidget>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <vector>
 #include "postprocessing.h"
@@ -14,7 +14,7 @@ namespace Ui
 
 namespace parabolic::qt::controls
 {
-    class PostprocessingArgumentDialog : public QDialog
+    class PostprocessingArgumentDialog : public oclero::qlementine::Sheet
     {
         Q_OBJECT
 

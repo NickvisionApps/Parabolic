@@ -32,6 +32,7 @@ constexpr auto dropShadowOffsetY = 8.;
 constexpr auto dropShadowAlpha = 48;
 constexpr auto backdropScaleFactor = 2;
 constexpr auto backdropBlurRadius = 3.;
+constexpr auto messageMinimumWidth = 400;
 
 bool isWindowOpacitySupported() {
   // The Wayland platform plugin doesn't support window opacity.
@@ -133,6 +134,23 @@ Sheet::Sheet(QWidget* parent)
 
 Sheet::~Sheet() {
   delete _overlay.data();
+}
+
+Sheet::Result Sheet::showMessage(QWidget* parent, const QString& title, const QString& message,
+  const QString& primaryButtonText, const QString& closeButtonText, const QString& secondaryButtonText,
+  Qt::TextFormat textFormat) {
+  Sheet sheet(parent);
+  sheet.setTitle(title);
+  auto* messageLabel = new Label(message, TextRole::Default);
+  messageLabel->setTextFormat(textFormat);
+  messageLabel->setWordWrap(true);
+  messageLabel->setOpenExternalLinks(true);
+  messageLabel->setMinimumWidth(messageMinimumWidth);
+  sheet.setContentWidget(messageLabel);
+  sheet.setPrimaryButtonText(primaryButtonText);
+  sheet.setSecondaryButtonText(secondaryButtonText);
+  sheet.setCloseButtonText(closeButtonText);
+  return static_cast<Result>(sheet.exec());
 }
 
 QString Sheet::title() const {

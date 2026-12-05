@@ -7,7 +7,6 @@
 #include <QKeySequence>
 #include <QMenu>
 #include <QMenuBar>
-#include <QMessageBox>
 #include <QMetaObject>
 #include <QObject>
 #include <QShortcut>
@@ -22,6 +21,7 @@
 #include <oclero/qlementine/widgets/AboutDialog.hpp>
 #include <oclero/qlementine/widgets/NavigationSidebar.hpp>
 #include <oclero/qlementine/widgets/NavigationView.hpp>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <oclero/qlementine/widgets/UnifiedWindow.hpp>
 #include "app.h"
 #include "application.h"
@@ -405,12 +405,12 @@ namespace parabolic::qt::views
     void MainWindow::whats_new()
     {
         const translation::Translator& translator{ application::State::instance().translator() };
-        QMessageBox box{ QMessageBox::Information,
-                         QString::fromStdString(translator._("What's New?")),
-                         QString::fromStdString(application::State::instance().product().changelog()),
-                         QMessageBox::Ok,
-                         this };
-        box.setTextFormat(Qt::MarkdownText);
-        box.exec();
+        oclero::qlementine::Sheet::showMessage(this,
+                                               translator._("What's New?"),
+                                               QString::fromStdString(application::State::instance().product().changelog()),
+                                               translator._("OK"),
+                                               {},
+                                               {},
+                                               Qt::MarkdownText);
     }
 }

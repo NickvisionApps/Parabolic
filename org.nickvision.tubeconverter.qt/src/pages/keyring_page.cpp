@@ -9,7 +9,6 @@
 #include <QIcon>
 #include <QLineEdit>
 #include <QLocale>
-#include <QMessageBox>
 #include <QObject>
 #include <QPalette>
 #include <QShowEvent>
@@ -27,6 +26,7 @@
 #include <oclero/qlementine/icons/Icons16.hpp>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <oclero/qlementine/widgets/EmptyState.hpp>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <utility>
 #include <vector>
@@ -106,9 +106,11 @@ namespace parabolic::qt::pages
         std::expected<void, std::string> result{ application::State::instance().keyring().add(dialog.credential()) };
         if (!result)
         {
-            QMessageBox::critical(this,
-                                  translator._("Error"),
-                                  QString::fromStdString(translator._("System keyring error: {}", result.error())));
+            oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Error"),
+                                                   QString::fromStdString(
+                                                           translator._("System keyring error: {}", result.error())),
+                                                   translator._("OK"));
             return;
         }
         reload();
@@ -162,9 +164,11 @@ namespace parabolic::qt::pages
                 m_credentials[static_cast<std::size_t>(row)].name()) };
         if (!credential)
         {
-            QMessageBox::critical(this,
-                                  translator._("Error"),
-                                  QString::fromStdString(translator._("System keyring error: {}", credential.error())));
+            oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Error"),
+                                                   QString::fromStdString(
+                                                           translator._("System keyring error: {}", credential.error())),
+                                                   translator._("OK"));
             return;
         }
         controls::KeyringCredentialDialog dialog{ *credential, {}, this };
@@ -175,9 +179,11 @@ namespace parabolic::qt::pages
         std::expected<void, std::string> result{ application::State::instance().keyring().update(dialog.credential()) };
         if (!result)
         {
-            QMessageBox::critical(this,
-                                  translator._("Error"),
-                                  QString::fromStdString(translator._("System keyring error: {}", result.error())));
+            oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Error"),
+                                                   QString::fromStdString(
+                                                           translator._("System keyring error: {}", result.error())),
+                                                   translator._("OK"));
             return;
         }
         reload();
@@ -231,19 +237,24 @@ namespace parabolic::qt::pages
         }
         const translation::Translator& translator{ application::State::instance().translator() };
         const keyring::Credential& credential{ m_credentials[static_cast<std::size_t>(row)] };
-        if (QMessageBox::question(this,
-                                  translator._("Remove Credential"),
-                                  QString::fromStdString(translator._("Are you sure you want to remove \"{}\"?",
-                                                                      credential.name()))) != QMessageBox::Yes)
+        if (oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Remove Credential"),
+                                                   QString::fromStdString(
+                                                           translator._("Are you sure you want to remove \"{}\"?",
+                                                                        credential.name())),
+                                                   translator._("Remove"),
+                                                   translator._("Cancel")) != oclero::qlementine::Sheet::Result::Primary)
         {
             return;
         }
         std::expected<void, std::string> result{ application::State::instance().keyring().remove(credential.name()) };
         if (!result)
         {
-            QMessageBox::critical(this,
-                                  translator._("Error"),
-                                  QString::fromStdString(translator._("System keyring error: {}", result.error())));
+            oclero::qlementine::Sheet::showMessage(this,
+                                                   translator._("Error"),
+                                                   QString::fromStdString(
+                                                           translator._("System keyring error: {}", result.error())),
+                                                   translator._("OK"));
             return;
         }
         reload();

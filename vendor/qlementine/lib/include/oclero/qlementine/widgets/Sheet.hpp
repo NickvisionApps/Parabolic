@@ -62,6 +62,12 @@ public:
   explicit Sheet(QWidget* parent = nullptr);
   ~Sheet() override;
 
+  /// Shows a Sheet with a title and a word-wrapped message, waits for it to close and returns the clicked button.
+  /// A button is hidden when its text is empty.
+  static Result showMessage(QWidget* parent, const QString& title, const QString& message,
+    const QString& primaryButtonText, const QString& closeButtonText = {}, const QString& secondaryButtonText = {},
+    Qt::TextFormat textFormat = Qt::AutoText);
+
   /// Title shown above the content with the H4 text role. An empty title hides it.
   QString title() const;
   Q_SLOT void setTitle(const QString& title);

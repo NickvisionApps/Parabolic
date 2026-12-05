@@ -1,18 +1,17 @@
 #include "controls/postprocessing_argument_dialog.h"
 #include <QApplication>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QObject>
 #include <QPalette>
-#include <QPushButton>
 #include <QShortcut>
 #include <QSignalBlocker>
 #include <QString>
 #include <QWidget>
 #include <algorithm>
 #include <oclero/qlementine/style/QlementineStyle.hpp>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <vector>
 #include "app.h"
@@ -27,11 +26,13 @@ namespace parabolic::qt::controls
     PostprocessingArgumentDialog::PostprocessingArgumentDialog(const postprocessing::Argument& argument,
                                                                const std::vector<std::string>& taken_names,
                                                                QWidget* parent)
-        : QDialog{ parent },
+        : oclero::qlementine::Sheet{ parent },
           m_taken_names{ taken_names },
           m_ui{ new Ui::PostprocessingArgumentDialog() }
     {
-        m_ui->setupUi(this);
+        QWidget* content{ new QWidget(this) };
+        m_ui->setupUi(content);
+        setContentWidget(content);
         QPalette error_palette{ m_ui->lbl_error->palette() };
         error_palette.setColor(QPalette::WindowText, oclero::qlementine::appStyle()->theme().statusColorError);
         m_ui->lbl_error->setPalette(error_palette);
@@ -70,7 +71,9 @@ namespace parabolic::qt::controls
         QSignalBlocker executable_blocker{ m_ui->cmb_executable };
         int step_index{ m_ui->cmb_step->currentIndex() };
         int executable_index{ m_ui->cmb_executable->currentIndex() };
-        setWindowTitle(translator._("Postprocessing Argument"));
+        setTitle(translator._("Postprocessing Argument"));
+        setPrimaryButtonText(translator._("Save"));
+        setCloseButtonText(translator._("Cancel"));
         m_ui->lbl_name->setText(QString::fromStdString(translator._("{}:", translator._("Name"))));
         m_ui->lbl_step->setText(QString::fromStdString(translator._("{}:", translator._("Post Processor"))));
         m_ui->cmb_step->clear();
@@ -127,6 +130,6 @@ namespace parabolic::qt::controls
         {
             adjustSize();
         }
-        m_ui->buttons->button(QDialogButtonBox::Ok)->setEnabled(!name.empty() && !is_taken && has_arguments);
+        setPrimaryButtonEnabled(!name.empty() && !is_taken && has_arguments);
     }
 }
