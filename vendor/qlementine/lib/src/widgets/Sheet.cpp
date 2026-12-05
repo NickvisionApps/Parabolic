@@ -15,6 +15,7 @@
 #include <QPainterPath>
 #include <QPushButton>
 #include <QStyle>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <QVariantAnimation>
 
@@ -39,6 +40,27 @@ bool isWindowOpacitySupported() {
   return !QApplication::platformName().startsWith(QLatin1String("wayland"));
 }
 
+// The window, blurred and dimmed, only where it is opaque, to keep its rounded corners and margins transparent.
+QPixmap makeBackdrop(QWidget* window, const QColor& dimColor) {
+  const auto snapshot = window->grab();
+  const auto blurredSnapshot = getBlurredPixmap(
+    snapshot.scaled(snapshot.size() / backdropScaleFactor, Qt::IgnoreAspectRatio, Qt::SmoothTransformation),
+    backdropBlurRadius);
+  QPixmap backdrop(snapshot.size());
+  backdrop.setDevicePixelRatio(snapshot.devicePixelRatio());
+  backdrop.fill(Qt::transparent);
+  const auto backdropRect = QRectF(QPointF(0., 0.), snapshot.deviceIndependentSize());
+  QPainter backdropPainter(&backdrop);
+  backdropPainter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+  backdropPainter.drawPixmap(backdropRect, snapshot, QRectF(snapshot.rect()));
+  backdropPainter.drawPixmap(backdropRect, blurredSnapshot, QRectF(blurredSnapshot.rect()));
+  backdropPainter.fillRect(backdropRect, dimColor);
+  backdropPainter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+  backdropPainter.drawPixmap(backdropRect, snapshot, QRectF(snapshot.rect()));
+  backdropPainter.end();
+  return backdrop;
+}
+
 class SheetOverlay : public QWidget {
 public:
   SheetOverlay(const QPixmap& backdrop, QWidget* parent)
@@ -47,6 +69,11 @@ public:
 
   void setOpacity(qreal opacity) {
     _opacity = opacity;
+    update();
+  }
+
+  void setBackdrop(const QPixmap& backdrop) {
+    _backdrop = backdrop;
     update();
   }
 
@@ -318,26 +345,9 @@ void Sheet::showEvent(QShowEvent* evt) {
 void Sheet::showOverlay() {
   auto* window = _overlayTarget.data();
   if (window && isVisible() && !_overlay) {
-    const auto snapshot = window->grab();
-    const auto blurredSnapshot = getBlurredPixmap(
-      snapshot.scaled(snapshot.size() / backdropScaleFactor, Qt::IgnoreAspectRatio, Qt::SmoothTransformation),
-      backdropBlurRadius);
     const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
     const auto dimColor = qlementineStyle ? qlementineStyle->theme().shadowColor1 : QColor(0, 0, 0, 32);
-    QPixmap backdrop(snapshot.size());
-    backdrop.setDevicePixelRatio(snapshot.devicePixelRatio());
-    backdrop.fill(Qt::transparent);
-    {
-      const auto backdropRect = QRectF(QPointF(0., 0.), snapshot.deviceIndependentSize());
-      QPainter backdropPainter(&backdrop);
-      backdropPainter.setRenderHint(QPainter::SmoothPixmapTransform, true);
-      backdropPainter.drawPixmap(backdropRect, snapshot, QRectF(snapshot.rect()));
-      backdropPainter.drawPixmap(backdropRect, blurredSnapshot, QRectF(blurredSnapshot.rect()));
-      backdropPainter.fillRect(backdropRect, dimColor);
-      // Only cover the opaque pixels of the window, to keep its rounded corners and margins transparent.
-      backdropPainter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
-      backdropPainter.drawPixmap(backdropRect, snapshot, QRectF(snapshot.rect()));
-    }
+    const auto backdrop = makeBackdrop(window, dimColor);
     window->installEventFilter(this);
     auto* overlay = new SheetOverlay(backdrop, window);
     const auto animating = _opacityAnimation->state() == QAbstractAnimation::Running;
@@ -346,6 +356,19 @@ void Sheet::showOverlay() {
     overlay->show();
     overlay->raise();
     _overlay = overlay;
+  }
+}
+
+void Sheet::updateOverlay() {
+  auto* overlay = static_cast<SheetOverlay*>(_overlay.data());
+  if (overlay) {
+    // Hidden only while grabbing the window, without being repainted in between.
+    const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
+    const auto dimColor = qlementineStyle ? qlementineStyle->theme().shadowColor1 : QColor(0, 0, 0, 32);
+    overlay->hide();
+    overlay->setBackdrop(makeBackdrop(overlay->parentWidget(), dimColor));
+    overlay->show();
+    overlay->raise();
   }
 }
 
@@ -430,6 +453,12 @@ void Sheet::changeEvent(QEvent* evt) {
   if (evt->type() == QEvent::PaletteChange || evt->type() == QEvent::StyleChange) {
     _shadowPixmap = {};
     update();
+    // The window behind follows the new theme too: update its copy once it has changed, then once its color
+    // animations are over.
+    if (_overlay) {
+      QTimer::singleShot(0, this, &Sheet::updateOverlay);
+      QTimer::singleShot(style()->styleHint(QStyle::SH_Widget_Animation_Duration) * 2, this, &Sheet::updateOverlay);
+    }
   }
   QDialog::changeEvent(evt);
 }

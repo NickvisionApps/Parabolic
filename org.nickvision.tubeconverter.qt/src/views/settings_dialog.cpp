@@ -64,11 +64,13 @@
 namespace parabolic::qt::views
 {
     SettingsDialog::SettingsDialog(QWidget* parent)
-        : QDialog{ parent },
+        : oclero::qlementine::Sheet{ parent },
           m_languages{ application::State::instance().translator().available_languages() },
           m_ui{ new Ui::SettingsDialog() }
     {
-        m_ui->setupUi(this);
+        QWidget* content{ new QWidget(this) };
+        m_ui->setupUi(content);
+        setContentWidget(content);
         m_ui->navigation_view->sidebar()->setExpandedWidth(180);
         m_ui->navigation_view->addPage(m_ui->page_general,
                                        {},
@@ -485,7 +487,8 @@ namespace parabolic::qt::views
         std::string selected_language{ m_ui->cmb_language->currentIndex() > 0
                                                ? m_languages[static_cast<std::size_t>(m_ui->cmb_language->currentIndex()) - 1]
                                                : std::string{} };
-        setWindowTitle(translator._("Settings"));
+        setTitle(translator._("Settings"));
+        setCloseButtonText(translator._("Close"));
         m_ui->navigation_view->sidebar()->setItemText(0, translator._p("Settings", "General"));
         m_ui->navigation_view->sidebar()->setItemText(1, translator._p("Settings", "Discovery"));
         m_ui->navigation_view->sidebar()->setItemText(2, translator._p("Settings", "Downloads"));

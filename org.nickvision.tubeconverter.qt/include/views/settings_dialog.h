@@ -1,8 +1,8 @@
 #ifndef SETTINGSDIALOG_H
 #define SETTINGSDIALOG_H
 
-#include <QDialog>
 #include <QWidget>
+#include <oclero/qlementine/widgets/Sheet.hpp>
 #include <string>
 #include <vector>
 #include "postprocessing.h"
@@ -14,7 +14,7 @@ namespace Ui
 
 namespace parabolic::qt::views
 {
-    class SettingsDialog : public QDialog
+    class SettingsDialog : public oclero::qlementine::Sheet
     {
         Q_OBJECT
 

@@ -142,6 +142,7 @@ private:
   QMargins shadowMargins() const;
   void updateButtons();
   void showOverlay();
+  void updateOverlay();
 
   QVBoxLayout* _layout{ nullptr };
   QVBoxLayout* _bodyLayout{ nullptr };
