@@ -71,7 +71,7 @@ QSize PillButton::sizeHint() const {
     height = std::max(height, iconSize().height());
   }
   if (hasText) {
-    width += (hasIcon ? contentSpacing : 0) + metrics.horizontalAdvance(text());
+    width += (hasIcon ? contentSpacing : 0) + metrics.size(Qt::TextSingleLine | Qt::TextHideMnemonic, text()).width();
   }
   if (_badgeVisible) {
     width += ((hasIcon || hasText) ? contentSpacing : 0) + badgeDiameter;
@@ -150,9 +150,11 @@ void PillButton::paintEvent(QPaintEvent* /*e*/) {
   if (hasText) {
     p.setFont(font);
     p.setPen(foreground);
-    const auto textWidth = metrics.horizontalAdvance(text());
+    // Like the other buttons, the mnemonic is hidden: "&Open" shows "Open".
+    const auto textFlags = Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine | Qt::TextHideMnemonic;
+    const auto textWidth = metrics.size(textFlags, text()).width();
     const auto textRect = QRect(x, 0, textWidth, height());
-    p.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, text());
+    p.drawText(textRect, textFlags, text());
     x += textWidth;
   }
 

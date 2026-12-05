@@ -8,6 +8,8 @@
 #include <QWidget>
 
 namespace oclero::qlementine {
+class RoundedFocusFrame;
+
 /// A row of dots that shows the current page among a number of pages, such as in a carousel.
 /// Clicking a dot selects its page.
 class QLEMENTINE_EXPORT PageDots : public QWidget {
@@ -36,11 +38,15 @@ Q_SIGNALS:
 protected:
   void paintEvent(QPaintEvent* evt) override;
   void mousePressEvent(QMouseEvent* evt) override;
+  void keyPressEvent(QKeyEvent* evt) override;
+  void focusInEvent(QFocusEvent* evt) override;
+  void focusOutEvent(QFocusEvent* evt) override;
 
 private:
   int indexAtPos(const QPoint& pos) const;
 
   int _count{ 0 };
   int _currentIndex{ 0 };
+  RoundedFocusFrame* _focusFrame{ nullptr };
 };
 } // namespace oclero::qlementine

@@ -5,6 +5,7 @@
 
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <oclero/qlementine/style/Theme.hpp>
+#include <oclero/qlementine/widgets/RoundedFocusFrame.hpp>
 
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -31,6 +32,12 @@ RankingControl::RankingControl(QWidget* parent)
   setFocusPolicy(Qt::StrongFocus);
   setMouseTracking(true);
   setCursor(Qt::PointingHandCursor);
+
+  // Focus frame.
+  _focusFrame = new RoundedFocusFrame(this);
+  const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
+  _focusFrame->setRadiuses(RadiusesF{ qlementineStyle ? qlementineStyle->theme().borderRadius : 0. });
+  _focusFrame->setWidget(this);
 }
 
 int RankingControl::maximum() const {
@@ -228,6 +235,16 @@ void RankingControl::keyPressEvent(QKeyEvent* evt) {
       return;
   }
   evt->accept();
+}
+
+void RankingControl::focusInEvent(QFocusEvent* evt) {
+  QWidget::focusInEvent(evt);
+  _focusFrame->update();
+}
+
+void RankingControl::focusOutEvent(QFocusEvent* evt) {
+  QWidget::focusOutEvent(evt);
+  _focusFrame->update();
 }
 
 double RankingControl::valueAtPos(const QPoint& pos) const {

@@ -32,10 +32,10 @@ namespace parabolic::qt
         oclero::qlementine::icons::initializeIconTheme();
         QIcon::setThemeName("qlementine");
         oclero::qlementine::QlementineStyle* style{ new oclero::qlementine::QlementineStyle{ this } };
+        m_theme_manager = new oclero::qlementine::ThemeManager{ style, this };
         style->setAutoIconColor(oclero::qlementine::AutoIconColor::TextColor);
         style->setIconPathGetter(oclero::qlementine::icons::fromFreeDesktop);
         setStyle(style);
-        m_theme_manager = new oclero::qlementine::ThemeManager{ style, this };
         m_theme_manager->loadDirectory(":/qlementine/resources/themes");
         connect(m_theme_manager,
                 &oclero::qlementine::ThemeManager::systemColorSchemeChanged,

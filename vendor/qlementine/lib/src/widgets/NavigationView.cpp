@@ -84,7 +84,15 @@ int NavigationView::addBottomPage(QWidget* page, const QString& text, const QIco
 
 int NavigationView::addChildPage(
   int parentIndex, QWidget* page, const QString& text, const QIcon& icon, const QString& badge) {
-  return _sidebar->addChildItem(parentIndex, text, icon, badge, makePageData(page));
+  const auto wasInStack = page && _stackedWidget->indexOf(page) != -1;
+  auto* previousParent = page ? page->parentWidget() : nullptr;
+  const auto index = _sidebar->addChildItem(parentIndex, text, icon, badge, makePageData(page));
+  // The parent is invalid: give the page back, rather than keeping it without navigation item.
+  if (index == -1 && page && !wasInStack) {
+    _stackedWidget->removeWidget(page);
+    page->setParent(previousParent);
+  }
+  return index;
 }
 
 void NavigationView::removePage(int index) {

@@ -5,7 +5,9 @@
 
 #include <oclero/qlementine/style/QlementineStyle.hpp>
 #include <oclero/qlementine/style/Theme.hpp>
+#include <oclero/qlementine/widgets/RoundedFocusFrame.hpp>
 
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
 
@@ -22,7 +24,14 @@ constexpr auto inactiveAlpha = 110;
 PageDots::PageDots(QWidget* parent)
   : QWidget(parent) {
   setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+  setFocusPolicy(Qt::TabFocus);
   setCursor(Qt::PointingHandCursor);
+
+  // Focus frame.
+  _focusFrame = new RoundedFocusFrame(this);
+  const auto* qlementineStyle = qobject_cast<const QlementineStyle*>(style());
+  _focusFrame->setRadiuses(RadiusesF{ qlementineStyle ? qlementineStyle->theme().borderRadius : 0. });
+  _focusFrame->setWidget(this);
 }
 
 int PageDots::count() const {
@@ -88,6 +97,39 @@ void PageDots::mousePressEvent(QMouseEvent* evt) {
     }
   }
   QWidget::mousePressEvent(evt);
+}
+
+void PageDots::keyPressEvent(QKeyEvent* evt) {
+  switch (evt->key()) {
+    case Qt::Key_Left:
+    case Qt::Key_Up:
+      setCurrentIndex(_currentIndex - 1);
+      break;
+    case Qt::Key_Right:
+    case Qt::Key_Down:
+      setCurrentIndex(_currentIndex + 1);
+      break;
+    case Qt::Key_Home:
+      setCurrentIndex(0);
+      break;
+    case Qt::Key_End:
+      setCurrentIndex(_count - 1);
+      break;
+    default:
+      QWidget::keyPressEvent(evt);
+      return;
+  }
+  evt->accept();
+}
+
+void PageDots::focusInEvent(QFocusEvent* evt) {
+  QWidget::focusInEvent(evt);
+  _focusFrame->update();
+}
+
+void PageDots::focusOutEvent(QFocusEvent* evt) {
+  QWidget::focusOutEvent(evt);
+  _focusFrame->update();
 }
 
 int PageDots::indexAtPos(const QPoint& pos) const {

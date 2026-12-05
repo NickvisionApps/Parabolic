@@ -8,6 +8,8 @@
 #include <QWidget>
 
 namespace oclero::qlementine {
+class RoundedFocusFrame;
+
 /// A row of stars that lets the user rank something.
 /// The value can be set by clicking a star, hovering shows a preview, and the arrow keys change the value.
 class QLEMENTINE_EXPORT RankingControl : public QWidget {
@@ -65,6 +67,8 @@ protected:
   void mousePressEvent(QMouseEvent* evt) override;
   void leaveEvent(QEvent* evt) override;
   void keyPressEvent(QKeyEvent* evt) override;
+  void focusInEvent(QFocusEvent* evt) override;
+  void focusOutEvent(QFocusEvent* evt) override;
 
 private:
   double valueAtPos(const QPoint& pos) const;
@@ -76,5 +80,6 @@ private:
   bool _halfStepsEnabled{ false };
   bool _readOnly{ false };
   bool _clearEnabled{ true };
+  RoundedFocusFrame* _focusFrame{ nullptr };
 };
 } // namespace oclero::qlementine
