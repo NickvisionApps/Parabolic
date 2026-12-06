@@ -5,6 +5,8 @@
 
 #include <oclero/qlementine/qlementine_export.h>
 #include <oclero/qlementine/utils/RadiusesF.hpp>
+// For backward compatibility: drop shadow functions used to be declared here.
+#include <oclero/qlementine/utils/DropShadowUtils.hpp>
 
 #include <QPixmap>
 #include <QString>
@@ -114,16 +116,6 @@ QLEMENTINE_EXPORT QImage getExtendedImage(QImage const& input, int padding);
 
 /// Gets a blurred version of the input pixmap
 QLEMENTINE_EXPORT QPixmap getBlurredPixmap(QPixmap const& input, double blurRadius);
-
-/// Gets a drop shadow for the input pixmap (i.e. a blurred colorized version).
-QLEMENTINE_EXPORT QPixmap getDropShadowPixmap(QPixmap const& input, double blurRadius, QColor const& color = Qt::black);
-
-/// Gets a drop shadow for a QRect.
-QLEMENTINE_EXPORT QPixmap getDropShadowPixmap(
-  QSize const& size, double borderRadius, double blurRadius, QColor const& color = Qt::black);
-
-/// Calculates the necessary space for a blurred image.
-QLEMENTINE_EXPORT int blurRadiusNecessarySpace(const double blurRadius);
 } // namespace oclero::qlementine
 
 Q_DECLARE_METATYPE(oclero::qlementine::AutoIconColor);

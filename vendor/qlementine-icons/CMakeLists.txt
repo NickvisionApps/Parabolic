@@ -1,4 +1,4 @@
-project("qlementine-icons" LANGUAGES CXX VERSION 1.16.1.0 DESCRIPTION "Modern icon theme for Qt applications.")
+project("qlementine-icons" LANGUAGES CXX VERSION 1.17.1.0 DESCRIPTION "Modern icon theme for Qt applications.")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_EXTENSIONS OFF)

@@ -1241,31 +1241,53 @@ void drawTabShadow(QPainter* p, QRect const& rect, const RadiusesF& radius, cons
 void drawTabShadow(QPainter* p, const QPainterPath& path, const QColor& color) {
   QPainterStateGuard stateGuard(p);
   p->setRenderHint(QPainter::SmoothPixmapTransform, true);
-  // Draw the tab in a temporary buffer.
   const auto pathRect = path.boundingRect().toAlignedRect();
-  QPixmap pathPixmap(pathRect.size());
-  {
+  const auto pixelRatio = p->device() ? p->device()->devicePixelRatioF() : 1.;
+  constexpr auto blurRadius = 4.;
+  constexpr auto shadowX = 0.;
+  constexpr auto shadowY = blurRadius / 2.;
+
+  // The shadow only depends on the shape (not its position), so it can be cached.
+  auto cacheKey = QStringLiteral("qlementine_tabShadow_%1_%2_%3_%4_")
+                    .arg(pathRect.width())
+                    .arg(pathRect.height())
+                    .arg(QString::number(color.rgba()))
+                    .arg(QString::number(pixelRatio, 'g', 17));
+  cacheKey += QString::number(static_cast<int>(path.fillRule()));
+  for (auto i = 0; i < path.elementCount(); ++i) {
+    const auto element = path.elementAt(i);
+    cacheKey += QStringLiteral(";%1:%2,%3")
+                  .arg(static_cast<int>(element.type))
+                  .arg(element.x - pathRect.x(), 0, 'g', 17)
+                  .arg(element.y - pathRect.y(), 0, 'g', 17);
+  }
+  QPixmap shadowPixmap;
+  if (!QPixmapCache::find(cacheKey, &shadowPixmap)) {
+    // Draw the tab in a temporary buffer.
+    QPixmap pathPixmap(QSize{ qRound(pathRect.width() * pixelRatio), qRound(pathRect.height() * pixelRatio) });
+    pathPixmap.setDevicePixelRatio(pixelRatio);
     pathPixmap.fill(Qt::transparent);
-    QPainter pixmapPainter(&pathPixmap);
-    pixmapPainter.setRenderHint(QPainter::Antialiasing, true);
-    pixmapPainter.setPen(Qt::NoPen);
-    pixmapPainter.setBrush(Qt::black);
-    pixmapPainter.drawPath(path.translated(-pathRect.x(), -pathRect.y()));
+    {
+      QPainter pixmapPainter(&pathPixmap);
+      pixmapPainter.setRenderHint(QPainter::Antialiasing, true);
+      pixmapPainter.setPen(Qt::NoPen);
+      pixmapPainter.setBrush(Qt::black);
+      pixmapPainter.drawPath(path.translated(-pathRect.x(), -pathRect.y()));
+    }
+
+    // Get the blurred version of the temporary buffer.
+    shadowPixmap = getDropShadowPixmap(pathPixmap, blurRadius, color);
+    QPixmapCache::insert(cacheKey, shadowPixmap);
   }
 
-  // Get the blurred version of the temporary buffer.
-  constexpr auto blurRadius = 4.;
-  constexpr auto shadowX = 0;
-  constexpr auto shadowY = blurRadius / 2;
-  const auto shadowPixmap = getDropShadowPixmap(pathPixmap, blurRadius, color);
-
   // Draw the shadow buffer.
-  const auto deltaX = (shadowPixmap.width() - pathRect.width()) / 2 + shadowX;
-  const auto deltaY = (shadowPixmap.height() - pathRect.height()) / 2 + shadowY - blurRadius;
-  const auto shadowRect = QRect(QPoint(pathRect.x() - deltaX, pathRect.y() - deltaY), shadowPixmap.size());
+  const auto shadowSize = shadowPixmap.deviceIndependentSize();
+  const auto deltaX = (shadowSize.width() - pathRect.width()) / 2. + shadowX;
+  const auto deltaY = (shadowSize.height() - pathRect.height()) / 2. + shadowY - blurRadius;
+  const auto shadowRect = QRectF(QPointF(pathRect.x() - deltaX, pathRect.y() - deltaY), shadowSize);
 
   p->setCompositionMode(QPainter::CompositionMode::CompositionMode_Multiply);
-  p->drawPixmap(shadowRect, shadowPixmap);
+  p->drawPixmap(shadowRect, shadowPixmap, QRectF{ QPointF{}, QSizeF{ shadowPixmap.size() } });
 }
 
 void drawElidedMultiLineText(QPainter& p, const QRect& rect, const QString& text, const QPaintDevice* paintDevice) {

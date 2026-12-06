@@ -25,14 +25,16 @@ void polishExternalFocusFrame(
 void polishMenu(
   QWidget* widget, PolishedWidgetRegistry& registry, PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled);
 
-void polishComboBoxPopup(QWidget* widget, const QlementineStyle& style);
+void polishComboBoxPopup(
+  QWidget* widget, PolishedWidgetRegistry& registry, PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled);
 
 void polishVerticalCompression(QWidget* widget);
 
 void polishMouseWheelBlocker(
   QWidget* widget, PolishedWidgetRegistry& registry, PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled);
 
-void polishComboBox(QlementineStyle& style, QWidget* widget);
+void polishComboBox(QlementineStyle& style, QWidget* widget, PolishedWidgetRegistry& registry,
+  PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled);
 
 void polishTabBar(
   QWidget* widget, PolishedWidgetRegistry& registry, PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled);

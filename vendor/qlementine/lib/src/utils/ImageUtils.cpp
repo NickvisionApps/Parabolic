@@ -310,8 +310,10 @@ QImage getBlurredImage(const QImage& inputImage, double blurRadius) {
   if (inputImage.isNull())
     return {};
 
-  auto input = inputImage.copy();
-  auto output = inputImage.copy();
+  // The blur works on 4 interleaved 8-bit channels, without padding at the end of the rows.
+  // Blurring premultiplied pixels also avoids dark halos around transparent areas.
+  auto input = inputImage.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+  auto output = input.copy();
   auto* inputData = input.bits();
   auto* outputData = output.bits();
   constexpr auto channelCount = 4; // ARGB
@@ -328,51 +330,5 @@ QPixmap getBlurredPixmap(QPixmap const& input, double blurRadius) {
 
   const auto inputImage = input.toImage();
   return QPixmap::fromImage(getBlurredImage(inputImage, blurRadius));
-}
-
-QPixmap getDropShadowPixmap(QPixmap const& input, double blurRadius, QColor const& color) {
-  if (input.isNull())
-    return {};
-
-  if (blurRadius * input.devicePixelRatioF() < .5) {
-    QPixmap result(input.size());
-    result.fill(Qt::transparent);
-    result.setDevicePixelRatio(input.devicePixelRatioF());
-    return result;
-  }
-
-  const auto colorizedImage = colorizeImage(input, color);
-  const auto padding = blurRadiusNecessarySpace(blurRadius); // Padding for one side, in logical pixels.
-  const auto extendedImage = getExtendedImage(colorizedImage, padding);
-  const auto shadowImage = getBlurredImage(extendedImage, blurRadius);
-  auto output = QPixmap::fromImage(shadowImage);
-  output.setDevicePixelRatio(input.devicePixelRatioF());
-  return output;
-}
-
-QPixmap getDropShadowPixmap(QSize const& size, double borderRadius, double blurRadius, QColor const& color) {
-  if (size.isEmpty())
-    return {};
-
-  // Create a pixmap with the same size as the input.
-  // The pixmap is already colorized with the desired color.
-  QPixmap colorizedImage(size);
-  colorizedImage.fill(Qt::transparent);
-  {
-    QPainter p(&colorizedImage);
-    drawRoundedRect(&p, QRect{ QPoint(0, 0), size }, color, borderRadius);
-  }
-
-  // Create a blurred version of the colorized image.
-  const auto padding = blurRadiusNecessarySpace(blurRadius) * 2;
-  const auto extendedImage = getExtendedImage(colorizedImage, padding);
-  const auto shadowImage = getBlurredImage(extendedImage, blurRadius);
-  auto output = QPixmap::fromImage(shadowImage);
-  output.setDevicePixelRatio(colorizedImage.devicePixelRatioF());
-  return output;
-}
-
-int blurRadiusNecessarySpace(const double blurRadius) {
-  return static_cast<int>(std::ceil(blurRadius));
 }
 } // namespace oclero::qlementine

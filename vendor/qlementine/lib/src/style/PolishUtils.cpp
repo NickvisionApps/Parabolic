@@ -23,10 +23,13 @@
 #include <QPlainTextEdit>
 #include <QScrollArea>
 #include <QSpinBox>
+#include <QStyledItemDelegate>
 #include <QTabBar>
 #include <QTableView>
 #include <QTextEdit>
 #include <QToolButton>
+
+#include <typeinfo>
 
 namespace oclero::qlementine {
 void polishToolTip(const QlementineStyle& style, QWidget* widget) {
@@ -128,7 +131,8 @@ void polishMenu(
   }
 }
 
-void polishComboBoxPopup(QWidget* widget, const QlementineStyle& style) {
+void polishComboBoxPopup(
+  QWidget* widget, PolishedWidgetRegistry& registry, PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled) {
   if (auto* itemView = qobject_cast<QAbstractItemView*>(widget)) {
     auto* popup = itemView->parentWidget();
     auto isComboBoxPopupContainer = popup && popup->inherits("QComboBoxPrivateContainer");
@@ -140,15 +144,14 @@ void polishComboBoxPopup(QWidget* widget, const QlementineStyle& style) {
       popup->setWindowFlag(Qt::NoDropShadowWindowHint, true);
       popup->setProperty("_q_windowsDropShadow", false);
 
-      // Same shadow as QMenu.
-      const auto shadowWidth = style.theme().spacing;
-      const auto borderWidth = style.theme().borderWidth;
-      const auto margin = shadowWidth + borderWidth;
-      popup->layout()->setContentsMargins(margin, margin, margin, margin);
+      // The space for the shadow is given by the popup's frame width (see SE_ShapedFrameContents).
 
       itemView->viewport()->setAutoFillBackground(false);
-      auto* comboBox = findFirstParentOfType<QComboBox>(itemView);
-      new ComboboxItemViewFilter(comboBox, itemView);
+      if (!eventFiltersInstalled) {
+        if (auto* comboBox = findFirstParentOfType<QComboBox>(itemView)) {
+          registry.rememberEventFilter(entry, new ComboboxItemViewFilter(comboBox, itemView));
+        }
+      }
     }
   }
 }
@@ -181,17 +184,71 @@ void polishMouseWheelBlocker(
   }
 }
 
-void polishComboBox(QlementineStyle& style, QWidget* widget) {
+namespace {
+constexpr auto comboBoxSizeAdjustPolicyProperty = "_qlementine_sizeAdjustPolicy";
+
+// Exact type check, so that subclasses defined by third-party code are kept.
+ComboBoxDelegate* asQlementineComboBoxDelegate(QAbstractItemDelegate* delegate) {
+  return delegate && typeid(*delegate) == typeid(ComboBoxDelegate) ? static_cast<ComboBoxDelegate*>(delegate) : nullptr;
+}
+
+void unpolishComboBox(QWidget* widget) {
   if (auto* comboBox = qobject_cast<QComboBox*>(widget)) {
+    const auto sizeAdjustPolicy = comboBox->property(comboBoxSizeAdjustPolicyProperty);
+    if (sizeAdjustPolicy.isValid()) {
+      comboBox->setSizeAdjustPolicy(static_cast<QComboBox::SizeAdjustPolicy>(sizeAdjustPolicy.toInt()));
+      comboBox->setProperty(comboBoxSizeAdjustPolicyProperty, QVariant{});
+    }
+
+    // ComboBoxDelegate depends on QlementineStyle: put back a standard delegate.
+    if (auto* delegate = asQlementineComboBoxDelegate(comboBox->itemDelegate())) {
+      comboBox->setItemDelegate(new QStyledItemDelegate(comboBox));
+      delegate->deleteLater();
+    }
+  }
+}
+
+void unpolishComboBoxPopup(QWidget* widget) {
+  if (auto* itemView = qobject_cast<QAbstractItemView*>(widget)) {
+    const auto* popup = itemView->parentWidget();
+    if (popup && popup->inherits("QComboBoxPrivateContainer")) {
+      // Remove the constraints set by ComboboxItemViewFilter.
+      itemView->setMinimumWidth(0);
+      itemView->setMaximumWidth(QWIDGETSIZE_MAX);
+      if (itemView->inherits("QTreeView")) {
+        itemView->setMinimumHeight(0);
+      }
+      itemView->viewport()->setAutoFillBackground(true);
+    }
+  }
+}
+} // namespace
+
+void polishComboBox(QlementineStyle& style, QWidget* widget, PolishedWidgetRegistry& registry,
+  PolishedWidgetRegistry::Entry& entry, bool eventFiltersInstalled) {
+  if (auto* comboBox = qobject_cast<QComboBox*>(widget)) {
+    // Remember the policy to restore it in unpolish().
+    if (!comboBox->property(comboBoxSizeAdjustPolicyProperty).isValid()) {
+      comboBox->setProperty(comboBoxSizeAdjustPolicyProperty, static_cast<int>(comboBox->sizeAdjustPolicy()));
+    }
     comboBox->setSizeAdjustPolicy(QComboBox::SizeAdjustPolicy::AdjustToContents);
 
     // Only replace the delegate if the combobox doesn't already have a custom one.
     // This preserves delegates set by third-party widgets.
-    if (isDefaultItemDelegate(comboBox->itemDelegate())) {
+    // A ComboBoxDelegate is also replaced, because it may reference a previous QlementineStyle.
+    auto* delegate = comboBox->itemDelegate();
+    auto* previousQlementineDelegate = asQlementineComboBoxDelegate(delegate);
+    if (isDefaultItemDelegate(delegate) || previousQlementineDelegate) {
       // Will define a delegate to stylize the QComboBox items,
       comboBox->setItemDelegate(new ComboBoxDelegate(comboBox, style));
-      // Trigger the redefine when the QComboBox's view changes.
-      new ComboboxFilter(comboBox);
+      if (previousQlementineDelegate) {
+        previousQlementineDelegate->deleteLater();
+      }
+    }
+
+    // Trigger the redefine when the QComboBox's view changes.
+    if (!eventFiltersInstalled) {
+      registry.rememberEventFilter(entry, new ComboboxFilter(comboBox));
     }
   }
 }
@@ -304,6 +361,10 @@ void unpolishWidget(QlementineStyle&, QWidget* widget, PolishedWidgetRegistry& r
     widget->setFocusPolicy(entry->focusPolicy);
     widget->setMinimumSize(entry->minimumSize.expandedTo({ 0, 0 }));
     widget->setMaximumSize(entry->maximumSize);
+    registry.removeAndDeleteEventFilters(widget);
+
+    unpolishComboBox(widget);
+    unpolishComboBoxPopup(widget);
 
     if (shouldHaveBoldFont(widget)) {
       widget->setFont(entry->hasExplicitFont ? entry->font : QFont{});

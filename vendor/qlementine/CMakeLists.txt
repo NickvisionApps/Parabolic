@@ -1,4 +1,4 @@
-project("qlementine" LANGUAGES CXX VERSION 1.5.2.0 DESCRIPTION "Modern QStyle for desktop Qt applications.")
+project("qlementine" LANGUAGES CXX VERSION 1.6.0.0 DESCRIPTION "Modern QStyle for desktop Qt applications.")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_EXTENSIONS OFF)

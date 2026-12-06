@@ -180,14 +180,12 @@ private:
   void updateThemeColors();
   QMargins dropShadowMargins() const;
   void updateDropShadowMargins();
-  void updateDropShadowCache();
   void updateFrameMask();
   void updatePopoverGeometry();
   static const std::array<Position, 4>& positionPriority(Position const position);
   QRect getGeometryForPosition(Position const position, Alignment const alignment) const;
   QRect getFallbackGeometry() const;
   void startAnimation();
-  QPixmap getFrameShape() const;
   QBitmap getFrameMask() const;
   bool hitboxContainsPoint(const QPointF& pos) const;
 
@@ -205,12 +203,6 @@ private:
   int _verticalSpacing{ 0 };
   QVariantAnimation _opacityAnimation;
   QMargins _screenPadding{ 10, 10, 10, 10 };
-  struct {
-    // Size in device-independent pixels.
-    QSize frameSize;
-    // Pixmap with the correct device pixel ratio.
-    QPixmap shadowPixmap;
-  } _dropShadowCache;
   bool _canBeOverAnchor{ true };
   bool _deleteContentAfterClosing{ false };
   bool _animated{ true };

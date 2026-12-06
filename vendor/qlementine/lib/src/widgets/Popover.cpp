@@ -357,7 +357,6 @@ const QColor& Popover::dropShadowColor() const {
 void Popover::setDropShadowColor(const QColor& color) {
   if (color != _dropShadowColor) {
     _dropShadowColor = color;
-    updateDropShadowCache();
     Q_EMIT dropShadowColorChanged();
     update();
   }
@@ -396,9 +395,6 @@ void Popover::setDropShadowRadius(qreal radius) {
   if (radius != _dropShadowRadius) {
     _dropShadowRadius = radius;
     Q_EMIT dropShadowRadiusChanged();
-    // Reset the cache.
-    _dropShadowCache.frameSize = {};
-    _dropShadowCache.shadowPixmap = {};
     // Update everything.
     updateDropShadowMargins();
     updateGeometry();
@@ -414,9 +410,6 @@ void Popover::setDropShadowOffset(const QPointF& offset) {
   if (offset != _dropShadowOffset) {
     _dropShadowOffset = offset;
     Q_EMIT dropShadowOffsetChanged();
-    // Reset the cache.
-    _dropShadowCache.frameSize = {};
-    _dropShadowCache.shadowPixmap = {};
     // Update everything.
     updateDropShadowMargins();
     updateGeometry();
@@ -543,24 +536,13 @@ void Popover::paintEvent(QPaintEvent*) {
   p.setRenderHint(QPainter::Antialiasing, true);
   p.setRenderHint(QPainter::SmoothPixmapTransform, true);
 
-  const auto shapePixmap = getFrameShape();
-
   // Drop shadow.
   {
-    // Update cache if necessary.
-    const auto frameSize = _frame->size();
-    const auto frameX = _frame->x();
-    const auto frameY = _frame->y();
-    if (_dropShadowCache.frameSize != frameSize) {
-      updateDropShadowCache();
-    }
-    const auto dropShadowSize = _dropShadowCache.shadowPixmap.deviceIndependentSize();
-    const auto dropShadowX = frameX + (frameSize.width() - dropShadowSize.width()) / 2. + _dropShadowOffset.x();
-    const auto dropShadowY = frameY + (frameSize.height() - dropShadowSize.height()) / 2. + _dropShadowOffset.y();
+    const auto dropShadowRect = QRectF(_frame->geometry()).translated(_dropShadowOffset);
 
     const auto compModeBackup = p.compositionMode();
     p.setCompositionMode(QPainter::CompositionMode::CompositionMode_Multiply);
-    p.drawPixmap(dropShadowX, dropShadowY, _dropShadowCache.shadowPixmap);
+    qlementine::drawRoundedRectDropShadow(&p, dropShadowRect, _radius, _dropShadowRadius, _dropShadowColor);
     p.setCompositionMode(compModeBackup);
   }
 
@@ -641,12 +623,6 @@ void Popover::updateDropShadowMargins() {
     static_cast<int>(std::ceil(spaceForShadow + _dropShadowOffset.y())), // bottom
   };
   layout()->setContentsMargins(margins);
-}
-
-void Popover::updateDropShadowCache() {
-  const auto framePixmap = getFrameShape();
-  _dropShadowCache.frameSize = _frame->size();
-  _dropShadowCache.shadowPixmap = qlementine::getDropShadowPixmap(framePixmap, _dropShadowRadius, _dropShadowColor);
 }
 
 void Popover::updateFrameMask() {
@@ -899,32 +875,6 @@ void Popover::startAnimation() {
   _opacityAnimation.setStartValue(QVariant::fromValue<double>(currentOpacity));
   _opacityAnimation.setEndValue(QVariant::fromValue<double>(_opened ? 1. : 0.));
   _opacityAnimation.start();
-}
-
-QPixmap Popover::getFrameShape() const {
-  // Used for getting the initial shape the drop shadow is computed from.
-  // Ensure the pixmap is the same size as the widget.
-  const auto frameSize = _frame->size();
-  const auto pixelRatio = _frame->devicePixelRatioF();
-  const auto physicalSize = frameSize * pixelRatio;
-  const auto physicalRect = QRect{ QPoint{ 0, 0 }, physicalSize };
-  const auto phyicalRadius = _radius * pixelRatio;
-
-  QPixmap result(physicalSize);
-  result.fill(Qt::transparent);
-
-  // Draw the frame.
-  {
-    QPainter p(&result);
-    p.setRenderHint(QPainter::RenderHint::Antialiasing, true);
-    p.setPen(Qt::NoPen);
-    p.setBrush(Qt::black);
-    p.drawRoundedRect(physicalRect, phyicalRadius, phyicalRadius);
-  }
-
-  result.setDevicePixelRatio(pixelRatio);
-
-  return result;
 }
 
 QBitmap Popover::getFrameMask() const {
