@@ -494,10 +494,10 @@ namespace parabolic::keyring
         GError* error{ nullptr };
         SecretService* service{ secret_service_get_sync(SECRET_SERVICE_NONE, nullptr, &error) };
         SecretCollection* collection{ service ? secret_collection_for_alias_sync(service,
-                                                                                SECRET_COLLECTION_DEFAULT,
-                                                                                SECRET_COLLECTION_NONE,
-                                                                                nullptr,
-                                                                                &error)
+                                                                                 SECRET_COLLECTION_DEFAULT,
+                                                                                 SECRET_COLLECTION_NONE,
+                                                                                 nullptr,
+                                                                                 &error)
                                               : nullptr };
         if (collection && secret_collection_get_locked(collection))
         {
