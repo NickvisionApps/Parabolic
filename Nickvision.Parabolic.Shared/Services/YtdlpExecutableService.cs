@@ -637,8 +637,100 @@ public class YtdlpExecutableService : DependencyExecutableService, IYtdlpExecuta
                     browser += $":{path}";
                 }
             }
+            else if (_configurationService.CookiesBrowser == Browser.Firefox)
+            {
+                //On Windows, Firefox profile directories outside of "%APPDATA%\Mozilla\Firefox\Profiles" (e.g. custom or Firefox Developer Edition profiles)
+                //are not found by yt-dlp automatically, so the default profile needs to be resolved from profiles.ini
+                var profilePath = GetFirefoxProfilePath();
+                if (!string.IsNullOrEmpty(profilePath))
+                {
+                    browser += $":{profilePath}";
+                }
+            }
             return browser;
         }
+    }
+
+    private static string? GetFirefoxProfilePath()
+    {
+        var candidates = new List<string>();
+        if (OperatingSystem.IsWindows())
+        {
+            candidates.Add(Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "Mozilla", "Firefox", "profiles.ini"));
+        }
+        else if (OperatingSystem.IsMacOS())
+        {
+            candidates.Add(Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Library", "Application Support", "Firefox", "profiles.ini"));
+        }
+        else if (OperatingSystem.IsLinux())
+        {
+            var home = System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile);
+            candidates.Add(Path.Combine(home, ".mozilla", "firefox", "profiles.ini"));
+            candidates.Add(Path.Combine(home, ".var", "app", "org.mozilla.firefox", ".mozilla", "firefox", "profiles.ini"));
+            candidates.Add(Path.Combine(home, "snap", "firefox", "common", ".mozilla", "firefox", "profiles.ini"));
+        }
+        var iniPath = candidates.FirstOrDefault(File.Exists);
+        if (iniPath == null)
+        {
+            return null;
+        }
+
+        var sections = new List<(string Name, Dictionary<string, string> Values)>();
+        foreach (var line in File.ReadAllLines(iniPath))
+        {
+            var trimmed = line.Trim();
+            if (trimmed.Length == 0 || trimmed.StartsWith(';') || trimmed.StartsWith('#'))
+            {
+                continue;
+            }
+            if (trimmed.StartsWith('[') && trimmed.EndsWith(']'))
+            {
+                sections.Add((trimmed[1..^1].Trim(), new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)));
+            }
+            else if (sections.Count > 0)
+            {
+                var separatorIndex = trimmed.IndexOf('=');
+                if (separatorIndex > 0)
+                {
+                    sections[^1].Values[trimmed[..separatorIndex].Trim()] = trimmed[(separatorIndex + 1)..].Trim();
+                }
+            }
+        }
+
+        string? ResolveProfile(string? path)
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                return null;
+            }
+            var dir = Path.IsPathRooted(path) ? path : Path.Combine(Path.GetDirectoryName(iniPath)!, path);
+            return File.Exists(Path.Combine(dir, "cookies.sqlite")) ? dir : null;
+        }
+
+        //The default profile of an installed Firefox variant, whose "Default" value may point to a custom location (e.g. "C:\Firefox_profile")
+        foreach (var section in sections.Where(x => x.Name.StartsWith("Install", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (section.Values.TryGetValue("Default", out var path))
+            {
+                var resolved = ResolveProfile(path);
+                if (resolved != null)
+                {
+                    return resolved;
+                }
+            }
+        }
+
+        //The profile marked as default, followed by any other registered profile
+        var profileSections = sections.Where(x => x.Name.StartsWith("Profile", StringComparison.OrdinalIgnoreCase)).ToList();
+        foreach (var profileSection in profileSections.OrderByDescending(x => x.Values.TryGetValue("Default", out var v) && v == "1"))
+        {
+            var resolved = ResolveProfile(profileSection.Values.TryGetValue("Path", out var path) ? path : null);
+            if (resolved != null)
+            {
+                return resolved;
+            }
+        }
+        return null;
     }
 
     private bool HasPartialDownloadFiles(string saveFolder, string saveFilename)
