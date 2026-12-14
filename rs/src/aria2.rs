@@ -5,9 +5,12 @@ use serde::{Deserialize, Serialize};
 pub struct Options {
     #[serde(alias = "UseAria")]
     use_aria: bool,
-    #[serde(alias = "MaxConnectionsPerServer")]
+    #[serde(
+        rename = "ariaMaxConnectionsPerServer",
+        alias = "AriaMaxConnectionsPerServer"
+    )]
     max_connections_per_server: i32,
-    #[serde(alias = "MinSplitSize")]
+    #[serde(rename = "ariaMinSplitSize", alias = "AriaMinSplitSize")]
     min_split_size: i32,
 }
 
