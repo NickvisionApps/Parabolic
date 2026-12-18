@@ -3,12 +3,12 @@ use serde_repr::{Deserialize_repr, Serialize_repr};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Kind {
     Video,
-    AUdio,
+    Audio,
     Image,
     Unknown,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Type {
     VideoGeneric,

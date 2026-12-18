@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::{cmp, fmt::Display};
+use std::{cmp, fmt};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -57,8 +57,6 @@ impl fmt::Display for Language {
     }
 }
 
-impl Eq for Language {}
-
 impl Ord for Language {
     fn cmp(&self, other: &Self) -> cmp::Ordering {
         if self.is_auto_generated != other.is_auto_generated {
@@ -66,12 +64,6 @@ impl Ord for Language {
         } else {
             self.language.cmp(&other.language)
         }
-    }
-}
-
-impl PartialEq for Language {
-    fn eq(&self, other: &Self) -> bool {
-        self.language == other.language
     }
 }
 
