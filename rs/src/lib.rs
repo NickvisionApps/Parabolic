@@ -1,3 +1,14 @@
 pub mod aria2;
+pub mod audio;
 pub mod config;
+pub mod cookies;
+pub mod discovery;
+pub mod download;
+pub mod extractor;
+pub mod file;
+pub mod history;
+pub mod postprocessing;
+pub mod subtitle;
+pub mod translation;
 pub mod update;
+pub mod video;
