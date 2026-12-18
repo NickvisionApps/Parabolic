@@ -1,4 +1,4 @@
-use crate::{aria2, update};
+use crate::{aria2, discovery, download, extractor, history, postprocessing, translation, update};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fs;
@@ -14,7 +14,7 @@ pub enum Theme {
     System,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Configuration {
     #[serde(alias = "AutomaticallyCheckForUpdates")]
@@ -31,6 +31,20 @@ pub struct Configuration {
     window_geometry: WindowGeometry,
     #[serde(flatten)]
     aria2_options: aria2::Options,
+    #[serde(flatten)]
+    discovery_options: discovery::Options,
+    #[serde(flatten)]
+    download_options: download::Options,
+    #[serde(flatten)]
+    extractor_options: extractor::Options,
+    #[serde(flatten)]
+    history_options: history::Options,
+    #[serde(flatten)]
+    postprocessing_options: postprocessing::Options,
+    #[serde(flatten)]
+    previous_download_options: download::PreviousDownloadOptions,
+    #[serde(flatten)]
+    translation_options: translation::Options,
     #[serde(flatten)]
     update_options: update::Options,
 }
@@ -67,7 +81,11 @@ impl Configuration {
     }
 
     pub fn set_automatically_check_for_updates(&mut self, value: bool) {
+        if self.automatically_check_for_updates == value {
+            return;
+        }
         self.automatically_check_for_updates = value;
+        let _ = self.save();
     }
 
     pub fn collapse_sidebar(&self) -> bool {
@@ -75,7 +93,11 @@ impl Configuration {
     }
 
     pub fn set_collapse_sidebar(&mut self, value: bool) {
+        if self.collapse_sidebar == value {
+            return;
+        }
         self.collapse_sidebar = value;
+        let _ = self.save();
     }
 
     pub fn show_disclaimer_on_startup(&self) -> bool {
@@ -83,7 +105,11 @@ impl Configuration {
     }
 
     pub fn set_show_disclaimer_on_startup(&mut self, value: bool) {
+        if self.show_disclaimer_on_startup == value {
+            return;
+        }
         self.show_disclaimer_on_startup = value;
+        let _ = self.save();
     }
 
     pub fn theme(&self) -> &Theme {
@@ -91,7 +117,11 @@ impl Configuration {
     }
 
     pub fn set_theme(&mut self, theme: Theme) {
+        if self.theme == theme {
+            return;
+        }
         self.theme = theme;
+        let _ = self.save();
     }
 
     pub fn window_geometry(&self) -> &WindowGeometry {
@@ -99,7 +129,11 @@ impl Configuration {
     }
 
     pub fn set_window_geometry(&mut self, geometry: WindowGeometry) {
+        if self.window_geometry == geometry {
+            return;
+        }
         self.window_geometry = geometry;
+        let _ = self.save();
     }
 
     pub fn aria2_options(&self) -> &aria2::Options {
@@ -107,7 +141,95 @@ impl Configuration {
     }
 
     pub fn set_aria2_options(&mut self, options: aria2::Options) {
+        if self.aria2_options == options {
+            return;
+        }
         self.aria2_options = options;
+        let _ = self.save();
+    }
+
+    pub fn discovery_options(&self) -> &discovery::Options {
+        &self.discovery_options
+    }
+
+    pub fn set_discovery_options(&mut self, options: discovery::Options) {
+        if self.discovery_options == options {
+            return;
+        }
+        self.discovery_options = options;
+        let _ = self.save();
+    }
+
+    pub fn download_options(&self) -> &download::Options {
+        &self.download_options
+    }
+
+    pub fn set_download_options(&mut self, options: download::Options) {
+        if self.download_options == options {
+            return;
+        }
+        self.download_options = options;
+        let _ = self.save();
+    }
+
+    pub fn extractor_options(&self) -> &extractor::Options {
+        &self.extractor_options
+    }
+
+    pub fn set_extractor_options(&mut self, options: extractor::Options) {
+        if self.extractor_options == options {
+            return;
+        }
+        self.extractor_options = options;
+        let _ = self.save();
+    }
+
+    pub fn history_options(&self) -> &history::Options {
+        &self.history_options
+    }
+
+    pub fn set_history_options(&mut self, options: history::Options) {
+        if self.history_options == options {
+            return;
+        }
+        self.history_options = options;
+        let _ = self.save();
+    }
+
+    pub fn postprocessing_options(&self) -> &postprocessing::Options {
+        &self.postprocessing_options
+    }
+
+    pub fn set_postprocessing_options(&mut self, options: postprocessing::Options) {
+        if self.postprocessing_options == options {
+            return;
+        }
+        self.postprocessing_options = options;
+        let _ = self.save();
+    }
+
+    pub fn previous_download_options(&self) -> &download::PreviousDownloadOptions {
+        &self.previous_download_options
+    }
+
+    pub fn set_previous_download_options(&mut self, options: download::PreviousDownloadOptions) {
+        if self.previous_download_options == options {
+            return;
+        }
+        self.previous_download_options = options;
+        let _ = self.save();
+    }
+
+    pub fn translation_options(&self) -> &translation::Options {
+        &self.translation_options
+    }
+
+    pub fn set_translation_options(&mut self, options: translation::Options) {
+        if self.translation_options == options {
+            return;
+        }
+        self.translation_options = options;
+        let _ = self.save();
     }
 
     pub fn update_options(&self) -> &update::Options {
@@ -115,10 +237,14 @@ impl Configuration {
     }
 
     pub fn set_update_options(&mut self, options: update::Options) {
+        if self.update_options == options {
+            return;
+        }
         self.update_options = options;
+        let _ = self.save();
     }
 
-    pub fn save(&self) -> Result<(), std::io::Error> {
+    fn save(&self) -> Result<(), std::io::Error> {
         if let Some(parent) = self.path.parent() {
             fs::create_dir_all(parent)?;
         }
@@ -138,6 +264,13 @@ impl Default for Configuration {
             theme: Theme::System,
             window_geometry: WindowGeometry::default(),
             aria2_options: aria2::Options::default(),
+            discovery_options: discovery::Options::default(),
+            download_options: download::Options::default(),
+            extractor_options: extractor::Options::default(),
+            history_options: history::Options::default(),
+            postprocessing_options: postprocessing::Options::default(),
+            previous_download_options: download::PreviousDownloadOptions::default(),
+            translation_options: translation::Options::default(),
             update_options: update::Options::default(),
         }
     }
@@ -209,6 +342,8 @@ impl Default for WindowGeometry {
     }
 }
 
+impl Eq for WindowGeometry {}
+
 impl PartialEq for WindowGeometry {
     fn eq(&self, other: &Self) -> bool {
         self.is_maximized == other.is_maximized
@@ -219,5 +354,3 @@ impl PartialEq for WindowGeometry {
                     && self.y == other.y))
     }
 }
-
-impl Eq for WindowGeometry {}
