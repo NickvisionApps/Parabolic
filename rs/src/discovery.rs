@@ -86,24 +86,6 @@ impl Entry {
         suggested_save_folder: impl Into<PathBuf>,
         suggested_filename: impl Into<String>,
     ) -> Self {
-        let is_preferred_audio_codec = |format: &file::Format| {
-            options.preferred_audio_codec == audio::Codec::Any
-                || format
-                    .audio_codec()
-                    .is_none_or(|codec| codec == options.preferred_audio_codec)
-        };
-        let is_preferred_frame_rate = |format: &file::Format| {
-            options.preferred_frame_rate == video::FrameRate::Any
-                || format
-                    .frame_rate()
-                    .is_none_or(|frame_rate| frame_rate == options.preferred_frame_rate)
-        };
-        let is_preferred_video_codec = |format: &file::Format| {
-            options.preferred_video_codec == video::Codec::Any
-                || format
-                    .video_codec()
-                    .is_none_or(|codec| codec == options.preferred_video_codec)
-        };
         let playlist_index = json["playlist_index"].as_i64();
         let url = json["url"].as_str().unwrap_or_default();
         let webpage_url = json["webpage_url"].as_str().unwrap_or_default();
@@ -139,9 +121,9 @@ impl Entry {
                 file::Kind::Video => has_video_formats = true,
                 _ => {}
             }
-            if is_preferred_video_codec(&format)
-                && is_preferred_audio_codec(&format)
-                && is_preferred_frame_rate(&format)
+            if format.has_preferred_video_codec(options.preferred_video_codec)
+                && format.has_preferred_audio_codec(options.preferred_audio_codec)
+                && format.has_preferred_frame_rate(options.preferred_frame_rate)
             {
                 formats.push(format);
             } else {
@@ -152,7 +134,8 @@ impl Entry {
             let preferred_codec_formats: Vec<file::Format> = skipped_formats
                 .iter()
                 .filter(|format| {
-                    is_preferred_video_codec(format) && is_preferred_audio_codec(format)
+                    format.has_preferred_video_codec(options.preferred_video_codec)
+                        && format.has_preferred_audio_codec(options.preferred_audio_codec)
                 })
                 .cloned()
                 .collect();
@@ -176,9 +159,9 @@ impl Entry {
                 .filter(|format| {
                     format.kind() == kind
                         && if kind == file::Kind::Video {
-                            is_preferred_video_codec(format)
+                            format.has_preferred_video_codec(options.preferred_video_codec)
                         } else {
-                            is_preferred_audio_codec(format)
+                            format.has_preferred_audio_codec(options.preferred_audio_codec)
                         }
                 })
                 .cloned()

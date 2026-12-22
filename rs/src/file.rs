@@ -185,6 +185,21 @@ impl Format {
         self.frame_rate
     }
 
+    pub fn has_preferred_audio_codec(&self, preferred: audio::Codec) -> bool {
+        preferred == audio::Codec::Any || self.audio_codec.is_none_or(|codec| codec == preferred)
+    }
+
+    pub fn has_preferred_frame_rate(&self, preferred: video::FrameRate) -> bool {
+        preferred == video::FrameRate::Any
+            || self
+                .frame_rate
+                .is_none_or(|frame_rate| frame_rate == preferred)
+    }
+
+    pub fn has_preferred_video_codec(&self, preferred: video::Codec) -> bool {
+        preferred == video::Codec::Any || self.video_codec.is_none_or(|codec| codec == preferred)
+    }
+
     pub fn id(&self) -> &str {
         &self.id
     }

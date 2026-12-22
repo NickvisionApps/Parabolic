@@ -1,12 +1,22 @@
-use crate::{deno, dependencies, ffmpeg, keyring, process};
+use crate::{deno, dependencies, ffmpeg, keyring};
+#[cfg(unix)]
+use process_wrap::tokio::ProcessGroup;
+#[cfg(target_os = "linux")]
+use process_wrap::tokio::PropagateThreadDeath;
+use process_wrap::tokio::{CommandWrap, KillOnDrop};
+#[cfg(windows)]
+use process_wrap::tokio::{CreationFlags, JobObject};
 use std::{
     env,
     ffi::{OsStr, OsString},
     io,
     path::PathBuf,
+    process::Stdio,
 };
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
 use tokio_util::sync::CancellationToken;
+#[cfg(windows)]
+use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
 pub type ProcessOutputCallback = Box<dyn Fn(&str) + Send + Sync>;
 
@@ -110,8 +120,27 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
     if options.cancellation_token.is_cancelled() {
         return Err(Error::Cancelled);
     }
-    let mut process = process::Process::spawn(&executable_path(), &options.arguments)?;
-    let (Some(stdout), Some(mut stderr)) = (process.stdout(), process.stderr()) else {
+    let mut command = CommandWrap::with_new(executable_path(), |command| {
+        command
+            .args(&options.arguments)
+            .stderr(Stdio::piped())
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped());
+    });
+    command.wrap(KillOnDrop);
+    #[cfg(unix)]
+    command.wrap(ProcessGroup::leader());
+    #[cfg(target_os = "linux")]
+    command.wrap(PropagateThreadDeath::default());
+    #[cfg(windows)]
+    command
+        .wrap(CreationFlags(CREATE_NO_WINDOW))
+        .wrap(JobObject);
+    let mut child = command.spawn()?;
+    let Some(stdout) = child.stdout().take() else {
+        return Err(Error::MissingOutput);
+    };
+    let Some(mut stderr) = child.stderr().take() else {
         return Err(Error::MissingOutput);
     };
     let mut output = Vec::new();
@@ -137,12 +166,12 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
             result?;
         }
         _ = options.cancellation_token.cancelled() => {
-            process.kill();
-            let _ = process.wait().await;
+            let _ = child.start_kill();
+            let _ = child.wait().await;
             return Err(Error::Cancelled);
         }
     }
-    match process.wait().await? {
+    match child.wait().await? {
         _ if options.cancellation_token.is_cancelled() => Err(Error::Cancelled),
         status if !status.success() => {
             Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()))
