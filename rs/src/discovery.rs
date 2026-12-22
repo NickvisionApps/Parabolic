@@ -3,7 +3,6 @@ use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
-    cmp,
     collections::HashMap,
     ops,
     path::{Path, PathBuf},
@@ -307,21 +306,9 @@ impl Entry {
 
 impl Eq for Entry {}
 
-impl Ord for Entry {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.title.cmp(&other.title)
-    }
-}
-
 impl PartialEq for Entry {
     fn eq(&self, other: &Self) -> bool {
         self.url == other.url
-    }
-}
-
-impl PartialOrd for Entry {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
     }
 }
 
@@ -630,7 +617,7 @@ impl Result {
     }
 
     pub fn sort(&mut self) {
-        self.entries.sort();
+        self.entries.sort_by(|a, b| a.title.cmp(&b.title));
     }
 
     pub fn title(&self) -> &str {

@@ -3,7 +3,6 @@ use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use sqlx::SqlitePool;
 use std::{
-    cmp,
     path::{Path, PathBuf},
     slice,
     time::{Duration, SystemTime, UNIX_EPOCH},
@@ -135,21 +134,9 @@ impl Record {
 
 impl Eq for Record {}
 
-impl Ord for Record {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.downloaded_on.cmp(&other.downloaded_on)
-    }
-}
-
 impl PartialEq for Record {
     fn eq(&self, other: &Self) -> bool {
         self.url == other.url
-    }
-}
-
-impl PartialOrd for Record {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
     }
 }
 

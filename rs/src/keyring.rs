@@ -1,10 +1,7 @@
 use crate::{database, info};
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
-use std::{
-    cmp,
-    time::{Duration, SystemTime, UNIX_EPOCH},
-};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -145,24 +142,9 @@ impl Default for Credential {
 
 impl Eq for Credential {}
 
-impl Ord for Credential {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.name
-            .cmp(&other.name)
-            .then(self.created_on.cmp(&other.created_on))
-            .then(self.modified_on.cmp(&other.modified_on))
-    }
-}
-
 impl PartialEq for Credential {
     fn eq(&self, other: &Self) -> bool {
         self.name == other.name
-    }
-}
-
-impl PartialOrd for Credential {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
     }
 }
 
@@ -237,7 +219,7 @@ impl Store {
 
     pub async fn get_all(&self) -> Result<Vec<Credential>, Error> {
         Ok(sqlx::query_as::<_, Credential>(
-            "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials",
+            "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
         )
         .fetch_all(&self.pool)
         .await?)
