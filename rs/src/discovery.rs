@@ -1,4 +1,5 @@
 use crate::{audio, batch, cookies, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
+use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -15,8 +16,6 @@ use url::Url;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("the operation was cancelled")]
-    Cancelled,
     #[error("yt-dlp did not return a valid json")]
     InvalidOutput,
     #[error(transparent)]
@@ -27,7 +26,7 @@ pub enum Error {
     Ytdlp(#[from] ytdlp::Error),
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Entry {
     formats: Vec<file::Format>,
     kind: file::Kind,
@@ -80,7 +79,7 @@ pub struct Result {
 }
 
 impl Entry {
-    pub fn new(
+    fn new(
         json: &Value,
         options: &Options,
         suggested_save_folder: impl Into<PathBuf>,
@@ -281,10 +280,6 @@ impl Entry {
         self.requires_playlist_items_option
     }
 
-    pub fn set_requires_playlist_items_option(&mut self, value: bool) {
-        self.requires_playlist_items_option = value;
-    }
-
     pub fn subtitle_languages(&self) -> &[subtitle::Language] {
         &self.subtitle_languages
     }
@@ -391,23 +386,24 @@ impl Manager {
             .as_array()
             .filter(|entries| !entries.is_empty())
         {
-            let mut results = Vec::new();
-            for tab_url in entries
-                .iter()
-                .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
-                .filter_map(|entry| entry["url"].as_str())
-            {
-                results.push(
-                    Box::pin(self.discover(
-                        tab_url,
-                        suggested_save_folder,
-                        suggested_filename,
-                        credential,
-                        cancellation_token,
-                    ))
-                    .await?,
-                );
-            }
+            let results = stream::iter(
+                entries
+                    .iter()
+                    .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
+                    .filter_map(|entry| entry["url"].as_str()),
+            )
+            .map(|tab_url| {
+                Box::pin(self.discover(
+                    tab_url,
+                    suggested_save_folder,
+                    suggested_filename,
+                    credential,
+                    cancellation_token,
+                ))
+            })
+            .buffered(5)
+            .try_collect::<Vec<_>>()
+            .await?;
             if !results.is_empty()
                 && let Some(title) = json["title"].as_str()
             {
@@ -431,12 +427,9 @@ impl Manager {
     ) -> std::result::Result<Result, Error> {
         let mut results = Vec::new();
         let mut error = Error::NoUrls;
-        for item in batch::read_file(path).await {
-            if cancellation_token.is_cancelled() {
-                return Err(Error::Cancelled);
-            }
-            match self
-                .discover(
+        for discovery in stream::iter(batch::read_file(path).await)
+            .map(|item| async move {
+                self.discover(
                     item.url(),
                     item.suggested_save_folder(),
                     item.suggested_filename(),
@@ -444,10 +437,18 @@ impl Manager {
                     cancellation_token,
                 )
                 .await
-            {
+            })
+            .buffered(5)
+            .collect::<Vec<_>>()
+            .await
+        {
+            match discovery {
                 Ok(result) => results.push(result),
                 Err(e) => error = e,
             }
+        }
+        if cancellation_token.is_cancelled() {
+            return Err(ytdlp::Error::Cancelled.into());
         }
         if results.is_empty() {
             return Err(error);
@@ -581,7 +582,7 @@ impl Result {
         }
     }
 
-    pub fn from_json(
+    fn from_json(
         json: &Value,
         options: &Options,
         url: impl Into<String>,
