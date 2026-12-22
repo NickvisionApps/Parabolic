@@ -90,19 +90,19 @@ impl Entry {
             options.preferred_audio_codec == audio::Codec::Any
                 || format
                     .audio_codec()
-                    .is_none_or(|codec| *codec == options.preferred_audio_codec)
+                    .is_none_or(|codec| codec == options.preferred_audio_codec)
         };
         let is_preferred_frame_rate = |format: &file::Format| {
             options.preferred_frame_rate == video::FrameRate::Any
                 || format
                     .frame_rate()
-                    .is_none_or(|frame_rate| *frame_rate == options.preferred_frame_rate)
+                    .is_none_or(|frame_rate| frame_rate == options.preferred_frame_rate)
         };
         let is_preferred_video_codec = |format: &file::Format| {
             options.preferred_video_codec == video::Codec::Any
                 || format
                     .video_codec()
-                    .is_none_or(|codec| *codec == options.preferred_video_codec)
+                    .is_none_or(|codec| codec == options.preferred_video_codec)
         };
         let playlist_index = json["playlist_index"].as_i64();
         let url = json["url"].as_str().unwrap_or_default();
@@ -128,7 +128,7 @@ impl Entry {
             .flatten()
             .filter_map(|value| file::Format::deserialize(value).ok())
         {
-            if *format.kind() == file::Kind::Image
+            if format.kind() == file::Kind::Image
                 || (!options.include_super_resolutions
                     && format.id().to_ascii_lowercase().ends_with("-sr"))
             {
@@ -165,16 +165,16 @@ impl Entry {
             .into_iter()
             .find(|kind| {
                 !formats.iter().any(|format| {
-                    format.kind() == kind
+                    format.kind() == *kind
                         && *format != file::Format::none_video()
                         && *format != file::Format::none_audio()
-                }) && skipped_formats.iter().any(|format| format.kind() == kind)
+                }) && skipped_formats.iter().any(|format| format.kind() == *kind)
             })
         {
             let preferred_codec_formats: Vec<file::Format> = skipped_formats
                 .iter()
                 .filter(|format| {
-                    *format.kind() == kind
+                    format.kind() == kind
                         && if kind == file::Kind::Video {
                             is_preferred_video_codec(format)
                         } else {
@@ -187,7 +187,7 @@ impl Entry {
                 formats.extend(
                     skipped_formats
                         .into_iter()
-                        .filter(|format| *format.kind() == kind),
+                        .filter(|format| format.kind() == kind),
                 );
             } else {
                 formats.extend(preferred_codec_formats);
@@ -286,8 +286,8 @@ impl Entry {
         &self.formats
     }
 
-    pub fn kind(&self) -> &file::Kind {
-        &self.kind
+    pub fn kind(&self) -> file::Kind {
+        self.kind
     }
 
     pub fn playlist_index(&self) -> Option<i64> {
@@ -370,7 +370,7 @@ impl Manager {
                 self.extractor_options.proxy_url().to_owned(),
             ]);
         }
-        if *self.extractor_options.cookies_browser() != cookies::Browser::None {
+        if self.extractor_options.cookies_browser() != cookies::Browser::None {
             options.add_arguments([
                 "--cookies-from-browser".to_owned(),
                 self.extractor_options
@@ -538,32 +538,32 @@ impl Options {
         self.limit_characters = value;
     }
 
-    pub fn preferred_audio_codec(&self) -> &audio::Codec {
-        &self.preferred_audio_codec
+    pub fn preferred_audio_codec(&self) -> audio::Codec {
+        self.preferred_audio_codec
     }
 
     pub fn set_preferred_audio_codec(&mut self, value: audio::Codec) {
         self.preferred_audio_codec = value;
     }
 
-    pub fn preferred_frame_rate(&self) -> &video::FrameRate {
-        &self.preferred_frame_rate
+    pub fn preferred_frame_rate(&self) -> video::FrameRate {
+        self.preferred_frame_rate
     }
 
     pub fn set_preferred_frame_rate(&mut self, value: video::FrameRate) {
         self.preferred_frame_rate = value;
     }
 
-    pub fn preferred_subtitle_format(&self) -> &subtitle::Type {
-        &self.preferred_subtitle_format
+    pub fn preferred_subtitle_format(&self) -> subtitle::Type {
+        self.preferred_subtitle_format
     }
 
     pub fn set_preferred_subtitle_format(&mut self, value: subtitle::Type) {
         self.preferred_subtitle_format = value;
     }
 
-    pub fn preferred_video_codec(&self) -> &video::Codec {
-        &self.preferred_video_codec
+    pub fn preferred_video_codec(&self) -> video::Codec {
+        self.preferred_video_codec
     }
 
     pub fn set_preferred_video_codec(&mut self, value: video::Codec) {
