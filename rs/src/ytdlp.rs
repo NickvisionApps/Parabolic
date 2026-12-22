@@ -2,12 +2,10 @@ use crate::dependencies;
 use std::path::PathBuf;
 
 pub fn executable_path() -> PathBuf {
-    let mut path = dependencies::find("yt-dlp", dependencies::SearchOption::Local);
-    if path.exists() {
+    if let Some(path) = dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
         return path;
     }
-    path = dependencies::find("yt-dlp", dependencies::SearchOption::Global);
-    if path.exists() {
+    if let Some(path) = dependencies::find("yt-dlp", dependencies::SearchOption::Global) {
         return path;
     }
     PathBuf::from("yt-dlp")

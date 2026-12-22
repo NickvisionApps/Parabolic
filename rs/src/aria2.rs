@@ -61,8 +61,7 @@ impl Default for Options {
 }
 
 pub fn executable_path() -> PathBuf {
-    let path = dependencies::find("aria2c", dependencies::SearchOption::Global);
-    if path.exists() {
+    if let Some(path) = dependencies::find("aria2c", dependencies::SearchOption::Global) {
         return path;
     }
     PathBuf::from("aria2c")
