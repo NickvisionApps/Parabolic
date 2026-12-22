@@ -1,11 +1,11 @@
-use crate::{audio, batch, cookies, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
+use crate::{audio, batch, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
 use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
     cmp,
     collections::HashMap,
-    mem, ops,
+    ops,
     path::{Path, PathBuf},
     slice,
     sync::atomic::{self, AtomicU32},
@@ -342,41 +342,8 @@ impl Manager {
         if self.discovery_options.limit_characters {
             options.add_argument("--windows-filenames");
         }
-        if !self.extractor_options.proxy_url().is_empty() {
-            options.add_argument("--proxy");
-            options.add_argument(self.extractor_options.proxy_url());
-        }
-        if self.extractor_options.cookies_browser() != cookies::Browser::None {
-            options.add_argument("--cookies-from-browser");
-            options.add_argument(
-                self.extractor_options
-                    .cookies_browser()
-                    .to_argument_string(),
-            );
-        } else if self.extractor_options.cookies_path().exists() {
-            options.add_argument("--cookies");
-            options.add_argument(self.extractor_options.cookies_path());
-        }
-        let mut current = String::new();
-        let mut in_quotes = false;
-        let mut has_token = false;
-        for c in self.discovery_options.ytdlp_arguments.chars() {
-            if c == '"' {
-                in_quotes = !in_quotes;
-                has_token = true;
-            } else if !in_quotes && matches!(c, ' ' | '\t'..='\r') {
-                if has_token {
-                    options.add_argument(mem::take(&mut current));
-                    has_token = false;
-                }
-            } else {
-                current.push(c);
-                has_token = true;
-            }
-        }
-        if has_token {
-            options.add_argument(current);
-        }
+        options.add_extractor_options(&self.extractor_options);
+        options.add_user_arguments(&self.discovery_options.ytdlp_arguments);
         let output = ytdlp::execute(&options).await?;
         if !output.trim_start().starts_with('{') {
             return Err(Error::InvalidOutput);

@@ -1,4 +1,4 @@
-use crate::{deno, dependencies, ffmpeg, keyring};
+use crate::{cookies, deno, dependencies, extractor, ffmpeg, keyring};
 #[cfg(unix)]
 use process_wrap::tokio::ProcessGroup;
 #[cfg(target_os = "linux")]
@@ -9,7 +9,7 @@ use process_wrap::tokio::{CreationFlags, JobObject};
 use std::{
     env,
     ffi::{OsStr, OsString},
-    io,
+    io, mem,
     path::PathBuf,
     process::Stdio,
 };
@@ -90,6 +90,43 @@ impl Options {
                 self.add_argument("--password");
                 self.add_argument(credential.password());
             }
+        }
+    }
+
+    pub fn add_extractor_options(&mut self, options: &extractor::Options) {
+        if !options.proxy_url().is_empty() {
+            self.add_argument("--proxy");
+            self.add_argument(options.proxy_url());
+        }
+        if options.cookies_browser() != cookies::Browser::None {
+            self.add_argument("--cookies-from-browser");
+            self.add_argument(options.cookies_browser().to_argument_string());
+        } else if options.cookies_path().exists() {
+            self.add_argument("--cookies");
+            self.add_argument(options.cookies_path());
+        }
+    }
+
+    pub fn add_user_arguments(&mut self, arguments: &str) {
+        let mut current = String::new();
+        let mut in_quotes = false;
+        let mut has_token = false;
+        for c in arguments.chars() {
+            if c == '"' {
+                in_quotes = !in_quotes;
+                has_token = true;
+            } else if !in_quotes && matches!(c, ' ' | '\t'..='\r') {
+                if has_token {
+                    self.add_argument(mem::take(&mut current));
+                    has_token = false;
+                }
+            } else {
+                current.push(c);
+                has_token = true;
+            }
+        }
+        if has_token {
+            self.add_argument(current);
         }
     }
 
