@@ -14,6 +14,8 @@ pub enum Error {
     Database(#[from] database::Error),
     #[error("the credential name cannot be empty")]
     EmptyName,
+    #[error(transparent)]
+    Join(#[from] tokio::task::JoinError),
     #[error("the credential could not be found")]
     NotFound,
     #[error(transparent)]
@@ -198,8 +200,12 @@ impl Store {
             }
         })?;
         if !credential.password.is_empty() {
-            ::keyring::Entry::new(info::APP_ID, &credential.name)
-                .and_then(|entry| entry.set_password(&credential.password))?;
+            let credential = credential.clone();
+            tokio::task::spawn_blocking(move || {
+                ::keyring::Entry::new(info::APP_ID, &credential.name)
+                    .and_then(|entry| entry.set_password(&credential.password))
+            })
+            .await??;
         }
         transaction.commit().await?;
         Ok(())
@@ -216,8 +222,11 @@ impl Store {
         .fetch_optional(&self.pool)
         .await?
         .ok_or(Error::NotFound)?;
-        credential.password = match ::keyring::Entry::new(info::APP_ID, name)
-            .and_then(|entry| entry.get_password())
+        let name = name.to_owned();
+        credential.password = match tokio::task::spawn_blocking(move || {
+            ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.get_password())
+        })
+        .await?
         {
             Ok(password) => password,
             Err(::keyring::Error::NoEntry) => String::new(),
@@ -247,7 +256,11 @@ impl Store {
         {
             return Err(Error::NotFound);
         }
-        match ::keyring::Entry::new(info::APP_ID, name).and_then(|entry| entry.delete_credential())
+        let name = name.to_owned();
+        match tokio::task::spawn_blocking(move || {
+            ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.delete_credential())
+        })
+        .await?
         {
             Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
             Err(e) => Err(Error::Platform(e)),
@@ -274,13 +287,18 @@ impl Store {
         {
             return Err(Error::NotFound);
         }
-        match ::keyring::Entry::new(info::APP_ID, &credential.name).and_then(|entry| {
-            if credential.password.is_empty() {
-                entry.delete_credential()
-            } else {
-                entry.set_password(&credential.password)
-            }
-        }) {
+        let credential = credential.clone();
+        match tokio::task::spawn_blocking(move || {
+            ::keyring::Entry::new(info::APP_ID, &credential.name).and_then(|entry| {
+                if credential.password.is_empty() {
+                    entry.delete_credential()
+                } else {
+                    entry.set_password(&credential.password)
+                }
+            })
+        })
+        .await?
+        {
             Ok(()) | Err(::keyring::Error::NoEntry) => {}
             Err(e) => return Err(Error::Platform(e)),
         }

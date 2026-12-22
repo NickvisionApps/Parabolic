@@ -431,7 +431,7 @@ impl Manager {
     ) -> std::result::Result<Result, Error> {
         let mut results = Vec::new();
         let mut error = Error::NoUrls;
-        for item in batch::read_file(path) {
+        for item in batch::read_file(path).await {
             if cancellation_token.is_cancelled() {
                 return Err(Error::Cancelled);
             }

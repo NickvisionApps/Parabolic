@@ -145,8 +145,9 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
     };
     let mut output = Vec::new();
     let mut error = Vec::new();
-    tokio::select! {
-        result = async {
+    let Some(_) = options
+        .cancellation_token
+        .run_until_cancelled(async {
             tokio::try_join!(
                 async {
                     let mut stdout = BufReader::new(stdout);
@@ -162,15 +163,14 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
                 },
                 stderr.read_to_end(&mut error)
             )
-        } => {
-            result?;
-        }
-        _ = options.cancellation_token.cancelled() => {
-            let _ = child.start_kill();
-            let _ = child.wait().await;
-            return Err(Error::Cancelled);
-        }
-    }
+        })
+        .await
+        .transpose()?
+    else {
+        let _ = child.start_kill();
+        let _ = child.wait().await;
+        return Err(Error::Cancelled);
+    };
     match child.wait().await? {
         _ if options.cancellation_token.is_cancelled() => Err(Error::Cancelled),
         status if !status.success() => {
