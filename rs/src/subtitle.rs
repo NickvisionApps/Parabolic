@@ -1,3 +1,4 @@
+use crate::translation;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt};
@@ -44,6 +45,14 @@ impl Language {
 
     pub fn set_language(&mut self, value: impl Into<String>) {
         self.language = value.into();
+    }
+
+    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+        if self.is_auto_generated {
+            format!("{} ({})", self.language, translator._g("Auto-generated"))
+        } else {
+            self.language.clone()
+        }
     }
 }
 

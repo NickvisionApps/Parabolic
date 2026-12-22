@@ -313,6 +313,14 @@ impl WindowGeometry {
         self.height = height;
     }
 
+    pub fn is_maximized(&self) -> bool {
+        self.is_maximized
+    }
+
+    pub fn set_is_maximized(&mut self, is_maximized: bool) {
+        self.is_maximized = is_maximized;
+    }
+
     pub fn x(&self) -> i32 {
         self.x
     }
