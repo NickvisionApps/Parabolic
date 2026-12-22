@@ -59,11 +59,9 @@ impl fmt::Display for Language {
 
 impl Ord for Language {
     fn cmp(&self, other: &Self) -> cmp::Ordering {
-        if self.is_auto_generated != other.is_auto_generated {
-            self.is_auto_generated.cmp(&other.is_auto_generated)
-        } else {
-            self.language.cmp(&other.language)
-        }
+        self.is_auto_generated
+            .cmp(&other.is_auto_generated)
+            .then_with(|| self.language.cmp(&other.language))
     }
 }
 

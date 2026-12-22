@@ -25,9 +25,8 @@ impl Image {
                 .build()
                 .ok()
         });
-        static DEFAULT_THUMBNAIL: Bytes = Bytes::from_static(include_bytes!(
-            "../../resources/default_thumbnail.jpg"
-        ));
+        static DEFAULT_THUMBNAIL: Bytes =
+            Bytes::from_static(include_bytes!("../../resources/default_thumbnail.jpg"));
         if let Some(bytes) = CACHE
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
