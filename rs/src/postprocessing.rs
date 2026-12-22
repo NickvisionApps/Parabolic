@@ -1,8 +1,8 @@
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::cmp;
+use std::thread;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Executable {
     #[default]
@@ -12,7 +12,7 @@ pub enum Executable {
     FFprobe,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Step {
     #[default]
@@ -92,8 +92,8 @@ impl Argument {
         self.args = value.into();
     }
 
-    pub fn executable(&self) -> &Executable {
-        &self.executable
+    pub fn executable(&self) -> Executable {
+        self.executable
     }
 
     pub fn set_executable(&mut self, value: Executable) {
@@ -108,8 +108,8 @@ impl Argument {
         self.name = value.into();
     }
 
-    pub fn step(&self) -> &Step {
-        &self.step
+    pub fn step(&self) -> Step {
+        self.step
     }
 
     pub fn set_step(&mut self, value: Step) {
@@ -142,24 +142,12 @@ impl Argument {
             Step::FixupTimestamp => "FixupTimestamp",
             Step::FixupDuration => "FixupDuration",
         };
-        match (&self.step, &self.executable) {
+        match (self.step, self.executable) {
             (Step::None, Executable::None) => self.args.clone(),
             (Step::None, _) => format!("{}:{}", executable, self.args),
             (_, Executable::None) => format!("{}:{}", step, self.args),
             _ => format!("{}+{}:{}", step, executable, self.args),
         }
-    }
-}
-
-impl Ord for Argument {
-    fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.name.cmp(&other.name)
-    }
-}
-
-impl PartialOrd for Argument {
-    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-        Some(self.cmp(other))
     }
 }
 
@@ -225,11 +213,11 @@ impl Options {
     }
 
     pub fn set_threads(&mut self, value: i32) {
-        let max = std::thread::available_parallelism().map_or(1, |threads| threads.get() as i32);
-        self.threads = if !(1..=max).contains(&value) {
-            max
-        } else {
+        let max = thread::available_parallelism().map_or(1, |threads| threads.get() as i32);
+        self.threads = if (1..=max).contains(&value) {
             value
+        } else {
+            max
         };
     }
 }
@@ -244,7 +232,7 @@ impl Default for Options {
             embed_subtitles: true,
             embed_thumbnails: true,
             remove_source_data: false,
-            threads: std::thread::available_parallelism().map_or(1, |threads| threads.get() as i32),
+            threads: thread::available_parallelism().map_or(1, |threads| threads.get() as i32),
         }
     }
 }

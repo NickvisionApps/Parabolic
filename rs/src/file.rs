@@ -222,17 +222,14 @@ impl Format {
                     .as_ref()
                     .map(|language| language.to_translated_string(translator)),
                 self.video_codec
-                    .as_ref()
-                    .filter(|codec| **codec != video::Codec::Any)
-                    .map(ToString::to_string),
+                    .filter(|codec| *codec != video::Codec::Any)
+                    .map(|codec| codec.to_string()),
                 self.frame_rate
-                    .as_ref()
-                    .filter(|frame_rate| **frame_rate != video::FrameRate::Any)
+                    .filter(|frame_rate| *frame_rate != video::FrameRate::Any)
                     .map(|frame_rate| frame_rate.to_translated_string(translator)),
                 self.audio_codec
-                    .as_ref()
-                    .filter(|codec| **codec != audio::Codec::Any)
-                    .map(ToString::to_string),
+                    .filter(|codec| *codec != audio::Codec::Any)
+                    .map(|codec| codec.to_string()),
                 self.bitrate.map(|bitrate| format!("{bitrate}k")),
             ],
             Kind::Audio => vec![
@@ -241,9 +238,8 @@ impl Format {
                     .as_ref()
                     .map(|language| language.to_translated_string(translator)),
                 self.audio_codec
-                    .as_ref()
-                    .filter(|codec| **codec != audio::Codec::Any)
-                    .map(ToString::to_string),
+                    .filter(|codec| *codec != audio::Codec::Any)
+                    .map(|codec| codec.to_string()),
             ],
             Kind::Image => vec![
                 self.video_resolution

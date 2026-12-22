@@ -30,10 +30,10 @@ impl Options {
     }
 
     pub fn set_max_connections_per_server(&mut self, value: i32) {
-        self.max_connections_per_server = if !(1..=16).contains(&value) {
-            16
-        } else {
+        self.max_connections_per_server = if (1..=16).contains(&value) {
             value
+        } else {
+            16
         };
     }
 
@@ -42,10 +42,10 @@ impl Options {
     }
 
     pub fn set_min_split_size(&mut self, value: i32) {
-        self.min_split_size = if !(1..=1024).contains(&value) {
-            20
-        } else {
+        self.min_split_size = if (1..=1024).contains(&value) {
             value
+        } else {
+            20
         };
     }
 }

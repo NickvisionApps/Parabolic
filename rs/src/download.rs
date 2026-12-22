@@ -71,7 +71,7 @@ impl Options {
     }
 
     pub fn set_max_number_of_active_downloads(&mut self, value: i32) {
-        self.max_number_of_active_downloads = if !(1..=10).contains(&value) { 5 } else { value };
+        self.max_number_of_active_downloads = if (1..=10).contains(&value) { value } else { 5 };
     }
 
     pub fn overwrite_existing_files(&self) -> bool {

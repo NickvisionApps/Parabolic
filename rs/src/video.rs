@@ -139,10 +139,10 @@ impl FromStr for Resolution {
                 return Err(Error::InvalidResolution(s.to_owned()));
             }
             let width = parts[0]
-                .parse::<i32>()
+                .parse()
                 .map_err(|_| Error::InvalidWidth(parts[0].to_owned()))?;
             let height = parts[1]
-                .parse::<i32>()
+                .parse()
                 .map_err(|_| Error::InvalidHeight(parts[1].to_owned()))?;
             Ok(Self::new(width, height))
         }

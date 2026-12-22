@@ -30,10 +30,10 @@ impl Options {
     pub fn new(language: impl Into<String>) -> Self {
         let language = language.into();
         Self {
-            language: if !language.is_empty() {
-                language
-            } else {
+            language: if language.is_empty() {
                 FOLLOW_SYSTEM_LANGUAGE.to_owned()
+            } else {
+                language
             },
         }
     }
@@ -44,10 +44,10 @@ impl Options {
 
     pub fn set_language(&mut self, value: impl Into<String>) {
         let value = value.into();
-        self.language = if !value.is_empty() {
-            value
-        } else {
+        self.language = if value.is_empty() {
             FOLLOW_SYSTEM_LANGUAGE.to_owned()
+        } else {
+            value
         };
     }
 }
