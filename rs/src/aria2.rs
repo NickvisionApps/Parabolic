@@ -1,4 +1,6 @@
+use crate::dependencies;
 use serde::{Deserialize, Serialize};
+use std::path::PathBuf;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -56,4 +58,12 @@ impl Default for Options {
             min_split_size: 20,
         }
     }
+}
+
+pub fn executable_path() -> PathBuf {
+    let path = dependencies::find("aria2c", dependencies::SearchOption::Global);
+    if path.exists() {
+        return path;
+    }
+    PathBuf::from("aria2c")
 }
