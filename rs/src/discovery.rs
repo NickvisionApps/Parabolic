@@ -357,36 +357,28 @@ impl Manager {
         cancellation_token: &CancellationToken,
     ) -> std::result::Result<Result, Error> {
         let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
-        options.add_arguments(
-            ["--dump-single-json", "--skip-download", "--ignore-errors"].map(String::from),
-        );
+        options.add_argument("--dump-single-json");
+        options.add_argument("--skip-download");
+        options.add_argument("--ignore-errors");
         options.add_credential(credential);
         if self.discovery_options.limit_characters {
             options.add_argument("--windows-filenames");
         }
         if !self.extractor_options.proxy_url().is_empty() {
-            options.add_arguments([
-                "--proxy".to_owned(),
-                self.extractor_options.proxy_url().to_owned(),
-            ]);
+            options.add_argument("--proxy");
+            options.add_argument(self.extractor_options.proxy_url());
         }
         if self.extractor_options.cookies_browser() != cookies::Browser::None {
-            options.add_arguments([
-                "--cookies-from-browser".to_owned(),
+            options.add_argument("--cookies-from-browser");
+            options.add_argument(
                 self.extractor_options
                     .cookies_browser()
                     .to_argument_string(),
-            ]);
+            );
         } else if self.extractor_options.cookies_path().exists() {
-            options.add_arguments([
-                "--cookies".to_owned(),
-                self.extractor_options
-                    .cookies_path()
-                    .to_string_lossy()
-                    .into_owned(),
-            ]);
+            options.add_argument("--cookies");
+            options.add_argument(self.extractor_options.cookies_path());
         }
-        let mut arguments = Vec::new();
         let mut current = String::new();
         let mut in_quotes = false;
         let mut has_token = false;
@@ -396,7 +388,7 @@ impl Manager {
                 has_token = true;
             } else if !in_quotes && matches!(c, ' ' | '\t'..='\r') {
                 if has_token {
-                    arguments.push(mem::take(&mut current));
+                    options.add_argument(mem::take(&mut current));
                     has_token = false;
                 }
             } else {
@@ -405,9 +397,8 @@ impl Manager {
             }
         }
         if has_token {
-            arguments.push(current);
+            options.add_argument(current);
         }
-        options.add_arguments(arguments);
         let output = ytdlp::execute(&options).await?;
         if !output.trim_start().starts_with('{') {
             return Err(Error::InvalidOutput);

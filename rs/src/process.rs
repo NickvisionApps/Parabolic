@@ -1,7 +1,9 @@
 #[cfg(windows)]
 use std::ffi::c_void;
 use std::{
+    ffi::OsString,
     io,
+    path::Path,
     process::{ExitStatus, Stdio},
 };
 use tokio::process::{Child, ChildStderr, ChildStdout, Command};
@@ -24,11 +26,8 @@ pub struct Process {
 }
 
 impl Process {
-    pub fn spawn(arguments: &[String]) -> Result<Self, io::Error> {
-        let (program, arguments) = arguments
-            .split_first()
-            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "no program to spawn"))?;
-        let mut command = Command::new(program);
+    pub fn spawn(executable: &Path, arguments: &[OsString]) -> Result<Self, io::Error> {
+        let mut command = Command::new(executable);
         command
             .args(arguments)
             .kill_on_drop(true)

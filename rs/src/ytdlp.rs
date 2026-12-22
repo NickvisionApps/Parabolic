@@ -1,5 +1,10 @@
 use crate::{deno, dependencies, ffmpeg, keyring, process};
-use std::{env, io, path::PathBuf};
+use std::{
+    env,
+    ffi::{OsStr, OsString},
+    io,
+    path::PathBuf,
+};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
 use tokio_util::sync::CancellationToken;
 
@@ -18,36 +23,38 @@ pub enum Error {
 }
 
 pub struct Options {
-    arguments: Vec<String>,
+    arguments: Vec<OsString>,
     cancellation_token: CancellationToken,
     output_callback: Option<ProcessOutputCallback>,
 }
 
 impl Options {
     pub fn new(
-        url: impl Into<String>,
+        url: impl Into<OsString>,
         output_callback: Option<ProcessOutputCallback>,
         cancellation_token: CancellationToken,
     ) -> Self {
-        let mut arguments = vec![
-            executable_path().to_string_lossy().into_owned(),
+        let mut arguments: Vec<OsString> = vec![
             url.into(),
-            "--ignore-config".to_owned(),
-            "--no-warnings".to_owned(),
-            "--ffmpeg-location".to_owned(),
-            ffmpeg::executable_path().to_string_lossy().into_owned(),
-            "--js-runtimes".to_owned(),
-            format!("deno:{}", deno::executable_path().display()),
-            "--paths".to_owned(),
-            format!("temp:{}", dirs::cache_dir().unwrap_or_default().display()),
+            "--ignore-config".into(),
+            "--no-warnings".into(),
+            "--ffmpeg-location".into(),
+            ffmpeg::executable_path().into(),
+            "--js-runtimes".into(),
+            OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
+            "--paths".into(),
+            OsString::from_iter([
+                OsStr::new("temp:"),
+                dirs::cache_dir().unwrap_or_default().as_os_str(),
+            ]),
         ];
         if let Some(plugins) = env::current_exe()
             .ok()
             .and_then(|path| path.parent().map(|directory| directory.join("plugins")))
             .filter(|plugins| plugins.exists())
         {
-            arguments.push("--plugins".to_owned());
-            arguments.push(plugins.to_string_lossy().into_owned());
+            arguments.push("--plugins".into());
+            arguments.push(plugins.into_os_string());
         }
         Self {
             arguments,
@@ -56,12 +63,8 @@ impl Options {
         }
     }
 
-    pub fn add_argument(&mut self, argument: impl Into<String>) {
+    pub fn add_argument(&mut self, argument: impl Into<OsString>) {
         self.arguments.push(argument.into());
-    }
-
-    pub fn add_arguments(&mut self, arguments: impl IntoIterator<Item = String>) {
-        self.arguments.extend(arguments);
     }
 
     pub fn add_credential(&mut self, credential: Option<&keyring::Credential>) {
@@ -69,22 +72,18 @@ impl Options {
             && !credential.password().is_empty()
         {
             if credential.username().is_empty() {
-                self.arguments.extend([
-                    "--video-password".to_owned(),
-                    credential.password().to_owned(),
-                ]);
+                self.add_argument("--video-password");
+                self.add_argument(credential.password());
             } else {
-                self.arguments.extend([
-                    "--username".to_owned(),
-                    credential.username().to_owned(),
-                    "--password".to_owned(),
-                    credential.password().to_owned(),
-                ]);
+                self.add_argument("--username");
+                self.add_argument(credential.username());
+                self.add_argument("--password");
+                self.add_argument(credential.password());
             }
         }
     }
 
-    pub fn arguments(&self) -> &[String] {
+    pub fn arguments(&self) -> &[OsString] {
         &self.arguments
     }
 
@@ -111,7 +110,7 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
     if options.cancellation_token.is_cancelled() {
         return Err(Error::Cancelled);
     }
-    let mut process = process::Process::spawn(&options.arguments)?;
+    let mut process = process::Process::spawn(&executable_path(), &options.arguments)?;
     let (Some(stdout), Some(mut stderr)) = (process.stdout(), process.stderr()) else {
         return Err(Error::MissingOutput);
     };
