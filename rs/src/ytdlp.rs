@@ -171,11 +171,10 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
         let _ = child.wait().await;
         return Err(Error::Cancelled);
     };
-    match child.wait().await? {
-        _ if options.cancellation_token.is_cancelled() => Err(Error::Cancelled),
-        status if !status.success() => {
-            Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()))
-        }
-        _ => Ok(String::from_utf8_lossy(&output).into_owned()),
+    if child.wait().await?.success() {
+        Ok(String::from_utf8(output)
+            .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned()))
+    } else {
+        Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()))
     }
 }
