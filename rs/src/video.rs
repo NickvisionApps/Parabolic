@@ -33,6 +33,29 @@ pub struct Resolution {
     width: i32,
 }
 
+impl fmt::Display for Codec {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Codec::Any => "Any",
+            Codec::H265 => "H.265",
+            Codec::Vp9 => "VP9",
+            Codec::Av01 => "AV1",
+            Codec::H264 => "H.264",
+        })
+    }
+}
+
+impl FrameRate {
+    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+        match self {
+            FrameRate::Any => translator._g("Any").to_owned(),
+            FrameRate::Fps24 => translator._f("{} FPS", &[&24]),
+            FrameRate::Fps30 => translator._f("{} FPS", &[&30]),
+            FrameRate::Fps60 => translator._f("{} FPS", &[&60]),
+        }
+    }
+}
+
 impl Resolution {
     pub fn new(width: i32, height: i32) -> Self {
         Self {

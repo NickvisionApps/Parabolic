@@ -1,4 +1,6 @@
+use crate::translation;
 use serde_repr::{Deserialize_repr, Serialize_repr};
+use std::fmt;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -15,23 +17,45 @@ pub enum Codec {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Language {
-    language: String,
     audio_description: bool,
+    language: String,
+}
+
+impl fmt::Display for Codec {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Codec::Any => "Any",
+            Codec::Flac => "FLAC",
+            Codec::Wav => "WAV",
+            Codec::Opus => "OPUS",
+            Codec::Aac => "AAC",
+            Codec::Mp4a => "MP4A",
+            Codec::Mp3 => "MP3",
+        })
+    }
 }
 
 impl Language {
     pub fn new(language: impl Into<String>, audio_description: bool) -> Self {
         Self {
-            language: language.into(),
             audio_description,
+            language: language.into(),
         }
+    }
+
+    pub fn has_audio_description(&self) -> bool {
+        self.audio_description
     }
 
     pub fn language(&self) -> &str {
         &self.language
     }
 
-    pub fn has_audio_description(&self) -> bool {
-        self.audio_description
+    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+        if self.audio_description {
+            format!("{} ({})", self.language, translator._g("Audio Description"))
+        } else {
+            self.language.clone()
+        }
     }
 }

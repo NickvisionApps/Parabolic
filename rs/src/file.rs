@@ -1,10 +1,14 @@
+use crate::{audio, subtitle, translation, video};
+use serde::{Deserialize, Deserializer};
 use serde_repr::{Deserialize_repr, Serialize_repr};
+use std::{cmp, fmt, time::Duration};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub enum Kind {
     Video,
     Audio,
     Image,
+    #[default]
     Unknown,
 }
 
@@ -24,4 +28,420 @@ pub enum Type {
     Flac,
     Wav,
     Ogg,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Format {
+    audio_codec: Option<audio::Codec>,
+    audio_language: Option<audio::Language>,
+    bitrate: Option<f64>,
+    bytes: u64,
+    extension: String,
+    frame_rate: Option<video::FrameRate>,
+    id: String,
+    kind: Kind,
+    protocol: String,
+    video_codec: Option<video::Codec>,
+    video_resolution: Option<video::Resolution>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(default)]
+pub struct TimeFrame {
+    #[serde(alias = "End", deserialize_with = "deserialize_seconds")]
+    end: Duration,
+    #[serde(alias = "Start", deserialize_with = "deserialize_seconds")]
+    start: Duration,
+}
+
+impl Type {
+    pub fn dot_extension(&self) -> &'static str {
+        match self {
+            Type::VideoGeneric => "",
+            Type::Mp4 => ".mp4",
+            Type::Webm => ".webm",
+            Type::Mkv => ".mkv",
+            Type::Mov => ".mov",
+            Type::Avi => ".avi",
+            Type::AudioGeneric => "",
+            Type::Mp3 => ".mp3",
+            Type::M4a => ".m4a",
+            Type::Opus => ".opus",
+            Type::Flac => ".flac",
+            Type::Wav => ".wav",
+            Type::Ogg => ".ogg",
+        }
+    }
+
+    pub fn is_audio(&self) -> bool {
+        matches!(
+            self,
+            Type::AudioGeneric
+                | Type::Mp3
+                | Type::M4a
+                | Type::Opus
+                | Type::Flac
+                | Type::Wav
+                | Type::Ogg
+        )
+    }
+
+    pub fn is_generic(&self) -> bool {
+        matches!(self, Type::VideoGeneric | Type::AudioGeneric)
+    }
+
+    pub fn is_video(&self) -> bool {
+        matches!(
+            self,
+            Type::VideoGeneric | Type::Mp4 | Type::Webm | Type::Mkv | Type::Mov | Type::Avi
+        )
+    }
+
+    pub fn should_recode(&self) -> bool {
+        matches!(self, Type::Webm | Type::Mov | Type::Avi)
+    }
+
+    pub fn supports_subtitle(&self, subtitle_type: &subtitle::Type) -> bool {
+        match subtitle_type {
+            subtitle::Type::Any | subtitle::Type::Vtt => self.is_video() && *self != Type::Avi,
+            subtitle::Type::Srt => self.is_video() && !matches!(self, Type::Webm | Type::Avi),
+            subtitle::Type::Ass => self.is_video() && *self != Type::Mkv,
+            subtitle::Type::Lrc => self.is_audio(),
+        }
+    }
+
+    pub fn supports_thumbnails(&self) -> bool {
+        matches!(
+            self,
+            Type::Mp4
+                | Type::Mkv
+                | Type::Mov
+                | Type::Mp3
+                | Type::M4a
+                | Type::Opus
+                | Type::Flac
+                | Type::Ogg
+        )
+    }
+}
+
+impl Format {
+    pub fn new(id: impl Into<String>, protocol: impl Into<String>, kind: Kind) -> Self {
+        Self {
+            id: id.into(),
+            kind,
+            protocol: protocol.into(),
+            ..Self::default()
+        }
+    }
+
+    pub fn best_audio() -> Self {
+        Self::new("BEST_AUDIO", "BEST", Kind::Audio)
+    }
+
+    pub fn best_video() -> Self {
+        Self::new("BEST_VIDEO", "BEST", Kind::Video)
+    }
+
+    pub fn none_audio() -> Self {
+        Self::new("NONE_AUDIO", "NONE", Kind::Audio)
+    }
+
+    pub fn none_video() -> Self {
+        Self::new("NONE_VIDEO", "NONE", Kind::Video)
+    }
+
+    pub fn worst_audio() -> Self {
+        Self::new("WORST_AUDIO", "WORST", Kind::Audio)
+    }
+
+    pub fn worst_video() -> Self {
+        Self::new("WORST_VIDEO", "WORST", Kind::Video)
+    }
+
+    pub fn audio_codec(&self) -> Option<&audio::Codec> {
+        self.audio_codec.as_ref()
+    }
+
+    pub fn audio_language(&self) -> Option<&audio::Language> {
+        self.audio_language.as_ref()
+    }
+
+    pub fn bitrate(&self) -> Option<f64> {
+        self.bitrate
+    }
+
+    pub fn bytes(&self) -> u64 {
+        self.bytes
+    }
+
+    pub fn extension(&self) -> &str {
+        &self.extension
+    }
+
+    pub fn frame_rate(&self) -> Option<&video::FrameRate> {
+        self.frame_rate.as_ref()
+    }
+
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
+    pub fn kind(&self) -> &Kind {
+        &self.kind
+    }
+
+    pub fn protocol(&self) -> &str {
+        &self.protocol
+    }
+
+    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+        let mut sections: Vec<String> = match self.kind {
+            Kind::Video => vec![
+                self.video_resolution
+                    .as_ref()
+                    .map(|resolution| resolution.to_translated_string(translator)),
+                self.audio_language
+                    .as_ref()
+                    .map(|language| language.to_translated_string(translator)),
+                self.video_codec
+                    .as_ref()
+                    .filter(|codec| **codec != video::Codec::Any)
+                    .map(ToString::to_string),
+                self.frame_rate
+                    .as_ref()
+                    .filter(|frame_rate| **frame_rate != video::FrameRate::Any)
+                    .map(|frame_rate| frame_rate.to_translated_string(translator)),
+                self.audio_codec
+                    .as_ref()
+                    .filter(|codec| **codec != audio::Codec::Any)
+                    .map(ToString::to_string),
+                self.bitrate.map(|bitrate| format!("{bitrate}k")),
+            ],
+            Kind::Audio => vec![
+                self.bitrate.map(|bitrate| format!("{bitrate}k")),
+                self.audio_language
+                    .as_ref()
+                    .map(|language| language.to_translated_string(translator)),
+                self.audio_codec
+                    .as_ref()
+                    .filter(|codec| **codec != audio::Codec::Any)
+                    .map(ToString::to_string),
+            ],
+            Kind::Image => vec![
+                self.video_resolution
+                    .as_ref()
+                    .map(|resolution| resolution.to_translated_string(translator)),
+            ],
+            Kind::Unknown => Vec::new(),
+        }
+        .into_iter()
+        .flatten()
+        .collect();
+        if self.bytes > 0 {
+            let bytes = self.bytes as f64;
+            sections.push(if bytes > 1024.0 * 1024.0 * 1024.0 {
+                translator._f("{:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
+            } else if bytes > 1024.0 * 1024.0 {
+                translator._f("{:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
+            } else if bytes > 1024.0 {
+                translator._f("{:.2f} KiB", &[&(bytes / 1024.0)])
+            } else {
+                translator._f("{:.2f} B", &[&bytes])
+            });
+        }
+        let id = match self.id.as_str() {
+            "BEST_VIDEO" | "BEST_AUDIO" => translator._g("Best"),
+            "WORST_VIDEO" | "WORST_AUDIO" => translator._g("Worst"),
+            "NONE_VIDEO" | "NONE_AUDIO" => translator._g("None"),
+            _ => self.id.as_str(),
+        };
+        if sections.is_empty() {
+            id.to_owned()
+        } else {
+            format!("{} ({})", sections.join(" | "), id)
+        }
+    }
+
+    pub fn video_codec(&self) -> Option<&video::Codec> {
+        self.video_codec.as_ref()
+    }
+
+    pub fn video_resolution(&self) -> Option<&video::Resolution> {
+        self.video_resolution.as_ref()
+    }
+}
+
+impl<'de> Deserialize<'de> for Format {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let json = serde_json::Value::deserialize(deserializer)?;
+        let id = json["format_id"].as_str().unwrap_or_default().to_owned();
+        let resolution = json["resolution"].as_str().unwrap_or_default();
+        let (kind, video_resolution) = if resolution == "audio only" {
+            (Kind::Audio, None)
+        } else if json["format_note"].as_str() == Some("storyboard") {
+            (Kind::Image, resolution.parse().ok())
+        } else {
+            (Kind::Video, resolution.parse().ok())
+        };
+        let acodec = json["acodec"]
+            .as_str()
+            .map(str::to_lowercase)
+            .unwrap_or_default();
+        let vcodec = json["vcodec"]
+            .as_str()
+            .map(str::to_lowercase)
+            .unwrap_or_default();
+        Ok(Self {
+            audio_codec: if acodec.contains("flac") || acodec.contains("alac") {
+                Some(audio::Codec::Flac)
+            } else if acodec.contains("wav") || acodec.contains("aiff") {
+                Some(audio::Codec::Wav)
+            } else if acodec.contains("opus") {
+                Some(audio::Codec::Opus)
+            } else if acodec.contains("aac") {
+                Some(audio::Codec::Aac)
+            } else if acodec.contains("mp4a") {
+                Some(audio::Codec::Mp4a)
+            } else if acodec.contains("mp3") {
+                Some(audio::Codec::Mp3)
+            } else {
+                None
+            },
+            audio_language: json["language"]
+                .as_str()
+                .filter(|language| !language.is_empty())
+                .map(|language| {
+                    audio::Language::new(language, id.to_lowercase().contains("audiodesc"))
+                }),
+            bitrate: json["tbr"].as_f64(),
+            bytes: json["filesize"].as_u64().unwrap_or_default(),
+            extension: json["ext"].as_str().unwrap_or_default().to_owned(),
+            frame_rate: json["fps"].as_f64().and_then(|fps| {
+                if fps == 24.0 {
+                    Some(video::FrameRate::Fps24)
+                } else if fps == 30.0 {
+                    Some(video::FrameRate::Fps30)
+                } else if fps == 60.0 {
+                    Some(video::FrameRate::Fps60)
+                } else {
+                    None
+                }
+            }),
+            id,
+            kind,
+            protocol: json["protocol"].as_str().unwrap_or_default().to_owned(),
+            video_codec: if vcodec.contains("vp09") || vcodec.contains("vp9") {
+                Some(video::Codec::Vp9)
+            } else if vcodec.contains("av01") {
+                Some(video::Codec::Av01)
+            } else if vcodec.contains("avc1") || vcodec.contains("h264") {
+                Some(video::Codec::H264)
+            } else if vcodec.contains("hevc") || vcodec.contains("h265") {
+                Some(video::Codec::H265)
+            } else {
+                None
+            },
+            video_resolution,
+        })
+    }
+}
+
+impl Eq for Format {}
+
+impl Ord for Format {
+    fn cmp(&self, other: &Self) -> cmp::Ordering {
+        let bitrate = self
+            .bitrate
+            .partial_cmp(&other.bitrate)
+            .unwrap_or(cmp::Ordering::Equal);
+        let language = || {
+            self.audio_language
+                .as_ref()
+                .map(|language| language.language().to_lowercase())
+                .unwrap_or_default()
+                .cmp(
+                    &other
+                        .audio_language
+                        .as_ref()
+                        .map(|language| language.language().to_lowercase())
+                        .unwrap_or_default(),
+                )
+        };
+        self.video_resolution
+            .cmp(&other.video_resolution)
+            .then_with(|| {
+                if self.kind == Kind::Video {
+                    language().then(bitrate)
+                } else {
+                    bitrate.then_with(language)
+                }
+            })
+            .then_with(|| self.id.cmp(&other.id))
+    }
+}
+
+impl PartialEq for Format {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+impl PartialOrd for Format {
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl TimeFrame {
+    pub fn new(start: Duration, end: Duration) -> Self {
+        Self { end, start }
+    }
+
+    pub fn end(&self) -> Duration {
+        self.end
+    }
+
+    pub fn set_end(&mut self, value: Duration) {
+        self.end = value;
+    }
+
+    pub fn start(&self) -> Duration {
+        self.start
+    }
+
+    pub fn set_start(&mut self, value: Duration) {
+        self.start = value;
+    }
+}
+
+impl fmt::Display for TimeFrame {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{:02}:{:02}:{:02} - {:02}:{:02}:{:02}",
+            self.start.as_secs() / 3600,
+            self.start.as_secs() / 60 % 60,
+            self.start.as_secs() % 60,
+            self.end.as_secs() / 3600,
+            self.end.as_secs() / 60 % 60,
+            self.end.as_secs() % 60
+        )
+    }
+}
+
+impl Ord for TimeFrame {
+    fn cmp(&self, other: &Self) -> cmp::Ordering {
+        self.start.cmp(&other.start).then(self.end.cmp(&other.end))
+    }
+}
+
+impl PartialOrd for TimeFrame {
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+fn deserialize_seconds<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Duration, D::Error> {
+    u64::deserialize(deserializer).map(Duration::from_secs)
 }
