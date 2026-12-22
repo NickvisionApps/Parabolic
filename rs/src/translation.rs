@@ -2,7 +2,7 @@ use gettext::Catalog;
 use serde::{Deserialize, Serialize};
 use std::env;
 use std::fmt::Display;
-use std::fs::{self, File};
+use std::fs::{File, read_dir};
 use std::iter;
 use std::path::{Path, PathBuf};
 
@@ -74,7 +74,7 @@ impl Translator {
         let domain_name = app_short_name.to_lowercase();
         let locale_dir = locale_dir.into();
         let mut available_languages = vec!["en_US".to_owned()];
-        if let Ok(entries) = fs::read_dir(&locale_dir) {
+        if let Ok(entries) = read_dir(&locale_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
                 if path.is_dir()

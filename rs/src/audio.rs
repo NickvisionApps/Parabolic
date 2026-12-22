@@ -13,6 +13,7 @@ pub enum Codec {
     Mp3,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Language {
     language: String,
     audio_description: bool,

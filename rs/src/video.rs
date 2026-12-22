@@ -1,3 +1,4 @@
+use crate::translation::Translator;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, str::FromStr};
@@ -56,6 +57,16 @@ impl Resolution {
 
     pub fn height(&self) -> i32 {
         self.height
+    }
+
+    pub fn to_translated_string(&self, translator: &Translator) -> String {
+        if *self == Self::best() {
+            translator._g("Best").to_owned()
+        } else if *self == Self::worst() {
+            translator._g("Worst").to_owned()
+        } else {
+            translator._fp("Resolution", "{}x{}", &[&self.width, &self.height])
+        }
     }
 
     pub fn width(&self) -> i32 {
