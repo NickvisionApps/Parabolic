@@ -1,4 +1,4 @@
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::thread;
 
@@ -51,7 +51,11 @@ pub struct Argument {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(rename = "postprocessingArguments", alias = "PostprocessingArguments")]
+    #[serde(
+        rename = "postprocessingArguments",
+        alias = "PostprocessingArguments",
+        deserialize_with = "deserialize_arguments"
+    )]
     arguments: Vec<Argument>,
     #[serde(alias = "CropAudioThumbnails")]
     crop_audio_thumbnails: bool,
@@ -156,7 +160,8 @@ impl Options {
         &self.arguments
     }
 
-    pub fn set_arguments(&mut self, value: Vec<Argument>) {
+    pub fn set_arguments(&mut self, mut value: Vec<Argument>) {
+        value.sort_by(|a, b| a.name.cmp(&b.name));
         self.arguments = value;
     }
 
@@ -235,4 +240,12 @@ impl Default for Options {
             threads: thread::available_parallelism().map_or(1, |threads| threads.get() as i32),
         }
     }
+}
+
+fn deserialize_arguments<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Vec<Argument>, D::Error> {
+    let mut arguments: Vec<Argument> = Vec::deserialize(deserializer)?;
+    arguments.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(arguments)
 }
