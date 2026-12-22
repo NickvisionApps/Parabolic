@@ -197,7 +197,7 @@ impl Store {
         if name.is_empty() {
             return Err(Error::EmptyName);
         }
-        let mut credential = sqlx::query_as::<_, Credential>(
+        let mut credential: Credential = sqlx::query_as(
             "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials WHERE name = ?",
         )
         .bind(name)
@@ -218,7 +218,7 @@ impl Store {
     }
 
     pub async fn get_all(&self) -> Result<Vec<Credential>, Error> {
-        Ok(sqlx::query_as::<_, Credential>(
+        Ok(sqlx::query_as(
             "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
         )
         .fetch_all(&self.pool)

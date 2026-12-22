@@ -186,7 +186,7 @@ impl Store {
                 .execute(&self.pool)
                 .await?;
         }
-        Ok(sqlx::query_as::<_, Record>(if self.options.sort_newest {
+        Ok(sqlx::query_as(if self.options.sort_newest {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
         } else {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
