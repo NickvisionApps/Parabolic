@@ -1,4 +1,6 @@
-use crate::{aria2, discovery, download, extractor, history, postprocessing, translation, update};
+use crate::{
+    aria2, discovery, download, extractor, history, info, postprocessing, translation, update,
+};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fs;
@@ -65,10 +67,10 @@ pub struct WindowGeometry {
 }
 
 impl Configuration {
-    pub fn new(app_name: &str) -> Self {
+    pub fn new() -> Self {
         let path = dirs::config_dir()
             .unwrap_or_default()
-            .join(app_name)
+            .join(info::APP_NAME)
             .join("config.json");
         let json = fs::read_to_string(&path).unwrap_or_default();
         let mut config = serde_json::from_str::<Self>(&json).unwrap_or_default();

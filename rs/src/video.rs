@@ -14,6 +14,16 @@ pub enum Codec {
     H264,
 }
 
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("invalid height: {0}")]
+    InvalidHeight(String),
+    #[error("invalid resolution format: {0}")]
+    InvalidResolution(String),
+    #[error("invalid width: {0}")]
+    InvalidWidth(String),
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum FrameRate {
@@ -116,7 +126,7 @@ impl fmt::Display for Resolution {
 }
 
 impl FromStr for Resolution {
-    type Err = String;
+    type Err = Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         if s == "Best" {
@@ -126,14 +136,14 @@ impl FromStr for Resolution {
         } else {
             let parts: Vec<&str> = s.split('x').collect();
             if parts.len() != 2 {
-                return Err(format!("invalid resolution format: {}", s));
+                return Err(Error::InvalidResolution(s.to_owned()));
             }
             let width = parts[0]
                 .parse::<i32>()
-                .map_err(|_| format!("invalid width: {}", parts[0]))?;
+                .map_err(|_| Error::InvalidWidth(parts[0].to_owned()))?;
             let height = parts[1]
                 .parse::<i32>()
-                .map_err(|_| format!("invalid height: {}", parts[1]))?;
+                .map_err(|_| Error::InvalidHeight(parts[1].to_owned()))?;
             Ok(Self::new(width, height))
         }
     }

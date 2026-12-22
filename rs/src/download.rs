@@ -3,6 +3,11 @@ use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
 
+#[derive(Debug, Clone, Default)]
+pub struct Manager {
+    options: Options,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -53,6 +58,12 @@ pub struct PreviousDownloadOptions {
     video_only_file_type: file::Type,
     #[serde(alias = "VideoResolution")]
     video_resolution: video::Resolution,
+}
+
+impl Manager {
+    pub fn set_options(&mut self, options: Options) {
+        self.options = options;
+    }
 }
 
 impl Options {

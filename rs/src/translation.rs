@@ -1,10 +1,13 @@
+use crate::info;
 use gettext::Catalog;
 use serde::{Deserialize, Serialize};
-use std::env;
-use std::fmt::Display;
-use std::fs::{File, read_dir};
-use std::iter;
-use std::path::{Path, PathBuf};
+use std::{
+    env,
+    fmt::Display,
+    fs::{File, read_dir},
+    iter,
+    path::{Path, PathBuf},
+};
 
 pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
 
@@ -59,19 +62,12 @@ impl Default for Options {
 }
 
 impl Translator {
-    pub fn new(app_short_name: &str) -> Self {
-        Self::with_locale_dir(
-            app_short_name,
-            env::current_exe()
-                .ok()
-                .and_then(|path| path.parent().map(Path::to_path_buf))
-                .unwrap_or_default()
-                .join("locale"),
-        )
+    pub fn new() -> Self {
+        Self::default()
     }
 
-    pub fn with_locale_dir(app_short_name: &str, locale_dir: impl Into<PathBuf>) -> Self {
-        let domain_name = app_short_name.to_lowercase();
+    pub fn with_locale_dir(locale_dir: impl Into<PathBuf>) -> Self {
+        let domain_name = info::APP_SHORT_NAME.to_lowercase();
         let locale_dir = locale_dir.into();
         let mut available_languages = vec!["en_US".to_owned()];
         if let Ok(entries) = read_dir(&locale_dir) {
@@ -99,62 +95,8 @@ impl Translator {
         }
     }
 
-    pub fn available_languages(&self) -> &[String] {
-        &self.available_languages
-    }
-
-    pub fn language(&self) -> &str {
-        &self.language
-    }
-
-    pub fn set_options(&mut self, options: &Options) {
-        let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
-            Self::normalize_language(
-                &["LC_ALL", "LC_MESSAGES", "LANG"]
-                    .iter()
-                    .find_map(|name| env::var(name).ok().filter(|value| !value.is_empty()))
-                    .or_else(sys_locale::get_locale)
-                    .unwrap_or_default(),
-            )
-        } else {
-            Self::normalize_language(options.language())
-        };
-        if language != "en_US" && !self.available_languages.contains(&language) {
-            language = match language.split_once('_') {
-                Some((base, _)) if self.available_languages.iter().any(|l| l == base) => {
-                    base.to_owned()
-                }
-                _ => "en_US".to_owned(),
-            };
-        }
-        if language != self.language {
-            self.catalog = if language == "en_US" {
-                Catalog::empty()
-            } else {
-                File::open(
-                    self.locale_dir
-                        .join(&language)
-                        .join("LC_MESSAGES")
-                        .join(format!("{}.mo", self.domain_name)),
-                )
-                .ok()
-                .and_then(|file| Catalog::parse(file).ok())
-                .unwrap_or_else(Catalog::empty)
-            };
-        }
-        self.language = language;
-    }
-
-    pub fn _g<'a>(&'a self, msgid: &'a str) -> &'a str {
-        self.catalog.gettext(msgid)
-    }
-
     pub fn _f(&self, msgid: &str, args: &[&dyn Display]) -> String {
         Self::format(self.catalog.gettext(msgid), args)
-    }
-
-    pub fn _n<'a>(&'a self, msgid: &'a str, msgid_plural: &'a str, n: impl Into<u64>) -> &'a str {
-        self.catalog.ngettext(msgid, msgid_plural, n.into())
     }
 
     pub fn _fn(
@@ -167,23 +109,8 @@ impl Translator {
         Self::format(self.catalog.ngettext(msgid, msgid_plural, n.into()), args)
     }
 
-    pub fn _p<'a>(&'a self, msgctxt: &'a str, msgid: &'a str) -> &'a str {
-        self.catalog.pgettext(msgctxt, msgid)
-    }
-
     pub fn _fp(&self, msgctxt: &str, msgid: &str, args: &[&dyn Display]) -> String {
         Self::format(self.catalog.pgettext(msgctxt, msgid), args)
-    }
-
-    pub fn _pn<'a>(
-        &'a self,
-        msgctxt: &'a str,
-        msgid: &'a str,
-        msgid_plural: &'a str,
-        n: impl Into<u64>,
-    ) -> &'a str {
-        self.catalog
-            .npgettext(msgctxt, msgid, msgid_plural, n.into())
     }
 
     pub fn _fpn(
@@ -199,6 +126,33 @@ impl Translator {
                 .npgettext(msgctxt, msgid, msgid_plural, n.into()),
             args,
         )
+    }
+
+    pub fn _g<'a>(&'a self, msgid: &'a str) -> &'a str {
+        self.catalog.gettext(msgid)
+    }
+
+    pub fn _n<'a>(&'a self, msgid: &'a str, msgid_plural: &'a str, n: impl Into<u64>) -> &'a str {
+        self.catalog.ngettext(msgid, msgid_plural, n.into())
+    }
+
+    pub fn _p<'a>(&'a self, msgctxt: &'a str, msgid: &'a str) -> &'a str {
+        self.catalog.pgettext(msgctxt, msgid)
+    }
+
+    pub fn _pn<'a>(
+        &'a self,
+        msgctxt: &'a str,
+        msgid: &'a str,
+        msgid_plural: &'a str,
+        n: impl Into<u64>,
+    ) -> &'a str {
+        self.catalog
+            .npgettext(msgctxt, msgid, msgid_plural, n.into())
+    }
+
+    pub fn available_languages(&self) -> &[String] {
+        &self.available_languages
     }
 
     fn format(s: &str, args: &[&dyn Display]) -> String {
@@ -308,6 +262,10 @@ impl Translator {
         result
     }
 
+    pub fn language(&self) -> &str {
+        &self.language
+    }
+
     fn normalize_language(language: &str) -> String {
         let language = language
             .split(['.', '@'])
@@ -319,6 +277,56 @@ impl Translator {
         } else {
             language
         }
+    }
+
+    pub fn set_options(&mut self, options: &Options) {
+        let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
+            Self::normalize_language(
+                &["LC_ALL", "LC_MESSAGES", "LANG"]
+                    .iter()
+                    .find_map(|name| env::var(name).ok().filter(|value| !value.is_empty()))
+                    .or_else(sys_locale::get_locale)
+                    .unwrap_or_default(),
+            )
+        } else {
+            Self::normalize_language(options.language())
+        };
+        if language != "en_US" && !self.available_languages.contains(&language) {
+            language = match language.split_once('_') {
+                Some((base, _)) if self.available_languages.iter().any(|l| l == base) => {
+                    base.to_owned()
+                }
+                _ => "en_US".to_owned(),
+            };
+        }
+        if language != self.language {
+            self.catalog = if language == "en_US" {
+                Catalog::empty()
+            } else {
+                File::open(
+                    self.locale_dir
+                        .join(&language)
+                        .join("LC_MESSAGES")
+                        .join(format!("{}.mo", self.domain_name)),
+                )
+                .ok()
+                .and_then(|file| Catalog::parse(file).ok())
+                .unwrap_or_else(Catalog::empty)
+            };
+        }
+        self.language = language;
+    }
+}
+
+impl Default for Translator {
+    fn default() -> Self {
+        Self::with_locale_dir(
+            env::current_exe()
+                .ok()
+                .and_then(|path| path.parent().map(Path::to_path_buf))
+                .unwrap_or_default()
+                .join("locale"),
+        )
     }
 }
 

@@ -1,5 +1,21 @@
+use crate::database;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
+use sqlx::SqlitePool;
+use std::{
+    cmp,
+    path::{Path, PathBuf},
+    slice,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error(transparent)]
+    Database(#[from] database::Error),
+    #[error("the history record could not be found")]
+    NotFound,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(i16)]
@@ -22,6 +38,27 @@ pub struct Options {
     length: Length,
     #[serde(rename = "historySortNewestFirst", alias = "HistorySortNewestFirst")]
     sort_newest: bool,
+}
+
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct Record {
+    downloaded_on: i64,
+    #[sqlx(try_from = "String")]
+    path: PathBuf,
+    title: String,
+    url: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct Store {
+    options: Options,
+    pool: SqlitePool,
+}
+
+impl From<sqlx::Error> for Error {
+    fn from(error: sqlx::Error) -> Self {
+        Self::Database(database::Error::Sqlx(error))
+    }
 }
 
 impl Options {
@@ -48,5 +85,144 @@ impl Default for Options {
             length: Length::OneWeek,
             sort_newest: true,
         }
+    }
+}
+
+impl Record {
+    pub fn new(url: impl Into<String>) -> Self {
+        Self {
+            downloaded_on: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|duration| duration.as_secs() as i64)
+                .unwrap_or_default(),
+            path: PathBuf::new(),
+            title: String::new(),
+            url: url.into(),
+        }
+    }
+
+    pub fn downloaded_on(&self) -> SystemTime {
+        UNIX_EPOCH + Duration::from_secs(u64::try_from(self.downloaded_on).unwrap_or_default())
+    }
+
+    pub fn set_downloaded_on(&mut self, value: SystemTime) {
+        self.downloaded_on = value
+            .duration_since(UNIX_EPOCH)
+            .map(|duration| duration.as_secs() as i64)
+            .unwrap_or_default();
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    pub fn set_path(&mut self, value: impl Into<PathBuf>) {
+        self.path = value.into();
+    }
+
+    pub fn title(&self) -> &str {
+        &self.title
+    }
+
+    pub fn set_title(&mut self, value: impl Into<String>) {
+        self.title = value.into();
+    }
+
+    pub fn url(&self) -> &str {
+        &self.url
+    }
+}
+
+impl Eq for Record {}
+
+impl Ord for Record {
+    fn cmp(&self, other: &Self) -> cmp::Ordering {
+        self.downloaded_on.cmp(&other.downloaded_on)
+    }
+}
+
+impl PartialEq for Record {
+    fn eq(&self, other: &Self) -> bool {
+        self.url == other.url
+    }
+}
+
+impl PartialOrd for Record {
+    fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Store {
+    pub async fn new() -> Result<Self, Error> {
+        Ok(Self {
+            options: Options::default(),
+            pool: database::connect().await?,
+        })
+    }
+
+    pub async fn add_or_update(&self, record: &Record) -> Result<(), Error> {
+        self.add_or_update_all(slice::from_ref(record)).await
+    }
+
+    pub async fn add_or_update_all(&self, records: &[Record]) -> Result<(), Error> {
+        if self.options.length == Length::Never {
+            return Ok(());
+        }
+        let mut transaction = self.pool.begin().await?;
+        for record in records {
+            sqlx::query(
+                "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
+            )
+            .bind(&record.url)
+            .bind(&record.title)
+            .bind(record.path.to_string_lossy().into_owned())
+            .bind(record.downloaded_on)
+            .execute(&mut *transaction)
+            .await?;
+        }
+        transaction.commit().await?;
+        Ok(())
+    }
+
+    pub async fn clear(&self) -> Result<(), Error> {
+        sqlx::query("DELETE FROM history")
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+
+    pub async fn get_all(&self) -> Vec<Record> {
+        if self.options.length != Length::Forever {
+            let _ = sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
+                .bind((self.options.length.clone() as i64 + 1) * 86400)
+                .execute(&self.pool)
+                .await;
+        }
+        sqlx::query_as::<_, Record>(if self.options.sort_newest {
+            "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
+        } else {
+            "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
+        })
+        .fetch_all(&self.pool)
+        .await
+        .unwrap_or_default()
+    }
+
+    pub async fn remove(&self, url: &str) -> Result<(), Error> {
+        if sqlx::query("DELETE FROM history WHERE url = ?")
+            .bind(url)
+            .execute(&self.pool)
+            .await?
+            .rows_affected()
+            == 0
+        {
+            return Err(Error::NotFound);
+        }
+        Ok(())
+    }
+
+    pub fn set_options(&mut self, options: Options) {
+        self.options = options;
     }
 }
