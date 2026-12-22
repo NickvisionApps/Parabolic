@@ -1,6 +1,4 @@
-use std::fs;
-use std::io;
-use std::path::PathBuf;
+use std::{fs, io, path::PathBuf};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct M3uFile {

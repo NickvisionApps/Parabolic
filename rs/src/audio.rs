@@ -2,7 +2,7 @@ use crate::translation;
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fmt;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Codec {
     #[default]

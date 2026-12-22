@@ -226,13 +226,12 @@ impl Store {
         Ok(credential)
     }
 
-    pub async fn get_all(&self) -> Vec<Credential> {
-        sqlx::query_as::<_, Credential>(
+    pub async fn get_all(&self) -> Result<Vec<Credential>, Error> {
+        Ok(sqlx::query_as::<_, Credential>(
             "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials",
         )
         .fetch_all(&self.pool)
-        .await
-        .unwrap_or_default()
+        .await?)
     }
 
     pub async fn remove(&self, name: &str) -> Result<(), Error> {

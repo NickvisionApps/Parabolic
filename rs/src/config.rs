@@ -3,11 +3,9 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::fs;
-use std::path::PathBuf;
-use std::str::FromStr;
+use std::{fs, path::PathBuf};
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Theme {
     Light,
@@ -114,8 +112,8 @@ impl Configuration {
         let _ = self.save();
     }
 
-    pub fn theme(&self) -> &Theme {
-        &self.theme
+    pub fn theme(&self) -> Theme {
+        self.theme
     }
 
     pub fn set_theme(&mut self, theme: Theme) {
@@ -261,7 +259,7 @@ impl Default for Configuration {
         Self {
             automatically_check_for_updates: true,
             collapse_sidebar: false,
-            path: PathBuf::from_str("config.json").unwrap_or_default(),
+            path: PathBuf::from("config.json"),
             show_disclaimer_on_startup: true,
             theme: Theme::System,
             window_geometry: WindowGeometry::default(),

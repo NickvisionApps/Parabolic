@@ -3,7 +3,7 @@ use serde::{Deserialize, Deserializer};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, time::Duration};
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Kind {
     Video,
     Audio,
@@ -12,7 +12,7 @@ pub enum Kind {
     Unknown,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Type {
     VideoGeneric,
@@ -159,8 +159,8 @@ impl Format {
         Self::new("WORST_VIDEO", "WORST", Kind::Video)
     }
 
-    pub fn audio_codec(&self) -> Option<&audio::Codec> {
-        self.audio_codec.as_ref()
+    pub fn audio_codec(&self) -> Option<audio::Codec> {
+        self.audio_codec
     }
 
     pub fn audio_language(&self) -> Option<&audio::Language> {
@@ -179,16 +179,16 @@ impl Format {
         &self.extension
     }
 
-    pub fn frame_rate(&self) -> Option<&video::FrameRate> {
-        self.frame_rate.as_ref()
+    pub fn frame_rate(&self) -> Option<video::FrameRate> {
+        self.frame_rate
     }
 
     pub fn id(&self) -> &str {
         &self.id
     }
 
-    pub fn kind(&self) -> &Kind {
-        &self.kind
+    pub fn kind(&self) -> Kind {
+        self.kind
     }
 
     pub fn protocol(&self) -> &str {
@@ -263,8 +263,8 @@ impl Format {
         }
     }
 
-    pub fn video_codec(&self) -> Option<&video::Codec> {
-        self.video_codec.as_ref()
+    pub fn video_codec(&self) -> Option<video::Codec> {
+        self.video_codec
     }
 
     pub fn video_resolution(&self) -> Option<&video::Resolution> {

@@ -22,8 +22,8 @@ pub struct Options {
 }
 
 impl Options {
-    pub fn cookies_browser(&self) -> &cookies::Browser {
-        &self.cookies_browser
+    pub fn cookies_browser(&self) -> cookies::Browser {
+        self.cookies_browser
     }
 
     pub fn set_cookies_browser(&mut self, value: cookies::Browser) {

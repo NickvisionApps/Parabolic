@@ -17,7 +17,7 @@ pub enum Error {
     NotFound,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(i16)]
 pub enum Length {
     Never = 0,
@@ -62,8 +62,8 @@ impl From<sqlx::Error> for Error {
 }
 
 impl Options {
-    pub fn length(&self) -> &Length {
-        &self.length
+    pub fn length(&self) -> Length {
+        self.length
     }
 
     pub fn set_length(&mut self, value: Length) {
@@ -192,21 +192,20 @@ impl Store {
         Ok(())
     }
 
-    pub async fn get_all(&self) -> Vec<Record> {
+    pub async fn get_all(&self) -> Result<Vec<Record>, Error> {
         if self.options.length != Length::Forever {
-            let _ = sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
-                .bind((self.options.length.clone() as i64 + 1) * 86400)
+            sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
+                .bind((self.options.length as i64 + 1) * 86400)
                 .execute(&self.pool)
-                .await;
+                .await?;
         }
-        sqlx::query_as::<_, Record>(if self.options.sort_newest {
+        Ok(sqlx::query_as::<_, Record>(if self.options.sort_newest {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
         } else {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
         })
         .fetch_all(&self.pool)
-        .await
-        .unwrap_or_default()
+        .await?)
     }
 
     pub async fn remove(&self, url: &str) -> Result<(), Error> {

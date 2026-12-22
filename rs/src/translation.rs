@@ -22,7 +22,6 @@ pub struct Options {
 pub struct Translator {
     available_languages: Vec<String>,
     catalog: Catalog,
-    domain_name: String,
     language: String,
     locale_dir: PathBuf,
 }
@@ -67,7 +66,6 @@ impl Translator {
     }
 
     pub fn with_locale_dir(locale_dir: impl Into<PathBuf>) -> Self {
-        let domain_name = info::APP_SHORT_NAME.to_lowercase();
         let locale_dir = locale_dir.into();
         let mut available_languages = vec!["en_US".to_owned()];
         if let Ok(entries) = read_dir(&locale_dir) {
@@ -76,7 +74,7 @@ impl Translator {
                 if path.is_dir()
                     && path
                         .join("LC_MESSAGES")
-                        .join(format!("{}.mo", domain_name))
+                        .join(format!("{}.mo", info::APP_SHORT_NAME.to_lowercase()))
                         .exists()
                     && let Some(name) = path.file_name().and_then(|name| name.to_str())
                     && !available_languages.iter().any(|language| language == name)
@@ -89,7 +87,6 @@ impl Translator {
         Self {
             available_languages,
             catalog: Catalog::empty(),
-            domain_name,
             language: "en_US".to_owned(),
             locale_dir,
         }
@@ -307,7 +304,7 @@ impl Translator {
                     self.locale_dir
                         .join(&language)
                         .join("LC_MESSAGES")
-                        .join(format!("{}.mo", self.domain_name)),
+                        .join(format!("{}.mo", info::APP_SHORT_NAME.to_lowercase())),
                 )
                 .ok()
                 .and_then(|file| Catalog::parse(file).ok())

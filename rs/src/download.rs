@@ -1,7 +1,6 @@
 use crate::{file, subtitle, video};
 use serde::{Deserialize, Deserializer, Serialize};
-use std::collections::HashMap;
-use std::path::PathBuf;
+use std::{collections::HashMap, path::PathBuf};
 
 #[derive(Debug, Clone, Default)]
 pub struct Manager {
@@ -128,8 +127,8 @@ impl PreviousDownloadOptions {
         self.audio_format_ids = value;
     }
 
-    pub fn audio_only_file_type(&self) -> &file::Type {
-        &self.audio_only_file_type
+    pub fn audio_only_file_type(&self) -> file::Type {
+        self.audio_only_file_type
     }
 
     pub fn set_audio_only_file_type(&mut self, value: file::Type) {
@@ -168,8 +167,8 @@ impl PreviousDownloadOptions {
         self.export_m3u = value;
     }
 
-    pub fn full_file_type(&self) -> &file::Type {
-        &self.full_file_type
+    pub fn full_file_type(&self) -> file::Type {
+        self.full_file_type
     }
 
     pub fn set_full_file_type(&mut self, value: file::Type) {
@@ -236,8 +235,8 @@ impl PreviousDownloadOptions {
         self.video_format_ids = value;
     }
 
-    pub fn video_only_file_type(&self) -> &file::Type {
-        &self.video_only_file_type
+    pub fn video_only_file_type(&self) -> file::Type {
+        self.video_only_file_type
     }
 
     pub fn set_video_only_file_type(&mut self, value: file::Type) {
