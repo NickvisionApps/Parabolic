@@ -3,7 +3,7 @@ use serde::{Deserialize, Deserializer};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, time::Duration};
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Kind {
     Video,
     Audio,
@@ -370,6 +370,7 @@ impl Ord for Format {
         };
         self.video_resolution
             .cmp(&other.video_resolution)
+            .then_with(|| self.kind.cmp(&other.kind))
             .then_with(|| {
                 if self.kind == Kind::Video {
                     language().then(bitrate)

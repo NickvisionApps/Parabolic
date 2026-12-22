@@ -1,5 +1,5 @@
 use crate::{file, subtitle, video};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
 
@@ -21,7 +21,7 @@ pub struct Options {
 pub struct PreviousDownloadOptions {
     #[serde(alias = "AudioBitrate")]
     audio_bitrate: f64,
-    #[serde(alias = "AudioFormatIds")]
+    #[serde(alias = "AudioFormatIds", deserialize_with = "deserialize_format_ids")]
     audio_format_ids: HashMap<file::Type, String>,
     #[serde(alias = "AudioOnlyFileType")]
     audio_only_file_type: file::Type,
@@ -47,7 +47,7 @@ pub struct PreviousDownloadOptions {
     split_chapters: bool,
     #[serde(alias = "SubtitleLanguages")]
     subtitle_languages: Vec<subtitle::Language>,
-    #[serde(alias = "VideoFormatIds")]
+    #[serde(alias = "VideoFormatIds", deserialize_with = "deserialize_format_ids")]
     video_format_ids: HashMap<file::Type, String>,
     #[serde(alias = "VideoOnlyFileType")]
     video_only_file_type: file::Type,
@@ -304,4 +304,17 @@ impl Default for PreviousDownloadOptions {
             video_resolution: video::Resolution::default(),
         }
     }
+}
+
+fn deserialize_format_ids<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<HashMap<file::Type, String>, D::Error> {
+    HashMap::<String, String>::deserialize(deserializer)?
+        .into_iter()
+        .map(|(key, value)| {
+            serde_json::from_str::<file::Type>(&key)
+                .map(|file_type| (file_type, value))
+                .map_err(serde::de::Error::custom)
+        })
+        .collect()
 }
