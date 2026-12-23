@@ -1,6 +1,5 @@
 use crate::{database, info};
 use serde::{Deserialize, Serialize};
-use sqlx::SqlitePool;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 #[derive(Debug, thiserror::Error)]
@@ -35,11 +34,6 @@ pub struct Credential {
     url: String,
     #[serde(alias = "Username")]
     username: String,
-}
-
-#[derive(Debug, Clone)]
-pub struct Store {
-    pool: SqlitePool,
 }
 
 impl From<sqlx::Error> for Error {
@@ -148,22 +142,15 @@ impl PartialEq for Credential {
     }
 }
 
-impl Store {
-    pub async fn new() -> Result<Self, Error> {
-        Ok(Self {
-            pool: database::connect().await?,
-        })
+pub async fn add_or_update(credential: &Credential) -> Result<(), Error> {
+    if credential.name.is_empty() {
+        return Err(Error::EmptyName);
     }
-
-    pub async fn add_or_update(&self, credential: &Credential) -> Result<(), Error> {
-        if credential.name.is_empty() {
-            return Err(Error::EmptyName);
-        }
-        if credential.password.is_empty() {
-            return Err(Error::EmptyPassword);
-        }
-        let mut transaction = self.pool.begin().await?;
-        sqlx::query(
+    if credential.password.is_empty() {
+        return Err(Error::EmptyPassword);
+    }
+    let mut transaction = database::connect().await?.begin().await?;
+    sqlx::query(
             "INSERT INTO credentials (name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         )
         .bind(&credential.name)
@@ -175,89 +162,88 @@ impl Store {
         .bind(credential.modified_on)
         .execute(&mut *transaction)
         .await?;
-        tokio::task::spawn_blocking({
-            let credential = credential.clone();
-            move || {
-                ::keyring::Entry::new(info::APP_ID, &credential.name)
-                    .and_then(|entry| entry.set_password(&credential.password))
-            }
+    tokio::task::spawn_blocking({
+        let credential = credential.clone();
+        move || {
+            ::keyring::Entry::new(info::APP_ID, &credential.name)
+                .and_then(|entry| entry.set_password(&credential.password))
+        }
+    })
+    .await??;
+    transaction.commit().await?;
+    Ok(())
+}
+
+pub async fn clear() -> Result<(), Error> {
+    for credential in get_all().await? {
+        match tokio::task::spawn_blocking(move || {
+            ::keyring::Entry::new(info::APP_ID, &credential.name)
+                .and_then(|entry| entry.delete_credential())
         })
-        .await??;
-        transaction.commit().await?;
-        Ok(())
-    }
-
-    pub async fn clear(&self) -> Result<(), Error> {
-        for credential in self.get_all().await? {
-            match tokio::task::spawn_blocking(move || {
-                ::keyring::Entry::new(info::APP_ID, &credential.name)
-                    .and_then(|entry| entry.delete_credential())
-            })
-            .await?
-            {
-                Ok(()) | Err(::keyring::Error::NoEntry) => {}
-                Err(e) => return Err(Error::Platform(e)),
-            }
+        .await?
+        {
+            Ok(()) | Err(::keyring::Error::NoEntry) => {}
+            Err(e) => return Err(Error::Platform(e)),
         }
-        sqlx::query("DELETE FROM credentials")
-            .execute(&self.pool)
-            .await?;
-        Ok(())
     }
+    sqlx::query("DELETE FROM credentials")
+        .execute(&database::connect().await?)
+        .await?;
+    Ok(())
+}
 
-    pub async fn get(&self, name: &str) -> Result<Credential, Error> {
-        if name.is_empty() {
-            return Err(Error::EmptyName);
-        }
-        let mut credential: Credential = sqlx::query_as(
+pub async fn get(name: &str) -> Result<Credential, Error> {
+    if name.is_empty() {
+        return Err(Error::EmptyName);
+    }
+    let mut credential: Credential = sqlx::query_as(
             "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials WHERE name = ?",
         )
         .bind(name)
-        .fetch_optional(&self.pool)
+        .fetch_optional(&database::connect().await?)
         .await?
         .ok_or(Error::NotFound)?;
-        let name = name.to_owned();
-        credential.password = match tokio::task::spawn_blocking(move || {
-            ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.get_password())
-        })
-        .await?
-        {
-            Ok(password) => password,
-            Err(::keyring::Error::NoEntry) => String::new(),
-            Err(e) => return Err(Error::Platform(e)),
-        };
-        Ok(credential)
-    }
+    let name = name.to_owned();
+    credential.password = match tokio::task::spawn_blocking(move || {
+        ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.get_password())
+    })
+    .await?
+    {
+        Ok(password) => password,
+        Err(::keyring::Error::NoEntry) => String::new(),
+        Err(e) => return Err(Error::Platform(e)),
+    };
+    Ok(credential)
+}
 
-    pub async fn get_all(&self) -> Result<Vec<Credential>, Error> {
-        Ok(sqlx::query_as(
+pub async fn get_all() -> Result<Vec<Credential>, Error> {
+    Ok(sqlx::query_as(
             "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
         )
-        .fetch_all(&self.pool)
+        .fetch_all(&database::connect().await?)
         .await?)
-    }
+}
 
-    pub async fn remove(&self, name: &str) -> Result<(), Error> {
-        if name.is_empty() {
-            return Err(Error::EmptyName);
-        }
-        if sqlx::query("DELETE FROM credentials WHERE name = ?")
-            .bind(name)
-            .execute(&self.pool)
-            .await?
-            .rows_affected()
-            == 0
-        {
-            return Err(Error::NotFound);
-        }
-        let name = name.to_owned();
-        match tokio::task::spawn_blocking(move || {
-            ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.delete_credential())
-        })
+pub async fn remove(name: &str) -> Result<(), Error> {
+    if name.is_empty() {
+        return Err(Error::EmptyName);
+    }
+    if sqlx::query("DELETE FROM credentials WHERE name = ?")
+        .bind(name)
+        .execute(&database::connect().await?)
         .await?
-        {
-            Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
-            Err(e) => Err(Error::Platform(e)),
-        }
+        .rows_affected()
+        == 0
+    {
+        return Err(Error::NotFound);
+    }
+    let name = name.to_owned();
+    match tokio::task::spawn_blocking(move || {
+        ::keyring::Entry::new(info::APP_ID, &name).and_then(|entry| entry.delete_credential())
+    })
+    .await?
+    {
+        Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
+        Err(e) => Err(Error::Platform(e)),
     }
 }

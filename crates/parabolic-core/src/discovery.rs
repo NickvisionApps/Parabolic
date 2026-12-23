@@ -1,4 +1,4 @@
-use crate::{audio, batch, cookies, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
+use crate::{audio, batch, config, cookies, file, keyring, subtitle, thumbnail, video, ytdlp};
 use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -16,6 +16,8 @@ use url::Url;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
+    #[error(transparent)]
+    Config(#[from] config::Error),
     #[error("yt-dlp did not return a valid json")]
     InvalidOutput,
     #[error(transparent)]
@@ -38,12 +40,6 @@ pub struct Entry {
     time_frame: file::TimeFrame,
     title: String,
     url: String,
-}
-
-#[derive(Debug, Clone)]
-pub struct Manager {
-    discovery_options: Options,
-    extractor_options: extractor::Options,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -313,154 +309,6 @@ impl PartialEq for Entry {
     }
 }
 
-impl Manager {
-    pub fn new(discovery_options: Options, extractor_options: extractor::Options) -> Self {
-        Self {
-            discovery_options,
-            extractor_options,
-        }
-    }
-
-    async fn discover(
-        &self,
-        url: &str,
-        suggested_save_folder: &Path,
-        suggested_filename: &str,
-        credential: Option<&keyring::Credential>,
-        cancellation_token: &CancellationToken,
-    ) -> std::result::Result<Result, Error> {
-        let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
-        options.add_argument("--paths");
-        options.add_argument(OsString::from_iter([
-            OsStr::new("temp:"),
-            dirs::cache_dir().unwrap_or_default().as_os_str(),
-        ]));
-        options.add_argument("--dump-single-json");
-        options.add_argument("--skip-download");
-        options.add_argument("--ignore-errors");
-        options.add_credential(credential);
-        if self.discovery_options.limit_characters {
-            options.add_argument("--windows-filenames");
-        }
-        if !self.extractor_options.proxy_url().is_empty() {
-            options.add_argument("--proxy");
-            options.add_argument(self.extractor_options.proxy_url());
-        }
-        if self.extractor_options.cookies_browser() != cookies::Browser::None {
-            options.add_argument("--cookies-from-browser");
-            options.add_argument(
-                self.extractor_options
-                    .cookies_browser()
-                    .to_argument_string(),
-            );
-        } else if self.extractor_options.cookies_path().is_file() {
-            options.add_argument("--cookies");
-            options.add_argument(self.extractor_options.cookies_path());
-        }
-        options.add_user_arguments(&self.discovery_options.ytdlp_arguments);
-        let output = ytdlp::execute(&options).await?;
-        if !output.trim_start().starts_with('{') {
-            return Err(Error::InvalidOutput);
-        }
-        let json = serde_json::from_str::<Value>(&output)?;
-        if let Some(entries) = json["entries"]
-            .as_array()
-            .filter(|entries| !entries.is_empty())
-        {
-            let results = stream::iter(
-                entries
-                    .iter()
-                    .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
-                    .filter_map(|entry| entry["url"].as_str()),
-            )
-            .map(|tab_url| {
-                Box::pin(self.discover(
-                    tab_url,
-                    suggested_save_folder,
-                    suggested_filename,
-                    credential,
-                    cancellation_token,
-                ))
-            })
-            .buffered(5)
-            .try_collect::<Vec<_>>()
-            .await?;
-            if !results.is_empty()
-                && let Some(title) = json["title"].as_str()
-            {
-                return Ok(Result::from_results(url, title, results));
-            }
-        }
-        Ok(Result::from_ytdlp_json(
-            &json,
-            &self.discovery_options,
-            url,
-            suggested_save_folder,
-            suggested_filename,
-        ))
-    }
-
-    pub async fn discover_file(
-        &self,
-        path: &Path,
-        credential: Option<&keyring::Credential>,
-        cancellation_token: &CancellationToken,
-    ) -> std::result::Result<Result, Error> {
-        let mut results = Vec::new();
-        let mut error = Error::NoUrls;
-        for discovery in stream::iter(batch::read_file(path).await)
-            .map(|item| async move {
-                self.discover(
-                    item.url(),
-                    item.suggested_save_folder(),
-                    item.suggested_filename(),
-                    credential,
-                    cancellation_token,
-                )
-                .await
-            })
-            .buffered(5)
-            .collect::<Vec<_>>()
-            .await
-        {
-            match discovery {
-                Ok(result) => results.push(result),
-                Err(e) => error = e,
-            }
-        }
-        if cancellation_token.is_cancelled() {
-            return Err(ytdlp::Error::Cancelled.into());
-        }
-        if results.is_empty() {
-            return Err(error);
-        }
-        Ok(Result::from_results(
-            path.to_string_lossy(),
-            path.file_stem().unwrap_or_default().to_string_lossy(),
-            results,
-        ))
-    }
-
-    pub async fn discover_url(
-        &self,
-        url: &str,
-        credential: Option<&keyring::Credential>,
-        cancellation_token: &CancellationToken,
-    ) -> std::result::Result<Result, Error> {
-        self.discover(url, Path::new(""), "", credential, cancellation_token)
-            .await
-    }
-
-    pub fn set_options(
-        &mut self,
-        discovery_options: Options,
-        extractor_options: extractor::Options,
-    ) {
-        self.discovery_options = discovery_options;
-        self.extractor_options = extractor_options;
-    }
-}
-
 impl Options {
     pub fn include_auto_generated_subtitles(&self) -> bool {
         self.include_auto_generated_subtitles
@@ -671,4 +519,129 @@ impl<'a> IntoIterator for &'a Result {
     fn into_iter(self) -> Self::IntoIter {
         self.entries.iter()
     }
+}
+
+pub async fn discover_file(
+    path: &Path,
+    credential: Option<&keyring::Credential>,
+    cancellation_token: &CancellationToken,
+) -> std::result::Result<Result, Error> {
+    let mut results = Vec::new();
+    let mut error = Error::NoUrls;
+    for discovery in stream::iter(batch::read_file(path).await)
+        .map(|item| async move {
+            discover(
+                item.url(),
+                item.suggested_save_folder(),
+                item.suggested_filename(),
+                credential,
+                cancellation_token,
+            )
+            .await
+        })
+        .buffered(5)
+        .collect::<Vec<_>>()
+        .await
+    {
+        match discovery {
+            Ok(result) => results.push(result),
+            Err(Error::Config(error)) => return Err(Error::Config(error)),
+            Err(e) => error = e,
+        }
+    }
+    if cancellation_token.is_cancelled() {
+        return Err(ytdlp::Error::Cancelled.into());
+    }
+    if results.is_empty() {
+        return Err(error);
+    }
+    Ok(Result::from_results(
+        path.to_string_lossy(),
+        path.file_stem().unwrap_or_default().to_string_lossy(),
+        results,
+    ))
+}
+
+pub async fn discover_url(
+    url: &str,
+    credential: Option<&keyring::Credential>,
+    cancellation_token: &CancellationToken,
+) -> std::result::Result<Result, Error> {
+    discover(url, Path::new(""), "", credential, cancellation_token).await
+}
+
+async fn discover(
+    url: &str,
+    suggested_save_folder: &Path,
+    suggested_filename: &str,
+    credential: Option<&keyring::Credential>,
+    cancellation_token: &CancellationToken,
+) -> std::result::Result<Result, Error> {
+    let discovery_options = config::discovery_options().await?;
+    let extractor_options = config::extractor_options().await?;
+    let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
+    options.add_argument("--paths");
+    options.add_argument(OsString::from_iter([
+        OsStr::new("temp:"),
+        dirs::cache_dir().unwrap_or_default().as_os_str(),
+    ]));
+    options.add_argument("--dump-single-json");
+    options.add_argument("--skip-download");
+    options.add_argument("--ignore-errors");
+    options.add_credential(credential);
+    if discovery_options.limit_characters {
+        options.add_argument("--windows-filenames");
+    }
+    if !extractor_options.proxy_url().is_empty() {
+        options.add_argument("--proxy");
+        options.add_argument(extractor_options.proxy_url());
+    }
+    if extractor_options.cookies_browser() != cookies::Browser::None {
+        options.add_argument("--cookies-from-browser");
+        options.add_argument(extractor_options.cookies_browser().to_argument_string());
+    } else if extractor_options.cookies_path().is_file() {
+        options.add_argument("--cookies");
+        options.add_argument(extractor_options.cookies_path());
+    }
+    options.add_user_arguments(&discovery_options.ytdlp_arguments);
+    let output = ytdlp::execute(&options).await?;
+    if !output.trim_start().starts_with('{') {
+        return Err(Error::InvalidOutput);
+    }
+    let json = serde_json::from_str::<Value>(&output)?;
+    if let Some(entries) = json["entries"]
+        .as_array()
+        .filter(|entries| !entries.is_empty())
+    {
+        let results = stream::iter(
+            entries
+                .iter()
+                .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
+                .filter_map(|entry| entry["url"].as_str()),
+        )
+        .map(|tab_url| {
+            Box::pin(discover(
+                tab_url,
+                suggested_save_folder,
+                suggested_filename,
+                credential,
+                cancellation_token,
+            ))
+        })
+        .buffered(5)
+        .try_collect::<Vec<_>>()
+        .await?;
+        if !results.is_empty()
+            && let Some(title) = json["title"].as_str()
+        {
+            return Ok(Result::from_results(url, title, results));
+        }
+    }
+    Ok(Result::from_ytdlp_json(
+        &json,
+        &discovery_options,
+        url,
+        suggested_save_folder,
+        suggested_filename,
+    ))
 }

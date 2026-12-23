@@ -1,7 +1,6 @@
-use crate::database;
+use crate::{config, database};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use sqlx::SqlitePool;
 use std::{
     path::{Path, PathBuf},
     slice,
@@ -10,6 +9,8 @@ use std::{
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
+    #[error(transparent)]
+    Config(#[from] config::Error),
     #[error(transparent)]
     Database(#[from] database::Error),
     #[error("the history record could not be found")]
@@ -46,12 +47,6 @@ pub struct Record {
     path: PathBuf,
     title: String,
     url: String,
-}
-
-#[derive(Debug, Clone)]
-pub struct Store {
-    options: Options,
-    pool: SqlitePool,
 }
 
 impl From<sqlx::Error> for Error {
@@ -140,92 +135,82 @@ impl PartialEq for Record {
     }
 }
 
-impl Store {
-    pub async fn new(options: Options) -> Result<Self, Error> {
-        Ok(Self {
-            options,
-            pool: database::connect().await?,
-        })
-    }
+pub async fn add_or_update(record: &Record) -> Result<(), Error> {
+    add_or_update_all(slice::from_ref(record)).await
+}
 
-    pub async fn add_or_update(&self, record: &Record) -> Result<(), Error> {
-        self.add_or_update_all(slice::from_ref(record)).await
+pub async fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
+    prune_expired().await?;
+    if records.is_empty() || config::history_options().await?.length() == Length::Never {
+        return Ok(());
     }
-
-    pub async fn add_or_update_all(&self, records: &[Record]) -> Result<(), Error> {
-        self.prune_expired().await?;
-        if self.options.length == Length::Never || records.is_empty() {
-            return Ok(());
-        }
-        let mut transaction = self.pool.begin().await?;
-        for record in records {
-            sqlx::query(
-                "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
-            )
-            .bind(&record.url)
-            .bind(&record.title)
-            .bind(record.path.to_string_lossy().into_owned())
-            .bind(record.downloaded_on)
-            .execute(&mut *transaction)
-            .await?;
-        }
-        transaction.commit().await?;
-        Ok(())
+    let mut transaction = database::connect().await?.begin().await?;
+    for record in records {
+        sqlx::query(
+            "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
+        )
+        .bind(&record.url)
+        .bind(&record.title)
+        .bind(record.path.to_string_lossy().into_owned())
+        .bind(record.downloaded_on)
+        .execute(&mut *transaction)
+        .await?;
     }
+    transaction.commit().await?;
+    Ok(())
+}
 
-    pub async fn clear(&self) -> Result<(), Error> {
-        self.prune_expired().await?;
-        sqlx::query("DELETE FROM history")
-            .execute(&self.pool)
-            .await?;
-        Ok(())
-    }
+pub async fn clear() -> Result<(), Error> {
+    prune_expired().await?;
+    sqlx::query("DELETE FROM history")
+        .execute(&database::connect().await?)
+        .await?;
+    Ok(())
+}
 
-    pub async fn get(&self, url: &str) -> Result<Record, Error> {
-        self.prune_expired().await?;
-        sqlx::query_as("SELECT url, title, path, downloaded_on FROM history WHERE url = ?")
-            .bind(url)
-            .fetch_optional(&self.pool)
-            .await?
-            .ok_or(Error::NotFound)
-    }
+pub async fn get(url: &str) -> Result<Record, Error> {
+    prune_expired().await?;
+    sqlx::query_as("SELECT url, title, path, downloaded_on FROM history WHERE url = ?")
+        .bind(url)
+        .fetch_optional(&database::connect().await?)
+        .await?
+        .ok_or(Error::NotFound)
+}
 
-    pub async fn get_all(&self) -> Result<Vec<Record>, Error> {
-        self.prune_expired().await?;
-        Ok(sqlx::query_as(if self.options.sort_newest {
+pub async fn get_all() -> Result<Vec<Record>, Error> {
+    prune_expired().await?;
+    Ok(
+        sqlx::query_as(if config::history_options().await?.sort_newest() {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
         } else {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
         })
-        .fetch_all(&self.pool)
-        .await?)
-    }
+        .fetch_all(&database::connect().await?)
+        .await?,
+    )
+}
 
-    async fn prune_expired(&self) -> Result<(), Error> {
-        if self.options.length != Length::Forever {
-            sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
-                .bind((self.options.length as i64 + 1) * 86400)
-                .execute(&self.pool)
-                .await?;
-        }
-        Ok(())
+pub async fn remove(url: &str) -> Result<(), Error> {
+    prune_expired().await?;
+    if sqlx::query("DELETE FROM history WHERE url = ?")
+        .bind(url)
+        .execute(&database::connect().await?)
+        .await?
+        .rows_affected()
+        == 0
+    {
+        return Err(Error::NotFound);
     }
+    Ok(())
+}
 
-    pub async fn remove(&self, url: &str) -> Result<(), Error> {
-        self.prune_expired().await?;
-        if sqlx::query("DELETE FROM history WHERE url = ?")
-            .bind(url)
-            .execute(&self.pool)
-            .await?
-            .rows_affected()
-            == 0
-        {
-            return Err(Error::NotFound);
-        }
-        Ok(())
+async fn prune_expired() -> Result<(), Error> {
+    let length = config::history_options().await?.length();
+    if length != Length::Forever {
+        sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
+            .bind((length as i64 + 1) * 86400)
+            .execute(&database::connect().await?)
+            .await?;
     }
-
-    pub fn set_options(&mut self, options: Options) {
-        self.options = options;
-    }
+    Ok(())
 }

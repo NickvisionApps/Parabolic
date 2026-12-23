@@ -22,22 +22,22 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 ## parabolic-core module map
 
 - `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`, whose lines are always ordered brand new features first, then improvements, then fixes) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Wsl`), detected once from the executable path and the environment.
-- `config`: `Configuration`, the app settings stored as `config.json` in `<config dir>/Nickvision Parabolic/`. Setters save immediately. It aggregates the `Options` structs of the other modules.
+- `config`: asynchronous module-level getters and setters for app settings in the SQLite `config` table. Keys are snake_case and values are JSON in `TEXT`; each options struct is stored as one value. A missing key returns the corresponding default, while database or decoding errors are returned. Existing `config.json` files are not imported.
 - `translation`: `Translator` (gettext catalogs loaded from the locale directory) and its `Options`. Methods `_g _n _p _pn` return translated strings; `_f _fn _fp _fpn` also format `{}` / `{0}` placeholders with arguments.
 - `database`: `connect()` caches one SQLite pool for `<config dir>/Nickvision Parabolic/parabolic.db` and runs the migrations.
-- `keyring`: `Credential` and `Store`. Metadata lives in the `credentials` table and passwords in the system keyring under `info::APP_ID`. `add_or_update` requires a nonempty password; `get_all` returns metadata without passwords, `get` loads a password, and `clear` removes both keyring entries and database records.
-- `history`: download history `Record`, `Store` (the `history` table) and its `Options`. CRUD operations prune expired records unless the length is `Forever`; constructing the store or changing its options does not prune.
-- `discovery`: `Manager` runs yt-dlp to discover a URL or batch file and returns a `Result` with `Entry` items (formats, subtitles, thumbnail, title); plus its `Options`. Playlist indices are `Option<u64>`; negative indices are treated as absent.
-- `download`: `Manager`, `Entry` (one download: url, file type, formats, subtitles, save folder and filename, credential, ...), `Event`, `Progress`, `Status`, `Options` and `PreviousDownloadOptions`. `Progress` deserializes the needed yt-dlp JSON progress fields privately, parses aria2c progress with `from_aria2`, and exposes `eta`, `speed`, `log` and `value` getters; its log and runtime value are omitted from serialization, and unknown totals are indeterminate. `Entry` also holds its runtime path, status and cancellation token, which are excluded from recovery JSON and reset when added or retried. `Entry::set_save_filename` cuts the filename to 200 UTF-8 bytes on a character boundary; both filename and folder setters also adjust long combined paths. `Manager` is a cheap `Clone` around `Arc<Mutex<ManagerState>>` with downloading, queued and completed entry maps keyed by id. It builds each download's yt-dlp arguments from its `Entry` and the options passed to `set_options`, runs each running download in a `tokio::spawn` task (the app must run inside a tokio runtime), reports `Event`s through an unbounded mpsc channel, starts the next queued download when one finishes, saves added downloads to `recovery` and `history`, and with `remove_source_data` attempts to strip comment/description/URL/encoder tags from supported formats with lofty.
-- `ytdlp`: builds yt-dlp argument lists (`Options`, with `add_argument` for each argument) and runs yt-dlp with `execute` through process-wrap; both stdout and stderr lines go to the output callback. Discovery uses the cache directory for yt-dlp's temporary files; downloads use the save folder.
-- `extractor`, `postprocessing`, `aria2`: option sets that map to yt-dlp arguments (cookies, proxy, speed limit, SponsorBlock; postprocessor arguments and embedding; aria2 downloader). Discovery and downloads pass a cookies path only when it is a file.
+- `keyring`: `Credential` and asynchronous module-level CRUD functions. Metadata lives in the `credentials` table and passwords in the system keyring under `info::APP_ID`. `add_or_update` requires a nonempty name and password; `get_all` returns metadata without passwords, `get` loads a password (or an empty string if no keyring entry exists), and `clear` removes both keyring entries and database records.
+- `history`: download history `Record`, `Length`, `Options` and asynchronous module-level CRUD functions for the `history` table. Each operation reads the current options from `config::history_options()` and prunes expired records unless the length is `Forever`; saving options itself does not prune. An empty `add_or_update_all` still prunes before returning.
+- `discovery`: asynchronous module-level functions run yt-dlp to discover a URL or batch file and return a `Result` with `Entry` items (formats, subtitles, thumbnail, title); plus its `Options`. Each URL, including recursive playlist discoveries, reads discovery and extractor options from config. Playlist indices are `Option<u64>`; negative indices are treated as absent.
+- `download`: data types `Entry`, `Progress`, `Status`, `Options` and `PreviousDownloadOptions`; there is currently no download manager or execution logic. `Entry` holds the URL, media selections, save path, credential and postprocessing settings. `Entry::set_save_filename` cuts the filename to 200 UTF-8 bytes on a character boundary; both filename and folder setters also adjust long combined paths. `Progress` contains private yt-dlp JSON fields and has no inherent public methods.
+- `ytdlp`: builds yt-dlp argument lists (`Options`, with `add_argument` for each argument) and runs yt-dlp with `execute` through process-wrap; both stdout and stderr lines go to the output callback. Discovery uses the cache directory for yt-dlp's temporary files.
+- `extractor`, `postprocessing`, `aria2`: option sets for cookies, proxy, speed limit, SponsorBlock, postprocessor arguments, embedding and aria2. Discovery passes a cookies path only when it is a file.
 - `file`, `audio`, `video`, `subtitle`: media types (`file::Format`, `Kind`, `Type`, `TimeFrame`, codecs, languages, resolutions, frame rates). `TimeFrame::new` truncates endpoints to whole seconds and clamps the end to at least the start; its endpoints have no setters.
 - `cookies`: `Browser` and the `--cookies-from-browser` argument. Linux searches known native, Flatpak and Snap browser paths; Firefox resolves registered profiles across platforms.
 - `thumbnail`: `Image`, fetched over HTTP with a fallback to the embedded default thumbnail.
 - `batch`: reads batch files of URLs with optional save folders and filenames.
-- `m3u`: writes M3U playlists.
-- `recovery`: `Item` and `Store` (the `recovery` table) keep queued and running downloads as `Entry` JSON so `download::Manager::recover_all` can restore them. Passwords are never stored. Like `keyring::Store`, `get_all()` only lists the rows (credentials without passwords); `get(id)` resolves the credential from the keyring by name, and `Item::credential_required()` stays `true` only if it couldn't be resolved.
-- `update`: `Updater` checks GitHub releases (cached in `<cache dir>/NickvisionApps/Parabolic/releases.json`) and downloads the platform asset.
+- `m3u`: `M3uFile` writes a playlist header and optional title; it does not yet expose an entry-append API.
+- `recovery`: `Item` and asynchronous module-level CRUD functions store `download::Entry` JSON in the `recovery` table. Passwords are never stored. `get_all()` only lists rows without resolving passwords; `get(id)` resolves a credential by name, leaves it marked required if the credential metadata is missing, and returns other keyring errors.
+- `update`: asynchronous module-level functions check GitHub releases (cached in `<cache dir>/NickvisionApps/Parabolic/releases.json`) and download the platform asset. Update checks read update options from config.
 - `dependencies`, `ffmpeg`, `deno`: locate executables next to the app, on `PATH` or in the data directory.
 
 ## Runtime paths
@@ -50,7 +50,7 @@ Files shipped with the app are resolved from the executable's directory `<exe>` 
 | `Local`, `Wsl` | `<exe>/locale` | `<exe>/plugins` |
 | `MacOsBundle` | `<exe>/../Resources/locale` | `<exe>/../Resources/plugins` |
 
-yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable first, then on `PATH`.
+ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp and deno search the user data directory first, then next to the executable and on `PATH`.
 
 ## Build
 
@@ -113,8 +113,9 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 ### Layout and ordering
 
 - Declare enums, structs and other named types at module scope, never nested inside functions or blocks.
-- Name a private type that only serves one other type after it (`ManagerState` for `download::Manager`), so it sorts next to its owner.
+- Name a private type that only serves one other type after it (`FooState` for `Foo`), so it sorts next to its owner.
 - In a module, put the `Error` enum first, then the other types alphabetically. After the types come the `impl` blocks in the same order. An inherent `impl` comes before the trait impls (`Default`, `PartialEq`, ...) for that type.
+- Place public module-level functions before private module-level functions, alphabetizing each group.
 - Alphabetize struct fields, enum variants and the matching `match` arms.
 - In an `impl` block, `new()` comes first, then the `from_*` constructors alphabetically (`from_results`, `from_ytdlp_json`), then the other static constructors alphabetically (`best_audio`, `best_video`, `none_audio`, ...), then methods alphabetically. A setter directly follows its getter (`path`, `set_path`).
 - Keep fields private and expose them through getters (`name()`) and setters (`set_name(value: impl Into<String>)`). Take `impl Into<String>` / `impl Into<PathBuf>` for owned string and path parameters, but use plain `Option<String>` where callers pass `None`.
@@ -141,9 +142,9 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 
 ### Data and ordering
 
-- Stores (`keyring::Store`, `history::Store`, `recovery::Store`) open their own connection with `database::connect()`, which caches one pool for `parabolic.db`. Callers never pass a pool.
-- Stores share one shape, implementing only the methods they need: `new()`, `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk methods return early on an empty slice without opening a transaction. Each store's `Error` converts sqlx errors with `impl From<sqlx::Error> for Error`, mapping to `Database(database::Error::Sqlx(..))`, instead of its own `Sqlx` variant.
-- Number sqlx migrations sequentially (`0001_create_credentials.sql`, `0002_create_history.sql`, `0003_create_recovery.sql`), not with timestamps.
+- The `keyring`, `history` and `recovery` functions obtain their own connection with `database::connect()`, which caches one pool for `parabolic.db`. Callers never pass a pool.
+- Persistence modules expose only the operations they need: `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk operations do not start a transaction for an empty slice; history still prunes before returning. Each module's `Error` converts sqlx errors with `impl From<sqlx::Error> for Error`, mapping to `Database(database::Error::Sqlx(..))`, instead of its own `Sqlx` variant.
+- Number sqlx migrations sequentially (`0001_create_config.sql`, `0002_create_credentials.sql`, `0003_create_history.sql`, `0004_create_recovery.sql`), not with timestamps.
 - Secrets never reach the database or serialized JSON. A field that lives elsewhere (the credential password lives in the system keyring) gets `#[sqlx(skip)]`, so `FromRow` fills it with its default, plus `#[serde(skip_serializing)]`, so `Json(...)` columns and other serialized copies leave it out. Values stored as JSON in a TEXT column are decoded with `#[sqlx(json)]` on the `FromRow` field and bound with `sqlx::types::Json`; sqlx has no derive that binds a whole struct, so inserts bind each column.
 - yt-dlp's discovery JSON is parsed by `from_ytdlp_json(&Value)` constructors (`file::Format::from_ytdlp_json`, `discovery::Result::from_ytdlp_json`), never by a hand-written `Deserialize` impl. `Serialize`/`Deserialize` derives are reserved for Parabolic's own storage (config, recovery JSON) and yt-dlp's progress JSON in `download::Progress`, so the formats do not collide.
 - Order results where they're produced (`ORDER BY` in the query, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
@@ -152,7 +153,7 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 ### Dependencies
 
 - Declare every dependency once in the root `Cargo.toml` `[workspace.dependencies]`: versions as `major.minor` (`dirs = "7.0"`, `futures = "0.3"`), entries alphabetized, and a patch minimum only when the code needs a newer API (`tokio-util = "0.7.13"` for `run_until_cancelled`). Crates use `{ workspace = true }` and add per-crate features there.
-- Current choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `sqlx` 0.9 (with `json`, so JSON columns load through `#[sqlx(json)]` on `FromRow` fields and are bound with `sqlx::types::Json`), `lofty` 0.26 (tag editing, through its format-specific file types), `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
+- Current choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `sqlx` 0.9 (with `json`, so JSON columns load through `#[sqlx(json)]` on `FromRow` fields and are bound with `sqlx::types::Json`), `lofty` 0.26, `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
 - Spawn processes with `process-wrap` 11.1 (`tokio1`) directly in `ytdlp::execute`, not through a custom process module.
   - Wrappers: `KillOnDrop`; `ProcessGroup::leader()` on Unix; `PropagateThreadDeath` on Linux; `CreationFlags(CREATE_NO_WINDOW)` plus `JobObject` on Windows.
   - Pass the executable separately from its arguments, and keep the arguments as `OsString`.

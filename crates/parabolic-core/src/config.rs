@@ -1,9 +1,15 @@
 use crate::{
-    aria2, discovery, download, extractor, history, info, postprocessing, translation, update,
+    aria2, database, discovery, download, extractor, history, postprocessing, translation, update,
 };
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::{fs, path::PathBuf};
+use sqlx::types::Json;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error(transparent)]
+    Database(#[from] database::Error),
+}
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -12,41 +18,6 @@ pub enum Theme {
     Dark,
     #[default]
     System,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
-pub struct Configuration {
-    #[serde(alias = "AutomaticallyCheckForUpdates")]
-    automatically_check_for_updates: bool,
-    #[serde(alias = "CollapseSidebar")]
-    collapse_sidebar: bool,
-    #[serde(skip)]
-    path: PathBuf,
-    #[serde(alias = "ShowDisclaimerOnStartup")]
-    show_disclaimer_on_startup: bool,
-    #[serde(alias = "Theme")]
-    theme: Theme,
-    #[serde(alias = "WindowGeometry")]
-    window_geometry: WindowGeometry,
-    #[serde(flatten)]
-    aria2_options: aria2::Options,
-    #[serde(flatten)]
-    discovery_options: discovery::Options,
-    #[serde(flatten)]
-    download_options: download::Options,
-    #[serde(flatten)]
-    extractor_options: extractor::Options,
-    #[serde(flatten)]
-    history_options: history::Options,
-    #[serde(flatten)]
-    postprocessing_options: postprocessing::Options,
-    #[serde(flatten)]
-    previous_download_options: download::PreviousDownloadOptions,
-    #[serde(flatten)]
-    translation_options: translation::Options,
-    #[serde(flatten)]
-    update_options: update::Options,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -64,215 +35,9 @@ pub struct WindowGeometry {
     is_maximized: bool,
 }
 
-impl Configuration {
-    pub fn new() -> Self {
-        let path = dirs::config_dir()
-            .unwrap_or_default()
-            .join(info::APP_NAME)
-            .join("config.json");
-        let json = fs::read_to_string(&path).unwrap_or_default();
-        let mut config = serde_json::from_str::<Self>(&json).unwrap_or_default();
-        config.path = path;
-        config
-    }
-
-    pub fn automatically_check_for_updates(&self) -> bool {
-        self.automatically_check_for_updates
-    }
-
-    pub fn set_automatically_check_for_updates(&mut self, value: bool) {
-        if self.automatically_check_for_updates == value {
-            return;
-        }
-        self.automatically_check_for_updates = value;
-        let _ = self.save();
-    }
-
-    pub fn collapse_sidebar(&self) -> bool {
-        self.collapse_sidebar
-    }
-
-    pub fn set_collapse_sidebar(&mut self, value: bool) {
-        if self.collapse_sidebar == value {
-            return;
-        }
-        self.collapse_sidebar = value;
-        let _ = self.save();
-    }
-
-    pub fn show_disclaimer_on_startup(&self) -> bool {
-        self.show_disclaimer_on_startup
-    }
-
-    pub fn set_show_disclaimer_on_startup(&mut self, value: bool) {
-        if self.show_disclaimer_on_startup == value {
-            return;
-        }
-        self.show_disclaimer_on_startup = value;
-        let _ = self.save();
-    }
-
-    pub fn theme(&self) -> Theme {
-        self.theme
-    }
-
-    pub fn set_theme(&mut self, theme: Theme) {
-        if self.theme == theme {
-            return;
-        }
-        self.theme = theme;
-        let _ = self.save();
-    }
-
-    pub fn window_geometry(&self) -> &WindowGeometry {
-        &self.window_geometry
-    }
-
-    pub fn set_window_geometry(&mut self, geometry: WindowGeometry) {
-        if self.window_geometry == geometry {
-            return;
-        }
-        self.window_geometry = geometry;
-        let _ = self.save();
-    }
-
-    pub fn aria2_options(&self) -> &aria2::Options {
-        &self.aria2_options
-    }
-
-    pub fn set_aria2_options(&mut self, options: aria2::Options) {
-        if self.aria2_options == options {
-            return;
-        }
-        self.aria2_options = options;
-        let _ = self.save();
-    }
-
-    pub fn discovery_options(&self) -> &discovery::Options {
-        &self.discovery_options
-    }
-
-    pub fn set_discovery_options(&mut self, options: discovery::Options) {
-        if self.discovery_options == options {
-            return;
-        }
-        self.discovery_options = options;
-        let _ = self.save();
-    }
-
-    pub fn download_options(&self) -> &download::Options {
-        &self.download_options
-    }
-
-    pub fn set_download_options(&mut self, options: download::Options) {
-        if self.download_options == options {
-            return;
-        }
-        self.download_options = options;
-        let _ = self.save();
-    }
-
-    pub fn extractor_options(&self) -> &extractor::Options {
-        &self.extractor_options
-    }
-
-    pub fn set_extractor_options(&mut self, options: extractor::Options) {
-        if self.extractor_options == options {
-            return;
-        }
-        self.extractor_options = options;
-        let _ = self.save();
-    }
-
-    pub fn history_options(&self) -> &history::Options {
-        &self.history_options
-    }
-
-    pub fn set_history_options(&mut self, options: history::Options) {
-        if self.history_options == options {
-            return;
-        }
-        self.history_options = options;
-        let _ = self.save();
-    }
-
-    pub fn postprocessing_options(&self) -> &postprocessing::Options {
-        &self.postprocessing_options
-    }
-
-    pub fn set_postprocessing_options(&mut self, options: postprocessing::Options) {
-        if self.postprocessing_options == options {
-            return;
-        }
-        self.postprocessing_options = options;
-        let _ = self.save();
-    }
-
-    pub fn previous_download_options(&self) -> &download::PreviousDownloadOptions {
-        &self.previous_download_options
-    }
-
-    pub fn set_previous_download_options(&mut self, options: download::PreviousDownloadOptions) {
-        if self.previous_download_options == options {
-            return;
-        }
-        self.previous_download_options = options;
-        let _ = self.save();
-    }
-
-    pub fn translation_options(&self) -> &translation::Options {
-        &self.translation_options
-    }
-
-    pub fn set_translation_options(&mut self, options: translation::Options) {
-        if self.translation_options == options {
-            return;
-        }
-        self.translation_options = options;
-        let _ = self.save();
-    }
-
-    pub fn update_options(&self) -> &update::Options {
-        &self.update_options
-    }
-
-    pub fn set_update_options(&mut self, options: update::Options) {
-        if self.update_options == options {
-            return;
-        }
-        self.update_options = options;
-        let _ = self.save();
-    }
-
-    fn save(&self) -> Result<(), std::io::Error> {
-        if let Some(parent) = self.path.parent() {
-            fs::create_dir_all(parent)?;
-        }
-        let json = serde_json::to_string_pretty(self)?;
-        fs::write(&self.path, json)?;
-        Ok(())
-    }
-}
-
-impl Default for Configuration {
-    fn default() -> Self {
-        Self {
-            automatically_check_for_updates: true,
-            collapse_sidebar: false,
-            path: PathBuf::from("config.json"),
-            show_disclaimer_on_startup: true,
-            theme: Theme::System,
-            window_geometry: WindowGeometry::default(),
-            aria2_options: aria2::Options::default(),
-            discovery_options: discovery::Options::default(),
-            download_options: download::Options::default(),
-            extractor_options: extractor::Options::default(),
-            history_options: history::Options::default(),
-            postprocessing_options: postprocessing::Options::default(),
-            previous_download_options: download::PreviousDownloadOptions::default(),
-            translation_options: translation::Options::default(),
-            update_options: update::Options::default(),
-        }
+impl From<sqlx::Error> for Error {
+    fn from(error: sqlx::Error) -> Self {
+        Self::Database(database::Error::Sqlx(error))
     }
 }
 
@@ -361,4 +126,144 @@ impl PartialEq for WindowGeometry {
                     && self.x == other.x
                     && self.y == other.y))
     }
+}
+
+pub async fn aria2_options() -> Result<aria2::Options, Error> {
+    get("aria2_options", aria2::Options::default).await
+}
+
+pub async fn automatically_check_for_updates() -> Result<bool, Error> {
+    get("automatically_check_for_updates", || true).await
+}
+
+pub async fn collapse_sidebar() -> Result<bool, Error> {
+    get("collapse_sidebar", || false).await
+}
+
+pub async fn discovery_options() -> Result<discovery::Options, Error> {
+    get("discovery_options", discovery::Options::default).await
+}
+
+pub async fn download_options() -> Result<download::Options, Error> {
+    get("download_options", download::Options::default).await
+}
+
+pub async fn extractor_options() -> Result<extractor::Options, Error> {
+    get("extractor_options", extractor::Options::default).await
+}
+
+pub async fn history_options() -> Result<history::Options, Error> {
+    get("history_options", history::Options::default).await
+}
+
+pub async fn postprocessing_options() -> Result<postprocessing::Options, Error> {
+    get("postprocessing_options", postprocessing::Options::default).await
+}
+
+pub async fn previous_download_options() -> Result<download::PreviousDownloadOptions, Error> {
+    get(
+        "previous_download_options",
+        download::PreviousDownloadOptions::default,
+    )
+    .await
+}
+
+pub async fn set_aria2_options(value: aria2::Options) -> Result<(), Error> {
+    set("aria2_options", value).await
+}
+
+pub async fn set_automatically_check_for_updates(value: bool) -> Result<(), Error> {
+    set("automatically_check_for_updates", value).await
+}
+
+pub async fn set_collapse_sidebar(value: bool) -> Result<(), Error> {
+    set("collapse_sidebar", value).await
+}
+
+pub async fn set_discovery_options(value: discovery::Options) -> Result<(), Error> {
+    set("discovery_options", value).await
+}
+
+pub async fn set_download_options(value: download::Options) -> Result<(), Error> {
+    set("download_options", value).await
+}
+
+pub async fn set_extractor_options(value: extractor::Options) -> Result<(), Error> {
+    set("extractor_options", value).await
+}
+
+pub async fn set_history_options(value: history::Options) -> Result<(), Error> {
+    set("history_options", value).await
+}
+
+pub async fn set_postprocessing_options(value: postprocessing::Options) -> Result<(), Error> {
+    set("postprocessing_options", value).await
+}
+
+pub async fn set_previous_download_options(
+    value: download::PreviousDownloadOptions,
+) -> Result<(), Error> {
+    set("previous_download_options", value).await
+}
+
+pub async fn set_show_disclaimer_on_startup(value: bool) -> Result<(), Error> {
+    set("show_disclaimer_on_startup", value).await
+}
+
+pub async fn set_theme(value: Theme) -> Result<(), Error> {
+    set("theme", value).await
+}
+
+pub async fn set_translation_options(value: translation::Options) -> Result<(), Error> {
+    set("translation_options", value).await
+}
+
+pub async fn set_update_options(value: update::Options) -> Result<(), Error> {
+    set("update_options", value).await
+}
+
+pub async fn set_window_geometry(value: WindowGeometry) -> Result<(), Error> {
+    set("window_geometry", value).await
+}
+
+pub async fn show_disclaimer_on_startup() -> Result<bool, Error> {
+    get("show_disclaimer_on_startup", || true).await
+}
+
+pub async fn theme() -> Result<Theme, Error> {
+    get("theme", Theme::default).await
+}
+
+pub async fn translation_options() -> Result<translation::Options, Error> {
+    get("translation_options", translation::Options::default).await
+}
+
+pub async fn update_options() -> Result<update::Options, Error> {
+    get("update_options", update::Options::default).await
+}
+
+pub async fn window_geometry() -> Result<WindowGeometry, Error> {
+    get("window_geometry", WindowGeometry::default).await
+}
+
+async fn get<T: DeserializeOwned + Send + Unpin + 'static>(
+    key: &str,
+    default: impl FnOnce() -> T,
+) -> Result<T, Error> {
+    Ok(sqlx::query_scalar("SELECT value FROM config WHERE key = ?")
+        .bind(key)
+        .fetch_optional(&database::connect().await?)
+        .await?
+        .map_or_else(default, |Json(value)| value))
+}
+
+async fn set<T: Serialize>(key: &str, value: T) -> Result<(), Error> {
+    sqlx::query(
+        "INSERT INTO config (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    )
+    .bind(key)
+    .bind(Json(value))
+    .execute(&database::connect().await?)
+    .await?;
+    Ok(())
 }
