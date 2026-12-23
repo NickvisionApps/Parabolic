@@ -378,27 +378,26 @@ impl Ord for Format {
             .bitrate
             .partial_cmp(&other.bitrate)
             .unwrap_or(cmp::Ordering::Equal);
-        let language = || {
-            self.audio_language
-                .as_ref()
-                .map(|language| language.language().to_lowercase())
-                .unwrap_or_default()
-                .cmp(
-                    &other
-                        .audio_language
-                        .as_ref()
-                        .map(|language| language.language().to_lowercase())
-                        .unwrap_or_default(),
-                )
-        };
+        let language = self
+            .audio_language
+            .as_ref()
+            .map(|language| language.language().to_lowercase())
+            .unwrap_or_default()
+            .cmp(
+                &other
+                    .audio_language
+                    .as_ref()
+                    .map(|language| language.language().to_lowercase())
+                    .unwrap_or_default(),
+            );
         self.video_resolution
             .cmp(&other.video_resolution)
             .then_with(|| self.kind.cmp(&other.kind))
             .then_with(|| {
                 if self.kind == Kind::Video {
-                    language().then(bitrate)
+                    language.then(bitrate)
                 } else {
-                    bitrate.then_with(language)
+                    bitrate.then(language)
                 }
             })
             .then_with(|| self.id.cmp(&other.id))
