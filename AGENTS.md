@@ -21,7 +21,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 
 ## parabolic-core module map
 
-- `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Snap`, `Wsl`), detected once from the executable path and the environment.
+- `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Wsl`), detected once from the executable path and the environment.
 - `config`: `Configuration`, the app settings stored as `config.json` in `<config dir>/Nickvision Parabolic/`. Setters save immediately. It aggregates the `Options` structs of the other modules.
 - `translation`: `Translator` (gettext catalogs loaded from the locale directory) and its `Options`. Methods `_g _n _p _pn` return translated strings; `_f _fn _fp _fpn` also format `{}` / `{0}` placeholders with arguments.
 - `database`: `connect()` caches one SQLite pool for `<config dir>/Nickvision Parabolic/parabolic.db` and runs the migrations.
@@ -32,7 +32,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 - `ytdlp`: builds yt-dlp argument lists (`Options`) and runs yt-dlp with `execute` through process-wrap.
 - `extractor`, `postprocessing`, `aria2`: option sets that map to yt-dlp arguments (cookies, proxy, speed limit, SponsorBlock; postprocessor arguments and embedding; aria2 downloader).
 - `file`, `audio`, `video`, `subtitle`: media types (`file::Format`, `Kind`, `Type`, `TimeFrame`, codecs, languages, resolutions, frame rates).
-- `cookies`: `Browser` and the `--cookies-from-browser` argument, with Flatpak-aware profile paths.
+- `cookies`: `Browser` and the `--cookies-from-browser` argument. Linux searches known native, Flatpak and Snap browser paths; Firefox resolves registered profiles across platforms.
 - `thumbnail`: `Image`, fetched over HTTP with a fallback to the embedded default thumbnail.
 - `batch`: reads batch files of URLs with optional save folders and filenames.
 - `m3u`: writes M3U playlists.
@@ -45,7 +45,7 @@ Files shipped with the app are resolved from the executable's directory `<exe>` 
 
 | Mode | Translations | yt-dlp plugins |
 |---|---|---|
-| `AppImage`, `Flatpak`, `Snap` | `<exe>/../share/locale` | `<exe>/../share/org.nickvision.tubeconverter/plugins` |
+| `AppImage`, `Flatpak` | `<exe>/../share/locale` | `<exe>/../share/org.nickvision.tubeconverter/plugins` |
 | `Local`, `Wsl` | `<exe>/locale` | `<exe>/plugins` |
 | `MacOsBundle` | `<exe>/../Resources/locale` | `<exe>/../Resources/plugins` |
 
@@ -90,6 +90,8 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 - No comments in code, including doc comments.
 - No single-use helper functions. Inline the logic at its only call site, and duplicate a few lines across methods rather than extracting a helper.
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
+- Do not construct and destructure tuples of collections just to combine them; build one collection directly in the desired order.
+- Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
 - Follow the existing structure, formatting and naming of the code around the change.
 - When a branch decides which object a statement acts on, write a braced `if`/`else` block instead of a ternary such as `(cond ? a : b)->call()`. A ternary is fine for choosing a value.
 
@@ -103,6 +105,8 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 
 ### Layout and ordering
 
+- Do not destructure tuples in bindings or loop patterns. Bind the tuple as one value and access its elements with `.0`, `.1`, and so on.
+- Declare enums, structs and other named types at module scope, never nested inside functions or blocks.
 - In a module, put the `Error` enum first, then the other types alphabetically. After the types come the `impl` blocks in the same order. An inherent `impl` comes before the trait impls (`Default`, `PartialEq`, ...) for that type.
 - Alphabetize struct fields, enum variants and the matching `match` arms.
 - In an `impl` block, `new()` comes first, then methods alphabetically. A setter directly follows its getter (`path`, `set_path`).
@@ -136,7 +140,7 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 ### Dependencies
 
 - Declare every dependency once in the root `Cargo.toml` `[workspace.dependencies]`: versions as `major.minor` (`dirs = "7.0"`, `futures = "0.3"`), entries alphabetized, and a patch minimum only when the code needs a newer API (`tokio-util = "0.7.13"` for `run_until_cancelled`). Crates use `{ workspace = true }` and add per-crate features there.
-- Current choices: `keyring` 4.2 with default features, `sqlx` 0.9, `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
+- Current choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `sqlx` 0.9, `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
 - Spawn processes with `process-wrap` 11.1 (`tokio1`) directly in `ytdlp::execute`, not through a custom process module.
   - Wrappers: `KillOnDrop`; `ProcessGroup::leader()` on Unix; `PropagateThreadDeath` on Linux; `CreationFlags(CREATE_NO_WINDOW)` plus `JobObject` on Windows.
   - Pass the executable separately from its arguments, and keep the arguments as `OsString`.

@@ -323,9 +323,7 @@ impl Default for Translator {
                 .and_then(|path| {
                     path.parent()
                         .map(|directory| match *info::APP_DEPLOYMENT_MODE {
-                            info::DeploymentMode::AppImage
-                            | info::DeploymentMode::Flatpak
-                            | info::DeploymentMode::Snap => {
+                            info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => {
                                 directory.join("..").join("share").join("locale")
                             }
                             info::DeploymentMode::Local | info::DeploymentMode::Wsl => {

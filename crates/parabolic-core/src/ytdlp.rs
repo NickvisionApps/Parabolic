@@ -63,9 +63,7 @@ impl Options {
             .and_then(|path| {
                 path.parent()
                     .map(|directory| match *info::APP_DEPLOYMENT_MODE {
-                        info::DeploymentMode::AppImage
-                        | info::DeploymentMode::Flatpak
-                        | info::DeploymentMode::Snap => directory
+                        info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => directory
                             .join("..")
                             .join("share")
                             .join(info::APP_ID)

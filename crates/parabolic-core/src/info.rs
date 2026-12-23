@@ -7,12 +7,12 @@ pub enum DeploymentMode {
     Flatpak,
     Local,
     MacOsBundle,
-    Snap,
     Wsl,
 }
 
-pub const APP_CHANGELOG: &str = "- Rewrote Parabolic from C# to C++ and Qt6
+pub const APP_CHANGELOG: &str = "- Rewrote Parabolic from C# to Rust and GPUI
 - Improved the storage of credentials directly to the system's keyring
+- Improved detection of Firefox cookies on Linux when using Cookies from Browser option
 - Fixed an issue where cropping audio thumbnails failed";
 pub static APP_DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
@@ -26,8 +26,6 @@ pub static APP_DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
         DeploymentMode::MacOsBundle
     } else if cfg!(target_os = "linux") && fs::exists("/.flatpak-info").unwrap_or_default() {
         DeploymentMode::Flatpak
-    } else if cfg!(target_os = "linux") && env::var_os("SNAP").is_some() {
-        DeploymentMode::Snap
     } else if cfg!(target_os = "linux") && env::var_os("APPIMAGE").is_some() {
         DeploymentMode::AppImage
     } else if cfg!(target_os = "linux")

@@ -1,8 +1,8 @@
 #[cfg(target_os = "linux")]
 use crate::info;
+use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-#[cfg(target_os = "linux")]
-use std::path::PathBuf;
+use std::{fs, path::PathBuf};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -19,6 +19,13 @@ pub enum Browser {
     Whale,
 }
 
+#[derive(Clone, Copy)]
+enum FirefoxProfilePriority {
+    DefaultProfile,
+    Install,
+    OtherProfile,
+}
+
 impl Browser {
     pub fn to_argument_string(&self) -> String {
         let browser = match self {
@@ -32,39 +39,143 @@ impl Browser {
             Browser::Vivaldi => "vivaldi",
             Browser::Whale => "whale",
         };
+        let mut roots = Vec::<PathBuf>::new();
         #[cfg(target_os = "linux")]
-        {
-            if *info::APP_DEPLOYMENT_MODE == info::DeploymentMode::Flatpak
-                && let Some(home) = dirs::home_dir()
-            {
-                let path = match self {
-                    Browser::None => PathBuf::default(),
-                    Browser::Brave => home
-                        .join(".config")
-                        .join("BraveSoftware")
-                        .join("Brave-Browser"),
-                    Browser::Chrome => home.join(".config").join("google-chrome"),
-                    Browser::Chromium => home.join(".config").join("chromium"),
-                    Browser::Edge => home.join(".config").join("microsoft-edge"),
-                    Browser::Firefox => [
-                        home.join(".mozilla").join("firefox"),
-                        home.join(".config").join("mozilla").join("firefox"),
-                        home.join("snap")
-                            .join("firefox")
-                            .join("common")
-                            .join(".mozilla")
-                            .join("firefox"),
-                    ]
-                    .into_iter()
-                    .find(|p| p.exists())
-                    .unwrap_or_default(),
-                    Browser::Opera => home.join(".config").join("opera"),
-                    Browser::Vivaldi => home.join(".config").join("vivaldi"),
-                    Browser::Whale => home.join(".config").join("naver-whale"),
-                };
-                if path.exists() {
-                    return format!("{}:{}", browser, path.display());
+        if let Some(home) = dirs::home_dir() {
+            let config = if *info::APP_DEPLOYMENT_MODE == info::DeploymentMode::Flatpak {
+                home.join(".config")
+            } else {
+                dirs::config_dir().unwrap_or_else(|| home.join(".config"))
+            };
+            match self {
+                Browser::None => {}
+                Browser::Brave => roots.push(config.join("BraveSoftware/Brave-Browser")),
+                Browser::Chrome => roots.push(config.join("google-chrome")),
+                Browser::Chromium => roots.push(config.join("chromium")),
+                Browser::Edge => roots.push(config.join("microsoft-edge")),
+                Browser::Firefox => {
+                    roots.push(config.join("mozilla/firefox"));
+                    roots.push(home.join(".mozilla/firefox"));
                 }
+                Browser::Opera => roots.push(config.join("opera")),
+                Browser::Vivaldi => roots.push(config.join("vivaldi")),
+                Browser::Whale => roots.push(config.join("naver-whale")),
+            }
+            match self {
+                Browser::Brave => {
+                    roots.push(
+                        home.join(".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser"),
+                    );
+                }
+                Browser::Chrome => {
+                    roots.push(home.join(".var/app/com.google.Chrome/config/google-chrome"));
+                }
+                Browser::Chromium => {
+                    roots.push(home.join(".var/app/org.chromium.Chromium/config/chromium"));
+                }
+                Browser::Edge => {
+                    roots.push(home.join(".var/app/com.microsoft.Edge/config/microsoft-edge"));
+                }
+                Browser::Firefox => {
+                    roots.push(home.join(".var/app/org.mozilla.firefox/config/mozilla/firefox"));
+                    roots.push(home.join(".var/app/org.mozilla.firefox/.mozilla/firefox"));
+                }
+                Browser::Opera => {
+                    roots.push(home.join(".var/app/com.opera.Opera/config/opera"));
+                }
+                Browser::Vivaldi => {
+                    roots.push(home.join(".var/app/com.vivaldi.Vivaldi/config/vivaldi"));
+                }
+                _ => {}
+            }
+            match self {
+                Browser::Chromium => {
+                    roots.push(home.join("snap/chromium/common/chromium"));
+                    roots.push(home.join("snap/chromium/current/.config/chromium"));
+                }
+                Browser::Firefox => roots.push(home.join("snap/firefox/common/.mozilla/firefox")),
+                Browser::Opera => roots.push(home.join("snap/opera/current/.config/opera")),
+                Browser::Vivaldi => roots.push(home.join("snap/vivaldi/current/.config/vivaldi")),
+                _ => {}
+            }
+        }
+        #[cfg(target_os = "macos")]
+        if *self == Browser::Firefox
+            && let Some(home) = dirs::home_dir()
+        {
+            roots.push(home.join("Library/Application Support/Firefox"));
+        }
+        #[cfg(target_os = "windows")]
+        if *self == Browser::Firefox
+            && let Some(config) = dirs::config_dir()
+        {
+            roots.push(config.join("Mozilla/Firefox"));
+        }
+        for root in roots {
+            if *self == Browser::Firefox {
+                if let Ok(ini) = Ini::load_from_file_opt(
+                    root.join("profiles.ini"),
+                    ParseOption {
+                        enabled_escape: false,
+                        enabled_quote: false,
+                        ..Default::default()
+                    },
+                ) {
+                    for priority in [
+                        FirefoxProfilePriority::Install,
+                        FirefoxProfilePriority::DefaultProfile,
+                        FirefoxProfilePriority::OtherProfile,
+                    ] {
+                        for section in &ini {
+                            let Some(name) = section.0 else {
+                                continue;
+                            };
+                            let is_profile = name
+                                .get(..7)
+                                .is_some_and(|s| s.eq_ignore_ascii_case("profile"));
+                            let candidate = match priority {
+                                FirefoxProfilePriority::DefaultProfile
+                                    if is_profile
+                                        && section.1.get_all("Default").next_back()
+                                            == Some("1") =>
+                                {
+                                    section.1.get_all("Path").next_back()
+                                }
+                                FirefoxProfilePriority::Install
+                                    if name
+                                        .get(..7)
+                                        .is_some_and(|s| s.eq_ignore_ascii_case("install")) =>
+                                {
+                                    section.1.get_all("Default").next_back()
+                                }
+                                FirefoxProfilePriority::OtherProfile
+                                    if is_profile
+                                        && section.1.get_all("Default").next_back()
+                                            != Some("1") =>
+                                {
+                                    section.1.get_all("Path").next_back()
+                                }
+                                _ => continue,
+                            };
+                            if let Some(candidate) = candidate.filter(|path| !path.is_empty()) {
+                                let path = root.join(candidate);
+                                if path.join("cookies.sqlite").is_file() {
+                                    return format!("{}:{}", browser, path.display());
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if root.join("Cookies").is_file()
+                || root.join("Network/Cookies").is_file()
+                || fs::read_dir(&root).is_ok_and(|entries| {
+                    entries.flatten().any(|entry| {
+                        entry.path().join("Cookies").is_file()
+                            || entry.path().join("Network/Cookies").is_file()
+                    })
+                })
+            {
+                return format!("{}:{}", browser, root.display());
             }
         }
         browser.to_owned()
