@@ -13,7 +13,7 @@ pub enum Error {
 }
 
 #[derive(Debug, Clone, sqlx::FromRow)]
-pub struct Item {
+pub struct Record {
     credential_required: bool,
     #[sqlx(json)]
     entry: download::Entry,
@@ -26,7 +26,7 @@ impl From<sqlx::Error> for Error {
     }
 }
 
-impl Item {
+impl Record {
     pub fn new(id: u32, entry: download::Entry) -> Self {
         Self {
             credential_required: entry.credential().is_some(),
@@ -48,22 +48,22 @@ impl Item {
     }
 }
 
-pub async fn add_or_update(item: &Item) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(item)).await
+pub async fn add_or_update(record: &Record) -> Result<(), Error> {
+    add_or_update_all(slice::from_ref(record)).await
 }
 
-pub async fn add_or_update_all(items: &[Item]) -> Result<(), Error> {
-    if items.is_empty() {
+pub async fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
+    if records.is_empty() {
         return Ok(());
     }
     let mut transaction = database::connect().await?.begin().await?;
-    for item in items {
+    for record in records {
         sqlx::query(
             "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
         )
-        .bind(item.id)
-        .bind(Json(&item.entry))
-        .bind(item.credential_required)
+        .bind(record.id)
+        .bind(Json(&record.entry))
+        .bind(record.credential_required)
         .execute(&mut *transaction)
         .await?;
     }
@@ -78,32 +78,32 @@ pub async fn clear() -> Result<(), Error> {
     Ok(())
 }
 
-pub async fn get(id: u32) -> Result<Item, Error> {
-    let mut item: Item =
+pub async fn get(id: u32) -> Result<Record, Error> {
+    let mut record: Record =
         sqlx::query_as("SELECT id, entry, credential_required FROM recovery WHERE id = ?")
             .bind(id)
             .fetch_optional(&database::connect().await?)
             .await?
             .ok_or(Error::NotFound)?;
-    if item.credential_required
-        && let Some(name) = item
+    if record.credential_required
+        && let Some(name) = record
             .entry
             .credential()
             .map(|credential| credential.name().to_owned())
     {
         match keyring::get(&name).await {
             Ok(credential) => {
-                item.entry.set_credential(Some(credential));
-                item.credential_required = false;
+                record.entry.set_credential(Some(credential));
+                record.credential_required = false;
             }
             Err(keyring::Error::NotFound) => {}
             Err(error) => return Err(error.into()),
         }
     }
-    Ok(item)
+    Ok(record)
 }
 
-pub async fn get_all() -> Result<Vec<Item>, Error> {
+pub async fn get_all() -> Result<Vec<Record>, Error> {
     Ok(
         sqlx::query_as("SELECT id, entry, credential_required FROM recovery ORDER BY id")
             .fetch_all(&database::connect().await?)

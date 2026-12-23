@@ -1,4 +1,4 @@
-use crate::info;
+use crate::{config, info};
 use gettext::Catalog;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -10,6 +10,12 @@ use std::{
 };
 
 pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error(transparent)]
+    Config(#[from] config::Error),
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -61,7 +67,7 @@ impl Default for Options {
 }
 
 impl Translator {
-    pub fn new(options: &Options) -> Self {
+    pub async fn new() -> Result<Self, Error> {
         Self::with_locale_dir(
             env::current_exe()
                 .ok()
@@ -80,11 +86,11 @@ impl Translator {
                         })
                 })
                 .unwrap_or_default(),
-            options,
         )
+        .await
     }
 
-    pub fn with_locale_dir(locale_dir: impl Into<PathBuf>, options: &Options) -> Self {
+    pub async fn with_locale_dir(locale_dir: impl Into<PathBuf>) -> Result<Self, Error> {
         let locale_dir = locale_dir.into();
         let mut available_languages = vec!["en_US".to_owned()];
         if let Ok(entries) = read_dir(&locale_dir) {
@@ -109,8 +115,8 @@ impl Translator {
             language: "en_US".to_owned(),
             locale_dir,
         };
-        translator.set_options(options);
-        translator
+        translator.reload().await?;
+        Ok(translator)
     }
 
     pub fn _f(&self, msgid: &str, args: &[&dyn Display]) -> String {
@@ -297,7 +303,8 @@ impl Translator {
         }
     }
 
-    pub fn set_options(&mut self, options: &Options) {
+    pub async fn reload(&mut self) -> Result<(), Error> {
+        let options = config::translation_options().await?;
         let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
             Self::normalize_language(
                 &["LC_ALL", "LC_MESSAGES", "LANG"]
@@ -333,6 +340,7 @@ impl Translator {
             };
         }
         self.language = language;
+        Ok(())
     }
 }
 
