@@ -44,22 +44,19 @@ impl Language {
     pub fn set_language(&mut self, value: impl Into<String>) {
         self.language = value.into();
     }
-
-    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
-        if self.is_auto_generated {
-            format!("{} ({})", self.language, translator._g("Auto-generated"))
-        } else {
-            self.language.clone()
-        }
-    }
 }
 
 impl fmt::Display for Language {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if self.is_auto_generated {
-            write!(f, "{} (Auto-generated)", self.language)
+            write!(
+                f,
+                "{} ({})",
+                self.language,
+                translation::_g("Auto-generated")
+            )
         } else {
-            write!(f, "{}", self.language)
+            f.write_str(&self.language)
         }
     }
 }

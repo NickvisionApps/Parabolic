@@ -52,12 +52,19 @@ impl Language {
     pub fn language(&self) -> &str {
         &self.language
     }
+}
 
-    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+impl fmt::Display for Language {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if self.audio_description {
-            format!("{} ({})", self.language, translator._g("Audio Description"))
+            write!(
+                f,
+                "{} ({})",
+                self.language,
+                translation::_g("Audio Description")
+            )
         } else {
-            self.language.clone()
+            f.write_str(&self.language)
         }
     }
 }

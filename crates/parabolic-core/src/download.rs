@@ -485,7 +485,7 @@ impl Default for PreviousDownloadOptions {
                 file::Type::Ogg,
             ]
             .into_iter()
-            .map(|file_type| (file_type, "BEST_AUDIO".to_string()))
+            .map(|file_type| (file_type, file::BEST_AUDIO_ID.to_string()))
             .collect(),
             audio_only_file_type: file::Type::Mp3,
             download_immediately_as_audio: false,
@@ -508,7 +508,7 @@ impl Default for PreviousDownloadOptions {
                 file::Type::Avi,
             ]
             .into_iter()
-            .map(|file_type| (file_type, "BEST_VIDEO".to_string()))
+            .map(|file_type| (file_type, file::BEST_VIDEO_ID.to_string()))
             .chain(
                 [
                     file::Type::AudioGeneric,
@@ -520,7 +520,7 @@ impl Default for PreviousDownloadOptions {
                     file::Type::Ogg,
                 ]
                 .into_iter()
-                .map(|file_type| (file_type, "NONE_VIDEO".to_string())),
+                .map(|file_type| (file_type, file::NONE_VIDEO_ID.to_string())),
             )
             .collect(),
             video_only_file_type: file::Type::Mp4,

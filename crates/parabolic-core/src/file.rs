@@ -4,6 +4,13 @@ use serde_json::Value;
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, time::Duration};
 
+pub const BEST_AUDIO_ID: &str = "BEST_AUDIO";
+pub const BEST_VIDEO_ID: &str = "BEST_VIDEO";
+pub const NONE_AUDIO_ID: &str = "NONE_AUDIO";
+pub const NONE_VIDEO_ID: &str = "NONE_VIDEO";
+pub const WORST_AUDIO_ID: &str = "WORST_AUDIO";
+pub const WORST_VIDEO_ID: &str = "WORST_VIDEO";
+
 #[derive(
     Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize_repr, Deserialize_repr,
 )]
@@ -221,27 +228,27 @@ impl Format {
     }
 
     pub fn best_audio() -> Self {
-        Self::new("BEST_AUDIO", "BEST", Kind::Audio)
+        Self::new(BEST_AUDIO_ID, "BEST", Kind::Audio)
     }
 
     pub fn best_video() -> Self {
-        Self::new("BEST_VIDEO", "BEST", Kind::Video)
+        Self::new(BEST_VIDEO_ID, "BEST", Kind::Video)
     }
 
     pub fn none_audio() -> Self {
-        Self::new("NONE_AUDIO", "NONE", Kind::Audio)
+        Self::new(NONE_AUDIO_ID, "NONE", Kind::Audio)
     }
 
     pub fn none_video() -> Self {
-        Self::new("NONE_VIDEO", "NONE", Kind::Video)
+        Self::new(NONE_VIDEO_ID, "NONE", Kind::Video)
     }
 
     pub fn worst_audio() -> Self {
-        Self::new("WORST_AUDIO", "WORST", Kind::Audio)
+        Self::new(WORST_AUDIO_ID, "WORST", Kind::Audio)
     }
 
     pub fn worst_video() -> Self {
-        Self::new("WORST_VIDEO", "WORST", Kind::Video)
+        Self::new(WORST_VIDEO_ID, "WORST", Kind::Video)
     }
 
     pub fn audio_codec(&self) -> Option<audio::Codec> {
@@ -295,21 +302,31 @@ impl Format {
         &self.protocol
     }
 
-    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
+    pub fn video_codec(&self) -> Option<video::Codec> {
+        self.video_codec
+    }
+
+    pub fn video_resolution(&self) -> Option<&video::Resolution> {
+        self.video_resolution.as_ref()
+    }
+}
+
+impl fmt::Display for Format {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut sections: Vec<String> = match self.kind {
             Kind::Video => vec![
                 self.video_resolution
                     .as_ref()
-                    .map(|resolution| resolution.to_translated_string(translator)),
+                    .map(|resolution| resolution.to_string()),
                 self.audio_language
                     .as_ref()
-                    .map(|language| language.to_translated_string(translator)),
+                    .map(|language| language.to_string()),
                 self.video_codec
                     .filter(|codec| *codec != video::Codec::Any)
                     .map(|codec| codec.to_string()),
                 self.frame_rate
                     .filter(|frame_rate| *frame_rate != video::FrameRate::Any)
-                    .map(|frame_rate| frame_rate.to_translated_string(translator)),
+                    .map(|frame_rate| frame_rate.to_string()),
                 self.audio_codec
                     .filter(|codec| *codec != audio::Codec::Any)
                     .map(|codec| codec.to_string()),
@@ -319,7 +336,7 @@ impl Format {
                 self.bitrate.map(|bitrate| format!("{bitrate}k")),
                 self.audio_language
                     .as_ref()
-                    .map(|language| language.to_translated_string(translator)),
+                    .map(|language| language.to_string()),
                 self.audio_codec
                     .filter(|codec| *codec != audio::Codec::Any)
                     .map(|codec| codec.to_string()),
@@ -327,7 +344,7 @@ impl Format {
             Kind::Image => vec![
                 self.video_resolution
                     .as_ref()
-                    .map(|resolution| resolution.to_translated_string(translator)),
+                    .map(|resolution| resolution.to_string()),
             ],
             Kind::Unknown => Vec::new(),
         }
@@ -337,34 +354,26 @@ impl Format {
         if self.bytes > 0 {
             let bytes = self.bytes as f64;
             sections.push(if bytes > 1024.0 * 1024.0 * 1024.0 {
-                translator._f("{:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
+                translation::_f("{:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
             } else if bytes > 1024.0 * 1024.0 {
-                translator._f("{:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
+                translation::_f("{:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
             } else if bytes > 1024.0 {
-                translator._f("{:.2f} KiB", &[&(bytes / 1024.0)])
+                translation::_f("{:.2f} KiB", &[&(bytes / 1024.0)])
             } else {
-                translator._f("{:.2f} B", &[&bytes])
+                translation::_f("{:.2f} B", &[&bytes])
             });
         }
         let id = match self.id.as_str() {
-            "BEST_VIDEO" | "BEST_AUDIO" => translator._g("Best"),
-            "WORST_VIDEO" | "WORST_AUDIO" => translator._g("Worst"),
-            "NONE_VIDEO" | "NONE_AUDIO" => translator._g("None"),
-            _ => self.id.as_str(),
+            BEST_VIDEO_ID | BEST_AUDIO_ID => translation::_g("Best"),
+            WORST_VIDEO_ID | WORST_AUDIO_ID => translation::_g("Worst"),
+            NONE_VIDEO_ID | NONE_AUDIO_ID => translation::_g("None"),
+            _ => self.id.clone(),
         };
         if sections.is_empty() {
-            id.to_owned()
+            f.write_str(&id)
         } else {
-            format!("{} ({})", sections.join(" | "), id)
+            write!(f, "{} ({})", sections.join(" | "), id)
         }
-    }
-
-    pub fn video_codec(&self) -> Option<video::Codec> {
-        self.video_codec
-    }
-
-    pub fn video_resolution(&self) -> Option<&video::Resolution> {
-        self.video_resolution.as_ref()
     }
 }
 

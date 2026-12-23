@@ -53,14 +53,14 @@ impl fmt::Display for Codec {
     }
 }
 
-impl FrameRate {
-    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
-        match self {
-            FrameRate::Any => translator._g("Any").to_owned(),
-            FrameRate::Fps24 => translator._f("{} FPS", &[&24]),
-            FrameRate::Fps30 => translator._f("{} FPS", &[&30]),
-            FrameRate::Fps60 => translator._f("{} FPS", &[&60]),
-        }
+impl fmt::Display for FrameRate {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&match self {
+            FrameRate::Any => translation::_g("Any"),
+            FrameRate::Fps24 => translation::_f("{} FPS", &[&24]),
+            FrameRate::Fps30 => translation::_f("{} FPS", &[&30]),
+            FrameRate::Fps60 => translation::_f("{} FPS", &[&60]),
+        })
     }
 }
 
@@ -90,16 +90,6 @@ impl Resolution {
         self.height
     }
 
-    pub fn to_translated_string(&self, translator: &translation::Translator) -> String {
-        if *self == Self::best() {
-            translator._g("Best").to_owned()
-        } else if *self == Self::worst() {
-            translator._g("Worst").to_owned()
-        } else {
-            translator._fp("Resolution", "{}x{}", &[&self.width, &self.height])
-        }
-    }
-
     pub fn width(&self) -> i32 {
         self.width
     }
@@ -114,9 +104,9 @@ impl Default for Resolution {
 impl fmt::Display for Resolution {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if *self == Self::best() {
-            write!(f, "Best")
+            f.write_str(&translation::_g("Best"))
         } else if *self == Self::worst() {
-            write!(f, "Worst")
+            f.write_str(&translation::_g("Worst"))
         } else {
             write!(f, "{}x{}", self.width, self.height)
         }
@@ -127,9 +117,9 @@ impl FromStr for Resolution {
     type Err = Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        if s == "Best" {
+        if s == "Best" || s == translation::_g("Best") {
             Ok(Self::best())
-        } else if s == "Worst" {
+        } else if s == "Worst" || s == translation::_g("Worst") {
             Ok(Self::worst())
         } else {
             let parts: Vec<&str> = s.split('x').collect();
