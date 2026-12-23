@@ -1,3 +1,6 @@
+use semver::Version;
+use std::sync::LazyLock;
+
 pub const APP_CHANGELOG: &str = "- Rewrote Parabolic from C# to C++ and Qt6
 - Improved the storage of credentials directly to the system's keyring
 - Fixed an issue where cropping audio thumbnails failed";
@@ -10,4 +13,6 @@ pub const APP_REPO_NAME: &str = "Parabolic";
 pub const APP_REPO_OWNER: &str = "NickvisionApps";
 pub const APP_REPO_URL: &str = "https://github.com/NickvisionApps/Parabolic";
 pub const APP_SHORT_NAME: &str = "Parabolic";
-pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+pub static APP_VERSION: LazyLock<Version> = LazyLock::new(|| {
+    Version::parse(env!("CARGO_PKG_VERSION")).unwrap_or_else(|_| Version::new(0, 0, 0))
+});
