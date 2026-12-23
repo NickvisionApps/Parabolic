@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-06 14:37+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,39 +19,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr "ஆடியோ விளக்கம்"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+#, fuzzy
+msgid "The file already exists and overwriting is disabled."
+msgstr "பிழை: கோப்பு ஏற்கனவே உள்ளது மற்றும் மேலெழுதும் முடக்கப்பட்டுள்ளது."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "பதிவிறக்கத் தொடங்குகிறது ..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} கிப்/கள்"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} mib/s"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} kib/s"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} b"
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "சிறந்த"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "மோசமான"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "எதுவுமில்லை"
 
@@ -643,10 +653,6 @@ msgstr ""
 #~ msgid ""
 #~ "Arguments will be shown for selection in the download discovery dialog."
 #~ msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "பதிவிறக்கத் தொடங்குகிறது ..."
 
 #~ msgid "Don't show this message again"
 #~ msgstr "இந்த செய்தியை மீண்டும் காட்ட வேண்டாம்"
@@ -1308,10 +1314,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "இந்த பெயருடன் ஒரு உரையாடல் ஏற்கனவே உள்ளது."
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "பிழை: கோப்பு ஏற்கனவே உள்ளது மற்றும் மேலெழுதும் முடக்கப்பட்டுள்ளது."
 
 #, fuzzy, csharp-format
 #~ msgid "{0:0.00} GiB"

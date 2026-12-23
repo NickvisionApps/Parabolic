@@ -39,7 +39,7 @@ pub struct Entry {
     url: String,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Manager {
     discovery_options: Options,
     extractor_options: extractor::Options,
@@ -106,7 +106,7 @@ impl Entry {
             .as_array()
             .into_iter()
             .flatten()
-            .filter_map(|value| file::Format::deserialize(value).ok())
+            .map(file::Format::from_ytdlp_json)
         {
             if format.kind() == file::Kind::Image
                 || (!options.include_super_resolutions
@@ -313,6 +313,13 @@ impl PartialEq for Entry {
 }
 
 impl Manager {
+    pub fn new(discovery_options: Options, extractor_options: extractor::Options) -> Self {
+        Self {
+            discovery_options,
+            extractor_options,
+        }
+    }
+
     async fn discover(
         &self,
         url: &str,
@@ -322,9 +329,7 @@ impl Manager {
         cancellation_token: &CancellationToken,
     ) -> std::result::Result<Result, Error> {
         let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
-        options.add_argument("--dump-single-json");
-        options.add_argument("--skip-download");
-        options.add_argument("--ignore-errors");
+        options.add_arguments(["--dump-single-json", "--skip-download", "--ignore-errors"]);
         options.add_credential(credential);
         if self.discovery_options.limit_characters {
             options.add_argument("--windows-filenames");
@@ -364,7 +369,7 @@ impl Manager {
                 return Ok(Result::from_results(url, title, results));
             }
         }
-        Ok(Result::from_json(
+        Ok(Result::from_ytdlp_json(
             &json,
             &self.discovery_options,
             url,
@@ -536,7 +541,20 @@ impl Result {
         }
     }
 
-    pub fn from_json(
+    pub fn from_results(
+        url: impl Into<String>,
+        title: impl Into<String>,
+        results: Vec<Result>,
+    ) -> Self {
+        let mut result = Self::new(url, title);
+        for other in results {
+            result.has_suggested_save_folder |= other.has_suggested_save_folder;
+            result.entries.extend(other.entries);
+        }
+        result
+    }
+
+    pub fn from_ytdlp_json(
         json: &Value,
         options: &Options,
         url: impl Into<String>,
@@ -575,19 +593,6 @@ impl Result {
                 suggested_save_folder,
                 suggested_filename,
             )),
-        }
-        result
-    }
-
-    pub fn from_results(
-        url: impl Into<String>,
-        title: impl Into<String>,
-        results: Vec<Result>,
-    ) -> Self {
-        let mut result = Self::new(url, title);
-        for other in results {
-            result.has_suggested_save_folder |= other.has_suggested_save_folder;
-            result.entries.extend(other.entries);
         }
         result
     }

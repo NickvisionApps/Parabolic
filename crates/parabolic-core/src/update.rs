@@ -59,7 +59,7 @@ struct Release {
     tag_name: String,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Updater {
     options: Options,
 }
@@ -101,8 +101,8 @@ impl Options {
 }
 
 impl Updater {
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(options: Options) -> Self {
+        Self { options }
     }
 
     pub async fn check_for_updates(&self) -> Result<Option<Info>, Error> {

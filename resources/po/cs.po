@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-14 14:09+0000\n"
 "Last-Translator: Fjuro <fjuro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,39 +19,48 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr "Popis zvuku"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+msgid "The file already exists and overwriting is disabled."
+msgstr "Soubor již existuje a přepisování je zakázáno."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "Spouštění stahování..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} GiB/s"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} MiB/s"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} KiB/s"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} B"
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Nejlepší"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Nejhorší"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "Žádné"
 
@@ -672,10 +681,6 @@ msgstr ""
 #~ msgid ""
 #~ "Arguments will be shown for selection in the download discovery dialog."
 #~ msgstr "Argumenty budou zobrazeny k výběru v dialogu přidání stahování"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "Spouštění stahování..."
 
 #~ msgid "Legal Copyright Disclaimer"
 #~ msgstr "Právní upozornění na autorská práva"
@@ -1405,9 +1410,6 @@ msgstr ""
 
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "Argument s tímto názvem neexistuje"
-
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "Soubor již existuje a přepisování je zakázáno."
 
 #, csharp-format
 #~ msgid "{0:0.00} GiB"

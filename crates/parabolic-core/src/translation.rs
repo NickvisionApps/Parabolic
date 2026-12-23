@@ -61,11 +61,30 @@ impl Default for Options {
 }
 
 impl Translator {
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(options: &Options) -> Self {
+        Self::with_locale_dir(
+            env::current_exe()
+                .ok()
+                .and_then(|path| {
+                    path.parent()
+                        .map(|directory| match *info::APP_DEPLOYMENT_MODE {
+                            info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => {
+                                directory.join("..").join("share").join("locale")
+                            }
+                            info::DeploymentMode::Local | info::DeploymentMode::Wsl => {
+                                directory.join("locale")
+                            }
+                            info::DeploymentMode::MacOsBundle => {
+                                directory.join("..").join("Resources").join("locale")
+                            }
+                        })
+                })
+                .unwrap_or_default(),
+            options,
+        )
     }
 
-    pub fn with_locale_dir(locale_dir: impl Into<PathBuf>) -> Self {
+    pub fn with_locale_dir(locale_dir: impl Into<PathBuf>, options: &Options) -> Self {
         let locale_dir = locale_dir.into();
         let mut available_languages = vec!["en_US".to_owned()];
         if let Ok(entries) = read_dir(&locale_dir) {
@@ -84,12 +103,14 @@ impl Translator {
             }
         }
         available_languages.sort();
-        Self {
+        let mut translator = Self {
             available_languages,
             catalog: Catalog::empty(),
             language: "en_US".to_owned(),
             locale_dir,
-        }
+        };
+        translator.set_options(options);
+        translator
     }
 
     pub fn _f(&self, msgid: &str, args: &[&dyn Display]) -> String {
@@ -312,30 +333,6 @@ impl Translator {
             };
         }
         self.language = language;
-    }
-}
-
-impl Default for Translator {
-    fn default() -> Self {
-        Self::with_locale_dir(
-            env::current_exe()
-                .ok()
-                .and_then(|path| {
-                    path.parent()
-                        .map(|directory| match *info::APP_DEPLOYMENT_MODE {
-                            info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => {
-                                directory.join("..").join("share").join("locale")
-                            }
-                            info::DeploymentMode::Local | info::DeploymentMode::Wsl => {
-                                directory.join("locale")
-                            }
-                            info::DeploymentMode::MacOsBundle => {
-                                directory.join("..").join("Resources").join("locale")
-                            }
-                        })
-                })
-                .unwrap_or_default(),
-        )
     }
 }
 

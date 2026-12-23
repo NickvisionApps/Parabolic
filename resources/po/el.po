@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-03-23 11:10+0000\n"
 "Last-Translator: Thanasis <thanasakis11mail@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,40 +19,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 #, fuzzy
 msgid "Audio Description"
 msgstr "Εξαγωγή Περιγραφής σε Αρχείο"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+msgid "The file already exists and overwriting is disabled."
+msgstr "Το αρχείο υπάρχει ήδη και η αντικατάσταση είναι απενεργοποιημένη."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "Εκκίνηση Λήψης..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{0:0.00} GiB"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{0:0.00} MiB"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{0:0.00} KiB"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, c++-format
 msgid "{:.2f} B"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Καλύτερη"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Χειρότερη"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "Κανένα"
 
@@ -686,10 +695,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου "
 #~ "προσθήκης λήψης"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "Εκκίνηση Λήψης..."
 
 #~ msgid "Legal Copyright Disclaimer"
 #~ msgstr ""
@@ -1388,9 +1393,6 @@ msgstr ""
 
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "Δεν υπάρχει παράμετρος με αυτό το όνομα"
-
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "Το αρχείο υπάρχει ήδη και η αντικατάσταση είναι απενεργοποιημένη."
 
 #, csharp-format
 #~ msgid "{0:0.00} B"

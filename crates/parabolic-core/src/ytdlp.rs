@@ -13,7 +13,7 @@ use std::{
     path::PathBuf,
     process::Stdio,
 };
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
+use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio_util::sync::CancellationToken;
 #[cfg(windows)]
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
@@ -90,6 +90,14 @@ impl Options {
 
     pub fn add_argument(&mut self, argument: impl Into<OsString>) {
         self.arguments.push(argument.into());
+    }
+
+    pub fn add_arguments<I, A>(&mut self, arguments: I)
+    where
+        I: IntoIterator<Item = A>,
+        A: Into<OsString>,
+    {
+        self.arguments.extend(arguments.into_iter().map(Into::into));
     }
 
     pub fn add_credential(&mut self, credential: Option<&keyring::Credential>) {
@@ -189,7 +197,7 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
         .wrap(CreationFlags(CREATE_NO_WINDOW))
         .wrap(JobObject);
     let mut child = command.spawn()?;
-    let (Some(stdout), Some(mut stderr)) = (child.stdout().take(), child.stderr().take()) else {
+    let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
         let _ = child.start_kill();
         let _ = child.wait().await;
         return Err(Error::MissingOutput);
@@ -212,7 +220,18 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
                     }
                     Ok(())
                 },
-                stderr.read_to_end(&mut error)
+                async {
+                    let mut stderr = BufReader::new(stderr);
+                    let mut line = Vec::new();
+                    while stderr.read_until(b'\n', &mut line).await? > 0 {
+                        error.extend_from_slice(&line);
+                        if let Some(callback) = &options.output_callback {
+                            callback(String::from_utf8_lossy(&line).trim_end_matches(['\n', '\r']));
+                        }
+                        line.clear();
+                    }
+                    Ok(())
+                }
             )
         })
         .await

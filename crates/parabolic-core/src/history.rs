@@ -141,9 +141,9 @@ impl PartialEq for Record {
 }
 
 impl Store {
-    pub async fn new() -> Result<Self, Error> {
+    pub async fn new(options: Options) -> Result<Self, Error> {
         Ok(Self {
-            options: Options::default(),
+            options,
             pool: database::connect().await?,
         })
     }
@@ -153,7 +153,8 @@ impl Store {
     }
 
     pub async fn add_or_update_all(&self, records: &[Record]) -> Result<(), Error> {
-        if self.options.length == Length::Never {
+        self.prune_expired().await?;
+        if self.options.length == Length::Never || records.is_empty() {
             return Ok(());
         }
         let mut transaction = self.pool.begin().await?;
@@ -173,19 +174,24 @@ impl Store {
     }
 
     pub async fn clear(&self) -> Result<(), Error> {
+        self.prune_expired().await?;
         sqlx::query("DELETE FROM history")
             .execute(&self.pool)
             .await?;
         Ok(())
     }
 
+    pub async fn get(&self, url: &str) -> Result<Record, Error> {
+        self.prune_expired().await?;
+        sqlx::query_as("SELECT url, title, path, downloaded_on FROM history WHERE url = ?")
+            .bind(url)
+            .fetch_optional(&self.pool)
+            .await?
+            .ok_or(Error::NotFound)
+    }
+
     pub async fn get_all(&self) -> Result<Vec<Record>, Error> {
-        if self.options.length != Length::Forever {
-            sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
-                .bind((self.options.length as i64 + 1) * 86400)
-                .execute(&self.pool)
-                .await?;
-        }
+        self.prune_expired().await?;
         Ok(sqlx::query_as(if self.options.sort_newest {
             "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
         } else {
@@ -195,7 +201,18 @@ impl Store {
         .await?)
     }
 
+    async fn prune_expired(&self) -> Result<(), Error> {
+        if self.options.length != Length::Forever {
+            sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
+                .bind((self.options.length as i64 + 1) * 86400)
+                .execute(&self.pool)
+                .await?;
+        }
+        Ok(())
+    }
+
     pub async fn remove(&self, url: &str) -> Result<(), Error> {
+        self.prune_expired().await?;
         if sqlx::query("DELETE FROM history WHERE url = ?")
             .bind(url)
             .execute(&self.pool)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-06 14:33+0000\n"
 "Last-Translator: Dan <jonweblin2205@protonmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -20,39 +20,49 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr "Аудіоопис"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+#, fuzzy
+msgid "The file already exists and overwriting is disabled."
+msgstr "ПОМИЛКА: Файл вже існує, і переписування вимкнене."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "Розпочато завантаження..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} ГіБ/с"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} МіБ/с"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} КіБ/с"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, fuzzy, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} Б/с"
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Найкраще"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Найгірше"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "Немає"
 
@@ -626,10 +636,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Threads"
 #~ msgstr "Аргументи FFmpeg"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "Розпочато завантаження..."
 
 #~ msgid "Don't show this message again"
 #~ msgstr "Більше не показувати це повідомлення"
@@ -1249,10 +1255,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "Облікові дані з таким ім'ям вже існують."
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "ПОМИЛКА: Файл вже існує, і переписування вимкнене."
 
 #, fuzzy, csharp-format
 #~ msgid "{0:0.00} GiB"

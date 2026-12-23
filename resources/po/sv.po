@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-06 14:32+0000\n"
 "Last-Translator: micke <micke@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,39 +19,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr "Ljudbeskrivning"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+#, fuzzy
+msgid "The file already exists and overwriting is disabled."
+msgstr "ERROR: Filen finns redan och överskrivning är inte tillåten."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "Börjar ladda ner..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} GiB/s"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} MiB/s"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} KiB/s"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, fuzzy, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} B/s"
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Bäst"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Sämst"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "Ingen"
 
@@ -622,10 +632,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Threads"
 #~ msgstr "FFmpeg Argument"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "Börjar ladda ner..."
 
 #~ msgid "Don't show this message again"
 #~ msgstr "Visa inte det här meddelandet igen"
@@ -1242,10 +1248,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "Inloggningsuppgifter med detta namn finns redan."
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "ERROR: Filen finns redan och överskrivning är inte tillåten."
 
 #, fuzzy, csharp-format
 #~ msgid "{0:0.00} GiB"

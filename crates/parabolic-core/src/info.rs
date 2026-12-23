@@ -13,7 +13,8 @@ pub enum DeploymentMode {
 pub const APP_CHANGELOG: &str = "- Rewrote Parabolic from C# to Rust and GPUI
 - Improved the storage of credentials directly to the system's keyring
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
-- Fixed an issue where cropping audio thumbnails failed";
+- Fixed an issue where cropping audio thumbnails failed
+- Fixed an issue where downloads with very long titles failed because the file name was too long";
 pub static APP_DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {

@@ -1,4 +1,5 @@
 use crate::translation;
+use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fmt;
 
@@ -15,7 +16,8 @@ pub enum Codec {
     Mp3,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Language {
     audio_description: bool,
     language: String,

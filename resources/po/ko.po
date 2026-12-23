@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-06 14:33+0000\n"
 "Last-Translator: parkyuno <yuno3587@gmail.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,39 +19,49 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr "오디오 설명"
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+#, fuzzy
+msgid "The file already exists and overwriting is disabled."
+msgstr "오류: 파일이 이미 존재하며 덮어쓰기가 비활성화되어 있습니다."
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "다운로드 시작 중..."
+
+#: crates/parabolic-core/src/file.rs:342
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} GiB/초"
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} MiB/초"
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} KiB/초"
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, fuzzy, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} B/초"
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "최고"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 msgid "None"
 msgstr "없음"
 
@@ -568,10 +578,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Threads"
 #~ msgstr "후처리 스레드"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "다운로드 시작 중..."
 
 #~ msgid "Don't show this message again"
 #~ msgstr "이 메시지를 다시 표시하지 않음"
@@ -1133,10 +1139,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "An argument with that name does not exist"
 #~ msgstr "이 이름의 자격 증명이 이미 존재합니다."
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "오류: 파일이 이미 존재하며 덮어쓰기가 비활성화되어 있습니다."
 
 #, fuzzy, csharp-format
 #~ msgid "{0:0.00} GiB"

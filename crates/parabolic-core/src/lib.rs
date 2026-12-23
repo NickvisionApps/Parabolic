@@ -16,6 +16,7 @@ pub mod info;
 pub mod keyring;
 pub mod m3u;
 pub mod postprocessing;
+pub mod recovery;
 pub mod subtitle;
 pub mod thumbnail;
 pub mod translation;

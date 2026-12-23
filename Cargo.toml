@@ -14,6 +14,7 @@ dirs = "7.0"
 futures = "0.3"
 gettext = "0.4"
 keyring = "4.2"
+lofty = "0.26"
 parabolic-core = { path = "crates/parabolic-core" }
 process-wrap = { version = "11.1", features = ["tokio1"] }
 reqwest = "0.13"
@@ -23,10 +24,10 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 serde_repr = "0.1"
 sha2 = "0.11"
-sqlx = { version = "0.9", default-features = false, features = ["derive", "macros", "migrate", "runtime-tokio", "sqlite"] }
+sqlx = { version = "0.9", default-features = false, features = ["derive", "json", "macros", "migrate", "runtime-tokio", "sqlite"] }
 sys-locale = "0.3"
 thiserror = "2.0"
-tokio = { version = "1.55", features = ["fs", "io-util", "macros", "process", "rt", "sync"] }
+tokio = { version = "1.55", features = ["fs", "io-util", "macros", "process", "rt", "sync", "time"] }
 tokio-util = "0.7.13"
 url = "2.5"
 windows = { version = "0.101", features = ["Win32_System_Threading"] }

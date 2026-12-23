@@ -21,21 +21,22 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 
 ## parabolic-core module map
 
-- `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Wsl`), detected once from the executable path and the environment.
+- `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`, whose lines are always ordered brand new features first, then improvements, then fixes) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Wsl`), detected once from the executable path and the environment.
 - `config`: `Configuration`, the app settings stored as `config.json` in `<config dir>/Nickvision Parabolic/`. Setters save immediately. It aggregates the `Options` structs of the other modules.
 - `translation`: `Translator` (gettext catalogs loaded from the locale directory) and its `Options`. Methods `_g _n _p _pn` return translated strings; `_f _fn _fp _fpn` also format `{}` / `{0}` placeholders with arguments.
 - `database`: `connect()` caches one SQLite pool for `<config dir>/Nickvision Parabolic/parabolic.db` and runs the migrations.
-- `keyring`: `Credential` and `Store`. Metadata lives in the `credentials` table and passwords in the system keyring under `info::APP_ID`.
-- `history`: download history `Record`, `Store` (the `history` table) and its `Options`.
+- `keyring`: `Credential` and `Store`. Metadata lives in the `credentials` table and passwords in the system keyring under `info::APP_ID`. `add_or_update` requires a nonempty password; `get_all` returns metadata without passwords, `get` loads a password, and `clear` removes both keyring entries and database records.
+- `history`: download history `Record`, `Store` (the `history` table) and its `Options`. CRUD operations prune expired records unless the length is `Forever`; constructing the store or changing its options does not prune.
 - `discovery`: `Manager` runs yt-dlp to discover a URL or batch file and returns a `Result` with `Entry` items (formats, subtitles, thumbnail, title); plus its `Options`.
-- `download`: download `Manager`, `Options` and `PreviousDownloadOptions`.
-- `ytdlp`: builds yt-dlp argument lists (`Options`) and runs yt-dlp with `execute` through process-wrap.
+- `download`: `Manager`, `Entry` (one download: url, file type, formats, subtitles, save folder and filename, credential, ...), `Event`, `Progress`, `Status`, `Options` and `PreviousDownloadOptions`. `Entry::set_save_filename` cuts the filename to 200 UTF-8 bytes on a character boundary; both filename and folder setters also adjust long combined paths. `Manager` is a cheap `Clone` around `Arc<Mutex<ManagerState>>` with downloading, queued and completed maps keyed by id. It builds each download's yt-dlp arguments from its `Entry` and the options passed to `set_options`, runs each running download in a `tokio::spawn` task (the app must run inside a tokio runtime), reports `Event`s through an unbounded mpsc channel, starts the next queued download when one finishes, saves added downloads to `recovery` and `history`, and with `remove_source_data` attempts to strip comment/description/URL/encoder tags from supported formats with lofty.
+- `ytdlp`: builds yt-dlp argument lists (`Options`, with `add_argument` for one argument and `add_arguments` for consecutive ones) and runs yt-dlp with `execute` through process-wrap; both stdout and stderr lines go to the output callback.
 - `extractor`, `postprocessing`, `aria2`: option sets that map to yt-dlp arguments (cookies, proxy, speed limit, SponsorBlock; postprocessor arguments and embedding; aria2 downloader).
 - `file`, `audio`, `video`, `subtitle`: media types (`file::Format`, `Kind`, `Type`, `TimeFrame`, codecs, languages, resolutions, frame rates).
 - `cookies`: `Browser` and the `--cookies-from-browser` argument. Linux searches known native, Flatpak and Snap browser paths; Firefox resolves registered profiles across platforms.
 - `thumbnail`: `Image`, fetched over HTTP with a fallback to the embedded default thumbnail.
 - `batch`: reads batch files of URLs with optional save folders and filenames.
 - `m3u`: writes M3U playlists.
+- `recovery`: `Item` and `Store` (the `recovery` table) keep queued and running downloads as `Entry` JSON so `download::Manager::recover_all` can restore them. Passwords are never stored. Like `keyring::Store`, `get_all()` only lists the rows (credentials without passwords); `get(id)` resolves the credential from the keyring by name, and `Item::credential_required()` stays `true` only if it couldn't be resolved.
 - `update`: `Updater` checks GitHub releases (cached in `<cache dir>/NickvisionApps/Parabolic/releases.json`) and downloads the platform asset.
 - `dependencies`, `ffmpeg`, `deno`: locate executables next to the app, on `PATH` or in the data directory.
 
@@ -84,6 +85,12 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 - Plans must contain the complete code for every file they create or change, so the code itself can be approved. Settle open questions first, then apply the code exactly as approved.
 - Check each review comment (Copilot or a human reviewer) against the actual code before applying it. Say whether it holds; if it is wrong or only partly right, say so instead of applying it.
 - Keep this file current. Every change that adds, removes, renames or changes the behaviour of a module, file, path, build step, workflow, asset name or convention also updates the matching section here in the same change.
+- Re-read this file before planning or writing code in every task; it changes between tasks.
+- After editing code, read the editor's rust-analyzer diagnostics (not a build) and fix every error and warning in the changed files before reporting the change as done.
+- Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it in diagnostics; if it is unverified, say so.
+- Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
+- Verify subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before reporting or using them.
+- Before handing off, check the new code against every rule in this file.
 
 ## All languages
 
@@ -105,17 +112,19 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 
 ### Layout and ordering
 
-- Do not destructure tuples in bindings or loop patterns. Bind the tuple as one value and access its elements with `.0`, `.1`, and so on.
 - Declare enums, structs and other named types at module scope, never nested inside functions or blocks.
+- Name a private type that only serves one other type after it (`ManagerState` for `download::Manager`), so it sorts next to its owner.
 - In a module, put the `Error` enum first, then the other types alphabetically. After the types come the `impl` blocks in the same order. An inherent `impl` comes before the trait impls (`Default`, `PartialEq`, ...) for that type.
 - Alphabetize struct fields, enum variants and the matching `match` arms.
-- In an `impl` block, `new()` comes first, then methods alphabetically. A setter directly follows its getter (`path`, `set_path`).
+- In an `impl` block, `new()` comes first, then the `from_*` constructors alphabetically (`from_results`, `from_ytdlp_json`), then the other static constructors alphabetically (`best_audio`, `best_video`, `none_audio`, ...), then methods alphabetically. A setter directly follows its getter (`path`, `set_path`).
 - Keep fields private and expose them through getters (`name()`) and setters (`set_name(value: impl Into<String>)`). Take `impl Into<String>` / `impl Into<PathBuf>` for owned string and path parameters, but use plain `Option<String>` where callers pass `None`.
 
 ### Construction and defaults
 
-- Put default values in `impl Default` (or `#[derive(Default)]`), and have `new()` return `Self::default()`. Never write it the other way round.
+- Put default values in `impl Default` (or `#[derive(Default)]`), and have `new()` return `Self::default()` when it takes no arguments. Never write it the other way round.
+- Types with `set_options` require their initial options in `new()` instead of implementing `Default`; callers may explicitly pass default options.
 - Serialized options use `#[serde(default, rename_all = "camelCase")]`, with `alias` for the legacy PascalCase keys, so existing config files keep loading.
+- Serialized enums are stored as integers, never as variant-name strings: derive `Serialize_repr` and `Deserialize_repr` from `serde_repr` with the smallest integer `#[repr]` that fits, `u8` first, then `u16`. Use a signed repr only when a value is negative, as in `history::Length` (`i16`, `Forever = -1`). The stored value is the variant's discriminant, so append new variants at the end (or give them explicit values) and never reorder existing ones.
 
 ### Errors
 
@@ -132,15 +141,18 @@ yt-dlp, ffmpeg, ffprobe, aria2c and deno are searched next to the executable fir
 
 ### Data and ordering
 
-- Stores (`keyring::Store`, `history::Store`) open their own connection with `database::connect()`, which caches one pool for `parabolic.db`. Callers never pass a pool.
-- Number sqlx migrations sequentially (`0001_create_credentials.sql`, `0002_create_history.sql`), not with timestamps.
+- Stores (`keyring::Store`, `history::Store`, `recovery::Store`) open their own connection with `database::connect()`, which caches one pool for `parabolic.db`. Callers never pass a pool.
+- Stores share one shape, implementing only the methods they need: `new()`, `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk methods return early on an empty slice without opening a transaction. Each store's `Error` converts sqlx errors with `impl From<sqlx::Error> for Error`, mapping to `Database(database::Error::Sqlx(..))`, instead of its own `Sqlx` variant.
+- Number sqlx migrations sequentially (`0001_create_credentials.sql`, `0002_create_history.sql`, `0003_create_recovery.sql`), not with timestamps.
+- Secrets never reach the database or serialized JSON. A field that lives elsewhere (the credential password lives in the system keyring) gets `#[sqlx(skip)]`, so `FromRow` fills it with its default, plus `#[serde(skip_serializing)]`, so `Json(...)` columns and other serialized copies leave it out. Values stored as JSON in a TEXT column are decoded with `#[sqlx(json)]` on the `FromRow` field and bound with `sqlx::types::Json`; sqlx has no derive that binds a whole struct, so inserts bind each column.
+- yt-dlp's JSON output is parsed by `from_ytdlp_json(&Value)` constructors (`file::Format::from_ytdlp_json`, `discovery::Result::from_ytdlp_json`), never by a hand-written `Deserialize` impl. `Serialize`/`Deserialize` derives are reserved for Parabolic's own storage (config, recovery JSON), so the two formats never collide.
 - Order results where they're produced (`ORDER BY` in the query, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
 - Shared caches and HTTP clients live in a `static LazyLock` inside the function that uses them (see `thumbnail::Image::bytes`).
 
 ### Dependencies
 
 - Declare every dependency once in the root `Cargo.toml` `[workspace.dependencies]`: versions as `major.minor` (`dirs = "7.0"`, `futures = "0.3"`), entries alphabetized, and a patch minimum only when the code needs a newer API (`tokio-util = "0.7.13"` for `run_until_cancelled`). Crates use `{ workspace = true }` and add per-crate features there.
-- Current choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `sqlx` 0.9, `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
+- Current choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `sqlx` 0.9 (with `json`, so JSON columns load through `#[sqlx(json)]` on `FromRow` fields and are bound with `sqlx::types::Json`), `lofty` 0.26 (tag editing, through its format-specific file types), `tokio` 1.55, `reqwest` 0.13, and the `windows` crate 0.101 (not `windows-sys`).
 - Spawn processes with `process-wrap` 11.1 (`tokio1`) directly in `ytdlp::execute`, not through a custom process module.
   - Wrappers: `KillOnDrop`; `ProcessGroup::leader()` on Unix; `PropagateThreadDeath` on Linux; `CreationFlags(CREATE_NO_WINDOW)` plus `JobObject` on Windows.
   - Pass the executable separately from its arguments, and keep the arguments as `OsString`.

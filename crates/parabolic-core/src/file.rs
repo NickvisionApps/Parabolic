@@ -1,9 +1,13 @@
 use crate::{audio, subtitle, translation, video};
-use serde::{Deserialize, Deserializer};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde_json::Value;
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, time::Duration};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize_repr, Deserialize_repr,
+)]
+#[repr(u8)]
 pub enum Kind {
     Video,
     Audio,
@@ -32,7 +36,8 @@ pub enum Type {
     Ogg,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
 pub struct Format {
     audio_codec: Option<audio::Codec>,
     audio_language: Option<audio::Language>,
@@ -47,12 +52,20 @@ pub struct Format {
     video_resolution: Option<video::Resolution>,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TimeFrame {
-    #[serde(alias = "End", deserialize_with = "deserialize_seconds")]
+    #[serde(
+        alias = "End",
+        deserialize_with = "deserialize_seconds",
+        serialize_with = "serialize_seconds"
+    )]
     end: Duration,
-    #[serde(alias = "Start", deserialize_with = "deserialize_seconds")]
+    #[serde(
+        alias = "Start",
+        deserialize_with = "deserialize_seconds",
+        serialize_with = "serialize_seconds"
+    )]
     start: Duration,
 }
 
@@ -134,6 +147,78 @@ impl Format {
             kind,
             protocol: protocol.into(),
             ..Self::default()
+        }
+    }
+
+    pub fn from_ytdlp_json(json: &Value) -> Self {
+        let id = json["format_id"].as_str().unwrap_or_default().to_owned();
+        let resolution = json["resolution"].as_str().unwrap_or_default();
+        let (kind, video_resolution) = if resolution == "audio only" {
+            (Kind::Audio, None)
+        } else if json["format_note"].as_str() == Some("storyboard") {
+            (Kind::Image, resolution.parse().ok())
+        } else {
+            (Kind::Video, resolution.parse().ok())
+        };
+        let acodec = json["acodec"]
+            .as_str()
+            .map(str::to_lowercase)
+            .unwrap_or_default();
+        let vcodec = json["vcodec"]
+            .as_str()
+            .map(str::to_lowercase)
+            .unwrap_or_default();
+        Self {
+            audio_codec: if acodec.contains("flac") || acodec.contains("alac") {
+                Some(audio::Codec::Flac)
+            } else if acodec.contains("wav") || acodec.contains("aiff") {
+                Some(audio::Codec::Wav)
+            } else if acodec.contains("opus") {
+                Some(audio::Codec::Opus)
+            } else if acodec.contains("aac") {
+                Some(audio::Codec::Aac)
+            } else if acodec.contains("mp4a") {
+                Some(audio::Codec::Mp4a)
+            } else if acodec.contains("mp3") {
+                Some(audio::Codec::Mp3)
+            } else {
+                None
+            },
+            audio_language: json["language"]
+                .as_str()
+                .filter(|language| !language.is_empty())
+                .map(|language| {
+                    audio::Language::new(language, id.to_lowercase().contains("audiodesc"))
+                }),
+            bitrate: json["tbr"].as_f64(),
+            bytes: json["filesize"].as_u64().unwrap_or_default(),
+            extension: json["ext"].as_str().unwrap_or_default().to_owned(),
+            frame_rate: json["fps"].as_f64().and_then(|fps| {
+                if fps == 24.0 {
+                    Some(video::FrameRate::Fps24)
+                } else if fps == 30.0 {
+                    Some(video::FrameRate::Fps30)
+                } else if fps == 60.0 {
+                    Some(video::FrameRate::Fps60)
+                } else {
+                    None
+                }
+            }),
+            id,
+            kind,
+            protocol: json["protocol"].as_str().unwrap_or_default().to_owned(),
+            video_codec: if vcodec.contains("vp09") || vcodec.contains("vp9") {
+                Some(video::Codec::Vp9)
+            } else if vcodec.contains("av01") {
+                Some(video::Codec::Av01)
+            } else if vcodec.contains("avc1") || vcodec.contains("h264") {
+                Some(video::Codec::H264)
+            } else if vcodec.contains("hevc") || vcodec.contains("h265") {
+                Some(video::Codec::H265)
+            } else {
+                None
+            },
+            video_resolution,
         }
     }
 
@@ -285,81 +370,6 @@ impl Format {
     }
 }
 
-impl<'de> Deserialize<'de> for Format {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let json = serde_json::Value::deserialize(deserializer)?;
-        let id = json["format_id"].as_str().unwrap_or_default().to_owned();
-        let resolution = json["resolution"].as_str().unwrap_or_default();
-        let (kind, video_resolution) = if resolution == "audio only" {
-            (Kind::Audio, None)
-        } else if json["format_note"].as_str() == Some("storyboard") {
-            (Kind::Image, resolution.parse().ok())
-        } else {
-            (Kind::Video, resolution.parse().ok())
-        };
-        let acodec = json["acodec"]
-            .as_str()
-            .map(str::to_lowercase)
-            .unwrap_or_default();
-        let vcodec = json["vcodec"]
-            .as_str()
-            .map(str::to_lowercase)
-            .unwrap_or_default();
-        Ok(Self {
-            audio_codec: if acodec.contains("flac") || acodec.contains("alac") {
-                Some(audio::Codec::Flac)
-            } else if acodec.contains("wav") || acodec.contains("aiff") {
-                Some(audio::Codec::Wav)
-            } else if acodec.contains("opus") {
-                Some(audio::Codec::Opus)
-            } else if acodec.contains("aac") {
-                Some(audio::Codec::Aac)
-            } else if acodec.contains("mp4a") {
-                Some(audio::Codec::Mp4a)
-            } else if acodec.contains("mp3") {
-                Some(audio::Codec::Mp3)
-            } else {
-                None
-            },
-            audio_language: json["language"]
-                .as_str()
-                .filter(|language| !language.is_empty())
-                .map(|language| {
-                    audio::Language::new(language, id.to_lowercase().contains("audiodesc"))
-                }),
-            bitrate: json["tbr"].as_f64(),
-            bytes: json["filesize"].as_u64().unwrap_or_default(),
-            extension: json["ext"].as_str().unwrap_or_default().to_owned(),
-            frame_rate: json["fps"].as_f64().and_then(|fps| {
-                if fps == 24.0 {
-                    Some(video::FrameRate::Fps24)
-                } else if fps == 30.0 {
-                    Some(video::FrameRate::Fps30)
-                } else if fps == 60.0 {
-                    Some(video::FrameRate::Fps60)
-                } else {
-                    None
-                }
-            }),
-            id,
-            kind,
-            protocol: json["protocol"].as_str().unwrap_or_default().to_owned(),
-            video_codec: if vcodec.contains("vp09") || vcodec.contains("vp9") {
-                Some(video::Codec::Vp9)
-            } else if vcodec.contains("av01") {
-                Some(video::Codec::Av01)
-            } else if vcodec.contains("avc1") || vcodec.contains("h264") {
-                Some(video::Codec::H264)
-            } else if vcodec.contains("hevc") || vcodec.contains("h265") {
-                Some(video::Codec::H265)
-            } else {
-                None
-            },
-            video_resolution,
-        })
-    }
-}
-
 impl Eq for Format {}
 
 impl Ord for Format {
@@ -458,4 +468,8 @@ impl PartialOrd for TimeFrame {
 
 fn deserialize_seconds<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Duration, D::Error> {
     u64::deserialize(deserializer).map(Duration::from_secs)
+}
+
+fn serialize_seconds<S: Serializer>(duration: &Duration, serializer: S) -> Result<S::Ok, S::Error> {
+    serializer.serialize_u64(duration.as_secs())
 }

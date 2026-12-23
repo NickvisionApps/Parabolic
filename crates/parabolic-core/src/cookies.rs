@@ -126,8 +126,8 @@ impl Browser {
                         FirefoxProfilePriority::DefaultProfile,
                         FirefoxProfilePriority::OtherProfile,
                     ] {
-                        for section in &ini {
-                            let Some(name) = section.0 else {
+                        for (section, properties) in &ini {
+                            let Some(name) = section else {
                                 continue;
                             };
                             let is_profile = name
@@ -136,24 +136,24 @@ impl Browser {
                             let candidate = match priority {
                                 FirefoxProfilePriority::DefaultProfile
                                     if is_profile
-                                        && section.1.get_all("Default").next_back()
+                                        && properties.get_all("Default").next_back()
                                             == Some("1") =>
                                 {
-                                    section.1.get_all("Path").next_back()
+                                    properties.get_all("Path").next_back()
                                 }
                                 FirefoxProfilePriority::Install
                                     if name
                                         .get(..7)
                                         .is_some_and(|s| s.eq_ignore_ascii_case("install")) =>
                                 {
-                                    section.1.get_all("Default").next_back()
+                                    properties.get_all("Default").next_back()
                                 }
                                 FirefoxProfilePriority::OtherProfile
                                     if is_profile
-                                        && section.1.get_all("Default").next_back()
+                                        && properties.get_all("Default").next_back()
                                             != Some("1") =>
                                 {
-                                    section.1.get_all("Path").next_back()
+                                    properties.get_all("Path").next_back()
                                 }
                                 _ => continue,
                             };

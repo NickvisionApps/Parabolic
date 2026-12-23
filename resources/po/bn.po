@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-22 23:18-0500\n"
 "PO-Revision-Date: 2026-02-06 14:35+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bengali <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,39 +19,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: crates/parabolic-core/src/audio.rs:56
+#: crates/parabolic-core/src/audio.rs:58
 msgid "Audio Description"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:257
+#: crates/parabolic-core/src/download.rs:1215
+#, fuzzy
+msgid "The file already exists and overwriting is disabled."
+msgstr "তথ্য ইতিমধ্যেই বর্তমান এবং পুনঃলিখন নিষিদ্ধ"
+
+#: crates/parabolic-core/src/download.rs:1219
+#, fuzzy
+msgid "Starting download..."
+msgstr "অধঃগ্রহণ থামান"
+
+#: crates/parabolic-core/src/file.rs:342
 #, c++-format
 msgid "{:.2f} GiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:259
+#: crates/parabolic-core/src/file.rs:344
 #, c++-format
 msgid "{:.2f} MiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:261
+#: crates/parabolic-core/src/file.rs:346
 #, c++-format
 msgid "{:.2f} KiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:263
+#: crates/parabolic-core/src/file.rs:348
 #, c++-format
 msgid "{:.2f} B"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
+#: crates/parabolic-core/src/file.rs:352 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "সর্বোত্তম"
 
-#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
+#: crates/parabolic-core/src/file.rs:353 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "চলনশই"
 
-#: crates/parabolic-core/src/file.rs:269
+#: crates/parabolic-core/src/file.rs:354
 #, fuzzy
 msgid "None"
 msgstr "কোনোটিই নয়"
@@ -429,10 +439,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Threads"
 #~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Starting application..."
-#~ msgstr "অধঃগ্রহণ থামান"
 
 #, fuzzy
 #~ msgid "Credentials"
@@ -877,10 +883,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "The arguments of the argument cannot be empty"
 #~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "তথ্য ইতিমধ্যেই বর্তমান এবং পুনঃলিখন নিষিদ্ধ"
 
 #, fuzzy
 #~ msgid "Changelog"
