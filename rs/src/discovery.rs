@@ -78,7 +78,7 @@ pub struct Result {
 }
 
 impl Entry {
-    fn new(
+    pub fn new(
         json: &Value,
         options: &Options,
         suggested_save_folder: impl Into<PathBuf>,
@@ -536,7 +536,7 @@ impl Result {
         }
     }
 
-    fn from_json(
+    pub fn from_json(
         json: &Value,
         options: &Options,
         url: impl Into<String>,
