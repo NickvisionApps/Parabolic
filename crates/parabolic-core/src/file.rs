@@ -419,23 +419,19 @@ impl PartialOrd for Format {
 
 impl TimeFrame {
     pub fn new(start: Duration, end: Duration) -> Self {
-        Self { end, start }
+        let start = Duration::from_secs(start.as_secs());
+        Self {
+            end: Duration::from_secs(end.as_secs()).max(start),
+            start,
+        }
     }
 
     pub fn end(&self) -> Duration {
         self.end
     }
 
-    pub fn set_end(&mut self, value: Duration) {
-        self.end = value;
-    }
-
     pub fn start(&self) -> Duration {
         self.start
-    }
-
-    pub fn set_start(&mut self, value: Duration) {
-        self.start = value;
     }
 }
 

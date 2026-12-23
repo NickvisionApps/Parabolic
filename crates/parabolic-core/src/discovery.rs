@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
     collections::HashMap,
+    ffi::{OsStr, OsString},
     ops,
     path::{Path, PathBuf},
     slice,
@@ -29,7 +30,7 @@ pub enum Error {
 pub struct Entry {
     formats: Vec<file::Format>,
     kind: file::Kind,
-    playlist_index: Option<i64>,
+    playlist_index: Option<u64>,
     requires_playlist_items_option: bool,
     subtitle_languages: Vec<subtitle::Language>,
     suggested_save_folder: PathBuf,
@@ -84,7 +85,7 @@ impl Entry {
         suggested_save_folder: impl Into<PathBuf>,
         suggested_filename: impl Into<String>,
     ) -> Self {
-        let playlist_index = json["playlist_index"].as_i64();
+        let playlist_index = json["playlist_index"].as_u64();
         let url = json["url"].as_str().unwrap_or_default();
         let webpage_url = json["webpage_url"].as_str().unwrap_or_default();
         let mut title: String = suggested_filename.into();
@@ -271,7 +272,7 @@ impl Entry {
         self.kind
     }
 
-    pub fn playlist_index(&self) -> Option<i64> {
+    pub fn playlist_index(&self) -> Option<u64> {
         self.playlist_index
     }
 
@@ -329,7 +330,14 @@ impl Manager {
         cancellation_token: &CancellationToken,
     ) -> std::result::Result<Result, Error> {
         let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
-        options.add_arguments(["--dump-single-json", "--skip-download", "--ignore-errors"]);
+        options.add_argument("--paths");
+        options.add_argument(OsString::from_iter([
+            OsStr::new("temp:"),
+            dirs::cache_dir().unwrap_or_default().as_os_str(),
+        ]));
+        options.add_argument("--dump-single-json");
+        options.add_argument("--skip-download");
+        options.add_argument("--ignore-errors");
         options.add_credential(credential);
         if self.discovery_options.limit_characters {
             options.add_argument("--windows-filenames");
@@ -345,7 +353,7 @@ impl Manager {
                     .cookies_browser()
                     .to_argument_string(),
             );
-        } else if self.extractor_options.cookies_path().exists() {
+        } else if self.extractor_options.cookies_path().is_file() {
             options.add_argument("--cookies");
             options.add_argument(self.extractor_options.cookies_path());
         }

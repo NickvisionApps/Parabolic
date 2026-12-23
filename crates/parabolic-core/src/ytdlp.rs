@@ -52,11 +52,6 @@ impl Options {
             ffmpeg::executable_path().into(),
             "--js-runtimes".into(),
             OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
-            "--paths".into(),
-            OsString::from_iter([
-                OsStr::new("temp:"),
-                dirs::cache_dir().unwrap_or_default().as_os_str(),
-            ]),
         ];
         if let Some(plugins) = env::current_exe()
             .ok()
@@ -90,14 +85,6 @@ impl Options {
 
     pub fn add_argument(&mut self, argument: impl Into<OsString>) {
         self.arguments.push(argument.into());
-    }
-
-    pub fn add_arguments<I, A>(&mut self, arguments: I)
-    where
-        I: IntoIterator<Item = A>,
-        A: Into<OsString>,
-    {
-        self.arguments.extend(arguments.into_iter().map(Into::into));
     }
 
     pub fn add_credential(&mut self, credential: Option<&keyring::Credential>) {
