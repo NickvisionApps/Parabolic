@@ -1,0 +1,56 @@
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "Cargo.lock"
+  push:
+    branches: [ "main" ]
+    paths:
+      - "Cargo.lock"
+name: Sources
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update-sources:
+    name: "Update Sources"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: "Install generator"
+        run: |
+          pip install tomlkit aiohttp
+          git clone --depth 1 https://github.com/flatpak/flatpak-builder-tools.git /tmp/flatpak-builder-tools
+      - name: "Update project dependencies"
+        run: cargo update
+      - name: "Generate cargo-sources.json"
+        run: python3 /tmp/flatpak-builder-tools/cargo/flatpak-cargo-generator.py Cargo.lock -o resources/linux/cargo-sources.json
+      - name: "Check for changes"
+        id: diff
+        run: echo "changed=$(git diff --quiet -- Cargo.lock resources/linux/cargo-sources.json && echo false || echo true)" >> "$GITHUB_OUTPUT"
+      - name: "Commit to existing PR"
+        if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cargo.lock resources/linux/cargo-sources.json
+          git commit -m "chore: Sync sources"
+          git push
+      - name: "Open PR with sync"
+        if: steps.diff.outputs.changed == 'true' && github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: Sync sources"
+          title: "chore: Sync sources"
+          body: "Automated update of Cargo.lock and resources/linux/cargo-sources.json to match."
+          branch: sync-sources
+          add-paths: |
+            Cargo.lock
+            resources/linux/cargo-sources.json

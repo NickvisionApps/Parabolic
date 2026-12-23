@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2026.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:51-0500\n"
+"POT-Creation-Date: 2026-12-22 21:09-0500\n"
 "PO-Revision-Date: 2026-04-09 17:09+0000\n"
 "Last-Translator: ViBE <vibe@protonmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nickvision-"
@@ -19,1280 +19,675 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17-dev\n"
 
-#: libparabolic/src/application.cpp:235
-#, c++-format
-msgctxt "Night"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:239
-#, c++-format
-msgctxt "Morning"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:243
-#, c++-format
-msgid "Good Afternoon, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:245
-#, c++-format
-msgid "Good Evening, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:268
-msgid ""
-"Paste a playlist URL when adding a download to configure every item in it at "
-"once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:269
-msgid ""
-"Use a batch file when adding a download to configure every URL in it at once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:270
-msgid ""
-"Some sites require you to be signed in. Choose a cookies browser or file in "
-"Settings, under Extractor, to use your signed-in session."
-msgstr ""
-
-#: libparabolic/src/application.cpp:272
-msgid ""
-"Choose preferred codecs, subtitle format, and frame rate in Settings, under "
-"Discovery, to prioritize matching formats when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:274
-msgid ""
-"Parabolic can differentiate real and auto-generated subtitles. Choose "
-"whether to show auto-generated subtitles when adding a download in Settings, "
-"under Discovery."
-msgstr ""
-
-#: libparabolic/src/application.cpp:276
-msgid ""
-"Configure SponsorBlock in Settings, under Extractor, to try to remove "
-"sponsored segments from YouTube videos."
-msgstr ""
-
-#: libparabolic/src/application.cpp:279
-msgid ""
-"Limit download speed in Settings, under Extractor, to keep Parabolic from "
-"using all of your bandwidth."
-msgstr ""
-
-#: libparabolic/src/application.cpp:280
-msgid ""
-"If downloads are slow, try using aria2 in Settings, under Downloads. It may "
-"be faster in some regions."
-msgstr ""
-
-#: libparabolic/src/application.cpp:282
-msgid ""
-"Parabolic can prevent your computer from sleeping during downloads. "
-"Configure it in Settings, under Downloads."
-msgstr ""
-
-#: libparabolic/src/application.cpp:284
-msgid ""
-"Embed metadata and thumbnails into your downloads so they display correctly "
-"in media players. Configure both in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:286
-msgid ""
-"Crop thumbnails of audio files to squares in Settings, under Extractor, so "
-"cover art displays correctly in music players."
-msgstr ""
-
-#: libparabolic/src/application.cpp:288
-#, fuzzy
-msgid ""
-"Configure Remove Source Data in Settings, under Extractor, to clear metadata "
-"fields containing identifying download information."
-msgstr ""
-"Eltávolítja a feltöltő és/vagy a forrás beazonosítására alkalmas beágyazott "
-"adatokat a letöltött fájlokból"
-
-#: libparabolic/src/application.cpp:290
-#, fuzzy
-msgid ""
-"Parabolic can translate embedded metadata and chapters to the app's language "
-"on supported sites. Configure it in Settings, under Extractor."
-msgstr ""
-"Metaadatok és fejezetcímek automatikus lefordítása a felhasználó nyelvére"
-
-#: libparabolic/src/application.cpp:292
-msgid ""
-"Configure how long, if at all, Parabolic keeps your download history in "
-"Settings, under General."
-msgstr ""
-
-#: libparabolic/src/application.cpp:293
-msgid ""
-"Save custom postprocessing arguments in Settings, under Postprocessing, to "
-"select them when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:295
-msgid ""
-"Save website credentials in the Keyring to download media from sites that "
-"require signing in."
-msgstr ""
-
-#: libparabolic/src/application.cpp:298
-#, c++-format
-msgid "**Tip:** {}"
-msgstr ""
-
-#: libparabolic/src/file.cpp:147 libparabolic/src/file.cpp:230
+#: crates/parabolic-core/src/audio.rs:56
 #, fuzzy
 msgid "Audio Description"
 msgstr "Hangos leírás mentése fájlba"
 
-#: libparabolic/src/file.cpp:176 libparabolic/src/file.cpp:179
-#: libparabolic/src/file.cpp:182
-#, fuzzy, c++-format
-msgid "{} FPS"
-msgstr "{0} FPS"
-
-#: libparabolic/src/file.cpp:272
+#: crates/parabolic-core/src/file.rs:257
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{0:0.00} GiB"
 
-#: libparabolic/src/file.cpp:276
+#: crates/parabolic-core/src/file.rs:259
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{0:0.00} MiB"
 
-#: libparabolic/src/file.cpp:280
+#: crates/parabolic-core/src/file.rs:261
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{0:0.00} kiB"
 
-#: libparabolic/src/file.cpp:284
+#: crates/parabolic-core/src/file.rs:263
 #, c++-format
 msgid "{:.2f} B"
 msgstr ""
 
-#: libparabolic/src/file.cpp:290 libparabolic/src/video.cpp:73
+#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Legmagasabb"
 
-#: libparabolic/src/file.cpp:294 libparabolic/src/video.cpp:77
+#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Legalacsonyabb"
 
-#: libparabolic/src/file.cpp:298
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:80
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:631
+#: crates/parabolic-core/src/file.rs:269
 msgid "None"
 msgstr "Nincs"
 
-#: libparabolic/src/subtitle.cpp:41
-#, fuzzy, c++-format
-msgid "{} (Auto-generated)"
+#: crates/parabolic-core/src/subtitle.rs:52
+#, fuzzy
+msgid "Auto-generated"
 msgstr "{0} (automatikusan létrehozott)"
 
-#: libparabolic/src/video.cpp:79
+#: crates/parabolic-core/src/video.rs:61
+msgid "Any"
+msgstr "Bármelyik"
+
+#: crates/parabolic-core/src/video.rs:62 crates/parabolic-core/src/video.rs:63
+#: crates/parabolic-core/src/video.rs:64
+#, fuzzy, c++-format
+msgid "{} FPS"
+msgstr "{0} FPS"
+
+#: crates/parabolic-core/src/video.rs:101
 #, c++-format
 msgctxt "Resolution"
 msgid "{}x{}"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "Névjegy"
+#~ msgid ""
+#~ "Configure Remove Source Data in Settings, under Extractor, to clear "
+#~ "metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "Eltávolítja a feltöltő és/vagy a forrás beazonosítására alkalmas "
+#~ "beágyazott adatokat a letöltött fájlokból"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Hide Password"
-msgstr "Jelszó"
+#~ msgid ""
+#~ "Parabolic can translate embedded metadata and chapters to the app's "
+#~ "language on supported sites. Configure it in Settings, under Extractor."
+#~ msgstr ""
+#~ "Metaadatok és fejezetcímek automatikus lefordítása a felhasználó nyelvére"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Show Password"
-msgstr "Jelszó"
+#~ msgctxt "AppName"
+#~ msgid "Parabolic"
+#~ msgstr "Névjegy"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:104
-msgid "Credential"
-msgstr "Bejelentkezés"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:105
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:75
-msgid "Save"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:106
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:76
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:249
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:379
-msgid "Cancel"
-msgstr "Mégse"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Name"
-msgstr "Megnevezés"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
-#, c++-format
-msgid "{}:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-msgid "URL"
-msgstr "Hivatkozás"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:109
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:111
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:117
 #, fuzzy
-msgid "Optional"
-msgstr "Beállítások"
+#~ msgid "Hide Password"
+#~ msgstr "Jelszó"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Username"
-msgstr "Felhasználónév"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-msgid "Password"
-msgstr "Jelszó"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-msgid "Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:114
-msgid "Choose Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:115
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:304
-msgid "Search..."
-msgstr "Keresés..."
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-msgid "Note"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:132
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:116
-msgid "A name is required."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:136
 #, fuzzy
-msgid "A credential with this name already exists."
-msgstr "Ez a bejelentkezés már tárolva van"
+#~ msgid "Show Password"
+#~ msgstr "Jelszó"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:140
-msgid "The URL is not valid."
-msgstr ""
+#~ msgid "Credential"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:144
+#~ msgid "Cancel"
+#~ msgstr "Mégse"
+
+#~ msgid "Name"
+#~ msgstr "Megnevezés"
+
+#~ msgid "URL"
+#~ msgstr "Hivatkozás"
+
 #, fuzzy
-msgid "A password is required."
-msgstr "Jelszó"
+#~ msgid "Optional"
+#~ msgstr "Beállítások"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
+#~ msgid "Username"
+#~ msgstr "Felhasználónév"
+
+#~ msgid "Password"
+#~ msgstr "Jelszó"
+
+#~ msgid "Search..."
+#~ msgstr "Keresés..."
+
 #, fuzzy
-msgid "Postprocessing Argument"
-msgstr "Feldolgozás"
+#~ msgid "A credential with this name already exists."
+#~ msgstr "Ez a bejelentkezés már tárolva van"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
 #, fuzzy
-msgid "Post Processor"
-msgstr "Utófeldolgozási paraméter"
+#~ msgid "A password is required."
+#~ msgstr "Jelszó"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:81
-msgid "Merger"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:82
 #, fuzzy
-msgid "Modify Chapters"
-msgstr "Fejezetek, időbélyegek beágyazása"
+#~ msgid "Postprocessing Argument"
+#~ msgstr "Feldolgozás"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:83
 #, fuzzy
-msgid "Split Chapters"
-msgstr "Fejezetekre darabolás"
+#~ msgid "Post Processor"
+#~ msgstr "Utófeldolgozási paraméter"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:84
-msgid "Extract Audio"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:85
 #, fuzzy
-msgid "Video Remuxer"
-msgstr "Forrás szerint"
+#~ msgid "Modify Chapters"
+#~ msgstr "Fejezetek, időbélyegek beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:86
 #, fuzzy
-msgid "Video Converter"
-msgstr "Feldolgozás"
+#~ msgid "Split Chapters"
+#~ msgstr "Fejezetekre darabolás"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:87
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:646
 #, fuzzy
-msgid "Metadata"
-msgstr "Címke/adatok beágyazása"
+#~ msgid "Video Remuxer"
+#~ msgstr "Forrás szerint"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:88
 #, fuzzy
-msgid "Embed Subtitle"
-msgstr "Feliratok beágyazása"
+#~ msgid "Video Converter"
+#~ msgstr "Feldolgozás"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:89
 #, fuzzy
-msgid "Embed Thumbnail"
-msgstr "Borítókép beágyazása"
+#~ msgid "Metadata"
+#~ msgstr "Címke/adatok beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:90
 #, fuzzy
-msgid "Subtitles Converter"
-msgstr "Feliratok"
+#~ msgid "Embed Subtitle"
+#~ msgstr "Feliratok beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:91
 #, fuzzy
-msgid "Thumbnails Converter"
-msgstr "Feldolgozás"
+#~ msgid "Embed Thumbnail"
+#~ msgstr "Borítókép beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:92
-msgid "Fixup Stretched"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:93
-msgid "Fixup M4a"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:94
-msgid "Fixup M3u8"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:95
-msgid "Fixup Timestamp"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:96
-msgid "Fixup Duration"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-msgid "Executable"
-msgstr "Futtatandó"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "AtomicParsley"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:663
 #, fuzzy
-msgid "FFmpeg"
-msgstr "FFmpeg futtatási szálak"
+#~ msgid "Subtitles Converter"
+#~ msgstr "Feliratok"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "FFprobe"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-msgid "Argument"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:120
 #, fuzzy
-msgid "An argument with this name already exists."
-msgstr "Ez a bejelentkezés már tárolva van"
+#~ msgid "Thumbnails Converter"
+#~ msgstr "Feldolgozás"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:124
+#~ msgid "Executable"
+#~ msgstr "Futtatandó"
+
 #, fuzzy
-msgid "An argument is required."
-msgstr "Jelszó"
+#~ msgid "FFmpeg"
+#~ msgstr "FFmpeg futtatási szálak"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:83
-msgid "What would you like to do today?"
-msgstr ""
+#, fuzzy
+#~ msgid "An argument with this name already exists."
+#~ msgstr "Ez a bejelentkezés már tárolva van"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
-msgid "What's New?"
-msgstr ""
+#, fuzzy
+#~ msgid "An argument is required."
+#~ msgstr "Jelszó"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:257
-msgid "Error"
-msgstr "Hiba"
+#~ msgid "Error"
+#~ msgstr "Hiba"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:112
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:171
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:259
 #, fuzzy, c++-format
-msgid "System keyring error: {}"
-msgstr "{0} várakozás"
+#~ msgid "System keyring error: {}"
+#~ msgstr "{0} várakozás"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:173
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:189
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:261
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:412
-msgid "OK"
-msgstr "Rendben"
+#~ msgid "OK"
+#~ msgstr "Rendben"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:149
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:223
 #, fuzzy
-msgid "(None)"
-msgstr "Nincs"
+#~ msgid "(None)"
+#~ msgstr "Nincs"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:244
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
 #, fuzzy
-msgid "Remove Credential"
-msgstr "Nincsenek bejelentkezések"
+#~ msgid "Remove Credential"
+#~ msgstr "Nincsenek bejelentkezések"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:246
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:376
-#, c++-format
-msgid "Are you sure you want to remove \"{}\"?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:248
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:378
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:671
-msgid "Remove"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:289
 #, fuzzy, c++-format
-msgid "{} credential"
-msgid_plural "{} credentials"
-msgstr[0] "Bejelentkezés"
-msgstr[1] "Bejelentkezés"
+#~ msgid "{} credential"
+#~ msgid_plural "{} credentials"
+#~ msgstr[0] "Bejelentkezés"
+#~ msgstr[1] "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:293
 #, fuzzy, c++-format
-msgid "{} of {} credential"
-msgid_plural "{} of {} credentials"
-msgstr[0] "Bejelentkezés"
-msgstr[1] "Bejelentkezés"
+#~ msgid "{} of {} credential"
+#~ msgid_plural "{} of {} credentials"
+#~ msgstr[0] "Bejelentkezés"
+#~ msgstr[1] "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:305
 #, fuzzy
-msgid "No Credentials Found"
-msgstr "Bejelentkezés"
+#~ msgid "No Credentials Found"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:306
 #, fuzzy
-msgid "No Credential Selected"
-msgstr "Bejelentkezés"
+#~ msgid "No Credential Selected"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:307
-msgid "Select a credential to view its details."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:310
-msgid "Created On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:311
-msgid "Last Modified On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:313
 #, fuzzy
-msgid "No Credentials"
-msgstr "Bejelentkezés"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:315
-msgid ""
-"Add, delete, and modify credentials for validating websites. These will show "
-"in the add download dialog for selection."
-msgstr ""
+#~ msgid "No Credentials"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Névjegy"
+#~ msgctxt "AppName"
+#~ msgid "About Parabolic"
+#~ msgstr "Névjegy"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
-msgid "Issues"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:284
 #, fuzzy
-msgid "Discussions"
-msgstr "Kibeszélés"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
-msgid "Expand Sidebar"
-msgstr ""
+#~ msgid "Discussions"
+#~ msgstr "Kibeszélés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
-msgid "Collapse Sidebar"
-msgstr ""
+#~ msgid "Home"
+#~ msgstr "Kezdőlap"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
-msgid "Home"
-msgstr "Kezdőlap"
+#~ msgid "Keyring"
+#~ msgstr "Jelszókezelő"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Keyring"
-msgstr "Jelszókezelő"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
-msgid "Downloads"
-msgstr "Letöltések"
+#~ msgid "Downloads"
+#~ msgstr "Letöltések"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:540
 #, fuzzy
-msgid "History"
-msgstr "Előzmények"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
-msgid "Toggle Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
-msgid "Add Download"
-msgstr "Hozzáadás"
+#~ msgid "History"
+#~ msgstr "Előzmények"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
-#, c++-format
-msgid "{} ({})"
-msgstr ""
+#~ msgid "Add Download"
+#~ msgstr "Hozzáadás"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
 #, fuzzy
-msgid "Add Credential"
-msgstr "Bejelentkezés"
+#~ msgid "Add Credential"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:669
-msgid "Add"
-msgstr "Hozzáadás"
+#~ msgid "Add"
+#~ msgstr "Hozzáadás"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
 #, fuzzy
-msgid "Edit Credential"
-msgstr "Bejelentkezés"
+#~ msgid "Edit Credential"
+#~ msgstr "Bejelentkezés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:670
-msgid "Edit"
-msgstr "Szerkesztés"
+#~ msgid "Edit"
+#~ msgstr "Szerkesztés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-msgid "Delete"
-msgstr "Törlés"
+#~ msgid "Delete"
+#~ msgstr "Törlés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-msgid "Minimize"
-msgstr ""
+#~ msgid "Quit"
+#~ msgstr "Kilépés"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
-msgid "Quit"
-msgstr "Kilépés"
+#~ msgid "Select All"
+#~ msgstr "Összes kijelölése"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
-msgid "Copy"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Cut"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Select All"
-msgstr "Összes kijelölése"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
 #, fuzzy
-msgid "File"
-msgstr "Fájlnév"
+#~ msgid "File"
+#~ msgstr "Fájlnév"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Help"
-msgstr "Súgó"
+#~ msgid "Help"
+#~ msgstr "Súgó"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
 #, fuzzy
-msgid "View"
-msgstr "Napló megtekintése"
+#~ msgid "View"
+#~ msgstr "Napló megtekintése"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-msgid "Window"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:494
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:495
 #, fuzzy
-msgid "Settings"
-msgstr "Beállítások"
+#~ msgid "Settings"
+#~ msgstr "Beállítások"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
-msgid "Cookies File"
-msgstr "Sütik használata fájlból"
+#~ msgid "Cookies File"
+#~ msgstr "Sütik használata fájlból"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
 #, fuzzy
-msgid "Text Files (*.txt)"
-msgstr "Szöveges dokumentum (*.txt)"
+#~ msgid "Text Files (*.txt)"
+#~ msgstr "Szöveges dokumentum (*.txt)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:374
 #, fuzzy
-msgid "Remove Argument"
-msgstr "Metaadatok törlése"
+#~ msgid "Remove Argument"
+#~ msgstr "Metaadatok törlése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:496
-msgid "Close"
-msgstr "Bezárás"
+#~ msgid "Close"
+#~ msgstr "Bezárás"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:497
 #, fuzzy
-msgctxt "Settings"
-msgid "General"
-msgstr "Általános"
+#~ msgctxt "Settings"
+#~ msgid "General"
+#~ msgstr "Általános"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:498
 #, fuzzy
-msgctxt "Settings"
-msgid "Discovery"
-msgstr "Elemzés"
+#~ msgctxt "Settings"
+#~ msgid "Discovery"
+#~ msgstr "Elemzés"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:499
 #, fuzzy
-msgctxt "Settings"
-msgid "Downloads"
-msgstr "Letöltések"
+#~ msgctxt "Settings"
+#~ msgid "Downloads"
+#~ msgstr "Letöltések"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:500
-msgctxt "Settings"
-msgid "Extractor"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:501
 #, fuzzy
-msgctxt "Settings"
-msgid "Postprocessing"
-msgstr "Feldolgozás"
+#~ msgctxt "Settings"
+#~ msgid "Postprocessing"
+#~ msgstr "Feldolgozás"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:502
-msgid "User Interface"
-msgstr "Általános"
+#~ msgid "User Interface"
+#~ msgstr "Általános"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-msgid "Theme"
-msgstr "Téma"
+#~ msgid "Theme"
+#~ msgstr "Téma"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
 #, fuzzy
-msgctxt "Theme"
-msgid "Light"
-msgstr "Világos"
+#~ msgctxt "Theme"
+#~ msgid "Light"
+#~ msgstr "Világos"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
 #, fuzzy
-msgctxt "Theme"
-msgid "Dark"
-msgstr "Sötét"
+#~ msgctxt "Theme"
+#~ msgid "Dark"
+#~ msgstr "Sötét"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "System"
-msgstr "Rendszer"
+#~ msgctxt "Theme"
+#~ msgid "System"
+#~ msgstr "Rendszer"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-msgid "Translation Language"
-msgstr "Nyelv"
+#~ msgid "Translation Language"
+#~ msgstr "Nyelv"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:509
 #, fuzzy
-msgctxt "Language"
-msgid "System"
-msgstr "Rendszer"
+#~ msgctxt "Language"
+#~ msgid "System"
+#~ msgstr "Rendszer"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:536
 #, fuzzy
-msgid "Updates"
-msgstr "Frissítés"
+#~ msgid "Updates"
+#~ msgstr "Frissítés"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:537
 #, fuzzy
-msgid "Automatically Check for Updates"
-msgstr "Frissítések keresése"
+#~ msgid "Automatically Check for Updates"
+#~ msgstr "Frissítések keresése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:538
 #, fuzzy
-msgid "Allow Preview Updates"
-msgstr "Előzetes kiadások fogadása"
+#~ msgid "Allow Preview Updates"
+#~ msgstr "Előzetes kiadások fogadása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:539
 #, fuzzy
-msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
-msgstr "Előzetes kiadások fogadása és függőségek letöltése"
+#~ msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
+#~ msgstr "Előzetes kiadások fogadása és függőségek letöltése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
 #, fuzzy
-msgid "Keep Download History For"
-msgstr "Letöltési előzmények tárolása"
+#~ msgid "Keep Download History For"
+#~ msgstr "Letöltési előzmények tárolása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:544
-msgid "Never"
-msgstr "Soha"
+#~ msgid "Never"
+#~ msgstr "Soha"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:545
-msgid "1 Day"
-msgstr "Egy napig"
+#~ msgid "1 Day"
+#~ msgstr "Egy napig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:546
-msgid "1 Week"
-msgstr "Egy hétig"
+#~ msgid "1 Week"
+#~ msgstr "Egy hétig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:547
-msgid "1 Month"
-msgstr "Egy hónapig"
+#~ msgid "1 Month"
+#~ msgstr "Egy hónapig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:548
-msgid "3 Months"
-msgstr "Három hónapig"
+#~ msgid "3 Months"
+#~ msgstr "Három hónapig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:549
-msgid "6 Months"
-msgstr "Hat hónapig"
+#~ msgid "6 Months"
+#~ msgstr "Hat hónapig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:550
-msgid "1 Year"
-msgstr "Egy évig"
+#~ msgid "1 Year"
+#~ msgstr "Egy évig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:551
-msgid "Forever"
-msgstr "Korlátlan"
+#~ msgid "Forever"
+#~ msgstr "Korlátlan"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:553
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:597
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:614
 #, fuzzy
-msgid "Process"
-msgstr "Utófeldolgozási paraméter"
+#~ msgid "Process"
+#~ msgstr "Utófeldolgozási paraméter"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:554
-msgid "Include Media Id in Title"
-msgstr "Videó azonosítójának hozzáadása a fájlnévhez"
+#~ msgid "Include Media Id in Title"
+#~ msgstr "Videó azonosítójának hozzáadása a fájlnévhez"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:555
 #, fuzzy
-msgid "Add the media entry's yt-dlp id to its default title."
-msgstr "A videó egyedi azonosítója szerepelni fog a fájlnévben"
+#~ msgid "Add the media entry's yt-dlp id to its default title."
+#~ msgstr "A videó egyedi azonosítója szerepelni fog a fájlnévben"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:556
-msgid "Limit Filename Characters"
-msgstr "Nem támogatott karakterek konvertálása"
+#~ msgid "Limit Filename Characters"
+#~ msgstr "Nem támogatott karakterek konvertálása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:557
 #, fuzzy
-msgid "Restrict filename characters to those supported only by Windows."
-msgstr ""
-"A címekben szereplő nem támogatott karaktereket az alkalmazás konvertálni "
-"fogja a Windows számára"
+#~ msgid "Restrict filename characters to those supported only by Windows."
+#~ msgstr ""
+#~ "A címekben szereplő nem támogatott karaktereket az alkalmazás konvertálni "
+#~ "fogja a Windows számára"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:558
 #, fuzzy
-msgid "Show Super Resolution Formats"
-msgstr "Felskálázott változatok letöltése"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:560
-msgid ""
-"Super resolutions are resolutions that have been enhanced with artificial "
-"intelligence."
-msgstr ""
+#~ msgid "Show Super Resolution Formats"
+#~ msgstr "Felskálázott változatok letöltése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:561
 #, fuzzy
-msgid "Show Auto-Generated Subtitles"
-msgstr "Automatikusan létrehozott feliratok letöltése"
+#~ msgid "Show Auto-Generated Subtitles"
+#~ msgstr "Automatikusan létrehozott feliratok letöltése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:562
-msgid "Preferences"
-msgstr "Beállítások"
+#~ msgid "Preferences"
+#~ msgstr "Beállítások"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:564
 #, fuzzy
-msgid "Prefer these codecs and options when showing formats for download."
-msgstr "Ezt a kódolót fogja használni az alkalmazás a hang feldolgozásához"
+#~ msgid "Prefer these codecs and options when showing formats for download."
+#~ msgstr "Ezt a kódolót fogja használni az alkalmazás a hang feldolgozásához"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
 #, fuzzy
-msgid "Audio Codec"
-msgstr "Előnyben részesített hangkódoló"
+#~ msgid "Audio Codec"
+#~ msgstr "Előnyben részesített hangkódoló"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:567
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:577
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "Any"
-msgstr "Bármelyik"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:568
-msgid "FLAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:569
-msgid "WAV"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:570
-msgid "Opus"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:571
-msgid "AAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:572
-msgid "MP4A"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:573
-msgid "MP3"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
 #, fuzzy
-msgid "Video Codec"
-msgstr "Feldolgozás"
+#~ msgid "Video Codec"
+#~ msgstr "Feldolgozás"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:578
 #, fuzzy
-msgid "H.265"
-msgstr "H.264 (AVC)"
+#~ msgid "H.265"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:579
-msgid "VP9"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:580
-msgid "AV1"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:581
 #, fuzzy
-msgid "H.264"
-msgstr "H.264 (AVC)"
+#~ msgid "H.264"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
 #, fuzzy
-msgid "Subtitle Format"
-msgstr "Előnyben részesített feliratformátum"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "VTT"
-msgstr ""
+#~ msgid "Subtitle Format"
+#~ msgstr "Előnyben részesített feliratformátum"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "SRT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "ASS"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "LRC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
 #, fuzzy
-msgid "Frame Rate"
-msgstr "Előnyben részesített képsebesség"
+#~ msgid "Frame Rate"
+#~ msgstr "Előnyben részesített képsebesség"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "24 FPS"
-msgstr "{0} FPS"
+#~ msgid "24 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "30 FPS"
-msgstr "{0} FPS"
+#~ msgid "30 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "60 FPS"
-msgstr "{0} FPS"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:593
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:610
-msgid "Advanced"
-msgstr "Haladó beállítások"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:666
-msgid "Arguments"
-msgstr ""
+#~ msgid "60 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:596
-msgid "These arguments will be appended to yt-dlp during the discovery phase."
-msgstr ""
+#~ msgid "Advanced"
+#~ msgstr "Haladó beállítások"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
 #, fuzzy
-msgid "Maximum Active Downloads"
-msgstr "Párhuzamos letöltések száma"
+#~ msgid "Maximum Active Downloads"
+#~ msgstr "Párhuzamos letöltések száma"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:599
-msgid "Overwrite Existing Files"
-msgstr "Azonos nevű fájlok felülírása"
+#~ msgid "Overwrite Existing Files"
+#~ msgstr "Azonos nevű fájlok felülírása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:600
-msgid "Prevent Sleep During Downloads"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:601
 #, fuzzy
-msgid "aria2"
-msgstr "aria2c"
+#~ msgid "aria2"
+#~ msgstr "aria2c"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:602
 #, fuzzy
-msgid ""
-"An alternative downloader that may be faster in some regions compared to yt-"
-"dlp's native downloader."
-msgstr ""
-"Egy alternatív letöltő, amely egyes esetekben gyorsabb lehet, mint a yt-dlp"
+#~ msgid ""
+#~ "An alternative downloader that may be faster in some regions compared to "
+#~ "yt-dlp's native downloader."
+#~ msgstr ""
+#~ "Egy alternatív letöltő, amely egyes esetekben gyorsabb lehet, mint a yt-"
+#~ "dlp"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:604
 #, fuzzy
-msgid "Use aria2"
-msgstr "aria2 letöltéskezelő"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:605
-msgid "Learn More"
-msgstr ""
+#~ msgid "Use aria2"
+#~ msgstr "aria2 letöltéskezelő"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
 #, fuzzy
-msgid "Maximum Connections Per Server"
-msgstr "Párhuzamos kapcsolatok száma a kiszolgálóval"
+#~ msgid "Maximum Connections Per Server"
+#~ msgstr "Párhuzamos kapcsolatok száma a kiszolgálóval"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-msgid "Minimum Split Size (MiB)"
-msgstr "Tartalmak darabolása (MiB)"
+#~ msgid "Minimum Split Size (MiB)"
+#~ msgstr "Tartalmak darabolása (MiB)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:613
-msgid "These arguments will be appended to yt-dlp during the download phase."
-msgstr ""
+#~ msgid "Use Part Files"
+#~ msgstr "Befejezetlen letöltések"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:615
-msgid "Use Part Files"
-msgstr "Befejezetlen letöltések"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 #, fuzzy
-msgid ""
-"Download media in separate .part files instead of directly into the output "
-"file."
-msgstr ""
-"Még befejezetlen letöltések tárolása átmeneti .part fájlokban a letöltés "
-"befejeztéig"
+#~ msgid ""
+#~ "Download media in separate .part files instead of directly into the "
+#~ "output file."
+#~ msgstr ""
+#~ "Még befejezetlen letöltések tárolása átmeneti .part fájlokban a letöltés "
+#~ "befejeztéig"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:618
 #, fuzzy
-msgid "Enable SponsorBlock for YouTube"
-msgstr "Beágyazott hirdetések eltávolítása YouTube videókból"
+#~ msgid "Enable SponsorBlock for YouTube"
+#~ msgstr "Beágyazott hirdetések eltávolítása YouTube videókból"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:619
 #, fuzzy
-msgid "Try to remove sponsored segments from videos."
-msgstr ""
-"Az alkalmazás megpróbálja eltávolítani a videóban esetlegesen megjelenő "
-"hirdetéseket SponsorBlock használatával"
+#~ msgid "Try to remove sponsored segments from videos."
+#~ msgstr ""
+#~ "Az alkalmazás megpróbálja eltávolítani a videóban esetlegesen megjelenő "
+#~ "hirdetéseket SponsorBlock használatával"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:620
-msgid "Translate Metadata and Chapters"
-msgstr "Metaadatok lefordítása"
+#~ msgid "Translate Metadata and Chapters"
+#~ msgstr "Metaadatok lefordítása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:621
 #, fuzzy
-msgid ""
-"Automatically translate embedded metadata and chapters using the app's set "
-"language on supported sites and media."
-msgstr ""
-"Metaadatok és fejezetcímek automatikus lefordítása a felhasználó nyelvére"
+#~ msgid ""
+#~ "Automatically translate embedded metadata and chapters using the app's "
+#~ "set language on supported sites and media."
+#~ msgstr ""
+#~ "Metaadatok és fejezetcímek automatikus lefordítása a felhasználó nyelvére"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:623
 #, fuzzy
-msgid "Speed"
-msgstr "Sávszélesség korlátozása"
+#~ msgid "Speed"
+#~ msgstr "Sávszélesség korlátozása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:624
-msgid "Limit Download Speed"
-msgstr "Letöltési sebesség korlátozása"
+#~ msgid "Limit Download Speed"
+#~ msgstr "Letöltési sebesség korlátozása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-msgid "Speed Limit (KiB/s)"
-msgstr "Sávszélesség korlátozása (kiB/mp)"
+#~ msgid "Speed Limit (KiB/s)"
+#~ msgstr "Sávszélesség korlátozása (kiB/mp)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:626
 #, fuzzy
-msgid "Proxy"
-msgstr "Proxy-átjáró címe"
+#~ msgid "Proxy"
+#~ msgstr "Proxy-átjáró címe"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:628
 #, fuzzy
-msgid "Cookies"
-msgstr "Sütik használata fájlból"
+#~ msgid "Cookies"
+#~ msgstr "Sütik használata fájlból"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
 #, fuzzy
-msgid "Browser"
-msgstr "Sütik betöltése böngészőből"
+#~ msgid "Browser"
+#~ msgstr "Sütik betöltése böngészőből"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:632
-msgid "Brave"
-msgstr "Brave"
+#~ msgid "Brave"
+#~ msgstr "Brave"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "Chrome"
-msgstr "Google Chrome"
+#~ msgid "Chrome"
+#~ msgstr "Google Chrome"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:634
-msgid "Chromium"
-msgstr "Chromium"
+#~ msgid "Chromium"
+#~ msgstr "Chromium"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:635
-msgid "Edge"
-msgstr "Microsoft Edge"
+#~ msgid "Edge"
+#~ msgstr "Microsoft Edge"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:636
-msgid "Firefox"
-msgstr "Mozilla Firefox"
+#~ msgid "Firefox"
+#~ msgstr "Mozilla Firefox"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:637
-msgid "Opera"
-msgstr "Opera"
+#~ msgid "Opera"
+#~ msgstr "Opera"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:638
-msgid "Vivaldi"
-msgstr "Vivaldi"
+#~ msgid "Vivaldi"
+#~ msgstr "Vivaldi"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:639
-msgid "Whale"
-msgstr "Whale"
+#~ msgid "Whale"
+#~ msgstr "Whale"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:642
-msgid ""
-"Selecting a browser other than \"None\" will use it instead of the cookies "
-"file."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:644
 #, fuzzy
-msgid "Browse"
-msgstr "Sütik betöltése böngészőből"
+#~ msgid "Browse"
+#~ msgstr "Sütik betöltése böngészőből"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:645
-msgid "Clear"
-msgstr "Törlés"
+#~ msgid "Clear"
+#~ msgstr "Törlés"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:647
-msgid "Embed Metadata"
-msgstr "Címke/adatok beágyazása"
+#~ msgid "Embed Metadata"
+#~ msgstr "Címke/adatok beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:648
-msgid "Remove Source Data"
-msgstr "Metaadatok törlése"
+#~ msgid "Remove Source Data"
+#~ msgstr "Metaadatok törlése"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:650
 #, fuzzy
-msgid "Clear metadata fields containing identifying download information."
-msgstr ""
-"Eltávolítja a feltöltő és/vagy a forrás beazonosítására alkalmas beágyazott "
-"adatokat a letöltött fájlokból"
+#~ msgid "Clear metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "Eltávolítja a feltöltő és/vagy a forrás beazonosítására alkalmas "
+#~ "beágyazott adatokat a letöltött fájlokból"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:651
 #, fuzzy
-msgid "Thumbnails"
-msgstr "Borítókép beágyazása"
+#~ msgid "Thumbnails"
+#~ msgstr "Borítókép beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:652
-msgid "Embed Thumbnails"
-msgstr "Borítókép beágyazása"
+#~ msgid "Embed Thumbnails"
+#~ msgstr "Borítókép beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:653
 #, fuzzy
-msgid ""
-"If the file type does not support embedding, the thumbnail will be written "
-"to a separate image file."
-msgstr ""
-"Amennyiben a fájlformátum ezt nem támogatja, úgy a borítókép külön fájlként "
-"kerül letöltésre"
+#~ msgid ""
+#~ "If the file type does not support embedding, the thumbnail will be "
+#~ "written to a separate image file."
+#~ msgstr ""
+#~ "Amennyiben a fájlformátum ezt nem támogatja, úgy a borítókép külön "
+#~ "fájlként kerül letöltésre"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:655
-msgid "Crop Audio Thumbnails"
-msgstr "Borítókép igazítása"
+#~ msgid "Crop Audio Thumbnails"
+#~ msgstr "Borítókép igazítása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:656
 #, fuzzy
-msgid "Crop thumbnails of audio files to squares."
-msgstr ""
-"Négyzetessé alakítja a videó borítóképét. Főleg zenei tartalmak esetében "
-"lehet hasznos"
+#~ msgid "Crop thumbnails of audio files to squares."
+#~ msgstr ""
+#~ "Négyzetessé alakítja a videó borítóképét. Főleg zenei tartalmak esetében "
+#~ "lehet hasznos"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:657
 #, fuzzy
-msgid "Chapters"
-msgstr "Fejezetek, időbélyegek beágyazása"
+#~ msgid "Chapters"
+#~ msgstr "Fejezetek, időbélyegek beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:658
-msgid "Embed Chapters"
-msgstr "Fejezetek, időbélyegek beágyazása"
+#~ msgid "Embed Chapters"
+#~ msgstr "Fejezetek, időbélyegek beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
 #, fuzzy
-msgid "Subtitles"
-msgstr "Nincsenek feliratok"
+#~ msgid "Subtitles"
+#~ msgstr "Nincsenek feliratok"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
-msgid "Embed Subtitles"
-msgstr "Feliratok beágyazása"
+#~ msgid "Embed Subtitles"
+#~ msgstr "Feliratok beágyazása"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:662
 #, fuzzy
-msgid ""
-"If disabled or if embedding is not supported, downloaded subtitles will be "
-"saved to separate files."
-msgstr ""
-"Ha a beágyazás nem lehetséges a feliratok külön fájlokként lesznek letöltve"
+#~ msgid ""
+#~ "If disabled or if embedding is not supported, downloaded subtitles will "
+#~ "be saved to separate files."
+#~ msgstr ""
+#~ "Ha a beágyazás nem lehetséges a feliratok külön fájlokként lesznek "
+#~ "letöltve"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
 #, fuzzy
-msgid "Threads"
-msgstr "FFmpeg futtatási szálak"
+#~ msgid "Threads"
+#~ msgstr "FFmpeg futtatási szálak"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:665
 #, fuzzy
-msgid "Limit the number of threads used by ffmpeg."
-msgstr "FFmpeg által használható futtatási szálak száma"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:668
-msgid "Arguments will be shown for selection in the download discovery dialog."
-msgstr ""
+#~ msgid "Limit the number of threads used by ffmpeg."
+#~ msgstr "FFmpeg által használható futtatási szálak száma"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
 #, fuzzy
-msgid "Starting application..."
-msgstr "Letöltés megkezdése..."
+#~ msgid "Starting application..."
+#~ msgstr "Letöltés megkezdése..."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:68
-msgid "Legal Copyright Disclaimer"
-msgstr "Jogi nyilatkozat"
+#~ msgid "Legal Copyright Disclaimer"
+#~ msgstr "Jogi nyilatkozat"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
-msgid ""
-"Videos on YouTube and other sites may be subject to DMCA protection. The "
-"authors of Parabolic do not endorse, and are not responsible for, the use of "
-"this application in means that will violate these laws."
-msgstr ""
-"A Parabolic fejlesztője nem vállal felelősséget az alkalmazás használatából "
-"fakadó esetleges jogsértésekért. A felhasználó saját felelősségére használja "
-"az alkalmazást."
+#~ msgid ""
+#~ "Videos on YouTube and other sites may be subject to DMCA protection. The "
+#~ "authors of Parabolic do not endorse, and are not responsible for, the use "
+#~ "of this application in means that will violate these laws."
+#~ msgstr ""
+#~ "A Parabolic fejlesztője nem vállal felelősséget az alkalmazás "
+#~ "használatából fakadó esetleges jogsértésekért. A felhasználó saját "
+#~ "felelősségére használja az alkalmazást."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
-msgid "Don't show this message again"
-msgstr "Ne mutassa újra"
+#~ msgid "Don't show this message again"
+#~ msgstr "Ne mutassa újra"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:74
-msgid "I understand"
-msgstr "Megértettem"
+#~ msgid "I understand"
+#~ msgstr "Megértettem"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:114
 #, fuzzy
-msgid "Checking for updates..."
-msgstr "Frissítések keresése"
+#~ msgid "Checking for updates..."
+#~ msgstr "Frissítések keresése"
 
 #, fuzzy
 #~ msgid "Credentials"

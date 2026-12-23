@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:51-0500\n"
+"POT-Creation-Date: 2026-12-22 21:09-0500\n"
 "PO-Revision-Date: 2026-02-06 14:37+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,1265 +19,641 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16-dev\n"
 
-#: libparabolic/src/application.cpp:235
-#, c++-format
-msgctxt "Night"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:239
-#, c++-format
-msgctxt "Morning"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:243
-#, c++-format
-msgid "Good Afternoon, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:245
-#, c++-format
-msgid "Good Evening, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:268
-msgid ""
-"Paste a playlist URL when adding a download to configure every item in it at "
-"once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:269
-msgid ""
-"Use a batch file when adding a download to configure every URL in it at once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:270
-msgid ""
-"Some sites require you to be signed in. Choose a cookies browser or file in "
-"Settings, under Extractor, to use your signed-in session."
-msgstr ""
-
-#: libparabolic/src/application.cpp:272
-msgid ""
-"Choose preferred codecs, subtitle format, and frame rate in Settings, under "
-"Discovery, to prioritize matching formats when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:274
-msgid ""
-"Parabolic can differentiate real and auto-generated subtitles. Choose "
-"whether to show auto-generated subtitles when adding a download in Settings, "
-"under Discovery."
-msgstr ""
-
-#: libparabolic/src/application.cpp:276
-msgid ""
-"Configure SponsorBlock in Settings, under Extractor, to try to remove "
-"sponsored segments from YouTube videos."
-msgstr ""
-
-#: libparabolic/src/application.cpp:279
-msgid ""
-"Limit download speed in Settings, under Extractor, to keep Parabolic from "
-"using all of your bandwidth."
-msgstr ""
-
-#: libparabolic/src/application.cpp:280
-msgid ""
-"If downloads are slow, try using aria2 in Settings, under Downloads. It may "
-"be faster in some regions."
-msgstr ""
-
-#: libparabolic/src/application.cpp:282
-msgid ""
-"Parabolic can prevent your computer from sleeping during downloads. "
-"Configure it in Settings, under Downloads."
-msgstr ""
-
-#: libparabolic/src/application.cpp:284
-msgid ""
-"Embed metadata and thumbnails into your downloads so they display correctly "
-"in media players. Configure both in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:286
-msgid ""
-"Crop thumbnails of audio files to squares in Settings, under Extractor, so "
-"cover art displays correctly in music players."
-msgstr ""
-
-#: libparabolic/src/application.cpp:288
-#, fuzzy
-msgid ""
-"Configure Remove Source Data in Settings, under Extractor, to clear metadata "
-"fields containing identifying download information."
-msgstr "பதிவிறக்கத் தகவல்களை அடையாளம் காணும் மேனிலை தரவு புலங்களை பரபோலிக் அழிக்கும்."
-
-#: libparabolic/src/application.cpp:290
-msgid ""
-"Parabolic can translate embedded metadata and chapters to the app's language "
-"on supported sites. Configure it in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:292
-msgid ""
-"Configure how long, if at all, Parabolic keeps your download history in "
-"Settings, under General."
-msgstr ""
-
-#: libparabolic/src/application.cpp:293
-msgid ""
-"Save custom postprocessing arguments in Settings, under Postprocessing, to "
-"select them when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:295
-msgid ""
-"Save website credentials in the Keyring to download media from sites that "
-"require signing in."
-msgstr ""
-
-#: libparabolic/src/application.cpp:298
-#, c++-format
-msgid "**Tip:** {}"
-msgstr ""
-
-#: libparabolic/src/file.cpp:147 libparabolic/src/file.cpp:230
+#: crates/parabolic-core/src/audio.rs:56
 msgid "Audio Description"
 msgstr "ஆடியோ விளக்கம்"
 
-#: libparabolic/src/file.cpp:176 libparabolic/src/file.cpp:179
-#: libparabolic/src/file.cpp:182
-#, c++-format
-msgid "{} FPS"
-msgstr ""
-
-#: libparabolic/src/file.cpp:272
+#: crates/parabolic-core/src/file.rs:257
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} கிப்/கள்"
 
-#: libparabolic/src/file.cpp:276
+#: crates/parabolic-core/src/file.rs:259
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} mib/s"
 
-#: libparabolic/src/file.cpp:280
+#: crates/parabolic-core/src/file.rs:261
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} kib/s"
 
-#: libparabolic/src/file.cpp:284
+#: crates/parabolic-core/src/file.rs:263
 #, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} b"
 
-#: libparabolic/src/file.cpp:290 libparabolic/src/video.cpp:73
+#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "சிறந்த"
 
-#: libparabolic/src/file.cpp:294 libparabolic/src/video.cpp:77
+#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "மோசமான"
 
-#: libparabolic/src/file.cpp:298
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:80
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:631
+#: crates/parabolic-core/src/file.rs:269
 msgid "None"
 msgstr "எதுவுமில்லை"
 
-#: libparabolic/src/subtitle.cpp:41
-#, fuzzy, c++-format
-msgid "{} (Auto-generated)"
+#: crates/parabolic-core/src/subtitle.rs:52
+#, fuzzy
+msgid "Auto-generated"
 msgstr "தானாக உருவாக்கிய"
 
-#: libparabolic/src/video.cpp:79
+#: crates/parabolic-core/src/video.rs:61
+msgid "Any"
+msgstr "ஏதேனும்"
+
+#: crates/parabolic-core/src/video.rs:62 crates/parabolic-core/src/video.rs:63
+#: crates/parabolic-core/src/video.rs:64
+#, c++-format
+msgid "{} FPS"
+msgstr ""
+
+#: crates/parabolic-core/src/video.rs:101
 #, c++-format
 msgctxt "Resolution"
 msgid "{}x{}"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "பரபோலிக் பற்றி"
+#~ msgid ""
+#~ "Configure Remove Source Data in Settings, under Extractor, to clear "
+#~ "metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "பதிவிறக்கத் தகவல்களை அடையாளம் காணும் மேனிலை தரவு புலங்களை பரபோலிக் அழிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Hide Password"
-msgstr "கடவுச்சொல்லை அமைக்கவும்"
+#~ msgctxt "AppName"
+#~ msgid "Parabolic"
+#~ msgstr "பரபோலிக் பற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Show Password"
-msgstr "புதிய கடவுச்சொல்"
+#~ msgid "Hide Password"
+#~ msgstr "கடவுச்சொல்லை அமைக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:104
-msgid "Credential"
-msgstr "நற்சான்றிதழ்"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:105
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:75
-msgid "Save"
-msgstr "சேமி"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:106
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:76
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:249
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:379
-msgid "Cancel"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Name"
-msgstr "பெயர்"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
-#, c++-format
-msgid "{}:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-msgid "URL"
-msgstr "முகவரி"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:109
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:111
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:117
 #, fuzzy
-msgid "Optional"
-msgstr "மேம்பட்ட விருப்பங்கள்"
+#~ msgid "Show Password"
+#~ msgstr "புதிய கடவுச்சொல்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Username"
-msgstr "பயனர் பெயர்"
+#~ msgid "Credential"
+#~ msgstr "நற்சான்றிதழ்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-msgid "Password"
-msgstr "கடவுச்சொல்"
+#~ msgid "Save"
+#~ msgstr "சேமி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-msgid "Icon"
-msgstr ""
+#~ msgid "Name"
+#~ msgstr "பெயர்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:114
-msgid "Choose Icon"
-msgstr ""
+#~ msgid "URL"
+#~ msgstr "முகவரி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:115
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:304
 #, fuzzy
-msgid "Search..."
-msgstr "தேடுங்கள்..."
+#~ msgid "Optional"
+#~ msgstr "மேம்பட்ட விருப்பங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-msgid "Note"
-msgstr ""
+#~ msgid "Username"
+#~ msgstr "பயனர் பெயர்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:132
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:116
-msgid "A name is required."
-msgstr ""
+#~ msgid "Password"
+#~ msgstr "கடவுச்சொல்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:136
 #, fuzzy
-msgid "A credential with this name already exists."
-msgstr "இந்த பெயருடன் ஒரு நற்சான்றிதழ் ஏற்கனவே உள்ளது."
+#~ msgid "Search..."
+#~ msgstr "தேடுங்கள்..."
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:140
 #, fuzzy
-msgid "The URL is not valid."
-msgstr "வழங்கப்பட்ட முகவரி தவறானது."
+#~ msgid "A credential with this name already exists."
+#~ msgstr "இந்த பெயருடன் ஒரு நற்சான்றிதழ் ஏற்கனவே உள்ளது."
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:144
 #, fuzzy
-msgid "A password is required."
-msgstr "கடவுச்சொல்"
+#~ msgid "The URL is not valid."
+#~ msgstr "வழங்கப்பட்ட முகவரி தவறானது."
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
 #, fuzzy
-msgid "Postprocessing Argument"
-msgstr "போச்ட்ரோசெசிங் வாதங்கள்"
+#~ msgid "A password is required."
+#~ msgstr "கடவுச்சொல்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
 #, fuzzy
-msgid "Post Processor"
-msgstr "இடுகை செயலி"
+#~ msgid "Postprocessing Argument"
+#~ msgstr "போச்ட்ரோசெசிங் வாதங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:81
-msgid "Merger"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:82
 #, fuzzy
-msgid "Modify Chapters"
-msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
+#~ msgid "Post Processor"
+#~ msgstr "இடுகை செயலி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:83
 #, fuzzy
-msgid "Split Chapters"
-msgstr "அத்தியாயங்களால் வீடியோவைப் பிரிக்கவும்"
+#~ msgid "Modify Chapters"
+#~ msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:84
-msgid "Extract Audio"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:85
 #, fuzzy
-msgid "Video Remuxer"
-msgstr "வீடியோ (பொதுவான)"
+#~ msgid "Split Chapters"
+#~ msgstr "அத்தியாயங்களால் வீடியோவைப் பிரிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:86
 #, fuzzy
-msgid "Video Converter"
-msgstr "குழாய் மாற்றி"
+#~ msgid "Video Remuxer"
+#~ msgstr "வீடியோ (பொதுவான)"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:87
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:646
 #, fuzzy
-msgid "Metadata"
-msgstr "மெட்டாடேட்டாவை உட்பொதிக்கவும்"
+#~ msgid "Video Converter"
+#~ msgstr "குழாய் மாற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:88
 #, fuzzy
-msgid "Embed Subtitle"
-msgstr "உட்பொதிக்கப்பட்ட வசன வரிகள்"
+#~ msgid "Metadata"
+#~ msgstr "மெட்டாடேட்டாவை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:89
 #, fuzzy
-msgid "Embed Thumbnail"
-msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
+#~ msgid "Embed Subtitle"
+#~ msgstr "உட்பொதிக்கப்பட்ட வசன வரிகள்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:90
 #, fuzzy
-msgid "Subtitles Converter"
-msgstr "குழாய் மாற்றி"
+#~ msgid "Embed Thumbnail"
+#~ msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:91
 #, fuzzy
-msgid "Thumbnails Converter"
-msgstr "குழாய் மாற்றி"
+#~ msgid "Subtitles Converter"
+#~ msgstr "குழாய் மாற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:92
-msgid "Fixup Stretched"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:93
-msgid "Fixup M4a"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:94
-msgid "Fixup M3u8"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:95
-msgid "Fixup Timestamp"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:96
-msgid "Fixup Duration"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-msgid "Executable"
-msgstr "இயங்கக்கூடிய"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "AtomicParsley"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:663
 #, fuzzy
-msgid "FFmpeg"
-msgstr "Ffmpeg நூல்கள்"
+#~ msgid "Thumbnails Converter"
+#~ msgstr "குழாய் மாற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "FFprobe"
-msgstr ""
+#~ msgid "Executable"
+#~ msgstr "இயங்கக்கூடிய"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-msgid "Argument"
-msgstr "உரையாடல்"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:120
 #, fuzzy
-msgid "An argument with this name already exists."
-msgstr "இந்த பெயருடன் ஒரு உரையாடல் ஏற்கனவே உள்ளது."
+#~ msgid "FFmpeg"
+#~ msgstr "Ffmpeg நூல்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:124
+#~ msgid "Argument"
+#~ msgstr "உரையாடல்"
+
 #, fuzzy
-msgid "An argument is required."
-msgstr "கடவுச்சொல்"
+#~ msgid "An argument with this name already exists."
+#~ msgstr "இந்த பெயருடன் ஒரு உரையாடல் ஏற்கனவே உள்ளது."
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:83
-msgid "What would you like to do today?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
-msgid "What's New?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:257
-msgid "Error"
-msgstr "பிழை"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:112
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:171
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:259
-#, c++-format
-msgid "System keyring error: {}"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:173
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:189
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:261
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:412
-msgid "OK"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:149
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:223
 #, fuzzy
-msgid "(None)"
-msgstr "எதுவுமில்லை"
+#~ msgid "An argument is required."
+#~ msgstr "கடவுச்சொல்"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:244
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
+#~ msgid "Error"
+#~ msgstr "பிழை"
+
 #, fuzzy
-msgid "Remove Credential"
-msgstr "நற்சான்றிதழ்கள் இல்லை"
+#~ msgid "(None)"
+#~ msgstr "எதுவுமில்லை"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:246
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:376
+#, fuzzy
+#~ msgid "Remove Credential"
+#~ msgstr "நற்சான்றிதழ்கள் இல்லை"
+
 #, fuzzy, c++-format
-msgid "Are you sure you want to remove \"{}\"?"
-msgstr "இந்த வாதத்தை நீக்க விரும்புகிறீர்களா?"
+#~ msgid "Are you sure you want to remove \"{}\"?"
+#~ msgstr "இந்த வாதத்தை நீக்க விரும்புகிறீர்களா?"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:248
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:378
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:671
-msgid "Remove"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:289
 #, fuzzy, c++-format
-msgid "{} credential"
-msgid_plural "{} credentials"
-msgstr[0] "நற்சான்றிதழ்"
-msgstr[1] "நற்சான்றிதழ்"
+#~ msgid "{} credential"
+#~ msgid_plural "{} credentials"
+#~ msgstr[0] "நற்சான்றிதழ்"
+#~ msgstr[1] "நற்சான்றிதழ்"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:293
 #, fuzzy, c++-format
-msgid "{} of {} credential"
-msgid_plural "{} of {} credentials"
-msgstr[0] "நற்சான்றிதழ்கள்"
-msgstr[1] "நற்சான்றிதழ்கள்"
+#~ msgid "{} of {} credential"
+#~ msgid_plural "{} of {} credentials"
+#~ msgstr[0] "நற்சான்றிதழ்கள்"
+#~ msgstr[1] "நற்சான்றிதழ்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:305
-msgid "No Credentials Found"
-msgstr "நற்சான்றிதழ்கள் எதுவும் கிடைக்கவில்லை"
+#~ msgid "No Credentials Found"
+#~ msgstr "நற்சான்றிதழ்கள் எதுவும் கிடைக்கவில்லை"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:306
 #, fuzzy
-msgid "No Credential Selected"
-msgstr "நற்சான்றிதழ்கள்"
+#~ msgid "No Credential Selected"
+#~ msgstr "நற்சான்றிதழ்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:307
-msgid "Select a credential to view its details."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:310
-msgid "Created On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:311
-msgid "Last Modified On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:313
 #, fuzzy
-msgid "No Credentials"
-msgstr "நற்சான்றிதழ்கள்"
+#~ msgid "No Credentials"
+#~ msgstr "நற்சான்றிதழ்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:315
-#, fuzzy
-msgid ""
-"Add, delete, and modify credentials for validating websites. These will show "
-"in the add download dialog for selection."
-msgstr "வலைத்தளங்களை சரிபார்க்க நற்சான்றிதழ்களைச் சேர்க்கவும், நீக்கவும், மாற்றவும்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "பரபோலிக் பற்றி"
+#~ msgid ""
+#~ "Add, delete, and modify credentials for validating websites. These will "
+#~ "show in the add download dialog for selection."
+#~ msgstr "வலைத்தளங்களை சரிபார்க்க நற்சான்றிதழ்களைச் சேர்க்கவும், நீக்கவும், மாற்றவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
-msgid "Issues"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:284
 #, fuzzy
-msgid "Discussions"
-msgstr "விவாதங்கள்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
-msgid "Expand Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
-msgid "Collapse Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
-msgid "Home"
-msgstr "வீடு"
+#~ msgctxt "AppName"
+#~ msgid "About Parabolic"
+#~ msgstr "பரபோலிக் பற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Keyring"
-msgstr "சாவி வளையம்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
-#, fuzzy
-msgid "Downloads"
-msgstr "பதிவிறக்கங்கள்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:540
 #, fuzzy
-msgid "History"
-msgstr "வரலாறு"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
-msgid "Toggle Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
-msgid "Add Download"
-msgstr "பதிவிறக்கத்தைச் சேர்க்கவும்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
-#, c++-format
-msgid "{} ({})"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
-msgid "Add Credential"
-msgstr "நற்சான்றிதழ் சேர்க்கவும்"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:669
-msgid "Add"
-msgstr "சேர்"
+#~ msgid "Discussions"
+#~ msgstr "விவாதங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
-msgid "Edit Credential"
-msgstr "நற்சான்றிதழைத் திருத்தவும்"
+#~ msgid "Home"
+#~ msgstr "வீடு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:670
-msgid "Edit"
-msgstr "தொகு"
+#~ msgid "Keyring"
+#~ msgstr "சாவி வளையம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-msgid "Delete"
-msgstr "நீக்கு"
+#, fuzzy
+#~ msgid "Downloads"
+#~ msgstr "பதிவிறக்கங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-msgid "Minimize"
-msgstr ""
+#, fuzzy
+#~ msgid "History"
+#~ msgstr "வரலாறு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
-msgid "Quit"
-msgstr "கைவிடு"
+#~ msgid "Add Download"
+#~ msgstr "பதிவிறக்கத்தைச் சேர்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
-msgid "Zoom"
-msgstr ""
+#~ msgid "Add Credential"
+#~ msgstr "நற்சான்றிதழ் சேர்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
-msgid "Copy"
-msgstr "நகலெடு"
+#~ msgid "Add"
+#~ msgstr "சேர்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Cut"
-msgstr ""
+#~ msgid "Edit Credential"
+#~ msgstr "நற்சான்றிதழைத் திருத்தவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Paste"
-msgstr ""
+#~ msgid "Edit"
+#~ msgstr "தொகு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-msgid "Redo"
-msgstr ""
+#~ msgid "Delete"
+#~ msgstr "நீக்கு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Select All"
-msgstr "அனைத்தையும் தெரிவுசெய்"
+#~ msgid "Quit"
+#~ msgstr "கைவிடு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Undo"
-msgstr ""
+#~ msgid "Copy"
+#~ msgstr "நகலெடு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-msgid "File"
-msgstr "கோப்பு"
+#~ msgid "Select All"
+#~ msgstr "அனைத்தையும் தெரிவுசெய்"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Help"
-msgstr "உதவி"
+#~ msgid "File"
+#~ msgstr "கோப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "View"
-msgstr "பார்வை"
+#~ msgid "Help"
+#~ msgstr "உதவி"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-msgid "Window"
-msgstr ""
+#~ msgid "View"
+#~ msgstr "பார்வை"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:494
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:495
 #, fuzzy
-msgid "Settings"
-msgstr "அமைப்புகள்"
+#~ msgid "Settings"
+#~ msgstr "அமைப்புகள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
 #, fuzzy
-msgid "Cookies File"
-msgstr "குக்கீகள் கோப்பு"
+#~ msgid "Cookies File"
+#~ msgstr "குக்கீகள் கோப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
 #, fuzzy
-msgid "Text Files (*.txt)"
-msgstr "Txt கோப்புகள் (*.txt)"
+#~ msgid "Text Files (*.txt)"
+#~ msgstr "Txt கோப்புகள் (*.txt)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:374
 #, fuzzy
-msgid "Remove Argument"
-msgstr "புதிய உரையாடல்"
+#~ msgid "Remove Argument"
+#~ msgstr "புதிய உரையாடல்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:496
-msgid "Close"
-msgstr "மூடு"
+#~ msgid "Close"
+#~ msgstr "மூடு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:497
 #, fuzzy
-msgctxt "Settings"
-msgid "General"
-msgstr "பொது"
+#~ msgctxt "Settings"
+#~ msgid "General"
+#~ msgstr "பொது"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:498
 #, fuzzy
-msgctxt "Settings"
-msgid "Discovery"
-msgstr "மறுப்பு"
+#~ msgctxt "Settings"
+#~ msgid "Discovery"
+#~ msgstr "மறுப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:499
 #, fuzzy
-msgctxt "Settings"
-msgid "Downloads"
-msgstr "பதிவிறக்கங்கள்"
+#~ msgctxt "Settings"
+#~ msgid "Downloads"
+#~ msgstr "பதிவிறக்கங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:500
-msgctxt "Settings"
-msgid "Extractor"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:501
 #, fuzzy
-msgctxt "Settings"
-msgid "Postprocessing"
-msgstr "போச்ட்ரோசெசிங்"
+#~ msgctxt "Settings"
+#~ msgid "Postprocessing"
+#~ msgstr "போச்ட்ரோசெசிங்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:502
-msgid "User Interface"
-msgstr "பயனர் இடைமுகம்"
+#~ msgid "User Interface"
+#~ msgstr "பயனர் இடைமுகம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-msgid "Theme"
-msgstr "கருப்பொருள்"
+#~ msgid "Theme"
+#~ msgstr "கருப்பொருள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "Light"
-msgstr "ஒளி"
+#~ msgctxt "Theme"
+#~ msgid "Light"
+#~ msgstr "ஒளி"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "Dark"
-msgstr "இருள்"
+#~ msgctxt "Theme"
+#~ msgid "Dark"
+#~ msgstr "இருள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "System"
-msgstr "அமைப்பு"
+#~ msgctxt "Theme"
+#~ msgid "System"
+#~ msgstr "அமைப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
 #, fuzzy
-msgid "Translation Language"
-msgstr "ஒலி மொழி"
+#~ msgid "Translation Language"
+#~ msgstr "ஒலி மொழி"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:509
 #, fuzzy
-msgctxt "Language"
-msgid "System"
-msgstr "மண்டலம்"
+#~ msgctxt "Language"
+#~ msgid "System"
+#~ msgstr "மண்டலம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:536
 #, fuzzy
-msgid "Updates"
-msgstr "புதுப்பிப்பு"
+#~ msgid "Updates"
+#~ msgstr "புதுப்பிப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:537
-msgid "Automatically Check for Updates"
-msgstr "புதுப்பிப்புகளை தானாக சரிபார்க்கவும்"
+#~ msgid "Automatically Check for Updates"
+#~ msgstr "புதுப்பிப்புகளை தானாக சரிபார்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:538
 #, fuzzy
-msgid "Allow Preview Updates"
-msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
+#~ msgid "Allow Preview Updates"
+#~ msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:539
-msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
 #, fuzzy
-msgid "Keep Download History For"
-msgstr "வரலாற்று நீளத்தைப் பதிவிறக்கவும்"
+#~ msgid "Keep Download History For"
+#~ msgstr "வரலாற்று நீளத்தைப் பதிவிறக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:544
-msgid "Never"
-msgstr "ஒருபோதும்"
+#~ msgid "Never"
+#~ msgstr "ஒருபோதும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:545
 #, fuzzy
-msgid "1 Day"
-msgstr "ஒரு நாள்"
+#~ msgid "1 Day"
+#~ msgstr "ஒரு நாள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:546
 #, fuzzy
-msgid "1 Week"
-msgstr "ஒரு வாரம்"
+#~ msgid "1 Week"
+#~ msgstr "ஒரு வாரம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:547
 #, fuzzy
-msgid "1 Month"
-msgstr "ஒரு மாதம்"
+#~ msgid "1 Month"
+#~ msgstr "ஒரு மாதம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:548
 #, fuzzy
-msgid "3 Months"
-msgstr "ஒரு மாதம்"
+#~ msgid "3 Months"
+#~ msgstr "ஒரு மாதம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:549
 #, fuzzy
-msgid "6 Months"
-msgstr "ஒரு மாதம்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:550
-msgid "1 Year"
-msgstr ""
+#~ msgid "6 Months"
+#~ msgstr "ஒரு மாதம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:551
-msgid "Forever"
-msgstr "என்றென்றும்"
+#~ msgid "Forever"
+#~ msgstr "என்றென்றும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:553
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:597
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:614
 #, fuzzy
-msgid "Process"
-msgstr "செயலாக்கம்"
+#~ msgid "Process"
+#~ msgstr "செயலாக்கம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:554
 #, fuzzy
-msgid "Include Media Id in Title"
-msgstr "தலைப்பில் மீடியா ஐடியைச் சேர்க்கவும்"
+#~ msgid "Include Media Id in Title"
+#~ msgstr "தலைப்பில் மீடியா ஐடியைச் சேர்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:555
 #, fuzzy
-msgid "Add the media entry's yt-dlp id to its default title."
-msgstr "பரபோலிக் அதன் இயல்புநிலை தலைப்பில் ஊடகத்தின் ஐடியை உள்ளடக்கும்."
+#~ msgid "Add the media entry's yt-dlp id to its default title."
+#~ msgstr "பரபோலிக் அதன் இயல்புநிலை தலைப்பில் ஊடகத்தின் ஐடியை உள்ளடக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:556
-msgid "Limit Filename Characters"
-msgstr "கோப்பு பெயர் எழுத்துக்களைக் கட்டுப்படுத்துங்கள்"
+#~ msgid "Limit Filename Characters"
+#~ msgstr "கோப்பு பெயர் எழுத்துக்களைக் கட்டுப்படுத்துங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:557
 #, fuzzy
-msgid "Restrict filename characters to those supported only by Windows."
-msgstr ""
-"பரபோலிக் கோப்பு பெயர்களில் உள்ள எழுத்துக்களை விண்டோசால் மட்டுமே ஆதரிக்கப்படுபவர்களுக்கு "
-"கட்டுப்படுத்தும்."
+#~ msgid "Restrict filename characters to those supported only by Windows."
+#~ msgstr ""
+#~ "பரபோலிக் கோப்பு பெயர்களில் உள்ள எழுத்துக்களை விண்டோசால் மட்டுமே ஆதரிக்கப்படுபவர்களுக்கு "
+#~ "கட்டுப்படுத்தும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:558
-msgid "Show Super Resolution Formats"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:560
-msgid ""
-"Super resolutions are resolutions that have been enhanced with artificial "
-"intelligence."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:561
 #, fuzzy
-msgid "Show Auto-Generated Subtitles"
-msgstr "தானாக உருவாக்கிய வசன வரிகள் சேர்க்கவும்"
+#~ msgid "Show Auto-Generated Subtitles"
+#~ msgstr "தானாக உருவாக்கிய வசன வரிகள் சேர்க்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:562
-msgid "Preferences"
-msgstr "விருப்பங்கள்"
+#~ msgid "Preferences"
+#~ msgstr "விருப்பங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:564
 #, fuzzy
-msgid "Prefer these codecs and options when showing formats for download."
-msgstr ""
-"பதிவிறக்கம் செய்ய ஊடக வடிவங்களை பாகுபடுத்தும்போது ஆடியோ கோடெக் பரவளைய விரும்ப வேண்டும்."
+#~ msgid "Prefer these codecs and options when showing formats for download."
+#~ msgstr ""
+#~ "பதிவிறக்கம் செய்ய ஊடக வடிவங்களை பாகுபடுத்தும்போது ஆடியோ கோடெக் பரவளைய விரும்ப "
+#~ "வேண்டும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
 #, fuzzy
-msgid "Audio Codec"
-msgstr "விருப்பமான ஆடியோ கோடெக்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:567
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:577
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "Any"
-msgstr "ஏதேனும்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:568
-msgid "FLAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:569
-msgid "WAV"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:570
-msgid "Opus"
-msgstr ""
+#~ msgid "Audio Codec"
+#~ msgstr "விருப்பமான ஆடியோ கோடெக்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:571
-msgid "AAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:572
-msgid "MP4A"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:573
-msgid "MP3"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
 #, fuzzy
-msgid "Video Codec"
-msgstr "குழாய் மாற்றி"
+#~ msgid "Video Codec"
+#~ msgstr "குழாய் மாற்றி"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:578
 #, fuzzy
-msgid "H.265"
-msgstr "H.264 (பக்கவாதம்)"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:579
-msgid "VP9"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:580
-msgid "AV1"
-msgstr ""
+#~ msgid "H.265"
+#~ msgstr "H.264 (பக்கவாதம்)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:581
 #, fuzzy
-msgid "H.264"
-msgstr "H.264 (பக்கவாதம்)"
+#~ msgid "H.264"
+#~ msgstr "H.264 (பக்கவாதம்)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
 #, fuzzy
-msgid "Subtitle Format"
-msgstr "விருப்பமான வசன வடிவமைப்பு"
+#~ msgid "Subtitle Format"
+#~ msgstr "விருப்பமான வசன வடிவமைப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "VTT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "SRT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "ASS"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "LRC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
 #, fuzzy
-msgid "Frame Rate"
-msgstr "விருப்பமான வசன வடிவமைப்பு"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "24 FPS"
-msgstr ""
+#~ msgid "Frame Rate"
+#~ msgstr "விருப்பமான வசன வடிவமைப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "30 FPS"
-msgstr ""
+#~ msgid "Advanced"
+#~ msgstr "மேம்பட்ட"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "60 FPS"
-msgstr ""
+#~ msgid "Arguments"
+#~ msgstr "வாதங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:593
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:610
-msgid "Advanced"
-msgstr "மேம்பட்ட"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:666
-msgid "Arguments"
-msgstr "வாதங்கள்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:596
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the discovery phase."
-msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the discovery phase."
+#~ msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
 #, fuzzy
-msgid "Maximum Active Downloads"
-msgstr "இயங்கும் பதிவிறக்கங்களின் அதிகபட்ச எண்ணிக்கை"
+#~ msgid "Maximum Active Downloads"
+#~ msgstr "இயங்கும் பதிவிறக்கங்களின் அதிகபட்ச எண்ணிக்கை"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:599
-msgid "Overwrite Existing Files"
-msgstr "ஏற்கனவே உள்ள கோப்புகளை மேலெழுதவும்"
+#~ msgid "Overwrite Existing Files"
+#~ msgstr "ஏற்கனவே உள்ள கோப்புகளை மேலெழுதவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:600
-msgid "Prevent Sleep During Downloads"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:601
 #, fuzzy
-msgid "aria2"
-msgstr "ARIA2C"
+#~ msgid "aria2"
+#~ msgstr "ARIA2C"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:602
-msgid ""
-"An alternative downloader that may be faster in some regions compared to yt-"
-"dlp's native downloader."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:604
 #, fuzzy
-msgid "Use aria2"
-msgstr "ARIA2C ஐப் பயன்படுத்தவும்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:605
-msgid "Learn More"
-msgstr ""
+#~ msgid "Use aria2"
+#~ msgstr "ARIA2C ஐப் பயன்படுத்தவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
 #, fuzzy
-msgid "Maximum Connections Per Server"
-msgstr "ஒரு சேவையகத்திற்கு அதிகபட்ச இணைப்புகள் (-x)"
+#~ msgid "Maximum Connections Per Server"
+#~ msgstr "ஒரு சேவையகத்திற்கு அதிகபட்ச இணைப்புகள் (-x)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
 #, fuzzy
-msgid "Minimum Split Size (MiB)"
-msgstr "குறைந்தபட்ச பிளவு அளவு (-k)"
+#~ msgid "Minimum Split Size (MiB)"
+#~ msgstr "குறைந்தபட்ச பிளவு அளவு (-k)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:613
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the download phase."
-msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the download phase."
+#~ msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:615
-msgid "Use Part Files"
-msgstr "பகுதி கோப்புகளைப் பயன்படுத்தவும்"
+#~ msgid "Use Part Files"
+#~ msgstr "பகுதி கோப்புகளைப் பயன்படுத்தவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 #, fuzzy
-msgid ""
-"Download media in separate .part files instead of directly into the output "
-"file."
-msgstr "பரபோலிக் வெளியீட்டு கோப்பில் நேரடியாக பதிலாக ஊடகங்களை தனித்தனியாக பதிவிறக்கும்."
+#~ msgid ""
+#~ "Download media in separate .part files instead of directly into the "
+#~ "output file."
+#~ msgstr ""
+#~ "பரபோலிக் வெளியீட்டு கோப்பில் நேரடியாக பதிலாக ஊடகங்களை தனித்தனியாக பதிவிறக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:618
 #, fuzzy
-msgid "Enable SponsorBlock for YouTube"
-msgstr "YouTubeக்கு SponsorBlock ஐப் பயன்படுத்தவும்"
+#~ msgid "Enable SponsorBlock for YouTube"
+#~ msgstr "YouTubeக்கு SponsorBlock ஐப் பயன்படுத்தவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:619
 #, fuzzy
-msgid "Try to remove sponsored segments from videos."
-msgstr ""
-"யூடியூப் வீடியோக்களிலிருந்து ஒப்புரவாளர் செய்யப்பட்ட பிரிவுகளை அகற்ற பரபோலிக் "
-"முயற்சிக்கும்."
+#~ msgid "Try to remove sponsored segments from videos."
+#~ msgstr ""
+#~ "யூடியூப் வீடியோக்களிலிருந்து ஒப்புரவாளர் செய்யப்பட்ட பிரிவுகளை அகற்ற பரபோலிக் "
+#~ "முயற்சிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:620
-msgid "Translate Metadata and Chapters"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:621
-msgid ""
-"Automatically translate embedded metadata and chapters using the app's set "
-"language on supported sites and media."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:623
 #, fuzzy
-msgid "Speed"
-msgstr "வேக வரம்பு"
+#~ msgid "Speed"
+#~ msgstr "வேக வரம்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:624
-msgid "Limit Download Speed"
-msgstr "பதிவிறக்க வேகத்தை கட்டுப்படுத்துங்கள்"
+#~ msgid "Limit Download Speed"
+#~ msgstr "பதிவிறக்க வேகத்தை கட்டுப்படுத்துங்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-msgid "Speed Limit (KiB/s)"
-msgstr "வேக வரம்பு (KIB/s)"
+#~ msgid "Speed Limit (KiB/s)"
+#~ msgstr "வேக வரம்பு (KIB/s)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:626
 #, fuzzy
-msgid "Proxy"
-msgstr "ப்ராக்ஸி URL"
+#~ msgid "Proxy"
+#~ msgstr "ப்ராக்ஸி URL"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:628
 #, fuzzy
-msgid "Cookies"
-msgstr "குக்கீகள் கோப்பு"
+#~ msgid "Cookies"
+#~ msgstr "குக்கீகள் கோப்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
 #, fuzzy
-msgid "Browser"
-msgstr "உலாவியில் இருந்து குக்கீகள்"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:632
-msgid "Brave"
-msgstr "தைரியமான"
+#~ msgid "Browser"
+#~ msgstr "உலாவியில் இருந்து குக்கீகள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "Chrome"
-msgstr "குரோம்"
+#~ msgid "Brave"
+#~ msgstr "தைரியமான"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:634
-msgid "Chromium"
-msgstr "நீலிரும்பு, குருமம்"
+#~ msgid "Chrome"
+#~ msgstr "குரோம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:635
-msgid "Edge"
-msgstr "விளிம்பு"
+#~ msgid "Chromium"
+#~ msgstr "நீலிரும்பு, குருமம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:636
-msgid "Firefox"
-msgstr "பயர்பாக்ச்"
+#~ msgid "Edge"
+#~ msgstr "விளிம்பு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:637
-msgid "Opera"
-msgstr "ஓபரா"
+#~ msgid "Firefox"
+#~ msgstr "பயர்பாக்ச்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:638
-msgid "Vivaldi"
-msgstr "விவால்டி"
+#~ msgid "Opera"
+#~ msgstr "ஓபரா"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:639
-msgid "Whale"
-msgstr "திமிங்கலம்"
+#~ msgid "Vivaldi"
+#~ msgstr "விவால்டி"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:642
-msgid ""
-"Selecting a browser other than \"None\" will use it instead of the cookies "
-"file."
-msgstr ""
+#~ msgid "Whale"
+#~ msgstr "திமிங்கலம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:644
 #, fuzzy
-msgid "Browse"
-msgstr "உலாவியில் இருந்து குக்கீகள்"
+#~ msgid "Browse"
+#~ msgstr "உலாவியில் இருந்து குக்கீகள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:645
 #, fuzzy
-msgid "Clear"
-msgstr "தெளிவாக்கு"
+#~ msgid "Clear"
+#~ msgstr "தெளிவாக்கு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:647
-msgid "Embed Metadata"
-msgstr "மெட்டாடேட்டாவை உட்பொதிக்கவும்"
+#~ msgid "Embed Metadata"
+#~ msgstr "மெட்டாடேட்டாவை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:648
-msgid "Remove Source Data"
-msgstr "மூலத் தரவை அகற்று"
+#~ msgid "Remove Source Data"
+#~ msgstr "மூலத் தரவை அகற்று"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:650
 #, fuzzy
-msgid "Clear metadata fields containing identifying download information."
-msgstr "பதிவிறக்கத் தகவல்களை அடையாளம் காணும் மேனிலை தரவு புலங்களை பரபோலிக் அழிக்கும்."
+#~ msgid "Clear metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "பதிவிறக்கத் தகவல்களை அடையாளம் காணும் மேனிலை தரவு புலங்களை பரபோலிக் அழிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:651
 #, fuzzy
-msgid "Thumbnails"
-msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
+#~ msgid "Thumbnails"
+#~ msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:652
-msgid "Embed Thumbnails"
-msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
+#~ msgid "Embed Thumbnails"
+#~ msgstr "சிறு உருவங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:653
 #, fuzzy
-msgid ""
-"If the file type does not support embedding, the thumbnail will be written "
-"to a separate image file."
-msgstr ""
-"கோப்பு வகை உட்பொதிப்பதை ஆதரிக்கவில்லை என்றால், சிறுபடம் ஒரு தனி படக் கோப்பில் எழுதப்படும்."
+#~ msgid ""
+#~ "If the file type does not support embedding, the thumbnail will be "
+#~ "written to a separate image file."
+#~ msgstr ""
+#~ "கோப்பு வகை உட்பொதிப்பதை ஆதரிக்கவில்லை என்றால், சிறுபடம் ஒரு தனி படக் கோப்பில் "
+#~ "எழுதப்படும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:655
-msgid "Crop Audio Thumbnails"
-msgstr "ஒலி அமைப்பு சிறுபடங்களை செதுக்கு"
+#~ msgid "Crop Audio Thumbnails"
+#~ msgstr "ஒலி அமைப்பு சிறுபடங்களை செதுக்கு"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:656
 #, fuzzy
-msgid "Crop thumbnails of audio files to squares."
-msgstr "பரபோலிக் ஆடியோ கோப்புகளின் சிறு உருவங்களை சதுரங்களுக்கு பயிர் செய்யும்."
+#~ msgid "Crop thumbnails of audio files to squares."
+#~ msgstr "பரபோலிக் ஆடியோ கோப்புகளின் சிறு உருவங்களை சதுரங்களுக்கு பயிர் செய்யும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:657
 #, fuzzy
-msgid "Chapters"
-msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
+#~ msgid "Chapters"
+#~ msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:658
-msgid "Embed Chapters"
-msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
+#~ msgid "Embed Chapters"
+#~ msgstr "அத்தியாயங்களை உட்பொதிக்கவும்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Subtitles"
-msgstr "வசன வரிகள்"
+#~ msgid "Subtitles"
+#~ msgstr "வசன வரிகள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
-msgid "Embed Subtitles"
-msgstr "உட்பொதிக்கப்பட்ட வசன வரிகள்"
+#~ msgid "Embed Subtitles"
+#~ msgstr "உட்பொதிக்கப்பட்ட வசன வரிகள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:662
 #, fuzzy
-msgid ""
-"If disabled or if embedding is not supported, downloaded subtitles will be "
-"saved to separate files."
-msgstr ""
-"முடக்கப்பட்டிருந்தால் அல்லது உட்பொதித்தல் ஆதரிக்கப்படாவிட்டால், பதிவிறக்கம் செய்யப்பட்ட வசனங்கள் "
-"தனித்தனி கோப்புகளுக்கு சேமிக்கப்படும்."
+#~ msgid ""
+#~ "If disabled or if embedding is not supported, downloaded subtitles will "
+#~ "be saved to separate files."
+#~ msgstr ""
+#~ "முடக்கப்பட்டிருந்தால் அல்லது உட்பொதித்தல் ஆதரிக்கப்படாவிட்டால், பதிவிறக்கம் செய்யப்பட்ட "
+#~ "வசனங்கள் தனித்தனி கோப்புகளுக்கு சேமிக்கப்படும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
 #, fuzzy
-msgid "Threads"
-msgstr "Ffmpeg நூல்கள்"
+#~ msgid "Threads"
+#~ msgstr "Ffmpeg நூல்கள்"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:665
 #, fuzzy
-msgid "Limit the number of threads used by ffmpeg."
-msgstr "பரபோலிக் FFMPEG ஆல் பயன்படுத்தப்படும் நூல்களின் எண்ணிக்கையை கட்டுப்படுத்தும்."
+#~ msgid "Limit the number of threads used by ffmpeg."
+#~ msgstr "பரபோலிக் FFMPEG ஆல் பயன்படுத்தப்படும் நூல்களின் எண்ணிக்கையை கட்டுப்படுத்தும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:668
 #, fuzzy
-msgid "Arguments will be shown for selection in the download discovery dialog."
-msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
+#~ msgid ""
+#~ "Arguments will be shown for selection in the download discovery dialog."
+#~ msgstr "பதிவிறக்க உரையாடலில் தேர்வு செய்வதற்கான இந்த வாதங்களை பரபோலிக் காண்பிக்கும்."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
 #, fuzzy
-msgid "Starting application..."
-msgstr "பதிவிறக்கத் தொடங்குகிறது ..."
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:68
-msgid "Legal Copyright Disclaimer"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
-msgid ""
-"Videos on YouTube and other sites may be subject to DMCA protection. The "
-"authors of Parabolic do not endorse, and are not responsible for, the use of "
-"this application in means that will violate these laws."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
-msgid "Don't show this message again"
-msgstr "இந்த செய்தியை மீண்டும் காட்ட வேண்டாம்"
+#~ msgid "Starting application..."
+#~ msgstr "பதிவிறக்கத் தொடங்குகிறது ..."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:74
-msgid "I understand"
-msgstr ""
+#~ msgid "Don't show this message again"
+#~ msgstr "இந்த செய்தியை மீண்டும் காட்ட வேண்டாம்"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:114
 #, fuzzy
-msgid "Checking for updates..."
-msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
+#~ msgid "Checking for updates..."
+#~ msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
 
 #, fuzzy
 #~ msgid "Credentials"

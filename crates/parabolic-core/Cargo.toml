@@ -1,0 +1,33 @@
+[package]
+name = "parabolic-core"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+bytes = { workspace = true }
+dirs = { workspace = true }
+futures = { workspace = true }
+gettext = { workspace = true }
+keyring = { workspace = true }
+process-wrap = { workspace = true }
+reqwest = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_repr = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+sys-locale = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+url = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+process-wrap = { workspace = true, features = ["propagate-thread-death"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }

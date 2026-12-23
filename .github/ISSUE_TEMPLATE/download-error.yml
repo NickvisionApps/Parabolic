@@ -40,24 +40,14 @@ body:
     attributes:
       label: Debugging Information
       description: |
-        On Linux:
-        1. Click the Main Menu
-        2. Click `About Parabolic`
-        3. Click `Troubleshooting`
-        4. Click `Debugging Information`
-        5. Copy and paste the information here
-
-        On Windows:
-        1. Click the Help item in the navigation sidebar
-        2. Click `About Parabolic`
-        3. Click `Debugging`
-        4. Copy and paste the information here
+        1. Open `About Parabolic`
+        2. Click `Debugging Information`
+        3. Copy and paste the information here
       render: shell
       placeholder: |
         [Identification: App ID, OS, Version]
         [Environment: Deployment Mode, Locale, Path]
         [Dependencies: yt-dlp, aria2, ffmpeg, deno]
-        [Toolkits: GTK, Libadwaita]
         [Localization: LANG, LC_ALL, etc...]
     validations:
       required: true

@@ -1,0 +1,87 @@
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    types: [ "review_requested", "ready_for_review" ]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Git ref to check out"
+        type: string
+        required: true
+name: Linux
+permissions:
+  id-token: write
+  contents: read
+env:
+  APP_ID: org.nickvision.tubeconverter
+  ASSET_NAME: NickvisionParabolic
+jobs:
+  gpui-linux:
+    name: "GPUI on Linux"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - arch: x86_64
+            asset: x64
+            runner: ubuntu-latest
+            ffmpeg: linux64
+            ytdlp: ""
+          - arch: aarch64
+            asset: arm64
+            runner: ubuntu-24.04-arm
+            ffmpeg: linuxarm64
+            ytdlp: _aarch64
+    runs-on: ${{ matrix.variant.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - name: "Setup environment"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential gettext libfontconfig-dev libwayland-dev libx11-xcb-dev libxcb-randr0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
+      - name: "Build"
+        run: cargo build --release --locked -p parabolic-gpui
+      - name: "AppDir"
+        run: |
+          APP_DIR="${{ env.APP_ID }}.AppDir"
+          mkdir -p "$APP_DIR/usr/bin" "$APP_DIR/usr/share/${{ env.APP_ID }}" "$APP_DIR/usr/share/applications" "$APP_DIR/usr/share/icons/hicolor/scalable/apps"
+          cp target/release/parabolic "$APP_DIR/usr/bin/"
+          cp -R target/release/locale "$APP_DIR/usr/share/locale"
+          cp -R target/release/plugins "$APP_DIR/usr/share/${{ env.APP_ID }}/plugins"
+          cp "resources/linux/${{ env.APP_ID }}.desktop" "$APP_DIR/usr/share/applications/"
+          cp "resources/linux/${{ env.APP_ID }}.desktop" "$APP_DIR/"
+          cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/usr/share/icons/hicolor/scalable/apps/"
+          cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/"
+          ln -s usr/bin/parabolic "$APP_DIR/AppRun"
+          curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
+          curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-${{ matrix.variant.ffmpeg }}-gpl-8.1.tar.xz" -o ffmpeg.tar.xz
+          tar -xf ffmpeg.tar.xz
+          cp ffmpeg-n8.1.4-43-gfc652537fd-${{ matrix.variant.ffmpeg }}-gpl-8.1/bin/* "$APP_DIR/usr/bin/"
+          curl -L "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.arch }}-unknown-linux-gnu.zip" -o deno.zip
+          unzip -o deno.zip -d "$APP_DIR/usr/bin"
+          curl -L "https://github.com/abcfy2/aria2-static-build/releases/download/1.37.0/aria2-${{ matrix.variant.arch }}-linux-musl_static.zip" -o aria2.zip
+          unzip -o -j aria2.zip -d aria2
+          cp aria2/aria2c "$APP_DIR/usr/bin/aria2c"
+          chmod +x "$APP_DIR"/usr/bin/*
+      - name: "AppImage"
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          ARCH: ${{ matrix.variant.arch }}
+        run: |
+          curl -L "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${{ matrix.variant.arch }}.AppImage" -o appimagetool
+          chmod +x appimagetool
+          ./appimagetool "${{ env.APP_ID }}.AppDir" "${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage
+          name: ${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage

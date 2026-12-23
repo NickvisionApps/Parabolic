@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:51-0500\n"
+"POT-Creation-Date: 2026-12-22 21:09-0500\n"
 "PO-Revision-Date: 2026-05-07 20:41+0000\n"
 "Last-Translator: bovirus <roberto.boriotti@canon.it>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,1273 +19,713 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17.1\n"
 
-#: libparabolic/src/application.cpp:235
-#, fuzzy, c++-format
-msgctxt "Night"
-msgid "Good Morning, {}!"
-msgstr "Buongiorno!"
-
-#: libparabolic/src/application.cpp:239
-#, fuzzy, c++-format
-msgctxt "Morning"
-msgid "Good Morning, {}!"
-msgstr "Buongiorno!"
-
-#: libparabolic/src/application.cpp:243
-#, fuzzy, c++-format
-msgid "Good Afternoon, {}!"
-msgstr "Buon pomeriggio!"
-
-#: libparabolic/src/application.cpp:245
-#, fuzzy, c++-format
-msgid "Good Evening, {}!"
-msgstr "Buonasera!"
-
-#: libparabolic/src/application.cpp:268
-msgid ""
-"Paste a playlist URL when adding a download to configure every item in it at "
-"once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:269
-msgid ""
-"Use a batch file when adding a download to configure every URL in it at once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:270
-msgid ""
-"Some sites require you to be signed in. Choose a cookies browser or file in "
-"Settings, under Extractor, to use your signed-in session."
-msgstr ""
-
-#: libparabolic/src/application.cpp:272
-msgid ""
-"Choose preferred codecs, subtitle format, and frame rate in Settings, under "
-"Discovery, to prioritize matching formats when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:274
-msgid ""
-"Parabolic can differentiate real and auto-generated subtitles. Choose "
-"whether to show auto-generated subtitles when adding a download in Settings, "
-"under Discovery."
-msgstr ""
-
-#: libparabolic/src/application.cpp:276
-msgid ""
-"Configure SponsorBlock in Settings, under Extractor, to try to remove "
-"sponsored segments from YouTube videos."
-msgstr ""
-
-#: libparabolic/src/application.cpp:279
-msgid ""
-"Limit download speed in Settings, under Extractor, to keep Parabolic from "
-"using all of your bandwidth."
-msgstr ""
-
-#: libparabolic/src/application.cpp:280
-msgid ""
-"If downloads are slow, try using aria2 in Settings, under Downloads. It may "
-"be faster in some regions."
-msgstr ""
-
-#: libparabolic/src/application.cpp:282
-msgid ""
-"Parabolic can prevent your computer from sleeping during downloads. "
-"Configure it in Settings, under Downloads."
-msgstr ""
-
-#: libparabolic/src/application.cpp:284
-msgid ""
-"Embed metadata and thumbnails into your downloads so they display correctly "
-"in media players. Configure both in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:286
-msgid ""
-"Crop thumbnails of audio files to squares in Settings, under Extractor, so "
-"cover art displays correctly in music players."
-msgstr ""
-
-#: libparabolic/src/application.cpp:288
-#, fuzzy
-msgid ""
-"Configure Remove Source Data in Settings, under Extractor, to clear metadata "
-"fields containing identifying download information."
-msgstr "Elimina i campi metadata conteneti informazioni di identificazione"
-
-#: libparabolic/src/application.cpp:290
-#, fuzzy
-msgid ""
-"Parabolic can translate embedded metadata and chapters to the app's language "
-"on supported sites. Configure it in Settings, under Extractor."
-msgstr ""
-"Nei siti e media supportati traduci automaticamente metadati e capitoli "
-"incorporati nella lingua dell'app"
-
-#: libparabolic/src/application.cpp:292
-msgid ""
-"Configure how long, if at all, Parabolic keeps your download history in "
-"Settings, under General."
-msgstr ""
-
-#: libparabolic/src/application.cpp:293
-msgid ""
-"Save custom postprocessing arguments in Settings, under Postprocessing, to "
-"select them when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:295
-msgid ""
-"Save website credentials in the Keyring to download media from sites that "
-"require signing in."
-msgstr ""
-
-#: libparabolic/src/application.cpp:298
-#, c++-format
-msgid "**Tip:** {}"
-msgstr ""
-
-#: libparabolic/src/file.cpp:147 libparabolic/src/file.cpp:230
+#: crates/parabolic-core/src/audio.rs:56
 msgid "Audio Description"
 msgstr "Descrizione audio"
 
-#: libparabolic/src/file.cpp:176 libparabolic/src/file.cpp:179
-#: libparabolic/src/file.cpp:182
-#, fuzzy, c++-format
-msgid "{} FPS"
-msgstr "{0} FPS"
-
-#: libparabolic/src/file.cpp:272
+#: crates/parabolic-core/src/file.rs:257
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{:.2f} GiB/s"
 
-#: libparabolic/src/file.cpp:276
+#: crates/parabolic-core/src/file.rs:259
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{:.2f} MiB/s"
 
-#: libparabolic/src/file.cpp:280
+#: crates/parabolic-core/src/file.rs:261
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{:.2f} KiB/s"
 
-#: libparabolic/src/file.cpp:284
+#: crates/parabolic-core/src/file.rs:263
 #, c++-format
 msgid "{:.2f} B"
 msgstr "{:.2f} B/s"
 
-#: libparabolic/src/file.cpp:290 libparabolic/src/video.cpp:73
+#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Migliore"
 
-#: libparabolic/src/file.cpp:294 libparabolic/src/video.cpp:77
+#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Peggiore"
 
-#: libparabolic/src/file.cpp:298
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:80
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:631
+#: crates/parabolic-core/src/file.rs:269
 msgid "None"
 msgstr "Nessuno"
 
-#: libparabolic/src/subtitle.cpp:41
-#, fuzzy, c++-format
-msgid "{} (Auto-generated)"
+#: crates/parabolic-core/src/subtitle.rs:52
+#, fuzzy
+msgid "Auto-generated"
 msgstr "{0} (generato automaticamente)"
 
-#: libparabolic/src/video.cpp:79
+#: crates/parabolic-core/src/video.rs:61
+msgid "Any"
+msgstr "Qualsiasi"
+
+#: crates/parabolic-core/src/video.rs:62 crates/parabolic-core/src/video.rs:63
+#: crates/parabolic-core/src/video.rs:64
+#, fuzzy, c++-format
+msgid "{} FPS"
+msgstr "{0} FPS"
+
+#: crates/parabolic-core/src/video.rs:101
 #, c++-format
 msgctxt "Resolution"
 msgid "{}x{}"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
-#, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "Informazioni su Parabolic"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
-#, fuzzy
-msgid "Hide Password"
-msgstr "Imposta password"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
-#, fuzzy
-msgid "Show Password"
-msgstr "Nuova password"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:104
-msgid "Credential"
-msgstr "Credenziale"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:105
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:75
-msgid "Save"
-msgstr "Salva"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:106
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:76
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:249
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:379
-msgid "Cancel"
-msgstr "Annulla"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Name"
-msgstr "Nome"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
-#, c++-format
-msgid "{}:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-msgid "URL"
-msgstr "URL"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:109
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:111
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:117
-#, fuzzy
-msgid "Optional"
-msgstr "Opzioni"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Username"
-msgstr "Nome utente"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-msgid "Password"
-msgstr "Password"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-msgid "Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:114
-msgid "Choose Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:115
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:304
-msgid "Search..."
-msgstr "Cerca..."
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-msgid "Note"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:132
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:116
-msgid "A name is required."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:136
-#, fuzzy
-msgid "A credential with this name already exists."
-msgstr "Esiste già un credenziale con questo nome"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:140
-#, fuzzy
-msgid "The URL is not valid."
-msgstr "L’URL non è valida."
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:144
-#, fuzzy
-msgid "A password is required."
-msgstr "Password"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
-#, fuzzy
-msgid "Postprocessing Argument"
-msgstr "Argomenti post elaborazione"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-msgid "Post Processor"
-msgstr "Post elaborazione"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:81
-msgid "Merger"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:82
-#, fuzzy
-msgid "Modify Chapters"
-msgstr "Incorpora capitoli"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:83
-#, fuzzy
-msgid "Split Chapters"
-msgstr "Dividi il video per capitoli"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:84
-msgid "Extract Audio"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:85
-#, fuzzy
-msgid "Video Remuxer"
-msgstr "Video (generico)"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:86
-#, fuzzy
-msgid "Video Converter"
-msgstr "Tube Converter"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:87
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:646
-#, fuzzy
-msgid "Metadata"
-msgstr "Incorpora metadati"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:88
-msgid "Embed Subtitle"
-msgstr "Includi sottotitoli"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:89
-#, fuzzy
-msgid "Embed Thumbnail"
-msgstr "Incorpora miniature"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:90
-#, fuzzy
-msgid "Subtitles Converter"
-msgstr "Tube Converter"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:91
-#, fuzzy
-msgid "Thumbnails Converter"
-msgstr "Tube Converter"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:92
-msgid "Fixup Stretched"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:93
-msgid "Fixup M4a"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:94
-msgid "Fixup M3u8"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:95
-msgid "Fixup Timestamp"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:96
-msgid "Fixup Duration"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-msgid "Executable"
-msgstr "Eseguibile"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "AtomicParsley"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:663
-#, fuzzy
-msgid "FFmpeg"
-msgstr "Thread FFmpeg"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "FFprobe"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-msgid "Argument"
-msgstr "Argomento"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:120
-#, fuzzy
-msgid "An argument with this name already exists."
-msgstr "Esiste già un argomento con questo nome"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:124
-#, fuzzy
-msgid "An argument is required."
-msgstr "Password"
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:83
-msgid "What would you like to do today?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
-msgid "What's New?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:257
-msgid "Error"
-msgstr "Errore"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:112
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:171
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:259
 #, fuzzy, c++-format
-msgid "System keyring error: {}"
-msgstr "Sleep per {0}"
+#~ msgctxt "Night"
+#~ msgid "Good Morning, {}!"
+#~ msgstr "Buongiorno!"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:173
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:189
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:261
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:412
-msgid "OK"
-msgstr "OK"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:149
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:223
-#, fuzzy
-msgid "(None)"
-msgstr "Nessuno"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:244
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
-#, fuzzy
-msgid "Remove Credential"
-msgstr "Nessuna credenziale"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:246
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:376
 #, fuzzy, c++-format
-msgid "Are you sure you want to remove \"{}\"?"
-msgstr "Vuoi eliminare questo argomento?"
+#~ msgctxt "Morning"
+#~ msgid "Good Morning, {}!"
+#~ msgstr "Buongiorno!"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:248
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:378
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:671
-msgid "Remove"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:289
 #, fuzzy, c++-format
-msgid "{} credential"
-msgid_plural "{} credentials"
-msgstr[0] "Credenziale"
-msgstr[1] "Credenziale"
+#~ msgid "Good Afternoon, {}!"
+#~ msgstr "Buon pomeriggio!"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:293
 #, fuzzy, c++-format
-msgid "{} of {} credential"
-msgid_plural "{} of {} credentials"
-msgstr[0] "Credenziali"
-msgstr[1] "Credenziali"
+#~ msgid "Good Evening, {}!"
+#~ msgstr "Buonasera!"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:305
-msgid "No Credentials Found"
-msgstr "Nessuna credenziale trovata"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:306
 #, fuzzy
-msgid "No Credential Selected"
-msgstr "Credenziali"
+#~ msgid ""
+#~ "Configure Remove Source Data in Settings, under Extractor, to clear "
+#~ "metadata fields containing identifying download information."
+#~ msgstr "Elimina i campi metadata conteneti informazioni di identificazione"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:307
-msgid "Select a credential to view its details."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:310
-msgid "Created On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:311
-msgid "Last Modified On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:313
 #, fuzzy
-msgid "No Credentials"
-msgstr "Credenziali"
+#~ msgid ""
+#~ "Parabolic can translate embedded metadata and chapters to the app's "
+#~ "language on supported sites. Configure it in Settings, under Extractor."
+#~ msgstr ""
+#~ "Nei siti e media supportati traduci automaticamente metadati e capitoli "
+#~ "incorporati nella lingua dell'app"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:315
-msgid ""
-"Add, delete, and modify credentials for validating websites. These will show "
-"in the add download dialog for selection."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Informazioni su Parabolic"
+#~ msgctxt "AppName"
+#~ msgid "Parabolic"
+#~ msgstr "Informazioni su Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
-msgid "Issues"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:284
 #, fuzzy
-msgid "Discussions"
-msgstr "Discussioni"
+#~ msgid "Hide Password"
+#~ msgstr "Imposta password"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
-msgid "Expand Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
-msgid "Collapse Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
-msgid "Home"
-msgstr "Home"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Keyring"
-msgstr "Portachiavi"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
-msgid "Downloads"
-msgstr "Download"
+#~ msgid "Show Password"
+#~ msgstr "Nuova password"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:540
+#~ msgid "Credential"
+#~ msgstr "Credenziale"
+
+#~ msgid "Save"
+#~ msgstr "Salva"
+
+#~ msgid "Cancel"
+#~ msgstr "Annulla"
+
+#~ msgid "Name"
+#~ msgstr "Nome"
+
+#~ msgid "URL"
+#~ msgstr "URL"
+
 #, fuzzy
-msgid "History"
-msgstr "Cronologia"
+#~ msgid "Optional"
+#~ msgstr "Opzioni"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
-msgid "Toggle Sidebar"
-msgstr ""
+#~ msgid "Username"
+#~ msgstr "Nome utente"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
-msgid "Add Download"
-msgstr "Aggiungi download"
+#~ msgid "Password"
+#~ msgstr "Password"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
-#, c++-format
-msgid "{} ({})"
-msgstr ""
+#~ msgid "Search..."
+#~ msgstr "Cerca..."
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
-msgid "Add Credential"
-msgstr "Aggiungi credenziale"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:669
-msgid "Add"
-msgstr "Aggiungi"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
-msgid "Edit Credential"
-msgstr "Modifica credenziale"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:670
-msgid "Edit"
-msgstr "Modifica"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-msgid "Delete"
-msgstr "Elimina"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-msgid "Minimize"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
-msgid "Quit"
-msgstr "Esci"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
-msgid "Copy"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Cut"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Select All"
-msgstr "Seleziona tutto"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-msgid "File"
-msgstr "File"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Help"
-msgstr "Aiuto"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "View"
-msgstr "Visualizza"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-msgid "Window"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:494
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:495
 #, fuzzy
-msgid "Settings"
-msgstr "Impostazioni"
+#~ msgid "A credential with this name already exists."
+#~ msgstr "Esiste già un credenziale con questo nome"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
-msgid "Cookies File"
-msgstr "File cookie"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
 #, fuzzy
-msgid "Text Files (*.txt)"
-msgstr "File txt (*.txt)"
+#~ msgid "The URL is not valid."
+#~ msgstr "L’URL non è valida."
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:374
 #, fuzzy
-msgid "Remove Argument"
-msgstr "Nuovo argomento"
+#~ msgid "A password is required."
+#~ msgstr "Password"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:496
-msgid "Close"
-msgstr "Chiudi"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:497
 #, fuzzy
-msgctxt "Settings"
-msgid "General"
-msgstr "Generale"
+#~ msgid "Postprocessing Argument"
+#~ msgstr "Argomenti post elaborazione"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:498
+#~ msgid "Post Processor"
+#~ msgstr "Post elaborazione"
+
 #, fuzzy
-msgctxt "Settings"
-msgid "Discovery"
-msgstr "Scopri"
+#~ msgid "Modify Chapters"
+#~ msgstr "Incorpora capitoli"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:499
 #, fuzzy
-msgctxt "Settings"
-msgid "Downloads"
-msgstr "Download"
+#~ msgid "Split Chapters"
+#~ msgstr "Dividi il video per capitoli"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:500
-msgctxt "Settings"
-msgid "Extractor"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:501
 #, fuzzy
-msgctxt "Settings"
-msgid "Postprocessing"
-msgstr "Post elaborazione"
+#~ msgid "Video Remuxer"
+#~ msgstr "Video (generico)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:502
-msgid "User Interface"
-msgstr "Interfaccia utente"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-msgid "Theme"
-msgstr "Tema"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "Light"
-msgstr "Chiaro"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "Dark"
-msgstr "Scuro"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "System"
-msgstr "Sistema"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-msgid "Translation Language"
-msgstr "Lingua traduzione"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:509
 #, fuzzy
-msgctxt "Language"
-msgid "System"
-msgstr "Sistema"
+#~ msgid "Video Converter"
+#~ msgstr "Tube Converter"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:536
-msgid "Updates"
-msgstr "Aggiornamenti"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:537
-msgid "Automatically Check for Updates"
-msgstr "Controlla automaticamente gli aggiornamenti"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:538
 #, fuzzy
-msgid "Allow Preview Updates"
-msgstr "Ricevi Aggiornamenti in Anteprima"
+#~ msgid "Metadata"
+#~ msgstr "Incorpora metadati"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:539
+#~ msgid "Embed Subtitle"
+#~ msgstr "Includi sottotitoli"
+
 #, fuzzy
-msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
-msgstr "Aggioorna le dipendenze, come yt-dlp, alle versioni beta"
+#~ msgid "Embed Thumbnail"
+#~ msgstr "Incorpora miniature"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
 #, fuzzy
-msgid "Keep Download History For"
-msgstr "Durata della cronologia degli scaricamenti"
+#~ msgid "Subtitles Converter"
+#~ msgstr "Tube Converter"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:544
-msgid "Never"
-msgstr "Mai"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:545
-msgid "1 Day"
-msgstr "1 giorno"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:546
-msgid "1 Week"
-msgstr "1 settimana"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:547
-msgid "1 Month"
-msgstr "1 mese"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:548
-msgid "3 Months"
-msgstr "3 mesi"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:549
-msgid "6 Months"
-msgstr "6 mesi"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:550
-msgid "1 Year"
-msgstr "1 anno"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:551
-msgid "Forever"
-msgstr "Per sempre"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:553
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:597
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:614
 #, fuzzy
-msgid "Process"
-msgstr "In elaborazione"
+#~ msgid "Thumbnails Converter"
+#~ msgstr "Tube Converter"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:554
-msgid "Include Media Id in Title"
-msgstr "Includi ID media nel titolo"
+#~ msgid "Executable"
+#~ msgstr "Eseguibile"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:555
 #, fuzzy
-msgid "Add the media entry's yt-dlp id to its default title."
-msgstr "Aggiungi l'ID media al titolo predefinito"
+#~ msgid "FFmpeg"
+#~ msgstr "Thread FFmpeg"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:556
-msgid "Limit Filename Characters"
-msgstr "Limita caratteri nel nome file"
+#~ msgid "Argument"
+#~ msgstr "Argomento"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:557
 #, fuzzy
-msgid "Restrict filename characters to those supported only by Windows."
-msgstr "Limita i caratteri nei nomi file solo a quelli supportati da Windows"
+#~ msgid "An argument with this name already exists."
+#~ msgstr "Esiste già un argomento con questo nome"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:558
 #, fuzzy
-msgid "Show Super Resolution Formats"
-msgstr "Includi formati ad alta risoluzione"
+#~ msgid "An argument is required."
+#~ msgstr "Password"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:560
-msgid ""
-"Super resolutions are resolutions that have been enhanced with artificial "
-"intelligence."
-msgstr ""
+#~ msgid "Error"
+#~ msgstr "Errore"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:561
+#, fuzzy, c++-format
+#~ msgid "System keyring error: {}"
+#~ msgstr "Sleep per {0}"
+
+#~ msgid "OK"
+#~ msgstr "OK"
+
 #, fuzzy
-msgid "Show Auto-Generated Subtitles"
-msgstr "Includi sottotitoli generati automaticamente"
+#~ msgid "(None)"
+#~ msgstr "Nessuno"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:562
-msgid "Preferences"
-msgstr "Preferenze"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:564
 #, fuzzy
-msgid "Prefer these codecs and options when showing formats for download."
-msgstr ""
-"Quando si analizzano i formati audio da visualizzare per il download "
-"preferisci questo codec"
+#~ msgid "Remove Credential"
+#~ msgstr "Nessuna credenziale"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
+#, fuzzy, c++-format
+#~ msgid "Are you sure you want to remove \"{}\"?"
+#~ msgstr "Vuoi eliminare questo argomento?"
+
+#, fuzzy, c++-format
+#~ msgid "{} credential"
+#~ msgid_plural "{} credentials"
+#~ msgstr[0] "Credenziale"
+#~ msgstr[1] "Credenziale"
+
+#, fuzzy, c++-format
+#~ msgid "{} of {} credential"
+#~ msgid_plural "{} of {} credentials"
+#~ msgstr[0] "Credenziali"
+#~ msgstr[1] "Credenziali"
+
+#~ msgid "No Credentials Found"
+#~ msgstr "Nessuna credenziale trovata"
+
 #, fuzzy
-msgid "Audio Codec"
-msgstr "Codec audio preferito"
+#~ msgid "No Credential Selected"
+#~ msgstr "Credenziali"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:567
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:577
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "Any"
-msgstr "Qualsiasi"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:568
-msgid "FLAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:569
-msgid "WAV"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:570
-msgid "Opus"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:571
-msgid "AAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:572
-msgid "MP4A"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:573
-msgid "MP3"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
 #, fuzzy
-msgid "Video Codec"
-msgstr "Tube Converter"
+#~ msgid "No Credentials"
+#~ msgstr "Credenziali"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:578
 #, fuzzy
-msgid "H.265"
-msgstr "H.264 (AVC)"
+#~ msgctxt "AppName"
+#~ msgid "About Parabolic"
+#~ msgstr "Informazioni su Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:579
-msgid "VP9"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:580
-msgid "AV1"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:581
 #, fuzzy
-msgid "H.264"
-msgstr "H.264 (AVC)"
+#~ msgid "Discussions"
+#~ msgstr "Discussioni"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#~ msgid "Keyring"
+#~ msgstr "Portachiavi"
+
 #, fuzzy
-msgid "Subtitle Format"
-msgstr "Formato sottotitoli preferito"
+#~ msgid "Downloads"
+#~ msgstr "Download"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "VTT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "SRT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "ASS"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "LRC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
 #, fuzzy
-msgid "Frame Rate"
-msgstr "Frequenza fotogrammi preferita"
+#~ msgid "History"
+#~ msgstr "Cronologia"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
+#~ msgid "Add Download"
+#~ msgstr "Aggiungi download"
+
+#~ msgid "Add Credential"
+#~ msgstr "Aggiungi credenziale"
+
+#~ msgid "Add"
+#~ msgstr "Aggiungi"
+
+#~ msgid "Edit Credential"
+#~ msgstr "Modifica credenziale"
+
+#~ msgid "Edit"
+#~ msgstr "Modifica"
+
+#~ msgid "Delete"
+#~ msgstr "Elimina"
+
+#~ msgid "Quit"
+#~ msgstr "Esci"
+
+#~ msgid "Select All"
+#~ msgstr "Seleziona tutto"
+
+#~ msgid "File"
+#~ msgstr "File"
+
+#~ msgid "Help"
+#~ msgstr "Aiuto"
+
+#~ msgid "View"
+#~ msgstr "Visualizza"
+
 #, fuzzy
-msgid "24 FPS"
-msgstr "{0} FPS"
+#~ msgid "Settings"
+#~ msgstr "Impostazioni"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
+#~ msgid "Cookies File"
+#~ msgstr "File cookie"
+
 #, fuzzy
-msgid "30 FPS"
-msgstr "{0} FPS"
+#~ msgid "Text Files (*.txt)"
+#~ msgstr "File txt (*.txt)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "60 FPS"
-msgstr "{0} FPS"
+#~ msgid "Remove Argument"
+#~ msgstr "Nuovo argomento"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:593
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:610
-msgid "Advanced"
-msgstr "Opzioni avanzate"
+#~ msgid "Close"
+#~ msgstr "Chiudi"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:666
-msgid "Arguments"
-msgstr "Argomenti"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:596
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the discovery phase."
-msgstr ""
-"Gli argomenti verranno visualizzati per la selezione nella finestra di "
-"dialogo Aggiungi download"
+#~ msgctxt "Settings"
+#~ msgid "General"
+#~ msgstr "Generale"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
 #, fuzzy
-msgid "Maximum Active Downloads"
-msgstr "Numero massimo download attivi"
+#~ msgctxt "Settings"
+#~ msgid "Discovery"
+#~ msgstr "Scopri"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:599
-msgid "Overwrite Existing Files"
-msgstr "Sovrascrivi file esistenti"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:600
-msgid "Prevent Sleep During Downloads"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:601
 #, fuzzy
-msgid "aria2"
-msgstr "aria2c"
+#~ msgctxt "Settings"
+#~ msgid "Downloads"
+#~ msgstr "Download"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:602
 #, fuzzy
-msgid ""
-"An alternative downloader that may be faster in some regions compared to yt-"
-"dlp's native downloader."
-msgstr ""
-"Un downloader alternativo che potrebbe essere più veloce in alcune regioni "
-"rispetto al downloader nativo yt-dlp"
+#~ msgctxt "Settings"
+#~ msgid "Postprocessing"
+#~ msgstr "Post elaborazione"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:604
+#~ msgid "User Interface"
+#~ msgstr "Interfaccia utente"
+
+#~ msgid "Theme"
+#~ msgstr "Tema"
+
+#~ msgctxt "Theme"
+#~ msgid "Light"
+#~ msgstr "Chiaro"
+
+#~ msgctxt "Theme"
+#~ msgid "Dark"
+#~ msgstr "Scuro"
+
+#~ msgctxt "Theme"
+#~ msgid "System"
+#~ msgstr "Sistema"
+
+#~ msgid "Translation Language"
+#~ msgstr "Lingua traduzione"
+
 #, fuzzy
-msgid "Use aria2"
-msgstr "Usa aria2c"
+#~ msgctxt "Language"
+#~ msgid "System"
+#~ msgstr "Sistema"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:605
-msgid "Learn More"
-msgstr ""
+#~ msgid "Updates"
+#~ msgstr "Aggiornamenti"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
+#~ msgid "Automatically Check for Updates"
+#~ msgstr "Controlla automaticamente gli aggiornamenti"
+
 #, fuzzy
-msgid "Maximum Connections Per Server"
-msgstr "Connessioni massime per server"
+#~ msgid "Allow Preview Updates"
+#~ msgstr "Ricevi Aggiornamenti in Anteprima"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-msgid "Minimum Split Size (MiB)"
-msgstr "Dimensione minima segmento (MiB)"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:613
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the download phase."
-msgstr ""
-"Gli argomenti verranno visualizzati per la selezione nella finestra di "
-"dialogo Aggiungi download"
+#~ msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
+#~ msgstr "Aggioorna le dipendenze, come yt-dlp, alle versioni beta"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:615
-msgid "Use Part Files"
-msgstr "Usa file PART"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 #, fuzzy
-msgid ""
-"Download media in separate .part files instead of directly into the output "
-"file."
-msgstr ""
-"Scarica i media in file .PART separati anziché direttamente nel file "
-"destinazione"
+#~ msgid "Keep Download History For"
+#~ msgstr "Durata della cronologia degli scaricamenti"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:618
+#~ msgid "Never"
+#~ msgstr "Mai"
+
+#~ msgid "1 Day"
+#~ msgstr "1 giorno"
+
+#~ msgid "1 Week"
+#~ msgstr "1 settimana"
+
+#~ msgid "1 Month"
+#~ msgstr "1 mese"
+
+#~ msgid "3 Months"
+#~ msgstr "3 mesi"
+
+#~ msgid "6 Months"
+#~ msgstr "6 mesi"
+
+#~ msgid "1 Year"
+#~ msgstr "1 anno"
+
+#~ msgid "Forever"
+#~ msgstr "Per sempre"
+
 #, fuzzy
-msgid "Enable SponsorBlock for YouTube"
-msgstr "Usa SponsorBlock per YouTube"
+#~ msgid "Process"
+#~ msgstr "In elaborazione"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:619
+#~ msgid "Include Media Id in Title"
+#~ msgstr "Includi ID media nel titolo"
+
 #, fuzzy
-msgid "Try to remove sponsored segments from videos."
-msgstr "Prova a rimuovere dai video i segmenti pubblicitari"
+#~ msgid "Add the media entry's yt-dlp id to its default title."
+#~ msgstr "Aggiungi l'ID media al titolo predefinito"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:620
-msgid "Translate Metadata and Chapters"
-msgstr "Traduci metadati e capitoli"
+#~ msgid "Limit Filename Characters"
+#~ msgstr "Limita caratteri nel nome file"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:621
 #, fuzzy
-msgid ""
-"Automatically translate embedded metadata and chapters using the app's set "
-"language on supported sites and media."
-msgstr ""
-"Nei siti e media supportati traduci automaticamente metadati e capitoli "
-"incorporati nella lingua dell'app"
+#~ msgid "Restrict filename characters to those supported only by Windows."
+#~ msgstr ""
+#~ "Limita i caratteri nei nomi file solo a quelli supportati da Windows"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:623
 #, fuzzy
-msgid "Speed"
-msgstr "Limite velocità"
+#~ msgid "Show Super Resolution Formats"
+#~ msgstr "Includi formati ad alta risoluzione"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:624
-msgid "Limit Download Speed"
-msgstr "Limita velocità download"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-msgid "Speed Limit (KiB/s)"
-msgstr "Limite di velocità (KiB/s)"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:626
 #, fuzzy
-msgid "Proxy"
-msgstr "URL proxy"
+#~ msgid "Show Auto-Generated Subtitles"
+#~ msgstr "Includi sottotitoli generati automaticamente"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:628
+#~ msgid "Preferences"
+#~ msgstr "Preferenze"
+
 #, fuzzy
-msgid "Cookies"
-msgstr "File cookie"
+#~ msgid "Prefer these codecs and options when showing formats for download."
+#~ msgstr ""
+#~ "Quando si analizzano i formati audio da visualizzare per il download "
+#~ "preferisci questo codec"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
 #, fuzzy
-msgid "Browser"
-msgstr "Cookie dal browser"
+#~ msgid "Audio Codec"
+#~ msgstr "Codec audio preferito"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:632
-msgid "Brave"
-msgstr "Brave"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "Chrome"
-msgstr "Chrome"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:634
-msgid "Chromium"
-msgstr "Chromium"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:635
-msgid "Edge"
-msgstr "Edge"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:636
-msgid "Firefox"
-msgstr "Firefox"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:637
-msgid "Opera"
-msgstr "Opera"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:638
-msgid "Vivaldi"
-msgstr "Vivaldi"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:639
-msgid "Whale"
-msgstr "Whale"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:642
-msgid ""
-"Selecting a browser other than \"None\" will use it instead of the cookies "
-"file."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:644
 #, fuzzy
-msgid "Browse"
-msgstr "Cookie dal browser"
+#~ msgid "Video Codec"
+#~ msgstr "Tube Converter"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:645
-msgid "Clear"
-msgstr "Cancella"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:647
-msgid "Embed Metadata"
-msgstr "Incorpora metadati"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:648
-msgid "Remove Source Data"
-msgstr "Rimuovi dati sorgente"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:650
 #, fuzzy
-msgid "Clear metadata fields containing identifying download information."
-msgstr "Elimina i campi metadata conteneti informazioni di identificazione"
+#~ msgid "H.265"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:651
 #, fuzzy
-msgid "Thumbnails"
-msgstr "Incorpora miniature"
+#~ msgid "H.264"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:652
-msgid "Embed Thumbnails"
-msgstr "Incorpora miniature"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:653
 #, fuzzy
-msgid ""
-"If the file type does not support embedding, the thumbnail will be written "
-"to a separate image file."
-msgstr ""
-"Se il tipo di file non supporta l'incorporamento, la miniatura verrà salvata "
-"in un file immagine separato"
+#~ msgid "Subtitle Format"
+#~ msgstr "Formato sottotitoli preferito"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:655
-msgid "Crop Audio Thumbnails"
-msgstr "Ritaglia miniature audio"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:656
 #, fuzzy
-msgid "Crop thumbnails of audio files to squares."
-msgstr "Ritaglia miniature dai file audio in dei quadrati"
+#~ msgid "Frame Rate"
+#~ msgstr "Frequenza fotogrammi preferita"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:657
 #, fuzzy
-msgid "Chapters"
-msgstr "Incorpora capitoli"
+#~ msgid "24 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:658
-msgid "Embed Chapters"
-msgstr "Incorpora capitoli"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
-msgid "Subtitles"
-msgstr "Sottotitoli"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
-msgid "Embed Subtitles"
-msgstr "Incorpora sottotitoli"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:662
 #, fuzzy
-msgid ""
-"If disabled or if embedding is not supported, downloaded subtitles will be "
-"saved to separate files."
-msgstr ""
-"Se disabilitati o se l'incorporamento non è supportato, i sottotitoli "
-"scaricati verranno salvati in file separati"
+#~ msgid "30 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
 #, fuzzy
-msgid "Threads"
-msgstr "Thread FFmpeg"
+#~ msgid "60 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:665
+#~ msgid "Advanced"
+#~ msgstr "Opzioni avanzate"
+
+#~ msgid "Arguments"
+#~ msgstr "Argomenti"
+
 #, fuzzy
-msgid "Limit the number of threads used by ffmpeg."
-msgstr "Limita il numero di thread usati da FFmpeg"
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the discovery phase."
+#~ msgstr ""
+#~ "Gli argomenti verranno visualizzati per la selezione nella finestra di "
+#~ "dialogo Aggiungi download"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:668
 #, fuzzy
-msgid "Arguments will be shown for selection in the download discovery dialog."
-msgstr ""
-"Gli argomenti verranno visualizzati per la selezione nella finestra di "
-"dialogo Aggiungi download"
+#~ msgid "Maximum Active Downloads"
+#~ msgstr "Numero massimo download attivi"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
+#~ msgid "Overwrite Existing Files"
+#~ msgstr "Sovrascrivi file esistenti"
+
 #, fuzzy
-msgid "Starting application..."
-msgstr "Avvio download…"
+#~ msgid "aria2"
+#~ msgstr "aria2c"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:68
-msgid "Legal Copyright Disclaimer"
-msgstr "Avvertenza legale sul copyright"
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
-msgid ""
-"Videos on YouTube and other sites may be subject to DMCA protection. The "
-"authors of Parabolic do not endorse, and are not responsible for, the use of "
-"this application in means that will violate these laws."
-msgstr ""
-"I video su YouTube e altri siti possono essere soggetti alla protezione "
-"DMCA. Gli autori di Parabolic non sostengono e non sono responsabili per "
-"l'uso di questa applicazione come mezzo che viola queste leggi."
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
-msgid "Don't show this message again"
-msgstr "Non visualizzare più questo messaggio"
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:74
-msgid "I understand"
-msgstr "Accetto"
-
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:114
 #, fuzzy
-msgid "Checking for updates..."
-msgstr "Verifica aggiornamenti"
+#~ msgid ""
+#~ "An alternative downloader that may be faster in some regions compared to "
+#~ "yt-dlp's native downloader."
+#~ msgstr ""
+#~ "Un downloader alternativo che potrebbe essere più veloce in alcune "
+#~ "regioni rispetto al downloader nativo yt-dlp"
+
+#, fuzzy
+#~ msgid "Use aria2"
+#~ msgstr "Usa aria2c"
+
+#, fuzzy
+#~ msgid "Maximum Connections Per Server"
+#~ msgstr "Connessioni massime per server"
+
+#~ msgid "Minimum Split Size (MiB)"
+#~ msgstr "Dimensione minima segmento (MiB)"
+
+#, fuzzy
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the download phase."
+#~ msgstr ""
+#~ "Gli argomenti verranno visualizzati per la selezione nella finestra di "
+#~ "dialogo Aggiungi download"
+
+#~ msgid "Use Part Files"
+#~ msgstr "Usa file PART"
+
+#, fuzzy
+#~ msgid ""
+#~ "Download media in separate .part files instead of directly into the "
+#~ "output file."
+#~ msgstr ""
+#~ "Scarica i media in file .PART separati anziché direttamente nel file "
+#~ "destinazione"
+
+#, fuzzy
+#~ msgid "Enable SponsorBlock for YouTube"
+#~ msgstr "Usa SponsorBlock per YouTube"
+
+#, fuzzy
+#~ msgid "Try to remove sponsored segments from videos."
+#~ msgstr "Prova a rimuovere dai video i segmenti pubblicitari"
+
+#~ msgid "Translate Metadata and Chapters"
+#~ msgstr "Traduci metadati e capitoli"
+
+#, fuzzy
+#~ msgid ""
+#~ "Automatically translate embedded metadata and chapters using the app's "
+#~ "set language on supported sites and media."
+#~ msgstr ""
+#~ "Nei siti e media supportati traduci automaticamente metadati e capitoli "
+#~ "incorporati nella lingua dell'app"
+
+#, fuzzy
+#~ msgid "Speed"
+#~ msgstr "Limite velocità"
+
+#~ msgid "Limit Download Speed"
+#~ msgstr "Limita velocità download"
+
+#~ msgid "Speed Limit (KiB/s)"
+#~ msgstr "Limite di velocità (KiB/s)"
+
+#, fuzzy
+#~ msgid "Proxy"
+#~ msgstr "URL proxy"
+
+#, fuzzy
+#~ msgid "Cookies"
+#~ msgstr "File cookie"
+
+#, fuzzy
+#~ msgid "Browser"
+#~ msgstr "Cookie dal browser"
+
+#~ msgid "Brave"
+#~ msgstr "Brave"
+
+#~ msgid "Chrome"
+#~ msgstr "Chrome"
+
+#~ msgid "Chromium"
+#~ msgstr "Chromium"
+
+#~ msgid "Edge"
+#~ msgstr "Edge"
+
+#~ msgid "Firefox"
+#~ msgstr "Firefox"
+
+#~ msgid "Opera"
+#~ msgstr "Opera"
+
+#~ msgid "Vivaldi"
+#~ msgstr "Vivaldi"
+
+#~ msgid "Whale"
+#~ msgstr "Whale"
+
+#, fuzzy
+#~ msgid "Browse"
+#~ msgstr "Cookie dal browser"
+
+#~ msgid "Clear"
+#~ msgstr "Cancella"
+
+#~ msgid "Embed Metadata"
+#~ msgstr "Incorpora metadati"
+
+#~ msgid "Remove Source Data"
+#~ msgstr "Rimuovi dati sorgente"
+
+#, fuzzy
+#~ msgid "Clear metadata fields containing identifying download information."
+#~ msgstr "Elimina i campi metadata conteneti informazioni di identificazione"
+
+#, fuzzy
+#~ msgid "Thumbnails"
+#~ msgstr "Incorpora miniature"
+
+#~ msgid "Embed Thumbnails"
+#~ msgstr "Incorpora miniature"
+
+#, fuzzy
+#~ msgid ""
+#~ "If the file type does not support embedding, the thumbnail will be "
+#~ "written to a separate image file."
+#~ msgstr ""
+#~ "Se il tipo di file non supporta l'incorporamento, la miniatura verrà "
+#~ "salvata in un file immagine separato"
+
+#~ msgid "Crop Audio Thumbnails"
+#~ msgstr "Ritaglia miniature audio"
+
+#, fuzzy
+#~ msgid "Crop thumbnails of audio files to squares."
+#~ msgstr "Ritaglia miniature dai file audio in dei quadrati"
+
+#, fuzzy
+#~ msgid "Chapters"
+#~ msgstr "Incorpora capitoli"
+
+#~ msgid "Embed Chapters"
+#~ msgstr "Incorpora capitoli"
+
+#~ msgid "Subtitles"
+#~ msgstr "Sottotitoli"
+
+#~ msgid "Embed Subtitles"
+#~ msgstr "Incorpora sottotitoli"
+
+#, fuzzy
+#~ msgid ""
+#~ "If disabled or if embedding is not supported, downloaded subtitles will "
+#~ "be saved to separate files."
+#~ msgstr ""
+#~ "Se disabilitati o se l'incorporamento non è supportato, i sottotitoli "
+#~ "scaricati verranno salvati in file separati"
+
+#, fuzzy
+#~ msgid "Threads"
+#~ msgstr "Thread FFmpeg"
+
+#, fuzzy
+#~ msgid "Limit the number of threads used by ffmpeg."
+#~ msgstr "Limita il numero di thread usati da FFmpeg"
+
+#, fuzzy
+#~ msgid ""
+#~ "Arguments will be shown for selection in the download discovery dialog."
+#~ msgstr ""
+#~ "Gli argomenti verranno visualizzati per la selezione nella finestra di "
+#~ "dialogo Aggiungi download"
+
+#, fuzzy
+#~ msgid "Starting application..."
+#~ msgstr "Avvio download…"
+
+#~ msgid "Legal Copyright Disclaimer"
+#~ msgstr "Avvertenza legale sul copyright"
+
+#~ msgid ""
+#~ "Videos on YouTube and other sites may be subject to DMCA protection. The "
+#~ "authors of Parabolic do not endorse, and are not responsible for, the use "
+#~ "of this application in means that will violate these laws."
+#~ msgstr ""
+#~ "I video su YouTube e altri siti possono essere soggetti alla protezione "
+#~ "DMCA. Gli autori di Parabolic non sostengono e non sono responsabili per "
+#~ "l'uso di questa applicazione come mezzo che viola queste leggi."
+
+#~ msgid "Don't show this message again"
+#~ msgstr "Non visualizzare più questo messaggio"
+
+#~ msgid "I understand"
+#~ msgstr "Accetto"
+
+#, fuzzy
+#~ msgid "Checking for updates..."
+#~ msgstr "Verifica aggiornamenti"
 
 #, fuzzy
 #~ msgid "Credentials"

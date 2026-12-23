@@ -12,7 +12,7 @@
 [Features](#-features) •
 [Installation](#-installation) •
 [Screenshots](#-screenshots) •
-[Building](#-building-manually) •
+[Building](#-building) •
 [Contributing](#-contributing)
 
 </div>
@@ -130,32 +130,17 @@ We'd love your contribution! See [**CONTRIBUTING.md**](CONTRIBUTING.md) for deta
 ## 📸 Screenshots
 
 <details>
-<summary><b>🖥️ GNOME Interface</b></summary>
+<summary><b>🖥️ Desktop Interface</b></summary>
 
 <br>
 
 | Home Page | Active Downloads |
 |:---:|:---:|
-| ![Home Page](Nickvision.Parabolic.GNOME/Screenshots/Home.png) | ![Downloading](Nickvision.Parabolic.GNOME/Screenshots/Downloading.png) |
+| ![Home Page](resources/screenshots/Home.png) | ![Downloading](resources/screenshots/Downloading.png) |
 
 | Dark Mode | Add Download |
 |:---:|:---:|
-| ![Dark Mode](Nickvision.Parabolic.GNOME/Screenshots/DarkMode.png) | ![Add Download Dialog](Nickvision.Parabolic.GNOME/Screenshots/AddDownloadDialog.png) |
-
-</details>
-
-<details>
-<summary><b>🪟 Windows Interface (WinUI)</b></summary>
-
-<br>
-
-| Home Page | Active Downloads |
-|:---:|:---:|
-| ![Home Page](Nickvision.Parabolic.WinUI/Screenshots/Home.png) | ![Downloading](Nickvision.Parabolic.WinUI/Screenshots/Downloading.png) |
-
-| Dark Mode | Add Download |
-|:---:|:---:|
-| ![Dark Mode](Nickvision.Parabolic.WinUI/Screenshots/DarkMode.png) | ![Add Download Dialog](Nickvision.Parabolic.WinUI/Screenshots/AddDownloadDialog.png) |
+| ![Dark Mode](resources/screenshots/DarkMode.png) | ![Add Download Dialog](resources/screenshots/AddDownloadDialog.png) |
 
 </details>
 
@@ -187,35 +172,24 @@ https://github.com/user-attachments/assets/866cc587-e9c9-4cc0-bb81-e628e9fc2373
 
 ## 🔨 Building
 
-Parabolic is a .NET 10 project and can easily be built on any platform. Besides .NET 10, the following are required system dependencies for building each project:
+Parabolic is a Rust project and can be built on Windows, macOS and Linux. Besides the stable [Rust](https://www.rust-lang.org/tools/install) toolchain, the following system dependencies are required:
 
 ### 📦 Dependencies
 
-#### Shared
 - [gettext](https://www.gnu.org/software/gettext/)
   - Can be installed on Windows using `msys2`
-
-#### WinUI
-- [WindowsAppSDK](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/)
-
-#### GNOME
-- [Gtk4](https://docs.gtk.org/gtk4/)
-- [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita)
-- [blueprint-compiler](https://gitlab.gnome.org/GNOME/blueprint-compiler)
-  - Can be installed on Windows using `msys2`
+  - Can be installed on macOS using `brew install gettext`
+- The platform requirements of [GPUI](https://www.gpui.rs/)
+  - Windows: Visual Studio Build Tools with the "Desktop development with C++" workload
+  - macOS: Xcode
+  - Linux: see [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites)
 
 ### 🏗️ Build Process
 
 Once all dependencies are available on the system, simply run:
 
-**WinUI:**
 ```bash
-dotnet run --project Nickvision.Parabolic.WinUI
-```
-
-**GNOME:**
-```bash
-dotnet run --project Nickvision.Parabolic.GNOME
+cargo run -p parabolic-gpui
 ```
 
 ## 📜 Code of Conduct

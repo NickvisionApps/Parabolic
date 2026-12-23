@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:51-0500\n"
+"POT-Creation-Date: 2026-12-22 21:09-0500\n"
 "PO-Revision-Date: 2026-03-23 11:10+0000\n"
 "Last-Translator: Thanasis <thanasakis11mail@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,1291 +19,701 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17-dev\n"
 
-#: libparabolic/src/application.cpp:235
-#, c++-format
-msgctxt "Night"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:239
-#, c++-format
-msgctxt "Morning"
-msgid "Good Morning, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:243
-#, c++-format
-msgid "Good Afternoon, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:245
-#, c++-format
-msgid "Good Evening, {}!"
-msgstr ""
-
-#: libparabolic/src/application.cpp:268
-msgid ""
-"Paste a playlist URL when adding a download to configure every item in it at "
-"once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:269
-msgid ""
-"Use a batch file when adding a download to configure every URL in it at once."
-msgstr ""
-
-#: libparabolic/src/application.cpp:270
-msgid ""
-"Some sites require you to be signed in. Choose a cookies browser or file in "
-"Settings, under Extractor, to use your signed-in session."
-msgstr ""
-
-#: libparabolic/src/application.cpp:272
-msgid ""
-"Choose preferred codecs, subtitle format, and frame rate in Settings, under "
-"Discovery, to prioritize matching formats when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:274
-msgid ""
-"Parabolic can differentiate real and auto-generated subtitles. Choose "
-"whether to show auto-generated subtitles when adding a download in Settings, "
-"under Discovery."
-msgstr ""
-
-#: libparabolic/src/application.cpp:276
-msgid ""
-"Configure SponsorBlock in Settings, under Extractor, to try to remove "
-"sponsored segments from YouTube videos."
-msgstr ""
-
-#: libparabolic/src/application.cpp:279
-msgid ""
-"Limit download speed in Settings, under Extractor, to keep Parabolic from "
-"using all of your bandwidth."
-msgstr ""
-
-#: libparabolic/src/application.cpp:280
-msgid ""
-"If downloads are slow, try using aria2 in Settings, under Downloads. It may "
-"be faster in some regions."
-msgstr ""
-
-#: libparabolic/src/application.cpp:282
-msgid ""
-"Parabolic can prevent your computer from sleeping during downloads. "
-"Configure it in Settings, under Downloads."
-msgstr ""
-
-#: libparabolic/src/application.cpp:284
-msgid ""
-"Embed metadata and thumbnails into your downloads so they display correctly "
-"in media players. Configure both in Settings, under Extractor."
-msgstr ""
-
-#: libparabolic/src/application.cpp:286
-msgid ""
-"Crop thumbnails of audio files to squares in Settings, under Extractor, so "
-"cover art displays correctly in music players."
-msgstr ""
-
-#: libparabolic/src/application.cpp:288
-#, fuzzy
-msgid ""
-"Configure Remove Source Data in Settings, under Extractor, to clear metadata "
-"fields containing identifying download information."
-msgstr ""
-"Εκκαθάριση πεδίων μεταδεδομένων που περιέχουν πληροφορίες ταυτοποίησης "
-"σχετικά με τη λήψη"
-
-#: libparabolic/src/application.cpp:290
-#, fuzzy
-msgid ""
-"Parabolic can translate embedded metadata and chapters to the app's language "
-"on supported sites. Configure it in Settings, under Extractor."
-msgstr ""
-"Αυτόματη μετάφραση των ενσωματωμένων μεταδεδομένων και των κεφαλαίων στη "
-"γλώσσα της εφαρμογής σε υποστηριζόμενους ιστότοπους και πολυμέσα"
-
-#: libparabolic/src/application.cpp:292
-msgid ""
-"Configure how long, if at all, Parabolic keeps your download history in "
-"Settings, under General."
-msgstr ""
-
-#: libparabolic/src/application.cpp:293
-msgid ""
-"Save custom postprocessing arguments in Settings, under Postprocessing, to "
-"select them when adding a download."
-msgstr ""
-
-#: libparabolic/src/application.cpp:295
-msgid ""
-"Save website credentials in the Keyring to download media from sites that "
-"require signing in."
-msgstr ""
-
-#: libparabolic/src/application.cpp:298
-#, c++-format
-msgid "**Tip:** {}"
-msgstr ""
-
-#: libparabolic/src/file.cpp:147 libparabolic/src/file.cpp:230
+#: crates/parabolic-core/src/audio.rs:56
 #, fuzzy
 msgid "Audio Description"
 msgstr "Εξαγωγή Περιγραφής σε Αρχείο"
 
-#: libparabolic/src/file.cpp:176 libparabolic/src/file.cpp:179
-#: libparabolic/src/file.cpp:182
-#, fuzzy, c++-format
-msgid "{} FPS"
-msgstr "{0} FPS"
-
-#: libparabolic/src/file.cpp:272
+#: crates/parabolic-core/src/file.rs:257
 #, fuzzy, c++-format
 msgid "{:.2f} GiB"
 msgstr "{0:0.00} GiB"
 
-#: libparabolic/src/file.cpp:276
+#: crates/parabolic-core/src/file.rs:259
 #, fuzzy, c++-format
 msgid "{:.2f} MiB"
 msgstr "{0:0.00} MiB"
 
-#: libparabolic/src/file.cpp:280
+#: crates/parabolic-core/src/file.rs:261
 #, fuzzy, c++-format
 msgid "{:.2f} KiB"
 msgstr "{0:0.00} KiB"
 
-#: libparabolic/src/file.cpp:284
+#: crates/parabolic-core/src/file.rs:263
 #, c++-format
 msgid "{:.2f} B"
 msgstr ""
 
-#: libparabolic/src/file.cpp:290 libparabolic/src/video.cpp:73
+#: crates/parabolic-core/src/file.rs:267 crates/parabolic-core/src/video.rs:97
 msgid "Best"
 msgstr "Καλύτερη"
 
-#: libparabolic/src/file.cpp:294 libparabolic/src/video.cpp:77
+#: crates/parabolic-core/src/file.rs:268 crates/parabolic-core/src/video.rs:99
 msgid "Worst"
 msgstr "Χειρότερη"
 
-#: libparabolic/src/file.cpp:298
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:80
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:631
+#: crates/parabolic-core/src/file.rs:269
 msgid "None"
 msgstr "Κανένα"
 
-#: libparabolic/src/subtitle.cpp:41
-#, fuzzy, c++-format
-msgid "{} (Auto-generated)"
+#: crates/parabolic-core/src/subtitle.rs:52
+#, fuzzy
+msgid "Auto-generated"
 msgstr "{0} (Αυτόματα-Δημιουργημένοι)"
 
-#: libparabolic/src/video.cpp:79
+#: crates/parabolic-core/src/video.rs:61
+msgid "Any"
+msgstr "Οποιαδήποτε"
+
+#: crates/parabolic-core/src/video.rs:62 crates/parabolic-core/src/video.rs:63
+#: crates/parabolic-core/src/video.rs:64
+#, fuzzy, c++-format
+msgid "{} FPS"
+msgstr "{0} FPS"
+
+#: crates/parabolic-core/src/video.rs:101
 #, c++-format
 msgctxt "Resolution"
 msgid "{}x{}"
 msgstr ""
 
-#: org.nickvision.tubeconverter.qt/src/app.cpp:25
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:353
 #, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "Πληροφορίες για το Parabolic"
+#~ msgid ""
+#~ "Configure Remove Source Data in Settings, under Extractor, to clear "
+#~ "metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "Εκκαθάριση πεδίων μεταδεδομένων που περιέχουν πληροφορίες ταυτοποίησης "
+#~ "σχετικά με τη λήψη"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Hide Password"
-msgstr "Κωδικός Πρόσβασης"
+#~ msgid ""
+#~ "Parabolic can translate embedded metadata and chapters to the app's "
+#~ "language on supported sites. Configure it in Settings, under Extractor."
+#~ msgstr ""
+#~ "Αυτόματη μετάφραση των ενσωματωμένων μεταδεδομένων και των κεφαλαίων στη "
+#~ "γλώσσα της εφαρμογής σε υποστηριζόμενους ιστότοπους και πολυμέσα"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:98
 #, fuzzy
-msgid "Show Password"
-msgstr "Κωδικός Πρόσβασης"
+#~ msgctxt "AppName"
+#~ msgid "Parabolic"
+#~ msgstr "Πληροφορίες για το Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:104
-msgid "Credential"
-msgstr "Διαπιστευτήριο"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:105
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:75
-msgid "Save"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:106
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:76
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:249
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:379
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Name"
-msgstr "Όνομα"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:107
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:77
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
-#, c++-format
-msgid "{}:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:108
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:308
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:627
-msgid "URL"
-msgstr "Διεύθυνση URL"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:109
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:111
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:117
 #, fuzzy
-msgid "Optional"
-msgstr "Επιλογές"
+#~ msgid "Hide Password"
+#~ msgstr "Κωδικός Πρόσβασης"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:309
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:318
-msgid "Username"
-msgstr "Όνομα Χρήστη"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:112
-msgid "Password"
-msgstr "Κωδικός Πρόσβασης"
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:113
-msgid "Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:114
-msgid "Choose Icon"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:115
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:304
-msgid "Search..."
-msgstr "Αναζήτηση..."
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:116
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:312
-msgid "Note"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:132
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:116
-msgid "A name is required."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:136
 #, fuzzy
-msgid "A credential with this name already exists."
-msgstr "Υπάρχει ήδη ένα διαπιστευτήριο με αυτό το όνομα"
+#~ msgid "Show Password"
+#~ msgstr "Κωδικός Πρόσβασης"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:140
-msgid "The URL is not valid."
-msgstr ""
+#~ msgid "Credential"
+#~ msgstr "Διαπιστευτήριο"
 
-#: org.nickvision.tubeconverter.qt/src/controls/keyring_credential_dialog.cpp:144
+#~ msgid "Cancel"
+#~ msgstr "Ακύρωση"
+
+#~ msgid "Name"
+#~ msgstr "Όνομα"
+
+#~ msgid "URL"
+#~ msgstr "Διεύθυνση URL"
+
 #, fuzzy
-msgid "A password is required."
-msgstr "Κωδικός Πρόσβασης"
+#~ msgid "Optional"
+#~ msgstr "Επιλογές"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:74
+#~ msgid "Username"
+#~ msgstr "Όνομα Χρήστη"
+
+#~ msgid "Password"
+#~ msgstr "Κωδικός Πρόσβασης"
+
+#~ msgid "Search..."
+#~ msgstr "Αναζήτηση..."
+
 #, fuzzy
-msgid "Postprocessing Argument"
-msgstr "Παράμετροι Μεταεπεξεργασίας"
+#~ msgid "A credential with this name already exists."
+#~ msgstr "Υπάρχει ήδη ένα διαπιστευτήριο με αυτό το όνομα"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:78
-msgid "Post Processor"
-msgstr "Πρόγραμμα Μεταεπεξεργασίας"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:81
-msgid "Merger"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:82
 #, fuzzy
-msgid "Modify Chapters"
-msgstr "Ενσωμάτωση Κεφαλαίων"
+#~ msgid "A password is required."
+#~ msgstr "Κωδικός Πρόσβασης"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:83
 #, fuzzy
-msgid "Split Chapters"
-msgstr "Διαχωρισμός σε Αρχεία ανά Κεφάλαιο"
+#~ msgid "Postprocessing Argument"
+#~ msgstr "Παράμετροι Μεταεπεξεργασίας"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:84
-msgid "Extract Audio"
-msgstr ""
+#~ msgid "Post Processor"
+#~ msgstr "Πρόγραμμα Μεταεπεξεργασίας"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:85
 #, fuzzy
-msgid "Video Remuxer"
-msgstr "Βίντεο (Γενικό)"
+#~ msgid "Modify Chapters"
+#~ msgstr "Ενσωμάτωση Κεφαλαίων"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:86
 #, fuzzy
-msgid "Video Converter"
-msgstr "Πρόγραμμα Μετατροπής"
+#~ msgid "Split Chapters"
+#~ msgstr "Διαχωρισμός σε Αρχεία ανά Κεφάλαιο"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:87
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:646
 #, fuzzy
-msgid "Metadata"
-msgstr "Ενσωμάτωση Μεταδεδομένων"
+#~ msgid "Video Remuxer"
+#~ msgstr "Βίντεο (Γενικό)"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:88
 #, fuzzy
-msgid "Embed Subtitle"
-msgstr "Ενσωμάτωση Υποτίτλων"
+#~ msgid "Video Converter"
+#~ msgstr "Πρόγραμμα Μετατροπής"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:89
 #, fuzzy
-msgid "Embed Thumbnail"
-msgstr "Ενσωμάτωση Μικρογραφιών"
+#~ msgid "Metadata"
+#~ msgstr "Ενσωμάτωση Μεταδεδομένων"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:90
 #, fuzzy
-msgid "Subtitles Converter"
-msgstr "Υπότιτλοι"
+#~ msgid "Embed Subtitle"
+#~ msgstr "Ενσωμάτωση Υποτίτλων"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:91
 #, fuzzy
-msgid "Thumbnails Converter"
-msgstr "Πρόγραμμα Μετατροπής"
+#~ msgid "Embed Thumbnail"
+#~ msgstr "Ενσωμάτωση Μικρογραφιών"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:92
-msgid "Fixup Stretched"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:93
-msgid "Fixup M4a"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:94
-msgid "Fixup M3u8"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:95
-msgid "Fixup Timestamp"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:96
-msgid "Fixup Duration"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:98
-msgid "Executable"
-msgstr "Εκτελέσιμο Αρχείο"
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "AtomicParsley"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:663
 #, fuzzy
-msgid "FFmpeg"
-msgstr "Νήματα FFmpeg"
+#~ msgid "Subtitles Converter"
+#~ msgstr "Υπότιτλοι"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:101
-msgid "FFprobe"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:103
 #, fuzzy
-msgid "Argument"
-msgstr "Παράμετρος"
+#~ msgid "Thumbnails Converter"
+#~ msgstr "Πρόγραμμα Μετατροπής"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:120
+#~ msgid "Executable"
+#~ msgstr "Εκτελέσιμο Αρχείο"
+
 #, fuzzy
-msgid "An argument with this name already exists."
-msgstr "Υπάρχει ήδη μία παράμετρος με αυτό το όνομα"
+#~ msgid "FFmpeg"
+#~ msgstr "Νήματα FFmpeg"
 
-#: org.nickvision.tubeconverter.qt/src/controls/postprocessing_argument_dialog.cpp:124
 #, fuzzy
-msgid "An argument is required."
-msgstr "Κωδικός Πρόσβασης"
+#~ msgid "Argument"
+#~ msgstr "Παράμετρος"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:83
-msgid "What would you like to do today?"
-msgstr ""
+#, fuzzy
+#~ msgid "An argument with this name already exists."
+#~ msgstr "Υπάρχει ήδη μία παράμετρος με αυτό το όνομα"
 
-#: org.nickvision.tubeconverter.qt/src/pages/home_page.cpp:84
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:384
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:409
-msgid "What's New?"
-msgstr ""
+#, fuzzy
+#~ msgid "An argument is required."
+#~ msgstr "Κωδικός Πρόσβασης"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:110
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:169
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:185
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:257
-msgid "Error"
-msgstr "Σφάλμα"
+#~ msgid "Error"
+#~ msgstr "Σφάλμα"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:112
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:171
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:187
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:259
 #, fuzzy, c++-format
-msgid "System keyring error: {}"
-msgstr "Ύπνος για {0}"
+#~ msgid "System keyring error: {}"
+#~ msgstr "Ύπνος για {0}"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:114
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:173
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:189
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:261
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:412
-msgid "OK"
-msgstr "ΟΚ"
+#~ msgid "OK"
+#~ msgstr "ΟΚ"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:149
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:223
 #, fuzzy
-msgid "(None)"
-msgstr "Κανένα"
+#~ msgid "(None)"
+#~ msgstr "Κανένα"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:244
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:376
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:380
 #, fuzzy
-msgid "Remove Credential"
-msgstr "Δεν Υπάρχουν Διαπιστευτήρια"
+#~ msgid "Remove Credential"
+#~ msgstr "Δεν Υπάρχουν Διαπιστευτήρια"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:246
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:376
-#, c++-format
-msgid "Are you sure you want to remove \"{}\"?"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:248
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:378
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:671
-msgid "Remove"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:289
 #, fuzzy, c++-format
-msgid "{} credential"
-msgid_plural "{} credentials"
-msgstr[0] "Διαπιστευτήριο"
-msgstr[1] "Διαπιστευτήριο"
+#~ msgid "{} credential"
+#~ msgid_plural "{} credentials"
+#~ msgstr[0] "Διαπιστευτήριο"
+#~ msgstr[1] "Διαπιστευτήριο"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:293
 #, fuzzy, c++-format
-msgid "{} of {} credential"
-msgid_plural "{} of {} credentials"
-msgstr[0] "Διαπιστευτήρια"
-msgstr[1] "Διαπιστευτήρια"
+#~ msgid "{} of {} credential"
+#~ msgid_plural "{} of {} credentials"
+#~ msgstr[0] "Διαπιστευτήρια"
+#~ msgstr[1] "Διαπιστευτήρια"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:305
 #, fuzzy
-msgid "No Credentials Found"
-msgstr "Διαπιστευτήρια"
+#~ msgid "No Credentials Found"
+#~ msgstr "Διαπιστευτήρια"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:306
 #, fuzzy
-msgid "No Credential Selected"
-msgstr "Διαπιστευτήρια"
+#~ msgid "No Credential Selected"
+#~ msgstr "Διαπιστευτήρια"
 
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:307
-msgid "Select a credential to view its details."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:310
-msgid "Created On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:311
-msgid "Last Modified On:"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:313
 #, fuzzy
-msgid "No Credentials"
-msgstr "Διαπιστευτήρια"
-
-#: org.nickvision.tubeconverter.qt/src/pages/keyring_page.cpp:315
-msgid ""
-"Add, delete, and modify credentials for validating websites. These will show "
-"in the add download dialog for selection."
-msgstr ""
+#~ msgid "No Credentials"
+#~ msgstr "Διαπιστευτήρια"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:272
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:361
 #, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Πληροφορίες για το Parabolic"
+#~ msgctxt "AppName"
+#~ msgid "About Parabolic"
+#~ msgstr "Πληροφορίες για το Parabolic"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:280
-msgid "Issues"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:284
 #, fuzzy
-msgid "Discussions"
-msgstr "Συζητήσεις"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:359
-msgid "Expand Sidebar"
-msgstr ""
+#~ msgid "Discussions"
+#~ msgstr "Συζητήσεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:347
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:360
-msgid "Collapse Sidebar"
-msgstr ""
+#~ msgid "Home"
+#~ msgstr "Αρχική Σελίδα"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:354
-msgid "Home"
-msgstr "Αρχική Σελίδα"
+#~ msgid "Keyring"
+#~ msgstr "Μπρελόκ"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:355
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:394
-msgid "Keyring"
-msgstr "Μπρελόκ"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:356
 #, fuzzy
-msgid "Downloads"
-msgstr "Λήψεις"
+#~ msgid "Downloads"
+#~ msgstr "Λήψεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:357
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:540
 #, fuzzy
-msgid "History"
-msgstr "Ιστορικό"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:358
-msgid "Toggle Sidebar"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:362
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:365
-msgid "Add Download"
-msgstr "Προσθήκη Λήψης"
+#~ msgid "History"
+#~ msgstr "Ιστορικό"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:364
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:370
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:379
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:400
-#, c++-format
-msgid "{} ({})"
-msgstr ""
+#~ msgid "Add Download"
+#~ msgstr "Προσθήκη Λήψης"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:367
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:371
 #, fuzzy
-msgid "Add Credential"
-msgstr "Διαπιστευτήριο"
+#~ msgid "Add Credential"
+#~ msgstr "Διαπιστευτήριο"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:368
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:669
-msgid "Add"
-msgstr "Προσθήκη"
+#~ msgid "Add"
+#~ msgstr "Προσθήκη"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:373
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:375
 #, fuzzy
-msgid "Edit Credential"
-msgstr "Διαπιστευτήριο"
+#~ msgid "Edit Credential"
+#~ msgstr "Διαπιστευτήριο"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:374
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:393
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:670
-msgid "Edit"
-msgstr "Επεξεργασία"
+#~ msgid "Edit"
+#~ msgstr "Επεξεργασία"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:377
-msgid "Delete"
-msgstr "Διαγραφή"
+#~ msgid "Delete"
+#~ msgstr "Διαγραφή"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:382
-msgid "Minimize"
-msgstr ""
+#~ msgid "Quit"
+#~ msgstr "Έξοδος"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:383
-msgid "Quit"
-msgstr "Έξοδος"
+#~ msgid "Select All"
+#~ msgstr "Επιλογή Όλων"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:385
-msgid "Zoom"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:386
-msgid "Copy"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:387
-msgid "Cut"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:388
-msgid "Paste"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:389
-msgid "Redo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:390
-msgid "Select All"
-msgstr "Επιλογή Όλων"
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:391
-msgid "Undo"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:392
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:643
 #, fuzzy
-msgid "File"
-msgstr "Όνομα Αρχείου"
+#~ msgid "File"
+#~ msgstr "Όνομα Αρχείου"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:395
-msgid "Help"
-msgstr "Βοήθεια"
+#~ msgid "Help"
+#~ msgstr "Βοήθεια"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:396
-msgid "View"
-msgstr "Προβολή"
+#~ msgid "View"
+#~ msgstr "Προβολή"
 
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:397
-msgid "Window"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:398
-#: org.nickvision.tubeconverter.qt/src/views/main_window.cpp:401
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:494
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:495
 #, fuzzy
-msgid "Settings"
-msgstr "Ρυθμίσεις"
+#~ msgid "Settings"
+#~ msgstr "Ρυθμίσεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
-msgid "Cookies File"
-msgstr "Αρχείο Cookie"
+#~ msgid "Cookies File"
+#~ msgstr "Αρχείο Cookie"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:292
 #, fuzzy
-msgid "Text Files (*.txt)"
-msgstr "Αρχεία TXT (*.txt)"
+#~ msgid "Text Files (*.txt)"
+#~ msgstr "Αρχεία TXT (*.txt)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:374
 #, fuzzy
-msgid "Remove Argument"
-msgstr "Διαγραφή Παραμέτρου;"
+#~ msgid "Remove Argument"
+#~ msgstr "Διαγραφή Παραμέτρου;"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:496
-msgid "Close"
-msgstr "Κλείσιμο"
+#~ msgid "Close"
+#~ msgstr "Κλείσιμο"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:497
 #, fuzzy
-msgctxt "Settings"
-msgid "General"
-msgstr "Γενικά"
+#~ msgctxt "Settings"
+#~ msgid "General"
+#~ msgstr "Γενικά"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:498
 #, fuzzy
-msgctxt "Settings"
-msgid "Discovery"
-msgstr "Ανακαλύψτε"
+#~ msgctxt "Settings"
+#~ msgid "Discovery"
+#~ msgstr "Ανακαλύψτε"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:499
 #, fuzzy
-msgctxt "Settings"
-msgid "Downloads"
-msgstr "Λήψεις"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:500
-msgctxt "Settings"
-msgid "Extractor"
-msgstr ""
+#~ msgctxt "Settings"
+#~ msgid "Downloads"
+#~ msgstr "Λήψεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:501
 #, fuzzy
-msgctxt "Settings"
-msgid "Postprocessing"
-msgstr "Γίνεται Επεξεργασία"
+#~ msgctxt "Settings"
+#~ msgid "Postprocessing"
+#~ msgstr "Γίνεται Επεξεργασία"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:502
-msgid "User Interface"
-msgstr "Διεπαφή Χρήστη"
+#~ msgid "User Interface"
+#~ msgstr "Διεπαφή Χρήστη"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:503
-msgid "Theme"
-msgstr "Θέμα"
+#~ msgid "Theme"
+#~ msgstr "Θέμα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
 #, fuzzy
-msgctxt "Theme"
-msgid "Light"
-msgstr "Φωτεινό"
+#~ msgctxt "Theme"
+#~ msgid "Light"
+#~ msgstr "Φωτεινό"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
 #, fuzzy
-msgctxt "Theme"
-msgid "Dark"
-msgstr "Σκοτεινό"
+#~ msgctxt "Theme"
+#~ msgid "Dark"
+#~ msgstr "Σκοτεινό"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:506
-msgctxt "Theme"
-msgid "System"
-msgstr "Σύστημα"
+#~ msgctxt "Theme"
+#~ msgid "System"
+#~ msgstr "Σύστημα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:508
-msgid "Translation Language"
-msgstr "Γλώσσα Μετάφρασης"
+#~ msgid "Translation Language"
+#~ msgstr "Γλώσσα Μετάφρασης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:509
 #, fuzzy
-msgctxt "Language"
-msgid "System"
-msgstr "Σύστημα"
+#~ msgctxt "Language"
+#~ msgid "System"
+#~ msgstr "Σύστημα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:536
 #, fuzzy
-msgid "Updates"
-msgstr "Ενημέρωση"
+#~ msgid "Updates"
+#~ msgstr "Ενημέρωση"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:537
 #, fuzzy
-msgid "Automatically Check for Updates"
-msgstr "Έλεγχος για Ενημερώσεις"
+#~ msgid "Automatically Check for Updates"
+#~ msgstr "Έλεγχος για Ενημερώσεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:538
 #, fuzzy
-msgid "Allow Preview Updates"
-msgstr "Λήψη Ενημερώσεων Προεπισκόπησης"
+#~ msgid "Allow Preview Updates"
+#~ msgstr "Λήψη Ενημερώσεων Προεπισκόπησης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:539
 #, fuzzy
-msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
-msgstr "Ενημέρωση εξαρτήσεων, όπως το yt-dlp, σε εκδόσεις beta"
+#~ msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
+#~ msgstr "Ενημέρωση εξαρτήσεων, όπως το yt-dlp, σε εκδόσεις beta"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:542
 #, fuzzy
-msgid "Keep Download History For"
-msgstr "Μήκος Ιστορικού Λήψεων"
+#~ msgid "Keep Download History For"
+#~ msgstr "Μήκος Ιστορικού Λήψεων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:544
-msgid "Never"
-msgstr "Ποτέ"
+#~ msgid "Never"
+#~ msgstr "Ποτέ"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:545
-msgid "1 Day"
-msgstr "1 Μέρα"
+#~ msgid "1 Day"
+#~ msgstr "1 Μέρα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:546
-msgid "1 Week"
-msgstr "1 Εβδομάδα"
+#~ msgid "1 Week"
+#~ msgstr "1 Εβδομάδα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:547
-msgid "1 Month"
-msgstr "1 Μήνας"
+#~ msgid "1 Month"
+#~ msgstr "1 Μήνας"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:548
-msgid "3 Months"
-msgstr "3 Μήνες"
+#~ msgid "3 Months"
+#~ msgstr "3 Μήνες"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:549
-msgid "6 Months"
-msgstr "6 Μήνες"
+#~ msgid "6 Months"
+#~ msgstr "6 Μήνες"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:550
-msgid "1 Year"
-msgstr "1 Χρόνος"
+#~ msgid "1 Year"
+#~ msgstr "1 Χρόνος"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:551
-msgid "Forever"
-msgstr "Για Πάντα"
+#~ msgid "Forever"
+#~ msgstr "Για Πάντα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:553
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:597
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:614
 #, fuzzy
-msgid "Process"
-msgstr "Πρόγραμμα Μεταεπεξεργασίας"
+#~ msgid "Process"
+#~ msgstr "Πρόγραμμα Μεταεπεξεργασίας"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:554
-msgid "Include Media Id in Title"
-msgstr "Να συμπεριληφθεί ο Κωδικός Αναγνώρισης Μέσου στον Τίτλο"
+#~ msgid "Include Media Id in Title"
+#~ msgstr "Να συμπεριληφθεί ο Κωδικός Αναγνώρισης Μέσου στον Τίτλο"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:555
 #, fuzzy
-msgid "Add the media entry's yt-dlp id to its default title."
-msgstr ""
-"Προσθήκη του κωδικού αναγνώρισης του μέσου στον προεπιλεγμένο τίτλο του"
+#~ msgid "Add the media entry's yt-dlp id to its default title."
+#~ msgstr ""
+#~ "Προσθήκη του κωδικού αναγνώρισης του μέσου στον προεπιλεγμένο τίτλο του"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:556
-msgid "Limit Filename Characters"
-msgstr "Περιορισμός Χαρακτήρων στο Όνομα Αρχείου"
+#~ msgid "Limit Filename Characters"
+#~ msgstr "Περιορισμός Χαρακτήρων στο Όνομα Αρχείου"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:557
 #, fuzzy
-msgid "Restrict filename characters to those supported only by Windows."
-msgstr ""
-"Περιορισμός των χαρακτήρων στα ονόματα αρχείων μόνο σε εκείνους που "
-"υποστηρίζονται από τα Windows"
+#~ msgid "Restrict filename characters to those supported only by Windows."
+#~ msgstr ""
+#~ "Περιορισμός των χαρακτήρων στα ονόματα αρχείων μόνο σε εκείνους που "
+#~ "υποστηρίζονται από τα Windows"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:558
-msgid "Show Super Resolution Formats"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:560
-msgid ""
-"Super resolutions are resolutions that have been enhanced with artificial "
-"intelligence."
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:561
 #, fuzzy
-msgid "Show Auto-Generated Subtitles"
-msgstr "Συμπερίληψη Αυτόματα-Δημιουργημένων Υποτίτλων"
+#~ msgid "Show Auto-Generated Subtitles"
+#~ msgstr "Συμπερίληψη Αυτόματα-Δημιουργημένων Υποτίτλων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:562
-msgid "Preferences"
-msgstr "Προτιμήσεις"
+#~ msgid "Preferences"
+#~ msgstr "Προτιμήσεις"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:564
 #, fuzzy
-msgid "Prefer these codecs and options when showing formats for download."
-msgstr ""
-"Προτίμηση αυτού του κωδικοποιητή κατά την ανάλυση των μορφών ήχου που "
-"εμφανίζονται ως διαθέσιμες για λήψη"
+#~ msgid "Prefer these codecs and options when showing formats for download."
+#~ msgstr ""
+#~ "Προτίμηση αυτού του κωδικοποιητή κατά την ανάλυση των μορφών ήχου που "
+#~ "εμφανίζονται ως διαθέσιμες για λήψη"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:565
 #, fuzzy
-msgid "Audio Codec"
-msgstr "Προτιμώμενος Κωδικοποιητής Ήχου"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:567
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:577
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
-msgid "Any"
-msgstr "Οποιαδήποτε"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:568
-msgid "FLAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:569
-msgid "WAV"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:570
-msgid "Opus"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:571
-msgid "AAC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:572
-msgid "MP4A"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:573
-msgid "MP3"
-msgstr ""
+#~ msgid "Audio Codec"
+#~ msgstr "Προτιμώμενος Κωδικοποιητής Ήχου"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:575
 #, fuzzy
-msgid "Video Codec"
-msgstr "Πρόγραμμα Μετατροπής"
+#~ msgid "Video Codec"
+#~ msgstr "Πρόγραμμα Μετατροπής"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:578
 #, fuzzy
-msgid "H.265"
-msgstr "H.264 (AVC)"
+#~ msgid "H.265"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:579
-msgid "VP9"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:580
-msgid "AV1"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:581
 #, fuzzy
-msgid "H.264"
-msgstr "H.264 (AVC)"
+#~ msgid "H.264"
+#~ msgstr "H.264 (AVC)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:583
 #, fuzzy
-msgid "Subtitle Format"
-msgstr "Προτιμώμενη Μορφή Υποτίτλων"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "VTT"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "SRT"
-msgstr ""
+#~ msgid "Subtitle Format"
+#~ msgstr "Προτιμώμενη Μορφή Υποτίτλων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "ASS"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:586
-msgid "LRC"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:588
 #, fuzzy
-msgid "Frame Rate"
-msgstr "Προτιμώμενος Ρυθμός Καρέ"
+#~ msgid "Frame Rate"
+#~ msgstr "Προτιμώμενος Ρυθμός Καρέ"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "24 FPS"
-msgstr "{0} FPS"
+#~ msgid "24 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "30 FPS"
-msgstr "{0} FPS"
+#~ msgid "30 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:591
 #, fuzzy
-msgid "60 FPS"
-msgstr "{0} FPS"
+#~ msgid "60 FPS"
+#~ msgstr "{0} FPS"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:593
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:610
-msgid "Advanced"
-msgstr "Επιλογές για προχωρημένους"
+#~ msgid "Advanced"
+#~ msgstr "Επιλογές για προχωρημένους"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:594
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:611
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:666
 #, fuzzy
-msgid "Arguments"
-msgstr "Παράμετρος"
+#~ msgid "Arguments"
+#~ msgstr "Παράμετρος"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:596
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the discovery phase."
-msgstr ""
-"Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου προσθήκης "
-"λήψης"
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the discovery phase."
+#~ msgstr ""
+#~ "Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου "
+#~ "προσθήκης λήψης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:598
 #, fuzzy
-msgid "Maximum Active Downloads"
-msgstr "Μέγιστος Αριθμός Ενεργών Λήψεων"
+#~ msgid "Maximum Active Downloads"
+#~ msgstr "Μέγιστος Αριθμός Ενεργών Λήψεων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:599
-msgid "Overwrite Existing Files"
-msgstr "Αντικατάσταση Υπαρχόντων Αρχείων"
+#~ msgid "Overwrite Existing Files"
+#~ msgstr "Αντικατάσταση Υπαρχόντων Αρχείων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:600
-msgid "Prevent Sleep During Downloads"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:601
 #, fuzzy
-msgid "aria2"
-msgstr "aria2c"
+#~ msgid "aria2"
+#~ msgstr "aria2c"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:602
 #, fuzzy
-msgid ""
-"An alternative downloader that may be faster in some regions compared to yt-"
-"dlp's native downloader."
-msgstr ""
-"Ένα εναλλακτικό πρόγραμμα λήψης που ενδέχεται να είναι ταχύτερο σε ορισμένες "
-"περιοχές σε σύγκριση με το ενσωματωμένο πρόγραμμα λήψης του yt-dlp"
+#~ msgid ""
+#~ "An alternative downloader that may be faster in some regions compared to "
+#~ "yt-dlp's native downloader."
+#~ msgstr ""
+#~ "Ένα εναλλακτικό πρόγραμμα λήψης που ενδέχεται να είναι ταχύτερο σε "
+#~ "ορισμένες περιοχές σε σύγκριση με το ενσωματωμένο πρόγραμμα λήψης του yt-"
+#~ "dlp"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:604
 #, fuzzy
-msgid "Use aria2"
-msgstr "Χρήση aria2c"
+#~ msgid "Use aria2"
+#~ msgstr "Χρήση aria2c"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:605
-msgid "Learn More"
-msgstr ""
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:607
 #, fuzzy
-msgid "Maximum Connections Per Server"
-msgstr "Μέγιστος Αριθμός Συνδέσεων Ανά Διακομιστή"
+#~ msgid "Maximum Connections Per Server"
+#~ msgstr "Μέγιστος Αριθμός Συνδέσεων Ανά Διακομιστή"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:609
-msgid "Minimum Split Size (MiB)"
-msgstr "Ελάχιστο Μέγεθος Διαμέρισης (MiB)"
+#~ msgid "Minimum Split Size (MiB)"
+#~ msgstr "Ελάχιστο Μέγεθος Διαμέρισης (MiB)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:613
 #, fuzzy
-msgid "These arguments will be appended to yt-dlp during the download phase."
-msgstr ""
-"Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου προσθήκης "
-"λήψης"
+#~ msgid ""
+#~ "These arguments will be appended to yt-dlp during the download phase."
+#~ msgstr ""
+#~ "Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου "
+#~ "προσθήκης λήψης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:615
-msgid "Use Part Files"
-msgstr "Χρήση Αρχείων Part"
+#~ msgid "Use Part Files"
+#~ msgstr "Χρήση Αρχείων Part"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:617
 #, fuzzy
-msgid ""
-"Download media in separate .part files instead of directly into the output "
-"file."
-msgstr ""
-"Λήψη πολυμέσων σε ξεχωριστά αρχεία .part αντί απευθείας στο αρχείο εξόδου"
+#~ msgid ""
+#~ "Download media in separate .part files instead of directly into the "
+#~ "output file."
+#~ msgstr ""
+#~ "Λήψη πολυμέσων σε ξεχωριστά αρχεία .part αντί απευθείας στο αρχείο εξόδου"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:618
 #, fuzzy
-msgid "Enable SponsorBlock for YouTube"
-msgstr "Χρήση του SponsorBlock for YouTube"
+#~ msgid "Enable SponsorBlock for YouTube"
+#~ msgstr "Χρήση του SponsorBlock for YouTube"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:619
 #, fuzzy
-msgid "Try to remove sponsored segments from videos."
-msgstr "Προσπαθεί να αφαιρέσει τα διαφημιστικά τμήματα από τα βίντεο"
+#~ msgid "Try to remove sponsored segments from videos."
+#~ msgstr "Προσπαθεί να αφαιρέσει τα διαφημιστικά τμήματα από τα βίντεο"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:620
-msgid "Translate Metadata and Chapters"
-msgstr "Μετάφραση Μεταδεδομένων και Κεφαλαίων"
+#~ msgid "Translate Metadata and Chapters"
+#~ msgstr "Μετάφραση Μεταδεδομένων και Κεφαλαίων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:621
 #, fuzzy
-msgid ""
-"Automatically translate embedded metadata and chapters using the app's set "
-"language on supported sites and media."
-msgstr ""
-"Αυτόματη μετάφραση των ενσωματωμένων μεταδεδομένων και των κεφαλαίων στη "
-"γλώσσα της εφαρμογής σε υποστηριζόμενους ιστότοπους και πολυμέσα"
+#~ msgid ""
+#~ "Automatically translate embedded metadata and chapters using the app's "
+#~ "set language on supported sites and media."
+#~ msgstr ""
+#~ "Αυτόματη μετάφραση των ενσωματωμένων μεταδεδομένων και των κεφαλαίων στη "
+#~ "γλώσσα της εφαρμογής σε υποστηριζόμενους ιστότοπους και πολυμέσα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:623
 #, fuzzy
-msgid "Speed"
-msgstr "Όριο Ταχύτητας"
+#~ msgid "Speed"
+#~ msgstr "Όριο Ταχύτητας"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:624
-msgid "Limit Download Speed"
-msgstr "Περιορισμός Ταχύτητας Λήψης"
+#~ msgid "Limit Download Speed"
+#~ msgstr "Περιορισμός Ταχύτητας Λήψης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:625
-msgid "Speed Limit (KiB/s)"
-msgstr "Όριο Ταχύτητας (KiB/s)"
+#~ msgid "Speed Limit (KiB/s)"
+#~ msgstr "Όριο Ταχύτητας (KiB/s)"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:626
 #, fuzzy
-msgid "Proxy"
-msgstr "Διεύθυνση URL διακομιστή μεσολάβησης"
+#~ msgid "Proxy"
+#~ msgstr "Διεύθυνση URL διακομιστή μεσολάβησης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:628
 #, fuzzy
-msgid "Cookies"
-msgstr "Αρχείο Cookie"
+#~ msgid "Cookies"
+#~ msgstr "Αρχείο Cookie"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:629
 #, fuzzy
-msgid "Browser"
-msgstr "Cookie από Πρόγραμμα Περιήγησης"
-
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:632
-msgid "Brave"
-msgstr "Brave"
+#~ msgid "Browser"
+#~ msgstr "Cookie από Πρόγραμμα Περιήγησης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:633
-msgid "Chrome"
-msgstr "Chrome"
+#~ msgid "Brave"
+#~ msgstr "Brave"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:634
-msgid "Chromium"
-msgstr "Chromium"
+#~ msgid "Chrome"
+#~ msgstr "Chrome"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:635
-msgid "Edge"
-msgstr "Edge"
+#~ msgid "Chromium"
+#~ msgstr "Chromium"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:636
-msgid "Firefox"
-msgstr "Firefox"
+#~ msgid "Edge"
+#~ msgstr "Edge"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:637
-msgid "Opera"
-msgstr "Opera"
+#~ msgid "Firefox"
+#~ msgstr "Firefox"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:638
-msgid "Vivaldi"
-msgstr "Vivaldi"
+#~ msgid "Opera"
+#~ msgstr "Opera"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:639
-msgid "Whale"
-msgstr "Whale"
+#~ msgid "Vivaldi"
+#~ msgstr "Vivaldi"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:642
-msgid ""
-"Selecting a browser other than \"None\" will use it instead of the cookies "
-"file."
-msgstr ""
+#~ msgid "Whale"
+#~ msgstr "Whale"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:644
 #, fuzzy
-msgid "Browse"
-msgstr "Cookie από Πρόγραμμα Περιήγησης"
+#~ msgid "Browse"
+#~ msgstr "Cookie από Πρόγραμμα Περιήγησης"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:645
-msgid "Clear"
-msgstr "Εκκαθάριση"
+#~ msgid "Clear"
+#~ msgstr "Εκκαθάριση"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:647
-msgid "Embed Metadata"
-msgstr "Ενσωμάτωση Μεταδεδομένων"
+#~ msgid "Embed Metadata"
+#~ msgstr "Ενσωμάτωση Μεταδεδομένων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:648
-msgid "Remove Source Data"
-msgstr "Αφαίρεση Δεδομένων Πηγής"
+#~ msgid "Remove Source Data"
+#~ msgstr "Αφαίρεση Δεδομένων Πηγής"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:650
 #, fuzzy
-msgid "Clear metadata fields containing identifying download information."
-msgstr ""
-"Εκκαθάριση πεδίων μεταδεδομένων που περιέχουν πληροφορίες ταυτοποίησης "
-"σχετικά με τη λήψη"
+#~ msgid "Clear metadata fields containing identifying download information."
+#~ msgstr ""
+#~ "Εκκαθάριση πεδίων μεταδεδομένων που περιέχουν πληροφορίες ταυτοποίησης "
+#~ "σχετικά με τη λήψη"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:651
 #, fuzzy
-msgid "Thumbnails"
-msgstr "Ενσωμάτωση Μικρογραφιών"
+#~ msgid "Thumbnails"
+#~ msgstr "Ενσωμάτωση Μικρογραφιών"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:652
-msgid "Embed Thumbnails"
-msgstr "Ενσωμάτωση Μικρογραφιών"
+#~ msgid "Embed Thumbnails"
+#~ msgstr "Ενσωμάτωση Μικρογραφιών"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:653
 #, fuzzy
-msgid ""
-"If the file type does not support embedding, the thumbnail will be written "
-"to a separate image file."
-msgstr ""
-"Εάν ο τύπος αρχείου δεν υποστηρίζει ενσωμάτωση, η μικρογραφία θα αποθηκευτεί "
-"σε ξεχωριστό αρχείο εικόνας"
+#~ msgid ""
+#~ "If the file type does not support embedding, the thumbnail will be "
+#~ "written to a separate image file."
+#~ msgstr ""
+#~ "Εάν ο τύπος αρχείου δεν υποστηρίζει ενσωμάτωση, η μικρογραφία θα "
+#~ "αποθηκευτεί σε ξεχωριστό αρχείο εικόνας"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:655
-msgid "Crop Audio Thumbnails"
-msgstr "Περικοπή Μικρογραφιών Ήχου"
+#~ msgid "Crop Audio Thumbnails"
+#~ msgstr "Περικοπή Μικρογραφιών Ήχου"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:656
 #, fuzzy
-msgid "Crop thumbnails of audio files to squares."
-msgstr "Περικοπή των μικρογραφιών των αρχείων ήχου σε τετράγωνα"
+#~ msgid "Crop thumbnails of audio files to squares."
+#~ msgstr "Περικοπή των μικρογραφιών των αρχείων ήχου σε τετράγωνα"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:657
 #, fuzzy
-msgid "Chapters"
-msgstr "Ενσωμάτωση Κεφαλαίων"
+#~ msgid "Chapters"
+#~ msgstr "Ενσωμάτωση Κεφαλαίων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:658
-msgid "Embed Chapters"
-msgstr "Ενσωμάτωση Κεφαλαίων"
+#~ msgid "Embed Chapters"
+#~ msgstr "Ενσωμάτωση Κεφαλαίων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:659
 #, fuzzy
-msgid "Subtitles"
-msgstr "Δεν Υπάρχουν Υπότιτλοι"
+#~ msgid "Subtitles"
+#~ msgstr "Δεν Υπάρχουν Υπότιτλοι"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:660
-msgid "Embed Subtitles"
-msgstr "Ενσωμάτωση Υποτίτλων"
+#~ msgid "Embed Subtitles"
+#~ msgstr "Ενσωμάτωση Υποτίτλων"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:662
 #, fuzzy
-msgid ""
-"If disabled or if embedding is not supported, downloaded subtitles will be "
-"saved to separate files."
-msgstr ""
-"Σε περίπτωση απενεργοποίησης ή αν η ενσωμάτωση δεν υποστηρίζεται, οι "
-"υπότιτλοι που έχουν ληφθεί θα αποθηκευτούν σε ξεχωριστά αρχεία"
+#~ msgid ""
+#~ "If disabled or if embedding is not supported, downloaded subtitles will "
+#~ "be saved to separate files."
+#~ msgstr ""
+#~ "Σε περίπτωση απενεργοποίησης ή αν η ενσωμάτωση δεν υποστηρίζεται, οι "
+#~ "υπότιτλοι που έχουν ληφθεί θα αποθηκευτούν σε ξεχωριστά αρχεία"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:664
 #, fuzzy
-msgid "Threads"
-msgstr "Νήματα FFmpeg"
+#~ msgid "Threads"
+#~ msgstr "Νήματα FFmpeg"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:665
 #, fuzzy
-msgid "Limit the number of threads used by ffmpeg."
-msgstr "Περιορισμός του αριθμού των νημάτων που χρησιμοποιεί το ffmpeg"
+#~ msgid "Limit the number of threads used by ffmpeg."
+#~ msgstr "Περιορισμός του αριθμού των νημάτων που χρησιμοποιεί το ffmpeg"
 
-#: org.nickvision.tubeconverter.qt/src/views/settings_dialog.cpp:668
 #, fuzzy
-msgid "Arguments will be shown for selection in the download discovery dialog."
-msgstr ""
-"Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου προσθήκης "
-"λήψης"
+#~ msgid ""
+#~ "Arguments will be shown for selection in the download discovery dialog."
+#~ msgstr ""
+#~ "Οι παράμετροι θα εμφανίζονται προς επιλογή στο παράθυρο διαλόγου "
+#~ "προσθήκης λήψης"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:67
 #, fuzzy
-msgid "Starting application..."
-msgstr "Εκκίνηση Λήψης..."
+#~ msgid "Starting application..."
+#~ msgstr "Εκκίνηση Λήψης..."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:68
-msgid "Legal Copyright Disclaimer"
-msgstr "Νομική Δήλωση Αποποίησης Ευθύνης Σχετικά Με Τα Πνευματικά Δικαιώματα"
+#~ msgid "Legal Copyright Disclaimer"
+#~ msgstr ""
+#~ "Νομική Δήλωση Αποποίησης Ευθύνης Σχετικά Με Τα Πνευματικά Δικαιώματα"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:70
-msgid ""
-"Videos on YouTube and other sites may be subject to DMCA protection. The "
-"authors of Parabolic do not endorse, and are not responsible for, the use of "
-"this application in means that will violate these laws."
-msgstr ""
-"Τα βίντεο στο YouTube και σε άλλους ιστότοπους ενδέχεται να υπόκεινται στην "
-"προστασία του νόμου DMCA. Οι δημιουργοί του Parabolic δεν υποστηρίζουν τη "
-"χρήση αυτής της εφαρμογής με τρόπους που παραβιάζουν τους νόμους αυτούς και "
-"δεν φέρουν καμία ευθύνη για κάτι τέτοιο."
+#~ msgid ""
+#~ "Videos on YouTube and other sites may be subject to DMCA protection. The "
+#~ "authors of Parabolic do not endorse, and are not responsible for, the use "
+#~ "of this application in means that will violate these laws."
+#~ msgstr ""
+#~ "Τα βίντεο στο YouTube και σε άλλους ιστότοπους ενδέχεται να υπόκεινται "
+#~ "στην προστασία του νόμου DMCA. Οι δημιουργοί του Parabolic δεν "
+#~ "υποστηρίζουν τη χρήση αυτής της εφαρμογής με τρόπους που παραβιάζουν τους "
+#~ "νόμους αυτούς και δεν φέρουν καμία ευθύνη για κάτι τέτοιο."
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:73
-msgid "Don't show this message again"
-msgstr "Να μην εμφανιστεί ξανά αυτό το μήνυμα"
+#~ msgid "Don't show this message again"
+#~ msgstr "Να μην εμφανιστεί ξανά αυτό το μήνυμα"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:74
-msgid "I understand"
-msgstr "Κατάλαβα"
+#~ msgid "I understand"
+#~ msgstr "Κατάλαβα"
 
-#: org.nickvision.tubeconverter.qt/src/views/splash_screen.cpp:114
 #, fuzzy
-msgid "Checking for updates..."
-msgstr "Έλεγχος για Ενημερώσεις"
+#~ msgid "Checking for updates..."
+#~ msgstr "Έλεγχος για Ενημερώσεις"
 
 #, fuzzy
 #~ msgid "Credentials"

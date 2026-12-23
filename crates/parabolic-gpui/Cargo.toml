@@ -1,0 +1,14 @@
+[package]
+name = "parabolic-gpui"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "parabolic"
+path = "src/main.rs"
+
+[dependencies]
+parabolic-core = { workspace = true }

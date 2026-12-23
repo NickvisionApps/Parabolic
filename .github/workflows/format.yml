@@ -1,0 +1,65 @@
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    types: [ "review_requested", "ready_for_review" ]
+  workflow_dispatch:
+name: Format
+permissions:
+  contents: read
+jobs:
+  rustfmt:
+    name: "Rustfmt"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: "Check"
+        run: cargo fmt --all -- --check
+  clippy:
+    name: "Clippy on ${{ matrix.variant.os }}"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - os: Linux
+            runner: ubuntu-latest
+          - os: macOS
+            runner: macos-latest
+          - os: Windows
+            runner: windows-latest
+    runs-on: ${{ matrix.variant.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: "Setup environment"
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential gettext libfontconfig-dev libwayland-dev libx11-xcb-dev libxcb-randr0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev pkg-config
+      - name: "Setup environment"
+        if: runner.os == 'macOS'
+        run: |
+          brew install gettext
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+          xcrun --sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        id: msys2
+        with:
+          msystem: mingw64
+          install: mingw-w64-x86_64-gettext-tools
+      - name: "Setup environment"
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: echo "${{ steps.msys2.outputs.msys2-location }}\mingw64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: "Check"
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
