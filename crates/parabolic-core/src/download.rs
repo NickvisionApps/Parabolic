@@ -87,24 +87,19 @@ pub struct PreviousDownloadOptions {
 pub struct Progress {
     downloaded_bytes: Option<f64>,
     eta: Option<f64>,
-    #[serde(skip)]
-    log: String,
     speed: Option<f64>,
     status: Option<String>,
     total_bytes: Option<f64>,
     total_bytes_estimate: Option<f64>,
-    #[serde(skip)]
-    value: Option<f64>,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Status {
-    Error,
+    Completed(bool),
     #[default]
     Queued,
     Running,
     Stopped,
-    Success,
 }
 
 impl Entry {
