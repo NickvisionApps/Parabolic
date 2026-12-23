@@ -1,6 +1,6 @@
 use crate::{
-    aria2, audio, discovery, extractor, ffmpeg, file, history, keyring, postprocessing, recovery,
-    subtitle, translation, video, ytdlp,
+    aria2, audio, cookies, discovery, extractor, ffmpeg, file, history, keyring, postprocessing,
+    recovery, subtitle, translation, video, ytdlp,
 };
 use lofty::{
     config::{ParseOptions, WriteOptions},
@@ -39,28 +39,26 @@ pub enum Error {
     Recovery(#[from] recovery::Error),
 }
 
-#[derive(Debug, Clone)]
-struct Download {
-    cancellation_token: CancellationToken,
-    entry: Entry,
-    path: PathBuf,
-    status: Status,
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Entry {
     audio_bitrate: Option<f64>,
     audio_format: Option<file::Format>,
+    #[serde(skip)]
+    cancellation_token: CancellationToken,
     credential: Option<keyring::Credential>,
     export_description: bool,
     file_type: file::Type,
+    #[serde(skip)]
+    path: PathBuf,
     playlist_position: Option<i64>,
     postprocessing_argument: Option<postprocessing::Argument>,
     requires_playlist_items: bool,
     save_filename: String,
     save_folder: PathBuf,
     split_chapters: bool,
+    #[serde(skip)]
+    status: Status,
     subtitle_languages: Vec<subtitle::Language>,
     time_frame: Option<file::TimeFrame>,
     url: String,
@@ -107,14 +105,14 @@ pub struct Manager {
 #[derive(Debug)]
 struct ManagerState {
     aria2_options: aria2::Options,
-    completed: BTreeMap<u32, Download>,
+    completed: BTreeMap<u32, Entry>,
     discovery_options: discovery::Options,
     download_options: Options,
-    downloading: BTreeMap<u32, Download>,
+    downloading: BTreeMap<u32, Entry>,
     extractor_options: extractor::Options,
     history_options: history::Options,
     postprocessing_options: postprocessing::Options,
-    queued: BTreeMap<u32, Download>,
+    queued: BTreeMap<u32, Entry>,
     translator: translation::Translator,
 }
 
@@ -178,9 +176,10 @@ pub struct Progress {
     value: f64,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Status {
     Error,
+    #[default]
     Queued,
     Running,
     Stopped,
@@ -360,15 +359,18 @@ impl Default for Entry {
         Self {
             audio_bitrate: None,
             audio_format: None,
+            cancellation_token: CancellationToken::new(),
             credential: None,
             export_description: false,
             file_type: file::Type::Mp4,
+            path: PathBuf::new(),
             playlist_position: None,
             postprocessing_argument: None,
             requires_playlist_items: false,
             save_filename: String::new(),
             save_folder: PathBuf::new(),
             split_chapters: false,
+            status: Status::Queued,
             subtitle_languages: Vec::new(),
             time_frame: None,
             url: String::new(),
@@ -422,9 +424,10 @@ impl Manager {
         let mut started = Vec::new();
         {
             let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
-            for entry in entries {
+            for mut entry in entries {
                 let id = NEXT_ID.fetch_add(1, atomic::Ordering::Relaxed);
-                let path = entry.save_folder.join(format!(
+                entry.cancellation_token = CancellationToken::new();
+                entry.path = entry.save_folder.join(format!(
                     "{}{}",
                     entry.save_filename,
                     entry.file_type.dot_extension()
@@ -432,46 +435,32 @@ impl Manager {
                 items.push(recovery::Item::new(id, entry.clone()));
                 if !exclude_from_history {
                     let mut record = history::Record::new(entry.url.clone());
-                    record.set_title(path.file_stem().unwrap_or_default().to_string_lossy());
-                    record.set_path(path.clone());
+                    record.set_title(entry.path.file_stem().unwrap_or_default().to_string_lossy());
+                    record.set_path(entry.path.clone());
                     records.push(record);
                 }
                 if state.downloading.len()
                     < usize::try_from(state.download_options.max_number_of_active_downloads())
                         .unwrap_or(1)
                 {
+                    entry.status = Status::Running;
                     let _ = self.sender.send(Event::Added {
                         id,
-                        path: path.clone(),
-                        status: Status::Running,
+                        path: entry.path.clone(),
+                        status: entry.status,
                         url: entry.url.clone(),
                     });
-                    state.downloading.insert(
-                        id,
-                        Download {
-                            cancellation_token: CancellationToken::new(),
-                            entry,
-                            path,
-                            status: Status::Running,
-                        },
-                    );
+                    state.downloading.insert(id, entry);
                     started.push(id);
                 } else {
+                    entry.status = Status::Queued;
                     let _ = self.sender.send(Event::Added {
                         id,
-                        path: path.clone(),
-                        status: Status::Queued,
+                        path: entry.path.clone(),
+                        status: entry.status,
                         url: entry.url.clone(),
                     });
-                    state.queued.insert(
-                        id,
-                        Download {
-                            cancellation_token: CancellationToken::new(),
-                            entry,
-                            path,
-                            status: Status::Queued,
-                        },
-                    );
+                    state.queued.insert(id, entry);
                 }
             }
         }
@@ -569,7 +558,7 @@ impl Manager {
     }
 
     pub async fn retry(&self, id: u32) -> Result<bool, Error> {
-        let Some(download) = self
+        let Some(entry) = self
             .state
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
@@ -579,7 +568,7 @@ impl Manager {
             return Ok(false);
         };
         let _ = self.sender.send(Event::Retried { id });
-        self.add(download.entry, true).await?;
+        self.add(entry, true).await?;
         Ok(true)
     }
 
@@ -596,9 +585,9 @@ impl Manager {
         self.add_all(
             failed
                 .into_iter()
-                .map(|(id, download)| {
+                .map(|(id, entry)| {
                     let _ = self.sender.send(Event::Retried { id });
-                    download.entry
+                    entry
                 })
                 .collect(),
             true,
@@ -645,10 +634,9 @@ impl Manager {
             let log = Arc::new(Mutex::new(String::new()));
             let (options, file_type, path, exists_message, remove_source_data, starting_message) = {
                 let state = manager.state.lock().unwrap_or_else(PoisonError::into_inner);
-                let Some(download) = state.downloading.get(&id) else {
+                let Some(entry) = state.downloading.get(&id) else {
                     return;
                 };
-                let entry = &download.entry;
                 let file_type = entry.file_type();
                 let discovery = &state.discovery_options;
                 let extractor = &state.extractor_options;
@@ -806,7 +794,7 @@ impl Manager {
                             );
                         }
                     })),
-                    download.cancellation_token.clone(),
+                    entry.cancellation_token.clone(),
                 );
                 options.add_arguments([
                     "--verbose",
@@ -922,7 +910,17 @@ impl Manager {
                 if let Some(speed_limit) = extractor.speed_limit() {
                     options.add_arguments(["--limit-rate".to_owned(), format!("{speed_limit}K")]);
                 }
-                options.add_extractor_options(extractor);
+                if !extractor.proxy_url().is_empty() {
+                    options.add_argument("--proxy");
+                    options.add_argument(extractor.proxy_url());
+                }
+                if extractor.cookies_browser() != cookies::Browser::None {
+                    options.add_argument("--cookies-from-browser");
+                    options.add_argument(extractor.cookies_browser().to_argument_string());
+                } else if extractor.cookies_path().exists() {
+                    options.add_argument("--cookies");
+                    options.add_argument(extractor.cookies_path());
+                }
                 if extractor.translate_metadata_and_chapters()
                     && let Some(language) = [
                         state.translator.language().replace('_', "-"),
@@ -1207,8 +1205,8 @@ impl Manager {
                 (
                     options,
                     file_type,
-                    download.path.clone(),
-                    (download.path.exists() && !state.download_options.overwrite_existing_files())
+                    entry.path.clone(),
+                    (entry.path.exists() && !state.download_options.overwrite_existing_files())
                         .then(|| {
                             state
                                 .translator

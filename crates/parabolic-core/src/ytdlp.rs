@@ -1,4 +1,4 @@
-use crate::{cookies, deno, dependencies, extractor, ffmpeg, info, keyring};
+use crate::{deno, dependencies, ffmpeg, info, keyring};
 #[cfg(unix)]
 use process_wrap::tokio::ProcessGroup;
 #[cfg(target_os = "linux")]
@@ -113,20 +113,6 @@ impl Options {
                 self.add_argument("--password");
                 self.add_argument(credential.password());
             }
-        }
-    }
-
-    pub fn add_extractor_options(&mut self, options: &extractor::Options) {
-        if !options.proxy_url().is_empty() {
-            self.add_argument("--proxy");
-            self.add_argument(options.proxy_url());
-        }
-        if options.cookies_browser() != cookies::Browser::None {
-            self.add_argument("--cookies-from-browser");
-            self.add_argument(options.cookies_browser().to_argument_string());
-        } else if options.cookies_path().exists() {
-            self.add_argument("--cookies");
-            self.add_argument(options.cookies_path());
         }
     }
 

@@ -1,4 +1,4 @@
-use crate::{audio, batch, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
+use crate::{audio, batch, cookies, extractor, file, keyring, subtitle, thumbnail, video, ytdlp};
 use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -334,7 +334,21 @@ impl Manager {
         if self.discovery_options.limit_characters {
             options.add_argument("--windows-filenames");
         }
-        options.add_extractor_options(&self.extractor_options);
+        if !self.extractor_options.proxy_url().is_empty() {
+            options.add_argument("--proxy");
+            options.add_argument(self.extractor_options.proxy_url());
+        }
+        if self.extractor_options.cookies_browser() != cookies::Browser::None {
+            options.add_argument("--cookies-from-browser");
+            options.add_argument(
+                self.extractor_options
+                    .cookies_browser()
+                    .to_argument_string(),
+            );
+        } else if self.extractor_options.cookies_path().exists() {
+            options.add_argument("--cookies");
+            options.add_argument(self.extractor_options.cookies_path());
+        }
         options.add_user_arguments(&self.discovery_options.ytdlp_arguments);
         let output = ytdlp::execute(&options).await?;
         if !output.trim_start().starts_with('{') {
