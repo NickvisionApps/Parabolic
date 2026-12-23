@@ -1,0 +1,181 @@
+{
+    "app-id" : "org.nickvision.tubeconverter",
+    "runtime" : "org.freedesktop.Platform",
+    "runtime-version" : "26.08",
+    "sdk" : "org.freedesktop.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin"
+    },
+    "command" : "parabolic",
+    "finish-args":[
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri",
+        "--share=ipc",
+        "--share=network",
+        "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=org.freedesktop.ScreenSaver",
+        "--talk-name=org.freedesktop.secrets",
+        "--filesystem=xdg-download",
+        "--filesystem=~/.config/BraveSoftware/Brave-Browser:ro",
+        "--filesystem=~/.config/chromium:ro",
+        "--filesystem=~/.config/google-chrome:ro",
+        "--filesystem=~/.config/microsoft-edge:ro",
+        "--filesystem=~/.config/mozilla/firefox:ro",
+        "--filesystem=~/.config/naver-whale:ro",
+        "--filesystem=~/.config/opera:ro",
+        "--filesystem=~/.config/vivaldi:ro",
+        "--filesystem=~/.mozilla/firefox:ro",
+        "--filesystem=~/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser:ro",
+        "--filesystem=~/.var/app/com.google.Chrome/config/google-chrome:ro",
+        "--filesystem=~/.var/app/com.microsoft.Edge/config/microsoft-edge:ro",
+        "--filesystem=~/.var/app/com.opera.Opera/config/opera:ro",
+        "--filesystem=~/.var/app/com.vivaldi.Vivaldi/config/vivaldi:ro",
+        "--filesystem=~/.var/app/org.chromium.Chromium/config/chromium:ro",
+        "--filesystem=~/.var/app/org.mozilla.firefox/.mozilla/firefox:ro",
+        "--filesystem=~/.var/app/org.mozilla.firefox/config/mozilla/firefox:ro",
+        "--filesystem=~/snap/chromium/common/chromium:ro",
+        "--filesystem=~/snap/chromium/current/.config/chromium:ro",
+        "--filesystem=~/snap/firefox/common/.mozilla/firefox:ro",
+        "--filesystem=~/snap/opera/current/.config/opera:ro",
+        "--filesystem=~/snap/vivaldi/current/.config/vivaldi:ro"
+    ],
+    "cleanup":[
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "*.a"
+    ],
+    "modules" : [
+        "python3-modules.json",
+        {
+            "name": "aria2",
+            "buildsystem": "simple",
+            "build-commands": [
+                "autoreconf -i",
+                "./configure --prefix=/app --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt",
+                "make -j $FLATPAK_BUILDER_N_JOBS",
+                "make install"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/aria2/aria2.git",
+                    "commit": "412d435b8421915ee5442111c8a6417b2241348d"
+                }
+            ]
+        },
+        {
+            "name": "curl-impersonate",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 curl* /app/bin/"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/lexiforest/curl-impersonate/releases/download/v1.5.2/curl-impersonate-v1.5.2.x86_64-linux-gnu.tar.gz",
+                    "sha256": "29907d879bdc783fc46e5841585c2455d46fec5acdcfc2c65a3aa8485bb49850",
+                    "strip-components": 0,
+                    "only-arches": [
+                        "x86_64"
+                    ]
+                },
+                {
+                    "type": "archive",
+                    "url": "https://github.com/lexiforest/curl-impersonate/releases/download/v1.5.2/curl-impersonate-v1.5.2.aarch64-linux-gnu.tar.gz",
+                    "sha256": "e7d3ef043b01caeea68246645eb43c3a55e6f7f0ac5895bc0ffd99a98b0702c5",
+                    "strip-components": 0,
+                    "only-arches": [
+                        "aarch64"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "deno",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 deno /app/bin/deno"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip",
+                    "sha256": "8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63",
+                    "only-arches": [
+                        "x86_64"
+                    ]
+                },
+                {
+                    "type": "archive",
+                    "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip",
+                    "sha256": "1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c",
+                    "only-arches": [
+                        "aarch64"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ffmpeg",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 bin/* /app/bin/"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-linux64-gpl-8.1.tar.xz",
+                    "sha256": "60021d65d7633b1912f05c88b17705116999c89999aa33d8ca7198b043548741",
+                    "only-arches": [
+                        "x86_64"
+                    ]
+                },
+                {
+                    "type": "archive",
+                    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-linuxarm64-gpl-8.1.tar.xz",
+                    "sha256": "4b9122a19a428557ce7d7db5877c8f706b6f87784f87ed845c58da61d718c96b",
+                    "only-arches": [
+                        "aarch64"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "org.nickvision.tubeconverter",
+            "buildsystem": "simple",
+            "build-options": {
+                "env": {
+                    "CARGO_HOME": "/run/build/org.nickvision.tubeconverter/cargo",
+                    "CARGO_NET_OFFLINE": "true"
+                }
+            },
+            "build-commands": [
+                "cargo --offline build --release --locked -p parabolic-gpui",
+                "install -Dm755 target/release/parabolic -t /app/bin",
+                "mkdir -p /app/share/locale /app/share/org.nickvision.tubeconverter",
+                "cp -r target/release/locale/. /app/share/locale",
+                "cp -r target/release/plugins /app/share/org.nickvision.tubeconverter/plugins",
+                "install -Dm644 resources/linux/org.nickvision.tubeconverter.desktop -t /app/share/applications",
+                "install -Dm644 resources/linux/org.nickvision.tubeconverter.metainfo.xml -t /app/share/metainfo",
+                "install -Dm644 resources/org.nickvision.tubeconverter.svg -t /app/share/icons/hicolor/scalable/apps",
+                "install -Dm644 resources/org.nickvision.tubeconverter-symbolic.svg -t /app/share/icons/hicolor/symbolic/apps"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": "../..",
+                    "skip": [
+                        ".flatpak-builder",
+                        "target"
+                    ]
+                },
+                "cargo-sources.json"
+            ]
+        }
+    ]
+}

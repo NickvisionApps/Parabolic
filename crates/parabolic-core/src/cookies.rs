@@ -1,0 +1,183 @@
+#[cfg(target_os = "linux")]
+use crate::info;
+use ini::{Ini, ParseOption};
+use serde_repr::{Deserialize_repr, Serialize_repr};
+use std::{fs, path::PathBuf};
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[repr(u8)]
+pub enum Browser {
+    #[default]
+    None,
+    Brave,
+    Chrome,
+    Chromium,
+    Edge,
+    Firefox,
+    Opera,
+    Vivaldi,
+    Whale,
+}
+
+#[derive(Clone, Copy)]
+enum FirefoxProfilePriority {
+    DefaultProfile,
+    Install,
+    OtherProfile,
+}
+
+impl Browser {
+    pub fn to_argument_string(&self) -> String {
+        let browser = match self {
+            Browser::None => "",
+            Browser::Brave => "brave",
+            Browser::Chrome => "chrome",
+            Browser::Chromium => "chromium",
+            Browser::Edge => "edge",
+            Browser::Firefox => "firefox",
+            Browser::Opera => "opera",
+            Browser::Vivaldi => "vivaldi",
+            Browser::Whale => "whale",
+        };
+        let mut roots = Vec::<PathBuf>::new();
+        #[cfg(target_os = "linux")]
+        if let Some(home) = dirs::home_dir() {
+            let config = if *info::APP_DEPLOYMENT_MODE == info::DeploymentMode::Flatpak {
+                home.join(".config")
+            } else {
+                dirs::config_dir().unwrap_or_else(|| home.join(".config"))
+            };
+            match self {
+                Browser::None => {}
+                Browser::Brave => roots.push(config.join("BraveSoftware/Brave-Browser")),
+                Browser::Chrome => roots.push(config.join("google-chrome")),
+                Browser::Chromium => roots.push(config.join("chromium")),
+                Browser::Edge => roots.push(config.join("microsoft-edge")),
+                Browser::Firefox => {
+                    roots.push(config.join("mozilla/firefox"));
+                    roots.push(home.join(".mozilla/firefox"));
+                }
+                Browser::Opera => roots.push(config.join("opera")),
+                Browser::Vivaldi => roots.push(config.join("vivaldi")),
+                Browser::Whale => roots.push(config.join("naver-whale")),
+            }
+            match self {
+                Browser::Brave => {
+                    roots.push(
+                        home.join(".var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser"),
+                    );
+                }
+                Browser::Chrome => {
+                    roots.push(home.join(".var/app/com.google.Chrome/config/google-chrome"));
+                }
+                Browser::Chromium => {
+                    roots.push(home.join(".var/app/org.chromium.Chromium/config/chromium"));
+                }
+                Browser::Edge => {
+                    roots.push(home.join(".var/app/com.microsoft.Edge/config/microsoft-edge"));
+                }
+                Browser::Firefox => {
+                    roots.push(home.join(".var/app/org.mozilla.firefox/config/mozilla/firefox"));
+                    roots.push(home.join(".var/app/org.mozilla.firefox/.mozilla/firefox"));
+                }
+                Browser::Opera => {
+                    roots.push(home.join(".var/app/com.opera.Opera/config/opera"));
+                }
+                Browser::Vivaldi => {
+                    roots.push(home.join(".var/app/com.vivaldi.Vivaldi/config/vivaldi"));
+                }
+                _ => {}
+            }
+            match self {
+                Browser::Chromium => {
+                    roots.push(home.join("snap/chromium/common/chromium"));
+                    roots.push(home.join("snap/chromium/current/.config/chromium"));
+                }
+                Browser::Firefox => roots.push(home.join("snap/firefox/common/.mozilla/firefox")),
+                Browser::Opera => roots.push(home.join("snap/opera/current/.config/opera")),
+                Browser::Vivaldi => roots.push(home.join("snap/vivaldi/current/.config/vivaldi")),
+                _ => {}
+            }
+        }
+        #[cfg(target_os = "macos")]
+        if *self == Browser::Firefox
+            && let Some(home) = dirs::home_dir()
+        {
+            roots.push(home.join("Library/Application Support/Firefox"));
+        }
+        #[cfg(target_os = "windows")]
+        if *self == Browser::Firefox
+            && let Some(config) = dirs::config_dir()
+        {
+            roots.push(config.join("Mozilla/Firefox"));
+        }
+        for root in roots {
+            if *self == Browser::Firefox {
+                if let Ok(ini) = Ini::load_from_file_opt(
+                    root.join("profiles.ini"),
+                    ParseOption {
+                        enabled_escape: false,
+                        enabled_quote: false,
+                        ..Default::default()
+                    },
+                ) {
+                    for priority in [
+                        FirefoxProfilePriority::Install,
+                        FirefoxProfilePriority::DefaultProfile,
+                        FirefoxProfilePriority::OtherProfile,
+                    ] {
+                        for (section, properties) in &ini {
+                            let Some(name) = section else {
+                                continue;
+                            };
+                            let is_profile = name
+                                .get(..7)
+                                .is_some_and(|s| s.eq_ignore_ascii_case("profile"));
+                            let candidate = match priority {
+                                FirefoxProfilePriority::DefaultProfile
+                                    if is_profile
+                                        && properties.get_all("Default").next_back()
+                                            == Some("1") =>
+                                {
+                                    properties.get_all("Path").next_back()
+                                }
+                                FirefoxProfilePriority::Install
+                                    if name
+                                        .get(..7)
+                                        .is_some_and(|s| s.eq_ignore_ascii_case("install")) =>
+                                {
+                                    properties.get_all("Default").next_back()
+                                }
+                                FirefoxProfilePriority::OtherProfile
+                                    if is_profile
+                                        && properties.get_all("Default").next_back()
+                                            != Some("1") =>
+                                {
+                                    properties.get_all("Path").next_back()
+                                }
+                                _ => continue,
+                            };
+                            if let Some(candidate) = candidate.filter(|path| !path.is_empty()) {
+                                let path = root.join(candidate);
+                                if path.join("cookies.sqlite").is_file() {
+                                    return format!("{}:{}", browser, path.display());
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if root.join("Cookies").is_file()
+                || root.join("Network/Cookies").is_file()
+                || fs::read_dir(&root).is_ok_and(|entries| {
+                    entries.flatten().any(|entry| {
+                        entry.path().join("Cookies").is_file()
+                            || entry.path().join("Network/Cookies").is_file()
+                    })
+                })
+            {
+                return format!("{}:{}", browser, root.display());
+            }
+        }
+        browser.to_owned()
+    }
+}

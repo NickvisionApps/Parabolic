@@ -5,18 +5,25 @@ on:
     branches: [ "main" ]
     types: [ "review_requested", "ready_for_review" ]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Git ref to check out"
+        type: string
+        required: true
 name: Flatpak
 permissions:
   id-token: write
   contents: read
 jobs:
-  gnome-flatpak:
-    name: "GNOME on Flatpak"
+  gpui-flatpak:
+    name: "GPUI on Flatpak"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
       options: --privileged
     strategy:
+      fail-fast: false
       matrix:
         variant:
           - arch: x86_64
@@ -25,12 +32,15 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.variant.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          bundle: org.nickvision.tubeconverter.flatpak
-          manifest-path: flatpak/org.nickvision.tubeconverter.json
-          cache-key: flatpak-builder-${{ github.sha }}
+          bundle: org.nickvision.tubeconverter.${{ matrix.variant.arch }}.flatpak
+          manifest-path: resources/linux/org.nickvision.tubeconverter.json
+          cache-key: flatpak-builder-${{ inputs.tag || github.sha }}
           arch: ${{ matrix.variant.arch }}
           restore-cache: true
           verbose: true
+          artifact-name: org.nickvision.tubeconverter.${{ matrix.variant.arch }}.flatpak

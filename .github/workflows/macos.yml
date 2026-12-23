@@ -5,47 +5,76 @@ on:
     branches: [ "main" ]
     types: [ "review_requested", "ready_for_review" ]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Git ref to check out"
+        type: string
+        required: true
 name: macOS
 permissions:
   id-token: write
   contents: read
 env:
-  PROJECT_NAME: Nickvision.Parabolic.GNOME
-  APP_NAME: Parabolic
+  ASSET_NAME: NickvisionParabolic
 jobs:
-  gnome-macos:
-    name: "GNOME on macOS"
+  gpui-macos:
+    name: "GPUI on macOS"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     strategy:
+      fail-fast: false
       matrix:
         variant:
           - arch: arm64
             runner: macos-latest
-            runtime: osx-arm64
+            deno: aarch64
+            ffmpeg: arm64
           - arch: x64
             runner: macos-15-intel
-            runtime: osx-x64
+            deno: x86_64
+            ffmpeg: amd64
     runs-on: ${{ matrix.variant.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
-          submodules: recursive
-      - name: "Setup Environment"
+          ref: ${{ inputs.tag || github.ref }}
+      - name: "Setup environment"
         run: |
-          brew install gtk4 libadwaita blueprint-compiler gettext glib aria2 ffmpeg deno
-          curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.03.17/yt-dlp_macos" -o "${{ github.workspace }}/resources/macos/yt-dlp"
-          chmod +x "${{ github.workspace }}/resources/macos/yt-dlp"
-      - uses: actions/setup-dotnet@v5
+          brew install aria2 dylibbundler gettext
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+          xcrun --sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
         with:
-          dotnet-version: '10.0.x'
-      - name: "Restore"
-        run: dotnet restore ${{ env.PROJECT_NAME }} --runtime ${{ matrix.variant.runtime }} /p:PublishReadyToRun=true
-      - name: "Package"
-        working-directory: ${{ github.workspace }}
+          key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
+      - name: "Build"
+        run: cargo build --release --locked -p parabolic-gpui
+      - name: "Bundle"
+        env:
+          PARABOLIC_BUNDLE_ONLY: 1
+        run: ./resources/macos/bundle.sh target/release/parabolic
+      - name: "Dependencies"
         run: |
-          chmod +x resources/macos/publish-and-package.sh
-          ./resources/macos/publish-and-package.sh ${{ matrix.variant.runtime }}
-      - uses: actions/upload-artifact@v4
+          APP_DIR="target/release/Parabolic.app"
+          curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos" -o "$APP_DIR/Contents/MacOS/yt-dlp"
+          curl -L "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.deno }}-apple-darwin.zip" -o deno.zip
+          unzip -o deno.zip -d "$APP_DIR/Contents/MacOS"
+          for TOOL in ffmpeg ffprobe ffplay; do
+            curl -L "https://ffmpeg.martin-riedl.de/redirect/latest/macos/${{ matrix.variant.ffmpeg }}/release/$TOOL.zip" -o "$TOOL.zip"
+            unzip -o "$TOOL.zip" -d "$APP_DIR/Contents/MacOS"
+          done
+          cp "$(brew --prefix aria2)/bin/aria2c" "$APP_DIR/Contents/MacOS/aria2c"
+          dylibbundler -cd -of -b -x "$APP_DIR/Contents/MacOS/aria2c" -d "$APP_DIR/Contents/Frameworks" -p @executable_path/../Frameworks/
+          chmod +x "$APP_DIR"/Contents/MacOS/*
+      - name: "Sign"
+        run: codesign --force --deep --sign - target/release/Parabolic.app
+      - name: "Disk image"
+        run: |
+          mkdir dmg
+          cp -R target/release/Parabolic.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Parabolic -srcfolder dmg -ov -format UDZO "${{ env.ASSET_NAME }}-${{ matrix.variant.arch }}.dmg"
+      - uses: actions/upload-artifact@v7
         with:
-          path: ${{ github.workspace }}/resources/macos/*.app
-          name: ${{ env.APP_NAME }}-${{ matrix.variant.arch }}
+          path: ${{ env.ASSET_NAME }}-${{ matrix.variant.arch }}.dmg
+          name: ${{ env.ASSET_NAME }}-${{ matrix.variant.arch }}.dmg

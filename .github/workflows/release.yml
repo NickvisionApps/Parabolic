@@ -1,0 +1,75 @@
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag to release (e.g. 2027.1.0 or 2027.1.0-beta1)"
+        type: string
+        required: true
+      changelog:
+        description: "Release notes (use \\n for new lines)"
+        type: string
+        required: true
+name: Release
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  tag:
+    name: "Create tag"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: "Create tag"
+        run: |
+          if ! git ls-remote --exit-code --tags origin "refs/tags/${{ inputs.tag }}" > /dev/null; then
+            git tag "${{ inputs.tag }}"
+            git push origin "refs/tags/${{ inputs.tag }}"
+          fi
+  windows:
+    name: "GPUI on Windows"
+    needs: tag
+    uses: ./.github/workflows/windows.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}
+  macos:
+    name: "GPUI on macOS"
+    needs: tag
+    uses: ./.github/workflows/macos.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}
+  linux:
+    name: "GPUI on Linux"
+    needs: tag
+    uses: ./.github/workflows/linux.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}
+  flatpak:
+    name: "GPUI on Flatpak"
+    needs: tag
+    uses: ./.github/workflows/flatpak.yml
+    secrets: inherit
+    with:
+      tag: ${{ inputs.tag }}
+  publish:
+    name: "Publish"
+    needs: [ windows, macos, linux, flatpak ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: bundles
+          merge-multiple: true
+      - name: "Changelog"
+        env:
+          CHANGELOG: ${{ inputs.changelog }}
+        run: printf '%s\n' "${CHANGELOG//\\n/$'\n'}" > changelog.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: V${{ inputs.tag }}
+          body_path: changelog.md
+          prerelease: ${{ contains(inputs.tag, '-') }}
+          files: bundles/*
