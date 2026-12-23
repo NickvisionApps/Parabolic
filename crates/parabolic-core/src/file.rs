@@ -315,12 +315,8 @@ impl fmt::Display for Format {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut sections: Vec<String> = match self.kind {
             Kind::Video => vec![
-                self.video_resolution
-                    .as_ref()
-                    .map(|resolution| resolution.to_string()),
-                self.audio_language
-                    .as_ref()
-                    .map(|language| language.to_string()),
+                self.video_resolution.as_ref().map(ToString::to_string),
+                self.audio_language.as_ref().map(ToString::to_string),
                 self.video_codec
                     .filter(|codec| *codec != video::Codec::Any)
                     .map(|codec| codec.to_string()),
@@ -334,18 +330,12 @@ impl fmt::Display for Format {
             ],
             Kind::Audio => vec![
                 self.bitrate.map(|bitrate| format!("{bitrate}k")),
-                self.audio_language
-                    .as_ref()
-                    .map(|language| language.to_string()),
+                self.audio_language.as_ref().map(ToString::to_string),
                 self.audio_codec
                     .filter(|codec| *codec != audio::Codec::Any)
                     .map(|codec| codec.to_string()),
             ],
-            Kind::Image => vec![
-                self.video_resolution
-                    .as_ref()
-                    .map(|resolution| resolution.to_string()),
-            ],
+            Kind::Image => vec![self.video_resolution.as_ref().map(ToString::to_string)],
             Kind::Unknown => Vec::new(),
         }
         .into_iter()
