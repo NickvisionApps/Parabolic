@@ -159,7 +159,6 @@ impl Store {
         if credential.name.is_empty() {
             return Err(Error::EmptyName);
         }
-        let mut transaction = self.pool.begin().await?;
         sqlx::query(
             "INSERT INTO credentials (name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?)",
         )
@@ -170,7 +169,7 @@ impl Store {
         .bind(&credential.note)
         .bind(credential.created_on)
         .bind(credential.modified_on)
-        .execute(&mut *transaction)
+        .execute(&self.pool)
         .await
         .map_err(|e| {
             if e.as_database_error()
@@ -181,15 +180,26 @@ impl Store {
                 Error::from(e)
             }
         })?;
-        if !credential.password.is_empty() {
-            let credential = credential.clone();
-            tokio::task::spawn_blocking(move || {
-                ::keyring::Entry::new(info::APP_ID, &credential.name)
-                    .and_then(|entry| entry.set_password(&credential.password))
-            })
-            .await??;
+        if !credential.password.is_empty()
+            && let Err(error) = async {
+                tokio::task::spawn_blocking({
+                    let credential = credential.clone();
+                    move || {
+                        ::keyring::Entry::new(info::APP_ID, &credential.name)
+                            .and_then(|entry| entry.set_password(&credential.password))
+                    }
+                })
+                .await??;
+                Ok(())
+            }
+            .await
+        {
+            sqlx::query("DELETE FROM credentials WHERE name = ?")
+                .bind(&credential.name)
+                .execute(&self.pool)
+                .await?;
+            return Err(error);
         }
-        transaction.commit().await?;
         Ok(())
     }
 
@@ -253,7 +263,28 @@ impl Store {
         if credential.name.is_empty() {
             return Err(Error::EmptyName);
         }
-        let mut transaction = self.pool.begin().await?;
+        sqlx::query("SELECT 1 FROM credentials WHERE name = ?")
+            .bind(&credential.name)
+            .fetch_optional(&self.pool)
+            .await?
+            .ok_or(Error::NotFound)?;
+        match tokio::task::spawn_blocking({
+            let credential = credential.clone();
+            move || {
+                ::keyring::Entry::new(info::APP_ID, &credential.name).and_then(|entry| {
+                    if credential.password.is_empty() {
+                        entry.delete_credential()
+                    } else {
+                        entry.set_password(&credential.password)
+                    }
+                })
+            }
+        })
+        .await?
+        {
+            Ok(()) | Err(::keyring::Error::NoEntry) => {}
+            Err(e) => return Err(Error::Platform(e)),
+        }
         if sqlx::query(
             "UPDATE credentials SET url = ?, username = ?, icon = ?, note = ?, modified_on = unixepoch() WHERE name = ?",
         )
@@ -262,29 +293,13 @@ impl Store {
         .bind(&credential.icon)
         .bind(&credential.note)
         .bind(&credential.name)
-        .execute(&mut *transaction)
+        .execute(&self.pool)
         .await?
         .rows_affected()
             == 0
         {
             return Err(Error::NotFound);
         }
-        let credential = credential.clone();
-        match tokio::task::spawn_blocking(move || {
-            ::keyring::Entry::new(info::APP_ID, &credential.name).and_then(|entry| {
-                if credential.password.is_empty() {
-                    entry.delete_credential()
-                } else {
-                    entry.set_password(&credential.password)
-                }
-            })
-        })
-        .await?
-        {
-            Ok(()) | Err(::keyring::Error::NoEntry) => {}
-            Err(e) => return Err(Error::Platform(e)),
-        }
-        transaction.commit().await?;
         Ok(())
     }
 }

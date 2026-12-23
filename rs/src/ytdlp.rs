@@ -63,7 +63,7 @@ impl Options {
             .and_then(|path| path.parent().map(|directory| directory.join("plugins")))
             .filter(|plugins| plugins.exists())
         {
-            arguments.push("--plugins".into());
+            arguments.push("--plugin-dir".into());
             arguments.push(plugins.into_os_string());
         }
         Self {
@@ -174,15 +174,14 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
         .wrap(CreationFlags(CREATE_NO_WINDOW))
         .wrap(JobObject);
     let mut child = command.spawn()?;
-    let Some(stdout) = child.stdout().take() else {
-        return Err(Error::MissingOutput);
-    };
-    let Some(mut stderr) = child.stderr().take() else {
+    let (Some(stdout), Some(mut stderr)) = (child.stdout().take(), child.stderr().take()) else {
+        let _ = child.start_kill();
+        let _ = child.wait().await;
         return Err(Error::MissingOutput);
     };
     let mut output = Vec::new();
     let mut error = Vec::new();
-    let Some(_) = options
+    match options
         .cancellation_token
         .run_until_cancelled(async {
             tokio::try_join!(
@@ -202,12 +201,16 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
             )
         })
         .await
-        .transpose()?
-    else {
-        let _ = child.start_kill();
-        let _ = child.wait().await;
-        return Err(Error::Cancelled);
-    };
+    {
+        Some(Ok(_)) => {}
+        result => {
+            let _ = child.start_kill();
+            let _ = child.wait().await;
+            return Err(result
+                .and_then(Result::err)
+                .map_or(Error::Cancelled, Error::Io));
+        }
+    }
     if child.wait().await?.success() {
         Ok(String::from_utf8(output)
             .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned()))
