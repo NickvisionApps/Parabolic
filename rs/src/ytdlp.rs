@@ -196,7 +196,7 @@ pub async fn execute(options: &Options) -> Result<String, Error> {
                         }
                         line.clear();
                     }
-                    Ok::<(), io::Error>(())
+                    Ok(())
                 },
                 stderr.read_to_end(&mut error)
             )

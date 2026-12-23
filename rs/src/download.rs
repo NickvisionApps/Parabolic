@@ -322,7 +322,7 @@ fn deserialize_format_ids<'de, D: Deserializer<'de>>(
     HashMap::<String, String>::deserialize(deserializer)?
         .into_iter()
         .map(|(key, value)| {
-            serde_json::from_str::<file::Type>(&key)
+            serde_json::from_str(&key)
                 .map(|file_type| (file_type, value))
                 .map_err(serde::de::Error::custom)
         })

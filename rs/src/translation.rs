@@ -213,7 +213,7 @@ impl Translator {
                 } else {
                     width.parse::<usize>()
                 },
-                precision.map(str::parse::<usize>).transpose(),
+                precision.map(str::parse).transpose(),
             ) else {
                 result.push('{');
                 rest = &rest[1..];
