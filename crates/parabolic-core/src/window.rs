@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     collapse_sidebar: bool,
@@ -43,6 +43,9 @@ impl Options {
     }
 
     pub fn set_geometry(&mut self, value: WindowGeometry) {
+        if self.geometry == value {
+            return;
+        }
         self.geometry = value;
     }
 

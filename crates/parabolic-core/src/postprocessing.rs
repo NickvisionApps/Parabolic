@@ -45,7 +45,7 @@ pub struct Argument {
     step: Step,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     #[serde(deserialize_with = "deserialize_arguments")]

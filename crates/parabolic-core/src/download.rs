@@ -30,7 +30,7 @@ pub struct Entry {
     video_resolution: Option<video::Resolution>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     max_number_of_active_downloads: i32,
@@ -39,7 +39,7 @@ pub struct Options {
     ytdlp_arguments: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct PreviousDownloadOptions {
     audio_bitrate: f64,
