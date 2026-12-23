@@ -37,9 +37,7 @@ pub enum FrameRate {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Resolution {
-    #[serde(alias = "Height")]
     height: i32,
-    #[serde(alias = "Width")]
     width: i32,
 }
 

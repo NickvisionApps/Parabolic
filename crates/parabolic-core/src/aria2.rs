@@ -5,14 +5,8 @@ use std::path::PathBuf;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(alias = "UseAria")]
     use_aria: bool,
-    #[serde(
-        rename = "ariaMaxConnectionsPerServer",
-        alias = "AriaMaxConnectionsPerServer"
-    )]
     max_connections_per_server: i32,
-    #[serde(rename = "ariaMinSplitSize", alias = "AriaMinSplitSize")]
     min_split_size: i32,
 }
 

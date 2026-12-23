@@ -44,11 +44,11 @@ pub struct Info {
     version: Version,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(alias = "AllowPreviewUpdates")]
     allow_preview_updates: bool,
+    automatically_check_for_updates: bool,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -94,6 +94,23 @@ impl Options {
 
     pub fn set_allow_preview_updates(&mut self, value: bool) {
         self.allow_preview_updates = value;
+    }
+
+    pub fn automatically_check_for_updates(&self) -> bool {
+        self.automatically_check_for_updates
+    }
+
+    pub fn set_automatically_check_for_updates(&mut self, value: bool) {
+        self.automatically_check_for_updates = value;
+    }
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            allow_preview_updates: false,
+            automatically_check_for_updates: true,
+        }
     }
 }
 

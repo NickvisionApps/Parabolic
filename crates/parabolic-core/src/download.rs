@@ -33,52 +33,33 @@ pub struct Entry {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(alias = "MaxNumberOfActiveDownloads")]
     max_number_of_active_downloads: i32,
-    #[serde(alias = "OverwriteExistingFiles")]
     overwrite_existing_files: bool,
-    #[serde(alias = "PreventSuspend")]
     prevent_suspend: bool,
-    #[serde(rename = "ytdlpDownloadArgs", alias = "YtdlpDownloadArgs")]
     ytdlp_arguments: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct PreviousDownloadOptions {
-    #[serde(alias = "AudioBitrate")]
     audio_bitrate: f64,
-    #[serde(alias = "AudioFormatIds", deserialize_with = "deserialize_format_ids")]
+    #[serde(deserialize_with = "deserialize_format_ids")]
     audio_format_ids: HashMap<file::Type, String>,
-    #[serde(alias = "AudioOnlyFileType")]
     audio_only_file_type: file::Type,
-    #[serde(alias = "DownloadImmediatelyAsAudio")]
     download_immediately_as_audio: bool,
-    #[serde(alias = "DownloadImmediatelyAsVideo")]
     download_immediately_as_video: bool,
-    #[serde(alias = "ExportDescription")]
     export_description: bool,
-    #[serde(rename = "exportM3U", alias = "ExportM3U")]
     export_m3u: bool,
-    #[serde(alias = "FullFileType")]
     full_file_type: file::Type,
-    #[serde(alias = "NumberTitles")]
     number_titles: bool,
-    #[serde(alias = "PostprocessingArgumentNames")]
     postprocessing_argument_names: Vec<String>,
-    #[serde(alias = "ReverseDownloadOrder")]
     reverse_download_order: bool,
-    #[serde(alias = "SaveFolder")]
     save_folder: PathBuf,
-    #[serde(alias = "SplitChapters")]
     split_chapters: bool,
-    #[serde(alias = "SubtitleLanguages")]
     subtitle_languages: Vec<subtitle::Language>,
-    #[serde(alias = "VideoFormatIds", deserialize_with = "deserialize_format_ids")]
+    #[serde(deserialize_with = "deserialize_format_ids")]
     video_format_ids: HashMap<file::Type, String>,
-    #[serde(alias = "VideoOnlyFileType")]
     video_only_file_type: file::Type,
-    #[serde(alias = "VideoResolution")]
     video_resolution: video::Resolution,
 }
 

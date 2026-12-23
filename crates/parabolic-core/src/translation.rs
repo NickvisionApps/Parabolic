@@ -20,7 +20,6 @@ pub enum Error {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(rename = "translationLanguage", alias = "TranslationLanguage")]
     language: String,
 }
 

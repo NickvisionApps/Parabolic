@@ -5,19 +5,12 @@ use std::path::{Path, PathBuf};
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(alias = "CookiesBrowser")]
     cookies_browser: cookies::Browser,
-    #[serde(alias = "CookiesPath")]
     cookies_path: PathBuf,
-    #[serde(alias = "ProxyUrl")]
     proxy_url: String,
-    #[serde(alias = "SpeedLimit")]
     speed_limit: Option<i32>,
-    #[serde(alias = "TranslateMetadataAndChapters")]
     translate_metadata_and_chapters: bool,
-    #[serde(alias = "UsePartFiles")]
     use_part_files: bool,
-    #[serde(rename = "youTubeSponsorBlock", alias = "YouTubeSponsorBlock")]
     youtube_sponsor_block: bool,
 }
 

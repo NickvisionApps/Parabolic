@@ -24,15 +24,12 @@ pub struct Credential {
     created_on: i64,
     icon: String,
     modified_on: i64,
-    #[serde(alias = "Name")]
     name: String,
     note: String,
-    #[serde(alias = "Password", skip_serializing)]
+    #[serde(skip_serializing)]
     #[sqlx(skip)]
     password: String,
-    #[serde(alias = "Url")]
     url: String,
-    #[serde(alias = "Username")]
     username: String,
 }
 

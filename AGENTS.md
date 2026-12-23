@@ -23,6 +23,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 
 - `info`: app constants (`APP_ID`, `APP_NAME`, `APP_VERSION`, URLs, `APP_CHANGELOG`, whose lines are always ordered brand new features first, then improvements, then fixes) and `APP_DEPLOYMENT_MODE` (`AppImage`, `Flatpak`, `Local`, `MacOsBundle`, `Wsl`), detected once from the executable path and the environment.
 - `config`: asynchronous module-level getters and setters for app settings in the SQLite `config` table. Keys are snake_case and values are JSON in `TEXT`; each options struct is stored as one value. A missing key returns the corresponding default, while database or decoding errors are returned. Existing `config.json` files are not imported.
+- `window`: `Theme`, `WindowGeometry` and `Options` group theme, window geometry, startup disclaimer and sidebar state.
 - `translation`: `Translator` loads gettext catalogs from the locale directory and reads `Options` from config during asynchronous construction and `reload()`. Translation methods are synchronous; after changing the language, reload the translator and refresh displayed strings. Methods `_g _n _p _pn` return translated strings; `_f _fn _fp _fpn` also format `{}` / `{0}` placeholders with arguments.
 - `database`: `connect()` caches one SQLite pool for `<config dir>/Nickvision Parabolic/parabolic.db` and runs the migrations.
 - `keyring`: `Credential` and asynchronous module-level CRUD functions. Metadata lives in the `credentials` table and passwords in the system keyring under `info::APP_ID`. `add_or_update` requires a nonempty name and password; `get_all` returns metadata without passwords, `get` loads a password (or an empty string if no keyring entry exists), and `clear` removes both keyring entries and database records.
@@ -37,7 +38,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 - `batch`: reads batch files of URLs with optional save folders and filenames.
 - `m3u`: `M3uFile` writes a playlist header and optional title, adds download entries using full paths or paths relative to their save folders, and writes the playlist asynchronously with an `.m3u` extension. Adding reports errors for generic file types and invalid paths; bulk addition processes every entry and returns all errors.
 - `recovery`: `Record` and asynchronous module-level CRUD functions store `download::Entry` JSON in the `recovery` table. Passwords are never stored. `get_all()` only lists rows without resolving passwords; `get(id)` resolves a credential by name, leaves it marked required if the credential metadata is missing, and returns other keyring errors.
-- `update`: asynchronous module-level functions check GitHub releases (cached in `<cache dir>/NickvisionApps/Parabolic/releases.json`) and download the platform asset. Update checks read update options from config.
+- `update`: `Options` includes automatic-update and preview-update settings; asynchronous module-level functions check GitHub releases (cached in `<cache dir>/NickvisionApps/Parabolic/releases.json`) and download the platform asset. Update checks read update options from config.
 - `dependencies`, `ffmpeg`, `deno`: locate executables next to the app, on `PATH` or in the data directory.
 
 ## Runtime paths
@@ -124,7 +125,7 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 
 - Put default values in `impl Default` (or `#[derive(Default)]`), and have `new()` return `Self::default()` when it takes no arguments. Never write it the other way round.
 - Operations that need persisted app settings read them asynchronously through the `config` module instead of maintaining independently updated option copies. Stateful objects that cache derived data, such as `Translator`, reload it when settings change.
-- Serialized options use `#[serde(default, rename_all = "camelCase")]`, with `alias` for the legacy PascalCase keys, so existing config files keep loading.
+- Serialized options use `#[serde(default, rename_all = "camelCase")]` without field-level renames or legacy PascalCase aliases.
 - Serialized enums are stored as integers, never as variant-name strings: derive `Serialize_repr` and `Deserialize_repr` from `serde_repr` with the smallest integer `#[repr]` that fits, `u8` first, then `u16`. Use a signed repr only when a value is negative, as in `history::Length` (`i16`, `Forever = -1`). The stored value is the variant's discriminant, so append new variants at the end (or give them explicit values) and never reorder existing ones.
 
 ### Errors

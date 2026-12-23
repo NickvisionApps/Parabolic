@@ -56,13 +56,11 @@ pub struct Format {
 #[serde(default)]
 pub struct TimeFrame {
     #[serde(
-        alias = "End",
         deserialize_with = "deserialize_seconds",
         serialize_with = "serialize_seconds"
     )]
     end: Duration,
     #[serde(
-        alias = "Start",
         deserialize_with = "deserialize_seconds",
         serialize_with = "serialize_seconds"
     )]

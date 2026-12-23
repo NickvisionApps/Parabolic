@@ -34,9 +34,7 @@ pub enum Length {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(rename = "historyLength", alias = "HistoryLength")]
     length: Length,
-    #[serde(rename = "historySortNewestFirst", alias = "HistorySortNewestFirst")]
     sort_newest: bool,
 }
 

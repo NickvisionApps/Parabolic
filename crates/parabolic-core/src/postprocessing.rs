@@ -38,38 +38,24 @@ pub enum Step {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Argument {
-    #[serde(alias = "Args")]
     args: String,
-    #[serde(alias = "Executable")]
     executable: Executable,
-    #[serde(alias = "Name")]
     name: String,
-    #[serde(alias = "Step", alias = "postProcessor", alias = "PostProcessor")]
+    #[serde(alias = "postProcessor")]
     step: Step,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    #[serde(
-        rename = "postprocessingArguments",
-        alias = "PostprocessingArguments",
-        deserialize_with = "deserialize_arguments"
-    )]
+    #[serde(deserialize_with = "deserialize_arguments")]
     arguments: Vec<Argument>,
-    #[serde(alias = "CropAudioThumbnails")]
     crop_audio_thumbnails: bool,
-    #[serde(alias = "EmbedChapters")]
     embed_chapters: bool,
-    #[serde(alias = "EmbedMetadata")]
     embed_metadata: bool,
-    #[serde(alias = "EmbedSubtitles")]
     embed_subtitles: bool,
-    #[serde(alias = "EmbedThumbnails")]
     embed_thumbnails: bool,
-    #[serde(alias = "RemoveSourceData")]
     remove_source_data: bool,
-    #[serde(rename = "postprocessingThreads", alias = "PostprocessingThreads")]
     threads: i32,
 }
 

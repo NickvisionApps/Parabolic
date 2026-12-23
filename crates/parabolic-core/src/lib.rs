@@ -22,4 +22,5 @@ pub mod thumbnail;
 pub mod translation;
 pub mod update;
 pub mod video;
+pub mod window;
 pub mod ytdlp;
