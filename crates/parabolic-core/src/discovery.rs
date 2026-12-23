@@ -1,4 +1,4 @@
-use crate::{audio, batch, config, cookies, file, keyring, subtitle, thumbnail, video, ytdlp};
+use crate::{audio, batch, config, cookies, file, keyring, subtitle, video, ytdlp};
 use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -284,8 +284,8 @@ impl Entry {
         &self.suggested_save_folder
     }
 
-    pub fn thumbnail(&self) -> thumbnail::Image {
-        thumbnail::Image::new(&self.thumbnail_url)
+    pub fn thumbnail_url(&self) -> &str {
+        &self.thumbnail_url
     }
 
     pub fn time_frame(&self) -> &file::TimeFrame {

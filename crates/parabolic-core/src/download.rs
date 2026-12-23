@@ -173,6 +173,14 @@ impl Entry {
         self.file_type = value;
     }
 
+    pub fn path(&self) -> PathBuf {
+        self.save_folder.join(format!(
+            "{}{}",
+            self.save_filename,
+            self.file_type.dot_extension()
+        ))
+    }
+
     pub fn playlist_position(&self) -> Option<u64> {
         self.playlist_position
     }
