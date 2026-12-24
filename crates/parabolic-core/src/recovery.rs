@@ -1,5 +1,5 @@
 use crate::{database, download, keyring};
-use sqlx::types::Json;
+use rusqlite::{OptionalExtension, params};
 use std::slice;
 
 #[derive(Debug, thiserror::Error)]
@@ -7,23 +7,20 @@ pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),
     #[error(transparent)]
+    Json(#[from] serde_json::Error),
+    #[error(transparent)]
     Keyring(#[from] keyring::Error),
     #[error("the recovered download could not be found")]
     NotFound,
+    #[error(transparent)]
+    Sqlite(#[from] rusqlite::Error),
 }
 
-#[derive(Debug, Clone, sqlx::FromRow)]
+#[derive(Debug, Clone)]
 pub struct Record {
     credential_required: bool,
-    #[sqlx(json)]
     entry: download::Entry,
     id: u32,
-}
-
-impl From<sqlx::Error> for Error {
-    fn from(error: sqlx::Error) -> Self {
-        Self::Database(database::Error::Sqlx(error))
-    }
 }
 
 impl Record {
@@ -33,6 +30,20 @@ impl Record {
             entry,
             id,
         }
+    }
+
+    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+        Ok(Self {
+            credential_required: row.get(2)?,
+            entry: serde_json::from_value(row.get(1)?).or_else(|error| {
+                Err(rusqlite::Error::FromSqlConversionFailure(
+                    1,
+                    row.get_ref(1)?.data_type(),
+                    Box::new(error),
+                ))
+            })?,
+            id: row.get(0)?,
+        })
     }
 
     pub fn credential_required(&self) -> bool {
@@ -48,50 +59,51 @@ impl Record {
     }
 }
 
-pub async fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record)).await
+pub fn add_or_update(record: &Record) -> Result<(), Error> {
+    add_or_update_all(slice::from_ref(record))
 }
 
-pub async fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
+pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
     if records.is_empty() {
         return Ok(());
     }
-    let mut transaction = database::connect().await?.begin().await?;
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
     for record in records {
-        sqlx::query(
+        transaction.execute(
             "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
-        )
-        .bind(record.id)
-        .bind(Json(&record.entry))
-        .bind(record.credential_required)
-        .execute(&mut *transaction)
-        .await?;
+            params![
+                record.id,
+                serde_json::to_value(&record.entry)?,
+                record.credential_required
+            ],
+        )?;
     }
-    transaction.commit().await?;
+    transaction.commit()?;
     Ok(())
 }
 
-pub async fn clear() -> Result<(), Error> {
-    sqlx::query("DELETE FROM recovery")
-        .execute(&database::connect().await?)
-        .await?;
+pub fn clear() -> Result<(), Error> {
+    database::connect()?.execute("DELETE FROM recovery", [])?;
     Ok(())
 }
 
-pub async fn get(id: u32) -> Result<Record, Error> {
-    let mut record: Record =
-        sqlx::query_as("SELECT id, entry, credential_required FROM recovery WHERE id = ?")
-            .bind(id)
-            .fetch_optional(&database::connect().await?)
-            .await?
-            .ok_or(Error::NotFound)?;
+pub fn get(id: u32) -> Result<Record, Error> {
+    let mut record = database::connect()?
+        .query_row(
+            "SELECT id, entry, credential_required FROM recovery WHERE id = ?",
+            params![id],
+            Record::from_row,
+        )
+        .optional()?
+        .ok_or(Error::NotFound)?;
     if record.credential_required
         && let Some(name) = record
             .entry
             .credential()
             .map(|credential| credential.name().to_owned())
     {
-        match keyring::get(&name).await {
+        match keyring::get(&name) {
             Ok(credential) => {
                 record.entry.set_credential(Some(credential));
                 record.credential_required = false;
@@ -103,38 +115,31 @@ pub async fn get(id: u32) -> Result<Record, Error> {
     Ok(record)
 }
 
-pub async fn get_all() -> Result<Vec<Record>, Error> {
-    Ok(
-        sqlx::query_as("SELECT id, entry, credential_required FROM recovery ORDER BY id")
-            .fetch_all(&database::connect().await?)
-            .await?,
-    )
+pub fn get_all() -> Result<Vec<Record>, Error> {
+    let connection = database::connect()?;
+    let mut statement =
+        connection.prepare("SELECT id, entry, credential_required FROM recovery ORDER BY id")?;
+    Ok(statement
+        .query_map([], Record::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
-pub async fn remove(id: u32) -> Result<(), Error> {
-    if sqlx::query("DELETE FROM recovery WHERE id = ?")
-        .bind(id)
-        .execute(&database::connect().await?)
-        .await?
-        .rows_affected()
-        == 0
-    {
+pub fn remove(id: u32) -> Result<(), Error> {
+    if database::connect()?.execute("DELETE FROM recovery WHERE id = ?", params![id])? == 0 {
         return Err(Error::NotFound);
     }
     Ok(())
 }
 
-pub async fn remove_all(ids: &[u32]) -> Result<(), Error> {
+pub fn remove_all(ids: &[u32]) -> Result<(), Error> {
     if ids.is_empty() {
         return Ok(());
     }
-    let mut transaction = database::connect().await?.begin().await?;
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
     for id in ids {
-        sqlx::query("DELETE FROM recovery WHERE id = ?")
-            .bind(id)
-            .execute(&mut *transaction)
-            .await?;
+        transaction.execute("DELETE FROM recovery WHERE id = ?", params![id])?;
     }
-    transaction.commit().await?;
+    transaction.commit()?;
     Ok(())
 }

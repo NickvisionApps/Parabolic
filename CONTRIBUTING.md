@@ -166,11 +166,11 @@ The repository is a [Cargo workspace](https://doc.rust-lang.org/cargo/reference/
 
 A library containing all of the platform-independent logic of the app:
 
-- `migrations` => The [sqlx](https://github.com/launchbadge/sqlx) migrations for Parabolic's database.
+- `migrations` => SQL migrations for Parabolic's SQLite database, registered in `src/database.rs` and applied with [rusqlite](https://github.com/rusqlite/rusqlite).
 - `src/download.rs`, `discovery.rs`, `ytdlp.rs`, `aria2.rs`, `ffmpeg.rs`, `deno.rs`, etc... => Discovering media and running downloads with yt-dlp and its dependencies.
 - `src/config.rs`, `history.rs`, `keyring.rs`, `database.rs` => Persisting the app's configuration, download history and credentials.
 - `src/translation.rs` => Loading translations and formatting translated messages.
-- `src/info.rs` => Information about the app (id, name, version, repository, etc...) and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
+- `src/app.rs` => Information about the app (id, name, version, repository, etc...) and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
 
 ##### crates/parabolic-gpui
 
@@ -244,7 +244,7 @@ cargo build --release -p parabolic-gpui
 
 The `parabolic` executable, along with its `locale` and `plugins` folders, is placed in `target/debug` or `target/release`.
 
-Parabolic downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [aria2](https://aria2.github.io) and [Deno](https://deno.com). The app looks for these next to its executable first and then on your `PATH`, so make sure they are installed to test downloads.
+Parabolic downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [aria2](https://aria2.github.io) and [Deno](https://deno.com). The app looks for FFmpeg and aria2 next to its executable and then on your `PATH`. For yt-dlp and Deno, it searches the user data directory first, then next to its executable and on your `PATH`.
 
 #### Before Opening a Pull Request
 
@@ -279,16 +279,19 @@ You don't need to package the app to contribute, but these are the files used to
 Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfmt) and must be free of [Clippy](https://github.com/rust-lang/rust-clippy) warnings. Beyond that, please follow the conventions of the code around your change:
 
 - Don't add comments, including doc comments. Prefer clear names instead.
+- Don't insert blank lines between statements or control-flow blocks inside functions.
 - Don't extract a function or local variable that is only used once. Inline it at its only use instead.
 - Declare every module as `pub mod` in `lib.rs`, without `pub use` re-exports.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).
 - Give each module its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
+- Wrap direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant, separately from errors returned by `database::connect()`.
+- Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
 - Order types, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
-- Use the constants in `info.rs` instead of hard-coding the app's id, name or version, and `info::APP_DEPLOYMENT_MODE` to find files shipped with the app.
+- Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
 - Declare dependency versions once, as `major.minor`, in the root `Cargo.toml`'s `[workspace.dependencies]`, keeping the entries alphabetized.
-- Number new database migrations sequentially (`0003_...sql`).
+- Number new database migrations sequentially and register each with `include_str!` at the end of the migration array in `database.rs`. Never edit an applied migration; add a new file for each schema change.
 
 ## Join The Project Team
 

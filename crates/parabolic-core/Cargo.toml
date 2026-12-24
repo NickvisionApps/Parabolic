@@ -9,24 +9,23 @@ version.workspace = true
 [dependencies]
 bytes = { workspace = true }
 dirs = { workspace = true }
-futures = { workspace = true }
 gettext = { workspace = true }
 keyring = { workspace = true }
 lofty = { workspace = true }
 process-wrap = { workspace = true }
 reqwest = { workspace = true }
+rusqlite = { workspace = true }
 rust-ini = { workspace = true, features = ["case-insensitive"] }
 semver = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_repr = { workspace = true }
 sha2 = { workspace = true }
-sqlx = { workspace = true }
 sys-locale = { workspace = true }
+tempfile = { workspace = true }
 thiserror = { workspace = true }
-tokio = { workspace = true }
-tokio-util = { workspace = true }
 url = { workspace = true }
+zip = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 process-wrap = { workspace = true, features = ["propagate-thread-death"] }

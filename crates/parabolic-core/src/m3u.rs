@@ -1,6 +1,5 @@
 use crate::download;
-use std::{io, path::PathBuf};
-use tokio::fs;
+use std::{fs, io, path::PathBuf};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -76,7 +75,7 @@ impl M3uFile {
         self.use_relative_paths
     }
 
-    pub async fn write(&self, path: impl Into<PathBuf>) -> Result<(), Error> {
+    pub fn write(&self, path: impl Into<PathBuf>) -> Result<(), Error> {
         let mut path = path.into();
         if !path
             .extension()
@@ -84,7 +83,7 @@ impl M3uFile {
         {
             path.add_extension("m3u");
         }
-        fs::write(path, &self.content).await?;
+        fs::write(path, &self.content)?;
         Ok(())
     }
 }

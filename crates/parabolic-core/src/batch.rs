@@ -1,5 +1,7 @@
-use std::path::{Path, PathBuf};
-use tokio::fs;
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 use url::Url;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -39,7 +41,7 @@ impl Item {
     }
 }
 
-pub async fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
+pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
     let path = path.as_ref();
     if !path
         .extension()
@@ -48,7 +50,7 @@ pub async fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
         return Vec::new();
     }
     let mut items = Vec::new();
-    for line in fs::read_to_string(path).await.unwrap_or_default().lines() {
+    for line in fs::read_to_string(path).unwrap_or_default().lines() {
         let fields: Vec<&str> = line.split('|').collect();
         if fields.len() > 3 {
             continue;

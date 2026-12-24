@@ -1,4 +1,5 @@
 use crate::{config, database};
+use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{
@@ -15,6 +16,8 @@ pub enum Error {
     Database(#[from] database::Error),
     #[error("the history record could not be found")]
     NotFound,
+    #[error(transparent)]
+    Sqlite(#[from] rusqlite::Error),
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
@@ -38,19 +41,12 @@ pub struct Options {
     sort_newest: bool,
 }
 
-#[derive(Debug, Clone, sqlx::FromRow)]
+#[derive(Debug, Clone)]
 pub struct Record {
     downloaded_on: i64,
-    #[sqlx(try_from = "String")]
     path: PathBuf,
     title: String,
     url: String,
-}
-
-impl From<sqlx::Error> for Error {
-    fn from(error: sqlx::Error) -> Self {
-        Self::Database(database::Error::Sqlx(error))
-    }
 }
 
 impl Options {
@@ -93,6 +89,15 @@ impl Record {
         }
     }
 
+    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+        Ok(Self {
+            downloaded_on: row.get(3)?,
+            path: PathBuf::from(row.get::<_, String>(2)?),
+            title: row.get(1)?,
+            url: row.get(0)?,
+        })
+    }
+
     pub fn downloaded_on(&self) -> SystemTime {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.downloaded_on).unwrap_or_default())
     }
@@ -133,82 +138,78 @@ impl PartialEq for Record {
     }
 }
 
-pub async fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record)).await
+pub fn add_or_update(record: &Record) -> Result<(), Error> {
+    add_or_update_all(slice::from_ref(record))
 }
 
-pub async fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
-    prune_expired().await?;
-    if records.is_empty() || config::history_options().await?.length() == Length::Never {
+pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
+    prune_expired()?;
+    if records.is_empty() || config::history_options()?.length() == Length::Never {
         return Ok(());
     }
-    let mut transaction = database::connect().await?.begin().await?;
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
     for record in records {
-        sqlx::query(
+        transaction.execute(
             "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
-        )
-        .bind(&record.url)
-        .bind(&record.title)
-        .bind(record.path.to_string_lossy().into_owned())
-        .bind(record.downloaded_on)
-        .execute(&mut *transaction)
-        .await?;
+            params![
+                &record.url,
+                &record.title,
+                record.path.to_string_lossy().into_owned(),
+                record.downloaded_on
+            ],
+        )?;
     }
-    transaction.commit().await?;
+    transaction.commit()?;
     Ok(())
 }
 
-pub async fn clear() -> Result<(), Error> {
-    prune_expired().await?;
-    sqlx::query("DELETE FROM history")
-        .execute(&database::connect().await?)
-        .await?;
+pub fn clear() -> Result<(), Error> {
+    prune_expired()?;
+    database::connect()?.execute("DELETE FROM history", [])?;
     Ok(())
 }
 
-pub async fn get(url: &str) -> Result<Record, Error> {
-    prune_expired().await?;
-    sqlx::query_as("SELECT url, title, path, downloaded_on FROM history WHERE url = ?")
-        .bind(url)
-        .fetch_optional(&database::connect().await?)
-        .await?
+pub fn get(url: &str) -> Result<Record, Error> {
+    prune_expired()?;
+    database::connect()?
+        .query_row(
+            "SELECT url, title, path, downloaded_on FROM history WHERE url = ?",
+            params![url],
+            Record::from_row,
+        )
+        .optional()?
         .ok_or(Error::NotFound)
 }
 
-pub async fn get_all() -> Result<Vec<Record>, Error> {
-    prune_expired().await?;
-    Ok(
-        sqlx::query_as(if config::history_options().await?.sort_newest() {
-            "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
-        } else {
-            "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
-        })
-        .fetch_all(&database::connect().await?)
-        .await?,
-    )
+pub fn get_all() -> Result<Vec<Record>, Error> {
+    prune_expired()?;
+    let connection = database::connect()?;
+    let mut statement = connection.prepare(if config::history_options()?.sort_newest() {
+        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
+    } else {
+        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
+    })?;
+    Ok(statement
+        .query_map([], Record::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
-pub async fn remove(url: &str) -> Result<(), Error> {
-    prune_expired().await?;
-    if sqlx::query("DELETE FROM history WHERE url = ?")
-        .bind(url)
-        .execute(&database::connect().await?)
-        .await?
-        .rows_affected()
-        == 0
-    {
+pub fn remove(url: &str) -> Result<(), Error> {
+    prune_expired()?;
+    if database::connect()?.execute("DELETE FROM history WHERE url = ?", params![url])? == 0 {
         return Err(Error::NotFound);
     }
     Ok(())
 }
 
-async fn prune_expired() -> Result<(), Error> {
-    let length = config::history_options().await?.length();
+fn prune_expired() -> Result<(), Error> {
+    let length = config::history_options()?.length();
     if length != Length::Forever {
-        sqlx::query("DELETE FROM history WHERE downloaded_on <= unixepoch() - ?")
-            .bind((length as i64 + 1) * 86400)
-            .execute(&database::connect().await?)
-            .await?;
+        database::connect()?.execute(
+            "DELETE FROM history WHERE downloaded_on <= unixepoch() - ?",
+            params![(length as i64 + 1) * 86400],
+        )?;
     }
     Ok(())
 }

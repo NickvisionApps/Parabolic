@@ -1,32 +1,46 @@
-use crate::info;
-use sqlx::{SqlitePool, migrate::MigrateError, sqlite::SqliteConnectOptions};
-use std::io;
-use tokio::{fs, sync::OnceCell};
+use crate::app;
+use rusqlite::{Connection, TransactionBehavior};
+use std::{fs, io};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error(transparent)]
     Io(#[from] io::Error),
+    #[error("the database migration version is invalid")]
+    MigrationVersion,
     #[error(transparent)]
-    Migrate(#[from] MigrateError),
-    #[error(transparent)]
-    Sqlx(#[from] sqlx::Error),
+    Sqlite(#[from] rusqlite::Error),
 }
 
-pub async fn connect() -> Result<SqlitePool, Error> {
-    static POOL: OnceCell<SqlitePool> = OnceCell::const_new();
-    POOL.get_or_try_init(|| async {
-        let directory = dirs::config_dir().unwrap_or_default().join(info::APP_NAME);
-        fs::create_dir_all(&directory).await?;
-        let pool = SqlitePool::connect_with(
-            SqliteConnectOptions::new()
-                .filename(directory.join("parabolic.db"))
-                .create_if_missing(true),
-        )
-        .await?;
-        sqlx::migrate!().run(&pool).await?;
-        Ok(pool)
-    })
-    .await
-    .cloned()
+const MIGRATIONS: [&str; 4] = [
+    include_str!("../migrations/0001_create_config.sql"),
+    include_str!("../migrations/0002_create_credentials.sql"),
+    include_str!("../migrations/0003_create_history.sql"),
+    include_str!("../migrations/0004_create_recovery.sql"),
+];
+
+pub fn connect() -> Result<Connection, Error> {
+    let directory = dirs::config_dir().unwrap_or_default().join(app::NAME);
+    fs::create_dir_all(&directory)?;
+    let mut connection = Connection::open(directory.join("parabolic.db"))?;
+    if connection.pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))?
+        == MIGRATIONS.len() as u32
+    {
+        return Ok(connection);
+    }
+    let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let version: u32 = transaction.pragma_query_value(None, "user_version", |row| row.get(0))?;
+    if version > MIGRATIONS.len() as u32 {
+        return Err(Error::MigrationVersion);
+    }
+    for (index, migration) in MIGRATIONS.iter().enumerate().skip(version as usize) {
+        transaction.execute_batch(migration)?;
+        transaction.pragma_update(
+            None,
+            "user_version",
+            u32::try_from(index).map_err(|_| Error::MigrationVersion)? + 1,
+        )?;
+    }
+    transaction.commit()?;
+    Ok(connection)
 }

@@ -1,5 +1,5 @@
 #[cfg(target_os = "linux")]
-use crate::info;
+use crate::app;
 use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{fs, path::PathBuf};
@@ -42,7 +42,7 @@ impl Browser {
         let mut roots = Vec::<PathBuf>::new();
         #[cfg(target_os = "linux")]
         if let Some(home) = dirs::home_dir() {
-            let config = if *info::APP_DEPLOYMENT_MODE == info::DeploymentMode::Flatpak {
+            let config = if *app::DEPLOYMENT_MODE == app::DeploymentMode::Flatpak {
                 home.join(".config")
             } else {
                 dirs::config_dir().unwrap_or_else(|| home.join(".config"))

@@ -2,125 +2,124 @@ use crate::{
     aria2, database, discovery, download, extractor, history, postprocessing, translation, update,
     window,
 };
+use rusqlite::{OptionalExtension, params};
 use serde::{Serialize, de::DeserializeOwned};
-use sqlx::types::Json;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),
+    #[error(transparent)]
+    Json(#[from] serde_json::Error),
+    #[error(transparent)]
+    Sqlite(#[from] rusqlite::Error),
 }
 
-impl From<sqlx::Error> for Error {
-    fn from(error: sqlx::Error) -> Self {
-        Self::Database(database::Error::Sqlx(error))
-    }
+pub fn aria2_options() -> Result<aria2::Options, Error> {
+    get("aria2_options", aria2::Options::default)
 }
 
-pub async fn aria2_options() -> Result<aria2::Options, Error> {
-    get("aria2_options", aria2::Options::default).await
+pub fn discovery_options() -> Result<discovery::Options, Error> {
+    get("discovery_options", discovery::Options::default)
 }
 
-pub async fn discovery_options() -> Result<discovery::Options, Error> {
-    get("discovery_options", discovery::Options::default).await
+pub fn download_options() -> Result<download::Options, Error> {
+    get("download_options", download::Options::default)
 }
 
-pub async fn download_options() -> Result<download::Options, Error> {
-    get("download_options", download::Options::default).await
+pub fn extractor_options() -> Result<extractor::Options, Error> {
+    get("extractor_options", extractor::Options::default)
 }
 
-pub async fn extractor_options() -> Result<extractor::Options, Error> {
-    get("extractor_options", extractor::Options::default).await
+pub fn history_options() -> Result<history::Options, Error> {
+    get("history_options", history::Options::default)
 }
 
-pub async fn history_options() -> Result<history::Options, Error> {
-    get("history_options", history::Options::default).await
+pub fn postprocessing_options() -> Result<postprocessing::Options, Error> {
+    get("postprocessing_options", postprocessing::Options::default)
 }
 
-pub async fn postprocessing_options() -> Result<postprocessing::Options, Error> {
-    get("postprocessing_options", postprocessing::Options::default).await
-}
-
-pub async fn previous_download_options() -> Result<download::PreviousDownloadOptions, Error> {
+pub fn previous_download_options() -> Result<download::PreviousDownloadOptions, Error> {
     get(
         "previous_download_options",
         download::PreviousDownloadOptions::default,
     )
-    .await
 }
 
-pub async fn set_aria2_options(value: aria2::Options) -> Result<(), Error> {
-    set("aria2_options", value).await
+pub fn set_aria2_options(value: aria2::Options) -> Result<(), Error> {
+    set("aria2_options", value)
 }
 
-pub async fn set_discovery_options(value: discovery::Options) -> Result<(), Error> {
-    set("discovery_options", value).await
+pub fn set_discovery_options(value: discovery::Options) -> Result<(), Error> {
+    set("discovery_options", value)
 }
 
-pub async fn set_download_options(value: download::Options) -> Result<(), Error> {
-    set("download_options", value).await
+pub fn set_download_options(value: download::Options) -> Result<(), Error> {
+    set("download_options", value)
 }
 
-pub async fn set_extractor_options(value: extractor::Options) -> Result<(), Error> {
-    set("extractor_options", value).await
+pub fn set_extractor_options(value: extractor::Options) -> Result<(), Error> {
+    set("extractor_options", value)
 }
 
-pub async fn set_history_options(value: history::Options) -> Result<(), Error> {
-    set("history_options", value).await
+pub fn set_history_options(value: history::Options) -> Result<(), Error> {
+    set("history_options", value)
 }
 
-pub async fn set_postprocessing_options(value: postprocessing::Options) -> Result<(), Error> {
-    set("postprocessing_options", value).await
+pub fn set_postprocessing_options(value: postprocessing::Options) -> Result<(), Error> {
+    set("postprocessing_options", value)
 }
 
-pub async fn set_previous_download_options(
+pub fn set_previous_download_options(
     value: download::PreviousDownloadOptions,
 ) -> Result<(), Error> {
-    set("previous_download_options", value).await
+    set("previous_download_options", value)
 }
 
-pub async fn set_translation_options(value: translation::Options) -> Result<(), Error> {
-    set("translation_options", value).await
+pub fn set_translation_options(value: translation::Options) -> Result<(), Error> {
+    set("translation_options", value)?;
+    translation::use_user_language().map_err(|translation::Error::Config(error)| error)
 }
 
-pub async fn set_update_options(value: update::Options) -> Result<(), Error> {
-    set("update_options", value).await
+pub fn set_update_options(value: update::Options) -> Result<(), Error> {
+    set("update_options", value)
 }
 
-pub async fn set_window_options(value: window::Options) -> Result<(), Error> {
-    set("window_options", value).await
+pub fn set_window_options(value: window::Options) -> Result<(), Error> {
+    set("window_options", value)
 }
 
-pub async fn translation_options() -> Result<translation::Options, Error> {
-    get("translation_options", translation::Options::default).await
+pub fn translation_options() -> Result<translation::Options, Error> {
+    get("translation_options", translation::Options::default)
 }
 
-pub async fn update_options() -> Result<update::Options, Error> {
-    get("update_options", update::Options::default).await
+pub fn update_options() -> Result<update::Options, Error> {
+    get("update_options", update::Options::default)
 }
 
-pub async fn window_options() -> Result<window::Options, Error> {
-    get("window_options", window::Options::default).await
+pub fn window_options() -> Result<window::Options, Error> {
+    get("window_options", window::Options::default)
 }
 
-async fn get<T: DeserializeOwned + Send + Unpin + 'static>(
-    key: &str,
-    default: impl FnOnce() -> T,
-) -> Result<T, Error> {
-    Ok(sqlx::query_scalar("SELECT value FROM config WHERE key = ?")
-        .bind(key)
-        .fetch_optional(&database::connect().await?)
-        .await?
-        .map_or_else(default, |Json(value)| value))
+fn get<T: DeserializeOwned>(key: &str, default: impl FnOnce() -> T) -> Result<T, Error> {
+    let connection = database::connect()?;
+    match connection
+        .query_row(
+            "SELECT value FROM config WHERE key = ?",
+            params![key],
+            |row| row.get(0),
+        )
+        .optional()?
+    {
+        Some(value) => Ok(serde_json::from_value(value)?),
+        None => Ok(default()),
+    }
 }
 
-async fn set<T: Serialize>(key: &str, value: T) -> Result<(), Error> {
-    sqlx::query(
+fn set<T: Serialize>(key: &str, value: T) -> Result<(), Error> {
+    database::connect()?.execute(
         "INSERT INTO config (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-    )
-    .bind(key)
-    .bind(Json(value))
-    .execute(&database::connect().await?)
-    .await?;
+        params![key, serde_json::to_value(value)?],
+    )?;
     Ok(())
 }

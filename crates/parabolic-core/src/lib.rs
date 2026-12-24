@@ -1,3 +1,4 @@
+pub mod app;
 pub mod aria2;
 pub mod audio;
 pub mod batch;
@@ -12,7 +13,6 @@ pub mod extractor;
 pub mod ffmpeg;
 pub mod file;
 pub mod history;
-pub mod info;
 pub mod keyring;
 pub mod m3u;
 pub mod postprocessing;

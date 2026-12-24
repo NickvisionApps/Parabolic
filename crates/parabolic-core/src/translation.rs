@@ -1,4 +1,4 @@
-use crate::{config, info};
+use crate::{app, config};
 use gettext::Catalog;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -127,7 +127,7 @@ pub fn available_languages() -> Vec<String> {
             if path.is_dir()
                 && path
                     .join("LC_MESSAGES")
-                    .join(format!("{}.mo", info::APP_SHORT_NAME.to_lowercase()))
+                    .join(format!("{}.mo", app::SHORT_NAME.to_lowercase()))
                     .exists()
                 && let Some(name) = path.file_name().and_then(|name| name.to_str())
                 && !available_languages.iter().any(|language| language == name)
@@ -160,8 +160,8 @@ pub fn is_youtube_supported_language(language: &str) -> bool {
     .contains(&language)
 }
 
-pub async fn use_user_language() -> Result<(), Error> {
-    let options = config::translation_options().await?;
+pub fn use_user_language() -> Result<(), Error> {
+    let options = config::translation_options()?;
     let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
         normalize_language(
             &["LC_ALL", "LC_MESSAGES", "LANG"]
@@ -189,7 +189,7 @@ pub async fn use_user_language() -> Result<(), Error> {
                 locale_dir()
                     .join(&language)
                     .join("LC_MESSAGES")
-                    .join(format!("{}.mo", info::APP_SHORT_NAME.to_lowercase())),
+                    .join(format!("{}.mo", app::SHORT_NAME.to_lowercase())),
             )
             .ok()
             .and_then(|file| Catalog::parse(file).ok())
@@ -309,18 +309,15 @@ fn locale_dir() -> PathBuf {
     env::current_exe()
         .ok()
         .and_then(|path| {
-            path.parent()
-                .map(|directory| match *info::APP_DEPLOYMENT_MODE {
-                    info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => {
-                        directory.join("..").join("share").join("locale")
-                    }
-                    info::DeploymentMode::Local | info::DeploymentMode::Wsl => {
-                        directory.join("locale")
-                    }
-                    info::DeploymentMode::MacOsBundle => {
-                        directory.join("..").join("Resources").join("locale")
-                    }
-                })
+            path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
+                app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => {
+                    directory.join("..").join("share").join("locale")
+                }
+                app::DeploymentMode::Local | app::DeploymentMode::Wsl => directory.join("locale"),
+                app::DeploymentMode::MacOsBundle => {
+                    directory.join("..").join("Resources").join("locale")
+                }
+            })
         })
         .unwrap_or_default()
 }
