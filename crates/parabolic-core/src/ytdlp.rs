@@ -269,7 +269,7 @@ pub fn execute(options: &Options) -> Result<String, Error> {
     }
     let mut command = CommandWrap::with_new(executable_path(), |command| {
         command
-            .args(&options.arguments)
+            .args(options.arguments())
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
@@ -292,7 +292,7 @@ pub fn execute(options: &Options) -> Result<String, Error> {
         let stdout = scope.spawn(|| read_pipe(stdout, options.output_callback()));
         let stderr = scope.spawn(|| read_pipe(stderr, options.output_callback()));
         let status = loop {
-            if options.cancellation_token.is_cancelled() {
+            if options.cancellation_token().is_cancelled() {
                 break Err(Error::Cancelled);
             }
             match child.try_wait() {
