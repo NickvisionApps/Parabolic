@@ -1,5 +1,82 @@
-use crate::dependencies;
-use std::path::PathBuf;
+use crate::{dependencies, update};
+use semver::Version;
+#[cfg(target_family = "unix")]
+use std::os::unix::fs::PermissionsExt;
+use std::{env, io, path::PathBuf};
+use tempfile::NamedTempFile;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("the data directory could not be determined")]
+    DataDirectory,
+    #[error(transparent)]
+    Dependencies(#[from] dependencies::Error),
+    #[error("the archive entry is not a regular file")]
+    InvalidArchive,
+    #[error(transparent)]
+    Io(#[from] io::Error),
+    #[error(transparent)]
+    Update(#[from] update::Error),
+    #[error(transparent)]
+    Zip(#[from] zip::result::ZipError),
+}
+
+pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+    let latest = update::check_for_updates(
+        "denoland",
+        "deno",
+        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+        "deno-aarch64-unknown-linux-gnu.zip",
+        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+        "deno-x86_64-unknown-linux-gnu.zip",
+        #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+        "deno-aarch64-apple-darwin.zip",
+        #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+        "deno-x86_64-apple-darwin.zip",
+        #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+        "deno-aarch64-pc-windows-msvc.zip",
+        #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+        "deno-x86_64-pc-windows-msvc.zip",
+        #[cfg(not(all(
+            any(target_os = "linux", target_os = "macos", target_os = "windows"),
+            any(target_arch = "aarch64", target_arch = "x86_64")
+        )))]
+        compile_error!("unsupported platform"),
+        false,
+        false,
+    )?;
+    Ok(latest.filter(|update| {
+        version()
+            .ok()
+            .as_ref()
+            .is_none_or(|version| update.version().cmp_precedence(version).is_gt())
+    }))
+}
+
+pub fn download_update(
+    update: &update::Info,
+    progress: impl Fn(u64, u64),
+) -> Result<PathBuf, Error> {
+    let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
+    let downloaded = update::download_update(update, &directory, progress)?;
+    let mut archive = zip::ZipArchive::new(downloaded.reopen()?)?;
+    let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
+    if !executable.is_file() {
+        return Err(Error::InvalidArchive);
+    }
+    let mut temporary = NamedTempFile::new_in(&directory)?;
+    io::copy(&mut executable, temporary.as_file_mut())?;
+    #[cfg(target_family = "unix")]
+    temporary
+        .as_file()
+        .set_permissions(std::fs::Permissions::from_mode(0o755))?;
+    temporary.as_file_mut().sync_all()?;
+    let destination = directory.join(format!("deno{}", env::consts::EXE_SUFFIX));
+    temporary
+        .persist(&destination)
+        .map_err(|error| error.error)?;
+    Ok(destination)
+}
 
 pub fn executable_path() -> PathBuf {
     if let Some(path) = dependencies::find("deno", dependencies::SearchOption::Local) {
@@ -9,4 +86,8 @@ pub fn executable_path() -> PathBuf {
         return path;
     }
     PathBuf::from("deno")
+}
+
+pub fn version() -> Result<Version, Error> {
+    dependencies::version(executable_path(), "--version", 1).map_err(Error::from)
 }

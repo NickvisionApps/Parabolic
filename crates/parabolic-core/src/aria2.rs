@@ -1,6 +1,13 @@
 use crate::dependencies;
+use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error(transparent)]
+    Dependencies(#[from] dependencies::Error),
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -55,4 +62,8 @@ pub fn executable_path() -> PathBuf {
         return path;
     }
     PathBuf::from("aria2c")
+}
+
+pub fn version() -> Result<Version, Error> {
+    dependencies::version(executable_path(), "--version", 2).map_err(Error::from)
 }

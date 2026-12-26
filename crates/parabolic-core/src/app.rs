@@ -165,14 +165,19 @@ pub fn start() -> Result<Info, Error> {
             window_options,
         })
     } else {
-        let app_thread = thread::spawn(check_for_updates);
-        let deno_thread = thread::spawn(deno::check_for_updates);
-        let ytdlp_thread = thread::spawn(ytdlp::check_for_updates);
-        Ok(Info {
-            latest_app_update: app_thread.join().map_err(|_| Error::UpdateThread)??,
-            latest_deno_update: deno_thread.join().map_err(|_| Error::UpdateThread)??,
-            latest_ytdlp_update: ytdlp_thread.join().map_err(|_| Error::UpdateThread)??,
-            window_options,
+        thread::scope(|scope| {
+            let app = scope.spawn(check_for_updates);
+            let deno = scope.spawn(deno::check_for_updates);
+            let ytdlp = scope.spawn(ytdlp::check_for_updates);
+            let app = app.join().map_err(|_| Error::UpdateThread);
+            let deno = deno.join().map_err(|_| Error::UpdateThread);
+            let ytdlp = ytdlp.join().map_err(|_| Error::UpdateThread);
+            Ok(Info {
+                latest_app_update: app??,
+                latest_deno_update: deno??,
+                latest_ytdlp_update: ytdlp??,
+                window_options,
+            })
         })
     }
 }

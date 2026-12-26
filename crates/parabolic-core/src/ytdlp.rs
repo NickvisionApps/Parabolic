@@ -1,21 +1,29 @@
-use crate::{deno, dependencies, ffmpeg, info, keyring};
-#[cfg(unix)]
-use process_wrap::tokio::ProcessGroup;
+use crate::{app, config, deno, dependencies, ffmpeg, keyring, update};
+#[cfg(target_family = "unix")]
+use process_wrap::std::ProcessGroup;
 #[cfg(target_os = "linux")]
-use process_wrap::tokio::PropagateThreadDeath;
-use process_wrap::tokio::{CommandWrap, KillOnDrop};
-#[cfg(windows)]
-use process_wrap::tokio::{CreationFlags, JobObject};
+use process_wrap::std::PropagateThreadDeath;
+use process_wrap::std::{CommandWrap, KillOnDrop};
+#[cfg(target_os = "windows")]
+use process_wrap::std::{CreationFlags, JobObject};
+use semver::Version;
+#[cfg(target_family = "unix")]
+use std::os::unix::fs::PermissionsExt;
 use std::{
     env,
     ffi::{OsStr, OsString},
-    io, mem,
+    io::{self, BufRead},
+    mem,
     path::PathBuf,
     process::Stdio,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
+    time::Duration,
 };
-use tokio::io::{AsyncBufReadExt, BufReader};
-use tokio_util::sync::CancellationToken;
-#[cfg(windows)]
+#[cfg(target_os = "windows")]
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
 pub type ProcessOutputCallback = Box<dyn Fn(&str) + Send + Sync>;
@@ -24,18 +32,45 @@ pub type ProcessOutputCallback = Box<dyn Fn(&str) + Send + Sync>;
 pub enum Error {
     #[error("the operation was cancelled")]
     Cancelled,
+    #[error(transparent)]
+    Config(#[from] config::Error),
+    #[error("the data directory could not be determined")]
+    DataDirectory,
+    #[error(transparent)]
+    Dependencies(#[from] dependencies::Error),
     #[error("{0}")]
     Failed(String),
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error("failed to read yt-dlp output")]
     MissingOutput,
+    #[error(transparent)]
+    Update(#[from] update::Error),
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct CancellationToken {
+    is_canceled: Arc<AtomicBool>,
 }
 
 pub struct Options {
     arguments: Vec<OsString>,
     cancellation_token: CancellationToken,
     output_callback: Option<ProcessOutputCallback>,
+}
+
+impl CancellationToken {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn cancel(&self) {
+        self.is_canceled.store(true, Ordering::Release);
+    }
+
+    pub fn is_cancelled(&self) -> bool {
+        self.is_canceled.load(Ordering::Acquire)
+    }
 }
 
 impl Options {
@@ -56,20 +91,19 @@ impl Options {
         if let Some(plugins) = env::current_exe()
             .ok()
             .and_then(|path| {
-                path.parent()
-                    .map(|directory| match *info::APP_DEPLOYMENT_MODE {
-                        info::DeploymentMode::AppImage | info::DeploymentMode::Flatpak => directory
-                            .join("..")
-                            .join("share")
-                            .join(info::APP_ID)
-                            .join("plugins"),
-                        info::DeploymentMode::Local | info::DeploymentMode::Wsl => {
-                            directory.join("plugins")
-                        }
-                        info::DeploymentMode::MacOsBundle => {
-                            directory.join("..").join("Resources").join("plugins")
-                        }
-                    })
+                path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
+                    app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => directory
+                        .join("..")
+                        .join("share")
+                        .join(app::ID)
+                        .join("plugins"),
+                    app::DeploymentMode::Local | app::DeploymentMode::Wsl => {
+                        directory.join("plugins")
+                    }
+                    app::DeploymentMode::MacOsBundle => {
+                        directory.join("..").join("Resources").join("plugins")
+                    }
+                })
             })
             .filter(|plugins| plugins.exists())
         {
@@ -139,6 +173,86 @@ impl Options {
     }
 }
 
+pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+    let mut latest: Option<update::Info> = None;
+    if config::update_options()?.allow_preview_updates() {
+        latest = update::check_for_updates(
+            "yt-dlp",
+            "yt-dlp-nightly-builds",
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            "yt-dlp_linux_aarch64",
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            "yt-dlp_linux",
+            #[cfg(all(
+                target_os = "macos",
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            ))]
+            "yt-dlp_macos",
+            #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+            "yt-dlp_arm64.exe",
+            #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+            "yt-dlp.exe",
+            #[cfg(not(all(
+                any(target_os = "linux", target_os = "macos", target_os = "windows"),
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            )))]
+            compile_error!("unsupported platform"),
+            false,
+            true,
+        )?;
+    }
+    if latest.is_none() {
+        latest = update::check_for_updates(
+            "yt-dlp",
+            "yt-dlp",
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            "yt-dlp_linux_aarch64",
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            "yt-dlp_linux",
+            #[cfg(all(
+                target_os = "macos",
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            ))]
+            "yt-dlp_macos",
+            #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+            "yt-dlp_arm64.exe",
+            #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+            "yt-dlp.exe",
+            #[cfg(not(all(
+                any(target_os = "linux", target_os = "macos", target_os = "windows"),
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            )))]
+            compile_error!("unsupported platform"),
+            false,
+            false,
+        )?;
+    }
+    Ok(latest.filter(|update| {
+        version()
+            .ok()
+            .as_ref()
+            .is_none_or(|version| update.version().cmp_precedence(version).is_gt())
+    }))
+}
+
+pub fn download_update(
+    update: &update::Info,
+    progress: impl Fn(u64, u64),
+) -> Result<PathBuf, Error> {
+    let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
+    let temporary = update::download_update(update, &directory, progress)?;
+    #[cfg(target_family = "unix")]
+    temporary
+        .as_file()
+        .set_permissions(std::fs::Permissions::from_mode(0o755))?;
+    temporary.as_file().sync_all()?;
+    let destination = directory.join(format!("yt-dlp{}", env::consts::EXE_SUFFIX));
+    temporary
+        .persist(&destination)
+        .map_err(|error| error.error)?;
+    Ok(destination)
+}
+
 pub fn executable_path() -> PathBuf {
     if let Some(path) = dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
         return path;
@@ -149,79 +263,76 @@ pub fn executable_path() -> PathBuf {
     PathBuf::from("yt-dlp")
 }
 
-pub async fn execute(options: &Options) -> Result<String, Error> {
+pub fn execute(options: &Options) -> Result<String, Error> {
     if options.cancellation_token.is_cancelled() {
         return Err(Error::Cancelled);
     }
     let mut command = CommandWrap::with_new(executable_path(), |command| {
         command
             .args(&options.arguments)
-            .stderr(Stdio::piped())
             .stdin(Stdio::null())
-            .stdout(Stdio::piped());
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
     });
     command.wrap(KillOnDrop);
-    #[cfg(unix)]
+    #[cfg(target_family = "unix")]
     command.wrap(ProcessGroup::leader());
     #[cfg(target_os = "linux")]
     command.wrap(PropagateThreadDeath::default());
-    #[cfg(windows)]
+    #[cfg(target_os = "windows")]
     command
         .wrap(CreationFlags(CREATE_NO_WINDOW))
         .wrap(JobObject);
     let mut child = command.spawn()?;
     let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
-        let _ = child.start_kill();
-        let _ = child.wait().await;
+        let _ = child.kill();
         return Err(Error::MissingOutput);
     };
-    let mut output = Vec::new();
-    let mut error = Vec::new();
-    match options
-        .cancellation_token
-        .run_until_cancelled(async {
-            tokio::try_join!(
-                async {
-                    let mut stdout = BufReader::new(stdout);
-                    let mut line = Vec::new();
-                    while stdout.read_until(b'\n', &mut line).await? > 0 {
-                        output.extend_from_slice(&line);
-                        if let Some(callback) = &options.output_callback {
-                            callback(String::from_utf8_lossy(&line).trim_end_matches(['\n', '\r']));
-                        }
-                        line.clear();
-                    }
-                    Ok(())
-                },
-                async {
-                    let mut stderr = BufReader::new(stderr);
-                    let mut line = Vec::new();
-                    while stderr.read_until(b'\n', &mut line).await? > 0 {
-                        error.extend_from_slice(&line);
-                        if let Some(callback) = &options.output_callback {
-                            callback(String::from_utf8_lossy(&line).trim_end_matches(['\n', '\r']));
-                        }
-                        line.clear();
-                    }
-                    Ok(())
-                }
-            )
-        })
-        .await
-    {
-        Some(Ok(_)) => {}
-        result => {
-            let _ = child.start_kill();
-            let _ = child.wait().await;
-            return Err(result
-                .and_then(Result::err)
-                .map_or(Error::Cancelled, Error::Io));
-        }
+    let (status, output, error) = thread::scope(|scope| -> Result<_, Error> {
+        let stdout = scope.spawn(|| read_pipe(stdout, options.output_callback()));
+        let stderr = scope.spawn(|| read_pipe(stderr, options.output_callback()));
+        let status = loop {
+            if options.cancellation_token.is_cancelled() {
+                break Err(Error::Cancelled);
+            }
+            match child.try_wait() {
+                Ok(Some(status)) => break Ok(status),
+                Ok(None) => thread::sleep(Duration::from_millis(50)),
+                Err(error) => break Err(error.into()),
+            }
+        };
+        if status.is_err() {
+            let _ = child.kill();
+        };
+        let stdout = stdout
+            .join()
+            .map_err(|_| io::Error::other("failed to read yt-dlp output"));
+        let stderr = stderr
+            .join()
+            .map_err(|_| io::Error::other("failed to read yt-dlp output"));
+        Ok((status?, stdout??, stderr??))
+    })?;
+    if !status.success() {
+        return Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()));
     }
-    if child.wait().await?.success() {
-        Ok(String::from_utf8(output)
-            .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned()))
-    } else {
-        Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()))
+    Ok(String::from_utf8(output)
+        .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned()))
+}
+
+pub fn version() -> Result<Version, Error> {
+    dependencies::version(executable_path(), "--version", 0).map_err(Error::from)
+}
+
+fn read_pipe(pipe: impl io::Read, callback: Option<&ProcessOutputCallback>) -> io::Result<Vec<u8>> {
+    let mut reader = io::BufReader::new(pipe);
+    let mut output = Vec::new();
+    loop {
+        let start = output.len();
+        if reader.read_until(b'\n', &mut output)? == 0 {
+            return Ok(output);
+        }
+        if let Some(callback) = callback {
+            callback(String::from_utf8_lossy(&output[start..]).trim_end_matches(['\n', '\r']));
+        }
     }
 }

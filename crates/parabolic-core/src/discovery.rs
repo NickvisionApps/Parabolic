@@ -1,5 +1,4 @@
 use crate::{audio, batch, config, cookies, file, keyring, subtitle, video, ytdlp};
-use futures::{StreamExt, TryStreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -9,9 +8,9 @@ use std::{
     path::{Path, PathBuf},
     slice,
     sync::atomic::{self, AtomicU32},
+    thread,
     time::Duration,
 };
-use tokio_util::sync::CancellationToken;
 use url::Url;
 
 #[derive(Debug, thiserror::Error)]
@@ -24,6 +23,8 @@ pub enum Error {
     Json(#[from] serde_json::Error),
     #[error("no urls were found in the batch file")]
     NoUrls,
+    #[error("a discovery thread panicked")]
+    ThreadPanic,
     #[error(transparent)]
     Ytdlp(#[from] ytdlp::Error),
 }
@@ -512,28 +513,38 @@ impl<'a> IntoIterator for &'a Result {
     }
 }
 
-pub async fn discover_file(
+pub fn discover_file(
     path: &Path,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &CancellationToken,
+    cancellation_token: &ytdlp::CancellationToken,
 ) -> std::result::Result<Result, Error> {
-    let mut results = Vec::new();
     let mut error = Error::NoUrls;
-    for discovery in stream::iter(batch::read_file(path).await)
-        .map(|item| async move {
-            discover(
-                item.url(),
-                item.suggested_save_folder(),
-                item.suggested_filename(),
-                credential,
-                cancellation_token,
-            )
-            .await
-        })
-        .buffered(5)
-        .collect::<Vec<_>>()
-        .await
-    {
+    let mut discoveries = Vec::new();
+    for batch in batch::read_file(path).chunks(5) {
+        discoveries.extend(thread::scope(
+            |scope| -> std::result::Result<Vec<_>, Error> {
+                batch
+                    .iter()
+                    .map(|item| {
+                        scope.spawn(move || {
+                            discover(
+                                item.url(),
+                                item.suggested_save_folder(),
+                                item.suggested_filename(),
+                                credential,
+                                cancellation_token,
+                            )
+                        })
+                    })
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .map(|thread| thread.join().map_err(|_| Error::ThreadPanic))
+                    .collect()
+            },
+        )?);
+    }
+    let mut results = Vec::new();
+    for discovery in discoveries {
         match discovery {
             Ok(result) => results.push(result),
             Err(Error::Config(error)) => return Err(Error::Config(error)),
@@ -553,23 +564,23 @@ pub async fn discover_file(
     ))
 }
 
-pub async fn discover_url(
+pub fn discover_url(
     url: &str,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &CancellationToken,
+    cancellation_token: &ytdlp::CancellationToken,
 ) -> std::result::Result<Result, Error> {
-    discover(url, Path::new(""), "", credential, cancellation_token).await
+    discover(url, Path::new(""), "", credential, cancellation_token)
 }
 
-async fn discover(
+fn discover(
     url: &str,
     suggested_save_folder: &Path,
     suggested_filename: &str,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &CancellationToken,
+    cancellation_token: &ytdlp::CancellationToken,
 ) -> std::result::Result<Result, Error> {
-    let discovery_options = config::discovery_options().await?;
-    let extractor_options = config::extractor_options().await?;
+    let discovery_options = config::discovery_options()?;
+    let extractor_options = config::extractor_options()?;
     let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
     options.add_argument("--paths");
     options.add_argument(OsString::from_iter([
@@ -595,7 +606,7 @@ async fn discover(
         options.add_argument(extractor_options.cookies_path());
     }
     options.add_user_arguments(&discovery_options.ytdlp_arguments);
-    let output = ytdlp::execute(&options).await?;
+    let output = ytdlp::execute(&options)?;
     if !output.trim_start().starts_with('{') {
         return Err(Error::InvalidOutput);
     }
@@ -604,24 +615,37 @@ async fn discover(
         .as_array()
         .filter(|entries| !entries.is_empty())
     {
-        let results = stream::iter(
-            entries
-                .iter()
-                .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
-                .filter_map(|entry| entry["url"].as_str()),
-        )
-        .map(|tab_url| {
-            Box::pin(discover(
-                tab_url,
-                suggested_save_folder,
-                suggested_filename,
-                credential,
-                cancellation_token,
-            ))
-        })
-        .buffered(5)
-        .try_collect::<Vec<_>>()
-        .await?;
+        let tab_urls = entries
+            .iter()
+            .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
+            .filter_map(|entry| entry["url"].as_str())
+            .collect::<Vec<_>>();
+        let mut results = Vec::new();
+        for tab_batch in tab_urls.chunks(5) {
+            results.extend(
+                thread::scope(|scope| -> std::result::Result<Vec<_>, Error> {
+                    tab_batch
+                        .iter()
+                        .map(|tab_url| {
+                            scope.spawn(move || {
+                                discover(
+                                    tab_url,
+                                    suggested_save_folder,
+                                    suggested_filename,
+                                    credential,
+                                    cancellation_token,
+                                )
+                            })
+                        })
+                        .collect::<Vec<_>>()
+                        .into_iter()
+                        .map(|thread| thread.join().map_err(|_| Error::ThreadPanic))
+                        .collect()
+                })?
+                .into_iter()
+                .collect::<std::result::Result<Vec<_>, _>>()?,
+            );
+        }
         if !results.is_empty()
             && let Some(title) = json["title"].as_str()
         {
