@@ -1,32 +1,37 @@
-use crate::{config, info};
-use reqwest::header;
+use crate::dependencies;
+use reqwest::{blocking::Client, header};
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
-    io,
-    path::{Path, PathBuf},
+    fs,
+    io::{self, Read, Write},
+    path::Path,
     time::Duration,
 };
-use tokio::{fs, io::AsyncWriteExt};
+use tempfile::NamedTempFile;
 
 const USER_AGENT: &str = "NickvisionParabolic-Updater";
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error(transparent)]
-    Config(#[from] config::Error),
+    #[error("the cache directory could not be determined")]
+    CacheDirectory,
     #[error("the downloaded update does not match its checksum")]
     DigestMismatch,
+    #[error("the repository name is invalid")]
+    InvalidRepository,
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
     Json(#[from] serde_json::Error),
+    #[error("the release asset has no sha256 digest")]
+    MissingDigest,
     #[error(transparent)]
     Request(#[from] reqwest::Error),
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 #[serde(default)]
 struct Asset {
     browser_download_url: String,
@@ -41,6 +46,7 @@ pub struct Info {
     asset_url: String,
     changelog: String,
     is_prerelease: bool,
+    tag: String,
     version: Version,
 }
 
@@ -51,7 +57,7 @@ pub struct Options {
     automatically_check_for_updates: bool,
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
 #[serde(default)]
 struct Release {
     assets: Vec<Asset>,
@@ -80,6 +86,10 @@ impl Info {
 
     pub fn is_prerelease(&self) -> bool {
         self.is_prerelease
+    }
+
+    pub fn tag(&self) -> &str {
+        &self.tag
     }
 
     pub fn version(&self) -> &Version {
@@ -114,140 +124,139 @@ impl Default for Options {
     }
 }
 
-pub async fn check_for_updates() -> Result<Option<Info>, Error> {
-    let options = config::update_options().await?;
-    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-    const ASSET_NAME: &str = "NickvisionParabolic-arm64.AppImage";
-    #[cfg(all(target_os = "linux", not(target_arch = "aarch64")))]
-    const ASSET_NAME: &str = "NickvisionParabolic-x64.AppImage";
-    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
-    const ASSET_NAME: &str = "NickvisionParabolic-arm64.dmg";
-    #[cfg(all(target_os = "macos", not(target_arch = "aarch64")))]
-    const ASSET_NAME: &str = "NickvisionParabolic-x64.dmg";
-    #[cfg(all(windows, target_arch = "aarch64"))]
-    const ASSET_NAME: &str = "NickvisionParabolicSetup-arm64.exe";
-    #[cfg(all(windows, not(target_arch = "aarch64")))]
-    const ASSET_NAME: &str = "NickvisionParabolicSetup-x64.exe";
-    let directory = dirs::cache_dir()
-        .unwrap_or_default()
-        .join(info::APP_REPO_OWNER)
-        .join(info::APP_REPO_NAME);
-    let cache = directory.join("releases.json");
-    let releases: Vec<Release> = match async {
-        if fs::metadata(&cache)
-            .await
-            .ok()?
-            .modified()
-            .ok()?
-            .elapsed()
-            .ok()?
-            >= Duration::from_hours(12)
-        {
-            return None;
-        }
-        serde_json::from_slice(&fs::read(&cache).await.ok()?).ok()
+pub fn check_for_updates(
+    owner: &str,
+    repository: &str,
+    asset_name: &str,
+    allow_previews: bool,
+    preview_channel: bool,
+) -> Result<Option<Info>, Error> {
+    if [owner, repository].into_iter().any(|name| {
+        matches!(name, "" | "." | "..")
+            || !name
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))
+    }) {
+        return Err(Error::InvalidRepository);
     }
-    .await
+    let directory = dirs::cache_dir()
+        .ok_or(Error::CacheDirectory)?
+        .join(owner)
+        .join(repository);
+    let cache = directory.join("releases-v2.json");
+    let releases = match fs::metadata(&cache)
+        .and_then(|metadata| metadata.modified())
+        .is_ok_and(|time| {
+            time.elapsed()
+                .is_ok_and(|age| age < Duration::from_hours(12))
+        })
+        .then(|| fs::read(&cache).ok())
+        .flatten()
+        .and_then(|bytes| serde_json::from_slice::<Vec<Release>>(&bytes).ok())
     {
         Some(releases) => releases,
         None => {
-            let bytes = reqwest::Client::builder()
+            let bytes = Client::builder()
                 .user_agent(USER_AGENT)
                 .connect_timeout(Duration::from_secs(15))
                 .timeout(Duration::from_secs(30))
                 .build()?
                 .get(format!(
-                    "https://api.github.com/repos/{}/{}/releases?per_page=5",
-                    info::APP_REPO_OWNER,
-                    info::APP_REPO_NAME
+                    "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
                 ))
                 .header(header::ACCEPT, "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2026-03-10")
-                .send()
-                .await?
+                .send()?
                 .error_for_status()?
-                .bytes()
-                .await?;
-            let releases = serde_json::from_slice(&bytes)?;
-            fs::create_dir_all(&directory).await?;
-            fs::write(&cache, &bytes).await?;
+                .bytes()?;
+            let releases: Vec<Release> = serde_json::from_slice(&bytes)?;
+            fs::create_dir_all(&directory)?;
+            let mut temporary = NamedTempFile::new_in(&directory)?;
+            temporary.write_all(&bytes)?;
+            temporary.persist(&cache).map_err(|error| error.error)?;
             releases
         }
     };
-    Ok(releases
+    let latest = releases
         .into_iter()
-        .filter(|release| !release.draft && (options.allow_preview_updates || !release.prerelease))
-        .find_map(|release| {
+        .filter(|release| !release.draft && (allow_previews || !release.prerelease))
+        .filter_map(|release| {
             let asset = release
                 .assets
-                .into_iter()
-                .find(|asset| asset.name.eq_ignore_ascii_case(ASSET_NAME))?;
-            Some(Info {
-                asset_digest: asset
-                    .digest
-                    .filter(|digest| !digest.is_empty())?
-                    .to_lowercase()
-                    .trim_start_matches("sha256:")
-                    .to_owned(),
-                asset_name: asset.name,
-                asset_url: asset.browser_download_url,
-                changelog: release.body.unwrap_or_default(),
-                is_prerelease: release.prerelease,
-                version: Version::parse(
-                    release
-                        .tag_name
-                        .strip_prefix(['v', 'V'])
-                        .unwrap_or(&release.tag_name),
-                )
-                .ok()
-                .filter(|version| *version > *info::APP_VERSION)?,
-            })
+                .iter()
+                .find(|asset| asset.name.eq_ignore_ascii_case(asset_name))?
+                .clone();
+            let version = dependencies::parse_version(&release.tag_name)
+                .inspect_err(|error| {
+                    println!("Unable to parse release version for {owner}/{repository}: {error}")
+                })
+                .ok()?;
+            Some((version, release, asset))
+        })
+        .reduce(|best, next| {
+            if next.0.cmp_precedence(&best.0).is_gt() {
+                next
+            } else {
+                best
+            }
+        });
+    if let Some((version, release, asset)) = latest {
+        Ok(Some(Info {
+            asset_digest: asset
+                .digest
+                .and_then(|digest| digest.strip_prefix("sha256:").map(str::to_owned))
+                .filter(|digest| !digest.is_empty())
+                .ok_or(Error::MissingDigest)?
+                .to_lowercase(),
+            asset_name: asset.name,
+            asset_url: asset.browser_download_url,
+            changelog: release.body.unwrap_or_default(),
+            is_prerelease: release.prerelease || preview_channel,
+            tag: release.tag_name,
+            version,
         }))
+    } else {
+        Ok(None)
+    }
 }
 
-pub async fn download_update(update: &Info, progress: impl Fn(u64, u64)) -> Result<PathBuf, Error> {
-    let directory = dirs::cache_dir()
-        .unwrap_or_default()
-        .join(info::APP_REPO_OWNER)
-        .join(info::APP_REPO_NAME);
-    let destination = directory.join(
-        Path::new(&update.asset_name)
-            .file_name()
-            .unwrap_or_default(),
-    );
-    fs::create_dir_all(&directory).await?;
-    match async {
-        let mut response = reqwest::Client::builder()
-            .user_agent(USER_AGENT)
-            .connect_timeout(Duration::from_secs(15))
-            .build()?
-            .get(&update.asset_url)
-            .header(header::ACCEPT, "application/octet-stream")
-            .send()
-            .await?
-            .error_for_status()?;
-        let mut file = fs::File::create(&destination).await?;
-        let mut hasher = Sha256::new();
-        let mut downloaded = 0;
-        while let Some(chunk) = response.chunk().await? {
-            file.write_all(&chunk).await?;
-            hasher.update(&chunk);
-            downloaded += chunk.len() as u64;
-            progress(downloaded, response.content_length().unwrap_or_default());
+pub fn download_update(
+    update: &Info,
+    directory: &Path,
+    progress: impl Fn(u64, u64),
+) -> Result<NamedTempFile, Error> {
+    fs::create_dir_all(directory)?;
+    let mut temporary = NamedTempFile::new_in(directory)?;
+    let mut response = Client::builder()
+        .user_agent(USER_AGENT)
+        .connect_timeout(Duration::from_secs(15))
+        .build()?
+        .get(&update.asset_url)
+        .header(header::ACCEPT, "application/octet-stream")
+        .send()?
+        .error_for_status()?;
+    let mut hasher = Sha256::new();
+    let mut downloaded = 0;
+    let mut buffer = [0; 65536];
+    let total = response.content_length().unwrap_or_default();
+    loop {
+        let bytes_read = response.read(&mut buffer)?;
+        if bytes_read == 0 {
+            break;
         }
-        file.flush().await?;
-        Ok(hasher
-            .finalize()
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect::<String>())
+        temporary.write_all(&buffer[..bytes_read])?;
+        hasher.update(&buffer[..bytes_read]);
+        downloaded += bytes_read as u64;
+        progress(downloaded, total);
     }
-    .await
+    if hasher
+        .finalize()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>()
+        != update.asset_digest
     {
-        Ok(digest) if digest == update.asset_digest => Ok(destination),
-        result => {
-            let _ = fs::remove_file(&destination).await;
-            Err(result.err().unwrap_or(Error::DigestMismatch))
-        }
+        return Err(Error::DigestMismatch);
     }
+    Ok(temporary)
 }
