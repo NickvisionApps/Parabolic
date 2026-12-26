@@ -1,15 +1,10 @@
 [package]
-name = "parabolic-gpui"
+name = "parabolic-windows"
 edition.workspace = true
 license.workspace = true
 publish = false
 repository.workspace = true
 version.workspace = true
 
-[[bin]]
-name = "parabolic"
-path = "src/main.rs"
-
 [dependencies]
-gpui-kit = { workspace = true }
 parabolic-core = { workspace = true }

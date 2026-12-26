@@ -1,5 +1,6 @@
 [workspace]
 members = ["crates/*"]
+default-members = ["crates/parabolic-app", "crates/parabolic-core"]
 resolver = "3"
 
 [workspace.package]
@@ -12,9 +13,7 @@ version = "2027.1.0"
 bytes = "1.12"
 dirs = "7.0"
 gettext = "0.4"
-gpui-kit = "1.1"
 keyring = "4.2"
-lofty = "0.26"
 parabolic-core = { path = "crates/parabolic-core" }
 process-wrap = { version = "11.1", features = ["std"] }
 reqwest = { version = "0.13", features = ["blocking"] }

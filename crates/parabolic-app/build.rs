@@ -1,0 +1,112 @@
+use std::{
+    env,
+    error::Error,
+    fs, io,
+    path::{Path, PathBuf},
+    process::Command,
+};
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
+    let po = root.join("resources").join("po");
+    let plugins = root.join("resources").join("yt-dlp-plugins");
+    let out = PathBuf::from(env::var("OUT_DIR")?);
+    let output = out
+        .ancestors()
+        .find(|directory| directory.ends_with("build"))
+        .and_then(Path::parent)
+        .ok_or("the cargo profile directory could not be found")?;
+    for path in [&root.join("crates"), &po, &plugins] {
+        println!("cargo:rerun-if-changed={}", path.display());
+    }
+    let mut sources: Vec<_> = files(&root.join("crates"))?
+        .into_iter()
+        .filter_map(|path| path.strip_prefix(&root).ok().map(Path::to_owned))
+        .filter(|path| {
+            path.extension().is_some_and(|extension| extension == "rs")
+                && path.iter().any(|part| part == "src")
+        })
+        .collect();
+    sources.sort();
+    let new_template = out.join("parabolic.pot");
+    run(Command::new("xgettext")
+        .current_dir(&root)
+        .args([
+            "--from-code=utf-8",
+            "--language=C++",
+            "--force-po",
+            "--width=80",
+            "--keyword=_g",
+            "--keyword=_n:1,2",
+            "--keyword=_p:1c,2",
+            "--keyword=_pn:1c,2,3",
+            "--keyword=_f",
+            "--keyword=_fn:1,2",
+            "--keyword=_fp:1c,2",
+            "--keyword=_fpn:1c,2,3",
+        ])
+        .arg("--output")
+        .arg(&new_template)
+        .args(sources))?;
+    let template = po.join("parabolic.pot");
+    let changed = fs::read_to_string(&new_template)?
+        .lines()
+        .filter(|line| !line.starts_with("\"POT-Creation-Date:"))
+        .ne(fs::read_to_string(&template)
+            .unwrap_or_default()
+            .lines()
+            .filter(|line| !line.starts_with("\"POT-Creation-Date:")));
+    for language in fs::read_to_string(po.join("LINGUAS"))?
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+    {
+        let translation = po.join(format!("{language}.po"));
+        if changed {
+            run(Command::new("msgmerge")
+                .args(["--backup=off", "--update"])
+                .arg(&translation)
+                .arg(&new_template))?;
+        }
+        let directory = output.join("locale").join(language).join("LC_MESSAGES");
+        fs::create_dir_all(&directory)?;
+        run(Command::new("msgfmt")
+            .arg(translation)
+            .arg("--output-file")
+            .arg(directory.join("parabolic.mo")))?;
+    }
+    if changed {
+        fs::copy(new_template, template)?;
+    }
+    for source in files(&plugins)? {
+        let path = source.strip_prefix(&plugins)?;
+        if path != Path::new("README.md") {
+            let destination = output.join("plugins").join(path);
+            if let Some(parent) = destination.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::copy(source.as_path(), destination)?;
+        }
+    }
+    Ok(())
+}
+
+fn files(directory: &Path) -> io::Result<Vec<PathBuf>> {
+    let mut files = Vec::new();
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            files.extend(self::files(&path)?);
+        } else {
+            files.push(path);
+        }
+    }
+    Ok(files)
+}
+
+fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {
+    if !command.status()?.success() {
+        return Err(format!("{command:?} failed").into());
+    }
+    Ok(())
+}

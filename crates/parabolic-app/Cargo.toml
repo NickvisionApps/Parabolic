@@ -1,0 +1,23 @@
+[package]
+name = "parabolic-app"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "parabolic"
+path = "src/main.rs"
+
+[dependencies]
+parabolic-core = { workspace = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+parabolic-windows = { path = "../parabolic-windows" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+parabolic-linux = { path = "../parabolic-linux" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+parabolic-macos = { path = "../parabolic-macos" }
