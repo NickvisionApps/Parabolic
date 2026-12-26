@@ -98,7 +98,7 @@ pub fn version(path: PathBuf, argument: &str, word: usize) -> Result<Version, Er
     #[cfg(target_os = "linux")]
     command.wrap(PropagateThreadDeath::default());
     #[cfg(target_os = "windows")]
-    command.wrap(CreationFlags(CREATE_NO_WINDOW));
+    command.wrap(CreationFlags(CREATE_NO_WINDOW.0));
     let output = command.spawn()?.wait_with_output()?;
     if !output.status.success() {
         return Err(Error::Failed(output.status));

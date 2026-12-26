@@ -281,7 +281,7 @@ pub fn execute(options: &Options) -> Result<String, Error> {
     command.wrap(PropagateThreadDeath::default());
     #[cfg(target_os = "windows")]
     command
-        .wrap(CreationFlags(CREATE_NO_WINDOW))
+        .wrap(CreationFlags(CREATE_NO_WINDOW.0))
         .wrap(JobObject);
     let mut child = command.spawn()?;
     let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
