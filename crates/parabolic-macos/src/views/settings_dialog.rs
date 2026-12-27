@@ -12,7 +12,9 @@ use objc2_app_kit::{
     NSViewController, NSWindow, NSWindowController, NSWindowDelegate, NSWindowStyleMask,
     NSWindowToolbarStyle,
 };
-use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
+use objc2_foundation::{
+    NSArray, NSLocale, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string,
+};
 use parabolic_core::{config, translation, window::Theme};
 use std::cell::OnceCell;
 
@@ -272,6 +274,29 @@ define_class!(
                 }
             };
         }
+
+        #[unsafe(method(languageChanged:))]
+        fn language_changed(&self, sender: &NSPopUpButton) {
+            match config::translation_options() {
+                Ok(mut options) => {
+                    let index = sender.indexOfSelectedItem();
+                    options.set_language(if index <= 0 {
+                        translation::FOLLOW_SYSTEM_LANGUAGE
+                    } else {
+                        translation::available_languages()
+                            .get((index - 1) as usize)
+                            .map(String::as_str)
+                            .unwrap_or(translation::FOLLOW_SYSTEM_LANGUAGE)
+                    });
+                    if let Err(error) = config::set_translation_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
     }
 );
 
@@ -355,7 +380,53 @@ impl SettingsDialogController {
     fn translation_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         self.wrap_view(match config::translation_options() {
-            Ok(options) => NSView::new(self.mtm()),
+            Ok(options) => {
+                let language_label = NSTextField::labelWithString(
+                    &NSString::from_str(&translation::_g("Language:")),
+                    self.mtm(),
+                );
+                let language_popup = NSPopUpButton::initWithFrame_pullsDown(
+                    NSPopUpButton::alloc(self.mtm()),
+                    NSRect::default(),
+                    false,
+                );
+                language_popup.addItemWithTitle(&NSString::from_str(&translation::_g("System")));
+                for language in translation::available_languages() {
+                    let language_str = NSString::from_str(language);
+                    let title = NSLocale::localeWithLocaleIdentifier(&language_str)
+                        .localizedStringForLocaleIdentifier(&language_str);
+                    language_popup.addItemWithTitle(if title.is_empty() {
+                        &language_str
+                    } else {
+                        &title
+                    });
+                }
+                language_popup.selectItemAtIndex(
+                    if options.language() == translation::FOLLOW_SYSTEM_LANGUAGE {
+                        0
+                    } else {
+                        translation::available_languages()
+                            .iter()
+                            .position(|language| language == options.language())
+                            .map(|index| (index + 1) as isize)
+                            .unwrap_or(0)
+                    },
+                );
+                unsafe { language_popup.setTarget(Some(target)) };
+                unsafe { language_popup.setAction(Some(sel!(languageChanged:))) };
+                let grid_view = NSGridView::gridViewWithViews(
+                    &NSArray::from_slice(&[&*NSArray::from_slice(&[
+                        &language_label as &NSView,
+                        &language_popup as &NSView,
+                    ])]),
+                    self.mtm(),
+                );
+                grid_view
+                    .columnAtIndex(0)
+                    .setXPlacement(NSGridCellPlacement::Trailing);
+                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
+                Retained::into_super(grid_view)
+            }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 NSView::new(self.mtm())

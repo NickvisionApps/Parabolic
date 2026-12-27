@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 16:02-0500\n"
+"POT-Creation-Date: 2026-12-27 16:32-0500\n"
 "PO-Revision-Date: 2026-02-06 14:36+0000\n"
 "Last-Translator: duckienome <xvchattw@duck.com>\n"
 "Language-Team: Urdu <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -185,9 +185,9 @@ msgid "Enter Full Screen"
 msgstr "میڈیا URL یہاں درج کریں"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:53
-#: crates/parabolic-macos/src/views/settings_dialog.rs:57
-#: crates/parabolic-macos/src/views/settings_dialog.rs:292
+#: crates/parabolic-macos/src/views/settings_dialog.rs:55
+#: crates/parabolic-macos/src/views/settings_dialog.rs:59
+#: crates/parabolic-macos/src/views/settings_dialog.rs:317
 msgid "Window"
 msgstr ""
 
@@ -223,71 +223,77 @@ msgstr "اضافہ کریں"
 msgid "Add Download"
 msgstr "نئی ڈاؤن لوڈ کریں"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:63
-#: crates/parabolic-macos/src/views/settings_dialog.rs:67
+#: crates/parabolic-macos/src/views/settings_dialog.rs:65
+#: crates/parabolic-macos/src/views/settings_dialog.rs:69
 #, fuzzy
 msgid "Translation"
 msgstr "آڈیو کی زبان"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:73
-#: crates/parabolic-macos/src/views/settings_dialog.rs:77
+#: crates/parabolic-macos/src/views/settings_dialog.rs:75
+#: crates/parabolic-macos/src/views/settings_dialog.rs:79
 msgid "Discovery"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:83
-#: crates/parabolic-macos/src/views/settings_dialog.rs:87
+#: crates/parabolic-macos/src/views/settings_dialog.rs:85
+#: crates/parabolic-macos/src/views/settings_dialog.rs:89
 #, fuzzy
 msgid "Downloads"
 msgstr "ڈاؤن لوڈ شدہ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:93
-#: crates/parabolic-macos/src/views/settings_dialog.rs:97
+#: crates/parabolic-macos/src/views/settings_dialog.rs:95
+#: crates/parabolic-macos/src/views/settings_dialog.rs:99
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:103
-#: crates/parabolic-macos/src/views/settings_dialog.rs:107
+#: crates/parabolic-macos/src/views/settings_dialog.rs:105
+#: crates/parabolic-macos/src/views/settings_dialog.rs:109
 #, fuzzy
 msgid "aria2"
 msgstr "aria2 کا استعمال کریں"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:113
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:115
+#: crates/parabolic-macos/src/views/settings_dialog.rs:119
 #, fuzzy
 msgid "Postprocessing"
 msgstr "عمل کر رہے ہیں ..."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:123
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
+#: crates/parabolic-macos/src/views/settings_dialog.rs:125
+#: crates/parabolic-macos/src/views/settings_dialog.rs:129
 #, fuzzy
 msgid "History"
 msgstr "تاریخ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:133
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
+#: crates/parabolic-macos/src/views/settings_dialog.rs:135
+#: crates/parabolic-macos/src/views/settings_dialog.rs:139
 #, fuzzy
 msgid "Updates"
 msgstr "توثیق کی جا رہی ہے"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:317
+#: crates/parabolic-macos/src/views/settings_dialog.rs:342
 #, fuzzy
 msgid "Theme:"
 msgstr "تھیم"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:325
+#: crates/parabolic-macos/src/views/settings_dialog.rs:350
 #, fuzzy
 msgid "Light"
 msgstr "ہلکی تھیم"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:326
+#: crates/parabolic-macos/src/views/settings_dialog.rs:351
 #, fuzzy
 msgid "Dark"
 msgstr "سیاہ تھیم"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:327
+#: crates/parabolic-macos/src/views/settings_dialog.rs:352
+#: crates/parabolic-macos/src/views/settings_dialog.rs:393
 #, fuzzy
 msgid "System"
 msgstr "نظام کے مطابق تھیم"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:385
+#, fuzzy
+msgid "Language:"
+msgstr "آڈیو کی زبان"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -1569,10 +1575,6 @@ msgstr "ٹھیک"
 #, fuzzy
 #~ msgid "Select save folder"
 #~ msgstr "مطلوبہ جگہ فراہم کریں"
-
-#, fuzzy
-#~ msgid "Language"
-#~ msgstr "آڈیو کی زبان"
 
 #~ msgid "Quality"
 #~ msgstr "معیار"

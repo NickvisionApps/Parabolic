@@ -12,7 +12,7 @@ use objc2_app_kit::{
     NSApplicationDelegate,
 };
 use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
-use parabolic_core::{config, window::Theme};
+use parabolic_core::{config, translation, window::Theme};
 use std::cell::OnceCell;
 
 #[derive(Default)]
@@ -39,6 +39,9 @@ define_class!(
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
             let app = NSApplication::sharedApplication(self.mtm());
+            if let Err(error) = translation::use_user_language() {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
             match config::window_options() {
                 Ok(options) => {
                     app.setAppearance(
