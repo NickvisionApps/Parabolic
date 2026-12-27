@@ -1,19 +1,38 @@
+use crate::error;
 use objc2::{
-    MainThreadMarker, MainThreadOnly, define_class, msg_send,
+    DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
     rc::Retained,
     runtime::{AnyObject, ProtocolObject},
     sel,
 };
 use objc2_app_kit::{
-    NSBackingStoreType, NSImage, NSToolbar, NSToolbarDelegate, NSToolbarItem, NSWindow,
-    NSWindowController, NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
+    NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
+    NSBackingStoreType, NSGridCellPlacement, NSGridRowAlignment, NSGridView, NSImage,
+    NSPopUpButton, NSTextField, NSToolbar, NSToolbarDelegate, NSToolbarItem, NSView,
+    NSViewController, NSWindow, NSWindowController, NSWindowDelegate, NSWindowStyleMask,
+    NSWindowToolbarStyle,
 };
 use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
-use parabolic_core::translation;
+use parabolic_core::{config, translation, window::Theme};
+use std::cell::OnceCell;
+
+#[derive(Default)]
+pub struct Ivars {
+    window_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    translation_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    discovery_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    downloads_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    extractor_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    aria2_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    postprocessing_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    history_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    updates_tab_view_controller: OnceCell<Retained<NSViewController>>,
+}
 
 define_class!(
     #[unsafe(super = NSWindowController)]
     #[thread_kind = MainThreadOnly]
+    #[ivars = Ivars]
     pub struct SettingsDialogController;
 
     unsafe impl NSObjectProtocol for SettingsDialogController {}
@@ -179,8 +198,63 @@ define_class!(
         #[unsafe(method(selectTab:))]
         fn select_tab(&self, sender: &NSToolbarItem) {
             if let Some(window) = self.window() {
-                window.setTitle(&sender.label());
+                let identifier = &*sender.itemIdentifier();
+                let view_controller = if identifier == ns_string!("window") {
+                    self.ivars().window_tab_view_controller.get()
+                } else if identifier == ns_string!("translation") {
+                    self.ivars().translation_tab_view_controller.get()
+                } else if identifier == ns_string!("discovery") {
+                    self.ivars().discovery_tab_view_controller.get()
+                } else if identifier == ns_string!("downloads") {
+                    self.ivars().downloads_tab_view_controller.get()
+                } else if identifier == ns_string!("extractor") {
+                    self.ivars().extractor_tab_view_controller.get()
+                } else if identifier == ns_string!("aria2") {
+                    self.ivars().aria2_tab_view_controller.get()
+                } else if identifier == ns_string!("postprocessing") {
+                    self.ivars().postprocessing_tab_view_controller.get()
+                } else if identifier == ns_string!("history") {
+                    self.ivars().history_tab_view_controller.get()
+                } else if identifier == ns_string!("updates") {
+                    self.ivars().updates_tab_view_controller.get()
+                } else {
+                    None
+                };
+                if let Some(view_controller) = view_controller {
+                    window.setTitle(&sender.label());
+                    window.setContentViewController(Some(view_controller));
+                }
             }
+        }
+
+        #[unsafe(method(themeChanged:))]
+        fn theme_changed(&self, sender: &NSPopUpButton) {
+            match config::window_options() {
+                Ok(mut options) => {
+                    let app = NSApplication::sharedApplication(self.mtm());
+                    let theme = match sender.indexOfSelectedItem() {
+                        0 => {
+                            app.setAppearance(NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }).as_deref());
+                            Theme::Light
+                        }
+                        1 => {
+                            app.setAppearance(NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua }).as_deref());
+                            Theme::Dark
+                        }
+                        _ => {
+                            app.setAppearance(None);
+                            Theme::System
+                        }
+                    };
+                    options.set_theme(theme);
+                    if let Err(error) = config::set_window_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
         }
     }
 );
@@ -201,15 +275,110 @@ impl SettingsDialogController {
         unsafe { window.setReleasedWhenClosed(false) };
         window.setTitle(&NSString::from_str(&translation::_g("Window")));
         window.setToolbarStyle(NSWindowToolbarStyle::Preference);
+        window.setContentMinSize(NSSize::new(700.0, 150.0));
         window.center();
-        let this = Self::alloc(mtm).set_ivars(());
+        let this = Self::alloc(mtm).set_ivars(Ivars::default());
         let this: Retained<Self> = unsafe { msg_send![super(this), initWithWindow: &*window] };
         window.setDelegate(Some(ProtocolObject::from_ref(&*this)));
         let toolbar =
             NSToolbar::initWithIdentifier(NSToolbar::alloc(mtm), ns_string!("SettingsToolbar"));
         toolbar.setDelegate(Some(ProtocolObject::from_ref(&*this)));
-        toolbar.setSelectedItemIdentifier(Some(ns_string!("window")));
         window.setToolbar(Some(&toolbar));
+        let window_tab_view_controller = this.window_tab_view_controller();
+        toolbar.setSelectedItemIdentifier(Some(ns_string!("window")));
+        window.setContentViewController(Some(&window_tab_view_controller));
+        this.ivars()
+            .window_tab_view_controller
+            .set(window_tab_view_controller)
+            .unwrap();
+        this.ivars()
+            .translation_tab_view_controller
+            .set(this.translation_tab_view_controller())
+            .unwrap();
         this
+    }
+
+    fn window_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        let view = match config::window_options() {
+            Ok(options) => {
+                let theme_label = NSTextField::labelWithString(
+                    &NSString::from_str(&translation::_g("Theme:")),
+                    self.mtm(),
+                );
+                let theme_popup = NSPopUpButton::initWithFrame_pullsDown(
+                    NSPopUpButton::alloc(self.mtm()),
+                    NSRect::default(),
+                    false,
+                );
+                theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("Light")));
+                theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("Dark")));
+                theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("System")));
+                theme_popup.selectItemAtIndex(match options.theme() {
+                    Theme::Light => 0,
+                    Theme::Dark => 1,
+                    Theme::System => 2,
+                });
+                unsafe { theme_popup.setTarget(Some(target)) };
+                unsafe { theme_popup.setAction(Some(sel!(themeChanged:))) };
+                let grid_view = NSGridView::gridViewWithViews(
+                    &NSArray::from_slice(&[&*NSArray::from_slice(&[
+                        &theme_label as &NSView,
+                        &theme_popup as &NSView,
+                    ])]),
+                    self.mtm(),
+                );
+                grid_view
+                    .columnAtIndex(0)
+                    .setXPlacement(NSGridCellPlacement::Trailing);
+                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
+                Retained::into_super(grid_view)
+            }
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        };
+        let root_view = NSView::new(self.mtm());
+        view.setTranslatesAutoresizingMaskIntoConstraints(false);
+        root_view.addSubview(&view);
+        view.centerXAnchor()
+            .constraintEqualToAnchor(&root_view.centerXAnchor())
+            .setActive(true);
+        view.topAnchor()
+            .constraintEqualToAnchor_constant(&root_view.topAnchor(), 20.0)
+            .setActive(true);
+        view.bottomAnchor()
+            .constraintLessThanOrEqualToAnchor_constant(&root_view.bottomAnchor(), -20.0)
+            .setActive(true);
+        let view_controller = NSViewController::new(self.mtm());
+        view_controller.setView(&root_view);
+        view_controller
+    }
+
+    fn translation_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        let view = match config::translation_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        };
+        let root_view = NSView::new(self.mtm());
+        view.setTranslatesAutoresizingMaskIntoConstraints(false);
+        root_view.addSubview(&view);
+        view.centerXAnchor()
+            .constraintEqualToAnchor(&root_view.centerXAnchor())
+            .setActive(true);
+        view.topAnchor()
+            .constraintEqualToAnchor_constant(&root_view.topAnchor(), 20.0)
+            .setActive(true);
+        view.bottomAnchor()
+            .constraintLessThanOrEqualToAnchor_constant(&root_view.bottomAnchor(), -20.0)
+            .setActive(true);
+        let view_controller = NSViewController::new(self.mtm());
+        view_controller.setView(&root_view);
+        view_controller
     }
 }

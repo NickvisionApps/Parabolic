@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2026.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:44-0500\n"
+"POT-Creation-Date: 2026-12-27 15:49-0500\n"
 "PO-Revision-Date: 2026-04-09 17:09+0000\n"
 "Last-Translator: ViBE <vibe@protonmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nickvision-"
@@ -183,9 +183,9 @@ msgid "Enter Full Screen"
 msgstr "Hivatkozás beillesztése"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:34
-#: crates/parabolic-macos/src/views/settings_dialog.rs:38
-#: crates/parabolic-macos/src/views/settings_dialog.rs:202
+#: crates/parabolic-macos/src/views/settings_dialog.rs:53
+#: crates/parabolic-macos/src/views/settings_dialog.rs:57
+#: crates/parabolic-macos/src/views/settings_dialog.rs:276
 msgid "Window"
 msgstr ""
 
@@ -206,7 +206,7 @@ msgstr ""
 msgid "Help"
 msgstr "Súgó"
 
-#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-macos/src/error.rs:9
 #: crates/parabolic-windows/src/views/main_view.rs:282
 msgid "Error"
 msgstr "Hiba"
@@ -221,52 +221,72 @@ msgstr "Hozzáadás"
 msgid "Add Download"
 msgstr "Hozzáadás"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:44
-#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#: crates/parabolic-macos/src/views/settings_dialog.rs:63
+#: crates/parabolic-macos/src/views/settings_dialog.rs:67
 #, fuzzy
 msgid "Translation"
 msgstr "Nyelv"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:54
-#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#: crates/parabolic-macos/src/views/settings_dialog.rs:73
+#: crates/parabolic-macos/src/views/settings_dialog.rs:77
 #, fuzzy
 msgid "Discovery"
 msgstr "Elemzés"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:64
-#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#: crates/parabolic-macos/src/views/settings_dialog.rs:83
+#: crates/parabolic-macos/src/views/settings_dialog.rs:87
 #, fuzzy
 msgid "Downloads"
 msgstr "Letöltések"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:74
-#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+#: crates/parabolic-macos/src/views/settings_dialog.rs:93
+#: crates/parabolic-macos/src/views/settings_dialog.rs:97
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:103
+#: crates/parabolic-macos/src/views/settings_dialog.rs:107
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:113
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Feldolgozás"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:123
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
 #, fuzzy
 msgid "History"
 msgstr "Előzmények"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
 #, fuzzy
 msgid "Updates"
 msgstr "Frissítés"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:306
+#, fuzzy
+msgid "Theme:"
+msgstr "Téma"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:314
+#, fuzzy
+msgid "Light"
+msgstr "Világos"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:315
+#, fuzzy
+msgid "Dark"
+msgstr "Sötét"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:316
+#, fuzzy
+msgid "System"
+msgstr "Rendszer"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -507,23 +527,6 @@ msgstr "Rendben"
 
 #~ msgid "User Interface"
 #~ msgstr "Általános"
-
-#~ msgid "Theme"
-#~ msgstr "Téma"
-
-#, fuzzy
-#~ msgctxt "Theme"
-#~ msgid "Light"
-#~ msgstr "Világos"
-
-#, fuzzy
-#~ msgctxt "Theme"
-#~ msgid "Dark"
-#~ msgstr "Sötét"
-
-#~ msgctxt "Theme"
-#~ msgid "System"
-#~ msgstr "Rendszer"
 
 #, fuzzy
 #~ msgctxt "Language"

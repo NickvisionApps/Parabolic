@@ -1,5 +1,6 @@
 use crate::{
     controls::menu,
+    error,
     views::{main_window::MainWindowController, settings_dialog::SettingsDialogController},
 };
 use objc2::{
@@ -7,11 +8,11 @@ use objc2::{
     runtime::AnyObject,
 };
 use objc2_app_kit::{
-    NSAlert, NSAlertStyle, NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua,
-    NSApplication, NSApplicationDelegate,
+    NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
+    NSApplicationDelegate,
 };
-use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString};
-use parabolic_core::{config, translation, window::Theme};
+use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
+use parabolic_core::{config, window::Theme};
 use std::cell::OnceCell;
 
 #[derive(Default)]
@@ -31,9 +32,8 @@ define_class!(
     unsafe impl NSApplicationDelegate for AppDelegate {
         #[unsafe(method(applicationWillFinishLaunching:))]
         fn will_finish_launching(&self, _notification: &NSNotification) {
-            let mtm = self.mtm();
-            let app = NSApplication::sharedApplication(mtm);
-            menu::set_main_menu(&app, mtm);
+            let app = NSApplication::sharedApplication(self.mtm());
+            menu::set_main_menu(&app, self.mtm());
         }
 
         #[unsafe(method(applicationDidFinishLaunching:))]
@@ -50,11 +50,7 @@ define_class!(
                     );
                 }
                 Err(error) => {
-                    let alert = NSAlert::new(self.mtm());
-                    alert.setAlertStyle(NSAlertStyle::Critical);
-                    alert.setMessageText(&NSString::from_str(&translation::_g("Error")));
-                    alert.setInformativeText(&NSString::from_str(&error.to_string()));
-                    alert.runModal();
+                    error::show_error_alert(error.to_string(), self.mtm());
                 }
             };
             self.show_main_window();

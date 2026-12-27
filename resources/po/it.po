@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:44-0500\n"
+"POT-Creation-Date: 2026-12-27 15:49-0500\n"
 "PO-Revision-Date: 2026-05-07 20:41+0000\n"
 "Last-Translator: bovirus <roberto.boriotti@canon.it>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -182,9 +182,9 @@ msgid "Enter Full Screen"
 msgstr "Inserisci qui l'URL"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:34
-#: crates/parabolic-macos/src/views/settings_dialog.rs:38
-#: crates/parabolic-macos/src/views/settings_dialog.rs:202
+#: crates/parabolic-macos/src/views/settings_dialog.rs:53
+#: crates/parabolic-macos/src/views/settings_dialog.rs:57
+#: crates/parabolic-macos/src/views/settings_dialog.rs:276
 msgid "Window"
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 msgid "Help"
 msgstr "Aiuto"
 
-#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-macos/src/error.rs:9
 #: crates/parabolic-windows/src/views/main_view.rs:282
 msgid "Error"
 msgstr "Errore"
@@ -220,51 +220,69 @@ msgstr "Aggiungi"
 msgid "Add Download"
 msgstr "Aggiungi download"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:44
-#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#: crates/parabolic-macos/src/views/settings_dialog.rs:63
+#: crates/parabolic-macos/src/views/settings_dialog.rs:67
 #, fuzzy
 msgid "Translation"
 msgstr "Lingua traduzione"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:54
-#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#: crates/parabolic-macos/src/views/settings_dialog.rs:73
+#: crates/parabolic-macos/src/views/settings_dialog.rs:77
 #, fuzzy
 msgid "Discovery"
 msgstr "Scopri"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:64
-#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#: crates/parabolic-macos/src/views/settings_dialog.rs:83
+#: crates/parabolic-macos/src/views/settings_dialog.rs:87
 #, fuzzy
 msgid "Downloads"
 msgstr "Download"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:74
-#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+#: crates/parabolic-macos/src/views/settings_dialog.rs:93
+#: crates/parabolic-macos/src/views/settings_dialog.rs:97
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:103
+#: crates/parabolic-macos/src/views/settings_dialog.rs:107
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:113
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Post elaborazione"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:123
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
 #, fuzzy
 msgid "History"
 msgstr "Cronologia"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
 msgid "Updates"
 msgstr "Aggiornamenti"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:306
+#, fuzzy
+msgid "Theme:"
+msgstr "Tema"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:314
+msgid "Light"
+msgstr "Chiaro"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:315
+msgid "Dark"
+msgstr "Scuro"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:316
+#, fuzzy
+msgid "System"
+msgstr "Sistema"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -532,9 +550,6 @@ msgstr "OK"
 #~ msgid "User Interface"
 #~ msgstr "Interfaccia utente"
 
-#~ msgid "Theme"
-#~ msgstr "Tema"
-
 #~ msgctxt "Theme"
 #~ msgid "Light"
 #~ msgstr "Chiaro"
@@ -542,10 +557,6 @@ msgstr "OK"
 #~ msgctxt "Theme"
 #~ msgid "Dark"
 #~ msgstr "Scuro"
-
-#~ msgctxt "Theme"
-#~ msgid "System"
-#~ msgstr "Sistema"
 
 #, fuzzy
 #~ msgctxt "Language"
@@ -1007,12 +1018,6 @@ msgstr "OK"
 #, fuzzy
 #~ msgid "System Default"
 #~ msgstr "Predefinita"
-
-#~ msgid "Light"
-#~ msgstr "Chiaro"
-
-#~ msgid "Dark"
-#~ msgstr "Scuro"
 
 #, fuzzy
 #~ msgid "Parabolic Help"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:44-0500\n"
+"POT-Creation-Date: 2026-12-27 15:49-0500\n"
 "PO-Revision-Date: 2026-04-22 06:09+0000\n"
 "Last-Translator: Galaxy Hazard <tplinkusers@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -185,9 +185,9 @@ msgid "Enter Full Screen"
 msgstr "在此处输入媒体URL"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:34
-#: crates/parabolic-macos/src/views/settings_dialog.rs:38
-#: crates/parabolic-macos/src/views/settings_dialog.rs:202
+#: crates/parabolic-macos/src/views/settings_dialog.rs:53
+#: crates/parabolic-macos/src/views/settings_dialog.rs:57
+#: crates/parabolic-macos/src/views/settings_dialog.rs:276
 msgid "Window"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgstr ""
 msgid "Help"
 msgstr "帮助"
 
-#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-macos/src/error.rs:9
 #: crates/parabolic-windows/src/views/main_view.rs:282
 msgid "Error"
 msgstr "错误"
@@ -223,52 +223,72 @@ msgstr "添加"
 msgid "Add Download"
 msgstr "添加下载"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:44
-#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#: crates/parabolic-macos/src/views/settings_dialog.rs:63
+#: crates/parabolic-macos/src/views/settings_dialog.rs:67
 #, fuzzy
 msgid "Translation"
 msgstr "界面语言"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:54
-#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#: crates/parabolic-macos/src/views/settings_dialog.rs:73
+#: crates/parabolic-macos/src/views/settings_dialog.rs:77
 #, fuzzy
 msgid "Discovery"
 msgstr "发现"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:64
-#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#: crates/parabolic-macos/src/views/settings_dialog.rs:83
+#: crates/parabolic-macos/src/views/settings_dialog.rs:87
 #, fuzzy
 msgid "Downloads"
 msgstr "下载"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:74
-#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+#: crates/parabolic-macos/src/views/settings_dialog.rs:93
+#: crates/parabolic-macos/src/views/settings_dialog.rs:97
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:103
+#: crates/parabolic-macos/src/views/settings_dialog.rs:107
 #, fuzzy
 msgid "aria2"
 msgstr "aria2"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:113
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
 #, fuzzy
 msgid "Postprocessing"
 msgstr "处理中..."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:123
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
 #, fuzzy
 msgid "History"
 msgstr "历史"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
 #, fuzzy
 msgid "Updates"
 msgstr "更新"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:306
+#, fuzzy
+msgid "Theme:"
+msgstr "主题"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:314
+#, fuzzy
+msgid "Light"
+msgstr "亮色"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:315
+#, fuzzy
+msgid "Dark"
+msgstr "暗色"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:316
+#, fuzzy
+msgid "System"
+msgstr "跟随系统"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -520,9 +540,6 @@ msgstr "OK"
 #~ msgid "User Interface"
 #~ msgstr "界面"
 
-#~ msgid "Theme"
-#~ msgstr "主题"
-
 #~ msgctxt "Theme"
 #~ msgid "Light"
 #~ msgstr "亮色"
@@ -530,10 +547,6 @@ msgstr "OK"
 #~ msgctxt "Theme"
 #~ msgid "Dark"
 #~ msgstr "暗色"
-
-#~ msgctxt "Theme"
-#~ msgid "System"
-#~ msgstr "跟随系统"
 
 #, fuzzy
 #~ msgctxt "Language"
@@ -956,14 +969,6 @@ msgstr "OK"
 #, fuzzy
 #~ msgid "System Default"
 #~ msgstr "系统"
-
-#, fuzzy
-#~ msgid "Light"
-#~ msgstr "亮色"
-
-#, fuzzy
-#~ msgid "Dark"
-#~ msgstr "暗色"
 
 #, fuzzy
 #~ msgid "Parabolic Help"
