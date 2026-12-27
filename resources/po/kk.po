@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-24 04:40+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -183,6 +183,9 @@ msgid "Enter Full Screen"
 msgstr "URL-адресін осында енгізіңіз"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -203,15 +206,67 @@ msgstr ""
 msgid "Help"
 msgstr "Көмек"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Қате"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Қосу"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Жүктеп алуды қосу"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Аударма тілі"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Шолу"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Жүктемелер"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Өңдеу"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Тарих"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Жаңарту"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -251,9 +306,8 @@ msgstr "Баптаулар"
 msgid "OK"
 msgstr "ОК"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Қате"
+#~ msgid "Download"
+#~ msgstr "Жүктеп алу"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Файл бұрыннан бар және қайта жазу сөндірулі."
@@ -412,14 +466,6 @@ msgstr "Қате"
 #~ msgstr "Кілттер бауы"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Жүктемелер"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Тарих"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "Тіркелгі мәліметі"
 
@@ -451,18 +497,8 @@ msgstr "Қате"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Шолу"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Жүктемелер"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Өңдеу"
 
 #~ msgid "User Interface"
 #~ msgstr "Пайдаланушы интерфейсі"
@@ -484,17 +520,10 @@ msgstr "Қате"
 #~ msgid "System"
 #~ msgstr "Жүйелік"
 
-#~ msgid "Translation Language"
-#~ msgstr "Аударма тілі"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Жүйелік"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Жаңарту"
 
 #, fuzzy
 #~ msgid "Automatically Check for Updates"
@@ -610,10 +639,6 @@ msgstr "Қате"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Бар файлдарды қайта жазу"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -951,9 +976,6 @@ msgstr "Қате"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Субтитрлерді іздеу"
-
-#~ msgid "Download"
-#~ msgstr "Жүктеп алу"
 
 #~ msgid "File Name"
 #~ msgstr "Файл аты"

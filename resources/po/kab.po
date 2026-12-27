@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-16 04:16+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Kabyle <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -72,7 +72,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -181,6 +181,9 @@ msgid "Enter Full Screen"
 msgstr "Sekcem-d aseɣwen da"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -201,15 +204,67 @@ msgstr ""
 msgid "Help"
 msgstr "Tallalt"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Anezri"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Rnu"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Rnu azdam"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Tutlayt n tsuqilt"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Snirem"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Isadaren"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Asekker"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Amazray"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Leqqem"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -247,9 +302,8 @@ msgstr "Iɣewwaren"
 msgid "OK"
 msgstr "IH"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Anezri"
+#~ msgid "Download"
+#~ msgstr "Zdem"
 
 #, fuzzy
 #~ msgid "Starting download..."
@@ -375,14 +429,6 @@ msgstr "Anezri"
 #~ msgstr "Inekcam"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Isadaren"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Amazray"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "Asulay"
 
@@ -411,18 +457,8 @@ msgstr "Anezri"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Snirem"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Isadaren"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Asekker"
 
 #~ msgid "User Interface"
 #~ msgstr "Agrudem n useqdac"
@@ -442,17 +478,10 @@ msgstr "Anezri"
 #~ msgid "System"
 #~ msgstr "Anagraw"
 
-#~ msgid "Translation Language"
-#~ msgstr "Tutlayt n tsuqilt"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Anagraw"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Leqqem"
 
 #, fuzzy
 #~ msgid "Keep Download History For"
@@ -523,10 +552,6 @@ msgstr "Anezri"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Smelsi ifuyla yellan yakan"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -723,9 +748,6 @@ msgstr "Anezri"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Anadi n iduzwilen"
-
-#~ msgid "Download"
-#~ msgstr "Zdem"
 
 #~ msgid "File Name"
 #~ msgstr "Isem n ufaylu"

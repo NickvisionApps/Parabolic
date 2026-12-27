@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-16 09:13+0000\n"
 "Last-Translator: Octavian <masteroctavian@gmail.com>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 msgctxt "AppName"
@@ -177,6 +177,9 @@ msgid "Enter Full Screen"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -197,15 +200,64 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Adaugă"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Adaugă descărcare"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Limbă Traducere"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Descoperă"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Descărcări"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+msgid "aria2"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+msgid "Postprocessing"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Istoric"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+msgid "Updates"
+msgstr ""
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -240,9 +292,8 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr ""
+#~ msgid "Download"
+#~ msgstr "Descarcă"
 
 #, fuzzy
 #~ msgid "Starting download..."
@@ -346,14 +397,6 @@ msgstr ""
 #~ msgstr "Credențiale"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Descărcări"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Istoric"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "Credențial"
 
@@ -368,11 +411,6 @@ msgstr ""
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Descoperă"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Descărcări"
 
@@ -381,9 +419,6 @@ msgstr ""
 
 #~ msgid "Theme"
 #~ msgstr "Temă"
-
-#~ msgid "Translation Language"
-#~ msgstr "Limbă Traducere"
 
 #, fuzzy
 #~ msgid "Update the app and dependencies, such as yt-dlp, to beta versions."
@@ -545,9 +580,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Search Subtitles"
 #~ msgstr "Subtitrări"
-
-#~ msgid "Download"
-#~ msgstr "Descarcă"
 
 #~ msgid "File Name"
 #~ msgstr "Nume Fișier"

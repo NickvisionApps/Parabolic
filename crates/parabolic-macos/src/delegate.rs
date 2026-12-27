@@ -1,15 +1,23 @@
-use crate::{controls::menu, views::main_window::MainWindowController};
+use crate::{
+    controls::menu,
+    views::{main_window::MainWindowController, settings_dialog::SettingsDialogController},
+};
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained,
     runtime::AnyObject,
 };
-use objc2_app_kit::{NSApplication, NSApplicationDelegate};
-use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
+use objc2_app_kit::{
+    NSAlert, NSAlertStyle, NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua,
+    NSApplication, NSApplicationDelegate,
+};
+use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString};
+use parabolic_core::{config, translation, window::Theme};
 use std::cell::OnceCell;
 
 #[derive(Default)]
 pub struct Ivars {
     main_window: OnceCell<Retained<MainWindowController>>,
+    settings_dialog: OnceCell<Retained<SettingsDialogController>>,
 }
 
 define_class!(
@@ -30,8 +38,26 @@ define_class!(
 
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
-            self.show_main_window();
             let app = NSApplication::sharedApplication(self.mtm());
+            match config::window_options() {
+                Ok(options) => {
+                    app.setAppearance(
+                        match options.theme() {
+                            Theme::Light => NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }),
+                            Theme::Dark => NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua }),
+                            Theme::System => None,
+                        }.as_deref()
+                    );
+                }
+                Err(error) => {
+                    let alert = NSAlert::new(self.mtm());
+                    alert.setAlertStyle(NSAlertStyle::Critical);
+                    alert.setMessageText(&NSString::from_str(&translation::_g("Error")));
+                    alert.setInformativeText(&NSString::from_str(&error.to_string()));
+                    alert.runModal();
+                }
+            };
+            self.show_main_window();
             app.activate();
         }
 
@@ -57,7 +83,11 @@ define_class!(
     impl AppDelegate {
         #[unsafe(method(openSettings:))]
         fn open_settings(&self, _sender: Option<&AnyObject>) {
-            // TODO
+            let controller = self
+                .ivars()
+                .settings_dialog
+                .get_or_init(|| SettingsDialogController::new(self.mtm()));
+            unsafe { controller.showWindow(None) };
         }
     }
 );

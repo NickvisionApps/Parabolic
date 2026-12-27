@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-04-20 23:20+0000\n"
 "Last-Translator: Indie Gozal <83010300+diego-gz@users.noreply.github.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/nickvision-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr "{0} FPS"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -183,6 +183,9 @@ msgid "Enter Full Screen"
 msgstr "Masukkan url di sini"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -203,15 +206,67 @@ msgstr ""
 msgid "Help"
 msgstr "Bantuan"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Kesalahan"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Tambah"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Tambah Unduhan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Bahasa Terjemahan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Cari"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Unduhan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Memproses..."
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Riwayat"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Pembaruan"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -251,9 +306,8 @@ msgstr "Pengaturan"
 msgid "OK"
 msgstr "OK"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Kesalahan"
+#~ msgid "Download"
+#~ msgstr "Unduhan"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "File sudah ada dan penimpaan tidak diperbolehkan."
@@ -437,14 +491,6 @@ msgstr "Kesalahan"
 #~ msgid "Keyring"
 #~ msgstr "Keyring"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Unduhan"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Riwayat"
-
 #~ msgid "Add Credential"
 #~ msgstr "Tambah Kredensial"
 
@@ -476,18 +522,8 @@ msgstr "Kesalahan"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Cari"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Unduhan"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Memproses..."
 
 #~ msgid "User Interface"
 #~ msgstr "Tampilan Pengguna"
@@ -507,17 +543,10 @@ msgstr "Kesalahan"
 #~ msgid "System"
 #~ msgstr "Sistem"
 
-#~ msgid "Translation Language"
-#~ msgstr "Bahasa Terjemahan"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Sistem"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Pembaruan"
 
 #, fuzzy
 #~ msgid "Automatically Check for Updates"
@@ -648,10 +677,6 @@ msgstr "Kesalahan"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Timpa File yang Sudah Ada"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -1010,9 +1035,6 @@ msgstr "Kesalahan"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Cari Subtitel"
-
-#~ msgid "Download"
-#~ msgstr "Unduhan"
 
 #~ msgid "File Name"
 #~ msgstr "Nama File"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-04-22 06:09+0000\n"
 "Last-Translator: Galaxy Hazard <tplinkusers@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -75,7 +75,7 @@ msgid "{} FPS"
 msgstr "{0} FPS"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -185,6 +185,9 @@ msgid "Enter Full Screen"
 msgstr "在此处输入媒体URL"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -205,15 +208,67 @@ msgstr ""
 msgid "Help"
 msgstr "帮助"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "错误"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "添加"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "添加下载"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "界面语言"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "发现"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "下载"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "处理中..."
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "历史"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "更新"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -253,9 +308,8 @@ msgstr "设置"
 msgid "OK"
 msgstr "OK"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "错误"
+#~ msgid "Download"
+#~ msgstr "下载"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "文件已存在, 且覆盖已禁用"
@@ -429,14 +483,6 @@ msgstr "错误"
 #~ msgstr "密钥环"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "下载"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "历史"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "没有凭据"
 
@@ -468,18 +514,8 @@ msgstr "错误"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "发现"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "下载"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "处理中..."
 
 #~ msgid "User Interface"
 #~ msgstr "界面"
@@ -499,17 +535,10 @@ msgstr "错误"
 #~ msgid "System"
 #~ msgstr "跟随系统"
 
-#~ msgid "Translation Language"
-#~ msgstr "界面语言"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "跟随系统"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "更新"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "自动检查更新"
@@ -633,10 +662,6 @@ msgstr "错误"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "覆盖现有文件"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2"
 
 #, fuzzy
 #~ msgid ""
@@ -975,9 +1000,6 @@ msgstr "错误"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "搜索字幕"
-
-#~ msgid "Download"
-#~ msgstr "下载"
 
 #~ msgid "File Name"
 #~ msgstr "文件名"

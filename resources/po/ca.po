@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-06 14:33+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -183,6 +183,9 @@ msgid "Enter Full Screen"
 msgstr "Introduïu l’URL ací"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -203,15 +206,67 @@ msgstr ""
 msgid "Help"
 msgstr "Ajuda"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Error"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Afegeix"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Afegeix baixada"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Llengua de l’àudio"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Avís legal"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Baixades"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Processant"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Historial"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Actualitzar"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -251,9 +306,8 @@ msgstr "Configuració"
 msgid "OK"
 msgstr "D'ACORD"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Error"
+#~ msgid "Download"
+#~ msgstr "Baixa"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -428,14 +482,6 @@ msgstr "Error"
 #~ msgid "Keyring"
 #~ msgstr "Clauer"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Baixades"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Historial"
-
 #~ msgid "Add Credential"
 #~ msgstr "Afegeix una credencial"
 
@@ -467,18 +513,8 @@ msgstr "Error"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Avís legal"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Baixades"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Processant"
 
 #~ msgid "User Interface"
 #~ msgstr "Interfície d’usuari"
@@ -499,17 +535,9 @@ msgstr "Error"
 #~ msgstr "Del sistema"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "Llengua de l’àudio"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Del sistema"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Actualitzar"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "Comprova automàticament les actualitzacions"
@@ -603,10 +631,6 @@ msgstr "Error"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Sobreescriu els fitxers existents"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -890,9 +914,6 @@ msgstr "Error"
 #, fuzzy
 #~ msgid "Search Subtitles"
 #~ msgstr "Subtítols"
-
-#~ msgid "Download"
-#~ msgstr "Baixa"
 
 #~ msgid "File Name"
 #~ msgstr "Nom del fitxer"

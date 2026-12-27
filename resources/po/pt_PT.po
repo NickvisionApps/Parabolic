@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-14 08:11+0000\n"
 "Last-Translator: Ricardo Simões <xmcorporation@gmail.com>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr "{0} FPS"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -182,6 +182,9 @@ msgid "Enter Full Screen"
 msgstr "Insira o url aqui"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -202,15 +205,67 @@ msgstr ""
 msgid "Help"
 msgstr "Ajuda"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Erro"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Adicionar"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Adicionar Transferência"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Idioma da tradução"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Descobrir"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Descargas"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Pós-processamento"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Histórico"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Atualizar"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -250,9 +305,8 @@ msgstr "Configurações"
 msgid "OK"
 msgstr "OK"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Erro"
+#~ msgid "Download"
+#~ msgstr "Transferência"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "O ficheiro já existe e a sobrescrição está desativada."
@@ -434,14 +488,6 @@ msgstr "Erro"
 #~ msgid "Keyring"
 #~ msgstr "Chaveiro"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Descargas"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Histórico"
-
 #~ msgid "Add Credential"
 #~ msgstr "Adicionar Credencial"
 
@@ -472,18 +518,8 @@ msgstr "Erro"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Descobrir"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Descargas"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Pós-processamento"
 
 #~ msgid "User Interface"
 #~ msgstr "Interface do Utilizador"
@@ -503,17 +539,10 @@ msgstr "Erro"
 #~ msgid "System"
 #~ msgstr "Sistema"
 
-#~ msgid "Translation Language"
-#~ msgstr "Idioma da tradução"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Sistema"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Atualizar"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "Verificar automaticamente se há atualizações"
@@ -645,10 +674,6 @@ msgstr "Erro"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Sobrescrever Ficheiros Existentes"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -1014,9 +1039,6 @@ msgstr "Erro"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Pesquisar legendas"
-
-#~ msgid "Download"
-#~ msgstr "Transferência"
 
 #~ msgid "File Name"
 #~ msgstr "Nome do Ficheiro"

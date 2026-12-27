@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-14 08:11+0000\n"
 "Last-Translator: jlnord006 <nordhagen.julian@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -182,6 +182,9 @@ msgid "Enter Full Screen"
 msgstr "Skriv inn nettadresse her"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -202,15 +205,67 @@ msgstr ""
 msgid "Help"
 msgstr "Hjelp"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Feil"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Legg til"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Legg til nedlasting"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Språk"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Oppdag"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Nedlastinger"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Behandler"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Logg"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Oppdater"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -250,9 +305,8 @@ msgstr "Innstillinger"
 msgid "OK"
 msgstr "OK"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Feil"
+#~ msgid "Download"
+#~ msgstr "Last ned"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -437,14 +491,6 @@ msgstr "Feil"
 #~ msgid "Keyring"
 #~ msgstr "Nøkkelring"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Nedlastinger"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Logg"
-
 #~ msgid "Add Credential"
 #~ msgstr "Legg til innlogging"
 
@@ -476,18 +522,8 @@ msgstr "Feil"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Oppdag"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Nedlastinger"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Behandler"
 
 #~ msgid "User Interface"
 #~ msgstr "Generelt"
@@ -508,17 +544,9 @@ msgstr "Feil"
 #~ msgstr "Følg systemet"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "Språk"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Følg systemet"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Oppdater"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "Se etter oppdateringer automatisk"
@@ -608,10 +636,6 @@ msgstr "Feil"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Erstatt eksisterende filer"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -889,9 +913,6 @@ msgstr "Feil"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Søk Undertekster"
-
-#~ msgid "Download"
-#~ msgstr "Last ned"
 
 #~ msgid "File Name"
 #~ msgstr "Filnavn"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-03 08:09+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr "{0} תמוניות לשנייה"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -183,6 +183,9 @@ msgid "Enter Full Screen"
 msgstr "נא למלא כאן כתובת"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -203,15 +206,67 @@ msgstr ""
 msgid "Help"
 msgstr "עזרה"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "שגיאה"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "הוסף"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "הוסף הורדה"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "שפת תרגום"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "טעינה"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "הורדות"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "בתהליך"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "היסטוריה"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "עדכון"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -251,9 +306,8 @@ msgstr "הגדרות"
 msgid "OK"
 msgstr "אישור"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "שגיאה"
+#~ msgid "Download"
+#~ msgstr "הורדה"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "הקובץ כבר קיים ואפשרות הדריסה כבויה."
@@ -433,14 +487,6 @@ msgstr "שגיאה"
 #~ msgid "Keyring"
 #~ msgstr "מנהל אישורים"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "הורדות"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "היסטוריה"
-
 #~ msgid "Add Credential"
 #~ msgstr "הוספת אישור"
 
@@ -472,18 +518,8 @@ msgstr "שגיאה"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "טעינה"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "הורדות"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "בתהליך"
 
 #~ msgid "User Interface"
 #~ msgstr "ממשק משתמש"
@@ -503,17 +539,10 @@ msgstr "שגיאה"
 #~ msgid "System"
 #~ msgstr "מערכת"
 
-#~ msgid "Translation Language"
-#~ msgstr "שפת תרגום"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "מערכת"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "עדכון"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "בדיקת עדכונים אוטומטית"
@@ -641,10 +670,6 @@ msgstr "שגיאה"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "דרוס קבצים קיימים"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -996,9 +1021,6 @@ msgstr "שגיאה"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "חיפוש כתוביות"
-
-#~ msgid "Download"
-#~ msgstr "הורדה"
 
 #~ msgid "File Name"
 #~ msgstr "שם קובץ"

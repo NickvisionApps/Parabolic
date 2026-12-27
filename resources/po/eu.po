@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-12 20:11+0000\n"
 "Last-Translator: Asier Saratsua Garmendia <asier.sarasua@gmail.com>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr "{0} FPS"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -181,6 +181,9 @@ msgid "Enter Full Screen"
 msgstr "Sartu URLa hemen"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -201,15 +204,67 @@ msgstr ""
 msgid "Help"
 msgstr "Laguntza"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Errorea"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Gehitu"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Gehitu deskarga"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Itzulpen-hizkuntza"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Bilatu"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Deskargak"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Prozesatzen"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Historia"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Eguneratu"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -249,9 +304,8 @@ msgstr "Ezarpenak"
 msgid "OK"
 msgstr "Ados"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Errorea"
+#~ msgid "Download"
+#~ msgstr "Deskarga"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Fitxategia badago lehendik eta hura gainidaztea desgaituta dago."
@@ -418,14 +472,6 @@ msgstr "Errorea"
 #~ msgstr "Gako sorta"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Deskargak"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Historia"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "Kredentziala"
 
@@ -457,18 +503,8 @@ msgstr "Errorea"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Bilatu"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Deskargak"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Prozesatzen"
 
 #~ msgid "User Interface"
 #~ msgstr "Erabiltzaile-interfazea"
@@ -490,17 +526,10 @@ msgstr "Errorea"
 #~ msgid "System"
 #~ msgstr "Sistema"
 
-#~ msgid "Translation Language"
-#~ msgstr "Itzulpen-hizkuntza"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Sistema"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Eguneratu"
 
 #, fuzzy
 #~ msgid "Automatically Check for Updates"
@@ -634,10 +663,6 @@ msgstr "Errorea"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Gainidatzi lehendik dauden fitxategiak"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -991,9 +1016,6 @@ msgstr "Errorea"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Bilatu azpitituluak"
-
-#~ msgid "Download"
-#~ msgstr "Deskarga"
 
 #~ msgid "File Name"
 #~ msgstr "Fitxategi-izena"

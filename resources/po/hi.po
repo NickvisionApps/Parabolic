@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-06 14:35+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -185,6 +185,9 @@ msgid "Enter Full Screen"
 msgstr "यहां मीडिया URL दर्ज करें"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -205,15 +208,67 @@ msgstr ""
 msgid "Help"
 msgstr "सहायता"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "त्रुटि"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "जोड़ें"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "डाउनलोड जोड़ें"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "ऑडियो भाषा"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "अस्वीकरण"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "डाउनलोड"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2 का प्रयोग करें"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "प्रसंस्करण…"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "इतिहास"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "अपडेट"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -253,9 +308,8 @@ msgstr "सेटिंग्स"
 msgid "OK"
 msgstr "ठीक है"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "त्रुटि"
+#~ msgid "Download"
+#~ msgstr "डाउनलोड"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -406,14 +460,6 @@ msgstr "त्रुटि"
 #~ msgstr "कीरिंग"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "डाउनलोड"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "इतिहास"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "कोई क्रेडेंशियल नहीं"
 
@@ -441,18 +487,8 @@ msgstr "त्रुटि"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "अस्वीकरण"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "डाउनलोड"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "प्रसंस्करण…"
 
 #~ msgid "User Interface"
 #~ msgstr "प्रयोक्ता इंटरफ़ेस"
@@ -473,17 +509,9 @@ msgstr "त्रुटि"
 #~ msgstr "सिस्टम"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "ऑडियो भाषा"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "सिस्टम"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "अपडेट"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "अपडेट के लिए स्वचालित रूप से जांचे"
@@ -548,10 +576,6 @@ msgstr "त्रुटि"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "मौजूदा फाइलें अधिलेखित करें"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2 का प्रयोग करें"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -817,9 +841,6 @@ msgstr "त्रुटि"
 #, fuzzy
 #~ msgid "Search Subtitles"
 #~ msgstr "उपशीर्षक सन्निहित करें"
-
-#~ msgid "Download"
-#~ msgstr "डाउनलोड"
 
 #~ msgid "File Name"
 #~ msgstr "फाइल नाम"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-06 14:33+0000\n"
 "Last-Translator: parkyuno <yuno3587@gmail.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -184,6 +184,9 @@ msgid "Enter Full Screen"
 msgstr "여기에 URL을 입력하세요"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -204,15 +207,67 @@ msgstr ""
 msgid "Help"
 msgstr "도움말"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "오류"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "추가"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "다운로드 추가"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "오디오 언어"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "면책 조항"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "다운로드"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "처리 중"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "기록"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "업데이트"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -252,9 +307,8 @@ msgstr "설정"
 msgid "OK"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "오류"
+#~ msgid "Download"
+#~ msgstr "다운로드"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -410,14 +464,6 @@ msgstr "오류"
 #~ msgid "Keyring"
 #~ msgstr "암호 저장소"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "다운로드"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "기록"
-
 #~ msgid "Add Credential"
 #~ msgstr "자격 증명 추가"
 
@@ -449,18 +495,8 @@ msgstr "오류"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "면책 조항"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "다운로드"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "처리 중"
 
 #~ msgid "User Interface"
 #~ msgstr "사용자 인터페이스"
@@ -481,17 +517,9 @@ msgstr "오류"
 #~ msgstr "시스템"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "오디오 언어"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "시스템"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "업데이트"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "자동으로 업데이트 확인"
@@ -582,10 +610,6 @@ msgstr "오류"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "기존 파일 덮어쓰기"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -836,9 +860,6 @@ msgstr "오류"
 #, fuzzy
 #~ msgid "Search Subtitles"
 #~ msgstr "자막"
-
-#~ msgid "Download"
-#~ msgstr "다운로드"
 
 #~ msgid "File Name"
 #~ msgstr "파일 이름"

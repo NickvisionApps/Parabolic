@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-03-23 11:10+0000\n"
 "Last-Translator: Thanasis <thanasakis11mail@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr "{0} FPS"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -182,6 +182,9 @@ msgid "Enter Full Screen"
 msgstr "Εισάγετε την διεύθυνση url εδώ"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -202,15 +205,67 @@ msgstr ""
 msgid "Help"
 msgstr "Βοήθεια"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Σφάλμα"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Προσθήκη Λήψης"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Γλώσσα Μετάφρασης"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Ανακαλύψτε"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Λήψεις"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Γίνεται Επεξεργασία"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "Ιστορικό"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Ενημέρωση"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -250,9 +305,8 @@ msgstr "Ρυθμίσεις"
 msgid "OK"
 msgstr "ΟΚ"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Σφάλμα"
+#~ msgid "Download"
+#~ msgstr "Λήψη"
 
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Το αρχείο υπάρχει ήδη και η αντικατάσταση είναι απενεργοποιημένη."
@@ -420,14 +474,6 @@ msgstr "Σφάλμα"
 #~ msgstr "Μπρελόκ"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Λήψεις"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "Ιστορικό"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "Διαπιστευτήριο"
 
@@ -459,18 +505,8 @@ msgstr "Σφάλμα"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Ανακαλύψτε"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Λήψεις"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Γίνεται Επεξεργασία"
 
 #~ msgid "User Interface"
 #~ msgstr "Διεπαφή Χρήστη"
@@ -492,17 +528,10 @@ msgstr "Σφάλμα"
 #~ msgid "System"
 #~ msgstr "Σύστημα"
 
-#~ msgid "Translation Language"
-#~ msgstr "Γλώσσα Μετάφρασης"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Σύστημα"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Ενημέρωση"
 
 #, fuzzy
 #~ msgid "Automatically Check for Updates"
@@ -634,10 +663,6 @@ msgstr "Σφάλμα"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Αντικατάσταση Υπαρχόντων Αρχείων"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2c"
 
 #, fuzzy
 #~ msgid ""
@@ -993,9 +1018,6 @@ msgstr "Σφάλμα"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Αναζήτηση Υποτίτλων"
-
-#~ msgid "Download"
-#~ msgstr "Λήψη"
 
 #~ msgid "File Name"
 #~ msgstr "Όνομα Αρχείου"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-05-12 20:11+0000\n"
 "Last-Translator: SabriAdasholu <sabri85@gmail.com>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/nickvision-"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -184,6 +184,9 @@ msgid "Enter Full Screen"
 msgstr "Въведете адреса тук"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -204,15 +207,67 @@ msgstr ""
 msgid "Help"
 msgstr "Помощ"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Грешка"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "Добавяне"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "Добавяне на ново изтегляне"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "Превод Език"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "Открий"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "Изтегляния"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Обработване"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "История"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "Обновяване"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -252,9 +307,8 @@ msgstr "Настройки"
 msgid "OK"
 msgstr "Добре"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "Грешка"
+#~ msgid "Download"
+#~ msgstr "Изтегляне"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -422,14 +476,6 @@ msgstr "Грешка"
 #~ msgid "Keyring"
 #~ msgstr "Ключодържател"
 
-#, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "Изтегляния"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "История"
-
 #~ msgid "Add Credential"
 #~ msgstr "Добавяне на данни за идентификация"
 
@@ -461,18 +507,8 @@ msgstr "Грешка"
 
 #, fuzzy
 #~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "Открий"
-
-#, fuzzy
-#~ msgctxt "Settings"
 #~ msgid "Downloads"
 #~ msgstr "Изтегляния"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "Обработване"
 
 #~ msgid "User Interface"
 #~ msgstr "Потребителски интерфейс"
@@ -492,17 +528,10 @@ msgstr "Грешка"
 #~ msgid "System"
 #~ msgstr "Система"
 
-#~ msgid "Translation Language"
-#~ msgstr "Превод Език"
-
 #, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "Система"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "Обновяване"
 
 #~ msgid "Automatically Check for Updates"
 #~ msgstr "Автоматично проверяване за обновления"
@@ -600,10 +629,6 @@ msgstr "Грешка"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Презаписване на съществуващите файлове"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -921,9 +946,6 @@ msgstr "Грешка"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "Търсене на субтитри"
-
-#~ msgid "Download"
-#~ msgstr "Изтегляне"
 
 #~ msgid "File Name"
 #~ msgstr "Име на файл"

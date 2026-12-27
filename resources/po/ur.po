@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-06 14:36+0000\n"
 "Last-Translator: duckienome <xvchattw@duck.com>\n"
 "Language-Team: Urdu <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -185,6 +185,9 @@ msgid "Enter Full Screen"
 msgstr "میڈیا URL یہاں درج کریں"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -205,15 +208,66 @@ msgstr ""
 msgid "Help"
 msgstr "مدد"
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "خرابی"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "اضافہ کریں"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "نئی ڈاؤن لوڈ کریں"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "آڈیو کی زبان"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+msgid "Discovery"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "ڈاؤن لوڈ شدہ"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "aria2 کا استعمال کریں"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "عمل کر رہے ہیں ..."
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "تاریخ"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "توثیق کی جا رہی ہے"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -252,9 +306,8 @@ msgstr "ترتیبات"
 msgid "OK"
 msgstr "ٹھیک"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "خرابی"
+#~ msgid "Download"
+#~ msgstr "ڈاؤن لوڈ کریں"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -421,14 +474,6 @@ msgstr "خرابی"
 #~ msgstr "کیڑیگ"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "ڈاؤن لوڈ شدہ"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "تاریخ"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "کوئی اسناد نہیں"
 
@@ -459,11 +504,6 @@ msgstr "خرابی"
 #~ msgid "Downloads"
 #~ msgstr "ڈاؤن لوڈ شدہ"
 
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "عمل کر رہے ہیں ..."
-
 #~ msgid "User Interface"
 #~ msgstr "صارف انٹرفیس"
 
@@ -483,17 +523,9 @@ msgstr "خرابی"
 #~ msgstr "نظام کے مطابق تھیم"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "آڈیو کی زبان"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "نظام کے مطابق تھیم"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "توثیق کی جا رہی ہے"
 
 #, fuzzy
 #~ msgid "Keep Download History For"
@@ -547,10 +579,6 @@ msgstr "خرابی"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "موجودہ فائلوں کو دوبارہ لکھیں"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "aria2 کا استعمال کریں"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -771,9 +799,6 @@ msgstr "خرابی"
 #, fuzzy
 #~ msgid "Search Subtitles"
 #~ msgstr "سب ٹائٹل"
-
-#~ msgid "Download"
-#~ msgstr "ڈاؤن لوڈ کریں"
 
 #~ msgid "File Name"
 #~ msgstr "فائل کا نام"

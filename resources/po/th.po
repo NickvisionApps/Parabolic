@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-04-22 06:09+0000\n"
 "Last-Translator: Wasin Wasin <wasinwasin929@gmail.com>\n"
 "Language-Team: Thai <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,7 +73,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -178,6 +178,9 @@ msgid "Enter Full Screen"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -198,15 +201,64 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
-msgid "Add"
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/main_window.rs:35
+msgid "Add"
+msgstr ""
+
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "เพิ่มการดาวน์โหลด"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "รายชื่อผู้แปล"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+#, fuzzy
+msgid "Discovery"
+msgstr "ค้นพบ"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "ดาวน์โหลด"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#, fuzzy
+msgid "aria2"
+msgstr "ใช้ไฟล์แบตช์"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+msgid "Postprocessing"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+msgid "History"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+msgid "Updates"
+msgstr ""
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -241,9 +293,9 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr ""
+#, fuzzy
+#~ msgid "Download"
+#~ msgstr "ดาวน์โหลด"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -335,10 +387,6 @@ msgstr ""
 #~ msgstr "ข้อมูลสิทธิ์การเข้าถึง"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "ดาวน์โหลด"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "ข้อมูลสิทธิ์การเข้าถึง"
 
@@ -354,16 +402,6 @@ msgstr ""
 #~ msgctxt "Settings"
 #~ msgid "General"
 #~ msgstr "ทั่วไป"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Discovery"
-#~ msgstr "ค้นพบ"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Downloads"
-#~ msgstr "ดาวน์โหลด"
 
 #, fuzzy
 #~ msgid "User Interface"
@@ -398,10 +436,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Maximum Active Downloads"
 #~ msgstr "เพิ่มการดาวน์โหลด"
-
-#, fuzzy
-#~ msgid "aria2"
-#~ msgstr "ใช้ไฟล์แบตช์"
 
 #, fuzzy
 #~ msgid "Use aria2"
@@ -580,10 +614,6 @@ msgstr ""
 
 #~ msgid "David Lapshin"
 #~ msgstr "David Lapshin"
-
-#, fuzzy
-#~ msgid "translation-credits"
-#~ msgstr "รายชื่อผู้แปล"
 
 #, fuzzy
 #~ msgid "Unable to download and install the Deno update"

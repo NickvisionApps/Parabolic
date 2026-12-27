@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:47-0500\n"
+"POT-Creation-Date: 2026-12-27 14:44-0500\n"
 "PO-Revision-Date: 2026-02-06 14:35+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bengali <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -74,7 +74,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:92
+#: crates/parabolic-macos/src/views/main_window.rs:93
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
@@ -186,6 +186,9 @@ msgid "Enter Full Screen"
 msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
 #: crates/parabolic-macos/src/controls/menu.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:34
+#: crates/parabolic-macos/src/views/settings_dialog.rs:38
+#: crates/parabolic-macos/src/views/settings_dialog.rs:202
 msgid "Window"
 msgstr ""
 
@@ -206,15 +209,65 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main_window.rs:34
+#: crates/parabolic-macos/src/delegate.rs:55
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "বিফল"
+
+#: crates/parabolic-macos/src/views/main_window.rs:35
 msgid "Add"
 msgstr "যোগ"
 
-#: crates/parabolic-macos/src/views/main_window.rs:35
 #: crates/parabolic-macos/src/views/main_window.rs:36
-#: crates/parabolic-macos/src/views/main_window.rs:40
+#: crates/parabolic-macos/src/views/main_window.rs:37
+#: crates/parabolic-macos/src/views/main_window.rs:41
 msgid "Add Download"
 msgstr "অধঃগ্রহণে যোগ করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:44
+#: crates/parabolic-macos/src/views/settings_dialog.rs:48
+#, fuzzy
+msgid "Translation"
+msgstr "শব্দের ভাষা"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:54
+#: crates/parabolic-macos/src/views/settings_dialog.rs:58
+msgid "Discovery"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:64
+#: crates/parabolic-macos/src/views/settings_dialog.rs:68
+#, fuzzy
+msgid "Downloads"
+msgstr "অধঃগ্রহণাদি"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:74
+#: crates/parabolic-macos/src/views/settings_dialog.rs:78
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:84
+#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+msgid "aria2"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:94
+#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#, fuzzy
+msgid "Postprocessing"
+msgstr "ক্রিয়ান্বয়ন..।"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:104
+#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#, fuzzy
+msgid "History"
+msgstr "অধঃগৃহীত হচ্ছে"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#, fuzzy
+msgid "Updates"
+msgstr "যাচাই করুন"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -253,9 +306,8 @@ msgstr "সমযোজনাদি(সেটিংস)"
 msgid "OK"
 msgstr "ঠিক আছে"
 
-#: crates/parabolic-windows/src/views/main_view.rs:282
-msgid "Error"
-msgstr "বিফল"
+#~ msgid "Download"
+#~ msgstr "অধঃগ্রহণ"
 
 #, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
@@ -407,14 +459,6 @@ msgstr "বিফল"
 #~ msgstr "কিরিং"
 
 #, fuzzy
-#~ msgid "Downloads"
-#~ msgstr "অধঃগ্রহণাদি"
-
-#, fuzzy
-#~ msgid "History"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
@@ -441,11 +485,6 @@ msgstr "বিফল"
 #~ msgid "Downloads"
 #~ msgstr "অধঃগ্রহণাদি"
 
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Postprocessing"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
 #~ msgid "User Interface"
 #~ msgstr "ব্যবহারকারীর দৃষ্টিতে"
 
@@ -468,17 +507,9 @@ msgstr "বিফল"
 #~ msgstr "সিস্টেমের"
 
 #, fuzzy
-#~ msgid "Translation Language"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy
 #~ msgctxt "Language"
 #~ msgid "System"
 #~ msgstr "সিস্টেমের"
-
-#, fuzzy
-#~ msgid "Updates"
-#~ msgstr "যাচাই করুন"
 
 #, fuzzy
 #~ msgid "Keep Download History For"
@@ -675,9 +706,6 @@ msgstr "বিফল"
 
 #, fuzzy
 #~ msgid "Search Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#~ msgid "Download"
 #~ msgstr "অধঃগ্রহণ"
 
 #~ msgid "File Name"

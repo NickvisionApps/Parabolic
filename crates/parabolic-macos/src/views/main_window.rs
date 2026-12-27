@@ -24,7 +24,8 @@ define_class!(
 
     unsafe impl NSToolbarDelegate for MainWindowController {
         #[unsafe(method_id(toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:))]
-        fn item_for_item_identifier_will_be_inserted_into_toolbar(&self,
+        fn item_for_item_identifier_will_be_inserted_into_toolbar(
+            &self,
             _toolbar: &NSToolbar,
             identifier: &NSString,
             _will_be_inserted: bool
