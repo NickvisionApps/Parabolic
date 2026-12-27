@@ -6,7 +6,8 @@ use std::{
     sync::LazyLock,
 };
 
-pub const CHANGELOG: &str = "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
+pub const CHANGELOG: &str =
+    "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
 - Improved the storage of credentials directly to the system's keyring
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
 - Fixed an issue where cropping audio thumbnails failed

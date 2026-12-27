@@ -20,9 +20,19 @@ define_class!(
 
     unsafe impl NSObjectProtocol for MainWindowController {}
 
-    unsafe impl NSWindowDelegate for MainWindowController {}
-
     unsafe impl NSToolbarDelegate for MainWindowController {
+        #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
+        fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
+            NSArray::from_slice(&[ns_string!("addDownload"), unsafe {
+                NSToolbarFlexibleSpaceItemIdentifier
+            }, unsafe { NSToolbarSpaceItemIdentifier }])
+        }
+
+        #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
+        fn default_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
+            NSArray::from_slice(&[ns_string!("addDownload")])
+        }
+
         #[unsafe(method_id(toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:))]
         fn item_for_item_identifier_will_be_inserted_into_toolbar(
             &self,
@@ -50,19 +60,9 @@ define_class!(
                 None
             }
         }
-
-        #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
-        fn default_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            NSArray::from_slice(&[ns_string!("addDownload")])
-        }
-
-        #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
-        fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            NSArray::from_slice(&[unsafe {
-                NSToolbarFlexibleSpaceItemIdentifier
-            }, unsafe { NSToolbarSpaceItemIdentifier }, ns_string!("addDownload")])
-        }
     }
+
+    unsafe impl NSWindowDelegate for MainWindowController {}
 
     impl MainWindowController {
         #[unsafe(method(addDownload:))]

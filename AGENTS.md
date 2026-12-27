@@ -1,13 +1,22 @@
 # Parabolic guide for agents
 
-Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
+Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it, and each crate with its own module or front end rules has an `AGENTS.md` in its folder. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
+
+## Crate guides
+
+Before planning or changing code in a crate, read its guide. It adds to this file.
+
+- [`crates/parabolic-app/AGENTS.md`](crates/parabolic-app/AGENTS.md): `build.rs`, runtime paths, packaging and CI. Also read it before changing `resources/`, `.github/workflows/` or the app version.
+- [`crates/parabolic-core/AGENTS.md`](crates/parabolic-core/AGENTS.md): the module map and the data and persistence rules.
+- [`crates/parabolic-windows/AGENTS.md`](crates/parabolic-windows/AGENTS.md): the Windows front end and its conventions.
+- [`crates/parabolic-macos/AGENTS.md`](crates/parabolic-macos/AGENTS.md): the macOS front end and its conventions.
 
 ## Repository layout
 
 - `Cargo.toml`: the workspace root. It holds `[workspace.package]` (edition, license, repository and the app version, which is the single source of truth for `app::VERSION`) and the shared dependency versions in `[workspace.dependencies]`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` or `cargo run` builds the app with only the current platform's front end.
 - `.cargo/config.toml`: static CRT for MSVC builds, and `resources/macos/bundle.sh` as the `cargo run` runner on macOS.
-- `crates/parabolic-core`: the synchronous library with all app logic (see the module map below). Its database schema migrations live in `migrations/` and are registered in order in `src/database.rs`.
-- `crates/parabolic-app`: the binary crate. Its binary is named `parabolic`; `src/main.rs` calls the `run()` function of the target's front end, and the front ends are target-specific dependencies. `build.rs` handles translations, plugins, the icon and the Windows App Runtime (see Build).
+- `crates/parabolic-core`: the synchronous library with all app logic (see its guide). Its database schema migrations live in `migrations/` and are registered in order in `src/database.rs`.
+- `crates/parabolic-app`: the binary crate. Its binary is named `parabolic`; `src/main.rs` calls the `run()` function of the target's front end, and the front ends are target-specific dependencies. `build.rs` handles translations, plugins, the icon and the Windows App Runtime (see its guide).
 - `crates/parabolic-windows`, `crates/parabolic-macos`, `crates/parabolic-linux`: the native front ends (see Front ends). Each is a library exposing `run()`.
 - `resources/`
   - `po/`: `parabolic.pot`, one `<lang>.po` per language and `LINGUAS`. Translators work through Weblate.
@@ -17,95 +26,30 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
   - `windows/`: the Inno Setup script `setup.iss`.
   - App icons (`.svg`, `-symbolic.svg`, `.png`, `.ico`, and `-devel` variants), banners and `default_thumbnail.jpg` (embedded by `thumbnail.rs`).
 - `extension/`: the Chrome and Firefox browser extensions that send URLs to Parabolic through the `parabolic://` URL scheme.
-- `.github/workflows/`: CI (see Packaging and CI).
-
-## parabolic-core module map
-
-- `app`: app constants (`ID`, `NAME`, `SHORT_NAME`, `VERSION`, `DESCRIPTION`, repository and URL constants, the embedded `ICON_SVG` and `CHANGELOG`, whose lines are ordered brand new features first, then improvements, then fixes), deployment mode, and app updates (`check_for_updates`, `download_update`). `icon_ico_path()` returns the `.ico` shipped with the app. `debugging_information()` returns the details users add to bug reports.
-- `config`: synchronous module-level getters and setters for app settings in the SQLite `config` table. Keys are snake_case and values are JSON in `TEXT`; each options struct is stored as one value. A missing key returns the corresponding default, while database or decoding errors are returned. Setting translation options reloads the catalog after saving; a reload error is returned even though the settings were saved. Existing `config.json` files are not imported.
-- `window`: `Theme`, `WindowGeometry` and `Options` group theme, window geometry, startup disclaimer and sidebar state. `Options::set_geometry` ignores geometry that compares equal, including different positions or sizes when both windows are maximized.
-- `translation`: module-level functions use a shared gettext catalog. Front ends call `use_user_language()` at startup, and saving translation options calls it again; refresh displayed strings after changing the language. Until then, translations use English. `FOLLOW_SYSTEM_LANGUAGE` (`"C"`) follows the environment or system locale. `available_languages()` scans the locale directory once and caches the result, and `current_language()` returns the effective language. Functions `_g _n _p _pn` return owned translated strings; `_f _fn _fp _fpn` also format `{}` / `{0}` placeholders with arguments.
-- `database`: `connect()` opens a synchronous SQLite connection for `<config dir>/Nickvision Parabolic/parabolic.db` and runs pending registered SQL migrations in an immediate transaction using `PRAGMA user_version`.
-- `keyring`: `Credential` and synchronous module-level CRUD functions. Metadata lives in the `credentials` table and passwords in the system keyring under `app::ID`. `add_or_update` requires a nonempty name and password; `get_all` returns metadata without passwords, `get` loads a password (or an empty string if no keyring entry exists), and `clear` removes both keyring entries and database records.
-- `history`: download history `Record`, `Length`, `Options` and synchronous module-level CRUD functions for the `history` table. Each operation reads the current options from `config::history_options()` and prunes expired records unless the length is `Forever`; saving options itself does not prune. An empty `add_or_update_all` still prunes before returning.
-- `discovery`: `discover_url` and `discover_file` synchronously run yt-dlp on a URL or batch file and return a `Result` of `Entry` items (formats, subtitles, thumbnail URL, title); plus its `Options`. Batch and recursive playlist discoveries use up to five concurrent scoped threads. Each URL reads discovery and extractor options from config. Playlist indices are `Option<u64>`; negative indices are treated as absent.
-- `download`: data types `Entry`, `Progress`, `Status`, `Options` and `PreviousDownloadOptions`. `Entry` holds the URL, media selections, save path, credential and postprocessing settings; `path()` combines the save folder, filename and file type extension. `Entry::set_save_filename` cuts the filename to 200 UTF-8 bytes on a character boundary; both filename and folder setters also adjust long combined paths. `Progress` contains private yt-dlp JSON fields and has no inherent public methods.
-- `ytdlp`: `Options` builds yt-dlp argument lists (`add_argument`, `add_credential`, `add_user_arguments`) and `execute` runs yt-dlp through process-wrap, stopping when its `CancellationToken` is canceled. Both stdout and stderr lines go to the output callback. It checks stable releases and, when preview updates are allowed, the nightly repository first, and installs updates in the user data directory. Discovery uses the cache directory for yt-dlp's temporary files.
-- `extractor`, `postprocessing`, `aria2`: option sets for cookies, proxy, speed limit, SponsorBlock, postprocessor arguments, embedding and aria2. Discovery passes a cookies path only when it is a file.
-- `file`, `audio`, `video`, `subtitle`: media types (`file::Format`, `Kind`, `Type`, `TimeFrame`, codecs, languages, resolutions, frame rates). Special best/worst/none format IDs are shared `file` constants. Their display implementations translate user-facing format, language, frame-rate and best/worst resolution labels; numeric resolutions retain their machine-readable form. Resolution parsing accepts both English and currently translated best/worst labels. `TimeFrame::new` truncates endpoints to whole seconds and clamps the end to at least the start; its endpoints have no setters.
-- `cookies`: `Browser` and the `--cookies-from-browser` argument. Linux searches known native, Flatpak and Snap browser paths; Firefox resolves registered profiles across platforms.
-- `thumbnail`: `image_bytes(url)` synchronously fetches and caches thumbnails over HTTP with a fallback to the embedded default thumbnail.
-- `batch`: reads `.txt` batch files of URLs with optional save folders and filenames, separated by `|`.
-- `m3u`: `M3uFile` writes a playlist header and optional title, adds download entries using full paths or paths relative to their save folders, and writes the playlist synchronously with an `.m3u` extension. Adding reports errors for generic file types and invalid paths; bulk addition processes every entry and returns all errors.
-- `recovery`: `Record` and synchronous module-level CRUD functions store `download::Entry` JSON in the `recovery` table. Passwords are never stored. `get_all()` only lists rows without resolving passwords; `get(id)` resolves a credential by name, leaves it marked required if the credential metadata is missing, and returns other keyring errors.
-- `update`: `Options` includes automatic-update and preview-update settings. Generic functions check GitHub releases, cached per repository for 12 hours, and download and verify assets to temporary files. App and dependency modules choose their own repositories, assets, destinations and settings; their update assets support only Linux, macOS and Windows on aarch64 or x86_64, with other targets rejected at compile time.
-- `dependencies`, `ffmpeg`, `deno`, `aria2`: locate executables next to the app, on `PATH` or in the data directory (`dependencies::find` with a `SearchOption`) and parse version strings. Each dependency exposes a synchronous version function; Deno also checks stable updates and installs its executable from the ZIP archive. If a yt-dlp or Deno version cannot be determined, its updater offers the latest available release.
+- `.github/workflows/`: CI (see the `parabolic-app` guide).
 
 ## Front ends
 
 Each platform has its own front end over the same core. Core calls are synchronous, so a front end must not run slow ones (network, processes) on the UI thread.
 
-### parabolic-windows
+Shared by the front ends:
 
-WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
-
-- `src/views/`: `MainView` (title bar, navigation, Help menu, update check spinner, error and About dialogs, window placement and theme), `HomePage` and `SettingsPage`.
-- Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
-- Slow work runs through `context.spawn_background`, returning a message. `MainView` checks app, Deno and yt-dlp updates this way, on startup when automatic checks are enabled and from the Help menu.
-- Errors are shown through `Dialog::Error`.
-
-### parabolic-macos
-
-AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
-
-- `src/delegate.rs`: `AppDelegate` sets the menu, language and theme, and owns the window controllers, which are created on first use. The app stays running when its last window closes.
-- `src/controls/menu.rs`: the main menu.
-- `src/views/`: `MainWindowController` (window and toolbar) and `SettingsDialogController` (one toolbar tab per options group).
-- `src/error.rs`: `show_error_alert`, used to report errors.
-- Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file.
-- Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
+- Views live in `src/views/`, one module per view, window or dialog.
+- Import core modules and call through them (`config::window_options()`, `translation::_g("Help")`).
+- Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
+- Menu items, buttons and titles use title case.
+- A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
+- A constructed object that needs more setup before it is returned is named `this`.
 
 ### parabolic-linux
 
 The native Linux front end. `src/lib.rs` exposes `run()`.
 
-## Runtime paths
-
-Files shipped with the app are resolved from the executable's directory `<exe>` according to `app::DEPLOYMENT_MODE`:
-
-| Mode | Translations | yt-dlp plugins | `icon.ico` |
-|---|---|---|---|
-| `AppImage`, `Flatpak` | `<exe>/../share/locale` | `<exe>/../share/org.nickvision.tubeconverter/plugins` | `<exe>/../share/org.nickvision.tubeconverter` |
-| `Local`, `Wsl` | `<exe>/locale` | `<exe>/plugins` | `<exe>` |
-| `MacOsBundle` | `<exe>/../Resources/locale` | `<exe>/../Resources/plugins` | `<exe>/../Resources` |
-
-ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp and deno search the user data directory first, then next to the executable and on `PATH`.
-
 ## Build
 
 - `cargo build` / `cargo run` from the root. On macOS the runner wraps the binary into `target/<profile>/Parabolic.app` and launches it; with `PARABOLIC_BUNDLE_ONLY=1` it only builds the bundle. Other binaries (tests) run directly.
 - Each front end compiles only for its own platform, so `--workspace` commands include front ends that do not build on the current platform. Leave `--workspace` off to check the current platform: `cargo clippy --all-targets -- -D warnings`.
-- `crates/parabolic-app/build.rs`, when the crates, translations, plugins or icon change:
-  - runs `xgettext --language=C++` over every `crates/*/src/**/*.rs` (the Rust parser misses method calls), with the keywords `_g _n:1,2 _p:1c,2 _pn:1c,2,3 _f _fn:1,2 _fp:1c,2 _fpn:1c,2,3`;
-  - replaces `resources/po/parabolic.pot` and runs `msgmerge --update` on every `.po` only when the extracted messages changed (ignoring `POT-Creation-Date`);
-  - compiles each `LINGUAS` language with `msgfmt` into `target/<profile>/locale/<lang>/LC_MESSAGES/parabolic.mo`;
-  - copies `resources/yt-dlp-plugins` (without `README.md`) to `target/<profile>/plugins`;
-  - copies `resources/org.nickvision.tubeconverter.ico` to `target/<profile>/icon.ico`;
-  - on Windows, calls `windows_reactor_setup::as_self_contained()`, which stages the Windows App Runtime into `target/<profile>` and embeds its manifest in the executable. The first build downloads it from nuget.org with `curl.exe` and `tar.exe` and caches it in `%LOCALAPPDATA%\windows-reactor-setup`.
 - gettext (`xgettext`, `msgmerge`, `msgfmt`) must be on `PATH` on every platform (MSYS2 on Windows, Homebrew on macOS).
-
-## Packaging and CI
-
-- `format.yml`: `cargo fmt --check`, and `cargo clippy --all-targets --locked -- -D warnings` on Linux, macOS and Windows, which checks `parabolic-core`, `parabolic-app` and that platform's front end.
-- `linux.yml`: AppImages `NickvisionParabolic-{x64,arm64}.AppImage` with yt-dlp, ffmpeg, deno and a static aria2c.
-- `macos.yml`: `bundle.sh` plus yt-dlp, deno, ffmpeg and aria2c (with dylibbundler), ad-hoc signed, as `NickvisionParabolic-{x64,arm64}.dmg`.
-- `windows.yml`: `iscc /DMyAppArch=<arch> setup.iss` with the downloaded tools in `resources/windows/`, as `NickvisionParabolicSetup-{x64,arm64}.exe`. The installer ships everything in `target/release` except Cargo's build directories and files, which includes the staged Windows App Runtime and `icon.ico`.
-- `flatpak.yml`: builds the manifest on the Freedesktop 26.08 runtime as `org.nickvision.tubeconverter.{x86_64,aarch64}.flatpak`. The Flatpak build is offline and installs to FHS paths under `/app`.
-- `sources.yml`: when `Cargo.lock` changes, runs `cargo update`, regenerates `resources/linux/cargo-sources.json` and commits both to the pull request, or opens one.
-- `release.yml`: started by hand with a tag (`2027.1.0`, a `-` makes it a prerelease) and changelog text (`\n` for new lines); creates the tag, builds every platform and publishes the release. `app.rs` matches the asset names above and `update.rs` reads the tag as the version, so keep them in sync.
-- `spelling.yml`: codespell.
-- Bundled tool versions (yt-dlp, deno, ffmpeg, aria2) are set in the workflows and the Flatpak manifest; bump them in all places together.
-- The app version lives in the root `Cargo.toml`, `resources/windows/setup.iss` (`MyAppVersion`) and the metainfo `<releases>`; bump them together.
 
 ## Workflow
 
@@ -116,14 +60,15 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 - Raise design decisions, extra fixes and confirmations as questions before acting on them.
 - Plans must contain the complete code for every file they create or change, so the code itself can be approved. Settle open questions first, then apply the code exactly as approved.
 - Check each review comment (Copilot or a human reviewer) against the actual code before applying it. Say whether it holds; if it is wrong or only partly right, say so instead of applying it.
-- Always keep this file current. For every change, review the whole guide for affected descriptions and rules, remove or update outdated guidance, and update every affected section in the same change.
+- Always keep this file and the crate guides current. For every change, review them for affected descriptions and rules, remove or update outdated guidance, and update every affected section in the same change.
+- Keep this file and each crate guide under about 200 lines. When one would grow past that, move crate-specific content to that crate's guide or tighten the wording.
 - Keep `CONTRIBUTING.md` current too; update any affected contributor guidance in the same change.
-- Re-read this file before planning or writing code in every task; it changes between tasks.
+- Re-read this file and the guides of the crates involved before planning or writing code in every task; they change between tasks.
 - After editing code, read the editor's rust-analyzer diagnostics (not a build) and fix every error and warning in the changed files before reporting the change as done.
 - Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it in diagnostics; if it is unverified, say so.
 - Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
 - Verify subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before reporting or using them.
-- Before handing off, check the new code against every rule in this file.
+- Before handing off, check the new code against every rule in this file and the guides of the crates changed.
 
 ## All languages
 
@@ -175,17 +120,6 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 
 - Write a turbofish (`::<T>`) only when nothing else fixes the type. Leave it out when the type already follows from a return type, a `match` arm, another branch, `try_join!` or a format argument.
 - Keep it when the value is used before anything fixes its type: a field access, indexing or method call on the result (`serde_json::from_str::<Value>`), a `for` loop over a `collect`, or a comparison that accepts several types (`.collect::<String>()` compared with `==`).
-
-### Data and ordering
-
-- The `keyring`, `history` and `recovery` functions obtain their own connection to `parabolic.db` with `database::connect()`. Callers never pass a connection.
-- Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, reused by single-record and list queries.
-- Persistence modules expose only the operations they need: `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk operations do not start a transaction for an empty slice; history still prunes before returning. Each module's `Error` wraps direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant; errors from `database::connect()` use the `Database` variant.
-- Keep sequentially numbered schema SQL files in `migrations/` and register each with `include_str!` at the end of the ordered migration array in `database.rs`. `PRAGMA user_version` tracks the last applied migration without adding a migration table. Never edit an applied migration file or add a migration table; create and register a new file for each schema change, and run it once transactionally.
-- Secrets never reach the database or serialized JSON. Credential passwords live in the system keyring and use `#[serde(skip_serializing)]`; recovery entries are serialized through `serde_json` and omit secrets. Use rusqlite's `serde_json` support for JSON values stored in TEXT columns.
-- yt-dlp's discovery JSON is parsed by `from_ytdlp_json(&Value)` constructors (`file::Format::from_ytdlp_json`, `discovery::Result::from_ytdlp_json`), never by a hand-written `Deserialize` impl. `Serialize`/`Deserialize` derives are used for Parabolic's own storage (config, recovery JSON), yt-dlp's progress JSON in `download::Progress`, and cached GitHub release metadata, so the formats do not collide.
-- Order results where they're produced (`ORDER BY` in the query, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
-- Shared caches and HTTP clients live in a `static LazyLock` inside the function that uses them (see `thumbnail::image_bytes`), except the translation catalog shared by several functions.
 
 ### Dependencies
 

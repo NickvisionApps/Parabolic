@@ -48,7 +48,7 @@ We will then take care of the question as soon as possible and convert it to a p
 
 The Nickvision community can and does develop this project with the help of [Claude](https://claude.com/product/claude-code) AI. Development is directed and tested by humans, and the human author of the code, pull request or issue takes full responsibility for the published and committed code and for releases.
 
-The [AGENTS.md](AGENTS.md) file and this guide define the code architecture and code style. They must be strictly followed, whether or not you use AI. Contributions are checked against them, and pull requests that do not follow them will be rejected. Straight "vibe coded slop" is not allowed.
+The [AGENTS.md](AGENTS.md) file, the `AGENTS.md` files in the crate folders and this guide define the code architecture and code style. They must be strictly followed, whether or not you use AI. Contributions are checked against them, and pull requests that do not follow them will be rejected. Straight "vibe coded slop" is not allowed.
 
 ## I Want To Contribute
 

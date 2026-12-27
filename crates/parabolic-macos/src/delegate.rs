@@ -30,12 +30,6 @@ define_class!(
     unsafe impl NSObjectProtocol for AppDelegate {}
 
     unsafe impl NSApplicationDelegate for AppDelegate {
-        #[unsafe(method(applicationWillFinishLaunching:))]
-        fn will_finish_launching(&self, _notification: &NSNotification) {
-            let app = NSApplication::sharedApplication(self.mtm());
-            menu::set_main_menu(&app, self.mtm());
-        }
-
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
             let app = NSApplication::sharedApplication(self.mtm());
@@ -60,11 +54,6 @@ define_class!(
             app.activate();
         }
 
-        #[unsafe(method(applicationShouldTerminateAfterLastWindowClosed:))]
-        fn should_terminate_after_last_window_closed(&self, _app: &NSApplication) -> bool {
-            false
-        }
-
         #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
         fn should_handle_reopen_has_visible_windows(&self, _app: &NSApplication, has_visible: bool) -> bool {
             if !has_visible {
@@ -73,9 +62,20 @@ define_class!(
             true
         }
 
+        #[unsafe(method(applicationShouldTerminateAfterLastWindowClosed:))]
+        fn should_terminate_after_last_window_closed(&self, _app: &NSApplication) -> bool {
+            false
+        }
+
         #[unsafe(method(applicationSupportsSecureRestorableState:))]
         fn supports_secure_restorable_state(&self, _app: &NSApplication) -> bool {
             true
+        }
+
+        #[unsafe(method(applicationWillFinishLaunching:))]
+        fn will_finish_launching(&self, _notification: &NSNotification) {
+            let app = NSApplication::sharedApplication(self.mtm());
+            menu::set_main_menu(&app, self.mtm());
         }
     }
 
