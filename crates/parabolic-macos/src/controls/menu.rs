@@ -71,6 +71,13 @@ pub fn set_main_menu(app: &NSApplication, mtm: MainThreadMarker) {
         &NSString::from_str(&translation::_g("File")),
         mtm,
     );
+    unsafe {
+        file_menu.addItemWithTitle_action_keyEquivalent(
+            &NSString::from_str(&translation::_g("Close Window")),
+            Some(sel!(performClose:)),
+            ns_string!("w"),
+        )
+    };
     let edit_menu = add_submenu(
         &main_menu,
         &NSString::from_str(&translation::_g("Edit")),
