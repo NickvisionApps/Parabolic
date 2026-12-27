@@ -46,6 +46,8 @@ pub struct Info {
     asset_url: String,
     changelog: String,
     is_prerelease: bool,
+    owner: String,
+    repository: String,
     tag: String,
     version: Version,
 }
@@ -86,6 +88,14 @@ impl Info {
 
     pub fn is_prerelease(&self) -> bool {
         self.is_prerelease
+    }
+
+    pub fn owner(&self) -> &str {
+        &self.owner
+    }
+
+    pub fn repository(&self) -> &str {
+        &self.repository
     }
 
     pub fn tag(&self) -> &str {
@@ -186,11 +196,7 @@ pub fn check_for_updates(
                 .iter()
                 .find(|asset| asset.name.eq_ignore_ascii_case(asset_name))?
                 .clone();
-            let version = dependencies::parse_version(&release.tag_name)
-                .inspect_err(|error| {
-                    println!("Unable to parse release version for {owner}/{repository}: {error}")
-                })
-                .ok()?;
+            let version = dependencies::parse_version(&release.tag_name).ok()?;
             Some((version, release, asset))
         })
         .reduce(|best, next| {
@@ -212,6 +218,8 @@ pub fn check_for_updates(
             asset_url: asset.browser_download_url,
             changelog: release.body.unwrap_or_default(),
             is_prerelease: release.prerelease || preview_channel,
+            owner: owner.to_owned(),
+            repository: repository.to_owned(),
             tag: release.tag_name,
             version,
         }))

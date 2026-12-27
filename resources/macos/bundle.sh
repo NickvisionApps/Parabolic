@@ -14,6 +14,7 @@ cp "$BINARY" "$APP_DIR/Contents/MacOS/parabolic"
 rm -rf "$APP_DIR/Contents/Resources/locale" "$APP_DIR/Contents/Resources/plugins"
 cp -R "$TARGET_DIR/locale" "$APP_DIR/Contents/Resources/locale"
 cp -R "$TARGET_DIR/plugins" "$APP_DIR/Contents/Resources/plugins"
+cp -R "$TARGET_DIR/icon.ico" "$APP_DIR/Contents/Resources/icon.ico"
 sed "s|@VERSION@|$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT_DIR/Cargo.toml" | head -n 1)|g" "$ROOT_DIR/resources/macos/Info.plist" > "$APP_DIR/Contents/Info.plist"
 if [[ ! -f "$APP_DIR/Contents/Resources/$APP_ID.icns" ]]; then
     ICONSET_DIR="$(mktemp -d)/$APP_ID.iconset"

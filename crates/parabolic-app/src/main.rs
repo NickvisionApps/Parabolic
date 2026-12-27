@@ -1,3 +1,5 @@
+#![windows_subsystem = "windows"]
+
 #[cfg(target_os = "linux")]
 pub use parabolic_linux::run;
 #[cfg(target_os = "macos")]

@@ -1,10 +1,9 @@
-use crate::{config, deno, translation, update, window, ytdlp};
+use crate::{config, deno, translation, update, ytdlp};
 use semver::Version;
 use std::{
     env, fs, io,
     path::{Path, PathBuf},
     sync::LazyLock,
-    thread,
 };
 
 pub const CHANGELOG: &str = "- Rewrote Parabolic from C# to Rust and GPUI
@@ -36,6 +35,7 @@ pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
 });
 pub const DESCRIPTION: &str = "Download web video and audio";
 pub const DISCUSSIONS_URL: &str = "https://github.com/NickvisionApps/Parabolic/discussions";
+pub const ICON_SVG: &[u8] = include_bytes!("../../../resources/org.nickvision.tubeconverter.svg");
 pub const ID: &str = "org.nickvision.tubeconverter";
 pub const ISSUES_URL: &str = "https://github.com/NickvisionApps/Parabolic/issues";
 pub const NAME: &str = "Nickvision Parabolic";
@@ -76,32 +76,6 @@ pub enum DeploymentMode {
     Local,
     MacOsBundle,
     Wsl,
-}
-
-#[derive(Debug, Clone, Default)]
-pub struct Info {
-    latest_app_update: Option<update::Info>,
-    latest_deno_update: Option<update::Info>,
-    latest_ytdlp_update: Option<update::Info>,
-    window_options: window::Options,
-}
-
-impl Info {
-    pub fn latest_app_update(&self) -> Option<&update::Info> {
-        self.latest_app_update.as_ref()
-    }
-
-    pub fn latest_deno_update(&self) -> Option<&update::Info> {
-        self.latest_deno_update.as_ref()
-    }
-
-    pub fn latest_ytdlp_update(&self) -> Option<&update::Info> {
-        self.latest_ytdlp_update.as_ref()
-    }
-
-    pub fn window_options(&self) -> &window::Options {
-        &self.window_options
-    }
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
@@ -154,30 +128,19 @@ pub fn download_update(
     Ok(destination)
 }
 
-pub fn start() -> Result<Info, Error> {
-    translation::use_user_language()?;
-    let window_options = config::window_options()?;
-    if !config::update_options()?.automatically_check_for_updates() {
-        Ok(Info {
-            latest_app_update: None,
-            latest_deno_update: None,
-            latest_ytdlp_update: None,
-            window_options,
-        })
-    } else {
-        thread::scope(|scope| {
-            let app = scope.spawn(check_for_updates);
-            let deno = scope.spawn(deno::check_for_updates);
-            let ytdlp = scope.spawn(ytdlp::check_for_updates);
-            let app = app.join().map_err(|_| Error::UpdateThread);
-            let deno = deno.join().map_err(|_| Error::UpdateThread);
-            let ytdlp = ytdlp.join().map_err(|_| Error::UpdateThread);
-            Ok(Info {
-                latest_app_update: app??,
-                latest_deno_update: deno??,
-                latest_ytdlp_update: ytdlp??,
-                window_options,
+pub fn icon_ico_path() -> PathBuf {
+    env::current_exe()
+        .ok()
+        .and_then(|path| {
+            path.parent().map(|directory| match *DEPLOYMENT_MODE {
+                DeploymentMode::AppImage | DeploymentMode::Flatpak => {
+                    directory.join("..").join("share").join(ID).join("icon.ico")
+                }
+                DeploymentMode::Local | DeploymentMode::Wsl => directory.join("icon.ico"),
+                DeploymentMode::MacOsBundle => {
+                    directory.join("..").join("Resources").join("icon.ico")
+                }
             })
         })
-    }
+        .unwrap_or_default()
 }

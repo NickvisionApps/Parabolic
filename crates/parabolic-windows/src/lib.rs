@@ -1,3 +1,8 @@
+pub mod views;
+
+use crate::views::main_view::MainView;
+use windows_reactor::App;
+
 pub fn run() {
-    println!("Hello, Windows!");
+    App::run_component::<MainView>(()).unwrap();
 }

@@ -10,13 +10,16 @@ fn main() -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
     let po = root.join("resources").join("po");
     let plugins = root.join("resources").join("yt-dlp-plugins");
+    let ico = root
+        .join("resources")
+        .join("org.nickvision.tubeconverter.ico");
     let out = PathBuf::from(env::var("OUT_DIR")?);
     let output = out
         .ancestors()
         .find(|directory| directory.ends_with("build"))
         .and_then(Path::parent)
         .ok_or("the cargo profile directory could not be found")?;
-    for path in [&root.join("crates"), &po, &plugins] {
+    for path in [&root.join("crates"), &po, &plugins, &ico] {
         println!("cargo:rerun-if-changed={}", path.display());
     }
     let mut sources: Vec<_> = files(&root.join("crates"))?
@@ -88,6 +91,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             fs::copy(source.as_path(), destination)?;
         }
     }
+    fs::copy(&ico, output.join("icon.ico"))?;
     Ok(())
 }
 

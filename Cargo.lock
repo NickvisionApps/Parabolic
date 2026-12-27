@@ -1494,7 +1494,7 @@ dependencies = [
 
 [[package]]
 name = "parabolic-app"
-version = "2027.1.0"
+version = "2027.1.0-alpha.1"
 dependencies = [
  "parabolic-core",
  "parabolic-linux",
@@ -1504,7 +1504,7 @@ dependencies = [
 
 [[package]]
 name = "parabolic-core"
-version = "2027.1.0"
+version = "2027.1.0-alpha.1"
 dependencies = [
  "bytes",
  "dirs",
@@ -1529,23 +1529,25 @@ dependencies = [
 
 [[package]]
 name = "parabolic-linux"
-version = "2027.1.0"
+version = "2027.1.0-alpha.1"
 dependencies = [
  "parabolic-core",
 ]
 
 [[package]]
 name = "parabolic-macos"
-version = "2027.1.0"
+version = "2027.1.0-alpha.1"
 dependencies = [
  "parabolic-core",
 ]
 
 [[package]]
 name = "parabolic-windows"
-version = "2027.1.0"
+version = "2027.1.0-alpha.1"
 dependencies = [
  "parabolic-core",
+ "windows-pickers",
+ "windows-reactor",
 ]
 
 [[package]]
@@ -2826,6 +2828,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "windows-pickers"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5956035fb86957850ffcea7cc4463a5e6874729cedaaabf7a82d951ab0baf2fc"
+dependencies = [
+ "windows-core 0.101.0",
+ "windows-reactor",
+ "windows-window",
+]
+
+[[package]]
+name = "windows-reactor"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f2d755c3d2a33804af666bfb59ba478d57d6c0bffbcc20d8aa7d179af143dde"
+dependencies = [
+ "windows-collections",
+ "windows-core 0.101.0",
+ "windows-future",
+ "windows-reference",
+ "windows-threading",
+ "windows-time",
+ "windows-window",
+]
+
+[[package]]
 name = "windows-reference"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2939,6 +2967,15 @@ name = "windows-time"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "186ef23b1710095987bf5281bd19e3669934d4353946f24cbdcfd0ed4f2deff6"
+dependencies = [
+ "windows-core 0.101.0",
+]
+
+[[package]]
+name = "windows-window"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "63801e9bea16603bf855cac3ec3c9e3574dda12eabb442a99d7c771b5fbf5a8f"
 dependencies = [
  "windows-core 0.101.0",
 ]
