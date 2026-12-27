@@ -1,31 +1,38 @@
-use std::rc::Rc;
-
+use crate::views::{home_page::HomePage, settings_page::SettingsPage};
 use parabolic_core::{
     app, config, deno, translation, update,
     window::{Theme, WindowGeometry},
     ytdlp,
 };
+use std::rc::Rc;
+use windows::{Foundation::Uri, System::Launcher, core::HSTRING};
 use windows_reactor::{
-    Component, ComponentContext, ContentDialog, ContentDialogButton, ContentDialogExt,
-    ContentDialogResult, EncodedImage, Grid, GridLength, Icon, NavigationView,
-    NavigationViewBackButtonVisible, NavigationViewItem, Symbol, SystemBackdrop, TitleBar, View,
-    ViewContext, WindowPlacement, WindowTheme, WindowVisuals,
+    Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
+    ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
+    Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
+    Symbol, SystemBackdrop, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowTheme,
+    WindowTitleBarHeight, WindowVisuals,
 };
-
-use crate::views::{home_page::HomePage, settings_page::SettingsPage};
 
 #[derive(Debug, Clone)]
 pub enum MainViewMessage {
     AppUpdateChecked(Option<update::Info>),
     DenoUpdateChecked(Option<update::Info>),
     Error(String),
-    ErrorClosed(ContentDialogResult),
+    DialogClosed(ContentDialogResult),
+    HelpMenuItemClicked(String),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
     NavigationPaneTagChanged(Option<String>),
     NavigationPaneToggleRequested,
     WindowPlacementChanged(WindowPlacement),
     YtdlpUpdateChecked(Option<update::Info>),
+}
+
+#[derive(Debug, Clone)]
+pub enum Dialog {
+    About,
+    Error(String),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,7 +45,7 @@ pub enum Page {
 pub struct MainView {
     app_update_info: Option<update::Info>,
     deno_update_info: Option<update::Info>,
-    error: Option<String>,
+    dialog: Option<Dialog>,
     navigation_current_page: Page,
     navigation_page_history: Vec<Page>,
     navigation_pane_open: bool,
@@ -54,7 +61,7 @@ impl Component for MainView {
             return Self {
                 app_update_info: None,
                 deno_update_info: None,
-                error: Some(error.to_string()),
+                dialog: Some(Dialog::Error(error.to_string())),
                 navigation_current_page: Page::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
@@ -82,7 +89,7 @@ impl Component for MainView {
                 return Self {
                     app_update_info: None,
                     deno_update_info: None,
-                    error: Some(error.to_string()),
+                    dialog: Some(Dialog::Error(error.to_string())),
                     navigation_current_page: Page::Home,
                     navigation_page_history: Vec::new(),
                     navigation_pane_open: true,
@@ -93,7 +100,7 @@ impl Component for MainView {
         Self {
             app_update_info: None,
             deno_update_info: None,
-            error: None,
+            dialog: None,
             navigation_current_page: Page::Home,
             navigation_page_history: Vec::new(),
             navigation_pane_open: true,
@@ -105,8 +112,27 @@ impl Component for MainView {
         match message {
             MainViewMessage::AppUpdateChecked(info) => self.app_update_info = info,
             MainViewMessage::DenoUpdateChecked(info) => self.deno_update_info = info,
-            MainViewMessage::Error(error) => self.error = error.is_empty().then_some(error),
-            MainViewMessage::ErrorClosed(_) => self.error = None,
+            MainViewMessage::Error(error) => self.dialog = Some(Dialog::Error(error)),
+            MainViewMessage::DialogClosed(_result) => self.dialog = None,
+            MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
+                "about" => self.dialog = Some(Dialog::About),
+                "github" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
+                        let _ = Launcher::LaunchUriAsync(&uri);
+                    }
+                }
+                "bug" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
+                        let _ = Launcher::LaunchUriAsync(&uri);
+                    }
+                }
+                "discussions" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
+                        let _ = Launcher::LaunchUriAsync(&uri);
+                    }
+                }
+                _ => {}
+            },
             MainViewMessage::NavigationPaneBackRequested => {
                 if let Some(previous_page) = self.navigation_page_history.pop() {
                     self.navigation_current_page = previous_page;
@@ -139,10 +165,10 @@ impl Component for MainView {
                         placement.maximized,
                     ));
                     if let Err(error) = config::set_window_options(options) {
-                        self.error = Some(error.to_string());
+                        self.dialog = Some(Dialog::Error(error.to_string()));
                     }
                 }
-                Err(error) => self.error = Some(error.to_string()),
+                Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
             },
             MainViewMessage::YtdlpUpdateChecked(info) => self.ytdlp_update_info = info,
         }
@@ -184,6 +210,32 @@ impl Component for MainView {
                     .is_back_button_visible(true)
                     .is_back_button_enabled(!self.navigation_page_history.is_empty())
                     .icon(Icon::image_svg(EncodedImage::from_static(app::ICON_SVG)))
+                    .preferred_height(WindowTitleBarHeight::Tall)
+                    .right_header(
+                        Button::new()
+                            .style(ButtonStyle::Subtle)
+                            .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
+                            .menu(Menu::new(
+                                [
+                                    MenuItem::item("updates", translation::_g("Check for Updates")),
+                                    MenuItem::separator("separator-1"),
+                                    MenuItem::item("github", translation::_g("GitHub Repository")),
+                                    MenuItem::item("bug", translation::_g("Report a Bug")),
+                                    MenuItem::item("discussions", translation::_g("Discussions")),
+                                    MenuItem::separator("separator-2"),
+                                    MenuItem::item(
+                                        "about",
+                                        translation::_p("AppName", "About Parabolic"),
+                                    ),
+                                ],
+                                context.callback(|key: Key| {
+                                    MainViewMessage::HelpMenuItemClicked(
+                                        key.as_str().map_or_default(|s| s.to_owned()),
+                                    )
+                                }),
+                            ))
+                            .tooltip(translation::_g("Help")),
+                    )
                     .on_back_requested(
                         context.message(MainViewMessage::NavigationPaneBackRequested),
                     )
@@ -217,14 +269,22 @@ impl Component for MainView {
                         MainViewMessage::NavigationPaneTagChanged(tag.map(|t| t.to_string()))
                     })),
             ))
-            .content_dialog(
-                ContentDialog::new()
-                    .is_open(self.error.is_some())
-                    .title(translation::_g("Error"))
-                    .content(self.error.clone().unwrap_or_default())
+            .content_dialog(match &self.dialog {
+                Some(Dialog::About) => ContentDialog::new()
+                    .is_open(true)
+                    .title(translation::_p("AppName", "About Parabolic"))
+                    .content("TODO")
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
-                    .on_closed(context.callback(MainViewMessage::ErrorClosed)),
-            )
+                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                Some(Dialog::Error(error)) => ContentDialog::new()
+                    .is_open(true)
+                    .title(translation::_g("Error"))
+                    .content(error.to_owned())
+                    .close_button_text(translation::_g("OK"))
+                    .default_button(ContentDialogButton::Close)
+                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                None => ContentDialog::new(),
+            })
     }
 }

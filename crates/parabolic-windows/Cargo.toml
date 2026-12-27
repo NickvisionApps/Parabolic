@@ -8,5 +8,6 @@ version.workspace = true
 
 [dependencies]
 parabolic-core = { workspace = true }
+windows = { workspace = true, features = ["Foundation", "System"] }
 windows-pickers =  { version = "0.101", features = ["reactor"] }
 windows-reactor = "0.101"
