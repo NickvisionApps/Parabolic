@@ -7,24 +7,24 @@ use parabolic_core::{
 use std::rc::Rc;
 use windows::{Foundation::Uri, System::Launcher, core::HSTRING};
 use windows_reactor::{
-    Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
+    Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
     Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
-    Symbol, SystemBackdrop, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowTheme,
-    WindowTitleBarHeight, WindowVisuals,
+    ProgressRing, Symbol, SystemBackdrop, TitleBar, TooltipExt, View, ViewContext, WindowPlacement,
+    WindowTheme, WindowTitleBarHeight, WindowVisuals,
 };
 
 #[derive(Debug, Clone)]
 pub enum MainViewMessage {
     AppUpdateChecked(Option<update::Info>),
     DenoUpdateChecked(Option<update::Info>),
-    Error(String),
     DialogClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
     NavigationPaneTagChanged(Option<String>),
     NavigationPaneToggleRequested,
+    UpdateError(String),
     WindowPlacementChanged(WindowPlacement),
     YtdlpUpdateChecked(Option<update::Info>),
 }
@@ -49,7 +49,29 @@ pub struct MainView {
     navigation_current_page: Page,
     navigation_page_history: Vec<Page>,
     navigation_pane_open: bool,
+    pending_update_checks: u8,
     ytdlp_update_info: Option<update::Info>,
+}
+
+impl MainView {
+    fn check_for_updates(&mut self, context: &ComponentContext<Self>) {
+        if self.pending_update_checks > 0 {
+            return;
+        }
+        self.pending_update_checks = 3;
+        context.spawn_background(|_| match app::check_for_updates() {
+            Ok(info) => MainViewMessage::AppUpdateChecked(info),
+            Err(error) => MainViewMessage::UpdateError(error.to_string()),
+        });
+        context.spawn_background(|_| match deno::check_for_updates() {
+            Ok(info) => MainViewMessage::DenoUpdateChecked(info),
+            Err(error) => MainViewMessage::UpdateError(error.to_string()),
+        });
+        context.spawn_background(|_| match ytdlp::check_for_updates() {
+            Ok(info) => MainViewMessage::YtdlpUpdateChecked(info),
+            Err(error) => MainViewMessage::UpdateError(error.to_string()),
+        });
+    }
 }
 
 impl Component for MainView {
@@ -61,6 +83,7 @@ impl Component for MainView {
             return Self {
                 app_update_info: None,
                 deno_update_info: None,
+                pending_update_checks: 0,
                 dialog: Some(Dialog::Error(error.to_string())),
                 navigation_current_page: Page::Home,
                 navigation_page_history: Vec::new(),
@@ -70,49 +93,44 @@ impl Component for MainView {
         }
         match config::update_options() {
             Ok(options) => {
-                if options.automatically_check_for_updates() {
-                    context.spawn_background(|_| match app::check_for_updates() {
-                        Ok(info) => MainViewMessage::AppUpdateChecked(info),
-                        Err(error) => MainViewMessage::Error(error.to_string()),
-                    });
-                    context.spawn_background(|_| match deno::check_for_updates() {
-                        Ok(info) => MainViewMessage::DenoUpdateChecked(info),
-                        Err(error) => MainViewMessage::Error(error.to_string()),
-                    });
-                    context.spawn_background(|_| match ytdlp::check_for_updates() {
-                        Ok(info) => MainViewMessage::YtdlpUpdateChecked(info),
-                        Err(error) => MainViewMessage::Error(error.to_string()),
-                    });
-                }
-            }
-            Err(error) => {
-                return Self {
+                let mut this = Self {
                     app_update_info: None,
                     deno_update_info: None,
-                    dialog: Some(Dialog::Error(error.to_string())),
+                    pending_update_checks: 0,
+                    dialog: None,
                     navigation_current_page: Page::Home,
                     navigation_page_history: Vec::new(),
                     navigation_pane_open: true,
                     ytdlp_update_info: None,
                 };
+                if options.automatically_check_for_updates() {
+                    this.check_for_updates(context);
+                }
+                this
             }
-        }
-        Self {
-            app_update_info: None,
-            deno_update_info: None,
-            dialog: None,
-            navigation_current_page: Page::Home,
-            navigation_page_history: Vec::new(),
-            navigation_pane_open: true,
-            ytdlp_update_info: None,
+            Err(error) => Self {
+                app_update_info: None,
+                deno_update_info: None,
+                pending_update_checks: 0,
+                dialog: Some(Dialog::Error(error.to_string())),
+                navigation_current_page: Page::Home,
+                navigation_page_history: Vec::new(),
+                navigation_pane_open: true,
+                ytdlp_update_info: None,
+            },
         }
     }
 
-    fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
+    fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
-            MainViewMessage::AppUpdateChecked(info) => self.app_update_info = info,
-            MainViewMessage::DenoUpdateChecked(info) => self.deno_update_info = info,
-            MainViewMessage::Error(error) => self.dialog = Some(Dialog::Error(error)),
+            MainViewMessage::AppUpdateChecked(info) => {
+                self.app_update_info = info;
+                self.pending_update_checks = self.pending_update_checks.saturating_sub(1);
+            }
+            MainViewMessage::DenoUpdateChecked(info) => {
+                self.deno_update_info = info;
+                self.pending_update_checks = self.pending_update_checks.saturating_sub(1);
+            }
             MainViewMessage::DialogClosed(_result) => self.dialog = None,
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
                 "about" => self.dialog = Some(Dialog::About),
@@ -131,6 +149,7 @@ impl Component for MainView {
                         let _ = Launcher::LaunchUriAsync(&uri);
                     }
                 }
+                "updates" => self.check_for_updates(context),
                 _ => {}
             },
             MainViewMessage::NavigationPaneBackRequested => {
@@ -155,6 +174,10 @@ impl Component for MainView {
             MainViewMessage::NavigationPaneToggleRequested => {
                 self.navigation_pane_open = !self.navigation_pane_open
             }
+            MainViewMessage::UpdateError(error) => {
+                self.dialog = Some(Dialog::Error(error));
+                self.pending_update_checks = self.pending_update_checks.saturating_sub(1);
+            }
             MainViewMessage::WindowPlacementChanged(placement) => match config::window_options() {
                 Ok(mut options) => {
                     options.set_geometry(WindowGeometry::with_position(
@@ -170,7 +193,10 @@ impl Component for MainView {
                 }
                 Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
             },
-            MainViewMessage::YtdlpUpdateChecked(info) => self.ytdlp_update_info = info,
+            MainViewMessage::YtdlpUpdateChecked(info) => {
+                self.ytdlp_update_info = info;
+                self.pending_update_checks = self.pending_update_checks.saturating_sub(1);
+            }
         }
     }
 
@@ -211,10 +237,23 @@ impl Component for MainView {
                     .is_back_button_enabled(!self.navigation_page_history.is_empty())
                     .icon(Icon::image_svg(EncodedImage::from_static(app::ICON_SVG)))
                     .preferred_height(WindowTitleBarHeight::Tall)
+                    .left_header(if self.pending_update_checks > 0 {
+                        ProgressRing::new()
+                            .width(20.0)
+                            .height(20.0)
+                            .is_indeterminate(true)
+                            .tooltip(translation::_g("Checking for updates..."))
+                    } else {
+                        View::from(Border::new())
+                    })
                     .right_header(
                         Button::new()
                             .style(ButtonStyle::Subtle)
-                            .content(FontIcon::new().glyph("\u{E897}").font_size(18.0))
+                            .width(40.0)
+                            .height(44.0)
+                            .margin(2.0)
+                            .padding(0.0)
+                            .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
                             .menu(Menu::new(
                                 [
                                     MenuItem::item("updates", translation::_g("Check for Updates")),
