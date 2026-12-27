@@ -119,25 +119,28 @@ pub fn _pn(msgctxt: &str, msgid: &str, msgid_plural: &str, n: impl Into<u64>) ->
         .to_owned()
 }
 
-pub fn available_languages() -> Vec<String> {
-    let mut available_languages = vec!["en_US".to_owned()];
-    if let Ok(entries) = read_dir(locale_dir()) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir()
-                && path
-                    .join("LC_MESSAGES")
-                    .join(format!("{}.mo", app::SHORT_NAME.to_lowercase()))
-                    .exists()
-                && let Some(name) = path.file_name().and_then(|name| name.to_str())
-                && !available_languages.iter().any(|language| language == name)
-            {
-                available_languages.push(name.to_owned());
+pub fn available_languages() -> &'static [String] {
+    static AVAILABLE_LANGUAGES: LazyLock<Vec<String>> = LazyLock::new(|| {
+        let mut languages = vec!["en_US".to_owned()];
+        if let Ok(entries) = read_dir(locale_dir()) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir()
+                    && path
+                        .join("LC_MESSAGES")
+                        .join(format!("{}.mo", app::SHORT_NAME.to_lowercase()))
+                        .exists()
+                    && let Some(name) = path.file_name().and_then(|name| name.to_str())
+                    && !languages.iter().any(|language| language == name)
+                {
+                    languages.push(name.to_owned());
+                }
             }
         }
-    }
-    available_languages.sort();
-    available_languages
+        languages.sort();
+        languages
+    });
+    &AVAILABLE_LANGUAGES
 }
 
 pub fn current_language() -> String {
