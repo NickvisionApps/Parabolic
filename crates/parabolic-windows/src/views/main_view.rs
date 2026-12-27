@@ -214,7 +214,7 @@ impl Component for MainView {
                     .right_header(
                         Button::new()
                             .style(ButtonStyle::Subtle)
-                            .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
+                            .content(FontIcon::new().glyph("\u{E897}").font_size(18.0))
                             .menu(Menu::new(
                                 [
                                     MenuItem::item("updates", translation::_g("Check for Updates")),
