@@ -200,30 +200,46 @@ define_class!(
             if let Some(window) = self.window() {
                 let identifier = &*sender.itemIdentifier();
                 let view_controller = if identifier == ns_string!("window") {
-                    self.ivars().window_tab_view_controller.get()
+                    self.ivars()
+                        .window_tab_view_controller
+                        .get_or_init(|| self.window_tab_view_controller())
                 } else if identifier == ns_string!("translation") {
-                    self.ivars().translation_tab_view_controller.get()
+                    self.ivars()
+                        .translation_tab_view_controller
+                        .get_or_init(|| self.translation_tab_view_controller())
                 } else if identifier == ns_string!("discovery") {
-                    self.ivars().discovery_tab_view_controller.get()
+                    self.ivars()
+                        .discovery_tab_view_controller
+                        .get_or_init(|| self.discovery_tab_view_controller())
                 } else if identifier == ns_string!("downloads") {
-                    self.ivars().downloads_tab_view_controller.get()
+                    self.ivars()
+                        .downloads_tab_view_controller
+                        .get_or_init(|| self.downloads_tab_view_controller())
                 } else if identifier == ns_string!("extractor") {
-                    self.ivars().extractor_tab_view_controller.get()
+                    self.ivars()
+                        .extractor_tab_view_controller
+                        .get_or_init(|| self.extractor_tab_view_controller())
                 } else if identifier == ns_string!("aria2") {
-                    self.ivars().aria2_tab_view_controller.get()
+                    self.ivars()
+                        .aria2_tab_view_controller
+                        .get_or_init(|| self.aria2_tab_view_controller())
                 } else if identifier == ns_string!("postprocessing") {
-                    self.ivars().postprocessing_tab_view_controller.get()
+                    self.ivars()
+                        .postprocessing_tab_view_controller
+                        .get_or_init(|| self.postprocessing_tab_view_controller())
                 } else if identifier == ns_string!("history") {
-                    self.ivars().history_tab_view_controller.get()
+                    self.ivars()
+                        .history_tab_view_controller
+                        .get_or_init(|| self.history_tab_view_controller())
                 } else if identifier == ns_string!("updates") {
-                    self.ivars().updates_tab_view_controller.get()
+                    self.ivars()
+                        .updates_tab_view_controller
+                        .get_or_init(|| self.updates_tab_view_controller())
                 } else {
-                    None
+                    return;
                 };
-                if let Some(view_controller) = view_controller {
-                    window.setTitle(&sender.label());
-                    window.setContentViewController(Some(view_controller));
-                }
+                window.setTitle(&sender.label());
+                window.setContentViewController(Some(view_controller));
             }
         }
 
@@ -283,24 +299,19 @@ impl SettingsDialogController {
         let toolbar =
             NSToolbar::initWithIdentifier(NSToolbar::alloc(mtm), ns_string!("SettingsToolbar"));
         toolbar.setDelegate(Some(ProtocolObject::from_ref(&*this)));
-        window.setToolbar(Some(&toolbar));
-        let window_tab_view_controller = this.window_tab_view_controller();
         toolbar.setSelectedItemIdentifier(Some(ns_string!("window")));
-        window.setContentViewController(Some(&window_tab_view_controller));
-        this.ivars()
+        window.setToolbar(Some(&toolbar));
+        let window_tab_view_controller = this
+            .ivars()
             .window_tab_view_controller
-            .set(window_tab_view_controller)
-            .unwrap();
-        this.ivars()
-            .translation_tab_view_controller
-            .set(this.translation_tab_view_controller())
-            .unwrap();
+            .get_or_init(|| this.window_tab_view_controller());
+        window.setContentViewController(Some(window_tab_view_controller));
         this
     }
 
     fn window_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        let view = match config::window_options() {
+        self.wrap_view(match config::window_options() {
             Ok(options) => {
                 let theme_label = NSTextField::labelWithString(
                     &NSString::from_str(&translation::_g("Theme:")),
@@ -338,33 +349,98 @@ impl SettingsDialogController {
                 error::show_error_alert(error.to_string(), self.mtm());
                 NSView::new(self.mtm())
             }
-        };
-        let root_view = NSView::new(self.mtm());
-        view.setTranslatesAutoresizingMaskIntoConstraints(false);
-        root_view.addSubview(&view);
-        view.centerXAnchor()
-            .constraintEqualToAnchor(&root_view.centerXAnchor())
-            .setActive(true);
-        view.topAnchor()
-            .constraintEqualToAnchor_constant(&root_view.topAnchor(), 20.0)
-            .setActive(true);
-        view.bottomAnchor()
-            .constraintLessThanOrEqualToAnchor_constant(&root_view.bottomAnchor(), -20.0)
-            .setActive(true);
-        let view_controller = NSViewController::new(self.mtm());
-        view_controller.setView(&root_view);
-        view_controller
+        })
     }
 
     fn translation_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        let view = match config::translation_options() {
+        self.wrap_view(match config::translation_options() {
             Ok(options) => NSView::new(self.mtm()),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 NSView::new(self.mtm())
             }
-        };
+        })
+    }
+
+    fn discovery_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::discovery_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn downloads_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::download_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn extractor_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::extractor_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn aria2_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::aria2_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn postprocessing_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::postprocessing_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn history_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::history_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn updates_tab_view_controller(&self) -> Retained<NSViewController> {
+        let target: &AnyObject = self;
+        self.wrap_view(match config::update_options() {
+            Ok(options) => NSView::new(self.mtm()),
+            Err(error) => {
+                error::show_error_alert(error.to_string(), self.mtm());
+                NSView::new(self.mtm())
+            }
+        })
+    }
+
+    fn wrap_view(&self, view: Retained<NSView>) -> Retained<NSViewController> {
         let root_view = NSView::new(self.mtm());
         view.setTranslatesAutoresizingMaskIntoConstraints(false);
         root_view.addSubview(&view);
