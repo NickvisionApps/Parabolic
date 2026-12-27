@@ -1,4 +1,6 @@
+pub mod controls;
 pub mod delegate;
+pub mod views;
 
 use crate::delegate::AppDelegate;
 use objc2::runtime::ProtocolObject;

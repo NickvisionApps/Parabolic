@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:35-0500\n"
+"POT-Creation-Date: 2026-12-27 13:16-0500\n"
 "PO-Revision-Date: 2026-02-06 14:36+0000\n"
 "Last-Translator: behrooz ramezani <b3hrooz.ram3zani@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -72,12 +72,134 @@ msgstr ""
 msgid "{} FPS"
 msgstr ""
 
+#: crates/parabolic-macos/src/controls/menu.rs:10
+#: crates/parabolic-macos/src/views/main_window.rs:31
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:23
+msgid "Settings…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:31
+msgid "Services"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:38
+#, fuzzy
+msgctxt "AppName"
+msgid "Hide Parabolic"
+msgstr "Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:46
+msgid "Hide Others"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:56
+msgid "Show All"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:64
+#, fuzzy
+msgctxt "AppName"
+msgid "Quit Parabolic"
+msgstr "Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:71
+#, fuzzy
+msgid "File"
+msgstr "نام فایل"
+
+#: crates/parabolic-macos/src/controls/menu.rs:76
+msgid "Edit"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:81
+msgid "Undo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:88
+msgid "Redo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:96
+msgid "Cut"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:103
+msgid "Copy"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:110
+msgid "Paste"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:117
+msgid "Paste and Match Style"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:125
+msgid "Delete"
+msgstr "حذف"
+
+#: crates/parabolic-macos/src/controls/menu.rs:137
+#, fuzzy
+msgid "Select All"
+msgstr "همه را لغو انتخاب کنید"
+
+#: crates/parabolic-macos/src/controls/menu.rs:144
+msgid "View"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:149
+msgid "Show Toolbar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:156
+msgid "Customize Toolbar…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:164
+msgid "Show Sidebar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:172
+#, fuzzy
+msgid "Enter Full Screen"
+msgstr "اعتبارنامه حذف شود؟"
+
+#: crates/parabolic-macos/src/controls/menu.rs:180
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:185
+msgid "Minimize"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:192
+msgid "Zoom"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:200
+msgid "Bring All to Front"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:208
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "کمک"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -102,17 +224,6 @@ msgstr "گزارش یک اشکال"
 #, fuzzy
 msgid "Discussions"
 msgstr "بحث ها"
-
-#: crates/parabolic-windows/src/views/main_view.rs:228
-#: crates/parabolic-windows/src/views/main_view.rs:275
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Parabolic"
-
-#: crates/parabolic-windows/src/views/main_view.rs:237
-msgid "Help"
-msgstr "کمک"
 
 #: crates/parabolic-windows/src/views/main_view.rs:253
 msgid "Home"
@@ -284,17 +395,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Edit Credential"
 #~ msgstr "اعتبارنامه حذف شود؟"
-
-#~ msgid "Delete"
-#~ msgstr "حذف"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "همه را لغو انتخاب کنید"
-
-#, fuzzy
-#~ msgid "File"
-#~ msgstr "نام فایل"
 
 #, fuzzy
 #~ msgid "Cookies File"
@@ -549,10 +649,6 @@ msgstr ""
 #~ msgstr "اعتبارنامه حذف شود؟"
 
 #, fuzzy
-#~ msgid "Enter Full Screen"
-#~ msgstr "اعتبارنامه حذف شود؟"
-
-#, fuzzy
 #~ msgctxt "Settings"
 #~ msgid "History"
 #~ msgstr "تاریخچه"
@@ -576,14 +672,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "برای تغییر قالب به راه اندازی مجدد برنامه نیاز است."
-
-#, fuzzy
-#~ msgid "Hide Parabolic"
-#~ msgstr "Parabolic"
-
-#, fuzzy
-#~ msgid "Quit Parabolic"
-#~ msgstr "Parabolic"
 
 #, fuzzy
 #~ msgid "Add Argument"

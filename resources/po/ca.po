@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:35-0500\n"
+"POT-Creation-Date: 2026-12-27 13:16-0500\n"
 "PO-Revision-Date: 2026-02-06 14:33+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -72,12 +72,136 @@ msgstr "Qualsevol"
 msgid "{} FPS"
 msgstr ""
 
+#: crates/parabolic-macos/src/controls/menu.rs:10
+#: crates/parabolic-macos/src/views/main_window.rs:31
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Quant al Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Quant al Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:23
+#, fuzzy
+msgid "Settings…"
+msgstr "Configuració"
+
+#: crates/parabolic-macos/src/controls/menu.rs:31
+msgid "Services"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:38
+#, fuzzy
+msgctxt "AppName"
+msgid "Hide Parabolic"
+msgstr "Quant al Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:46
+msgid "Hide Others"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:56
+#, fuzzy
+msgid "Show All"
+msgstr "Mostra la finestra"
+
+#: crates/parabolic-macos/src/controls/menu.rs:64
+#, fuzzy
+msgctxt "AppName"
+msgid "Quit Parabolic"
+msgstr "Quant al Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:71
+msgid "File"
+msgstr "Fitxer"
+
+#: crates/parabolic-macos/src/controls/menu.rs:76
+msgid "Edit"
+msgstr "Edita"
+
+#: crates/parabolic-macos/src/controls/menu.rs:81
+msgid "Undo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:88
+msgid "Redo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:96
+msgid "Cut"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:103
+msgid "Copy"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:110
+msgid "Paste"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:117
+msgid "Paste and Match Style"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:125
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: crates/parabolic-macos/src/controls/menu.rs:137
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+#: crates/parabolic-macos/src/controls/menu.rs:144
+#, fuzzy
+msgid "View"
+msgstr "Mostra el registre"
+
+#: crates/parabolic-macos/src/controls/menu.rs:149
+#, fuzzy
+msgid "Show Toolbar"
+msgstr "Mostra la finestra"
+
+#: crates/parabolic-macos/src/controls/menu.rs:156
+msgid "Customize Toolbar…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:164
+msgid "Show Sidebar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:172
+#, fuzzy
+msgid "Enter Full Screen"
+msgstr "Introduïu l’URL ací"
+
+#: crates/parabolic-macos/src/controls/menu.rs:180
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:185
+msgid "Minimize"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:192
+msgid "Zoom"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:200
+msgid "Bring All to Front"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:208
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "Ajuda"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -102,17 +226,6 @@ msgstr "Informar d'un error"
 #, fuzzy
 msgid "Discussions"
 msgstr "Debats"
-
-#: crates/parabolic-windows/src/views/main_view.rs:228
-#: crates/parabolic-windows/src/views/main_view.rs:275
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Quant al Parabolic"
-
-#: crates/parabolic-windows/src/views/main_view.rs:237
-msgid "Help"
-msgstr "Ajuda"
 
 #: crates/parabolic-windows/src/views/main_view.rs:253
 msgid "Home"
@@ -325,24 +438,8 @@ msgstr "Error"
 #~ msgid "Edit Credential"
 #~ msgstr "Edita la credencial"
 
-#~ msgid "Edit"
-#~ msgstr "Edita"
-
-#~ msgid "Delete"
-#~ msgstr "Suprimeix"
-
 #~ msgid "Quit"
 #~ msgstr "Surt"
-
-#~ msgid "Select All"
-#~ msgstr "Selecciona-ho tot"
-
-#~ msgid "File"
-#~ msgstr "Fitxer"
-
-#, fuzzy
-#~ msgid "View"
-#~ msgstr "Mostra el registre"
 
 #, fuzzy
 #~ msgid "Cookies File"
@@ -706,10 +803,6 @@ msgstr "Error"
 #~ msgstr "Introduïu l’URL ací"
 
 #, fuzzy
-#~ msgid "Enter Full Screen"
-#~ msgstr "Introduïu l’URL ací"
-
-#, fuzzy
 #~ msgctxt "Settings"
 #~ msgid "History"
 #~ msgstr "Historial"
@@ -732,18 +825,6 @@ msgstr "Error"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "Es requereix un reinici de l'aplicació per canviar el tema."
-
-#, fuzzy
-#~ msgid "Hide Parabolic"
-#~ msgstr "Quant al Parabolic"
-
-#, fuzzy
-#~ msgid "Show All"
-#~ msgstr "Mostra la finestra"
-
-#, fuzzy
-#~ msgid "Quit Parabolic"
-#~ msgstr "Quant al Parabolic"
 
 #, fuzzy
 #~ msgid "Edit…"

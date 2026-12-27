@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:35-0500\n"
+"POT-Creation-Date: 2026-12-27 13:16-0500\n"
 "PO-Revision-Date: 2026-02-24 04:40+0000\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,12 +73,135 @@ msgstr "Кез келген"
 msgid "{} FPS"
 msgstr ""
 
+#: crates/parabolic-macos/src/controls/menu.rs:10
+#: crates/parabolic-macos/src/views/main_window.rs:31
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic туралы"
+
+#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Parabolic туралы"
+
+#: crates/parabolic-macos/src/controls/menu.rs:23
+#, fuzzy
+msgid "Settings…"
+msgstr "Баптаулар"
+
+#: crates/parabolic-macos/src/controls/menu.rs:31
+msgid "Services"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:38
+#, fuzzy
+msgctxt "AppName"
+msgid "Hide Parabolic"
+msgstr "Parabolic туралы"
+
+#: crates/parabolic-macos/src/controls/menu.rs:46
+msgid "Hide Others"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:56
+msgid "Show All"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:64
+#, fuzzy
+msgctxt "AppName"
+msgid "Quit Parabolic"
+msgstr "Parabolic туралы"
+
+#: crates/parabolic-macos/src/controls/menu.rs:71
+#, fuzzy
+msgid "File"
+msgstr "Файл аты"
+
+#: crates/parabolic-macos/src/controls/menu.rs:76
+msgid "Edit"
+msgstr "Түзету"
+
+#: crates/parabolic-macos/src/controls/menu.rs:81
+msgid "Undo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:88
+msgid "Redo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:96
+msgid "Cut"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:103
+msgid "Copy"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:110
+msgid "Paste"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:117
+msgid "Paste and Match Style"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:125
+msgid "Delete"
+msgstr "Өшіру"
+
+#: crates/parabolic-macos/src/controls/menu.rs:137
+msgid "Select All"
+msgstr "Барлығын таңдау"
+
+#: crates/parabolic-macos/src/controls/menu.rs:144
+#, fuzzy
+msgid "View"
+msgstr "Журналды қарау"
+
+#: crates/parabolic-macos/src/controls/menu.rs:149
+msgid "Show Toolbar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:156
+msgid "Customize Toolbar…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:164
+msgid "Show Sidebar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:172
+#, fuzzy
+msgid "Enter Full Screen"
+msgstr "URL-адресін осында енгізіңіз"
+
+#: crates/parabolic-macos/src/controls/menu.rs:180
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:185
+msgid "Minimize"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:192
+msgid "Zoom"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:200
+msgid "Bring All to Front"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:208
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "Көмек"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -103,17 +226,6 @@ msgstr "Қате туралы хабарлау"
 #, fuzzy
 msgid "Discussions"
 msgstr "Талқылаулар"
-
-#: crates/parabolic-windows/src/views/main_view.rs:228
-#: crates/parabolic-windows/src/views/main_view.rs:275
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Parabolic туралы"
-
-#: crates/parabolic-windows/src/views/main_view.rs:237
-msgid "Help"
-msgstr "Көмек"
 
 #: crates/parabolic-windows/src/views/main_view.rs:253
 msgid "Home"
@@ -311,25 +423,8 @@ msgstr "Қате"
 #~ msgid "Edit Credential"
 #~ msgstr "Тіркелгі мәліметі"
 
-#~ msgid "Edit"
-#~ msgstr "Түзету"
-
-#~ msgid "Delete"
-#~ msgstr "Өшіру"
-
 #~ msgid "Quit"
 #~ msgstr "Шығу"
-
-#~ msgid "Select All"
-#~ msgstr "Барлығын таңдау"
-
-#, fuzzy
-#~ msgid "File"
-#~ msgstr "Файл аты"
-
-#, fuzzy
-#~ msgid "View"
-#~ msgstr "Журналды қарау"
 
 #~ msgid "Cookies File"
 #~ msgstr "Cookies файлы"
@@ -751,10 +846,6 @@ msgstr "Қате"
 #~ msgstr "URL-адресін осында енгізіңіз"
 
 #, fuzzy
-#~ msgid "Enter Full Screen"
-#~ msgstr "URL-адресін осында енгізіңіз"
-
-#, fuzzy
 #~ msgctxt "Settings"
 #~ msgid "History"
 #~ msgstr "Тарих"
@@ -797,14 +888,6 @@ msgstr "Қате"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "Өзгерістер күшіне енуі үшін қолданбаны қайта іске қосу қажет"
-
-#, fuzzy
-#~ msgid "Hide Parabolic"
-#~ msgstr "Parabolic туралы"
-
-#, fuzzy
-#~ msgid "Quit Parabolic"
-#~ msgstr "Parabolic туралы"
 
 #, fuzzy
 #~ msgid "Edit…"

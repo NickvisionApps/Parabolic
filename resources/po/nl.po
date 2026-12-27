@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:35-0500\n"
+"POT-Creation-Date: 2026-12-27 13:16-0500\n"
 "PO-Revision-Date: 2026-02-15 18:12+0000\n"
 "Last-Translator: jensdl <JDL_bakugan@hotmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -72,12 +72,135 @@ msgstr "Elke"
 msgid "{} FPS"
 msgstr ""
 
+#: crates/parabolic-macos/src/controls/menu.rs:10
+#: crates/parabolic-macos/src/views/main_window.rs:31
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Over Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Over Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:23
+#, fuzzy
+msgid "Settings…"
+msgstr "Instellingen"
+
+#: crates/parabolic-macos/src/controls/menu.rs:31
+msgid "Services"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:38
+#, fuzzy
+msgctxt "AppName"
+msgid "Hide Parabolic"
+msgstr "Over Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:46
+msgid "Hide Others"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:56
+#, fuzzy
+msgid "Show All"
+msgstr "Venster tonen"
+
+#: crates/parabolic-macos/src/controls/menu.rs:64
+#, fuzzy
+msgctxt "AppName"
+msgid "Quit Parabolic"
+msgstr "Over Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:71
+msgid "File"
+msgstr "Bestand"
+
+#: crates/parabolic-macos/src/controls/menu.rs:76
+msgid "Edit"
+msgstr "Bewerken"
+
+#: crates/parabolic-macos/src/controls/menu.rs:81
+msgid "Undo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:88
+msgid "Redo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:96
+msgid "Cut"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:103
+msgid "Copy"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:110
+msgid "Paste"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:117
+msgid "Paste and Match Style"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:125
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: crates/parabolic-macos/src/controls/menu.rs:137
+msgid "Select All"
+msgstr "Alles selecteren"
+
+#: crates/parabolic-macos/src/controls/menu.rs:144
+msgid "View"
+msgstr "Bekĳken"
+
+#: crates/parabolic-macos/src/controls/menu.rs:149
+#, fuzzy
+msgid "Show Toolbar"
+msgstr "Venster tonen"
+
+#: crates/parabolic-macos/src/controls/menu.rs:156
+msgid "Customize Toolbar…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:164
+msgid "Show Sidebar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:172
+#, fuzzy
+msgid "Enter Full Screen"
+msgstr "Voer media-URL hier in"
+
+#: crates/parabolic-macos/src/controls/menu.rs:180
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:185
+msgid "Minimize"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:192
+msgid "Zoom"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:200
+msgid "Bring All to Front"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:208
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "Hulp"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -102,17 +225,6 @@ msgstr "Fout melden"
 #, fuzzy
 msgid "Discussions"
 msgstr "Discussies"
-
-#: crates/parabolic-windows/src/views/main_view.rs:228
-#: crates/parabolic-windows/src/views/main_view.rs:275
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Over Parabolic"
-
-#: crates/parabolic-windows/src/views/main_view.rs:237
-msgid "Help"
-msgstr "Hulp"
 
 #: crates/parabolic-windows/src/views/main_view.rs:253
 msgid "Home"
@@ -317,23 +429,8 @@ msgstr "Fout"
 #~ msgid "Edit Credential"
 #~ msgstr "Inlog­gegevens bewerken"
 
-#~ msgid "Edit"
-#~ msgstr "Bewerken"
-
-#~ msgid "Delete"
-#~ msgstr "Verwijderen"
-
 #~ msgid "Quit"
 #~ msgstr "Afsluiten"
-
-#~ msgid "Select All"
-#~ msgstr "Alles selecteren"
-
-#~ msgid "File"
-#~ msgstr "Bestand"
-
-#~ msgid "View"
-#~ msgstr "Bekĳken"
 
 #, fuzzy
 #~ msgid "Cookies File"
@@ -653,10 +750,6 @@ msgstr "Fout"
 #~ msgstr "Voer media-URL hier in"
 
 #, fuzzy
-#~ msgid "Enter Full Screen"
-#~ msgstr "Voer media-URL hier in"
-
-#, fuzzy
 #~ msgctxt "Settings"
 #~ msgid "History"
 #~ msgstr "Geschiedenis"
@@ -676,18 +769,6 @@ msgstr "Fout"
 #, fuzzy
 #~ msgid "Manage Arguments…"
 #~ msgstr "Nieuwe inlog­gegevens"
-
-#, fuzzy
-#~ msgid "Hide Parabolic"
-#~ msgstr "Over Parabolic"
-
-#, fuzzy
-#~ msgid "Show All"
-#~ msgstr "Venster tonen"
-
-#, fuzzy
-#~ msgid "Quit Parabolic"
-#~ msgstr "Over Parabolic"
 
 #, fuzzy
 #~ msgid "Edit…"

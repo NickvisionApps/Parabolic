@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:35-0500\n"
+"POT-Creation-Date: 2026-12-27 13:16-0500\n"
 "PO-Revision-Date: 2026-04-15 07:09+0000\n"
 "Last-Translator: Pavel Miniutka <pavel.miniutka@gmail.com>\n"
 "Language-Team: Belarusian <https://hosted.weblate.org/projects/nickvision-"
@@ -73,12 +73,135 @@ msgstr "Любы"
 msgid "{} FPS"
 msgstr "{0} FPS"
 
+#: crates/parabolic-macos/src/controls/menu.rs:10
+#: crates/parabolic-macos/src/views/main_window.rs:31
 #: crates/parabolic-windows/src/views/main_view.rs:179
 #: crates/parabolic-windows/src/views/main_view.rs:203
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Пра Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Пра Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:23
+#, fuzzy
+msgid "Settings…"
+msgstr "Налады"
+
+#: crates/parabolic-macos/src/controls/menu.rs:31
+msgid "Services"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:38
+#, fuzzy
+msgctxt "AppName"
+msgid "Hide Parabolic"
+msgstr "Пра Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:46
+msgid "Hide Others"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:56
+#, fuzzy
+msgid "Show All"
+msgstr "Паказаць журнал"
+
+#: crates/parabolic-macos/src/controls/menu.rs:64
+#, fuzzy
+msgctxt "AppName"
+msgid "Quit Parabolic"
+msgstr "Пра Parabolic"
+
+#: crates/parabolic-macos/src/controls/menu.rs:71
+msgid "File"
+msgstr "Файл"
+
+#: crates/parabolic-macos/src/controls/menu.rs:76
+msgid "Edit"
+msgstr "Рэдагаваць"
+
+#: crates/parabolic-macos/src/controls/menu.rs:81
+msgid "Undo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:88
+msgid "Redo"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:96
+msgid "Cut"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:103
+msgid "Copy"
+msgstr "Капіраваць"
+
+#: crates/parabolic-macos/src/controls/menu.rs:110
+msgid "Paste"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:117
+msgid "Paste and Match Style"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:125
+msgid "Delete"
+msgstr "Выдаліць"
+
+#: crates/parabolic-macos/src/controls/menu.rs:137
+msgid "Select All"
+msgstr "Выбраць усе"
+
+#: crates/parabolic-macos/src/controls/menu.rs:144
+msgid "View"
+msgstr "Прагляд"
+
+#: crates/parabolic-macos/src/controls/menu.rs:149
+#, fuzzy
+msgid "Show Toolbar"
+msgstr "Паказаць журнал"
+
+#: crates/parabolic-macos/src/controls/menu.rs:156
+msgid "Customize Toolbar…"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:164
+msgid "Show Sidebar"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:172
+#, fuzzy
+msgid "Enter Full Screen"
+msgstr "Увядзіце URL-адрас"
+
+#: crates/parabolic-macos/src/controls/menu.rs:180
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:185
+msgid "Minimize"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:192
+msgid "Zoom"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:200
+msgid "Bring All to Front"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/menu.rs:208
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "Даведка"
 
 #: crates/parabolic-windows/src/views/main_view.rs:205
 msgid "Preview"
@@ -103,17 +226,6 @@ msgstr "Паведаміць пра памылку"
 #, fuzzy
 msgid "Discussions"
 msgstr "Абмеркаванні"
-
-#: crates/parabolic-windows/src/views/main_view.rs:228
-#: crates/parabolic-windows/src/views/main_view.rs:275
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "Пра Parabolic"
-
-#: crates/parabolic-windows/src/views/main_view.rs:237
-msgid "Help"
-msgstr "Даведка"
 
 #: crates/parabolic-windows/src/views/main_view.rs:253
 msgid "Home"
@@ -336,26 +448,8 @@ msgstr "Памылка"
 #~ msgid "Edit Credential"
 #~ msgstr "Рэдагаваць уліковыя даныя"
 
-#~ msgid "Edit"
-#~ msgstr "Рэдагаваць"
-
-#~ msgid "Delete"
-#~ msgstr "Выдаліць"
-
 #~ msgid "Quit"
 #~ msgstr "Выйсці"
-
-#~ msgid "Copy"
-#~ msgstr "Капіраваць"
-
-#~ msgid "Select All"
-#~ msgstr "Выбраць усе"
-
-#~ msgid "File"
-#~ msgstr "Файл"
-
-#~ msgid "View"
-#~ msgstr "Прагляд"
 
 #~ msgid "Cookies File"
 #~ msgstr "Файл cookie"
@@ -807,10 +901,6 @@ msgstr "Памылка"
 #~ msgstr "Увядзіце URL-адрас"
 
 #, fuzzy
-#~ msgid "Enter Full Screen"
-#~ msgstr "Увядзіце URL-адрас"
-
-#, fuzzy
 #~ msgctxt "Settings"
 #~ msgid "History"
 #~ msgstr "Гісторыя"
@@ -853,18 +943,6 @@ msgstr "Памылка"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "Каб змены ўступілі ў сілу, патрабуецца перазапуск праграмы"
-
-#, fuzzy
-#~ msgid "Hide Parabolic"
-#~ msgstr "Пра Parabolic"
-
-#, fuzzy
-#~ msgid "Show All"
-#~ msgstr "Паказаць журнал"
-
-#, fuzzy
-#~ msgid "Quit Parabolic"
-#~ msgstr "Пра Parabolic"
 
 #, fuzzy
 #~ msgid "Edit…"
