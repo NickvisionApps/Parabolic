@@ -40,13 +40,12 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential gettext libfontconfig-dev libwayland-dev libx11-xcb-dev libxcb-randr0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev pkg-config
+          sudo apt-get install -y --no-install-recommends build-essential gettext
       - name: "Setup environment"
         if: runner.os == 'macOS'
         run: |
           brew install gettext
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-          xcrun --sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
       - uses: msys2/setup-msys2@v2
         if: runner.os == 'Windows'
         id: msys2
@@ -62,4 +61,4 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - name: "Check"
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: cargo clippy --all-targets --locked -- -D warnings

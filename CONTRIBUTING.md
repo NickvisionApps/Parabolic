@@ -13,6 +13,7 @@ All types of contributions are encouraged and valued. See the [Table of Contents
 ## Table of Contents
 
 - [I Have a Question](#i-have-a-question)
+- [AI Usage](#ai-usage)
 - [I Want To Contribute](#i-want-to-contribute)
   - [Reporting Bugs](#reporting-bugs)
   - [Suggesting Enhancements/New Features](#suggesting-enhancements)
@@ -43,10 +44,16 @@ If you then still feel the need to ask a question and need clarification, we rec
 
 We will then take care of the question as soon as possible and convert it to a proper issue, if needed.
 
+## AI Usage
+
+The Nickvision community can and does develop this project with the help of [Claude](https://claude.com/product/claude-code) AI. Development is directed and tested by humans, and the human author of the code, pull request or issue takes full responsibility for the published and committed code and for releases.
+
+The [AGENTS.md](AGENTS.md) file and this guide define the code architecture and code style. They must be strictly followed, whether or not you use AI. Contributions are checked against them, and pull requests that do not follow them will be rejected. Straight "vibe coded slop" is not allowed.
+
 ## I Want To Contribute
 
 ### Legal Notice
-When contributing to this project, you must agree that you have authored 100% of the content and/or that you have the necessary rights to the content and that the content you contribute may be provided under the project [license](LICENSE).
+When contributing to this project, you must agree that you have the necessary rights to the content you contribute, that you take full responsibility for it, including any part created with the help of AI tools (see [AI Usage](#ai-usage)), and that it may be provided under the project [license](LICENSE).
 
 ### Reporting Bugs
 
@@ -138,18 +145,18 @@ Every build regenerates `parabolic.pot` and merges any new messages into every `
 
 To see your translation in action, [build and run the app](#building-and-running). Every build compiles the languages listed in `LINGUAS` into a `locale` folder next to the app's executable (`target/debug/locale/<lang_code>/LC_MESSAGES/parabolic.mo`, or `target/debug/Parabolic.app/Contents/Resources/locale` on macOS).
 
-Parabolic shows the language chosen in its settings. When the setting is left to follow the system, Parabolic uses the first of the `LC_ALL`, `LC_MESSAGES` and `LANG` environment variables that is set, falling back to the system's language. This means you can test a translation without changing your system's language:
+Parabolic shows the language chosen in its settings. When the setting is left to follow the system, Parabolic uses the first of the `LC_ALL`, `LC_MESSAGES` and `LANG` environment variables that is set, falling back to the system's language. You can pick the language in the app's settings, or test a translation from the terminal without changing your system's language:
 
 - Linux and macOS:
 
   ```bash
-  LANG=de_DE.UTF-8 cargo run -p parabolic-gpui
+  LANG=de_DE.UTF-8 cargo run
   ```
 
 - Windows (PowerShell):
 
   ```powershell
-  $env:LANG = "de"; cargo run -p parabolic-gpui
+  $env:LANG = "de"; cargo run
   ```
 
 Once all changes to your translation file are made, commit these changes and create a pull request to the project.
@@ -158,7 +165,13 @@ Once all changes to your translation file are made, commit these changes and cre
 
 #### Project Structure
 
-Parabolic is written in [Rust](https://www.rust-lang.org) and its user interface is built with [GPUI](https://www.gpui.rs). With these technologies, Parabolic is built for Windows, macOS and Linux from a single shared codebase.
+Parabolic is written in [Rust](https://www.rust-lang.org). All of its logic lives in one shared library, and each platform has its own native user interface on top of it:
+
+| Platform | Crate | User interface |
+|---|---|---|
+| Windows | `parabolic-windows` | [WinUI 3](https://learn.microsoft.com/windows/apps/winui/winui3/), through [windows-reactor](https://crates.io/crates/windows-reactor) |
+| macOS | `parabolic-macos` | [AppKit](https://developer.apple.com/documentation/appkit), through [objc2](https://github.com/madsmtm/objc2) |
+| Linux | `parabolic-linux` | Native Linux user interface |
 
 The repository is a [Cargo workspace](https://doc.rust-lang.org/cargo/reference/workspaces.html) split up into the following folders:
 
@@ -167,14 +180,18 @@ The repository is a [Cargo workspace](https://doc.rust-lang.org/cargo/reference/
 A library containing all of the platform-independent logic of the app:
 
 - `migrations` => SQL migrations for Parabolic's SQLite database, registered in `src/database.rs` and applied with [rusqlite](https://github.com/rusqlite/rusqlite).
-- `src/download.rs`, `discovery.rs`, `ytdlp.rs`, `aria2.rs`, `ffmpeg.rs`, `deno.rs`, etc... => Discovering media and running downloads with yt-dlp and its dependencies.
-- `src/config.rs`, `history.rs`, `keyring.rs`, `database.rs` => Persisting the app's configuration, download history and credentials.
+- `src/download.rs`, `discovery.rs`, `ytdlp.rs`, `aria2.rs`, `ffmpeg.rs`, `deno.rs`, etc... => Discovering media and downloading it with yt-dlp, and locating and updating its dependencies.
+- `src/config.rs`, `history.rs`, `keyring.rs`, `recovery.rs`, `database.rs` => Persisting the app's configuration, download history, credentials and recoverable downloads.
 - `src/translation.rs` => Loading translations and formatting translated messages.
-- `src/app.rs` => Information about the app (id, name, version, repository, etc...) and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
+- `src/app.rs` => Information about the app (id, name, version, repository, etc...), app updates and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
 
-##### crates/parabolic-gpui
+##### crates/parabolic-app
 
-The desktop app. It contains the user interface and uses `parabolic-core` for all of its data and logic. Its `build.rs` extracts the translatable messages, compiles the translations and copies the yt-dlp plugins next to the executable.
+The `parabolic` executable. It starts the user interface of the platform it is built for. Its `build.rs` extracts the translatable messages, compiles the translations and copies the yt-dlp plugins and icon next to the executable. On Windows it also places the Windows App Runtime there.
+
+##### crates/parabolic-windows, parabolic-macos and parabolic-linux
+
+The user interface of each platform. They use `parabolic-core` for all of their data and logic, so logic that is not specific to a platform belongs in `parabolic-core`.
 
 ##### resources
 
@@ -185,8 +202,7 @@ Files used to build and package the app:
 - `linux` => The desktop entry, AppStream metadata, Flatpak manifest and its generated sources.
 - `macos` => The `Info.plist` template and `bundle.sh`, which wraps the executable into `Parabolic.app`.
 - `windows` => The Inno Setup script for the Windows installer.
-- `screenshots` => Screenshots of the app.
-- The app's icons and banner.
+- The app's icons, banners and default thumbnail.
 
 ##### extension
 
@@ -204,26 +220,27 @@ Each platform also requires the following:
 ##### Windows
 
 - [Visual Studio](https://visualstudio.microsoft.com/downloads/) or the Visual Studio Build Tools with the **Desktop development with C++** workload
+- An internet connection for the first build, which downloads the [Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/) that is shipped with the app
 - gettext, which can be installed with [MSYS2](https://www.msys2.org) (`pacman -S mingw-w64-x86_64-gettext-tools`, or `mingw-w64-clang-aarch64-gettext-tools` on ARM64). Add the matching MSYS2 `bin` folder to your `PATH`.
 
 ##### macOS
 
-- [Xcode](https://developer.apple.com/xcode/) (the full app, not only the Command Line Tools, as GPUI compiles Metal shaders)
+- [Xcode](https://developer.apple.com/xcode/) or the Command Line Tools (`xcode-select --install`)
 - gettext, which can be installed with [Homebrew](https://brew.sh) (`brew install gettext`)
 
 ##### Linux
 
-- A C compiler, `pkg-config`, gettext and the libraries GPUI depends on:
+- A C compiler and gettext:
   - Debian/Ubuntu:
 
     ```bash
-    sudo apt install build-essential pkg-config gettext libfontconfig-dev libwayland-dev libx11-xcb-dev libxcb-randr0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev
+    sudo apt install build-essential gettext
     ```
 
   - Fedora:
 
     ```bash
-    sudo dnf install gcc pkgconf gettext fontconfig-devel wayland-devel libxcb-devel libxkbcommon-devel libxkbcommon-x11-devel
+    sudo dnf install gcc gettext
     ```
 
 #### Building and Running
@@ -231,7 +248,7 @@ Each platform also requires the following:
 Once all prerequisites are installed, run the app from the root of the repository with:
 
 ```bash
-cargo run -p parabolic-gpui
+cargo run
 ```
 
 On macOS, this wraps the executable into `target/debug/Parabolic.app` (using `resources/macos/bundle.sh`) and launches the app bundle.
@@ -239,25 +256,27 @@ On macOS, this wraps the executable into `target/debug/Parabolic.app` (using `re
 To build an optimized release instead, run:
 
 ```bash
-cargo build --release -p parabolic-gpui
+cargo build --release
 ```
 
-The `parabolic` executable, along with its `locale` and `plugins` folders, is placed in `target/debug` or `target/release`.
+The `parabolic` executable, along with its `locale` and `plugins` folders and `icon.ico`, is placed in `target/debug` or `target/release`. On Windows, the Windows App Runtime files are placed there too and must stay next to the executable.
 
 Parabolic downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [aria2](https://aria2.github.io) and [Deno](https://deno.com). The app looks for FFmpeg and aria2 next to its executable and then on your `PATH`. For yt-dlp and Deno, it searches the user data directory first, then next to its executable and on your `PATH`.
 
 #### Before Opening a Pull Request
 
-Please make sure your changes pass the same checks that run on every pull request:
+Please make sure your changes are formatted and free of warnings:
 
 ```bash
 cargo fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
+cargo clippy --all-targets -- -D warnings
 ```
+
+Clippy only checks the code built for your platform. If you changed another platform's user interface, please check it on that platform. Don't add `--workspace`, as the user interfaces of other platforms won't build on yours.
 
 #### Packaging
 
-You don't need to package the app to contribute, but these are the files used to create the app's releases:
+You don't need to package the app to contribute, but these are the files used to create the app's releases.
 
 - **Flatpak**: `resources/linux/org.nickvision.tubeconverter.json` can be built with [flatpak-builder](https://docs.flatpak.org/en/latest/flatpak-builder.html):
 
@@ -281,16 +300,18 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Don't add comments, including doc comments. Prefer clear names instead.
 - Don't insert blank lines between statements or control-flow blocks inside functions.
 - Don't extract a function or local variable that is only used once. Inline it at its only use instead.
-- Declare every module as `pub mod` in `lib.rs`, without `pub use` re-exports.
+- Declare every module as `pub mod`, without `pub use` re-exports or `mod.rs` files.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).
-- Give each module its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
+- Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
 - Wrap direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant, separately from errors returned by `database::connect()`.
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
 - Order types, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
 - Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
-- Declare dependency versions once, as `major.minor`, in the root `Cargo.toml`'s `[workspace.dependencies]`, keeping the entries alphabetized.
+- Make every string shown to the user translatable with the functions in `translation.rs`.
+- Don't block the user interface thread with slow work, such as network requests or running processes.
+- Declare shared dependency versions once, as `major.minor`, in the root `Cargo.toml`'s `[workspace.dependencies]`, keeping the entries alphabetized. Crates only used by one user interface are declared in that crate's `Cargo.toml`.
 - Number new database migrations sequentially and register each with `include_str!` at the end of the migration array in `database.rs`. Never edit an applied migration; add a new file for each schema change.
 
 ## Join The Project Team

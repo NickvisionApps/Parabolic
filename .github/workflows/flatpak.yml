@@ -16,8 +16,8 @@ permissions:
   id-token: write
   contents: read
 jobs:
-  gpui-flatpak:
-    name: "GPUI on Flatpak"
+  flatpak:
+    name: "Build on Flatpak"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08

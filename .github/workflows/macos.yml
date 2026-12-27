@@ -18,8 +18,8 @@ permissions:
 env:
   ASSET_NAME: NickvisionParabolic
 jobs:
-  gpui-macos:
-    name: "GPUI on macOS"
+  macos:
+    name: "Build on macOS"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     strategy:
       fail-fast: false
@@ -42,13 +42,12 @@ jobs:
         run: |
           brew install aria2 dylibbundler gettext
           echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
-          xcrun --sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
       - name: "Build"
-        run: cargo build --release --locked -p parabolic-gpui
+        run: cargo build --release --locked -p parabolic-app
       - name: "Bundle"
         env:
           PARABOLIC_BUNDLE_ONLY: 1

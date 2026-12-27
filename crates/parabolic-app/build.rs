@@ -92,6 +92,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
     fs::copy(&ico, output.join("icon.ico"))?;
+    #[cfg(target_os = "windows")]
+    windows_reactor_setup::as_self_contained();
     Ok(())
 }
 

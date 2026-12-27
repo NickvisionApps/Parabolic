@@ -155,7 +155,7 @@
                 }
             },
             "build-commands": [
-                "cargo --offline build --release --locked -p parabolic-gpui",
+                "cargo --offline build --release --locked -p parabolic-app",
                 "install -Dm755 target/release/parabolic -t /app/bin",
                 "mkdir -p /app/share/locale /app/share/org.nickvision.tubeconverter",
                 "cp -r target/release/locale/. /app/share/locale",

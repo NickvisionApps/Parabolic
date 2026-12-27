@@ -18,8 +18,8 @@ permissions:
 env:
   INSTALLER_NAME: NickvisionParabolicSetup
 jobs:
-  gpui-windows:
-    name: "GPUI on Windows"
+  windows:
+    name: "Build on Windows"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     strategy:
       fail-fast: false
@@ -57,7 +57,7 @@ jobs:
         with:
           key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
       - name: "Build"
-        run: cargo build --release --locked -p parabolic-gpui
+        run: cargo build --release --locked -p parabolic-app
       - name: "Dependencies"
         working-directory: ${{ github.workspace }}/resources/windows
         shell: pwsh

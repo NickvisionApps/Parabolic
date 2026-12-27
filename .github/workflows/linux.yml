@@ -19,8 +19,8 @@ env:
   APP_ID: org.nickvision.tubeconverter
   ASSET_NAME: NickvisionParabolic
 jobs:
-  gpui-linux:
-    name: "GPUI on Linux"
+  linux:
+    name: "Build on Linux"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     strategy:
       fail-fast: false
@@ -44,13 +44,13 @@ jobs:
       - name: "Setup environment"
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential gettext libfontconfig-dev libwayland-dev libx11-xcb-dev libxcb-randr0-dev libxcb-xfixes0-dev libxkbcommon-dev libxkbcommon-x11-dev pkg-config
+          sudo apt-get install -y --no-install-recommends build-essential gettext
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
       - name: "Build"
-        run: cargo build --release --locked -p parabolic-gpui
+        run: cargo build --release --locked -p parabolic-app
       - name: "AppDir"
         run: |
           APP_DIR="${{ env.APP_ID }}.AppDir"
@@ -62,6 +62,7 @@ jobs:
           cp "resources/linux/${{ env.APP_ID }}.desktop" "$APP_DIR/"
           cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/usr/share/icons/hicolor/scalable/apps/"
           cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/"
+          cp target/release/icon.ico "$APP_DIR/usr/share/${{ env.APP_ID }}/"
           ln -s usr/bin/parabolic "$APP_DIR/AppRun"
           curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
           curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-${{ matrix.variant.ffmpeg }}-gpl-8.1.tar.xz" -o ffmpeg.tar.xz

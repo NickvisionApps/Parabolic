@@ -130,21 +130,6 @@ We'd love your contribution! See [**CONTRIBUTING.md**](CONTRIBUTING.md) for deta
 ## 📸 Screenshots
 
 <details>
-<summary><b>🖥️ Desktop Interface</b></summary>
-
-<br>
-
-| Home Page | Active Downloads |
-|:---:|:---:|
-| ![Home Page](resources/screenshots/Home.png) | ![Downloading](resources/screenshots/Downloading.png) |
-
-| Dark Mode | Add Download |
-|:---:|:---:|
-| ![Dark Mode](resources/screenshots/DarkMode.png) | ![Add Download Dialog](resources/screenshots/AddDownloadDialog.png) |
-
-</details>
-
-<details>
 <summary><b>🧩 Chrome Extension</b></summary>
 
 <br>
@@ -172,24 +157,28 @@ https://github.com/user-attachments/assets/866cc587-e9c9-4cc0-bb81-e628e9fc2373
 
 ## 🔨 Building
 
-Parabolic is a Rust project and can be built on Windows, macOS and Linux. Besides the stable [Rust](https://www.rust-lang.org/tools/install) toolchain, the following system dependencies are required:
+Parabolic is written in Rust, with a shared core library and a native user interface for each platform: Windows, macOS and Linux.
 
 ### 📦 Dependencies
+
+Besides the stable [Rust](https://www.rust-lang.org/tools/install) toolchain, the following system dependencies are required:
 
 - [gettext](https://www.gnu.org/software/gettext/)
   - Can be installed on Windows using `msys2`
   - Can be installed on macOS using `brew install gettext`
-- The platform requirements of [GPUI](https://www.gpui.rs/)
+- A platform toolchain
   - Windows: Visual Studio Build Tools with the "Desktop development with C++" workload
-  - macOS: Xcode
-  - Linux: see [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites)
+  - macOS: Xcode or the Command Line Tools
+  - Linux: a C compiler
+
+See [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites) for details.
 
 ### 🏗️ Build Process
 
 Once all dependencies are available on the system, simply run:
 
 ```bash
-cargo run -p parabolic-gpui
+cargo run
 ```
 
 ## 📜 Code of Conduct
@@ -197,3 +186,9 @@ cargo run -p parabolic-gpui
 This project follows the [**GNOME Code of Conduct**](https://conduct.gnome.org/).
 
 We expect all participants to treat each other with respect and contribute to a welcoming and inclusive community.
+
+## 🤖 AI Usage Disclaimer
+
+The Nickvision community can and does develop this project with the help of [Claude](https://claude.com/product/claude-code) AI. Development is directed and tested by humans, and the human author of the code, pull request or issue takes full responsibility for the published and committed code and for releases.
+
+The repository contains detailed [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) files that define the code architecture and code style. They must be strictly followed. Contributions are checked against them, and pull requests that do not follow them will be rejected. Straight "vibe coded slop" is not allowed.

@@ -26,28 +26,28 @@ jobs:
             git push origin "refs/tags/${{ inputs.tag }}"
           fi
   windows:
-    name: "GPUI on Windows"
+    name: "Windows"
     needs: tag
     uses: ./.github/workflows/windows.yml
     secrets: inherit
     with:
       tag: ${{ inputs.tag }}
   macos:
-    name: "GPUI on macOS"
+    name: "macOS"
     needs: tag
     uses: ./.github/workflows/macos.yml
     secrets: inherit
     with:
       tag: ${{ inputs.tag }}
   linux:
-    name: "GPUI on Linux"
+    name: "Linux"
     needs: tag
     uses: ./.github/workflows/linux.yml
     secrets: inherit
     with:
       tag: ${{ inputs.tag }}
   flatpak:
-    name: "GPUI on Flatpak"
+    name: "Flatpak"
     needs: tag
     uses: ./.github/workflows/flatpak.yml
     secrets: inherit
