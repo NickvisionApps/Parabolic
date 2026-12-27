@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:50-0500\n"
+"POT-Creation-Date: 2026-12-27 00:35-0500\n"
 "PO-Revision-Date: 2026-03-23 11:10+0000\n"
 "Last-Translator: Thanasis <thanasakis11mail@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,6 +73,66 @@ msgstr "Οποιαδήποτε"
 msgid "{} FPS"
 msgstr "{0} FPS"
 
+#: crates/parabolic-windows/src/views/main_view.rs:179
+#: crates/parabolic-windows/src/views/main_view.rs:203
+#, fuzzy
+msgctxt "AppName"
+msgid "Parabolic"
+msgstr "Πληροφορίες για το Parabolic"
+
+#: crates/parabolic-windows/src/views/main_view.rs:205
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+#: crates/parabolic-windows/src/views/main_view.rs:220
+#, fuzzy
+msgid "Check for Updates"
+msgstr "Έλεγχος για Ενημερώσεις"
+
+#: crates/parabolic-windows/src/views/main_view.rs:222
+#, fuzzy
+msgid "GitHub Repository"
+msgstr "Αποθετήριο GitHub"
+
+#: crates/parabolic-windows/src/views/main_view.rs:223
+#, fuzzy
+msgid "Report a Bug"
+msgstr "Αναφορά Σφάλματος"
+
+#: crates/parabolic-windows/src/views/main_view.rs:224
+#, fuzzy
+msgid "Discussions"
+msgstr "Συζητήσεις"
+
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "Πληροφορίες για το Parabolic"
+
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "Βοήθεια"
+
+#: crates/parabolic-windows/src/views/main_view.rs:253
+msgid "Home"
+msgstr "Αρχική Σελίδα"
+
+#: crates/parabolic-windows/src/views/main_view.rs:258
+#, fuzzy
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: crates/parabolic-windows/src/views/main_view.rs:277
+#: crates/parabolic-windows/src/views/main_view.rs:284
+msgid "OK"
+msgstr "ΟΚ"
+
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "Σφάλμα"
+
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Το αρχείο υπάρχει ήδη και η αντικατάσταση είναι απενεργοποιημένη."
 
@@ -95,11 +155,6 @@ msgstr "{0} FPS"
 #~ msgstr ""
 #~ "Αυτόματη μετάφραση των ενσωματωμένων μεταδεδομένων και των κεφαλαίων στη "
 #~ "γλώσσα της εφαρμογής σε υποστηριζόμενους ιστότοπους και πολυμέσα"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "Parabolic"
-#~ msgstr "Πληροφορίες για το Parabolic"
 
 #, fuzzy
 #~ msgid "Hide Password"
@@ -204,15 +259,9 @@ msgstr "{0} FPS"
 #~ msgid "An argument is required."
 #~ msgstr "Κωδικός Πρόσβασης"
 
-#~ msgid "Error"
-#~ msgstr "Σφάλμα"
-
 #, fuzzy, c++-format
 #~ msgid "System keyring error: {}"
 #~ msgstr "Ύπνος για {0}"
-
-#~ msgid "OK"
-#~ msgstr "ΟΚ"
 
 #, fuzzy
 #~ msgid "(None)"
@@ -245,18 +294,6 @@ msgstr "{0} FPS"
 #, fuzzy
 #~ msgid "No Credentials"
 #~ msgstr "Διαπιστευτήρια"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "About Parabolic"
-#~ msgstr "Πληροφορίες για το Parabolic"
-
-#, fuzzy
-#~ msgid "Discussions"
-#~ msgstr "Συζητήσεις"
-
-#~ msgid "Home"
-#~ msgstr "Αρχική Σελίδα"
 
 #~ msgid "Keyring"
 #~ msgstr "Μπρελόκ"
@@ -299,15 +336,8 @@ msgstr "{0} FPS"
 #~ msgid "File"
 #~ msgstr "Όνομα Αρχείου"
 
-#~ msgid "Help"
-#~ msgstr "Βοήθεια"
-
 #~ msgid "View"
 #~ msgstr "Προβολή"
-
-#, fuzzy
-#~ msgid "Settings"
-#~ msgstr "Ρυθμίσεις"
 
 #~ msgid "Cookies File"
 #~ msgstr "Αρχείο Cookie"
@@ -727,14 +757,6 @@ msgstr "{0} FPS"
 #~ msgstr "Εκκίνηση"
 
 #, fuzzy
-#~ msgid "GitHub Repository"
-#~ msgstr "Αποθετήριο GitHub"
-
-#, fuzzy
-#~ msgid "Report an Issue"
-#~ msgstr "Αναφορά Σφάλματος"
-
-#, fuzzy
 #~ msgid "Unable to add the credential."
 #~ msgstr "Χρήση χειροκίνητου διαπιστευτηρίου"
 
@@ -817,10 +839,6 @@ msgstr "{0} FPS"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "Για να εφαρμοστεί η αλλαγή, απαιτείται επανεκκίνηση της εφαρμογής"
-
-#, fuzzy
-#~ msgid "Check for Updates…"
-#~ msgstr "Έλεγχος για Ενημερώσεις"
 
 #, fuzzy
 #~ msgid "Hide Parabolic"
@@ -1580,9 +1598,6 @@ msgstr "{0} FPS"
 
 #~ msgid "Updating"
 #~ msgstr "Γίνεται Ενημέρωση"
-
-#~ msgid "Preview"
-#~ msgstr "Προεπισκόπηση"
 
 #, fuzzy, csharp-format
 #~ msgid "{0} downloads remaining"

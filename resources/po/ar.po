@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:50-0500\n"
+"POT-Creation-Date: 2026-12-27 00:35-0500\n"
 "PO-Revision-Date: 2026-04-15 07:09+0000\n"
 "Last-Translator: jonnysemon <jonnysemon@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,6 +73,66 @@ msgstr "أي"
 msgid "{} FPS"
 msgstr "{0} إطار في الثانية"
 
+#: crates/parabolic-windows/src/views/main_view.rs:179
+#: crates/parabolic-windows/src/views/main_view.rs:203
+#, fuzzy
+msgctxt "AppName"
+msgid "Parabolic"
+msgstr "حول بارابولِك"
+
+#: crates/parabolic-windows/src/views/main_view.rs:205
+msgid "Preview"
+msgstr "معاينة"
+
+#: crates/parabolic-windows/src/views/main_view.rs:220
+#, fuzzy
+msgid "Check for Updates"
+msgstr "البحث عن تحديثات"
+
+#: crates/parabolic-windows/src/views/main_view.rs:222
+#, fuzzy
+msgid "GitHub Repository"
+msgstr "مستودع 'GitHub'"
+
+#: crates/parabolic-windows/src/views/main_view.rs:223
+#, fuzzy
+msgid "Report a Bug"
+msgstr "الإبلاغ عن خطأ"
+
+#: crates/parabolic-windows/src/views/main_view.rs:224
+#, fuzzy
+msgid "Discussions"
+msgstr "النقاشات"
+
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "حول بارابولِك"
+
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "المساعدة"
+
+#: crates/parabolic-windows/src/views/main_view.rs:253
+msgid "Home"
+msgstr "الرئيسية"
+
+#: crates/parabolic-windows/src/views/main_view.rs:258
+#, fuzzy
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: crates/parabolic-windows/src/views/main_view.rs:277
+#: crates/parabolic-windows/src/views/main_view.rs:284
+msgid "OK"
+msgstr "حسنًا"
+
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "خطأ"
+
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "الملف موجود بالفعل وخاصية الكتابة فوقه مُعطَّلة."
 
@@ -111,11 +171,6 @@ msgstr "{0} إطار في الثانية"
 #~ msgstr ""
 #~ "ترجمة المعلومات الوصفية والفصول المتضمنة أليًا إلى لغة التطبيق الحالية على "
 #~ "المواقع والوسائط المدعومة"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "Parabolic"
-#~ msgstr "حول بارابولِك"
 
 #, fuzzy
 #~ msgid "Hide Password"
@@ -226,15 +281,9 @@ msgstr "{0} إطار في الثانية"
 #~ msgid "An argument is required."
 #~ msgstr "كلمة السر مطلوبة"
 
-#~ msgid "Error"
-#~ msgstr "خطأ"
-
 #, fuzzy, c++-format
 #~ msgid "System keyring error: {}"
 #~ msgstr "نائم لمدة {0}"
-
-#~ msgid "OK"
-#~ msgstr "حسنًا"
 
 #, fuzzy
 #~ msgid "(None)"
@@ -285,18 +334,6 @@ msgstr "{0} إطار في الثانية"
 #~ "show in the add download dialog for selection."
 #~ msgstr "أدخل، إحذف، وعدّل مُعتمدات بياناتك لمواقع الوسائط."
 
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "About Parabolic"
-#~ msgstr "حول بارابولِك"
-
-#, fuzzy
-#~ msgid "Discussions"
-#~ msgstr "النقاشات"
-
-#~ msgid "Home"
-#~ msgstr "الرئيسية"
-
 #~ msgid "Keyring"
 #~ msgstr "حلقة المفاتيح"
 
@@ -338,15 +375,8 @@ msgstr "{0} إطار في الثانية"
 #~ msgid "File"
 #~ msgstr "ملف"
 
-#~ msgid "Help"
-#~ msgstr "المساعدة"
-
 #~ msgid "View"
 #~ msgstr "عرض"
-
-#, fuzzy
-#~ msgid "Settings"
-#~ msgstr "الإعدادات"
 
 #~ msgid "Cookies File"
 #~ msgstr "ملف الكعكات"
@@ -747,14 +777,6 @@ msgstr "{0} إطار في الثانية"
 #~ msgstr "الإصدار {}"
 
 #, fuzzy
-#~ msgid "GitHub Repository"
-#~ msgstr "مستودع 'GitHub'"
-
-#, fuzzy
-#~ msgid "Report an Issue"
-#~ msgstr "الإبلاغ عن خطأ"
-
-#, fuzzy
 #~ msgid "Unable to add the credential."
 #~ msgstr "حذف بيانات الاعتماد"
 
@@ -839,10 +861,6 @@ msgstr "{0} إطار في الثانية"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "إعادة تشغيل التطبيق مطلوبة لتطبيق التغيير"
-
-#, fuzzy
-#~ msgid "Check for Updates…"
-#~ msgstr "البحث عن تحديثات"
 
 #, fuzzy
 #~ msgid "Hide Parabolic"
@@ -1641,9 +1659,6 @@ msgstr "{0} إطار في الثانية"
 #~ "لاستخدامها في تعمية قاعدة البيانات.\n"
 #~ "\n"
 #~ "إذا سبق لك تقديم كلمة سر، فيُرجى إدخالها مرة أخرى لفتح قاعدة البيانات."
-
-#~ msgid "Preview"
-#~ msgstr "معاينة"
 
 #~ msgid "Updating"
 #~ msgstr "جارٍ التحديث"

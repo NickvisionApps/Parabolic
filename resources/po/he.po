@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:50-0500\n"
+"POT-Creation-Date: 2026-12-27 00:35-0500\n"
 "PO-Revision-Date: 2026-05-03 08:09+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -73,6 +73,66 @@ msgstr "כלשהו"
 msgid "{} FPS"
 msgstr "{0} תמוניות לשנייה"
 
+#: crates/parabolic-windows/src/views/main_view.rs:179
+#: crates/parabolic-windows/src/views/main_view.rs:203
+#, fuzzy
+msgctxt "AppName"
+msgid "Parabolic"
+msgstr "אודות Parabolic"
+
+#: crates/parabolic-windows/src/views/main_view.rs:205
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+#: crates/parabolic-windows/src/views/main_view.rs:220
+#, fuzzy
+msgid "Check for Updates"
+msgstr "בדוק עדכונים"
+
+#: crates/parabolic-windows/src/views/main_view.rs:222
+#, fuzzy
+msgid "GitHub Repository"
+msgstr "מאגר GitHub"
+
+#: crates/parabolic-windows/src/views/main_view.rs:223
+#, fuzzy
+msgid "Report a Bug"
+msgstr "דיווח על באג"
+
+#: crates/parabolic-windows/src/views/main_view.rs:224
+#, fuzzy
+msgid "Discussions"
+msgstr "פורום דיונים"
+
+#: crates/parabolic-windows/src/views/main_view.rs:228
+#: crates/parabolic-windows/src/views/main_view.rs:275
+#, fuzzy
+msgctxt "AppName"
+msgid "About Parabolic"
+msgstr "אודות Parabolic"
+
+#: crates/parabolic-windows/src/views/main_view.rs:237
+msgid "Help"
+msgstr "עזרה"
+
+#: crates/parabolic-windows/src/views/main_view.rs:253
+msgid "Home"
+msgstr "בית"
+
+#: crates/parabolic-windows/src/views/main_view.rs:258
+#, fuzzy
+msgid "Settings"
+msgstr "הגדרות"
+
+#: crates/parabolic-windows/src/views/main_view.rs:277
+#: crates/parabolic-windows/src/views/main_view.rs:284
+msgid "OK"
+msgstr "אישור"
+
+#: crates/parabolic-windows/src/views/main_view.rs:282
+msgid "Error"
+msgstr "שגיאה"
+
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "הקובץ כבר קיים ואפשרות הדריסה כבויה."
 
@@ -92,11 +152,6 @@ msgstr "{0} תמוניות לשנייה"
 #~ "language on supported sites. Configure it in Settings, under Extractor."
 #~ msgstr ""
 #~ "לתרגם את נתוני העל והמקטעים אוטומטית לשפת היישומון באתרים ומדיה נתמכים"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "Parabolic"
-#~ msgstr "אודות Parabolic"
 
 #, fuzzy
 #~ msgid "Hide Password"
@@ -204,15 +259,9 @@ msgstr "{0} תמוניות לשנייה"
 #~ msgid "An argument is required."
 #~ msgstr "סיסמה"
 
-#~ msgid "Error"
-#~ msgstr "שגיאה"
-
 #, fuzzy, c++-format
 #~ msgid "System keyring error: {}"
 #~ msgstr "ממתין למשך {0}"
-
-#~ msgid "OK"
-#~ msgstr "אישור"
 
 #, fuzzy
 #~ msgid "(None)"
@@ -259,18 +308,6 @@ msgstr "{0} תמוניות לשנייה"
 #~ "show in the add download dialog for selection."
 #~ msgstr "יצירה, שמירה וניהול האישורים שלך עבור אתרי מדיה."
 
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "About Parabolic"
-#~ msgstr "אודות Parabolic"
-
-#, fuzzy
-#~ msgid "Discussions"
-#~ msgstr "פורום דיונים"
-
-#~ msgid "Home"
-#~ msgstr "בית"
-
 #~ msgid "Keyring"
 #~ msgstr "מנהל אישורים"
 
@@ -310,15 +347,8 @@ msgstr "{0} תמוניות לשנייה"
 #~ msgid "File"
 #~ msgstr "קובץ"
 
-#~ msgid "Help"
-#~ msgstr "עזרה"
-
 #~ msgid "View"
 #~ msgstr "תצוגה"
-
-#, fuzzy
-#~ msgid "Settings"
-#~ msgstr "הגדרות"
 
 #~ msgid "Cookies File"
 #~ msgstr "קובץ קובצי Cookie"
@@ -716,14 +746,6 @@ msgstr "{0} תמוניות לשנייה"
 #~ msgstr "מתחיל"
 
 #, fuzzy
-#~ msgid "GitHub Repository"
-#~ msgstr "מאגר GitHub"
-
-#, fuzzy
-#~ msgid "Report an Issue"
-#~ msgstr "דיווח על באג"
-
-#, fuzzy
 #~ msgid "Unable to add the credential."
 #~ msgstr "למחוק אישורים?"
 
@@ -807,10 +829,6 @@ msgstr "{0} תמוניות לשנייה"
 #, fuzzy
 #~ msgid "An application restart is required for a change to take effect."
 #~ msgstr "נדרשת הפעלה מחדש של היישום כדי שהשינויים ייכנסו לתוקף"
-
-#, fuzzy
-#~ msgid "Check for Updates…"
-#~ msgstr "בדוק עדכונים"
 
 #, fuzzy
 #~ msgid "Hide Parabolic"
@@ -1594,9 +1612,6 @@ msgstr "{0} תמוניות לשנייה"
 
 #~ msgid "Updating"
 #~ msgstr "מעדכן"
-
-#~ msgid "Preview"
-#~ msgstr "תצוגה מקדימה"
 
 #, fuzzy
 #~ msgid "Download Immediately"
