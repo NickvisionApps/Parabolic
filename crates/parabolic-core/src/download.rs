@@ -661,8 +661,6 @@ pub fn run(
         format!("{}%(progress)j", ytdlp::PROGRESS_PREFIX).into(),
         "--progress-delta".into(),
         ".75".into(),
-        "-t".into(),
-        "sleep".into(),
         "--no-mtime".into(),
         "--no-embed-info-json".into(),
         "--paths".into(),
@@ -680,6 +678,10 @@ pub fn run(
         "--print".into(),
         "after_move:filepath".into(),
     ];
+    if is_youtube {
+        additional.push("-t".into());
+        additional.push("sleep".into());
+    }
     if entry.requires_playlist_items()
         && let Some(position) = entry.playlist_position()
     {
@@ -992,8 +994,18 @@ pub fn run(
                 .into(),
         );
         if is_youtube {
-            additional.push("--sleep-subtitles".into());
-            additional.push("30".into());
+            if discovery_options.include_auto_generated_subtitles()
+                && entry
+                    .subtitle_languages()
+                    .iter()
+                    .any(subtitle::Language::is_auto_generated)
+            {
+                additional.push("--sleep-subtitles".into());
+                additional.push("60".into());
+            } else if entry.subtitle_languages().len() >= 3 {
+                additional.push("--sleep-subtitles".into());
+                additional.push("30".into());
+            }
         }
         additional.push("--write-subs".into());
         if discovery_options.include_auto_generated_subtitles() {
