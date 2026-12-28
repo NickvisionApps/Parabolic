@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:49-0500\n"
+"POT-Creation-Date: 2026-12-28 12:06-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/nickvision-"
@@ -18,6 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
+
+#: crates/parabolic-core/src/audio.rs:27
+#: crates/parabolic-core/src/subtitle.rs:26
+#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+msgid "Any"
+msgstr "Semua"
 
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
@@ -77,14 +83,10 @@ msgstr "Terburuk"
 msgid "None"
 msgstr "Tidak Ada"
 
-#: crates/parabolic-core/src/subtitle.rs:55
+#: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (Dibuat Otomatis)"
-
-#: crates/parabolic-core/src/video.rs:57
-msgid "Any"
-msgstr "Semua"
 
 #: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
 #: crates/parabolic-core/src/video.rs:60
@@ -206,9 +208,9 @@ msgid "Enter Full Screen"
 msgstr "Masukkan url di sini"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
-#: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:348
+#: crates/parabolic-macos/src/views/settings_dialog.rs:190
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:574
 msgid "Window"
 msgstr ""
 
@@ -244,81 +246,131 @@ msgstr "Tambah"
 msgid "Add Download"
 msgstr "Tambah Unduhan"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:110
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:120
+#: crates/parabolic-macos/src/views/settings_dialog.rs:124
 #, fuzzy
 msgid "Discovery"
 msgstr "Cari"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:130
+#: crates/parabolic-macos/src/views/settings_dialog.rs:134
 msgid "Downloads"
 msgstr "Unduhan"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#: crates/parabolic-macos/src/views/settings_dialog.rs:144
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
-#: crates/parabolic-macos/src/views/settings_dialog.rs:128
+#: crates/parabolic-macos/src/views/settings_dialog.rs:150
+#: crates/parabolic-macos/src/views/settings_dialog.rs:154
 msgid "History"
 msgstr "Riwayat"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
-#: crates/parabolic-macos/src/views/settings_dialog.rs:138
+#: crates/parabolic-macos/src/views/settings_dialog.rs:160
+#: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Memproses..."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
-#: crates/parabolic-macos/src/views/settings_dialog.rs:148
+#: crates/parabolic-macos/src/views/settings_dialog.rs:170
+#: crates/parabolic-macos/src/views/settings_dialog.rs:174
 #, fuzzy
 msgid "Translation"
 msgstr "Bahasa Terjemahan"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
-#: crates/parabolic-macos/src/views/settings_dialog.rs:158
+#: crates/parabolic-macos/src/views/settings_dialog.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:184
 #, fuzzy
 msgid "Updates"
 msgstr "Pembaruan"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:439
+#: crates/parabolic-macos/src/views/settings_dialog.rs:610
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Codec Video Utama"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:646
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Codec Audio Utama"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:684
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Frame Rate Utama"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:718
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Format Subtitel yang Diutamakan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+msgid "Include Auto-Generated Subtitles"
+msgstr "Sertakan Subtitel Otomatis"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "Sertakan Id Media dalam Judul"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+msgid "Include Super Resolution Formats"
+msgstr "Sertakan Format Resolusi Super"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+msgid "Limit Filename Characters"
+msgstr "Batasi Karakter Nama File"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#, fuzzy
+msgid "yt-dlp Arguments:"
+msgstr "Argumen Unduhan yt-dlp"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:963
 msgid "Language:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:447
-#: crates/parabolic-macos/src/views/settings_dialog.rs:557
+#: crates/parabolic-macos/src/views/settings_dialog.rs:971
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
 msgid "System"
 msgstr "Sistem"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
 #, fuzzy
 msgid "Automatically Check for Updates"
 msgstr "Periksa Pembaruan"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Terima Update Lebih Awal"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:547
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
 #, fuzzy
 msgid "Theme:"
 msgstr "Tema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:555
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
 #, fuzzy
 msgid "Light"
 msgstr "Terang"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:556
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
 #, fuzzy
 msgid "Dark"
 msgstr "Gelap"
@@ -651,29 +703,17 @@ msgstr "OK"
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Timpa File yang Sudah Ada"
 
-#~ msgid "Limit Filename Characters"
-#~ msgstr "Batasi Karakter Nama File"
-
 #~ msgid "Restrict characters in filenames to those supported only by Windows"
 #~ msgstr "Batasi karakter nama file ke karakter yang didukung oleh Windows"
 
-#~ msgid "Include Media Id in Title"
-#~ msgstr "Sertakan Id Media dalam Judul"
-
 #~ msgid "Add the media's id to its default title"
 #~ msgstr "Tambahkan id media dalam judul default"
-
-#~ msgid "Include Auto-Generated Subtitles"
-#~ msgstr "Sertakan Subtitel Otomatis"
 
 #~ msgid ""
 #~ "Show auto-generated subtitles to download in addition to available "
 #~ "subtitles"
 #~ msgstr ""
 #~ "Tampilkan subtitel otomatis untuk diunduh bersama subtitel yang tersedia"
-
-#~ msgid "Include Super Resolution Formats"
-#~ msgstr "Sertakan Format Resolusi Super"
 
 #~ msgid ""
 #~ "Show super (AI-scaled) resolution formats to download in addition to "
@@ -682,17 +722,11 @@ msgstr "OK"
 #~ "Tampilkan format resolusi super (AI-scaled) untuk diunduh bersama format "
 #~ "yang tersedia"
 
-#~ msgid "Preferred Video Codec"
-#~ msgstr "Codec Video Utama"
-
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
 #~ msgstr ""
 #~ "Utamakan codec ini saat memuat daftar format video yang tersedia untuk "
 #~ "diunduh"
-
-#~ msgid "Preferred Audio Codec"
-#~ msgstr "Codec Audio Utama"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing audio formats to show available to download"
@@ -700,14 +734,8 @@ msgstr "OK"
 #~ "Utamakan codec ini saat memuat daftar format audio yang tersedia untuk "
 #~ "diunduh"
 
-#~ msgid "Preferred Subtitle Format"
-#~ msgstr "Format Subtitel yang Diutamakan"
-
 #~ msgid "Prefer this subtitle file format when downloading"
 #~ msgstr "Utamakan format file subtitel ini saat mengunduh"
-
-#~ msgid "Preferred Frame Rate"
-#~ msgstr "Frame Rate Utama"
 
 #~ msgid ""
 #~ "Prefer this frame rate when parsing video formats to show available to "
@@ -779,9 +807,6 @@ msgstr "OK"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "Argumen Pencarian yt-dlp"
-
-#~ msgid "yt-dlp Download Arguments"
-#~ msgstr "Argumen Unduhan yt-dlp"
 
 #~ msgid "Converter"
 #~ msgstr "Konverter"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2026.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:49-0500\n"
+"POT-Creation-Date: 2026-12-28 12:06-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nickvision-"
@@ -18,6 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
+
+#: crates/parabolic-core/src/audio.rs:27
+#: crates/parabolic-core/src/subtitle.rs:26
+#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+msgid "Any"
+msgstr "Bármelyik"
 
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
@@ -77,14 +83,10 @@ msgstr "Legalacsonyabb"
 msgid "None"
 msgstr "Nincs"
 
-#: crates/parabolic-core/src/subtitle.rs:55
+#: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (automatikusan létrehozott)"
-
-#: crates/parabolic-core/src/video.rs:57
-msgid "Any"
-msgstr "Bármelyik"
 
 #: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
 #: crates/parabolic-core/src/video.rs:60
@@ -204,9 +206,9 @@ msgid "Enter Full Screen"
 msgstr "Hivatkozás beillesztése"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
-#: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:348
+#: crates/parabolic-macos/src/views/settings_dialog.rs:190
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:574
 msgid "Window"
 msgstr ""
 
@@ -242,81 +244,131 @@ msgstr "Hozzáadás"
 msgid "Add Download"
 msgstr "Hozzáadás"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:110
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:120
+#: crates/parabolic-macos/src/views/settings_dialog.rs:124
 #, fuzzy
 msgid "Discovery"
 msgstr "Elemzés"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:130
+#: crates/parabolic-macos/src/views/settings_dialog.rs:134
 msgid "Downloads"
 msgstr "Letöltések"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#: crates/parabolic-macos/src/views/settings_dialog.rs:144
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
-#: crates/parabolic-macos/src/views/settings_dialog.rs:128
+#: crates/parabolic-macos/src/views/settings_dialog.rs:150
+#: crates/parabolic-macos/src/views/settings_dialog.rs:154
 msgid "History"
 msgstr "Előzmények"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
-#: crates/parabolic-macos/src/views/settings_dialog.rs:138
+#: crates/parabolic-macos/src/views/settings_dialog.rs:160
+#: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Feldolgozás"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
-#: crates/parabolic-macos/src/views/settings_dialog.rs:148
+#: crates/parabolic-macos/src/views/settings_dialog.rs:170
+#: crates/parabolic-macos/src/views/settings_dialog.rs:174
 #, fuzzy
 msgid "Translation"
 msgstr "Nyelv"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
-#: crates/parabolic-macos/src/views/settings_dialog.rs:158
+#: crates/parabolic-macos/src/views/settings_dialog.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:184
 #, fuzzy
 msgid "Updates"
 msgstr "Frissítés"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:439
+#: crates/parabolic-macos/src/views/settings_dialog.rs:610
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Előnyben részesített videókodek"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:646
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Előnyben részesített hangkodek"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:684
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Előnyben részesített képsebesség"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:718
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Előnyben részesített feliratformátum"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+msgid "Include Auto-Generated Subtitles"
+msgstr "Automatikusan létrehozott feliratok letöltése"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "Médiaazonosító hozzáadása a címhez"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+msgid "Include Super Resolution Formats"
+msgstr "Felskálázott változatok letöltése"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+msgid "Limit Filename Characters"
+msgstr "Nem támogatott karakterek konvertálása"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#, fuzzy
+msgid "yt-dlp Arguments:"
+msgstr "yt-dlp letöltési argumentumok"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:963
 msgid "Language:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:447
-#: crates/parabolic-macos/src/views/settings_dialog.rs:557
+#: crates/parabolic-macos/src/views/settings_dialog.rs:971
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
 msgid "System"
 msgstr "Rendszer"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
 #, fuzzy
 msgid "Automatically Check for Updates"
 msgstr "Frissítések keresése"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Előzetes kiadások fogadása"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:547
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
 #, fuzzy
 msgid "Theme:"
 msgstr "Téma"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:555
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
 #, fuzzy
 msgid "Light"
 msgstr "Világos"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:556
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
 #, fuzzy
 msgid "Dark"
 msgstr "Sötét"
@@ -649,22 +701,13 @@ msgstr "Rendben"
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Azonos nevű fájlok felülírása"
 
-#~ msgid "Limit Filename Characters"
-#~ msgstr "Nem támogatott karakterek konvertálása"
-
 #~ msgid "Restrict characters in filenames to those supported only by Windows"
 #~ msgstr ""
 #~ "A címekben szereplő nem támogatott karaktereket az alkalmazás konvertálni "
 #~ "fogja a Windows számára"
 
-#~ msgid "Include Media Id in Title"
-#~ msgstr "Médiaazonosító hozzáadása a címhez"
-
 #~ msgid "Add the media's id to its default title"
 #~ msgstr "A videó egyedi azonosítója szerepelni fog a fájlnévben"
-
-#~ msgid "Include Auto-Generated Subtitles"
-#~ msgstr "Automatikusan létrehozott feliratok letöltése"
 
 #~ msgid ""
 #~ "Show auto-generated subtitles to download in addition to available "
@@ -673,9 +716,6 @@ msgstr "Rendben"
 #~ "Az automatikusan létrehozott feliratok is megjelennek a letölthető "
 #~ "feliratok között"
 
-#~ msgid "Include Super Resolution Formats"
-#~ msgstr "Felskálázott változatok letöltése"
-
 #~ msgid ""
 #~ "Show super (AI-scaled) resolution formats to download in addition to "
 #~ "regular formats"
@@ -683,28 +723,16 @@ msgstr "Rendben"
 #~ "A hagyományos formátumok mellett az MI-vel felskálázott változatok is "
 #~ "megjelennek a letöltési lehetőségek között"
 
-#~ msgid "Preferred Video Codec"
-#~ msgstr "Előnyben részesített videókodek"
-
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
 #~ msgstr "Ez a kodek előnyt élvez az elérhető videóformátumok kiválasztásakor"
-
-#~ msgid "Preferred Audio Codec"
-#~ msgstr "Előnyben részesített hangkodek"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing audio formats to show available to download"
 #~ msgstr "Ezt a kódolót fogja használni az alkalmazás a hang feldolgozásához"
 
-#~ msgid "Preferred Subtitle Format"
-#~ msgstr "Előnyben részesített feliratformátum"
-
 #~ msgid "Prefer this subtitle file format when downloading"
 #~ msgstr "Ebben a formátumban kerülnek letöltésre a feliratok"
-
-#~ msgid "Preferred Frame Rate"
-#~ msgstr "Előnyben részesített képsebesség"
 
 #~ msgid ""
 #~ "Prefer this frame rate when parsing video formats to show available to "
@@ -779,9 +807,6 @@ msgstr "Rendben"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "yt-dlp elemzési argumentumok"
-
-#~ msgid "yt-dlp Download Arguments"
-#~ msgstr "yt-dlp letöltési argumentumok"
 
 #~ msgid "Converter"
 #~ msgstr "Feldolgozás"

@@ -41,13 +41,13 @@ pub struct Resolution {
 
 impl fmt::Display for Codec {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Codec::Any => "Any",
-            Codec::H265 => "H.265",
-            Codec::Vp9 => "VP9",
-            Codec::Av01 => "AV1",
-            Codec::H264 => "H.264",
-        })
+        match self {
+            Codec::Any => f.write_str(&translation::_g("Any")),
+            Codec::H265 => f.write_str("H.265"),
+            Codec::Vp9 => f.write_str("VP9"),
+            Codec::Av01 => f.write_str("AV1"),
+            Codec::H264 => f.write_str("H.264"),
+        }
     }
 }
 

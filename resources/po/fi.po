@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:49-0500\n"
+"POT-Creation-Date: 2026-12-28 12:06-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -18,6 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
+
+#: crates/parabolic-core/src/audio.rs:27
+#: crates/parabolic-core/src/subtitle.rs:26
+#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+msgid "Any"
+msgstr "Mikä vain"
 
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
@@ -77,14 +83,10 @@ msgstr "Huonoin"
 msgid "None"
 msgstr "Ei mitään"
 
-#: crates/parabolic-core/src/subtitle.rs:55
+#: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (luotu automaattisesti)"
-
-#: crates/parabolic-core/src/video.rs:57
-msgid "Any"
-msgstr "Mikä vain"
 
 #: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
 #: crates/parabolic-core/src/video.rs:60
@@ -206,9 +208,9 @@ msgid "Enter Full Screen"
 msgstr "Syötä URL-osoite tähän"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
-#: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:348
+#: crates/parabolic-macos/src/views/settings_dialog.rs:190
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:574
 msgid "Window"
 msgstr ""
 
@@ -244,79 +246,129 @@ msgstr "Lisää"
 msgid "Add Download"
 msgstr "Lisää lataus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:110
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:120
+#: crates/parabolic-macos/src/views/settings_dialog.rs:124
 #, fuzzy
 msgid "Discovery"
 msgstr "Löydä"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:130
+#: crates/parabolic-macos/src/views/settings_dialog.rs:134
 msgid "Downloads"
 msgstr "Lataukset"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#: crates/parabolic-macos/src/views/settings_dialog.rs:144
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
-#: crates/parabolic-macos/src/views/settings_dialog.rs:128
+#: crates/parabolic-macos/src/views/settings_dialog.rs:150
+#: crates/parabolic-macos/src/views/settings_dialog.rs:154
 msgid "History"
 msgstr "Historia"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
-#: crates/parabolic-macos/src/views/settings_dialog.rs:138
+#: crates/parabolic-macos/src/views/settings_dialog.rs:160
+#: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Käsitellään"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
-#: crates/parabolic-macos/src/views/settings_dialog.rs:148
+#: crates/parabolic-macos/src/views/settings_dialog.rs:170
+#: crates/parabolic-macos/src/views/settings_dialog.rs:174
 #, fuzzy
 msgid "Translation"
 msgstr "Sovelluksen kieli"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
-#: crates/parabolic-macos/src/views/settings_dialog.rs:158
+#: crates/parabolic-macos/src/views/settings_dialog.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:184
 msgid "Updates"
 msgstr "Päivitykset"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:439
+#: crates/parabolic-macos/src/views/settings_dialog.rs:610
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Haluttu pakkauksenhallinta videoille"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:646
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Haluttu äänikodekki"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:684
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Suositeltava kuvataajuus"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:718
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Haluttu tekstitystiedoston muoto"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+msgid "Include Auto-Generated Subtitles"
+msgstr "Sisällytä automaattitekstitykset"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "Sisällytä mediatunniste otsikkonimeen"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+msgid "Include Super Resolution Formats"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+msgid "Limit Filename Characters"
+msgstr "Rajoita tiedostonimen merkkejä"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#, fuzzy
+msgid "yt-dlp Arguments:"
+msgstr "yt-dlp:n latauskriteerit"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:963
 #, fuzzy
 msgid "Language:"
 msgstr "Kieli"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:447
-#: crates/parabolic-macos/src/views/settings_dialog.rs:557
+#: crates/parabolic-macos/src/views/settings_dialog.rs:971
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
 msgid "System"
 msgstr "Järjestelmä"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
 msgid "Automatically Check for Updates"
 msgstr "Tarkista päivitykset automaattisesti"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Vastaanota sovelluksen beta-päivityksiä"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:547
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
 #, fuzzy
 msgid "Theme:"
 msgstr "Teema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:555
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
 msgid "Light"
 msgstr "Kirkas"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:556
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
 msgid "Dark"
 msgstr "Tumma"
 
@@ -653,20 +705,11 @@ msgstr "OK"
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Korvaa olemassa olevat tiedostot"
 
-#~ msgid "Limit Filename Characters"
-#~ msgstr "Rajoita tiedostonimen merkkejä"
-
 #~ msgid "Restrict characters in filenames to those supported only by Windows"
 #~ msgstr "Rajoita tiedostonimien merkit vain Windowsin tukemiin merkkeihin"
 
-#~ msgid "Include Media Id in Title"
-#~ msgstr "Sisällytä mediatunniste otsikkonimeen"
-
 #~ msgid "Add the media's id to its default title"
 #~ msgstr "Lisätään median id oletusarvoon"
-
-#~ msgid "Include Auto-Generated Subtitles"
-#~ msgstr "Sisällytä automaattitekstitykset"
 
 #~ msgid ""
 #~ "Show auto-generated subtitles to download in addition to available "
@@ -683,17 +726,11 @@ msgstr "OK"
 #~ "Näytä automaattiset tekstitykset ladattavaksi saatavilla olevien "
 #~ "tekstitysten lisäksi"
 
-#~ msgid "Preferred Video Codec"
-#~ msgstr "Haluttu pakkauksenhallinta videoille"
-
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
 #~ msgstr ""
 #~ "Suosittele tätä koodekkia, kun selaat videoformaatteja jotka näkyvät "
 #~ "ladattavissa"
-
-#~ msgid "Preferred Audio Codec"
-#~ msgstr "Haluttu äänikodekki"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing audio formats to show available to download"
@@ -701,14 +738,8 @@ msgstr "OK"
 #~ "Suosittele tätä koodekkia, kun selaat äänimuotoja jotka näkyvät "
 #~ "ladattavissa"
 
-#~ msgid "Preferred Subtitle Format"
-#~ msgstr "Haluttu tekstitystiedoston muoto"
-
 #~ msgid "Prefer this subtitle file format when downloading"
 #~ msgstr "Suosi tätä tekstitysmuotoa kun ladataan"
-
-#~ msgid "Preferred Frame Rate"
-#~ msgstr "Suositeltava kuvataajuus"
 
 #~ msgid ""
 #~ "Prefer this frame rate when parsing video formats to show available to "
@@ -780,10 +811,6 @@ msgstr "OK"
 #, fuzzy
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "yt-dlp:n hakuehdot"
-
-#, fuzzy
-#~ msgid "yt-dlp Download Arguments"
-#~ msgstr "yt-dlp:n latauskriteerit"
 
 #~ msgid "Converter"
 #~ msgstr "Muuntaja"

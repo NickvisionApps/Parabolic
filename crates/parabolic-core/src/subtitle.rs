@@ -20,6 +20,18 @@ pub struct Language {
     language: String,
 }
 
+impl fmt::Display for Type {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Type::Any => f.write_str(&translation::_g("Any")),
+            Type::Vtt => f.write_str("VTT"),
+            Type::Srt => f.write_str("SRT"),
+            Type::Ass => f.write_str("ASS"),
+            Type::Lrc => f.write_str("LRC"),
+        }
+    }
+}
+
 impl Language {
     pub fn new(language: impl Into<String>, is_auto_generated: bool) -> Self {
         Self {

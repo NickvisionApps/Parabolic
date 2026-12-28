@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 11:49-0500\n"
+"POT-Creation-Date: 2026-12-28 12:06-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -18,6 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
+
+#: crates/parabolic-core/src/audio.rs:27
+#: crates/parabolic-core/src/subtitle.rs:26
+#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+msgid "Any"
+msgstr "Qualquer"
 
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
@@ -77,14 +83,10 @@ msgstr "Pior"
 msgid "None"
 msgstr "Nenhum"
 
-#: crates/parabolic-core/src/subtitle.rs:55
+#: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (Gerado automaticamente)"
-
-#: crates/parabolic-core/src/video.rs:57
-msgid "Any"
-msgstr "Qualquer"
 
 #: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
 #: crates/parabolic-core/src/video.rs:60
@@ -206,9 +208,9 @@ msgid "Enter Full Screen"
 msgstr "Insira o link aqui"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
-#: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:348
+#: crates/parabolic-macos/src/views/settings_dialog.rs:190
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:574
 msgid "Window"
 msgstr ""
 
@@ -244,78 +246,128 @@ msgstr "Adicionar"
 msgid "Add Download"
 msgstr "Adicionar download"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
+#: crates/parabolic-macos/src/views/settings_dialog.rs:110
+#: crates/parabolic-macos/src/views/settings_dialog.rs:114
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
+#: crates/parabolic-macos/src/views/settings_dialog.rs:120
+#: crates/parabolic-macos/src/views/settings_dialog.rs:124
 #, fuzzy
 msgid "Discovery"
 msgstr "Verificar"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
+#: crates/parabolic-macos/src/views/settings_dialog.rs:130
+#: crates/parabolic-macos/src/views/settings_dialog.rs:134
 msgid "Downloads"
 msgstr "Downloads"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#: crates/parabolic-macos/src/views/settings_dialog.rs:144
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
-#: crates/parabolic-macos/src/views/settings_dialog.rs:128
+#: crates/parabolic-macos/src/views/settings_dialog.rs:150
+#: crates/parabolic-macos/src/views/settings_dialog.rs:154
 msgid "History"
 msgstr "Histórico"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
-#: crates/parabolic-macos/src/views/settings_dialog.rs:138
+#: crates/parabolic-macos/src/views/settings_dialog.rs:160
+#: crates/parabolic-macos/src/views/settings_dialog.rs:164
 msgid "Postprocessing"
 msgstr "Pós-processamento"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
-#: crates/parabolic-macos/src/views/settings_dialog.rs:148
+#: crates/parabolic-macos/src/views/settings_dialog.rs:170
+#: crates/parabolic-macos/src/views/settings_dialog.rs:174
 #, fuzzy
 msgid "Translation"
 msgstr "Idioma da tradução"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
-#: crates/parabolic-macos/src/views/settings_dialog.rs:158
+#: crates/parabolic-macos/src/views/settings_dialog.rs:180
+#: crates/parabolic-macos/src/views/settings_dialog.rs:184
 msgid "Updates"
 msgstr "Atualizações"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:439
+#: crates/parabolic-macos/src/views/settings_dialog.rs:610
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Codec de vídeo preferido"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:646
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Codec de áudio preferido"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:684
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Taxa de quadros preferida"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:718
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Formato de legenda preferido"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+msgid "Include Auto-Generated Subtitles"
+msgstr "Incluir legendas geradas automaticamente"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "Incluir o ID da mídia no título"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+msgid "Include Super Resolution Formats"
+msgstr "Incluir formatos de super resolução"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+msgid "Limit Filename Characters"
+msgstr "Limite de caracteres no nome do arquivo"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#, fuzzy
+msgid "yt-dlp Arguments:"
+msgstr "Argumentos de download para o yt-dlp"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:963
 #, fuzzy
 msgid "Language:"
 msgstr "Idioma"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:447
-#: crates/parabolic-macos/src/views/settings_dialog.rs:557
+#: crates/parabolic-macos/src/views/settings_dialog.rs:971
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
 msgid "System"
 msgstr "Sistema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
 msgid "Automatically Check for Updates"
 msgstr "Verificar automaticamente se há atualizações"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Receber atualizações beta do aplicativo"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:547
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
 #, fuzzy
 msgid "Theme:"
 msgstr "Tema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:555
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
 msgid "Light"
 msgstr "Claro"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:556
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
 msgid "Dark"
 msgstr "Escuro"
 
@@ -651,22 +703,13 @@ msgstr "OK"
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Sobrescrever arquivos existentes"
 
-#~ msgid "Limit Filename Characters"
-#~ msgstr "Limite de caracteres no nome do arquivo"
-
 #~ msgid "Restrict characters in filenames to those supported only by Windows"
 #~ msgstr ""
 #~ "Restringir os caracteres nos nomes de arquivo apenas aos suportados pelo "
 #~ "Windows"
 
-#~ msgid "Include Media Id in Title"
-#~ msgstr "Incluir o ID da mídia no título"
-
 #~ msgid "Add the media's id to its default title"
 #~ msgstr "Adicionar o ID da mídia ao seu título padrão"
-
-#~ msgid "Include Auto-Generated Subtitles"
-#~ msgstr "Incluir legendas geradas automaticamente"
 
 #~ msgid ""
 #~ "Show auto-generated subtitles to download in addition to available "
@@ -675,9 +718,6 @@ msgstr "OK"
 #~ "Mostrar legendas geradas automaticamente para baixar além das legendas "
 #~ "disponíveis"
 
-#~ msgid "Include Super Resolution Formats"
-#~ msgstr "Incluir formatos de super resolução"
-
 #~ msgid ""
 #~ "Show super (AI-scaled) resolution formats to download in addition to "
 #~ "regular formats"
@@ -685,17 +725,11 @@ msgstr "OK"
 #~ "Mostrar formatos de super resolução (escalados com IA) para baixar além "
 #~ "dos formatos regulares"
 
-#~ msgid "Preferred Video Codec"
-#~ msgstr "Codec de vídeo preferido"
-
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
 #~ msgstr ""
 #~ "Preferir este codec ao analisar formatos de vídeo para mostrar os "
 #~ "disponíveis para download"
-
-#~ msgid "Preferred Audio Codec"
-#~ msgstr "Codec de áudio preferido"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing audio formats to show available to download"
@@ -703,14 +737,8 @@ msgstr "OK"
 #~ "Preferir este codec ao analisar formatos de áudio para mostrar os "
 #~ "disponíveis para download"
 
-#~ msgid "Preferred Subtitle Format"
-#~ msgstr "Formato de legenda preferido"
-
 #~ msgid "Prefer this subtitle file format when downloading"
 #~ msgstr "Preferir este formato de arquivo de legenda ao baixar"
-
-#~ msgid "Preferred Frame Rate"
-#~ msgstr "Taxa de quadros preferida"
 
 #~ msgid ""
 #~ "Prefer this frame rate when parsing video formats to show available to "
@@ -783,9 +811,6 @@ msgstr "OK"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "Argumentos de verificação do link para o yt-dlp"
-
-#~ msgid "yt-dlp Download Arguments"
-#~ msgstr "Argumentos de download para o yt-dlp"
 
 #~ msgid "Converter"
 #~ msgstr "Conversor"

@@ -23,14 +23,14 @@ pub struct Language {
 
 impl fmt::Display for Codec {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Codec::Any => "Any",
-            Codec::Flac => "FLAC",
-            Codec::Wav => "WAV",
-            Codec::Opus => "OPUS",
-            Codec::Aac => "AAC",
-            Codec::Mp3 => "MP3",
-        })
+        match self {
+            Codec::Any => f.write_str(&translation::_g("Any")),
+            Codec::Flac => f.write_str("FLAC"),
+            Codec::Wav => f.write_str("WAV"),
+            Codec::Opus => f.write_str("OPUS"),
+            Codec::Aac => f.write_str("AAC"),
+            Codec::Mp3 => f.write_str("MP3"),
+        }
     }
 }
 
