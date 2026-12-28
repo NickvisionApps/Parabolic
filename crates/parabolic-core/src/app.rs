@@ -7,22 +7,22 @@ use std::{
 };
 
 pub const CHANGELOG: &str =
-    "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
-- Added an option to use DeArrow to discover community titles for YouTube videos
-- Added an option to flatten playlists for faster playlist discovery
-- Added support for URLs entered without https://
-- Improved the storage of credentials directly to the system's keyring
-- Improved detection of Firefox cookies on Linux when using Cookies from Browser option
-- Improved translation of YouTube metadata and chapters to use the closest language YouTube supports, such as English for American English
-- Improved download delays to apply only to YouTube, with longer delays for auto-generated subtitles to reduce too many requests errors
-- Improved discovery progress reporting to show what yt-dlp is doing, including warnings and the number of playlist items processed
-- Fixed an issue where channel tabs and nested playlists were listed as single items instead of their videos
-- Fixed an issue where playlist downloads used expiring media links instead of each video's page, which could fail with a requested format is not available error
-- Fixed an issue where cropping audio thumbnails failed
-- Fixed an issue where downloads with very long titles failed because the file name was too long
-- Fixed an issue where custom discovery arguments that print extra output, such as --list-formats, caused discovery to fail
-- Fixed an issue where TikTok photo post URLs were reported as unsupported instead of offering their audio
-- Fixed an issue where start and end times were ignored for audio downloads and single-file video downloads. SponsorBlock is now skipped when start and end times are set";
+    "- Rewrote Parabolic in Rust, with a native interface for each platform
+- Added DeArrow support for community-made YouTube titles
+- Added an option to flatten playlists for faster discovery
+- Added support for URLs without https://
+- Improved credential storage by saving directly to the system keyring
+- Improved Firefox cookie detection on Linux
+- Improved YouTube title and chapter translations by using the closest supported language, such as English for American English
+- Improved download delays: now only for YouTube, and longer for auto-generated subtitles to avoid too many requests errors
+- Improved discovery progress to show yt-dlp activity, warnings and playlist item counts
+- Fixed channel tabs and nested playlists appearing as single items
+- Fixed playlist downloads failing with requested format is not available
+- Fixed audio thumbnail cropping
+- Fixed downloads failing for very long titles
+- Fixed discovery failing with custom arguments such as --list-formats
+- Fixed TikTok photo posts being unsupported (you can now download their audio)
+- Fixed start and end times being ignored for some downloads (SponsorBlock is skipped when they are set)";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {
