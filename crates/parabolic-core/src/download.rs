@@ -1049,19 +1049,30 @@ pub fn run(
     if let Some(time_frame) = entry.time_frame() {
         let start = time_frame.start().as_secs();
         let duration = (time_frame.end() - time_frame.start()).as_secs();
-        additional.push("--postprocessor-args".into());
-        additional.push(
-            format!(
-                "Merger+ffmpeg_i:-ss {:02}:{:02}:{:02} -t {:02}:{:02}:{:02}",
-                start / 3600,
-                start / 60 % 60,
-                start % 60,
-                duration / 3600,
-                duration / 60 % 60,
-                duration % 60
-            )
-            .into(),
+        let range = format!(
+            "-ss {:02}:{:02}:{:02} -t {:02}:{:02}:{:02}",
+            start / 3600,
+            start / 60 % 60,
+            start % 60,
+            duration / 3600,
+            duration / 60 % 60,
+            duration % 60
         );
+        if file_type.is_audio() {
+            additional.push("--use-postprocessor".into());
+            additional.push("FFmpegCopyStream:when=post_process".into());
+            additional.push("--postprocessor-args".into());
+            additional.push(
+                format!(
+                    "CopyStream:-threads {} {range}",
+                    postprocessing_options.threads()
+                )
+                .into(),
+            );
+        } else {
+            additional.push("--postprocessor-args".into());
+            additional.push(format!("Merger+ffmpeg_i:{range}").into());
+        }
     }
     let skipped_lines = AtomicI32::new(0);
     let output = process::run(
