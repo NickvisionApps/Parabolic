@@ -155,7 +155,11 @@ Shared by the front ends:
 - Every string a front end shows goes through the `translation` functions.
 - Give a setting a subtitle only when the feature is unclear to non-technical people who do not know yt-dlp. A subtitle says what the setting does, in plain everyday words:
   - write one short sentence (two at most), starting with a verb where possible;
-  - do not repeat the title or explain jargon with more jargon;
+  - do not repeat the title or explain jargon with more jargon (a tool name may follow the plain words, as in "such as yt-dlp nightly builds");
+  - use the app's own word for an action, such as "discover", not "load";
+  - give similar settings the same sentence shape;
+  - say "a file", not "the file", when no particular file is meant;
+  - name everything the setting affects, and what happens when it cannot apply;
   - check the code for what the setting does before describing it;
   - use sentence case.
 - Translations are extracted by `crates/parabolic-app/build.rs` with the keywords `_g _n _p _pn _f _fn _fp _fpn`. Add a keyword there when adding a new translation function.
