@@ -1,4 +1,4 @@
-use crate::{config, deno, translation, update, ytdlp};
+use crate::{config, update};
 use semver::Version;
 use std::{
     env, fs, io,
@@ -48,28 +48,6 @@ pub static VERSION: LazyLock<Version> = LazyLock::new(|| {
     Version::parse(env!("CARGO_PKG_VERSION")).unwrap_or_else(|_| Version::new(0, 0, 0))
 });
 
-#[derive(Debug, thiserror::Error)]
-pub enum Error {
-    #[error("the cache directory could not be determined")]
-    CacheDirectory,
-    #[error(transparent)]
-    Config(#[from] config::Error),
-    #[error(transparent)]
-    Deno(#[from] deno::Error),
-    #[error("the asset name is invalid")]
-    InvalidAsset,
-    #[error(transparent)]
-    Io(#[from] io::Error),
-    #[error(transparent)]
-    Translation(#[from] translation::Error),
-    #[error(transparent)]
-    Update(#[from] update::Error),
-    #[error("an update check thread panicked")]
-    UpdateThread,
-    #[error(transparent)]
-    Ytdlp(#[from] ytdlp::Error),
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DeploymentMode {
     AppImage,
@@ -77,6 +55,20 @@ pub enum DeploymentMode {
     Local,
     MacOsBundle,
     Wsl,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("the cache directory could not be determined")]
+    CacheDirectory,
+    #[error(transparent)]
+    Config(#[from] config::Error),
+    #[error("the asset name is invalid")]
+    InvalidAsset,
+    #[error(transparent)]
+    Io(#[from] io::Error),
+    #[error(transparent)]
+    Update(#[from] update::Error),
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {

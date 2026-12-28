@@ -54,7 +54,8 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 ## Workflow
 
 - Never run `git commit` or `git push`. Leave every change uncommitted for review.
-- Do not add tests. Never build the project or run tests. The maintainer builds, runs and reports problems.
+- Do not add tests. Never run tests or the application. The maintainer does both and reports problems.
+- After every code change, run `cargo fmt --all` and then `cargo clippy --all-targets -- -D warnings`, and fix every error and warning before reporting the change as done. Clippy checks only the current platform's code, so say which changed code it could not check.
 - Make only the change that was asked for. A bug or build fix gets the smallest change that fixes it: no renames, refactors or unrelated cleanups.
 - Ask instead of guessing, especially about API specs and other external details.
 - Raise design decisions, extra fixes and confirmations as questions before acting on them.
@@ -64,8 +65,7 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Keep this file and each crate guide under about 200 lines. When one would grow past that, move crate-specific content to that crate's guide or tighten the wording.
 - Keep `CONTRIBUTING.md` current too; update any affected contributor guidance in the same change.
 - Re-read this file and the guides of the crates involved before planning or writing code in every task; they change between tasks.
-- After editing code, read the editor's rust-analyzer diagnostics (not a build) and fix every error and warning in the changed files before reporting the change as done.
-- Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it in diagnostics; if it is unverified, say so.
+- Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it with Clippy or rust-analyzer diagnostics; if it is unverified, say so.
 - Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
 - Verify subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before reporting or using them.
 - Before handing off, check the new code against every rule in this file and the guides of the crates changed.
@@ -94,7 +94,8 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 
 - Declare enums, structs and other named types at module scope, never nested inside functions or blocks.
 - Name a private type that only serves one other type after it (`FooState` for `Foo`), so it sorts next to its owner.
-- In a module, put the `Error` enum first, then the other types alphabetically. After the types come the `impl` blocks in the same order. An inherent `impl` comes before the trait impls (`Default`, `PartialEq`, ...) for that type.
+- Declare a module's items in this order: consts, type aliases, enums, structs, `impl` blocks, then functions. Alphabetize within each group, with no exceptions, including `Error` enums.
+- `impl` blocks follow the order their types are declared in. An inherent `impl` comes before the trait impls (`Default`, `PartialEq`, ...) for that type.
 - Place public module-level functions before private module-level functions, alphabetizing each group.
 - Alphabetize struct fields, enum variants and the matching `match` arms.
 - In an `impl` block, `new()` comes first, then the `from_*` constructors alphabetically (`from_results`, `from_ytdlp_json`), then the other static constructors alphabetically (`best_audio`, `best_video`, `none_audio`, ...), then methods alphabetically. A setter directly follows its getter (`path`, `set_path`).
@@ -126,9 +127,10 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
 - Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`).
 - Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `objc2` 0.6, `objc2-foundation` and `objc2-app-kit` 0.3 on macOS.
-- Spawn processes synchronously with `process-wrap` 11.1 (`std`) directly in `ytdlp::execute` or `dependencies::version`.
-  - Both use `KillOnDrop`, `PropagateThreadDeath` on Linux, and `CreationFlags(CREATE_NO_WINDOW)` on Windows. `ytdlp::execute` also uses `ProcessGroup::leader()` on Unix and `JobObject` on Windows.
-  - Pass the executable separately from its arguments, and keep the arguments as `OsString`.
+- Run every process synchronously through `process::run` in `parabolic-core`, which uses `process-wrap` 11.1 (`std`).
+  - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.
+  - Add `KillOnDrop` last: wrappers apply in order, so dropping the child then kills the whole process tree.
+  - Pass the executable separately from its arguments, and keep yt-dlp's arguments as `OsString`.
 
 ### Resources and translations
 

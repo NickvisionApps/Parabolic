@@ -1,15 +1,6 @@
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
-pub struct Options {
-    collapse_sidebar: bool,
-    geometry: WindowGeometry,
-    show_disclaimer_on_startup: bool,
-    theme: Theme,
-}
-
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Theme {
@@ -17,6 +8,15 @@ pub enum Theme {
     Dark,
     #[default]
     System,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Options {
+    collapse_sidebar: bool,
+    geometry: WindowGeometry,
+    show_disclaimer_on_startup: bool,
+    theme: Theme,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

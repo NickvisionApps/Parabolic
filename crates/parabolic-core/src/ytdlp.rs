@@ -1,83 +1,39 @@
-use crate::{app, config, deno, dependencies, ffmpeg, keyring, update};
-#[cfg(target_family = "unix")]
-use process_wrap::std::ProcessGroup;
-#[cfg(target_os = "linux")]
-use process_wrap::std::PropagateThreadDeath;
-use process_wrap::std::{CommandWrap, KillOnDrop};
-#[cfg(target_os = "windows")]
-use process_wrap::std::{CreationFlags, JobObject};
+use crate::{app, config, deno, dependencies, ffmpeg, keyring, process, update};
 use semver::Version;
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
 use std::{
     env,
     ffi::{OsStr, OsString},
-    io::{self, BufRead},
-    mem,
+    io, mem,
     path::PathBuf,
-    process::Stdio,
-    sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    },
-    thread,
-    time::Duration,
 };
-#[cfg(target_os = "windows")]
-use windows::Win32::System::Threading::CREATE_NO_WINDOW;
-
-pub type ProcessOutputCallback = Box<dyn Fn(&str) + Send + Sync>;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    #[error("the operation was cancelled")]
-    Cancelled,
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error("the data directory could not be determined")]
     DataDirectory,
     #[error(transparent)]
     Dependencies(#[from] dependencies::Error),
-    #[error("{0}")]
-    Failed(String),
     #[error(transparent)]
     Io(#[from] io::Error),
-    #[error("failed to read yt-dlp output")]
-    MissingOutput,
     #[error(transparent)]
     Update(#[from] update::Error),
 }
 
-#[derive(Debug, Clone, Default)]
-pub struct CancellationToken {
-    is_canceled: Arc<AtomicBool>,
-}
-
 pub struct Options {
     arguments: Vec<OsString>,
-    cancellation_token: CancellationToken,
-    output_callback: Option<ProcessOutputCallback>,
-}
-
-impl CancellationToken {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    pub fn cancel(&self) {
-        self.is_canceled.store(true, Ordering::Release);
-    }
-
-    pub fn is_cancelled(&self) -> bool {
-        self.is_canceled.load(Ordering::Acquire)
-    }
+    cancellation_token: process::CancellationToken,
+    output_callback: Option<process::OutputCallback>,
 }
 
 impl Options {
     pub fn new(
         url: impl Into<OsString>,
-        output_callback: Option<ProcessOutputCallback>,
-        cancellation_token: CancellationToken,
+        output_callback: Option<process::OutputCallback>,
+        cancellation_token: process::CancellationToken,
     ) -> Self {
         let mut arguments: Vec<OsString> = vec![
             url.into(),
@@ -164,11 +120,11 @@ impl Options {
         &self.arguments
     }
 
-    pub fn cancellation_token(&self) -> &CancellationToken {
+    pub fn cancellation_token(&self) -> &process::CancellationToken {
         &self.cancellation_token
     }
 
-    pub fn output_callback(&self) -> Option<&ProcessOutputCallback> {
+    pub fn output_callback(&self) -> Option<&process::OutputCallback> {
         self.output_callback.as_ref()
     }
 }
@@ -263,76 +219,6 @@ pub fn executable_path() -> PathBuf {
     PathBuf::from("yt-dlp")
 }
 
-pub fn execute(options: &Options) -> Result<String, Error> {
-    if options.cancellation_token.is_cancelled() {
-        return Err(Error::Cancelled);
-    }
-    let mut command = CommandWrap::with_new(executable_path(), |command| {
-        command
-            .args(options.arguments())
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-    });
-    command.wrap(KillOnDrop);
-    #[cfg(target_family = "unix")]
-    command.wrap(ProcessGroup::leader());
-    #[cfg(target_os = "linux")]
-    command.wrap(PropagateThreadDeath::default());
-    #[cfg(target_os = "windows")]
-    command
-        .wrap(CreationFlags(CREATE_NO_WINDOW.0))
-        .wrap(JobObject);
-    let mut child = command.spawn()?;
-    let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
-        let _ = child.kill();
-        return Err(Error::MissingOutput);
-    };
-    let (status, output, error) = thread::scope(|scope| -> Result<_, Error> {
-        let stdout = scope.spawn(|| read_pipe(stdout, options.output_callback()));
-        let stderr = scope.spawn(|| read_pipe(stderr, options.output_callback()));
-        let status = loop {
-            if options.cancellation_token().is_cancelled() {
-                break Err(Error::Cancelled);
-            }
-            match child.try_wait() {
-                Ok(Some(status)) => break Ok(status),
-                Ok(None) => thread::sleep(Duration::from_millis(50)),
-                Err(error) => break Err(error.into()),
-            }
-        };
-        if status.is_err() {
-            let _ = child.kill();
-        };
-        let stdout = stdout
-            .join()
-            .map_err(|_| io::Error::other("failed to read yt-dlp output"));
-        let stderr = stderr
-            .join()
-            .map_err(|_| io::Error::other("failed to read yt-dlp output"));
-        Ok((status?, stdout??, stderr??))
-    })?;
-    if !status.success() {
-        return Err(Error::Failed(String::from_utf8_lossy(&error).into_owned()));
-    }
-    Ok(String::from_utf8(output)
-        .unwrap_or_else(|e| String::from_utf8_lossy(e.as_bytes()).into_owned()))
-}
-
 pub fn version() -> Result<Version, Error> {
     dependencies::version(executable_path(), "--version", 0).map_err(Error::from)
-}
-
-fn read_pipe(pipe: impl io::Read, callback: Option<&ProcessOutputCallback>) -> io::Result<Vec<u8>> {
-    let mut reader = io::BufReader::new(pipe);
-    let mut output = Vec::new();
-    loop {
-        let start = output.len();
-        if reader.read_until(b'\n', &mut output)? == 0 {
-            return Ok(output);
-        }
-        if let Some(callback) = callback {
-            callback(String::from_utf8_lossy(&output[start..]).trim_end_matches(['\n', '\r']));
-        }
-    }
 }

@@ -16,6 +16,7 @@ pub mod history;
 pub mod keyring;
 pub mod m3u;
 pub mod postprocessing;
+pub mod process;
 pub mod recovery;
 pub mod subtitle;
 pub mod thumbnail;

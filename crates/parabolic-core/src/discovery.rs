@@ -1,4 +1,4 @@
-use crate::{audio, batch, config, cookies, file, keyring, subtitle, video, ytdlp};
+use crate::{audio, batch, config, cookies, file, keyring, process, subtitle, video, ytdlp};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -17,16 +17,18 @@ use url::Url;
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
+    #[error("{0}")]
+    Failed(String),
     #[error("yt-dlp did not return a valid json")]
     InvalidOutput,
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     #[error("no urls were found in the batch file")]
     NoUrls,
+    #[error(transparent)]
+    Process(#[from] process::Error),
     #[error("a discovery thread panicked")]
     ThreadPanic,
-    #[error(transparent)]
-    Ytdlp(#[from] ytdlp::Error),
 }
 
 #[derive(Debug, Clone)]
@@ -516,7 +518,7 @@ impl<'a> IntoIterator for &'a Result {
 pub fn discover_file(
     path: &Path,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &ytdlp::CancellationToken,
+    cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let mut error = Error::NoUrls;
     let mut discoveries = Vec::new();
@@ -552,7 +554,7 @@ pub fn discover_file(
         }
     }
     if cancellation_token.is_cancelled() {
-        return Err(ytdlp::Error::Cancelled.into());
+        return Err(process::Error::Cancelled.into());
     }
     if results.is_empty() {
         return Err(error);
@@ -567,7 +569,7 @@ pub fn discover_file(
 pub fn discover_url(
     url: &str,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &ytdlp::CancellationToken,
+    cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     discover(url, Path::new(""), "", credential, cancellation_token)
 }
@@ -577,7 +579,7 @@ fn discover(
     suggested_save_folder: &Path,
     suggested_filename: &str,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &ytdlp::CancellationToken,
+    cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let discovery_options = config::discovery_options()?;
     let extractor_options = config::extractor_options()?;
@@ -606,11 +608,22 @@ fn discover(
         options.add_argument(extractor_options.cookies_path());
     }
     options.add_user_arguments(&discovery_options.ytdlp_arguments);
-    let output = ytdlp::execute(&options)?;
-    if !output.trim_start().starts_with('{') {
+    let output = process::run(
+        ytdlp::executable_path(),
+        options.arguments(),
+        options.cancellation_token(),
+        options.output_callback(),
+    )?;
+    if !output.status.success() {
+        return Err(Error::Failed(
+            String::from_utf8_lossy(&output.stderr).into_owned(),
+        ));
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    if !stdout.trim_start().starts_with('{') {
         return Err(Error::InvalidOutput);
     }
-    let json = serde_json::from_str::<Value>(&output)?;
+    let json = serde_json::from_str::<Value>(&stdout)?;
     if let Some(entries) = json["entries"]
         .as_array()
         .filter(|entries| !entries.is_empty())

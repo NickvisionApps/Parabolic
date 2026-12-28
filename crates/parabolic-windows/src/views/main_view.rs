@@ -15,6 +15,12 @@ use windows_reactor::{
 };
 
 #[derive(Debug, Clone)]
+pub enum Dialog {
+    About,
+    Error(String),
+}
+
+#[derive(Debug, Clone)]
 pub enum MainViewMessage {
     AppUpdateChecked(Option<update::Info>),
     DenoUpdateChecked(Option<update::Info>),
@@ -27,12 +33,6 @@ pub enum MainViewMessage {
     UpdateError(String),
     WindowPlacementChanged(WindowPlacement),
     YtdlpUpdateChecked(Option<update::Info>),
-}
-
-#[derive(Debug, Clone)]
-pub enum Dialog {
-    About,
-    Error(String),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

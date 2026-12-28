@@ -2,6 +2,13 @@ use crate::app;
 use rusqlite::{Connection, TransactionBehavior};
 use std::{fs, io};
 
+const MIGRATIONS: [&str; 4] = [
+    include_str!("../migrations/0001_create_config.sql"),
+    include_str!("../migrations/0002_create_credentials.sql"),
+    include_str!("../migrations/0003_create_history.sql"),
+    include_str!("../migrations/0004_create_recovery.sql"),
+];
+
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error(transparent)]
@@ -11,13 +18,6 @@ pub enum Error {
     #[error(transparent)]
     Sqlite(#[from] rusqlite::Error),
 }
-
-const MIGRATIONS: [&str; 4] = [
-    include_str!("../migrations/0001_create_config.sql"),
-    include_str!("../migrations/0002_create_credentials.sql"),
-    include_str!("../migrations/0003_create_history.sql"),
-    include_str!("../migrations/0004_create_recovery.sql"),
-];
 
 pub fn connect() -> Result<Connection, Error> {
     let directory = dirs::config_dir().unwrap_or_default().join(app::NAME);

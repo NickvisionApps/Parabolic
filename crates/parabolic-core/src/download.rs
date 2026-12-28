@@ -9,6 +9,15 @@ const MAX_DOT_EXTENSION_LENGTH: usize = 15;
 const MAX_FILENAME_BYTES: usize = 200;
 const MAX_PATH_LENGTH: usize = if cfg!(windows) { 259 } else { 4095 };
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Status {
+    Completed(bool),
+    #[default]
+    Queued,
+    Running,
+    Stopped,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Entry {
@@ -72,15 +81,6 @@ pub struct Progress {
     status: Option<String>,
     total_bytes: Option<f64>,
     total_bytes_estimate: Option<f64>,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum Status {
-    Completed(bool),
-    #[default]
-    Queued,
-    Running,
-    Stopped,
 }
 
 impl Entry {

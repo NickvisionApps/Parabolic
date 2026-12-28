@@ -50,7 +50,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         ])
         .arg("--output")
         .arg(&new_template)
-        .args(sources))?;
+        .args(
+            sources
+                .iter()
+                .map(|path| path.to_string_lossy().replace('\\', "/")),
+        ))?;
     let template = po.join("parabolic.pot");
     let changed = fs::read_to_string(&new_template)?
         .lines()

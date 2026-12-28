@@ -10,10 +10,9 @@ use std::{
     sync::{LazyLock, RwLock},
 };
 
-pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
-
 static CATALOG: LazyLock<RwLock<(Catalog, String)>> =
     LazyLock::new(|| RwLock::new((Catalog::empty(), "en_US".to_owned())));
+pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {

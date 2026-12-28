@@ -1,17 +1,6 @@
-#[cfg(target_os = "windows")]
-use process_wrap::std::CreationFlags;
-#[cfg(target_os = "linux")]
-use process_wrap::std::PropagateThreadDeath;
-use process_wrap::std::{CommandWrap, KillOnDrop};
+use crate::process;
 use semver::Version;
-use std::{
-    env, io,
-    path::PathBuf,
-    process::{ExitStatus, Stdio},
-    string::FromUtf8Error,
-};
-#[cfg(target_os = "windows")]
-use windows::Win32::System::Threading::CREATE_NO_WINDOW;
+use std::{env, path::PathBuf, process::ExitStatus, string::FromUtf8Error};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -19,10 +8,10 @@ pub enum Error {
     Failed(ExitStatus),
     #[error("the version is invalid: {0}")]
     InvalidVersion(String),
-    #[error(transparent)]
-    Io(#[from] io::Error),
     #[error("the executable did not report a version")]
     MissingVersion,
+    #[error(transparent)]
+    Process(#[from] process::Error),
     #[error(transparent)]
     Utf8(#[from] FromUtf8Error),
 }
@@ -87,19 +76,7 @@ pub fn parse_version(value: &str) -> Result<Version, Error> {
 }
 
 pub fn version(path: PathBuf, argument: &str, word: usize) -> Result<Version, Error> {
-    let mut command = CommandWrap::with_new(path, |command| {
-        command
-            .arg(argument)
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-    });
-    command.wrap(KillOnDrop);
-    #[cfg(target_os = "linux")]
-    command.wrap(PropagateThreadDeath::default());
-    #[cfg(target_os = "windows")]
-    command.wrap(CreationFlags(CREATE_NO_WINDOW.0));
-    let output = command.spawn()?.wait_with_output()?;
+    let output = process::run(path, [argument], &process::CancellationToken::new(), None)?;
     if !output.status.success() {
         return Err(Error::Failed(output.status));
     }

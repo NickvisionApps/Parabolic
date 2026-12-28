@@ -180,7 +180,7 @@ The repository is a [Cargo workspace](https://doc.rust-lang.org/cargo/reference/
 A library containing all of the platform-independent logic of the app:
 
 - `migrations` => SQL migrations for Parabolic's SQLite database, registered in `src/database.rs` and applied with [rusqlite](https://github.com/rusqlite/rusqlite).
-- `src/download.rs`, `discovery.rs`, `ytdlp.rs`, `aria2.rs`, `ffmpeg.rs`, `deno.rs`, etc... => Discovering media and downloading it with yt-dlp, and locating and updating its dependencies.
+- `src/download.rs`, `discovery.rs`, `ytdlp.rs`, `process.rs`, `aria2.rs`, `ffmpeg.rs`, `deno.rs`, etc... => Discovering media and downloading it with yt-dlp, and locating and updating its dependencies.
 - `src/config.rs`, `history.rs`, `keyring.rs`, `recovery.rs`, `database.rs` => Persisting the app's configuration, download history, credentials and recoverable downloads.
 - `src/translation.rs` => Loading translations and formatting translated messages.
 - `src/app.rs` => Information about the app (id, name, version, repository, etc...), app updates and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
@@ -307,7 +307,8 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
-- Order types, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
+- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order.
+- Order declarations within each group, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
 - Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
 - Make every string shown to the user translatable with the functions in `translation.rs`.
 - Don't block the user interface thread with slow work, such as network requests or running processes.
