@@ -4,7 +4,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
-- `src/views/`: `MainView` (title bar, navigation, Help menu, update check spinner, error and About dialogs, window placement and theme), `HomePage` and `SettingsPage`.
+- `src/views/`: `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog and About dialogs, window placement and theme), `HomePage` and `SettingsPage`.
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - Slow work runs through `context.spawn_background`, returning a message. `MainView` checks app, Deno and yt-dlp updates this way, on startup when automatic checks are enabled and from the Help menu.
 - Errors are shown through `Dialog::Error`.

@@ -645,7 +645,11 @@ fn discover(
         additional.push(extractor_options.cookies_path().into());
     }
     let arguments = ytdlp::arguments(
-        url,
+        if url.contains("tiktok.com/@") {
+            url.replacen("/photo/", "/video/", 1)
+        } else {
+            url.to_owned()
+        },
         credential,
         additional,
         &discovery_options.ytdlp_arguments,

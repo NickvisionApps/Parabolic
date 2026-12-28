@@ -16,7 +16,8 @@ pub const CHANGELOG: &str =
 - Fixed an issue where playlist downloads used expiring media links instead of each video's page, which could fail with a requested format is not available error
 - Fixed an issue where cropping audio thumbnails failed
 - Fixed an issue where downloads with very long titles failed because the file name was too long
-- Fixed an issue where custom discovery arguments that print extra output, such as --list-formats, caused discovery to fail";
+- Fixed an issue where custom discovery arguments that print extra output, such as --list-formats, caused discovery to fail
+- Fixed an issue where TikTok photo post URLs were reported as unsupported instead of offering their audio";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {

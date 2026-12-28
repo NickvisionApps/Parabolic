@@ -10,13 +10,15 @@ use windows_reactor::{
     Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
     Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
-    ProgressRing, Symbol, SystemBackdrop, TitleBar, TooltipExt, View, ViewContext, WindowPlacement,
-    WindowTheme, WindowTitleBarHeight, WindowVisuals,
+    ProgressRing, ScrollBarVisibility, ScrollViewer, Symbol, SystemBackdrop, TextBlock,
+    TextWrapping, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowTheme,
+    WindowTitleBarHeight, WindowVisuals,
 };
 
 #[derive(Debug)]
 pub enum Dialog {
     About,
+    Changelog,
     Error(String),
 }
 
@@ -134,6 +136,7 @@ impl Component for MainView {
             MainViewMessage::DialogClosed(_result) => self.dialog = None,
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
                 "about" => self.dialog = Some(Dialog::About),
+                "changelog" => self.dialog = Some(Dialog::Changelog),
                 "github" => {
                     if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
                         let _ = Launcher::LaunchUriAsync(&uri);
@@ -262,6 +265,7 @@ impl Component for MainView {
                                     MenuItem::item("bug", translation::_g("Report a Bug")),
                                     MenuItem::item("discussions", translation::_g("Discussions")),
                                     MenuItem::separator("separator-2"),
+                                    MenuItem::item("changelog", translation::_g("What's New?")),
                                     MenuItem::item(
                                         "about",
                                         translation::_p("AppName", "About Parabolic"),
@@ -316,10 +320,35 @@ impl Component for MainView {
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                Some(Dialog::Changelog) => ContentDialog::new()
+                    .is_open(true)
+                    .title(translation::_g("What's New?"))
+                    .content(
+                        ScrollViewer::new()
+                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                            .content(
+                                TextBlock::new()
+                                    .text(app::CHANGELOG)
+                                    .text_wrapping(TextWrapping::Wrap),
+                            ),
+                    )
+                    .close_button_text(translation::_g("OK"))
+                    .default_button(ContentDialogButton::Close)
+                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
                 Some(Dialog::Error(error)) => ContentDialog::new()
                     .is_open(true)
                     .title(translation::_g("Error"))
-                    .content(error.to_owned())
+                    .content(
+                        ScrollViewer::new()
+                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                            .content(
+                                TextBlock::new()
+                                    .text(error)
+                                    .text_wrapping(TextWrapping::Wrap),
+                            ),
+                    )
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
