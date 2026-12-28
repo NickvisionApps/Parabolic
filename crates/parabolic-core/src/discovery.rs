@@ -201,7 +201,7 @@ impl Entry {
         if has_video_formats || !has_audio_formats {
             formats.extend([file::Format::best_video(), file::Format::worst_video()]);
         }
-        if has_audio_formats {
+        if has_audio_formats || !has_video_formats {
             formats.extend([file::Format::best_audio(), file::Format::worst_audio()]);
         }
         let mut subtitle_languages: Vec<subtitle::Language> = json["automatic_captions"]
@@ -765,19 +765,27 @@ fn run(
             .iter()
             .any(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
     {
+        let mut error = None;
         let mut results = Vec::new();
         for entry in entries {
             if entry["ie_key"].as_str() == Some("YoutubeTab")
                 && let Some(tab) = entry["url"].as_str()
             {
-                results.push(run(
+                match run(
                     tab,
                     suggested_save_folder,
                     suggested_filename,
                     credential,
                     output_callback,
                     cancellation_token,
-                )?);
+                ) {
+                    Ok(result) => results.push(result),
+                    Err(Error::Config(error)) => return Err(Error::Config(error)),
+                    Err(Error::Process(process::Error::Cancelled)) => {
+                        return Err(process::Error::Cancelled.into());
+                    }
+                    Err(e) => error = Some(e),
+                }
             } else if entry.is_object() {
                 results.push(Result::from_ytdlp_json(
                     entry,
@@ -787,6 +795,11 @@ fn run(
                     "",
                 ));
             }
+        }
+        if results.is_empty()
+            && let Some(error) = error
+        {
+            return Err(error);
         }
         return Ok(Result::from_results(
             url,
