@@ -7,7 +7,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use std::{
     collections::HashMap,
     ffi::{OsStr, OsString},
-    fs, io, iter,
+    fs, io,
     path::{Path, PathBuf},
     sync::atomic::{AtomicI32, Ordering},
     thread,
@@ -782,17 +782,10 @@ pub fn run(
         additional.push(extractor_options.cookies_path().into());
     }
     if extractor_options.translate_metadata_and_chapters()
-        && let Some(language) = [
-            Some(config::translation_options()?.language().replace('_', "-")),
-            sys_locale::get_locale(),
-        ]
-        .into_iter()
-        .flatten()
-        .flat_map(|code| {
-            let base = code.split('-').next().map(str::to_owned);
-            iter::once(code).chain(base)
-        })
-        .find(|code| translation::is_youtube_supported_language(code))
+        && let Some(language) =
+            translation::youtube_language(config::translation_options()?.language()).or_else(|| {
+                sys_locale::get_locale().and_then(|locale| translation::youtube_language(&locale))
+            })
     {
         additional.push("--extractor-args".into());
         additional.push(format!("youtube:lang={language}").into());

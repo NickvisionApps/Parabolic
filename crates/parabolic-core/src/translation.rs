@@ -150,18 +150,6 @@ pub fn current_language() -> String {
         .clone()
 }
 
-pub fn is_youtube_supported_language(language: &str) -> bool {
-    [
-        "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en",
-        "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr", "fr-CA",
-        "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk", "km", "kn",
-        "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "ne", "nl", "no", "or",
-        "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr-Latn", "sv", "sw",
-        "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-CN", "zh-HK", "zh-TW", "zu",
-    ]
-    .contains(&language)
-}
-
 pub fn use_user_language() -> Result<(), Error> {
     let options = config::translation_options()?;
     let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
@@ -200,6 +188,34 @@ pub fn use_user_language() -> Result<(), Error> {
     }
     catalog.1 = language;
     Ok(())
+}
+
+pub fn youtube_language(language: &str) -> Option<&'static str> {
+    let language = language.replace('_', "-");
+    [
+        language.as_str(),
+        language.split('-').next().unwrap_or_default(),
+    ]
+    .into_iter()
+    .map(|code| match code {
+        "he" => "iw",
+        "nb" | "nb-NO" => "no",
+        "zh-Hant" => "zh-TW",
+        code => code,
+    })
+    .find_map(|code| {
+        [
+            "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el",
+            "en", "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr",
+            "fr-CA", "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk",
+            "km", "kn", "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "ne",
+            "nl", "no", "or", "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr",
+            "sr-Latn", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-CN",
+            "zh-HK", "zh-TW", "zu",
+        ]
+        .into_iter()
+        .find(|supported| *supported == code)
+    })
 }
 
 fn format(s: &str, args: &[&dyn Display]) -> String {
