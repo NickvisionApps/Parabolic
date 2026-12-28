@@ -1,4 +1,4 @@
-use crate::{app, config, deno, dependencies, ffmpeg, keyring, process, update};
+use crate::{app, config, deno, dependencies, ffmpeg, keyring, update};
 use semver::Version;
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
@@ -23,110 +23,76 @@ pub enum Error {
     Update(#[from] update::Error),
 }
 
-pub struct Options {
-    arguments: Vec<OsString>,
-    cancellation_token: process::CancellationToken,
-    output_callback: Option<process::OutputCallback>,
-}
-
-impl Options {
-    pub fn new(
-        url: impl Into<OsString>,
-        output_callback: Option<process::OutputCallback>,
-        cancellation_token: process::CancellationToken,
-    ) -> Self {
-        let mut arguments: Vec<OsString> = vec![
-            url.into(),
-            "--ignore-config".into(),
-            "--no-warnings".into(),
-            "--ffmpeg-location".into(),
-            ffmpeg::executable_path().into(),
-            "--js-runtimes".into(),
-            OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
-        ];
-        if let Some(plugins) = env::current_exe()
-            .ok()
-            .and_then(|path| {
-                path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
-                    app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => directory
-                        .join("..")
-                        .join("share")
-                        .join(app::ID)
-                        .join("plugins"),
-                    app::DeploymentMode::Local | app::DeploymentMode::Wsl => {
-                        directory.join("plugins")
-                    }
-                    app::DeploymentMode::MacOsBundle => {
-                        directory.join("..").join("Resources").join("plugins")
-                    }
-                })
-            })
-            .filter(|plugins| plugins.exists())
-        {
-            arguments.push("--plugin-dir".into());
-            arguments.push(plugins.into_os_string());
-        }
-        Self {
-            arguments,
-            cancellation_token,
-            output_callback,
-        }
-    }
-
-    pub fn add_argument(&mut self, argument: impl Into<OsString>) {
-        self.arguments.push(argument.into());
-    }
-
-    pub fn add_credential(&mut self, credential: Option<&keyring::Credential>) {
-        if let Some(credential) = credential
-            && !credential.password().is_empty()
-        {
-            if credential.username().is_empty() {
-                self.add_argument("--video-password");
-                self.add_argument(credential.password());
-            } else {
-                self.add_argument("--username");
-                self.add_argument(credential.username());
-                self.add_argument("--password");
-                self.add_argument(credential.password());
-            }
-        }
-    }
-
-    pub fn add_user_arguments(&mut self, arguments: &str) {
-        let mut current = String::new();
-        let mut in_quotes = false;
-        let mut has_token = false;
-        for c in arguments.chars() {
-            if c == '"' {
-                in_quotes = !in_quotes;
-                has_token = true;
-            } else if !in_quotes && matches!(c, ' ' | '\t'..='\r') {
-                if has_token {
-                    self.add_argument(mem::take(&mut current));
-                    has_token = false;
+pub fn arguments(
+    url: impl Into<OsString>,
+    credential: Option<&keyring::Credential>,
+    additional: Vec<OsString>,
+    user_arguments: &str,
+) -> Vec<OsString> {
+    let mut arguments: Vec<OsString> = vec![
+        url.into(),
+        "--ignore-config".into(),
+        "--no-warnings".into(),
+        "--ffmpeg-location".into(),
+        ffmpeg::executable_path().into(),
+        "--js-runtimes".into(),
+        OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
+    ];
+    if let Some(plugins) = env::current_exe()
+        .ok()
+        .and_then(|path| {
+            path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
+                app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => directory
+                    .join("..")
+                    .join("share")
+                    .join(app::ID)
+                    .join("plugins"),
+                app::DeploymentMode::Local | app::DeploymentMode::Wsl => directory.join("plugins"),
+                app::DeploymentMode::MacOsBundle => {
+                    directory.join("..").join("Resources").join("plugins")
                 }
-            } else {
-                current.push(c);
-                has_token = true;
+            })
+        })
+        .filter(|plugins| plugins.exists())
+    {
+        arguments.push("--plugin-dir".into());
+        arguments.push(plugins.into_os_string());
+    }
+    arguments.extend(additional);
+    if let Some(credential) = credential
+        && !credential.password().is_empty()
+    {
+        if credential.username().is_empty() {
+            arguments.push("--video-password".into());
+            arguments.push(credential.password().into());
+        } else {
+            arguments.push("--username".into());
+            arguments.push(credential.username().into());
+            arguments.push("--password".into());
+            arguments.push(credential.password().into());
+        }
+    }
+    let mut current = String::new();
+    let mut in_quotes = false;
+    let mut has_token = false;
+    for c in user_arguments.chars() {
+        if c == '"' {
+            in_quotes = !in_quotes;
+            has_token = true;
+        } else if !in_quotes && matches!(c, ' ' | '\t'..='\r') {
+            if has_token {
+                arguments.push(mem::take(&mut current).into());
+                has_token = false;
             }
+        } else {
+            current.push(c);
+            has_token = true;
         }
-        if has_token {
-            self.add_argument(current);
-        }
     }
-
-    pub fn arguments(&self) -> &[OsString] {
-        &self.arguments
+    if has_token {
+        arguments.push(current.into());
     }
-
-    pub fn cancellation_token(&self) -> &process::CancellationToken {
-        &self.cancellation_token
-    }
-
-    pub fn output_callback(&self) -> Option<&process::OutputCallback> {
-        self.output_callback.as_ref()
-    }
+    arguments
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {

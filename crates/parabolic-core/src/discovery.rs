@@ -583,36 +583,45 @@ fn discover(
 ) -> std::result::Result<Result, Error> {
     let discovery_options = config::discovery_options()?;
     let extractor_options = config::extractor_options()?;
-    let mut options = ytdlp::Options::new(url, None, cancellation_token.clone());
-    options.add_argument("--paths");
-    options.add_argument(OsString::from_iter([
-        OsStr::new("temp:"),
-        dirs::cache_dir().unwrap_or_default().as_os_str(),
-    ]));
-    options.add_argument("--dump-single-json");
-    options.add_argument("--skip-download");
-    options.add_argument("--ignore-errors");
-    options.add_credential(credential);
+    let mut additional: Vec<OsString> = vec![
+        "--paths".into(),
+        OsString::from_iter([
+            OsStr::new("temp:"),
+            dirs::cache_dir().unwrap_or_default().as_os_str(),
+        ]),
+        "--dump-single-json".into(),
+        "--skip-download".into(),
+        "--ignore-errors".into(),
+    ];
     if discovery_options.limit_characters {
-        options.add_argument("--windows-filenames");
+        additional.push("--windows-filenames".into());
     }
     if !extractor_options.proxy_url().is_empty() {
-        options.add_argument("--proxy");
-        options.add_argument(extractor_options.proxy_url());
+        additional.push("--proxy".into());
+        additional.push(extractor_options.proxy_url().into());
     }
     if extractor_options.cookies_browser() != cookies::Browser::None {
-        options.add_argument("--cookies-from-browser");
-        options.add_argument(extractor_options.cookies_browser().to_argument_string());
+        additional.push("--cookies-from-browser".into());
+        additional.push(
+            extractor_options
+                .cookies_browser()
+                .to_argument_string()
+                .into(),
+        );
     } else if extractor_options.cookies_path().is_file() {
-        options.add_argument("--cookies");
-        options.add_argument(extractor_options.cookies_path());
+        additional.push("--cookies".into());
+        additional.push(extractor_options.cookies_path().into());
     }
-    options.add_user_arguments(&discovery_options.ytdlp_arguments);
     let output = process::run(
         ytdlp::executable_path(),
-        options.arguments(),
-        options.cancellation_token(),
-        options.output_callback(),
+        ytdlp::arguments(
+            url,
+            credential,
+            additional,
+            &discovery_options.ytdlp_arguments,
+        ),
+        cancellation_token,
+        None,
     )?;
     if !output.status.success() {
         return Err(Error::Failed(

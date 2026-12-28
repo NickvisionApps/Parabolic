@@ -59,6 +59,7 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Make only the change that was asked for. A bug or build fix gets the smallest change that fixes it: no renames, refactors or unrelated cleanups.
 - Ask instead of guessing, especially about API specs and other external details.
 - Raise design decisions, extra fixes and confirmations as questions before acting on them.
+- Before moving, inlining or changing code, work out what the change leaves behind: types, getters or parameters that only pass a value through, single-use helpers, unused variants and imports, and stale guide text. Suggest these cleanups up front with the ask question tool and complete the approved ones in the same change, so they never have to be asked for afterwards.
 - Plans must contain the complete code for every file they create or change, so the code itself can be approved. Settle open questions first, then apply the code exactly as approved.
 - Check each review comment (Copilot or a human reviewer) against the actual code before applying it. Say whether it holds; if it is wrong or only partly right, say so instead of applying it.
 - Always keep this file and the crate guides current. For every change, review them for affected descriptions and rules, remove or update outdated guidance, and update every affected section in the same change.
