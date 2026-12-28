@@ -7,9 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:47-0500\n"
-"PO-Revision-Date: 2026-02-06 14:35+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"POT-Creation-Date: 2026-05-23 23:33-0400\n"
+"PO-Revision-Date: 2026-12-10 12:52+0000\n"
+"Last-Translator: Rownok Shahariar "
+"<rownokshahriar@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bengali <https://hosted.weblate.org/projects/nickvision-tube-"
 "converter/app/bn/>\n"
 "Language: bn\n"
@@ -17,1083 +18,1968 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
-#: crates/parabolic-core/src/audio.rs:63
-msgid "Audio Description"
-msgstr ""
-
-#: crates/parabolic-core/src/file.rs:345
-#, c++-format
-msgid "{:.2f} GiB"
-msgstr ""
-
-#: crates/parabolic-core/src/file.rs:347
-#, c++-format
-msgid "{:.2f} MiB"
-msgstr ""
-
-#: crates/parabolic-core/src/file.rs:349
-#, c++-format
-msgid "{:.2f} KiB"
-msgstr ""
-
-#: crates/parabolic-core/src/file.rs:351
-#, c++-format
-msgid "{:.2f} B"
-msgstr ""
-
-#: crates/parabolic-core/src/file.rs:355 crates/parabolic-core/src/video.rs:105
-#: crates/parabolic-core/src/video.rs:118
-msgid "Best"
-msgstr "সর্বোত্তম"
-
-#: crates/parabolic-core/src/file.rs:356 crates/parabolic-core/src/video.rs:107
-#: crates/parabolic-core/src/video.rs:120
-msgid "Worst"
-msgstr "চলনশই"
-
-#: crates/parabolic-core/src/file.rs:357
-#, fuzzy
-msgid "None"
-msgstr "কোনোটিই নয়"
-
-#: crates/parabolic-core/src/subtitle.rs:55
-#, fuzzy
-msgid "Auto-generated"
-msgstr "উপশীর্ষকের অধঃগ্রহণ"
-
-#: crates/parabolic-core/src/video.rs:57
-msgid "Any"
-msgstr ""
-
-#: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
-#: crates/parabolic-core/src/video.rs:60
-#, c++-format
-msgid "{} FPS"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:94
-#: crates/parabolic-windows/src/views/main_view.rs:205
-#: crates/parabolic-windows/src/views/main_view.rs:229
-#, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "প্যারাবোলিক"
-
-#: crates/parabolic-macos/src/controls/menu.rs:15
-#: crates/parabolic-windows/src/views/main_view.rs:267
-#: crates/parabolic-windows/src/views/main_view.rs:314
-#, fuzzy
-msgctxt "AppName"
-msgid "About Parabolic"
-msgstr "প্যারাবোলিক"
-
-#: crates/parabolic-macos/src/controls/menu.rs:23
-#, fuzzy
-msgid "Settings…"
-msgstr "সমযোজনাদি(সেটিংস)"
-
-#: crates/parabolic-macos/src/controls/menu.rs:31
-msgid "Services"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:38
-#, fuzzy
-msgctxt "AppName"
-msgid "Hide Parabolic"
-msgstr "প্যারাবোলিক"
-
-#: crates/parabolic-macos/src/controls/menu.rs:46
-msgid "Hide Others"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:56
-#, fuzzy
-msgid "Show All"
-msgstr "ক্রিয়াকর্ম দেখুন"
-
-#: crates/parabolic-macos/src/controls/menu.rs:64
-#, fuzzy
-msgctxt "AppName"
-msgid "Quit Parabolic"
-msgstr "প্যারাবোলিক"
-
-#: crates/parabolic-macos/src/controls/menu.rs:71
-#, fuzzy
-msgid "File"
-msgstr "তথ্যের নাম"
-
-#: crates/parabolic-macos/src/controls/menu.rs:76
-msgid "Close Window"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:83
-msgid "Edit"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:88
-msgid "Undo"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:95
-msgid "Redo"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:103
-msgid "Cut"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:110
-msgid "Copy"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:117
-msgid "Paste"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:124
-msgid "Paste and Match Style"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:132
-msgid "Delete"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:144
-#, fuzzy
-msgid "Select All"
-msgstr "অধঃগ্রহণ থামান"
-
-#: crates/parabolic-macos/src/controls/menu.rs:151
-#, fuzzy
-msgid "View"
-msgstr "ক্রিয়াকর্ম দেখুন"
-
-#: crates/parabolic-macos/src/controls/menu.rs:156
-#, fuzzy
-msgid "Show Toolbar"
-msgstr "ক্রিয়াকর্ম দেখুন"
-
-#: crates/parabolic-macos/src/controls/menu.rs:163
-msgid "Customize Toolbar…"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:171
-msgid "Show Sidebar"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:179
-#, fuzzy
-msgid "Enter Full Screen"
-msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
-#: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
-msgid "Window"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:192
-msgid "Minimize"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:199
-msgid "Zoom"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:207
-msgid "Bring All to Front"
-msgstr ""
-
-#: crates/parabolic-macos/src/controls/menu.rs:215
-#: crates/parabolic-windows/src/views/main_view.rs:276
-msgid "Help"
-msgstr ""
-
-#: crates/parabolic-macos/src/error.rs:9
-#: crates/parabolic-windows/src/views/main_view.rs:321
-msgid "Error"
-msgstr "বিফল"
-
-#: crates/parabolic-macos/src/views/main_window.rs:46
-msgid "Add"
-msgstr "যোগ"
-
-#: crates/parabolic-macos/src/views/main_window.rs:47
-#: crates/parabolic-macos/src/views/main_window.rs:48
-#: crates/parabolic-macos/src/views/main_window.rs:52
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:27
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:112
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:63
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:83
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:105
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:120
 msgid "Add Download"
-msgstr "অধঃগ্রহণে যোগ করুন"
+msgstr "ডাউনলোড করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:84
-#: crates/parabolic-macos/src/views/settings_dialog.rs:88
-msgid "aria2"
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:40
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:64
+msgid "Discover"
+msgstr "খুঁজুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:50
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:68
+msgid "Media URL"
+msgstr "মিডিয়া URL"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:55
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:284
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:70
+msgid "Select Batch File"
+msgstr "ব্যাচ ফাইল নির্বাচন করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:62
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:71
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:72
+msgid "Use Authentication"
+msgstr "অথেনটিকেশন ব্যবহার করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:67
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:28
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:73
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:67
+msgid "Credential"
+msgstr "লগইন তথ্য"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:71
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:51
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:74
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:87
+msgid "Username"
+msgstr "ইউজারনেম"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:75
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:55
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:76
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:92
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:80
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:78
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:79
+msgid "Download Immediately as Video"
+msgstr "সরাসরি ভিডিও হিসেবে ডাউনলোড করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:81
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:86
+msgid ""
+"Media will be downloaded based off of previously configured options and "
+"sensible defaults. Options will not be shown"
 msgstr ""
+"পূর্বে সেট করা অপশন এবং ডিফল্ট সেটিংস অনুযায়ী মিডিয়া ডাউনলোড হবে। কোনো অপশন দেখানো "
+"হবে না"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:94
-#: crates/parabolic-macos/src/views/settings_dialog.rs:98
-msgid "Discovery"
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:85
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:80
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:81
+msgid "Download Immediately as Audio"
+msgstr "সরাসরি অডিও হিসেবে ডাউনলোড করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:94
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:171
+msgid "Discovering Media"
+msgstr "মিডিয়া খোঁজা হচ্ছে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:102
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:84
+msgid "This may take some time..."
+msgstr "এতে কিছুটা সময় লাগতে পারে..।"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:111
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:304
+msgid "Configure"
+msgstr "কনফিগার করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:126
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:319
+msgid "Search Subtitles"
+msgstr "সাবটাইটেল খুঁজুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:132
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:150
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:325
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:343
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:230
+msgid "Download"
+msgstr "ডাউনলোড"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:160
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:353
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:11
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:25
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:85
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:111
+msgid "General"
+msgstr "সাধারণ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:170
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:88
+msgid "File Name"
+msgstr "ফাইলের নাম"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:176
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:440
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:89
+msgid "Revert to Title"
+msgstr "টাইটেলে ফিরে আসুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:183
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:363
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:90
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:115
+msgid "Save Folder"
+msgstr "সেভ ফোল্ডার করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:190
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:370
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:511
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:563
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:91
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:116
+msgid "Select Save Folder"
+msgstr "সেভ ফোল্ডার নির্বাচন করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:199
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:379
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:92
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:117
+msgid "File Type"
+msgstr "ফাইলের ধরণ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:200
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:380
+msgid "Generic types do not support embedding thumbnails and subtitles."
+msgstr "জেনেরিক ফাইল ধরনে থাম্বনেইল ও সাবটাইটেল এমবেড করা যায় না।"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:204
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:95
+msgid "Video Format"
+msgstr "ভিডিও ফরম্যাট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:208
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:96
+msgid "Audio Format"
+msgstr "অডিও ফরম্যাট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:215
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:439
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:86
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:113
+msgid "Subtitles"
+msgstr "সাবটাইটেল"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:224
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:448
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:101
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:135
+msgid "Search subtitles"
+msgstr "সাবটাইটেল খুঁজুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:237
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:461
+msgid "Available Subtitles"
+msgstr "উপলব্ধ সাবটাইটেল"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:245
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:420
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:470
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:100
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:123
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:133
+msgid "Deselect All"
+msgstr "সব নির্বাচন বাতিল করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:252
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:427
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:477
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:99
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:122
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:132
+msgid "Select All"
+msgstr "সব নির্বাচন করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:266
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:491
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:325
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:87
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:114
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:111
+msgid "Advanced"
+msgstr "অ্যাডভান্সড"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:270
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:399
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:495
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:12
+msgid "Options"
+msgstr "অপশনসমূহ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:273
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:502
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:102
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:103
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:138
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:139
+msgid "Split into Files by Chapters"
+msgstr "চ্যাপ্টার অনুযায়ী ফাইলে ভাগ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:277
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:506
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:104
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:105
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:140
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:141
+msgid "Export Description to File"
+msgstr "বিস্তারিত বিবরণ ফাইলে এক্সপোর্ট করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:281
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:510
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:106
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:107
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:142
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:143
+msgid "Exclude from History"
+msgstr "হিস্ট্রি থেকে বাদ দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:285
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:514
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:108
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:144
+msgid "Post Processor Argument"
+msgstr "পোস্ট-প্রসেসর আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:286
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:515
+msgid "Arguments are configurable in Preferences"
+msgstr "প্রিফারেন্স থেকে আর্গুমেন্ট কনফিগার করা যাবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:290
+#: Nickvision.Parabolic.Shared/Models/MediaSelectionItem.cs:19
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:109
+msgid "Start Time"
+msgstr "শুরুর সময়"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:294
+#: Nickvision.Parabolic.Shared/Models/MediaSelectionItem.cs:20
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:110
+msgid "End Time"
+msgstr "শেষ সময়"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:384
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:120
+msgid "Suggested Video Resolution"
+msgstr "প্রস্তাবিত ভিডিও রেজোলিউশন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:388
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:121
+msgid "Suggested Audio Bitrate"
+msgstr "প্রস্তাবিত অডিও বিটরেট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:395
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:112
+msgid "Items"
+msgstr "আইটেমসমূহ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:402
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:124
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:125
+msgid "Reverse Download Order"
+msgstr "ডাউনলোডের ক্রম উল্টে দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:406
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:126
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:127
+msgid "Number Titles"
+msgstr "শিরোনামে নম্বর যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:407
+msgid ""
+"Numbering will be applied to titles of selected items in succession on "
+"download"
 msgstr ""
+"ডাউনলোডের সময় নির্বাচিত আইটেমগুলোর শিরোনামে ধারাবাহিকভাবে নম্বর যুক্ত হবে"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:104
-#: crates/parabolic-macos/src/views/settings_dialog.rs:108
-#, fuzzy
-msgid "Downloads"
-msgstr "অধঃগ্রহণাদি"
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:412
+msgid "Available Items"
+msgstr "উপলব্ধ আইটেমসমূহ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
-#: crates/parabolic-macos/src/views/settings_dialog.rs:118
-msgid "Extractor"
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:462
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:134
+msgid ""
+"Note: Some playlist items may not contain subtitles for a selected language."
 msgstr ""
+"দ্রষ্টব্য: প্লেলিস্টের কিছু আইটেমে নির্বাচিত ভাষার সাবটাইটেল নাও থাকতে পারে।"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
-#: crates/parabolic-macos/src/views/settings_dialog.rs:128
-#, fuzzy
+#: Nickvision.Parabolic.GNOME/Blueprints/AddDownloadDialog.blp:498
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:136
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:137
+msgid "Export M3U Playlist File"
+msgstr "M3U প্লেলিস্ট ফাইল এক্সপোর্ট করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:70
+msgid "View Log"
+msgstr "লগ দেখুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:87
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:196
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:51
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:168
+msgid "Pause"
+msgstr "বিরতি দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:95
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:52
+msgid "Stop"
+msgstr "বন্ধ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:111
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:116
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:53
+msgid "Play"
+msgstr "চালু করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:119
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:54
+msgid "Open"
+msgstr "খুলুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:131
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:55
+msgid "Retry"
+msgstr "আবার চেষ্টা করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/DownloadRow.blp:154
+msgid "Copy Log to Clipboard"
+msgstr "ক্লিপবোর্ডে লগ কপি করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:8
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:41
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:6
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:38
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:89
 msgid "History"
-msgstr "অধঃগৃহীত হচ্ছে"
+msgstr "হিস্ট্রি"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
-#: crates/parabolic-macos/src/views/settings_dialog.rs:138
-#, fuzzy
-msgid "Postprocessing"
-msgstr "ক্রিয়ান্বয়ন..।"
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:15
+msgid "Sort By"
+msgstr "সাজানোর ক্রম"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
-#: crates/parabolic-macos/src/views/settings_dialog.rs:148
-#, fuzzy
-msgid "Translation"
-msgstr "শব্দের ভাষা"
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:23
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:43
+msgid "Newest"
+msgstr "সবচেয়ে নতুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
-#: crates/parabolic-macos/src/views/settings_dialog.rs:158
-#, fuzzy
-msgid "Updates"
-msgstr "যাচাই করুন"
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:28
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:44
+msgid "Oldest"
+msgstr "সবচেয়ে পুরোনো"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
-#, fuzzy
-msgid "Language:"
-msgstr "শব্দের ভাষা"
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:36
+msgid "Save Length"
+msgstr "সংরক্ষণের মেয়াদ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
-#, fuzzy
-msgid "System"
-msgstr "সিস্টেমের"
+#: Nickvision.Parabolic.GNOME/Blueprints/HistoryDialog.blp:47
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:42
+msgid "Clear All"
+msgstr "সব মুছুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
-#, fuzzy
-msgid "Theme:"
-msgstr "রঙের ধরণ"
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:8
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:94
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:48
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:86
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:106
+msgid "Keyring"
+msgstr "কিরিং"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
-#, fuzzy
-msgid "Light"
-msgstr "শুভ্র"
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:12
+msgid "Credentials"
+msgstr "লগইন তথ্য"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
-#, fuzzy
-msgid "Dark"
-msgstr "গাঢ়"
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:17
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:52
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:447
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:111
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:297
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:51
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:68
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:112
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:148
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:210
+msgid "Add"
+msgstr "যোগ করুন"
 
-#: crates/parabolic-windows/src/views/main_view.rs:231
-msgid "Preview"
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:43
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:472
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:76
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:151
+msgid "Name"
+msgstr "নাম"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/KeyringDialog.blp:47
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:82
+msgid "URL"
+msgstr "URL"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/LoadingDialog.blp:5
+msgid "Loading"
+msgstr "লোড হচ্ছে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:9
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:8
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:9
+msgid "Preferences"
+msgstr "প্রিফারেন্স"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:10
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:14
+msgid "Keyboard Shortcuts"
+msgstr "কিবোর্ড শর্টকাট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:11
+msgid "About Parabolic"
+msgstr "প্যারাবলিক সম্পর্কে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:17
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:91
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:108
+msgid "Stop All Remaining"
+msgstr "বাকি সব বন্ধ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:18
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:92
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:109
+msgid "Retry All Failed"
+msgstr "ব্যর্থ সবগুলো আবার চেষ্টা করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:22
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:93
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:110
+msgid "Clear All Queued"
+msgstr "অপেক্ষমাণ সব মুছুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:23
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:94
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:111
+msgid "Clear All Completed"
+msgstr "সম্পন্ন হওয়া সব মুছুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:61
+msgid "Main Menu"
+msgstr "মূল মেনু"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:70
+msgid "Updater"
+msgstr "আপডেটার"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:108
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:103
+msgid "Download Media"
+msgstr "মিডিয়া ডাউনলোড করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:109
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:104
+msgid "Add a video, audio, or playlist URL to start downloading"
+msgstr "ডাউনলোড শুরু করতে একটি ভিডিও, অডিও বা প্লেলিস্টের URL যোগ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:140
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:113
+msgid "All"
+msgstr "সব"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:145
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:206
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:81
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:175
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:114
+msgid "Running"
+msgstr "চলমান"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:150
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:107
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:75
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:115
+msgid "Queued"
+msgstr "অপেক্ষমাণ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:155
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:116
+msgid "Completed"
+msgstr "সম্পন্ন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:160
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:117
+msgid "Failed"
+msgstr "ব্যর্থ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:171
+msgid "Manage Download"
+msgstr "ডাউনলোড পরিচালনা করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:195
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:118
+msgid "No Downloads"
+msgstr "কোনো ডাউনলোড নেই"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/MainWindow.blp:196
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:119
+msgid "There are no downloads of this type"
+msgstr "এই ধরনের কোনো ডাউনলোড নেই"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:15
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:33
+msgid "User Interface"
+msgstr "ইউজার ইন্টারফেস"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:18
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:37
+msgid "Theme"
+msgstr "থিম"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:27
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:39
+msgid "Translation Language"
+msgstr "অনুবাদের ভাষা"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:28
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:40
+msgid "An application restart is required for a change to take effect"
+msgstr "পরিবর্তন কার্যকর করতে অ্যাপটি রিস্টার্ট করতে হবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:37
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:42
+msgid "Receive Preview Updates"
+msgstr "প্রিভিউ আপডেট গ্রহণ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:38
+msgid "Update dependencies, such as yt-dlp, to beta versions"
+msgstr "yt-dlp-এর মতো ডিপেন্ডেন্সিগুলো বেটা সংস্করণে আপডেট করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:47
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:46
+msgid "Prevent Suspend"
+msgstr "সাসপেন্ড হওয়া থেকে বিরত রাখুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:48
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:47
+msgid "Prevent the computer from sleeping while downloads are running"
+msgstr "ডাউনলোড চলাকালীন কম্পিউটারকে স্লিপ মোডে যাওয়া থেকে বিরত রাখুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:57
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:50
+msgid "Download History Length"
+msgstr "ডাউনলোড হিস্ট্রির মেয়াদ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:58
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:51
+msgid "The amount of time to keep past downloads in the app's history"
+msgstr "অ্যাপের হিস্ট্রিতে পূর্বের ডাউনলোডগুলো যত সময় ধরে সংরক্ষিত থাকবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:68
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:90
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:34
+msgid "Downloads"
+msgstr "ডাউনলোডসমূহ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:71
+msgid "Max Number of Running Downloads"
+msgstr "একসাথে সর্বোচ্চ চলমান ডাউনলোড সংখ্যা"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:87
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:54
+msgid "Overwrite Existing Files"
+msgstr "আগের ফাইল ওভাররাইট করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:96
+msgid "Limit Filename Characters"
+msgstr "ফাইলের নামের অক্ষর সীমিত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:97
+msgid "Restrict characters in filenames to those supported only by Windows"
+msgstr "ফাইলের নামের অক্ষর কেবল উইন্ডোজ-সমর্থিত অক্ষরের মধ্যে সীমাবদ্ধ রাখুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:106
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:57
+msgid "Include Media Id in Title"
+msgstr "শিরোনামে মিডিয়া আইডি যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:107
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:58
+msgid "Add the media's id to its default title"
+msgstr "মিডিয়ার ডিফল্ট শিরোনামে এর আইডি যোগ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:116
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:61
+msgid "Include Auto-Generated Subtitles"
+msgstr "স্বয়ংক্রিয়ভাবে তৈরি সাবটাইটেল যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:117
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:62
+msgid ""
+"Show auto-generated subtitles to download in addition to available subtitles"
 msgstr ""
+"উপলব্ধ সাবটাইটেলের পাশাপাশি ডাউনলোডের জন্য স্বয়ংক্রিয়ভাবে তৈরি সাবটাইটেলও দেখান"
 
-#: crates/parabolic-windows/src/views/main_view.rs:245
-msgid "Checking for updates..."
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:126
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:65
+msgid "Include Super Resolution Formats"
+msgstr "সুপার রেজোলিউশন ফরম্যাট যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:127
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:66
+msgid ""
+"Show super (AI-scaled) resolution formats to download in addition to regular "
+"formats"
 msgstr ""
+"সাধারণ ফরম্যাটের পাশাপাশি ডাউনলোডের জন্য সুপার (এআই-স্কেলড) রেজোলিউশন ফরম্যাটও দেখান"
 
-#: crates/parabolic-windows/src/views/main_view.rs:259
-msgid "Check for Updates"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:136
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:69
+msgid "Preferred Video Codec"
+msgstr "পছন্দের ভিডিও কোডেক"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:137
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:70
+msgid ""
+"Prefer this codec when parsing video formats to show available to download"
+msgstr "ডাউনলোডযোগ্য ভিডিও ফরম্যাট খোঁজার সময় এই কোডেককে অগ্রাধিকার দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:146
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:72
+msgid "Preferred Audio Codec"
+msgstr "পছন্দের অডিও কোডেক"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:147
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:73
+msgid ""
+"Prefer this codec when parsing audio formats to show available to download"
+msgstr "ডাউনলোডযোগ্য অডিও ফরম্যাট খোঁজার সময় এই কোডেককে অগ্রাধিকার দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:156
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:75
+msgid "Preferred Subtitle Format"
+msgstr "পছন্দের সাবটাইটেল ফরম্যাট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:157
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:76
+msgid "Prefer this subtitle file format when downloading"
+msgstr "ডাউনলোডের সময় এই সাবটাইটেল ফাইল ফরম্যাটকে অগ্রাধিকার দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:166
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:78
+msgid "Preferred Frame Rate"
+msgstr "পছন্দের ফ্রেম রেট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:167
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:79
+msgid ""
+"Prefer this frame rate when parsing video formats to show available to "
+"download"
+msgstr "ডাউনলোডযোগ্য ভিডিও ফরম্যাট খোঁজার সময় এই ফ্রেম রেটকে অগ্রাধিকার দিন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:178
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:182
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:35
+msgid "Downloader"
+msgstr "ডাউনলোডার"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:185
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:81
+msgid "Use Part Files"
+msgstr "পার্ট ফাইল ব্যবহার করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:186
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:82
+msgid ""
+"Download media in separate .part files instead of directly into the output "
+"file"
+msgstr "সরাসরি আউটপুট ফাইলের পরিবর্তে আলাদা .part ফাইলে মিডিয়া ডাউনলোড করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:195
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:85
+msgid "Use SponsorBlock for YouTube"
+msgstr "ইউটিউবের জন্য SponsorBlock ব্যবহার করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:196
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:86
+msgid "Try to remove sponsored segments from videos"
+msgstr "ভিডিও থেকে স্পন্সর অংশ সরানোর চেষ্টা করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:205
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:89
+msgid "Limit Download Speed"
+msgstr "ডাউনলোড স্পিড সীমিত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:210
+msgid "Speed Limit (KiB/s)"
+msgstr "স্পিড লিমিট (KiB/s)"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:228
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:93
+msgid "Proxy URL"
+msgstr "প্রক্সি URL"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:237
+msgid "Cookies File"
+msgstr "কুকিজ ফাইল"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:248
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:268
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:99
+msgid "Select Cookies File"
+msgstr "কুকিজ ফাইল নির্বাচন করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:257
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:98
+msgid "Clear Cookies File"
+msgstr "কুকিজ ফাইল সরান"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:266
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:100
+msgid "Cookies from Browser"
+msgstr "ব্রাউজার থেকে কুকিজ"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:276
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:102
+msgid "aria2c"
+msgstr "aria2c"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:277
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:104
+msgid ""
+"An alternative downloader that may be faster in some regions compared to yt-"
+"dlp's native downloader"
 msgstr ""
+"একটি বিকল্প ডাউনলোডার, যা কিছু অঞ্চলে yt-dlp-এর নিজস্ব ডাউনলোডারের চেয়ে দ্রুততর হতে পারে"
 
-#: crates/parabolic-windows/src/views/main_view.rs:261
-#, fuzzy
-msgid "GitHub Repository"
-msgstr "গিটহাবের ভান্ডার"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:280
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:103
+msgid "Use aria2c"
+msgstr "aria2c ব্যবহার করুন"
 
-#: crates/parabolic-windows/src/views/main_view.rs:262
-#, fuzzy
-msgid "Report a Bug"
-msgstr "সমস্যার নিবন্ধীকরণ করুন"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:289
+msgid "Max Connections Per Server (-x)"
+msgstr "প্রতি সার্ভারে সর্বোচ্চ সংযোগ (-x)"
 
-#: crates/parabolic-windows/src/views/main_view.rs:263
-#, fuzzy
-msgid "Discussions"
-msgstr "আলোচনা"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:306
+msgid "Minimum Split Size (-k)"
+msgstr "ফাইল ভাগের সর্বনিম্ন আকার (-k)"
 
-#: crates/parabolic-windows/src/views/main_view.rs:292
-msgid "Home"
-msgstr "মূল পৃষ্ঠা"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:307
+msgid "The minimum size of which to split a file (in MiB)"
+msgstr "যে সর্বনিম্ন সাইজে ফাইল ভাগ করা হবে (MiB-এ)"
 
-#: crates/parabolic-windows/src/views/main_view.rs:297
-#, fuzzy
-msgid "Settings"
-msgstr "সমযোজনাদি(সেটিংস)"
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:326
+msgid "Specify extra arguments to pass to yt-dlp"
+msgstr "yt-dlp-এ পাঠানোর জন্য অতিরিক্ত আর্গুমেন্ট উল্লেখ করুন"
 
-#: crates/parabolic-windows/src/views/main_view.rs:316
-#: crates/parabolic-windows/src/views/main_view.rs:323
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:329
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:112
+msgid "yt-dlp Discovery Arguments"
+msgstr "yt-dlp খোঁজার আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:338
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:115
+msgid "yt-dlp Download Arguments"
+msgstr "yt-dlp ডাউনলোড আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:349
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:353
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:36
+msgid "Converter"
+msgstr "কনভার্টার"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:356
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:118
+msgid "Translate Metadata and Chapters"
+msgstr "মেটাডেটা ও চ্যাপ্টার অনুবাদ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:357
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:119
+msgid ""
+"Automatically translate embedded metadata and chapters to the app's language "
+"on supported sites and media"
+msgstr ""
+"সমর্থিত সাইট ও মিডিয়ায় যুক্ত মেটাডেটা ও চ্যাপ্টার স্বয়ংক্রিয়ভাবে অ্যাপের ভাষায় অনুবাদ হবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:366
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:122
+msgid "Embed Metadata"
+msgstr "মেটাডেটা এমবেড করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:376
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:125
+msgid "Remove Source Data"
+msgstr "সোর্স ডেটা সরান"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:377
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:126
+msgid "Clear metadata fields containing identifying download information"
+msgstr "ডাউনলোডের শনাক্তকারী তথ্য থাকা মেটাডেটা ফিল্ডগুলো মুছে ফেলুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:387
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:129
+msgid "Embed Thumbnails"
+msgstr "থাম্বনেইল যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:388
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:130
+msgid ""
+"If the file type does not support embedding, the thumbnail will be written "
+"to a separate image file"
+msgstr ""
+"ফাইলের ধরনে যুক্ত করা সমর্থিত না হলে থাম্বনেইলটি আলাদা ছবি ফাইল হিসেবে সেভ হবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:398
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:133
+msgid "Crop Audio Thumbnails"
+msgstr "অডিও থাম্বনেইল ক্রপ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:399
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:134
+msgid "Crop thumbnails of audio files to squares"
+msgstr "অডিও ফাইলের থাম্বনেইলগুলো বর্গাকারে ক্রপ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:409
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:137
+msgid "Embed Chapters"
+msgstr "চ্যাপ্টার যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:418
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:140
+msgid "Embed Subtitles"
+msgstr "সাবটাইটেল যুক্ত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:419
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:141
+msgid ""
+"If disabled or if embedding is not supported, downloaded subtitles will be "
+"saved to separate files"
+msgstr ""
+"নিষ্ক্রিয় থাকলে বা যুক্ত করা সমর্থিত না হলে ডাউনলোড করা সাবটাইটেল আলাদা ফাইলে সেভ হবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:428
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:144
+msgid "FFmpeg Threads"
+msgstr "FFmpeg থ্রেড"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:429
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:145
+msgid "Limit the number of threads used by ffmpeg"
+msgstr "ffmpeg-এর ব্যবহৃত থ্রেডের সংখ্যা সীমিত করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:440
+msgid "Postprocessing Arguments"
+msgstr "পোস্ট-প্রসেসিং আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:441
+msgid "Arguments will be shown for selection in the add download dialog"
+msgstr "'ডাউনলোড যোগ করুন' ডায়ালগে বাছাইয়ের জন্য আর্গুমেন্টগুলো দেখানো হবে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:443
+msgid "Add Postprocessing Argument"
+msgstr "পোস্ট-প্রসেসিং আর্গুমেন্ট যোগ করুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:457
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:149
+msgid "Argument"
+msgstr "আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:476
+msgid "Post Processor"
+msgstr "পোস্ট-প্রসেসর"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:480
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:154
+msgid "Executable"
+msgstr "এক্সিকিউটেবল"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/PreferencesDialog.blp:484
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:155
+msgid "Args"
+msgstr "আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:6
+msgctxt "Shortcut"
+msgid "Application"
+msgstr "অ্যাপ্লিকেশন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:19
+msgid "About Application"
+msgstr "অ্যাপ সম্পর্কে"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:24
+msgid "Quit"
+msgstr "বের হন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:30
+msgid "Folder"
+msgstr "ফোল্ডার"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:33
+msgid "Open Folder"
+msgstr "ফোল্ডার খুলুন"
+
+#: Nickvision.Parabolic.GNOME/Blueprints/ShortcutsDialog.blp:38
+msgid "Close Folder"
+msgstr "ফোল্ডার বন্ধ করুন"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:112
+msgid "Starting"
+msgstr "শুরু হচ্ছে"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:117
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:183
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:184
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:155
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:156
+msgid "Unknown"
+msgstr "অজানা"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:139
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:139
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:315
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:325
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:109
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:121
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:266
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:226
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:289
+msgid "Error"
+msgstr "ত্রুটি"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:147
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:116
+msgid "Success"
+msgstr "সফল"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:156
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:125
+msgid "Paused"
+msgstr "বিরতি"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:159
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:128
+msgid "Resume"
+msgstr "পুনরায় শুরু করুন"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:173
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:87
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:141
+msgid "Processing"
+msgstr "প্রসেস হচ্ছে"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:177
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:147
+#, csharp-format
+msgid "Sleeping for {0}"
+msgstr "{0} সময়ের জন্য বিরতিতে আছে"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:181
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:153
+#, csharp-format
+msgid "{0}% Complete • {1} • {2} Remaining"
+msgstr "{0}% সম্পন্ন • {1} • {2} বাকি"
+
+#: Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs:213
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:184
+msgid "Stopped"
+msgstr "বন্ধ হয়েছে"
+
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:286
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:270
+msgid "TXT Files (*.txt)"
+msgstr "TXT ফাইল (*.txt)"
+
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:378
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:478
+msgid "No Subtitles Available"
+msgstr "কোনো সাবটাইটেল পাওয়া যায়নি"
+
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:410
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:434
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:280
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:485
+#, csharp-format
+msgid "Total Duration: {0}"
+msgstr "মোট সময়কাল: {0}"
+
+#: Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs:463
+msgid "Properties"
+msgstr "বৈশিষ্ট্যসমূহ"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:81
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:59
+msgid "Clear All History?"
+msgstr "সব হিস্ট্রি মুছে ফেলবেন?"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:81
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:60
+msgid ""
+"Are you sure you want to clear all download history? This action is "
+"irreversible"
+msgstr ""
+"আপনি কি নিশ্চিত যে সব ডাউনলোড হিস্ট্রি মুছে ফেলতে চান? এই পরিবর্তন আর ফিরিয়ে আনা যাবে "
+"না"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:82
+msgid "Clear"
+msgstr "মুছুন"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:83
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:166
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:359
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:65
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:173
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:231
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:69
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:125
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:150
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:111
+msgid "Download Again"
+msgstr "আবার ডাউনলোড করুন"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:122
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:82
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:165
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:230
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:358
+msgid "Delete"
+msgstr "মুছে ফেলুন"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:129
+#, csharp-format
+msgid "Downloaded On: {0}"
+msgstr "ডাউনলোডের সময়: {0}"
+
+#: Nickvision.Parabolic.GNOME/Views/HistoryDialog.cs:140
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:46
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:48
+msgid "No History"
+msgstr "কোনো হিস্ট্রি নেই"
+
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:77
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:158
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:225
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:351
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:85
+msgid "Edit"
+msgstr "এডিট করুন"
+
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:97
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:52
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:54
+msgid "No Credentials"
+msgstr "কোনো লগইন তথ্য নেই"
+
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:140
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:326
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:123
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:228
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:291
 msgid "OK"
 msgstr "ঠিক আছে"
 
-#~ msgid "Download"
-#~ msgstr "অধঃগ্রহণ"
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:164
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:144
+msgid "Delete Credential?"
+msgstr "লগইন তথ্য মুছে ফেলবেন?"
+
+#: Nickvision.Parabolic.GNOME/Views/KeyringDialog.cs:164
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:145
+msgid ""
+"Are you sure you want to delete this credential? This action is irreversible"
+msgstr ""
+"আপনি কি নিশ্চিত যে এই লগইন তথ্যটি মুছে ফেলতে চান? এই পরিবর্তন আর ফিরিয়ে আনা যাবে না"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:197
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:138
+msgid "Don't show this message again"
+msgstr "এই বার্তাটি আর দেখাবেন না"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:198
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:142
+msgid "Legal Copyright Disclaimer"
+msgstr "কপিরাইট সংক্রান্ত আইনি ঘোষণা"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:198
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:151
+msgid ""
+"Videos on YouTube and other sites may be subject to DMCA protection. The "
+"authors of Parabolic do not endorse, and are not responsible for, the use of "
+"this application in means that will violate these laws."
+msgstr ""
+"ইউটিউব ও অন্যান্য সাইটের ভিডিওগুলো DMCA সুরক্ষার আওতাভুক্ত হতে পারে। এসব আইন লঙ্ঘন করে এই "
+"অ্যাপ্লিকেশনটি ব্যবহার করা Parabolic-এর নির্মাতারা সমর্থন করেন না এবং এর জন্য কোনো দায়ভার "
+"গ্রহণ করেন না।"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:199
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:157
+msgid "I understand"
+msgstr "আমি বুঝতে পেরেছি"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:211
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:172
+msgid "Recover Downloads?"
+msgstr "ডাউনলোড পুনরুদ্ধার করবেন?"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:211
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:173
+msgid ""
+"There are downloads available to recover from when Parabolic crashed. Would "
+"you like to download them again?"
+msgstr ""
+"Parabolic ক্র্যাশ হওয়ার আগের কিছু ডাউনলোড রিকভার করার জন্য রয়েছে। আপনি কি সেগুলো আবার "
+"ডাউনলোড করতে চান?"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:212
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:243
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:61
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:146
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:174
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:206
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:252
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:213
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:244
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:62
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:147
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:175
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:207
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:253
+msgid "No"
+msgstr "না"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:242
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:205
+msgid ""
+"There are downloads still in progress. Would you like to stop them and exit?"
+msgstr "এখনও ডাউনলোড চলছে। আপনি কি সেগুলো বন্ধ করে অ্যাপ থেকে বের হতে চান?"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:272
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:88
+msgid "View"
+msgstr "দেখুন"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:282
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:297
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:68
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:242
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:248
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:254
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:273
+msgid "Update"
+msgstr "আপডেট করুন"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:287
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:302
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:421
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:405
+#, csharp-format
+msgid "Downloading update: {0}%"
+msgstr "আপডেট ডাউনলোড হচ্ছে: {0}%"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:312
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:260
+msgid "Details"
+msgstr "বিস্তারিত"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:317
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:23
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:39
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:49
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:277
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: Nickvision.Parabolic.GNOME/Views/MainWindow.cs:453
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:97
+msgid "GitHub Repo"
+msgstr "GitHub রিপো"
+
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:151
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:287
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:97
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:180
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:241
+msgid "No file selected"
+msgstr "কোনো ফাইল নির্বাচন করা হয়নি"
+
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:245
+msgid "No Arguments"
+msgstr "কোনো আর্গুমেন্ট নেই"
+
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:357
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:250
+msgid "Delete Argument?"
+msgstr "আর্গুমেন্ট মুছে ফেলবেন?"
+
+#: Nickvision.Parabolic.GNOME/Views/PreferencesDialog.cs:357
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:251
+msgid ""
+"Are you sure you want to delete this post-processor argument? This action is "
+"irreversible"
+msgstr ""
+"আপনি কি নিশ্চিত যে এই পোস্ট-প্রসেসর আর্গুমেন্টটি মুছে ফেলতে চান? এই পরিবর্তন আর "
+"ফিরিয়ে আনা যাবে না"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:169
+msgid "An error occurred while adding playlist downloads"
+msgstr "প্লেলিস্টের ডাউনলোড যোগ করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:244
+msgid "An error occurred while adding the single download"
+msgstr "ডাউনলোডটি যোগ করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:261
+msgid "No media was found at the provided URL"
+msgstr "প্রদত্ত URL-এ কোনো মিডিয়া পাওয়া যায়নি"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:309
+#: Nickvision.Parabolic.Shared/Models/Format.cs:354
+#: Nickvision.Parabolic.Shared/Models/Format.cs:355
+#: Nickvision.Parabolic.Shared/Models/VideoResolution.cs:37
+#: Nickvision.Parabolic.Shared/Models/VideoResolution.cs:79
+msgid "Worst"
+msgstr "সর্বনিম্ন"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:310
+#: Nickvision.Parabolic.Shared/Models/Format.cs:352
+#: Nickvision.Parabolic.Shared/Models/Format.cs:353
+#: Nickvision.Parabolic.Shared/Models/VideoResolution.cs:33
+#: Nickvision.Parabolic.Shared/Models/VideoResolution.cs:75
+msgid "Best"
+msgstr "সর্বোচ্চ"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:335
+msgid "Video (Generic)"
+msgstr "ভিডিও (জেনেরিক)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:336
+msgid "MP4 (Video)"
+msgstr "MP4 (ভিডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:337
+msgid "WEBM (Video)"
+msgstr "WEBM (ভিডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:338
+msgid "MKV (Video)"
+msgstr "MKV (ভিডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:339
+msgid "MOV (Video)"
+msgstr "MOV (ভিডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:340
+msgid "AVI (Video)"
+msgstr "AVI (ভিডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:342
+msgid "Audio (Generic)"
+msgstr "অডিও (জেনেরিক)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:343
+msgid "MP3 (Audio)"
+msgstr "MP3 (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:344
+msgid "M4A (Audio)"
+msgstr "M4A (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:345
+msgid "OPUS (Audio)"
+msgstr "OPUS (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:346
+msgid "FLAC (Audio)"
+msgstr "FLAC (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:347
+msgid "WAV (Audio)"
+msgstr "WAV (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:348
+msgid "OGG (Audio)"
+msgstr "OGG (অডিও)"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:381
+msgid "An error occurred while discovering media"
+msgstr "মিডিয়া খোঁজার সময় একটি ত্রুটি ঘটেছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:395
+msgid "Use manual credential"
+msgstr "ম্যানুয়াল লগইন তথ্য ব্যবহার করুন"
+
+#: Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs:414
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:60
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:75
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:105
+#: Nickvision.Parabolic.Shared/Models/Format.cs:356
+#: Nickvision.Parabolic.Shared/Models/Format.cs:357
+msgid "None"
+msgstr "কোনোটিই নয়"
+
+#: Nickvision.Parabolic.Shared/Controllers/KeyringViewController.cs:29
+msgid "A credential with that name already exists"
+msgstr "এই নামে একটি লগইন তথ্য ইতিমধ্যে রয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/KeyringViewController.cs:33
+msgid "The name of the credential cannot be empty"
+msgstr "লগইন তথ্যের নাম খালি রাখা যাবে না"
+
+#: Nickvision.Parabolic.Shared/Controllers/KeyringViewController.cs:37
+#: Nickvision.Parabolic.Shared/Controllers/KeyringViewController.cs:79
+msgid "Either the credential username or password must be set"
+msgstr "লগইন তথ্যের ইউজারনেম অথবা পাসওয়ার্ডের যেকোনো একটি অবশ্যই দিতে হবে"
+
+#: Nickvision.Parabolic.Shared/Controllers/KeyringViewController.cs:75
+msgid "A credential with that name does not exist"
+msgstr "এই নামে কোনো লগইন তথ্য নেই"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:61
+msgid "Parabolic"
+msgstr "প্যারাবোলিক"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:62
+msgid "Download web video and audio."
+msgstr "ওয়েব ভিডিও এবং অডিও ডাউনলোড করুন।"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:63
+msgid "Matrix Chat"
+msgstr "ম্যাট্রিক্স চ্যাট"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:65
+msgid "Contributors on GitHub ❤️"
+msgstr "GitHub-এ অবদানকারীরা ❤️"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:67
+msgid "Fyodor Sobolev"
+msgstr "ফিওদর সোবোলেভ"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:69
+msgid "David Lapshin"
+msgstr "David Lapshin"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:70
+msgid "translation-credits"
+msgstr "অনুবাদক ক্রেডিট"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:159
+#, csharp-format
+msgid "New {0} update available: {1}"
+msgstr "নতুন {0} আপডেট পাওয়া যাচ্ছে: {1}"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:168
+#, csharp-format
+msgid "New yt-dlp update available: {0}"
+msgstr "নতুন yt-dlp আপডেট পাওয়া যাচ্ছে: {0}"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:176
+#, csharp-format
+msgid "New deno update available: {0}"
+msgstr "নতুন deno আপডেট পাওয়া যাচ্ছে: {0}"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:186
+msgid "No update available"
+msgstr "কোনো আপডেট নেই"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:200
+msgid "An error occurred while clearing completed downloads"
+msgstr "সম্পন্ন ডাউনলোডগুলো মুছতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:218
+msgid "An error occurred while clearing recoverable downloads"
+msgstr "রিকভারযোগ্য ডাউনলোডগুলো মুছতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:235
+msgid "An error occurred while clearing queued downloads"
+msgstr "অপেক্ষমাণ ডাউনলোডগুলো মুছে ফেলার সময় একটি ত্রুটি ঘটেছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:249
+#, csharp-format
+msgid "Deno {0} installed successfully"
+msgstr "Deno {0} সফলভাবে ইনস্টল হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:253
+msgid "Unable to download and install the Deno update"
+msgstr "Deno আপডেট ডাউনলোড ও ইনস্টল করা যায়নি"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:282
+msgid "An error occurred while pausing the download"
+msgstr "ডাউনলোডটিতে বিরতি দেওয়ার সময় একটি ত্রুটি ঘটেছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:300
+msgid "An error occurred while recovering downloads"
+msgstr "ডাউনলোডগুলো রিকভার করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:317
+msgid "An error occurred while resuming the download"
+msgstr "ডাউনলোড আবার চালু করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:335
+msgid "An error occurred while retrying failed downloads"
+msgstr "ব্যর্থ ডাউনলোডগুলো পুনরায় চেষ্টা করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:352
+msgid "An error occurred while retrying the download"
+msgstr "ডাউনলোডটি পুনরায় চেষ্টা করতে সমস্যা হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:370
+msgid "An error occurred while stopping all downloads"
+msgstr "সব ডাউনলোড বন্ধ করার সময় একটি ত্রুটি ঘটেছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:387
+msgid "An error occurred while stopping the download"
+msgstr "ডাউনলোডটি বন্ধ করার সময় একটি ত্রুটি ঘটেছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:401
+#, csharp-format
+msgid "Starting {0} installer..."
+msgstr "{0} ইনস্টলার চালু হচ্ছে..।"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:405
+msgid "Unable to download and install the update"
+msgstr "আপডেটটি ডাউনলোড ও ইনস্টল করা সম্ভব হয়নি"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:414
+#, csharp-format
+msgid "yt-dlp installed successfully"
+msgstr "yt-dlp সফলভাবে ইনস্টল হয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs:418
+msgid "Unable to download and install the yt-dlp update"
+msgstr "yt-dlp আপডেটটি ডাউনলোড ও ইনস্টল করা সম্ভব হয়নি"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:39
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:87
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:118
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:132
+msgid "Any"
+msgstr "যেকোনো"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:40
+msgid "FLAC (ALAC)"
+msgstr "FLAC (ALAC)"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:41
+msgid "WAV (AIFF)"
+msgstr "WAV (AIFF)"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:49
+msgid "System"
+msgstr "সিস্টেম"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:61
+msgid "Firefox"
+msgstr "ফায়ারফক্স"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:65
+msgid "Brave"
+msgstr "ব্রেভ"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:66
+msgid "Chrome"
+msgstr "ক্রোম"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:67
+msgid "Chromium"
+msgstr "ক্রোমিয়াম"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:68
+msgid "Edge"
+msgstr "এজ"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:69
+msgid "Opera"
+msgstr "অপেরা"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:70
+msgid "Vivaldi"
+msgstr "ভিভাল্ডি"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:71
+msgid "Whale"
+msgstr "হোয়েল"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:88
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:89
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:90
+#: Nickvision.Parabolic.Shared/Models/Format.cs:269
+#: Nickvision.Parabolic.Shared/Models/Format.cs:270
+#: Nickvision.Parabolic.Shared/Models/Format.cs:271
+#, csharp-format
+msgid "{0} FPS"
+msgstr "{0} এফপিএস"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:94
+msgid "Never"
+msgstr "কখনোই নয়"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:95
+msgid "1 Day"
+msgstr "১ দিন"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:96
+msgid "1 Week"
+msgstr "১ সপ্তাহ"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:97
+msgid "1 Month"
+msgstr "১ মাস"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:98
+msgid "3 Months"
+msgstr "৩ মাস"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:99
+msgid "6 Months"
+msgstr "৬ মাস"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:100
+msgid "1 Year"
+msgstr "১ বছর"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:101
+msgid "Forever"
+msgstr "চিরকাল"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:126
+msgctxt "Theme"
+msgid "Light"
+msgstr "লাইট"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:127
+msgctxt "Theme"
+msgid "Dark"
+msgstr "ডার্ক"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:128
+msgctxt "Theme"
+msgid "System"
+msgstr "সিস্টেম"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:135
+msgid "H.264 (AVC)"
+msgstr "H.264 (AVC)"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:136
+msgid "H.265 (HEVC)"
+msgstr "H.265 (HEVC)"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:366
+msgid "An argument with that name already exists"
+msgstr "এই নামে একটি আর্গুমেন্ট ইতিমধ্যে রয়েছে"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:370
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:402
+msgid "The name of the argument cannot be empty"
+msgstr "আর্গুমেন্টের নাম ফাকা রাখা যাবে না"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:374
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:406
+msgid "The arguments of the argument cannot be empty"
+msgstr "আর্গুমেন্টের মান খালি রাখা যাবে না"
+
+#: Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs:398
+msgid "An argument with that name does not exist"
+msgstr "এই নামে কোনো আর্গুমেন্ট নেই"
+
+#: Nickvision.Parabolic.Shared/Models/Download.cs:98
+msgid "The file already exists and overwriting is disabled."
+msgstr "ফাইলটি ইতিমধ্যে বিদ্যমান এবং প্রতিস্থাপন বন্ধ রয়েছে।"
+
+#: Nickvision.Parabolic.Shared/Models/Download.cs:115
+msgid "Starting download..."
+msgstr "ডাউনলোড শুরু হচ্ছে..।"
+
+#: Nickvision.Parabolic.Shared/Models/Format.cs:250
+#: Nickvision.Parabolic.Shared/Models/Format.cs:304
+msgid "Audio Description"
+msgstr "অডিও বিবরণ"
+
+#: Nickvision.Parabolic.Shared/Models/Format.cs:335
+#, csharp-format
+msgid "{0:0.00} GiB"
+msgstr "{0:0.00} GiB"
+
+#: Nickvision.Parabolic.Shared/Models/Format.cs:339
+#, csharp-format
+msgid "{0:0.00} MiB"
+msgstr "{0:0.00} MiB"
+
+#: Nickvision.Parabolic.Shared/Models/Format.cs:343
+#, csharp-format
+msgid "{0:0.00} KiB"
+msgstr "{0:0.00} KiB"
+
+#: Nickvision.Parabolic.Shared/Models/Format.cs:347
+#, csharp-format
+msgid "{0:0.00} B"
+msgstr "{0:0.00} B"
+
+#: Nickvision.Parabolic.Shared/Models/SubtitleLanguage.cs:49
+#, csharp-format
+msgid "{0} (Auto-generated)"
+msgstr "{0} (অটো-জেনারেটেড)"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:22
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:100
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:417
+#, csharp-format
+msgid "About {0}"
+msgstr "{0} সম্পর্কে"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:26
+msgid "Changelog"
+msgstr "পরিবর্তন তালিকা"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:27
+msgid "Debugging"
+msgstr "ডিবাগিং"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:28
+msgid "Credits"
+msgstr "কৃতজ্ঞতা স্বীকার"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:34
+msgid "Copy Debug Information"
+msgstr "ডিবাগ তথ্য কপি করুন"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:37
+#, csharp-format
+msgid ""
+"Developers:\n"
+"{0}\n"
+"\n"
+"Designers:\n"
+"{1}\n"
+"\n"
+"Artists:\n"
+"{2}"
+msgstr ""
+"ডেভেলপার:\n"
+"{0}\n"
+"\n"
+"ডিজাইনার:\n"
+"{1}\n"
+"\n"
+"শিল্পী:\n"
+"{2}"
+
+#: Nickvision.Parabolic.WinUI/Controls/AboutDialog.xaml.cs:41
+#, csharp-format
+msgid ""
+"Developers:\n"
+"{0}\n"
+"\n"
+"Designers:\n"
+"{1}\n"
+"\n"
+"Artists:\n"
+"{2}\n"
+"\n"
+"Translators:\n"
+"{3}"
+msgstr ""
+"ডেভেলপার:\n"
+"{0}\n"
+"\n"
+"ডিজাইনার:\n"
+"{1}\n"
+"\n"
+"শিল্পী:\n"
+"{2}\n"
+"\n"
+"অনুবাদক:\n"
+"{3}"
+
+#: Nickvision.Parabolic.WinUI/Controls/DownloadRow.xaml.cs:50
+msgid "Log"
+msgstr "লগ"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:69
+msgid "Enter media url here"
+msgstr "এখানে মিডিয়া url লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:75
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:88
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:122
+msgid "Enter username here"
+msgstr "এখানে ইউজারনেম লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:77
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:93
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:123
+msgid "Enter password here"
+msgstr "এখানে পাসওয়ার্ড লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:82
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:93
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:118
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:128
+msgid "Warning"
+msgstr "সতর্কতা"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:83
+msgid ""
+"Parabolic will download media based off of previously configured options and "
+"sensible defaults. Options including save folder, format, and subtitle "
+"selection will not be shown."
+msgstr ""
+"arabolic আগের সেট করা অপশন ও ডিফল্ট সেটিংস অনুযায়ী মিডিয়া ডাউনলোড করবে। সংরক্ষণের "
+"ফোল্ডার, ফরম্যাট ও সাবটাইটেল বাছাইয়ের অপশনগুলো দেখানো হবে না।"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:94
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:119
+msgid ""
+"Generic types do not support embedding thumbnails and subtitles. If "
+"necessary, please select a specific type that is known to support embedding "
+"to prevent separate files from being written."
+msgstr ""
+"জেনেরিক ধরনে থাম্বনেইল ও সাবটাইটেল যুক্ত করা যায় না। প্রয়োজনে আলাদা ফাইল তৈরি হওয়া আটকাতে "
+"যুক্ত করা সমর্থন করে এমন নির্দিষ্ট ধরন বাছাই করুন।"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:97
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:130
+msgid "No Subtitles"
+msgstr "কোনো সাবটাইটেল নেই"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:98
+msgid "No subtitles were found for this media."
+msgstr "এই মিডিয়ার জন্য কোনো সাবটাইটেল পাওয়া যায়নি।"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:129
+msgid ""
+"Numbering will be applied to titles of selected items in succession on "
+"download."
+msgstr ""
+"ডাউনলোডের সময় নির্বাচিত আইটেমগুলোর শিরোনামে ধারাবাহিকভাবে নম্বর যুক্ত হবে।ডাউনলোডের সময় "
+"নির্বাচিত আইটেমগুলোর শিরোনামে ধারাবাহিকভাবে নম্বর যুক্ত হবে।"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:131
+msgid "No subtitles were found in this playlist."
+msgstr "এই প্লেলিস্টে কোনো সাবটাইটেল পাওয়া যায়নি।"
+
+#: Nickvision.Parabolic.WinUI/Views/AddDownloadDialog.xaml.cs:229
+msgid "Configure Download"
+msgstr "ডাউনলোড কনফিগার করুন"
+
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:40
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:50
+msgid "Search..."
+msgstr "খুঁজুন..।"
+
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:41
+msgid "Sort"
+msgstr "ক্রম অনুযায়ী সাজান"
+
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:45
+msgid "Please wait..."
+msgstr "অনুগ্রহ করে অপেক্ষা করুন..।"
+
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:47
+msgid "There are no downloads in your history"
+msgstr "আপনার হিস্ট্রিতে কোনো ডাউনলোড নেই"
+
+#: Nickvision.Parabolic.WinUI/Views/HistoryDialog.xaml.cs:49
+msgid "There are no downloads found with the current filters"
+msgstr "বর্তমান ফিল্টার অনুযায়ী কোনো ডাউনলোড পাওয়া যায়নি"
+
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:53
+msgid "There are no credentials in your keyring"
+msgstr "আপনার কিরিংয়ে কোনো লগইন তথ্য নেই"
+
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:55
+msgid "There are no credentials found with the current filters"
+msgstr "বর্তমান ফিল্টার অনুযায়ী কোনো লগইন তথ্য পাওয়া যায়নি"
+
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:77
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:152
+msgid "Enter name here"
+msgstr "এখানে নাম লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/KeyringDialog.xaml.cs:83
+msgid "Enter url here"
+msgstr "এখানে url লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:82
+msgid "File"
+msgstr "ফাইল"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:84
+msgid "Exit"
+msgstr "বের হন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:87
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:107
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:32
+msgid "Settings"
+msgstr "সেটিংস"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:95
+msgid "Help"
+msgstr "সাহায্য"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:96
+msgid "Check for Updates"
+msgstr "আপডেট খুঁজুন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:98
+msgid "Report a Bug"
+msgstr "বাগ রিপোর্ট করুন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:99
+msgid "Discussions"
+msgstr "আলোচনা"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:101
+#, csharp-format
+msgid "You are running a preview version of {0}"
+msgstr "আপনি {0}-এর একটি প্রিভিউ ভার্সন চালাচ্ছেন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:102
+msgid "Thank you for testing the upcoming features and changes! ❤️"
+msgstr "আসন্ন ফিচার ও পরিবর্তনগুলো পরীক্ষা করার জন্য আপনাকে ধন্যবাদ! ❤️"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:121
+msgid "Credential Required"
+msgstr "লগইন তথ্য প্রয়োজন"
+
+#: Nickvision.Parabolic.WinUI/Views/MainWindow.xaml.cs:124
+msgid "Submit"
+msgstr "জমা দিন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:43
+msgid "Update Parabolic and dependencies, such as yt-dlp, to beta versions"
+msgstr "Parabolic এবং yt-dlp-এর মতো ডিপেন্ডেন্সিগুলো বেটা সংস্করণে আপডেট করুন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:44
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:48
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:55
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:59
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:63
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:67
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:83
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:87
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:90
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:105
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:120
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:123
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:127
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:131
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:135
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:138
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:142
+msgid "On"
+msgstr "চালু"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:45
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:49
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:56
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:60
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:64
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:68
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:84
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:88
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:91
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:106
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:121
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:124
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:128
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:132
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:136
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:139
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:143
+msgid "Off"
+msgstr "বন্ধ"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:53
+msgid "Max Number of Active Downloads"
+msgstr "সর্বোচ্চ সক্রিয় ডাউনলোডের সংখ্যা"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:92
+msgid "Speed Limit"
+msgstr "স্পিড লিমিট"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:94
+msgid "Enter proxy url here"
+msgstr "এখানে প্রক্সি url লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:95
+msgid "Cookies from File"
+msgstr "ফাইল থেকে কুকিজ"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:96
+msgid "Upload a txt cookies file from unlisted browsers"
+msgstr "তালিকায় না থাকা ব্রাউজারগুলোর জন্য একটি txt কুকিজ ফাইল আপলোড করুন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:107
+msgid "Max Connections Per Server"
+msgstr "প্রতি সার্ভারে সর্বোচ্চ কানেকশন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:108
+msgid "Corresponds to -x option"
+msgstr "এটি -x অপশনের অনুরূপ"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:109
+msgid "Minimum Split Size (MiB)"
+msgstr "ফাইল ভাগের সর্বনিম্ন আকার (MiB)"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:110
+msgid "Corresponds to -k option"
+msgstr "এটি -k অপশনের অনুরূপ"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:113
+msgid "Extra arguments to pass to yt-dlp when discovering media"
+msgstr "মিডিয়া খোঁজার সময় yt-dlp-এ পাঠানোর অতিরিক্ত আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:114
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:117
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:156
+msgid "Enter args here"
+msgstr "এখানে আর্গুমেন্ট লিখুন"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:116
+msgid "Extra arguments to pass to yt-dlp when downloading media"
+msgstr "মিডিয়া ডাউনলোডের সময় yt-dlp-এ পাঠানোর অতিরিক্ত আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:147
+msgid "Post-Processor Arguments"
+msgstr "পোস্ট-প্রসেসর আর্গুমেন্ট"
+
+#: Nickvision.Parabolic.WinUI/Views/SettingsPage.xaml.cs:153
+msgid "Post-Processor"
+msgstr "পোস্ট-প্রসেসর"
 
 #, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "তথ্য ইতিমধ্যেই বর্তমান এবং পুনঃলিখন নিষিদ্ধ"
-
-#, fuzzy
-#~ msgid "Starting download..."
-#~ msgstr "অধঃগ্রহণ থামান"
-
-#, fuzzy
-#~ msgctxt "Night"
-#~ msgid "Good Morning, {}!"
-#~ msgstr "শুভ ব্রহ্মমুহূর্তম্"
-
-#, fuzzy
-#~ msgctxt "Morning"
-#~ msgid "Good Morning, {}!"
-#~ msgstr "সুপ্রভাতঃ"
-
-#, fuzzy
-#~ msgid "Good Afternoon, {}!"
-#~ msgstr "শুভোদয়োম্"
-
-#, fuzzy
-#~ msgid "Good Evening, {}!"
-#~ msgstr "শুভ সন্ধ্যাম্"
-
-#, fuzzy
-#~ msgid "Hide Password"
+#~ msgid "Password Required"
 #~ msgstr "পাসওয়ার্ড"
 
-#, fuzzy
-#~ msgid "Show Password"
-#~ msgstr "পাসওয়ার্ড"
-
-#, fuzzy
-#~ msgid "Credential"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#~ msgid "Cancel"
-#~ msgstr "বাতিল"
-
-#~ msgid "Name"
-#~ msgstr "নাম"
-
-#, fuzzy
-#~ msgid "Optional"
-#~ msgstr "উচ্চতর বিকল্পাদি"
-
-#~ msgid "Username"
-#~ msgstr "ব্যবহারকারীর নাম"
-
-#~ msgid "Password"
-#~ msgstr "পাসওয়ার্ড"
-
-#, fuzzy
-#~ msgid "A password is required."
-#~ msgstr "পাসওয়ার্ড"
-
-#, fuzzy
-#~ msgid "Postprocessing Argument"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Post Processor"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Modify Chapters"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Split Chapters"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Video Remuxer"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Video Converter"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Metadata"
-#~ msgstr "পরাতথ্যের যুক্তি"
-
-#, fuzzy
-#~ msgid "Embed Subtitle"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Embed Thumbnail"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Subtitles Converter"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Thumbnails Converter"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "FFmpeg"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Argument"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "An argument is required."
-#~ msgstr "পাসওয়ার্ড"
-
-#, fuzzy
-#~ msgid "(None)"
-#~ msgstr "কোনোটিই নয়"
-
-#, fuzzy
-#~ msgid "Remove Credential"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "{} credential"
-#~ msgid_plural "{} credentials"
-#~ msgstr[0] "গুরুত্বপূর্ণ তথ্য মুছুন?"
-#~ msgstr[1] "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "{} of {} credential"
-#~ msgid_plural "{} of {} credentials"
-#~ msgstr[0] "গুরুত্বপূর্ণ তথ্য মুছুন?"
-#~ msgstr[1] "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "No Credentials Found"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "No Credential Selected"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "No Credentials"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#~ msgid "Keyring"
-#~ msgstr "কিরিং"
-
-#, fuzzy
-#~ msgid "Add Credential"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Edit Credential"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#~ msgid "Quit"
-#~ msgstr "নিস্ক্রমণ"
-
-#, fuzzy
-#~ msgid "Cookies File"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Remove Argument"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#~ msgid "Close"
-#~ msgstr "বন্ধ"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "Downloads"
-#~ msgstr "অধঃগ্রহণাদি"
-
-#~ msgid "User Interface"
-#~ msgstr "ব্যবহারকারীর দৃষ্টিতে"
-
-#, fuzzy
-#~ msgctxt "Theme"
-#~ msgid "Light"
-#~ msgstr "শুভ্র"
-
-#, fuzzy
-#~ msgctxt "Theme"
-#~ msgid "Dark"
-#~ msgstr "গাঢ়"
-
-#, fuzzy
-#~ msgctxt "Language"
-#~ msgid "System"
-#~ msgstr "সিস্টেমের"
-
-#, fuzzy
-#~ msgid "Keep Download History For"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "Process"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#~ msgid "Preferences"
-#~ msgstr "পচ্ছন্দাদি"
-
-#, fuzzy
-#~ msgid "Audio Codec"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Video Codec"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Subtitle Format"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Advanced"
-#~ msgstr "উচ্চতর বিকল্পাদি"
-
-#, fuzzy
-#~ msgid "Arguments"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Maximum Active Downloads"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "পূর্বস্থিত তথ্যের পুনর্লিখন"
-
-#, fuzzy
-#~ msgid "Limit Download Speed"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Cookies"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Browser"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Browse"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Clear"
-#~ msgstr "অধঃগ্রহণ থামান"
-
-#~ msgid "Embed Metadata"
-#~ msgstr "পরাতথ্যের যুক্তি"
-
-#, fuzzy
-#~ msgid "Thumbnails"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Embed Thumbnails"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Crop Audio Thumbnails"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Chapters"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Embed Chapters"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Embed Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Threads"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Credentials"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "About"
-#~ msgstr "সম্বন্ধে {০}"
-
-#, fuzzy
-#~ msgid "Start"
-#~ msgstr "সমযোজনাদি(সেটিংস)"
-
-#, fuzzy
-#~ msgid "Version {}"
-#~ msgstr "মুক্তি সংখ্যা: {০}"
-
-#, fuzzy
-#~ msgid "Unable to add the credential."
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Unable to read the credential."
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Browse…"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Download Media"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Exit Full Screen"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgctxt "Settings"
-#~ msgid "History"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "Extra yt-dlp Download Arguments"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "Extra yt-dlp Discovery Arguments"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Manage Arguments…"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Add Argument"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Edit Argument"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "System Default"
-#~ msgstr "পূর্বোক্ত"
-
-#, fuzzy
-#~ msgid "Parabolic Help"
-#~ msgstr "প্যারাবোলিক"
-
-#~ msgid "Media URL"
-#~ msgstr "মিডিয়ার URL"
-
-#, fuzzy
-#~ msgid "Select Batch File"
-#~ msgstr "সংগ্রাহক তথ্যপথ বাছুন"
-
-#, fuzzy
-#~ msgid "Use Authentication"
-#~ msgstr "বৈধতা যাচাই"
-
-#, fuzzy
-#~ msgid "Download Immediately as Video"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Download Immediately as Audio"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Configure"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#, fuzzy
-#~ msgid "Search Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#~ msgid "File Name"
-#~ msgstr "তথ্যের নাম"
-
-#~ msgid "Save Folder"
-#~ msgstr "অধঃগ্রহণের তথ্যপথ"
-
-#~ msgid "Select Save Folder"
-#~ msgstr "সংগ্রাহক তথ্যপথ বাছুন"
-
-#~ msgid "File Type"
-#~ msgstr "তথ্যের ধরণ"
-
-#, fuzzy
-#~ msgid "Search subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Available Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Post Processor Argument"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#~ msgid "Start Time"
-#~ msgstr "সূচনার সময়"
-
-#~ msgid "End Time"
-#~ msgstr "শেষ হওয়ার সময়"
-
-#, fuzzy
-#~ msgid "Items"
-#~ msgstr "একটিও নয়"
-
-#, fuzzy
-#~ msgid "Reverse Download Order"
-#~ msgstr "পুনঃ অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Number Titles"
-#~ msgstr "ভিডিও সংখ্যা"
-
-#, fuzzy
-#~ msgid "Available Items"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "View Log"
-#~ msgstr "ক্রিয়াকর্ম দেখুন"
-
-#, fuzzy
-#~ msgid "Stop"
-#~ msgstr "স্তব্ধিত"
-
-#~ msgid "Play"
-#~ msgstr "চালাও"
-
-#, fuzzy
-#~ msgid "Open"
-#~ msgstr "অধঃগ্রহণের তথ্যপথটি খুলুন"
-
-#, fuzzy
-#~ msgid "Copy Log to Clipboard"
-#~ msgstr "লেখনপট্টিকা(ক্লিপবোর্ড)-তে অনুলিপি করুন"
-
-#, fuzzy
-#~ msgid "Clear All"
-#~ msgstr "অধঃগ্রহণ থামান"
-
-#, fuzzy
-#~ msgid "Loading"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#~ msgid "Keyboard Shortcuts"
-#~ msgstr "কিবোর্ডের সংক্ষিপ্তাদি"
-
-#, fuzzy
-#~ msgid "Stop All Remaining"
-#~ msgstr "অধঃগ্রহণ থামান"
-
-#, fuzzy
-#~ msgid "Retry All Failed"
-#~ msgstr "পুনঃ অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Clear All Queued"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#, fuzzy
-#~ msgid "Clear All Completed"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#, fuzzy
-#~ msgid "All"
-#~ msgstr "সকল"
-
-#~ msgid "Queued"
-#~ msgstr "সারিবদ্ধিত"
-
-#~ msgid "Completed"
-#~ msgstr "সম্পূর্ণ"
-
-#, fuzzy
-#~ msgid "Manage Download"
-#~ msgstr "অধঃগ্রহণাদি"
-
-#, fuzzy
-#~ msgid "No Downloads"
-#~ msgstr "অধঃগ্রহণাদি"
-
-#, fuzzy
-#~ msgid "There are no downloads of this type"
-#~ msgstr "অধঃগ্রহণ সমাপ্ত"
-
-#, fuzzy
-#~ msgid "The amount of time to keep past downloads in the app's history"
-#~ msgstr "অধঃগ্রহণ সমাপ্ত"
-
-#, fuzzy
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#, fuzzy
-#~ msgid "Downloader"
-#~ msgstr "অধঃগ্রহণ"
-
-#~ msgid "Select Cookies File"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#, fuzzy
-#~ msgid "Clear Cookies File"
-#~ msgstr "কুকিসের তথ্যপথ বেছে নিন"
-
-#~ msgid "Converter"
-#~ msgstr "পরিবর্তক"
-
-#, fuzzy
-#~ msgid "Add Postprocessing Argument"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Folder"
-#~ msgstr "অধঃগ্রহণের তথ্যপথটি খুলুন"
-
-#, fuzzy
-#~ msgid "Open Folder"
-#~ msgstr "অধঃগ্রহণের তথ্যপথ"
-
-#, fuzzy
-#~ msgid "Close Folder"
-#~ msgstr "অধঃগ্রহণের তথ্যপথ"
-
-#, fuzzy
-#~ msgid "Starting"
-#~ msgstr "সমযোজনাদি(সেটিংস)"
-
-#~ msgid "Success"
-#~ msgstr "সফল"
-
-#~ msgid "Stopped"
-#~ msgstr "স্তব্ধিত"
-
-#, fuzzy
-#~ msgid "No Subtitles Available"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy
-#~ msgid "Download Again"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy, csharp-format
-#~ msgid "Downloaded On: {0}"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "Delete Credential?"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Recover Downloads?"
-#~ msgstr "পুনঃ অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid ""
-#~ "There are downloads available to recover from when Parabolic crashed. "
-#~ "Would you like to download them again?"
-#~ msgstr ""
-#~ "কিছু অধঃগ্রহণাদি এখনও চলছে।\n"
-#~ "আপনি নিশ্চিতভাবে প্যারাবোলিক বন্ধ করতে ও অধঃগ্রহণাদি থামাতে চান?"
-
-#~ msgid "Yes"
-#~ msgstr "হ্যাঁ"
-
-#~ msgid "No"
-#~ msgstr "না"
-
-#, fuzzy
-#~ msgid ""
-#~ "There are downloads still in progress. Would you like to stop them and "
-#~ "exit?"
-#~ msgstr ""
-#~ "কিছু অধঃগ্রহণাদি এখনও চলছে।\n"
-#~ "আপনি নিশ্চিতভাবে প্যারাবোলিক বন্ধ করতে ও অধঃগ্রহণাদি থামাতে চান?"
-
-#, fuzzy, csharp-format
-#~ msgid "Downloading update: {0}%"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "Delete Argument?"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "MP4 (Video)"
-#~ msgstr "ভিডিও"
-
-#, fuzzy
-#~ msgid "MKV (Video)"
-#~ msgstr "ভিডিও"
-
-#, fuzzy
-#~ msgid "MOV (Video)"
-#~ msgstr "ভিডিও"
-
-#, fuzzy
-#~ msgid "AVI (Video)"
-#~ msgstr "ভিডিও"
-
-#, fuzzy
-#~ msgid "MP3 (Audio)"
-#~ msgstr "গান"
-
-#, fuzzy
-#~ msgid "M4A (Audio)"
-#~ msgstr "গান"
-
-#, fuzzy
-#~ msgid "WAV (Audio)"
-#~ msgstr "গান"
-
-#, fuzzy
-#~ msgid "OGG (Audio)"
-#~ msgstr "গান"
-
-#, fuzzy
-#~ msgid "The name of the credential cannot be empty"
-#~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
-
-#, fuzzy
-#~ msgid "Either the credential username or password must be set"
-#~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
-
-#, fuzzy
-#~ msgid "Download web video and audio."
-#~ msgstr "অন্তর্জালের ভিডিও ও গান অধঃগ্রহণ"
-
-#~ msgid "Matrix Chat"
-#~ msgstr "ম্যাট্রিক্সের কথোপকথন"
-
-#, fuzzy
-#~ msgid "Contributors on GitHub ❤️"
-#~ msgstr "গিটহাবের সাহায্যকারীরা ❤️"
-
-#~ msgid "Fyodor Sobolev"
-#~ msgstr "Fyodor Sobolev"
-
-#~ msgid "David Lapshin"
-#~ msgstr "David Lapshin"
-
-#, fuzzy, csharp-format
-#~ msgid "New {0} update available: {1}"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy, csharp-format
-#~ msgid "New yt-dlp update available: {0}"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy, csharp-format
-#~ msgid "New deno update available: {0}"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy
-#~ msgid "No update available"
-#~ msgstr "শব্দের ভাষা"
-
-#, fuzzy, csharp-format
-#~ msgid "Deno {0} installed successfully"
-#~ msgstr "অধঃগ্রহণাদি থামান ও বন্ধ করুন?"
-
-#, fuzzy
-#~ msgid "Unable to download and install the Deno update"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy, csharp-format
-#~ msgid "Starting {0} installer..."
-#~ msgstr "অধঃগ্রহণ থামান"
-
-#, fuzzy
-#~ msgid "Unable to download and install the update"
-#~ msgstr "অধঃগৃহীত হচ্ছে"
-
-#, fuzzy
-#~ msgid "WAV (AIFF)"
-#~ msgstr "গান"
-
-#, fuzzy
-#~ msgid "The name of the argument cannot be empty"
-#~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
-
-#, fuzzy
-#~ msgid "The arguments of the argument cannot be empty"
-#~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
-
-#, fuzzy
-#~ msgid "Changelog"
-#~ msgstr "পরিবর্ধন সূচি"
-
-#, fuzzy
-#~ msgid "Credits"
-#~ msgstr "পুরস্কৃতি"
-
-#, fuzzy
-#~ msgid "Log"
-#~ msgstr "লগিন"
-
-#, fuzzy
-#~ msgid "No Subtitles"
-#~ msgstr "অধঃগ্রহণ"
-
-#, fuzzy
-#~ msgid "Configure Download"
-#~ msgstr "অধঃগ্রহণাদি"
-
-#, fuzzy
-#~ msgid "There are no downloads in your history"
-#~ msgstr "অধঃগ্রহণ সমাপ্ত"
-
-#, fuzzy
-#~ msgid "There are no downloads found with the current filters"
-#~ msgstr "অধঃগ্রহণ সমাপ্ত"
-
-#, fuzzy
-#~ msgid "There are no credentials in your keyring"
-#~ msgstr "অধঃগ্রহণ সমাপ্ত"
-
-#, fuzzy
-#~ msgid "Enter name here"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Credential Required"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "On"
-#~ msgstr "উদঘাটন"
-
-#, fuzzy
-#~ msgid "Enter args here"
-#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Post-Processor Arguments"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
-
-#, fuzzy
-#~ msgid "Post-Processor"
-#~ msgstr "ক্রিয়ান্বয়ন..।"
+#~ msgid "Home"
+#~ msgstr "মূল পৃষ্ঠা"
 
 #, fuzzy
 #~ msgid "Updating"
@@ -1120,8 +2006,24 @@ msgstr "ঠিক আছে"
 #~ msgstr "প্রারম্ভ করার জন্য অধঃগ্রহণে নিন।"
 
 #, fuzzy
+#~ msgid "Arguments"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
+
+#, fuzzy
 #~ msgid "The name cannot be empty."
 #~ msgstr "তথ্যগুলি সঠিক কিনা যাচাই করে নিন।"
+
+#, fuzzy
+#~ msgid "Postprocessing"
+#~ msgstr "ক্রিয়ান্বয়ন..।"
+
+#, fuzzy
+#~ msgid "Add Argument"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
+
+#, fuzzy
+#~ msgid "Edit Argument"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
 #, fuzzy
 #~ msgid "Delete Argument"
@@ -1154,6 +2056,14 @@ msgstr "ঠিক আছে"
 #, fuzzy
 #~ msgid "Playlist Items"
 #~ msgstr "গীতিতালিকা"
+
+#, fuzzy
+#~ msgid "No Credentials Found"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
+
+#, fuzzy
+#~ msgid "Add Credential"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
 #, fuzzy
 #~ msgid "Update Available"
@@ -1218,6 +2128,10 @@ msgstr "ঠিক আছে"
 #~ msgstr "নাম (খালি)"
 
 #, fuzzy
+#~ msgid "Show Log"
+#~ msgstr "ক্রিয়াকর্ম দেখুন"
+
+#, fuzzy
 #~ msgid "Open Containing Folder"
 #~ msgstr "অধঃগ্রহণের তথ্যপথটি খুলুন"
 
@@ -1238,12 +2152,40 @@ msgstr "ঠিক আছে"
 #~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
 #, fuzzy
+#~ msgid "Edit Credential"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
+
+#, fuzzy
+#~ msgid "Delete Credential"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
+
+#, fuzzy
+#~ msgid "Start"
+#~ msgstr "সমযোজনাদি(সেটিংস)"
+
+#, fuzzy
 #~ msgid "Documentation"
 #~ msgstr "বৈধতা যাচাই"
 
 #, fuzzy
+#~ msgid "Version {}"
+#~ msgstr "মুক্তি সংখ্যা: {০}"
+
+#, fuzzy
 #~ msgid "Debug information copied to clipboard"
 #~ msgstr "অধঃগ্রহণের ক্রিয়াকর্ম লেখনপট্টিকাতে প্রতিলিপিত হয়েছে"
+
+#, fuzzy
+#~ msgid "Light"
+#~ msgstr "শুভ্র"
+
+#, fuzzy
+#~ msgid "Dark"
+#~ msgstr "গাঢ়"
+
+#, fuzzy
+#~ msgid "New Argument"
+#~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
 
 #, fuzzy
 #~ msgid "Download Finished With Error"
@@ -1330,8 +2272,15 @@ msgstr "ঠিক আছে"
 #~ msgid "Select save folder"
 #~ msgstr "সংগ্রাহক তথ্যপথ বাছুন"
 
+#, fuzzy
+#~ msgid "Language"
+#~ msgstr "শব্দের ভাষা"
+
 #~ msgid "Quality"
 #~ msgstr "গুণমান"
+
+#~ msgid "Default"
+#~ msgstr "পূর্বোক্ত"
 
 #, fuzzy
 #~ msgid "Good"
@@ -1472,6 +2421,10 @@ msgstr "ঠিক আছে"
 #~ msgid "About Tube Converter"
 #~ msgstr "পরিবর্তক"
 
+#, fuzzy
+#~ msgid "Tube Converter"
+#~ msgstr "পরিবর্তক"
+
 #~ msgid "Get video and audio from the web"
 #~ msgstr "একটি সহজবোধ্য ভিডিও ডাউনলোডকারক"
 
@@ -1482,6 +2435,21 @@ msgstr "ঠিক আছে"
 #, fuzzy
 #~ msgid "Link pasted from clipboard."
 #~ msgstr "লেখনপট্টিকা(ক্লিপবোর্ড) থেকে প্রতিলিপি করুন"
+
+#, fuzzy
+#~ msgctxt "Night"
+#~ msgid "Good Morning!"
+#~ msgstr "শুভ ব্রহ্মমুহূর্তম্"
+
+#~ msgctxt "Morning"
+#~ msgid "Good Morning!"
+#~ msgstr "সুপ্রভাতঃ"
+
+#~ msgid "Good Afternoon!"
+#~ msgstr "শুভোদয়োম্"
+
+#~ msgid "Good Evening!"
+#~ msgstr "শুভ সন্ধ্যাম্"
 
 #~ msgid "New"
 #~ msgstr "নূতন"
