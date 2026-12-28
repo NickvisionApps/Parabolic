@@ -35,7 +35,7 @@ Settings pages follow Microsoft's [forms](https://learn.microsoft.com/windows/ap
 - Settings cards sit 4 px apart, as in Windows Settings. Page titles use the title text size (28 px, semibold).
 - Disable a setting that does not apply, rather than hiding it.
 - An editable list is a `SettingsExpander` with an Add button in its header and Edit and Remove buttons on each item. Adding and editing share a `ContentDialog` with Cancel and an Add or Save button.
-- A delete confirmation is a `ContentDialog` with the action as the primary button, Cancel as the close button and the close button as the default.
+- A removal confirmation is a `ContentDialog` with the action as the primary button, Cancel as the close button and the close button as the default.
 - Keep the default On and Off toggle labels, translated.
 - Each setting is a `SettingsCard`, and a switch with dependent settings is a `SettingsExpander` that is open while it is on. The title and cards are centered at up to 1000 px.
 - Pass `content_alignment` the value `SettingsPage` derives from the window width, so cards stack in a narrow window.

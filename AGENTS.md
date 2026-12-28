@@ -41,7 +41,8 @@ Shared by the front ends:
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
-- Ask for confirmation before permanently deleting something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off. The dialog title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
+- Say "Remove", not "Delete", for taking something out of the app, such as a saved argument. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
+- Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off. The dialog title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
 - A constructed object that needs more setup before it is returned is named `this`.
 
 ## yt-dlp plugins
@@ -145,7 +146,7 @@ Shared by the front ends:
 
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
 - Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`). For the system proxy, `parabolic-core` uses `gio` 0.22 on Linux, `objc2-system-configuration` and `objc2-core-foundation` 0.3 on macOS and `windows-registry` 0.101 on Windows.
-- Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `objc2` 0.6, `objc2-foundation`, `objc2-app-kit` and `dispatch2` 0.3 on macOS.
+- Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `block2` 0.6, `objc2` 0.6, `objc2-foundation`, `objc2-app-kit` and `dispatch2` 0.3 on macOS.
 - Run every process synchronously through `process::run` in `parabolic-core`, which uses `process-wrap` 11.1 (`std`).
   - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.
   - Add `KillOnDrop` last: wrappers apply in order, so dropping the child then kills the whole process tree.

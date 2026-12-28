@@ -27,6 +27,7 @@ enum ArgumentsViewMessage {
     ExecutableSelected(Option<usize>),
     ExpandedChanged(bool),
     NameChanged(Rc<str>),
+    RemoveDialogClosed(ContentDialogResult),
     RemoveRequested(String),
     StepSelected(Option<usize>),
 }
@@ -56,6 +57,7 @@ struct ArgumentsView {
     executable: Executable,
     expanded: bool,
     name: String,
+    removing: Option<String>,
     selection: Option<ArgumentsViewSelection>,
     step: Step,
 }
@@ -138,16 +140,25 @@ impl Component for ArgumentsView {
             }
             ArgumentsViewMessage::ExpandedChanged(expanded) => self.expanded = expanded,
             ArgumentsViewMessage::NameChanged(name) => self.name = name.to_string(),
-            ArgumentsViewMessage::RemoveRequested(name) => match config::postprocessing_options() {
-                Ok(mut options) => {
-                    if let Err(error) = options.remove_argument(&name) {
-                        self.error = Some(error.to_string());
-                    } else if let Err(error) = config::set_postprocessing_options(options) {
-                        self.error = Some(error.to_string());
-                    }
+            ArgumentsViewMessage::RemoveDialogClosed(result) => {
+                let Some(name) = self.removing.take() else {
+                    return;
+                };
+                if !matches!(result, ContentDialogResult::Primary) {
+                    return;
                 }
-                Err(error) => self.error = Some(error.to_string()),
-            },
+                match config::postprocessing_options() {
+                    Ok(mut options) => {
+                        if let Err(error) = options.remove_argument(&name) {
+                            self.error = Some(error.to_string());
+                        } else if let Err(error) = config::set_postprocessing_options(options) {
+                            self.error = Some(error.to_string());
+                        }
+                    }
+                    Err(error) => self.error = Some(error.to_string()),
+                }
+            }
+            ArgumentsViewMessage::RemoveRequested(name) => self.removing = Some(name),
             ArgumentsViewMessage::StepSelected(index) => {
                 if let Some(step) = index.and_then(|index| Step::VARIANTS.get(index)) {
                     self.step = *step;
@@ -304,6 +315,22 @@ impl Component for ArgumentsView {
                 .close_button_text(translation::_g("Cancel"))
                 .default_button(ContentDialogButton::Primary)
                 .on_closed(context.callback(ArgumentsViewMessage::DialogClosed))
+        } else if let Some(name) = &self.removing {
+            ContentDialog::new()
+                .is_open(true)
+                .title(translation::_g("Remove Argument?"))
+                .content(
+                    TextBlock::new()
+                        .text(translation::_f(
+                            "\"{}\" will be permanently removed.",
+                            &[name],
+                        ))
+                        .text_wrapping(TextWrapping::Wrap),
+                )
+                .primary_button_text(translation::_g("Remove"))
+                .close_button_text(translation::_g("Cancel"))
+                .default_button(ContentDialogButton::Close)
+                .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
         } else {
             error::dialog(
                 self.error.as_deref(),

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:20-0500\n"
+"POT-Creation-Date: 2026-12-28 17:30-0500\n"
 "PO-Revision-Date: 2026-12-21 17:57+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -210,8 +210,8 @@ msgid "Close Window"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:176
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:206
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:217
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:228
 msgid "Edit"
 msgstr "Redigera"
 
@@ -319,10 +319,10 @@ msgid "Discussions"
 msgstr "Diskussioner"
 
 #: crates/parabolic-macos/src/views/main.rs:72
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:186
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:189
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:301
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:285
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:197
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:200
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:312
 msgid "Add"
 msgstr "Lägg till"
 
@@ -629,157 +629,177 @@ msgstr "Proxy URL"
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:125
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:243
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
 #, fuzzy
 msgid "New Argument"
 msgstr "Nya inloggningsuppgifter"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:269
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:219
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:223
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:321
+#, fuzzy
+msgid "Remove Argument?"
+msgstr "Ta bort argument?"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:325
+#, c++-format
+msgid "\"{}\" will be permanently removed."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:229
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:286
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:230
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:241
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:330
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:232
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:315
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:341
 #, fuzzy
 msgid "Name:"
 msgstr "Namn"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:342
 #, fuzzy
 msgid "Postprocessor:"
 msgstr "Efterbehandlare"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:343
 #, fuzzy
 msgid "Executable:"
 msgstr "Körbar fil"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:327
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:344
 #, fuzzy
 msgid "Arguments:"
 msgstr "Nya inloggningsuppgifter"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:350
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:367
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:358
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:178
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:375
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:189
 msgid "Postprocessing Arguments"
 msgstr "Efterbehandlingsargument"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:366
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:180
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:383
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:191
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:531
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:461
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:467
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:548
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:488
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:494
 msgid "Crop Audio Thumbnails"
 msgstr "Beskär ljudminiatyrbilder"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:544
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:480
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:486
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:561
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:507
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
 msgid "Embed Chapters"
 msgstr "Bädda in kapitel"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:557
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:416
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:574
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:437
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
 msgid "Embed Metadata"
 msgstr "Bädda in metadata"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:570
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:503
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:587
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:524
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:530
 msgid "Embed Subtitles"
 msgstr "Bädda in undertexter"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:583
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:446
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:452
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:600
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:473
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:479
 msgid "Embed Thumbnails"
 msgstr "Bädda in tumnaglar"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:596
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:433
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:613
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:454
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:460
 msgid "Remove Source Data"
 msgstr "Ta bort källinformation"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:620
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:637
 #, fuzzy
 msgid "Arguments…"
 msgstr "Nya inloggningsuppgifter"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:631
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:648
 #, fuzzy
 msgid "FFmpeg Threads:"
 msgstr "FFmpeg-trådar"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:635
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:388
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:652
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:415
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:642
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:411
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:659
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:438
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:428
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:455
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:447
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:474
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:679
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:489
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr "Beskär miniatyrbilder av ljudfiler till rutor"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:481
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:686
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:508
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:498
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:693
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:525
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:816
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:833
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:292
 msgid "The arguments of the argument cannot be empty"
 msgstr "Argumentet kan inte vara tomt"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:820
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:284
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:837
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:295
 msgid "The name of the argument cannot be empty"
 msgstr "Argumentets namn kan inte vara tomt"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:822
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:287
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:839
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:298
 msgid "An argument with that name already exists"
 msgstr "Ett argument med detta namn finns redan"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:825
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:301
 msgid "An argument with that name does not exist"
 msgstr "Det finns inget argument mot detta namn."
 
@@ -857,7 +877,7 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings.rs:171
 #: crates/parabolic-macos/src/views/settings.rs:175
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:371
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:398
 #: crates/parabolic-windows/src/views/settings.rs:122
 #, fuzzy
 msgid "Postprocessing"
@@ -907,12 +927,12 @@ msgstr "Inställningar"
 #: crates/parabolic-windows/src/views/settings/download.rs:181
 #: crates/parabolic-windows/src/views/settings/download.rs:196
 #: crates/parabolic-windows/src/views/settings/download.rs:213
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:417
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:434
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:453
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:469
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:487
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:461
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:480
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:531
 #: crates/parabolic-windows/src/views/settings/update.rs:58
 #: crates/parabolic-windows/src/views/settings/update.rs:60
 msgid "On"
@@ -930,12 +950,12 @@ msgstr "På"
 #: crates/parabolic-windows/src/views/settings/download.rs:182
 #: crates/parabolic-windows/src/views/settings/download.rs:197
 #: crates/parabolic-windows/src/views/settings/download.rs:214
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:418
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:435
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:454
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:470
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:488
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:505
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:445
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:481
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:515
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:532
 #: crates/parabolic-windows/src/views/settings/update.rs:58
 #: crates/parabolic-windows/src/views/settings/update.rs:60
 msgid "Off"
@@ -1018,45 +1038,41 @@ msgstr ""
 msgid "Proxy URL"
 msgstr "Proxy URL"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:235
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:246
 #, fuzzy
 msgid "No saved arguments"
 msgstr "Inga argument"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:244
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:255
 #, fuzzy
 msgid "Edit Argument"
 msgstr "Nya inloggningsuppgifter"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:249
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:260
 msgid "Name"
 msgstr "Namn"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:264
 #, fuzzy
 msgid "Postprocessor"
 msgstr "Efterbehandlare"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:274
 #, fuzzy
 msgid "Executable"
 msgstr "Körbar fil"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:275
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:286
 #, fuzzy
 msgid "Arguments"
 msgstr "Nya inloggningsuppgifter"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:302
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:313
 msgid "Save"
 msgstr "Spara"
 
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
-msgid "Cancel"
-msgstr "Avbryt"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:387
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:394
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:414
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:421
 #, fuzzy
 msgid "FFmpeg Threads"
 msgstr "FFmpeg-trådar"
@@ -1624,9 +1640,6 @@ msgstr "Tema"
 
 #~ msgid "Close"
 #~ msgstr "Stäng"
-
-#~ msgid "Delete Argument?"
-#~ msgstr "Ta bort argument?"
 
 #~ msgid ""
 #~ "Are you sure you want to delete this post-processor argument? This action "

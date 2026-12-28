@@ -3,20 +3,22 @@ use crate::controls::{
     number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
+use block2::RcBlock;
 use objc2::{
-    DefinedClass, MainThreadOnly, define_class, msg_send,
+    DefinedClass, MainThreadOnly, Message, define_class, msg_send,
     rc::Retained,
     runtime::{AnyObject, ProtocolObject},
     sel,
 };
 use objc2_app_kit::{
-    NSBorderType, NSBox, NSButton, NSColor, NSControlStateValueOff, NSControlStateValueOn,
-    NSControlTextEditingDelegate, NSFont, NSGridCellPlacement, NSGridRow, NSGridRowAlignment,
-    NSGridView, NSImage, NSLayoutAttribute, NSLayoutConstraintOrientation,
-    NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton, NSScrollView,
-    NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView, NSTableColumn,
-    NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField, NSTextFieldDelegate,
-    NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView, NSViewController,
+    NSAlert, NSAlertFirstButtonReturn, NSBorderType, NSBox, NSButton, NSColor,
+    NSControlStateValueOff, NSControlStateValueOn, NSControlTextEditingDelegate, NSFont,
+    NSGridCellPlacement, NSGridRow, NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute,
+    NSLayoutConstraintOrientation, NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton,
+    NSScrollView, NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView,
+    NSTableColumn, NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField,
+    NSTextFieldDelegate, NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView,
+    NSViewController,
 };
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSIndexSet, NSNotification, NSObjectProtocol, NSRect, NSString,
@@ -210,36 +212,51 @@ define_class!(
                 }
             } else if let Some(table_view) = self.ivars().table_view.get() {
                 let row = table_view.selectedRow() as usize;
-                if let Some(ArgumentsViewControllerSelection::Saved(name)) =
-                    &*self.ivars().selection.borrow()
+                let name = match &*self.ivars().selection.borrow() {
+                    Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
+                    _ => None,
+                };
+                if let Some(name) = name
+                    && let Some(window) = self.view().window()
                 {
-                    match config::postprocessing_options() {
-                        Ok(mut options) => {
-                            if let Err(error) = options.remove_argument(name) {
-                                ErrorAlert::new(error.to_string(), self.mtm()).run();
-                            } else if let Err(error) = config::set_postprocessing_options(options) {
-                                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    let alert = NSAlert::new(self.mtm());
+                    alert.setMessageText(&NSString::from_str(&translation::_g("Remove Argument?")));
+                    alert.setInformativeText(&NSString::from_str(&translation::_f(
+                        "\"{}\" will be permanently removed.",
+                        &[&name],
+                    )));
+                    alert
+                        .addButtonWithTitle(&NSString::from_str(&translation::_g("Remove")))
+                        .setKeyEquivalent(ns_string!(""));
+                    alert
+                        .addButtonWithTitle(&NSString::from_str(&translation::_g("Cancel")))
+                        .setKeyEquivalent(ns_string!("\u{1b}"));
+                    let this = self.retain();
+                    alert.beginSheetModalForWindow_completionHandler(
+                        &window,
+                        Some(&RcBlock::new(move |response| {
+                            if response == NSAlertFirstButtonReturn {
+                                match config::postprocessing_options() {
+                                    Ok(mut options) => {
+                                        if let Err(error) = options.remove_argument(&name) {
+                                            ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                        } else if let Err(error) =
+                                            config::set_postprocessing_options(options)
+                                        {
+                                            ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                        }
+                                    }
+                                    Err(error) => {
+                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                    }
+                                }
+                                this.show_row(row);
                             }
-                        }
-                        Err(error) => {
-                            ErrorAlert::new(error.to_string(), self.mtm()).run();
-                        }
-                    };
+                        })),
+                    );
+                } else {
+                    self.show_row(row);
                 }
-                self.load_options();
-                self.show(
-                    self.saved_selection(
-                        row.min(
-                            self.ivars()
-                                .options
-                                .borrow()
-                                .arguments()
-                                .len()
-                                .saturating_sub(1),
-                        ),
-                    ),
-                );
-                self.reload_table();
             }
         }
 
@@ -883,6 +900,23 @@ impl ArgumentsViewController {
         }
         *self.ivars().selection.borrow_mut() = selection;
         self.update_list_control();
+    }
+
+    fn show_row(&self, row: usize) {
+        self.load_options();
+        self.show(
+            self.saved_selection(
+                row.min(
+                    self.ivars()
+                        .options
+                        .borrow()
+                        .arguments()
+                        .len()
+                        .saturating_sub(1),
+                ),
+            ),
+        );
+        self.reload_table();
     }
 
     fn update_list_control(&self) {
