@@ -1094,7 +1094,7 @@ pub fn run(
             additional,
             download_options.ytdlp_arguments(),
         ),
-        Some(&|line: &str| {
+        Some(&|line| {
             if skipped_lines.load(Ordering::Relaxed) > 0 {
                 skipped_lines.fetch_sub(1, Ordering::Relaxed);
                 return;

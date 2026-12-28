@@ -8,11 +8,11 @@ use std::{
     ops,
     path::{Path, PathBuf},
     slice,
-    sync::atomic::{self, AtomicU32},
+    sync::atomic::{self, AtomicU32, AtomicUsize},
     time::Duration,
 };
 
-pub type ProgressCallback = dyn Fn(usize, usize);
+pub type ProgressCallback = dyn Fn(&Progress) + Sync;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -58,6 +58,13 @@ pub struct Options {
     preferred_video_codec: video::Codec,
     use_dearrow: bool,
     ytdlp_arguments: String,
+}
+
+#[derive(Debug)]
+pub struct Progress {
+    completed: usize,
+    log: String,
+    total: usize,
 }
 
 #[derive(Debug)]
@@ -434,6 +441,28 @@ impl Default for Options {
     }
 }
 
+impl Progress {
+    pub fn new(log: impl Into<String>, completed: usize, total: usize) -> Self {
+        Self {
+            completed,
+            log: log.into(),
+            total,
+        }
+    }
+
+    pub fn completed(&self) -> usize {
+        self.completed
+    }
+
+    pub fn log(&self) -> &str {
+        &self.log
+    }
+
+    pub fn total(&self) -> usize {
+        self.total
+    }
+}
+
 impl Result {
     pub fn new(url: impl Into<String>, title: impl Into<String>) -> Self {
         static NEXT_ID: AtomicU32 = AtomicU32::new(1);
@@ -575,6 +604,7 @@ pub fn run_for_file(
             item.suggested_save_folder(),
             item.suggested_filename(),
             credential,
+            &|line| progress(&Progress::new(line, index, items.len())),
             cancellation_token,
         ) {
             Ok(result) => results.push(result),
@@ -582,7 +612,7 @@ pub fn run_for_file(
             Err(Error::Process(process::Error::Cancelled)) => break,
             Err(e) => error = e,
         }
-        progress(index + 1, items.len());
+        progress(&Progress::new("", index + 1, items.len()));
     }
     if cancellation_token.is_cancelled() {
         return Err(process::Error::Cancelled.into());
@@ -600,16 +630,40 @@ pub fn run_for_file(
 pub fn run_for_url(
     url: impl Into<String>,
     credential: Option<&keyring::Credential>,
+    progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let url: String = url.into();
-    run(
+    let completed = AtomicUsize::new(0);
+    let total = AtomicUsize::new(1);
+    let result = run(
         url::normalize(&url).unwrap_or(url),
         Path::new(""),
         "",
         credential,
+        &|line| {
+            if let Some((item, count)) = line
+                .strip_prefix("[download] Downloading item ")
+                .and_then(|rest| rest.split_once(" of "))
+                .and_then(|(item, count)| Some((item.parse::<usize>().ok()?, count.parse().ok()?)))
+            {
+                completed.store(item.saturating_sub(1), atomic::Ordering::Relaxed);
+                total.store(count, atomic::Ordering::Relaxed);
+            }
+            progress(&Progress::new(
+                line,
+                completed.load(atomic::Ordering::Relaxed),
+                total.load(atomic::Ordering::Relaxed),
+            ));
+        },
         cancellation_token,
-    )
+    )?;
+    progress(&Progress::new(
+        "",
+        total.load(atomic::Ordering::Relaxed),
+        total.load(atomic::Ordering::Relaxed),
+    ));
+    Ok(result)
 }
 
 fn run(
@@ -617,6 +671,7 @@ fn run(
     suggested_save_folder: &Path,
     suggested_filename: &str,
     credential: Option<&keyring::Credential>,
+    output_callback: &process::OutputCallback<'_>,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let url: String = url.into();
@@ -629,6 +684,7 @@ fn run(
             dirs::cache_dir().unwrap_or_default().as_os_str(),
         ]),
         "--dump-single-json".into(),
+        "--no-quiet".into(),
         "--skip-download".into(),
         "--ignore-errors".into(),
     ];
@@ -677,7 +733,11 @@ fn run(
     let output = process::run(
         ytdlp::executable_path(),
         arguments,
-        None,
+        Some(&|line| {
+            if !line.starts_with('{') {
+                output_callback(line);
+            }
+        }),
         cancellation_token,
     )?;
     let stdout = String::from_utf8_lossy(&output.stdout);
@@ -697,6 +757,7 @@ fn run(
                 suggested_save_folder,
                 suggested_filename,
                 credential,
+                output_callback,
                 cancellation_token,
             );
         }
@@ -719,6 +780,7 @@ fn run(
                     suggested_save_folder,
                     suggested_filename,
                     credential,
+                    output_callback,
                     cancellation_token,
                 )?);
             } else if entry.is_object() {
