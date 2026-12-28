@@ -25,3 +25,20 @@ document.getElementById('contextMenuToggle').addEventListener('change', (e) => {
 document.getElementById('youTubeButtonToggle').addEventListener('change', (e) => {
   browser.storage.sync.set({ showYouTubeButton: e.target.checked });
 });
+
+// Show the version and the keyboard shortcuts as the browser has them
+document.getElementById('version').textContent = `Version ${browser.runtime.getManifest().version}`;
+
+browser.commands.getAll().then((commands) => {
+  for (const command of commands.filter((command) => command.description)) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const title = document.createElement('span');
+    title.className = 'title';
+    title.textContent = command.description.replace(/\.$/, '');
+    const shortcut = document.createElement('kbd');
+    shortcut.textContent = command.shortcut || 'Not set';
+    row.append(title, shortcut);
+    document.getElementById('shortcuts').append(row);
+  }
+});

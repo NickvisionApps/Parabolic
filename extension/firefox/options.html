@@ -7,42 +7,66 @@
   <link rel="shortcut icon" href="icons/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/franken-ui@2.1.2/dist/css/core.min.css">
   <style>
+    html.uk-theme-red,
+    html.uk-theme-red.dark {
+      --primary: 358 77% 56%;
+      --ring: 358 77% 56%;
+      --uk-global-radius: 0.75rem;
+    }
     body {
       margin: 0;
-      padding: 2rem 1rem;
-      background-color: hsl(var(--background));
+      padding: 2.5rem 1rem;
+      background-color: hsl(var(--muted));
       color: hsl(var(--foreground));
     }
+    html.dark body {
+      background-color: hsl(var(--background));
+    }
     main {
-      max-width: 34rem;
+      max-width: 36rem;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
     }
     header {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      text-align: center;
     }
     h1 {
-      margin: 0;
+      margin: 0.75rem 0 0;
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.025em;
+    }
+    header p,
+    footer {
+      margin: 0.25rem 0 0;
+      font-size: 0.875rem;
+      color: hsl(var(--muted-foreground));
+    }
+    h2 {
+      margin: 2rem 0 0.5rem 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
     }
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-      padding: 1rem 1.25rem;
+      padding: 0.875rem 1.25rem;
     }
     .row + .row {
       border-top: 1px solid hsl(var(--border) / var(--border-alpha, 1));
     }
     label.row {
       cursor: pointer;
+    }
+    label.row:hover {
+      background-color: hsl(var(--accent) / 0.5);
     }
     .title {
       display: block;
@@ -54,8 +78,28 @@
       color: hsl(var(--muted-foreground));
     }
     .row > input,
-    .row > a {
+    .row > a,
+    .row > kbd {
       flex-shrink: 0;
+    }
+    .uk-toggle-switch {
+      --uk-toggle-switch-before-bg: #fff;
+    }
+    kbd {
+      padding: 0.125rem 0.5rem;
+      border: 1px solid hsl(var(--border) / var(--border-alpha, 1));
+      border-bottom-width: 2px;
+      border-radius: 0.375rem;
+      font: 500 0.8125rem ui-monospace, Consolas, monospace;
+    }
+    footer {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    footer a:hover {
+      color: hsl(var(--primary));
     }
   </style>
   <script src="theme.js"></script>
@@ -63,9 +107,11 @@
 <body>
   <main>
     <header>
-      <img src="icons/icon48.png" width="40" height="40" alt="">
-      <h1>Parabolic Settings</h1>
+      <img src="icons/icon128.png" width="64" height="64" alt="">
+      <h1>Parabolic</h1>
+      <p>Send web video and audio to the Parabolic app</p>
     </header>
+    <h2>Browsing</h2>
     <section class="uk-card">
       <label class="row">
         <span>
@@ -81,23 +127,34 @@
         </span>
         <input type="checkbox" id="youTubeButtonToggle" class="uk-toggle-switch uk-toggle-switch-primary">
       </label>
+    </section>
+    <h2>Links</h2>
+    <section class="uk-card">
       <label class="row">
         <span>
           <span class="title">Trim playlist from URL</span>
-          <span class="description">Send only the current video by removing playlist parameters from YouTube links.</span>
+          <span class="description">Send only the current video from YouTube playlist links.</span>
         </span>
         <input type="checkbox" id="trimPlaylist" class="uk-toggle-switch uk-toggle-switch-primary">
       </label>
     </section>
+    <h2>Keyboard shortcuts</h2>
+    <section class="uk-card" id="shortcuts"></section>
+    <h2>Help</h2>
     <section class="uk-card">
       <div class="row">
         <span>
           <span class="title">Test connection</span>
           <span class="description">Parabolic should open. If nothing happens, install or reinstall it.</span>
         </span>
-        <a class="uk-btn uk-btn-default uk-btn-sm" href="parabolic://">Test</a>
+        <a class="uk-btn uk-btn-primary uk-btn-sm" href="parabolic://">Test</a>
       </div>
     </section>
+    <footer>
+      <span id="version"></span>
+      <a href="https://github.com/NickvisionApps/Parabolic/tree/main/extension#changelog" target="_blank" rel="noreferrer">Changelog</a>
+      <a href="https://github.com/NickvisionApps/Parabolic/issues" target="_blank" rel="noreferrer">Report a problem</a>
+    </footer>
   </main>
   <script src="options.js"></script>
 </body>
