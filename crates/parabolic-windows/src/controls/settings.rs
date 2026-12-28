@@ -1,0 +1,224 @@
+use std::iter;
+use windows_reactor::{
+    Border, Callback, Expander, Grid, GridLength, HorizontalAlignment, IntoPayloadCallback,
+    StackPanel, TextBlock, TextWrapping, ThemeBrush, Thickness, VerticalAlignment, View,
+};
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum ContentAlignment {
+    #[default]
+    Right,
+    Vertical,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SettingsCardStyle {
+    Card,
+    ExpanderHeader,
+    ExpanderItem,
+    ExpanderItemSeparated,
+}
+
+#[derive(Debug)]
+pub struct SettingsCard {
+    content: Option<View>,
+    content_alignment: ContentAlignment,
+    description: Option<String>,
+    header: String,
+    is_enabled: bool,
+}
+
+#[derive(Debug, Default)]
+pub struct SettingsExpander {
+    card: SettingsCard,
+    is_expanded: bool,
+    items: Vec<SettingsCard>,
+    on_is_expanded_changed: Option<Callback<bool>>,
+}
+
+impl SettingsCard {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn content(mut self, content: impl Into<View>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+
+    pub fn content_alignment(mut self, content_alignment: ContentAlignment) -> Self {
+        self.content_alignment = content_alignment;
+        self
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    pub fn header(mut self, header: impl Into<String>) -> Self {
+        self.header = header.into();
+        self
+    }
+
+    pub fn is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+
+    pub fn view(self, style: SettingsCardStyle) -> View {
+        let text = StackPanel::new()
+            .grid_column(0)
+            .vertical_alignment(VerticalAlignment::Center)
+            .children(
+                iter::once(
+                    TextBlock::new()
+                        .text(self.header)
+                        .text_wrapping(TextWrapping::Wrap)
+                        .into(),
+                )
+                .chain(self.description.map(|description| {
+                    TextBlock::new()
+                        .text(description)
+                        .font_size(12.0)
+                        .opacity(0.7)
+                        .text_wrapping(TextWrapping::Wrap)
+                        .into()
+                }))
+                .collect::<Vec<View>>(),
+            );
+        let content = self.content.unwrap_or_else(|| View::from(Border::new()));
+        match style {
+            SettingsCardStyle::Card => Border::new()
+                .background(ThemeBrush::CardBackground)
+                .border_brush(ThemeBrush::CardStroke)
+                .border_thickness(1.0)
+                .corner_radius(4.0)
+                .padding(Thickness::xy(16.0, 12.0)),
+            SettingsCardStyle::ExpanderHeader => Border::new().padding(Thickness::xy(0.0, 12.0)),
+            SettingsCardStyle::ExpanderItem => {
+                Border::new().padding(Thickness::new(16.0, 12.0, 44.0, 12.0))
+            }
+            SettingsCardStyle::ExpanderItemSeparated => Border::new()
+                .border_brush(ThemeBrush::CardStroke)
+                .border_thickness(Thickness::new(0.0, 1.0, 0.0, 0.0))
+                .padding(Thickness::new(16.0, 12.0, 44.0, 12.0)),
+        }
+        .min_height(68.0)
+        .opacity(if self.is_enabled { 1.0 } else { 0.55 })
+        .content(match self.content_alignment {
+            ContentAlignment::Right => View::from(
+                Grid::new()
+                    .columns([GridLength::STAR, GridLength::Auto])
+                    .column_spacing(16.0)
+                    .vertical_alignment(VerticalAlignment::Center)
+                    .children((
+                        text,
+                        Border::new()
+                            .grid_column(1)
+                            .vertical_alignment(VerticalAlignment::Center)
+                            .content(content),
+                    )),
+            ),
+            ContentAlignment::Vertical => View::from(
+                StackPanel::new()
+                    .spacing(8.0)
+                    .vertical_alignment(VerticalAlignment::Center)
+                    .children((text, content)),
+            ),
+        })
+        .into()
+    }
+}
+
+impl Default for SettingsCard {
+    fn default() -> Self {
+        Self {
+            content: None,
+            content_alignment: ContentAlignment::default(),
+            description: None,
+            header: String::new(),
+            is_enabled: true,
+        }
+    }
+}
+
+impl SettingsExpander {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn content(mut self, content: impl Into<View>) -> Self {
+        self.card = self.card.content(content);
+        self
+    }
+
+    pub fn content_alignment(mut self, content_alignment: ContentAlignment) -> Self {
+        self.card = self.card.content_alignment(content_alignment);
+        self
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.card = self.card.description(description);
+        self
+    }
+
+    pub fn header(mut self, header: impl Into<String>) -> Self {
+        self.card = self.card.header(header);
+        self
+    }
+
+    pub fn is_expanded(mut self, is_expanded: bool) -> Self {
+        self.is_expanded = is_expanded;
+        self
+    }
+
+    pub fn items(mut self, items: impl IntoIterator<Item = SettingsCard>) -> Self {
+        self.items = items.into_iter().collect();
+        self
+    }
+
+    pub fn on_is_expanded_changed(mut self, callback: impl IntoPayloadCallback<bool>) -> Self {
+        self.on_is_expanded_changed = Some(callback.into_payload_callback());
+        self
+    }
+}
+
+impl From<SettingsCard> for View {
+    fn from(card: SettingsCard) -> Self {
+        card.view(SettingsCardStyle::Card)
+    }
+}
+
+impl From<SettingsExpander> for View {
+    fn from(expander: SettingsExpander) -> Self {
+        let view = Expander::new()
+            .is_expanded(expander.is_expanded)
+            .horizontal_alignment(HorizontalAlignment::Stretch)
+            .horizontal_content_alignment(HorizontalAlignment::Stretch)
+            .header(expander.card.view(SettingsCardStyle::ExpanderHeader))
+            .content(
+                StackPanel::new()
+                    .margin(Thickness::uniform(-16.0))
+                    .children(
+                        expander
+                            .items
+                            .into_iter()
+                            .enumerate()
+                            .map(|(index, item)| {
+                                item.view(if index == 0 {
+                                    SettingsCardStyle::ExpanderItem
+                                } else {
+                                    SettingsCardStyle::ExpanderItemSeparated
+                                })
+                            })
+                            .collect::<Vec<View>>(),
+                    ),
+            );
+        if let Some(callback) = expander.on_is_expanded_changed {
+            view.on_is_expanded_changed(callback).into()
+        } else {
+            view.into()
+        }
+    }
+}

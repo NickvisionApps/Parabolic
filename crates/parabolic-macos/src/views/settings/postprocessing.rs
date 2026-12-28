@@ -196,6 +196,9 @@ define_class!(
         #[unsafe(method(listSegmentClicked:))]
         fn list_segment_clicked(&self, sender: &NSSegmentedControl) {
             if sender.selectedSegment() == 0 {
+                if self.is_new() {
+                    self.save(true);
+                }
                 if !self.is_new() {
                     self.show(Some(ArgumentsViewControllerSelection::New));
                     self.reload_table();

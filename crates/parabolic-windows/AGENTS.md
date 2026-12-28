@@ -5,12 +5,19 @@ These rules add to the [root guide](../../AGENTS.md).
 WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
 - `src/views/`: `main.rs` has `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog and About dialogs, window placement and theme), `home.rs` has `HomePage` and `settings.rs` has `SettingsPage`.
+- `src/views/settings.rs`: `SettingsPage`, an inner left `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is a private component in that module (`ArgumentsView` in `postprocessing.rs`). Each group view builds its page title and scrolling column of settings cards inline in `view`.
+- `src/controls/settings.rs`: `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls) (its MIT notice is in `LICENSE-reactor-settings-controls`).
+- `src/controls/error.rs`: `error::dialog`, used to show errors.
+- The inner navigation items have a deliberate on-screen order: never reorder them unless asked.
+- Setting titles have no trailing colon, and subtitles end with a period.
+- A setting view reads its options group in `view`, and `update` chains the load and the save so both errors are handled once.
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - Slow work runs through `context.spawn_background`, returning a message. `MainView` calls `app::check_for_updates` this way, on startup when automatic checks are enabled and from the Help menu.
-- Errors are shown through `Dialog::Error`.
+- Errors are shown through `error::dialog`.
+- A button shows a `FontIcon` glyph at 16 px with a translated tooltip and the same `automation_name`, not text, unless a text button is asked for. `ContentDialog` buttons use text.
 - Message variants are named for the event that happened (`DialogClosed`, `NavigationPaneBackRequested`, `WindowPlacementChanged`) and, with their `match` arms, are alphabetized.
 - A background task maps its `Result` straight to a message: the success variant carries the value and the error variant carries `error.to_string()`.
-- Build the whole element tree inline in `view`, as builder chains, without helper functions for parts of it.
+- Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Reusable controls in `src/controls/` are the exception.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
 - `view` falls back with `unwrap_or_default()` when reading options; errors are reported from `create` and `update`.
 - Menu item keys and navigation tags are lowercase strings (`"about"`, `"settings"`); separators are `"separator-1"`, `"separator-2"`.
@@ -19,3 +26,16 @@ WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App 
 
 - Always keep this file current: update or remove affected guidance in the same change that affects it.
 - Keep this file under about 200 lines.
+
+## Settings layout guidelines
+
+Settings pages follow Microsoft's [forms](https://learn.microsoft.com/windows/apps/design/controls/forms), [app settings](https://learn.microsoft.com/windows/apps/design/app-settings/guidelines-for-app-settings) and [toggle switch](https://learn.microsoft.com/windows/apps/design/controls/toggles) guidance, not the macOS layout.
+
+- A setting's label is its card's header. Controls in dialogs use their own `header`.
+- Settings cards sit 4 px apart, as in Windows Settings. Page titles use the title text size (28 px, semibold).
+- Disable a setting that does not apply, rather than hiding it.
+- An editable list is a `SettingsExpander` with an Add button in its header and Edit and Remove buttons on each item. Adding and editing share a `ContentDialog` with Cancel and an Add or Save button.
+- A delete confirmation is a `ContentDialog` with the action as the primary button, Cancel as the close button and the close button as the default.
+- Keep the default On and Off toggle labels, translated.
+- Each setting is a `SettingsCard`, and a switch with dependent settings is a `SettingsExpander` that is open while it is on. The title and cards are centered at up to 1000 px.
+- Pass `content_alignment` the value `SettingsPage` derives from the window width, so cards stack in a narrow window.

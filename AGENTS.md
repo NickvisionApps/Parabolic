@@ -41,6 +41,7 @@ Shared by the front ends:
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
+- Ask for confirmation before permanently deleting something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off. The dialog title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
 - A constructed object that needs more setup before it is returned is named `this`.
 
 ## yt-dlp plugins

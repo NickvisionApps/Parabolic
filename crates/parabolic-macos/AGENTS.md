@@ -10,6 +10,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/controls/error.rs`: `ErrorAlert`, created with the error text and shown with `run`; used to report errors.
+- A delete confirmation is an `NSAlert` shown as a sheet on the window or sheet that holds the item, with the action button first, then Cancel, and neither as the default button.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class that shares a module).
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
 - Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's own action methods. Rust methods go in a separate `impl` after the macro.

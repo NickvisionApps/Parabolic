@@ -1,4 +1,7 @@
-use crate::views::{home::HomePage, settings::SettingsPage};
+use crate::{
+    controls::error,
+    views::{home::HomePage, settings::SettingsPage},
+};
 use parabolic_core::{
     app, config, translation, update,
     window::{Theme, WindowGeometry},
@@ -29,13 +32,14 @@ pub enum MainViewMessage {
     NavigationPaneOpenChanged(bool),
     NavigationPaneTagChanged(Option<String>),
     NavigationPaneToggleRequested,
+    ThemeChanged,
     UpdateChecked(Option<update::Info>),
     UpdateError(String),
     WindowPlacementChanged(WindowPlacement),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Page {
+enum MainViewPage {
     Home,
     Settings,
 }
@@ -44,8 +48,8 @@ pub enum Page {
 pub struct MainView {
     checking_for_updates: bool,
     dialog: Option<Dialog>,
-    navigation_current_page: Page,
-    navigation_page_history: Vec<Page>,
+    navigation_current_page: MainViewPage,
+    navigation_page_history: Vec<MainViewPage>,
     navigation_pane_open: bool,
     update_info: Option<update::Info>,
 }
@@ -73,7 +77,7 @@ impl Component for MainView {
             return Self {
                 checking_for_updates: false,
                 dialog: Some(Dialog::Error(error.to_string())),
-                navigation_current_page: Page::Home,
+                navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
                 update_info: None,
@@ -84,7 +88,7 @@ impl Component for MainView {
                 let mut this = Self {
                     checking_for_updates: false,
                     dialog: None,
-                    navigation_current_page: Page::Home,
+                    navigation_current_page: MainViewPage::Home,
                     navigation_page_history: Vec::new(),
                     navigation_pane_open: true,
                     update_info: None,
@@ -97,7 +101,7 @@ impl Component for MainView {
             Err(error) => Self {
                 checking_for_updates: false,
                 dialog: Some(Dialog::Error(error.to_string())),
-                navigation_current_page: Page::Home,
+                navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
                 update_info: None,
@@ -137,8 +141,8 @@ impl Component for MainView {
             MainViewMessage::NavigationPaneOpenChanged(open) => self.navigation_pane_open = open,
             MainViewMessage::NavigationPaneTagChanged(tag) => {
                 let page = match tag.as_deref() {
-                    Some("home") => Page::Home,
-                    Some("settings") => Page::Settings,
+                    Some("home") => MainViewPage::Home,
+                    Some("settings") => MainViewPage::Settings,
                     _ => return,
                 };
                 if page == self.navigation_current_page {
@@ -151,6 +155,7 @@ impl Component for MainView {
             MainViewMessage::NavigationPaneToggleRequested => {
                 self.navigation_pane_open = !self.navigation_pane_open
             }
+            MainViewMessage::ThemeChanged => {}
             MainViewMessage::UpdateChecked(info) => {
                 self.update_info = info;
                 self.checking_for_updates = false;
@@ -269,15 +274,17 @@ impl Component for MainView {
                         .tag("home")
                         .content(translation::_g("Home"))
                         .icon(Symbol::Home)
-                        .is_selected(self.navigation_current_page == Page::Home),))
+                        .is_selected(self.navigation_current_page == MainViewPage::Home),))
                     .footer_menu_items((NavigationViewItem::new()
                         .tag("settings")
                         .content(translation::_g("Settings"))
                         .icon(Symbol::Setting)
-                        .is_selected(self.navigation_current_page == Page::Settings),))
+                        .is_selected(self.navigation_current_page == MainViewPage::Settings),))
                     .content(match self.navigation_current_page {
-                        Page::Home => View::component::<HomePage>(()),
-                        Page::Settings => View::component::<SettingsPage>(()),
+                        MainViewPage::Home => View::component::<HomePage>(()),
+                        MainViewPage::Settings => View::component::<SettingsPage>(
+                            context.message(MainViewMessage::ThemeChanged),
+                        ),
                     })
                     .on_is_pane_open_changed(
                         context.callback(MainViewMessage::NavigationPaneOpenChanged),
@@ -310,22 +317,9 @@ impl Component for MainView {
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
-                Some(Dialog::Error(error)) => ContentDialog::new()
-                    .is_open(true)
-                    .title(translation::_g("Error"))
-                    .content(
-                        ScrollViewer::new()
-                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                            .content(
-                                TextBlock::new()
-                                    .text(error)
-                                    .text_wrapping(TextWrapping::Wrap),
-                            ),
-                    )
-                    .close_button_text(translation::_g("OK"))
-                    .default_button(ContentDialogButton::Close)
-                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                Some(Dialog::Error(error)) => {
+                    error::dialog(Some(error), context.callback(MainViewMessage::DialogClosed))
+                }
                 None => ContentDialog::new(),
             })
     }

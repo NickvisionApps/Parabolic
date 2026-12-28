@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:56-0500\n"
+"POT-Creation-Date: 2026-12-28 17:20-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -139,26 +139,27 @@ msgstr "Koyu"
 
 #: crates/parabolic-core/src/window.rs:42
 #: crates/parabolic-macos/src/views/settings/translation.rs:48
+#: crates/parabolic-windows/src/views/settings/translation.rs:96
 msgid "System"
 msgstr "Sistem"
 
 #: crates/parabolic-macos/src/controls/error.rs:18
-#: crates/parabolic-windows/src/views/main.rs:315
+#: crates/parabolic-windows/src/controls/error.rs:11
 msgid "Error"
 msgstr "Hata"
 
 #: crates/parabolic-macos/src/delegate.rs:96
 #: crates/parabolic-macos/src/views/main.rs:435
-#: crates/parabolic-windows/src/views/main.rs:182
-#: crates/parabolic-windows/src/views/main.rs:206
+#: crates/parabolic-windows/src/views/main.rs:187
+#: crates/parabolic-windows/src/views/main.rs:211
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
 #: crates/parabolic-macos/src/delegate.rs:101
-#: crates/parabolic-windows/src/views/main.rs:245
-#: crates/parabolic-windows/src/views/main.rs:292
+#: crates/parabolic-windows/src/views/main.rs:250
+#: crates/parabolic-windows/src/views/main.rs:299
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -208,6 +209,8 @@ msgid "Close Window"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:176
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:206
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:217
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -269,6 +272,8 @@ msgstr "URLʼyi buraya girin"
 #: crates/parabolic-macos/src/views/settings.rs:213
 #: crates/parabolic-macos/src/views/settings.rs:217
 #: crates/parabolic-macos/src/views/settings.rs:337
+#: crates/parabolic-windows/src/views/settings/window.rs:65
+#: crates/parabolic-windows/src/views/settings.rs:102
 msgid "Window"
 msgstr ""
 
@@ -285,35 +290,38 @@ msgid "Bring All to Front"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:308
-#: crates/parabolic-windows/src/views/main.rs:254
+#: crates/parabolic-windows/src/views/main.rs:259
 msgid "Help"
 msgstr "Yardım"
 
 #: crates/parabolic-macos/src/delegate.rs:313
 #: crates/parabolic-macos/src/views/main.rs:325
-#: crates/parabolic-windows/src/views/main.rs:242
-#: crates/parabolic-windows/src/views/main.rs:299
+#: crates/parabolic-windows/src/views/main.rs:247
+#: crates/parabolic-windows/src/views/main.rs:306
 msgid "What's New?"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:321
-#: crates/parabolic-windows/src/views/main.rs:238
+#: crates/parabolic-windows/src/views/main.rs:243
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "GitHub Deposu"
 
 #: crates/parabolic-macos/src/delegate.rs:328
-#: crates/parabolic-windows/src/views/main.rs:239
+#: crates/parabolic-windows/src/views/main.rs:244
 msgid "Report a Bug"
 msgstr "Hata Raporla"
 
 #: crates/parabolic-macos/src/delegate.rs:335
-#: crates/parabolic-windows/src/views/main.rs:240
+#: crates/parabolic-windows/src/views/main.rs:245
 msgid "Discussions"
 msgstr "Tartışmalar"
 
 #: crates/parabolic-macos/src/views/main.rs:72
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:265
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:186
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:189
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:301
 msgid "Add"
 msgstr "Ekle"
 
@@ -329,19 +337,21 @@ msgid "Version {}"
 msgstr "Sürüm {0}"
 
 #: crates/parabolic-macos/src/views/main.rs:352
-#: crates/parabolic-windows/src/views/main.rs:294
-#: crates/parabolic-windows/src/views/main.rs:310
-#: crates/parabolic-windows/src/views/main.rs:326
+#: crates/parabolic-windows/src/controls/error.rs:22
+#: crates/parabolic-windows/src/views/main.rs:301
+#: crates/parabolic-windows/src/views/main.rs:317
 msgid "OK"
 msgstr "Tamam"
 
 #: crates/parabolic-macos/src/views/main.rs:469
-#: crates/parabolic-windows/src/views/main.rs:222
+#: crates/parabolic-windows/src/views/main.rs:227
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Güncellemeleri Denetle"
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
+#: crates/parabolic-windows/src/views/settings/aria2.rs:83
+#: crates/parabolic-windows/src/views/settings/aria2.rs:89
 msgid "Use aria2c"
 msgstr "aria2c kullan"
 
@@ -356,40 +366,53 @@ msgid "Minimum Split Size (MiB):"
 msgstr "En Düşük Bölme Boyutu (MiB)"
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:116
+#: crates/parabolic-windows/src/views/settings/aria2.rs:84
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:100
 #, fuzzy
 msgid "The most connections opened to one server at once."
 msgstr "Her indirme için bir sunucuya azami bağlantı sayısı."
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:130
+#: crates/parabolic-windows/src/views/settings/aria2.rs:124
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:199
+#: crates/parabolic-windows/src/views/settings/discovery.rs:132
+#: crates/parabolic-windows/src/views/settings/discovery.rs:134
 msgid "Flatten Playlists"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:213
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
+#: crates/parabolic-windows/src/views/settings/discovery.rs:128
 msgid "Include Auto-Generated Subtitles"
 msgstr "Kendiliğinden Oluşturulan Alt Yazıları Dahil Et"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:229
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Ortam Kimliğini Başlığına Ekle"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:245
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
 msgid "Include Super Resolution Formats"
 msgstr "Süper Çözünürlük Formatlarını Ekle"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:261
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
+#: crates/parabolic-windows/src/views/settings/discovery.rs:132
 msgid "Limit Filename Characters"
 msgstr "Dosya Adı Karakterlerini Sınırla"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:274
+#: crates/parabolic-windows/src/views/settings/discovery.rs:128
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
 msgid "Use DeArrow"
 msgstr ""
 
@@ -399,6 +422,7 @@ msgid "Preferred Video Codec:"
 msgstr "Yeğlenen Kod Çözücü"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:305
+#: crates/parabolic-windows/src/views/settings/discovery.rs:109
 msgid ""
 "Offer video formats only with this codec, or fall back to all codecs when "
 "none match."
@@ -410,6 +434,7 @@ msgid "Preferred Frame Rate:"
 msgstr "Tercih Edilen Kare Hızı"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:315
+#: crates/parabolic-windows/src/views/settings/discovery.rs:114
 msgid ""
 "Offer video formats only with this frame rate, or fall back to all frame "
 "rates when none match."
@@ -421,6 +446,7 @@ msgid "Preferred Audio Codec:"
 msgstr "Yeğlenen Ses Kodu Çözücü"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:325
+#: crates/parabolic-windows/src/views/settings/discovery.rs:119
 msgid ""
 "Offer audio formats only with this codec, or fall back to all codecs when "
 "none match."
@@ -432,33 +458,40 @@ msgid "Preferred Subtitle Format:"
 msgstr "Yeğlenen Alt Yazı Biçimi"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:337
+#: crates/parabolic-windows/src/views/settings/discovery.rs:123
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:344
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:351
+#: crates/parabolic-windows/src/views/settings/discovery.rs:127
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:358
+#: crates/parabolic-windows/src/views/settings/discovery.rs:129
 msgid ""
 "Fetch community-written titles instead of the original titles of YouTube "
 "videos."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:365
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Ortamın kimliğini öntanımlı başlığına ekle"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:372
+#: crates/parabolic-windows/src/views/settings/discovery.rs:131
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:379
+#: crates/parabolic-windows/src/views/settings/discovery.rs:133
 msgid ""
 "Discover playlists faster by skipping each video's formats, subtitles and "
 "other details."
@@ -471,35 +504,48 @@ msgid "yt-dlp Arguments:"
 msgstr "Tekrar İndir"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:389
+#: crates/parabolic-windows/src/views/settings/discovery.rs:134
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "yt-dlp'ye verilecek ek argümanları belirtin"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:78
+#: crates/parabolic-windows/src/views/settings/download.rs:137
 msgid "Limit Download Speed"
 msgstr "İndirme Hızını Sınırla"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:105
+#: crates/parabolic-windows/src/views/settings/download.rs:137
 msgid "KiB/s"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/download.rs:114
+#: crates/parabolic-windows/src/views/settings/download.rs:157
+#: crates/parabolic-windows/src/views/settings/download.rs:162
 msgid "Overwrite Existing Files"
 msgstr "Varolan Dosyaların Üzerine Yaz"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:129
+#: crates/parabolic-windows/src/views/settings/download.rs:140
+#: crates/parabolic-windows/src/views/settings/download.rs:146
 msgid "Prevent Suspend"
 msgstr "Askıya Almayı Önle"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:154
+#: crates/parabolic-windows/src/views/settings/download.rs:206
+#: crates/parabolic-windows/src/views/settings/download.rs:212
 msgid "Translate Metadata and Chapters"
 msgstr "Metadata ve Bölümleri çevir"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:170
+#: crates/parabolic-windows/src/views/settings/download.rs:174
+#: crates/parabolic-windows/src/views/settings/download.rs:180
 msgid "Use Part Files"
 msgstr "Parça Dosyalarını Kullan"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:183
+#: crates/parabolic-windows/src/views/settings/download.rs:189
+#: crates/parabolic-windows/src/views/settings/download.rs:195
 #, fuzzy
 msgid "Use SponsorBlock"
 msgstr "YouTube için SponsorBlock kullan"
@@ -510,23 +556,28 @@ msgid "Max Number of Running Downloads:"
 msgstr "Çalışan İndirme Sayısı Sınırı"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:211
+#: crates/parabolic-windows/src/views/settings/download.rs:141
 #, fuzzy
 msgid "Keep your computer awake while downloads are running."
 msgstr "İndirme sürerken bilgisayarın uyku kipine geçmesini önle"
 
 #: crates/parabolic-macos/src/views/settings/download.rs:223
+#: crates/parabolic-windows/src/views/settings/download.rs:175
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/download.rs:230
+#: crates/parabolic-windows/src/views/settings/download.rs:190
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/download.rs:237
+#: crates/parabolic-windows/src/views/settings/download.rs:207
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/download.rs:247
+#: crates/parabolic-windows/src/views/settings/download.rs:224
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr "yt-dlp'ye verilecek ek argümanları belirtin"
@@ -537,10 +588,13 @@ msgid "Download History Length:"
 msgstr "İndirme Geçmişi Uzunluğu"
 
 #: crates/parabolic-macos/src/views/settings/network.rs:58
+#: crates/parabolic-windows/src/views/settings/network.rs:167
+#: crates/parabolic-windows/src/views/settings/network.rs:173
 msgid "Clear"
 msgstr "Temizle"
 
 #: crates/parabolic-macos/src/views/settings/network.rs:160
+#: crates/parabolic-windows/src/views/settings/network.rs:150
 msgid "No file selected"
 msgstr "Dosya seçilmedi"
 
@@ -550,6 +604,7 @@ msgid "Cookies from Browser:"
 msgstr "Tarayıcıdan Çerezler"
 
 #: crates/parabolic-macos/src/views/settings/network.rs:183
+#: crates/parabolic-windows/src/views/settings/network.rs:112
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
@@ -560,6 +615,7 @@ msgid "Cookies File:"
 msgstr "Çerez Dosyası"
 
 #: crates/parabolic-macos/src/views/settings/network.rs:193
+#: crates/parabolic-windows/src/views/settings/network.rs:136
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
@@ -569,131 +625,160 @@ msgid "Proxy URL:"
 msgstr "Proxy URLʼsi"
 
 #: crates/parabolic-macos/src/views/settings/network.rs:203
+#: crates/parabolic-windows/src/views/settings/network.rs:180
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:125
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:243
 msgid "New Argument"
 msgstr "Yeni Argüman"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:266
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:269
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:219
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:230
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:321
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
 #, fuzzy
 msgid "Name:"
 msgstr "Ad"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:322
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
 #, fuzzy
 msgid "Postprocessor:"
 msgstr "Son İşleme"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
 #, fuzzy
 msgid "Executable:"
 msgstr "Çalıştırılabilir"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:327
 #, fuzzy
 msgid "Arguments:"
 msgstr "Argümanlar"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:347
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:350
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:355
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:358
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:178
 msgid "Postprocessing Arguments"
 msgstr "Son İşleme Argümanları"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:363
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:366
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:180
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:528
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:531
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:461
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:467
 msgid "Crop Audio Thumbnails"
 msgstr "Ses Küçük Resimlerini Kırp"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:541
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:544
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:480
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:486
 msgid "Embed Chapters"
 msgstr "Bölümleri Göm"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:554
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:557
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:416
 msgid "Embed Metadata"
 msgstr "Üst Verileri Göm"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:567
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:570
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:503
 msgid "Embed Subtitles"
 msgstr "Alt Yazıları Göm"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:580
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:583
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:446
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:452
 msgid "Embed Thumbnails"
 msgstr "Küçük Resimleri Göm"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:593
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:596
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:433
 msgid "Remove Source Data"
 msgstr "Kaynak Verileri Kaldır"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:617
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:620
 #, fuzzy
 msgid "Arguments…"
 msgstr "Argümanlar"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:628
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:631
 #, fuzzy
 msgid "FFmpeg Threads:"
 msgstr "FFmpeg İş Parçacıkları"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:632
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:635
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:388
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:639
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:642
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:411
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:646
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:428
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:653
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:447
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:659
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr "Ses dosyalarının küçük resimlerini kare şeklinde kırp"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:481
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:498
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:813
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:816
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
 msgid "The arguments of the argument cannot be empty"
 msgstr "Argümanın argümanları boş olamaz"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:817
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:820
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:284
 msgid "The name of the argument cannot be empty"
 msgstr "Argümanın adı boş olamaz"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:819
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:822
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:287
 msgid "An argument with that name already exists"
 msgstr "Bu adla bir argüman zaten var"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:822
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:825
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
 msgid "An argument with that name does not exist"
 msgstr "Bu adla bir argüman yok"
 
@@ -703,20 +788,25 @@ msgid "Language:"
 msgstr "Dil"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:83
+#: crates/parabolic-windows/src/views/settings/translation.rs:87
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "Anahtarlığı sıfırlamak için uygulamayı yeniden başlatın."
 
 #: crates/parabolic-macos/src/views/settings/update.rs:48
+#: crates/parabolic-windows/src/views/settings/update.rs:58
 msgid "Automatically Check for Updates"
 msgstr "Güncellemeleri Kendiliğinden Denetle"
 
 #: crates/parabolic-macos/src/views/settings/update.rs:64
+#: crates/parabolic-windows/src/views/settings/update.rs:58
+#: crates/parabolic-windows/src/views/settings/update.rs:60
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Ön İzleme Güncellemelerini Al"
 
 #: crates/parabolic-macos/src/views/settings/update.rs:86
+#: crates/parabolic-windows/src/views/settings/update.rs:59
 msgid ""
 "Include preview versions of the app and its dependencies, such as yt-dlp "
 "nightly builds."
@@ -729,74 +819,258 @@ msgstr "Tema"
 
 #: crates/parabolic-macos/src/views/settings.rs:101
 #: crates/parabolic-macos/src/views/settings.rs:105
+#: crates/parabolic-windows/src/views/settings/aria2.rs:67
+#: crates/parabolic-windows/src/views/settings.rs:137
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
 #: crates/parabolic-macos/src/views/settings.rs:115
 #: crates/parabolic-macos/src/views/settings.rs:119
+#: crates/parabolic-windows/src/views/settings/discovery.rs:107
+#: crates/parabolic-windows/src/views/settings.rs:112
 #, fuzzy
 msgid "Discovery"
 msgstr "Keşfet"
 
 #: crates/parabolic-macos/src/views/settings.rs:129
 #: crates/parabolic-macos/src/views/settings.rs:133
+#: crates/parabolic-windows/src/views/settings/download.rs:104
+#: crates/parabolic-windows/src/views/settings.rs:117
 msgid "Downloads"
 msgstr "İndirilenler"
 
 #: crates/parabolic-macos/src/views/settings.rs:143
 #: crates/parabolic-macos/src/views/settings.rs:147
+#: crates/parabolic-windows/src/views/settings/history.rs:64
+#: crates/parabolic-windows/src/views/settings.rs:127
 msgid "History"
 msgstr "Geçmiş"
 
 #: crates/parabolic-macos/src/views/settings.rs:157
 #: crates/parabolic-macos/src/views/settings.rs:161
+#: crates/parabolic-windows/src/views/settings/network.rs:95
+#: crates/parabolic-windows/src/views/settings.rs:132
 msgid "Network"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings.rs:171
 #: crates/parabolic-macos/src/views/settings.rs:175
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:371
+#: crates/parabolic-windows/src/views/settings.rs:122
 msgid "Postprocessing"
 msgstr "Son işlem"
 
 #: crates/parabolic-macos/src/views/settings.rs:185
 #: crates/parabolic-macos/src/views/settings.rs:189
+#: crates/parabolic-windows/src/views/settings/translation.rs:70
+#: crates/parabolic-windows/src/views/settings.rs:107
 #, fuzzy
 msgid "Translation"
 msgstr "Çeviri Dili"
 
 #: crates/parabolic-macos/src/views/settings.rs:199
 #: crates/parabolic-macos/src/views/settings.rs:203
+#: crates/parabolic-windows/src/views/settings/update.rs:57
+#: crates/parabolic-windows/src/views/settings.rs:142
 msgid "Updates"
 msgstr "Güncellemeler"
 
-#: crates/parabolic-windows/src/views/main.rs:208
+#: crates/parabolic-windows/src/views/main.rs:213
 msgid "Preview"
 msgstr "Ön İzle"
 
-#: crates/parabolic-windows/src/views/main.rs:236
+#: crates/parabolic-windows/src/views/main.rs:241
 msgid "Check for Updates"
 msgstr "Güncellemeleri Denetle"
 
-#: crates/parabolic-windows/src/views/main.rs:270
+#: crates/parabolic-windows/src/views/main.rs:275
 msgid "Home"
 msgstr "Ev"
 
-#: crates/parabolic-windows/src/views/main.rs:275
+#: crates/parabolic-windows/src/views/main.rs:280
 msgid "Settings"
 msgstr "Ayarlar"
 
-#~ msgid "Cancel"
-#~ msgstr "İptal"
+#: crates/parabolic-windows/src/views/settings/aria2.rs:90
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
+#: crates/parabolic-windows/src/views/settings/discovery.rs:128
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
+#: crates/parabolic-windows/src/views/settings/discovery.rs:132
+#: crates/parabolic-windows/src/views/settings/discovery.rs:134
+#: crates/parabolic-windows/src/views/settings/download.rs:137
+#: crates/parabolic-windows/src/views/settings/download.rs:147
+#: crates/parabolic-windows/src/views/settings/download.rs:163
+#: crates/parabolic-windows/src/views/settings/download.rs:181
+#: crates/parabolic-windows/src/views/settings/download.rs:196
+#: crates/parabolic-windows/src/views/settings/download.rs:213
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:417
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:434
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:453
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:469
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:487
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
+#: crates/parabolic-windows/src/views/settings/update.rs:58
+#: crates/parabolic-windows/src/views/settings/update.rs:60
+msgid "On"
+msgstr "Açık"
 
-#~ msgid "Save"
-#~ msgstr "Kaydet"
+#: crates/parabolic-windows/src/views/settings/aria2.rs:91
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
+#: crates/parabolic-windows/src/views/settings/discovery.rs:128
+#: crates/parabolic-windows/src/views/settings/discovery.rs:130
+#: crates/parabolic-windows/src/views/settings/discovery.rs:132
+#: crates/parabolic-windows/src/views/settings/discovery.rs:134
+#: crates/parabolic-windows/src/views/settings/download.rs:137
+#: crates/parabolic-windows/src/views/settings/download.rs:148
+#: crates/parabolic-windows/src/views/settings/download.rs:164
+#: crates/parabolic-windows/src/views/settings/download.rs:182
+#: crates/parabolic-windows/src/views/settings/download.rs:197
+#: crates/parabolic-windows/src/views/settings/download.rs:214
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:418
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:435
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:454
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:470
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:488
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:505
+#: crates/parabolic-windows/src/views/settings/update.rs:58
+#: crates/parabolic-windows/src/views/settings/update.rs:60
+msgid "Off"
+msgstr "Kapalı"
 
-#~ msgid "Name"
-#~ msgstr "Ad"
+#: crates/parabolic-windows/src/views/settings/aria2.rs:99
+#: crates/parabolic-windows/src/views/settings/aria2.rs:106
+#, fuzzy
+msgid "Max Connections per Server"
+msgstr "Sunucu Başına En Çok Bağlantı"
 
-#~ msgid "Arguments"
-#~ msgstr "Argümanlar"
+#: crates/parabolic-windows/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:130
+#, fuzzy
+msgid "Minimum Split Size (MiB)"
+msgstr "En Düşük Bölme Boyutu (MiB)"
+
+#: crates/parabolic-windows/src/views/settings/discovery.rs:108
+#: crates/parabolic-windows/src/views/settings/discovery.rs:110
+#, fuzzy
+msgid "Preferred Video Codec"
+msgstr "Yeğlenen Kod Çözücü"
+
+#: crates/parabolic-windows/src/views/settings/discovery.rs:113
+#: crates/parabolic-windows/src/views/settings/discovery.rs:115
+#, fuzzy
+msgid "Preferred Frame Rate"
+msgstr "Tercih Edilen Kare Hızı"
+
+#: crates/parabolic-windows/src/views/settings/discovery.rs:118
+#: crates/parabolic-windows/src/views/settings/discovery.rs:120
+#, fuzzy
+msgid "Preferred Audio Codec"
+msgstr "Yeğlenen Ses Kodu Çözücü"
+
+#: crates/parabolic-windows/src/views/settings/discovery.rs:123
+#, fuzzy
+msgid "Preferred Subtitle Format"
+msgstr "Yeğlenen Alt Yazı Biçimi"
+
+#: crates/parabolic-windows/src/views/settings/discovery.rs:134
+#: crates/parabolic-windows/src/views/settings/download.rs:223
+#: crates/parabolic-windows/src/views/settings/download.rs:230
+#, fuzzy
+msgid "yt-dlp Arguments"
+msgstr "Tekrar İndir"
+
+#: crates/parabolic-windows/src/views/settings/download.rs:120
+#: crates/parabolic-windows/src/views/settings/download.rs:126
+#, fuzzy
+msgid "Max Number of Running Downloads"
+msgstr "Çalışan İndirme Sayısı Sınırı"
+
+#: crates/parabolic-windows/src/views/settings/history.rs:79
+#: crates/parabolic-windows/src/views/settings/history.rs:86
+#, fuzzy
+msgid "Download History Length"
+msgstr "İndirme Geçmişi Uzunluğu"
+
+#: crates/parabolic-windows/src/views/settings/network.rs:48
+#: crates/parabolic-windows/src/views/settings/network.rs:135
+#, fuzzy
+msgid "Cookies File"
+msgstr "Çerez Dosyası"
+
+#: crates/parabolic-windows/src/views/settings/network.rs:111
+#: crates/parabolic-windows/src/views/settings/network.rs:118
+#, fuzzy
+msgid "Cookies from Browser"
+msgstr "Tarayıcıdan Çerezler"
+
+#: crates/parabolic-windows/src/views/settings/network.rs:158
+#: crates/parabolic-windows/src/views/settings/network.rs:165
+msgid "Browse"
+msgstr ""
+
+#: crates/parabolic-windows/src/views/settings/network.rs:179
+#: crates/parabolic-windows/src/views/settings/network.rs:186
+#, fuzzy
+msgid "Proxy URL"
+msgstr "Proxy URLʼsi"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:235
+#, fuzzy
+msgid "No saved arguments"
+msgstr "Argüman Yok"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:244
+msgid "Edit Argument"
+msgstr "Argümanı Düzenle"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:249
+msgid "Name"
+msgstr "Ad"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
+#, fuzzy
+msgid "Postprocessor"
+msgstr "Son İşleme"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
+#, fuzzy
+msgid "Executable"
+msgstr "Çalıştırılabilir"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:275
+msgid "Arguments"
+msgstr "Argümanlar"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:302
+msgid "Save"
+msgstr "Kaydet"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
+msgid "Cancel"
+msgstr "İptal"
+
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:387
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:394
+#, fuzzy
+msgid "FFmpeg Threads"
+msgstr "FFmpeg İş Parçacıkları"
+
+#: crates/parabolic-windows/src/views/settings/translation.rs:85
+#: crates/parabolic-windows/src/views/settings/translation.rs:94
+#, fuzzy
+msgid "Language"
+msgstr "Dil"
+
+#: crates/parabolic-windows/src/views/settings/window.rs:80
+#: crates/parabolic-windows/src/views/settings/window.rs:86
+#, fuzzy
+msgid "Theme"
+msgstr "Tema"
+
+#, fuzzy
+#~ msgid "Control how downloads run."
+#~ msgstr "Her indirme için"
 
 #, fuzzy
 #~ msgid "Edit…"
@@ -1333,9 +1607,6 @@ msgstr "Ayarlar"
 #~ msgid "Close"
 #~ msgstr "Kapat"
 
-#~ msgid "No Arguments"
-#~ msgstr "Argüman Yok"
-
 #~ msgid "Delete Argument?"
 #~ msgstr "Argüman Silinsin mi?"
 
@@ -1717,12 +1988,6 @@ msgstr "Ayarlar"
 #~ msgid "Update Parabolic and dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Parabolic ve yt-dlp gibi bağımlılıkları beta sürümlerine güncelle"
 
-#~ msgid "On"
-#~ msgstr "Açık"
-
-#~ msgid "Off"
-#~ msgstr "Kapalı"
-
 #~ msgid "Max Number of Active Downloads"
 #~ msgstr "Etkin İndirme Sayısının En Yüksek Değeri"
 
@@ -1817,9 +2082,6 @@ msgstr "Ayarlar"
 
 #, fuzzy
 #~ msgid "Add Argument"
-#~ msgstr "Argümanı Düzenle"
-
-#~ msgid "Edit Argument"
 #~ msgstr "Argümanı Düzenle"
 
 #~ msgid "Delete Argument"
@@ -2239,9 +2501,6 @@ msgstr "Ayarlar"
 
 #~ msgid "Completed Notification Trigger"
 #~ msgstr "Tamamlandı Bildirim Tetikleyicisi"
-
-#~ msgid "For each download"
-#~ msgstr "Her indirme için"
 
 #~ msgid "Revert"
 #~ msgstr "Eski Haline Döndür"
