@@ -31,6 +31,10 @@ impl Options {
         self.cookies_path = value.into();
     }
 
+    pub fn has_cookies(&self) -> bool {
+        self.cookies_browser != cookies::Browser::None || self.cookies_path.is_file()
+    }
+
     pub fn proxy_url(&self) -> &str {
         &self.proxy_url
     }

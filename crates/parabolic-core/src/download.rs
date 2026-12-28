@@ -790,7 +790,15 @@ pub fn run(
             })
     {
         additional.push("--extractor-args".into());
-        additional.push(format!("youtube:lang={language}").into());
+        if extractor_options.has_cookies() {
+            additional
+                .push(format!("{};lang={language}", ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS).into());
+        } else {
+            additional.push(format!("youtube:lang={language}").into());
+        }
+    } else if extractor_options.has_cookies() {
+        additional.push("--extractor-args".into());
+        additional.push(ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.into());
     }
     if postprocessing_options.embed_metadata() {
         additional.push("--embed-metadata".into());

@@ -714,6 +714,10 @@ fn run(
         additional.push("--cookies".into());
         additional.push(extractor_options.cookies_path().into());
     }
+    if extractor_options.has_cookies() {
+        additional.push("--extractor-args".into());
+        additional.push(ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.into());
+    }
     let arguments = ytdlp::arguments(
         &url,
         credential,

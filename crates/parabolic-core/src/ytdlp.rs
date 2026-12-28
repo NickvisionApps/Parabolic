@@ -11,6 +11,7 @@ use std::{
 };
 
 pub const PROGRESS_PREFIX: &str = "[Parabolic] Progress;";
+pub const YOUTUBE_COOKIES_PLAYER_CLIENTS: &str = "youtube:player_client=default,web_embedded";
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
