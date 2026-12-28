@@ -91,6 +91,7 @@ Shared by the front ends:
 - Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
 - Follow the existing structure, formatting and naming of the code around the change.
 - When a branch decides which object a statement acts on, call it inside each branch of an `if`/`else` block instead of on an `if` expression, such as `(if cond { a } else { b }).call()`. An `if` expression is fine for choosing a value.
+- Give a `match` pattern one arm and put its condition in an `if` inside it, never a guarded arm plus a second arm for the same pattern (`Ok(options) if ...` and `Ok(_) => {}`). A guard is fine when what it rejects falls through to a catch-all that also covers other patterns.
 - Only methods in a type's own `impl` blocks read or write its fields directly. Everything else, including module functions in the same file and other types' methods, uses its getters and setters; add a private one if it is missing.
 - A `CancellationToken` parameter is always a function's last parameter. Create a token with `CancellationToken::new()` when it is kept in a `let`, and with `CancellationToken::default()` when it is passed straight to a call.
 

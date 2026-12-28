@@ -71,26 +71,29 @@ pub fn settings_view(
                 Some(label) => {
                     grid_rows.push(NSArray::from_slice(&[label as &NSView, row.control()]))
                 }
-                None if row.indented() => {
-                    let control_view = NSStackView::stackViewWithViews(
-                        &NSArray::from_slice(&[row.control()]),
-                        mtm,
-                    );
-                    control_view.setEdgeInsets(NSEdgeInsets {
-                        bottom: 0.0,
-                        left: 22.0,
-                        right: 0.0,
-                        top: 0.0,
-                    });
-                    grid_rows.push(NSArray::from_slice(&[
-                        &*NSGridCell::emptyContentView(mtm),
-                        &*control_view,
-                    ]))
+                None => {
+                    if row.indented() {
+                        let control_view = NSStackView::stackViewWithViews(
+                            &NSArray::from_slice(&[row.control()]),
+                            mtm,
+                        );
+                        control_view.setEdgeInsets(NSEdgeInsets {
+                            bottom: 0.0,
+                            left: 22.0,
+                            right: 0.0,
+                            top: 0.0,
+                        });
+                        grid_rows.push(NSArray::from_slice(&[
+                            &*NSGridCell::emptyContentView(mtm),
+                            &*control_view,
+                        ]))
+                    } else {
+                        grid_rows.push(NSArray::from_slice(&[
+                            &*NSGridCell::emptyContentView(mtm),
+                            row.control(),
+                        ]))
+                    }
                 }
-                None => grid_rows.push(NSArray::from_slice(&[
-                    &*NSGridCell::emptyContentView(mtm),
-                    row.control(),
-                ])),
             }
             if let Some(subtitle) = row.subtitle() {
                 let indent = if row.indented() {
