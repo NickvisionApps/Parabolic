@@ -14,11 +14,12 @@ These rules add to the [root guide](../../AGENTS.md).
 - `srt_fix`: a postprocessor that removes the duplicated lines from auto-generated SRT subtitles. It comes from `yt_dlp_plugins/postprocessor/srt_fix.py` in https://github.com/bindestriche/srt_fix. Our copy also has the "very short subtitle" fix that upstream made only in `simplesrt.py`; keep it when updating.
 - `dearrow`: the `DeArrow` postprocessor, which replaces YouTube titles with community ones from https://sponsor.ajay.app (data under CC BY-NC-SA 4.0). `discovery.rs` runs it when `discovery::Options::use_dearrow` is on. It comes from https://github.com/QuantumWarpCode/yt-dlp-dearrow.
 - `remove_source_data`: Parabolic's own postprocessor, which removes comment, description, URL and encoder tags from finished files, with `mutagen` where it can and ffmpeg otherwise. `download.rs` runs it when `postprocessing::Options::remove_source_data` is on.
+- `gaia_languages`: Parabolic's own override of yt-dlp's Gaia extractor, which adds the formats of every audio language from `mediaUrls.byLang`; yt-dlp reads only the English manifest.
 
 ## Adding and updating
 
 - Before adding a plugin, check that neither yt-dlp nor a published plugin already does the job.
-- Do not add an extractor that matches URLs yt-dlp already supports; fix those in yt-dlp.
+- Sites yt-dlp already supports are best fixed in yt-dlp, but a plugin may override a built-in extractor when Parabolic needs the fix before yt-dlp has it. Subclass the built-in extractor with `plugin_name='parabolic'`, start the class name with `_` and change only what is broken. Remove the override once yt-dlp has the fix.
 - List every plugin's source in `README.md` and in this guide.
 - Update a plugin against the plugin file in its upstream repository. Upstream may fix other copies of the same code (`srt_fix` also has `simplesrt.py` for its command line tool) without changing the plugin, so check those too and ask before porting a fix.
 - Remove a plugin, and the code that passes its arguments, once yt-dlp does the same job.

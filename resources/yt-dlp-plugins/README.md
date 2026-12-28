@@ -10,4 +10,5 @@ Included as published:
 
 Written for Parabolic:
 
+- `gaia_languages`
 - `remove_source_data`

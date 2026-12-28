@@ -22,7 +22,8 @@ pub const CHANGELOG: &str =
 - Fixed downloads failing for very long titles
 - Fixed discovery failing with custom arguments such as --list-formats
 - Fixed TikTok photo posts being unsupported (you can now download their audio)
-- Fixed start and end times being ignored for some downloads (SponsorBlock is skipped when they are set)";
+- Fixed start and end times being ignored for some downloads (SponsorBlock is skipped when they are set)
+- Fixed only English audio being available for Gaia videos";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {
