@@ -96,12 +96,13 @@ define_class!(
                                 None,
                             ),
                         ],
+                        None,
                         self.mtm(),
                     ))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());
-                    self.setView(&settings_view(&[], self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
         }

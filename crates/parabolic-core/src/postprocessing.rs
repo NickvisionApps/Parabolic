@@ -1,8 +1,24 @@
+use crate::translation;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::thread;
+use std::{fmt, thread};
+use strum::VariantArray;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("the arguments of the argument cannot be empty")]
+    EmptyArgs,
+    #[error("the name of the argument cannot be empty")]
+    EmptyName,
+    #[error("an argument with that name already exists")]
+    NameTaken,
+    #[error("an argument with that name does not exist")]
+    NotFound,
+}
+
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray,
+)]
 #[repr(u8)]
 pub enum Executable {
     #[default]
@@ -12,7 +28,9 @@ pub enum Executable {
     FFprobe,
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray,
+)]
 #[repr(u8)]
 pub enum Step {
     #[default]
@@ -141,14 +159,51 @@ impl Argument {
     }
 }
 
+impl fmt::Display for Executable {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Executable::None => f.write_str(&translation::_g("None")),
+            Executable::AtomicParsley => f.write_str("AtomicParsley"),
+            Executable::FFmpeg => f.write_str("FFmpeg"),
+            Executable::FFprobe => f.write_str("FFprobe"),
+        }
+    }
+}
+
+impl fmt::Display for Step {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Step::None => f.write_str(&translation::_g("None")),
+            Step::Merger => f.write_str("Merger"),
+            Step::ModifyChapters => f.write_str("ModifyChapters"),
+            Step::SplitChapters => f.write_str("SplitChapters"),
+            Step::ExtractAudio => f.write_str("ExtractAudio"),
+            Step::VideoRemuxer => f.write_str("VideoRemuxer"),
+            Step::VideoConverter => f.write_str("VideoConverter"),
+            Step::Metadata => f.write_str("Metadata"),
+            Step::EmbedSubtitle => f.write_str("EmbedSubtitle"),
+            Step::EmbedThumbnail => f.write_str("EmbedThumbnail"),
+            Step::SubtitlesConverter => f.write_str("SubtitlesConverter"),
+            Step::ThumbnailsConverter => f.write_str("ThumbnailsConverter"),
+            Step::FixupStretched => f.write_str("FixupStretched"),
+            Step::FixupM4a => f.write_str("FixupM4a"),
+            Step::FixupM3u8 => f.write_str("FixupM3u8"),
+            Step::FixupTimestamp => f.write_str("FixupTimestamp"),
+            Step::FixupDuration => f.write_str("FixupDuration"),
+        }
+    }
+}
+
 impl Options {
-    pub fn arguments(&self) -> &[Argument] {
-        &self.arguments
+    pub fn add_argument(&mut self, argument: Argument) -> Result<(), Error> {
+        self.validate_argument(&argument, None)?;
+        self.arguments.push(argument);
+        self.arguments.sort_by(|a, b| a.name().cmp(b.name()));
+        Ok(())
     }
 
-    pub fn set_arguments(&mut self, mut value: Vec<Argument>) {
-        value.sort_by(|a, b| a.name().cmp(b.name()));
-        self.arguments = value;
+    pub fn arguments(&self) -> &[Argument] {
+        &self.arguments
     }
 
     pub fn crop_audio_thumbnails(&self) -> bool {
@@ -191,6 +246,16 @@ impl Options {
         self.embed_thumbnails = value;
     }
 
+    pub fn remove_argument(&mut self, name: &str) -> Result<(), Error> {
+        let index = self
+            .arguments
+            .iter()
+            .position(|a| a.name() == name)
+            .ok_or(Error::NotFound)?;
+        self.arguments.remove(index);
+        Ok(())
+    }
+
     pub fn remove_source_data(&self) -> bool {
         self.remove_source_data
     }
@@ -210,6 +275,37 @@ impl Options {
         } else {
             max
         };
+    }
+
+    pub fn update_argument(&mut self, name: &str, argument: Argument) -> Result<(), Error> {
+        let index: usize = self
+            .arguments
+            .iter()
+            .position(|a| a.name() == name)
+            .ok_or(Error::NotFound)?;
+        self.validate_argument(&argument, Some(name))?;
+        self.arguments[index] = argument;
+        self.arguments.sort_by(|a, b| a.name().cmp(b.name()));
+        Ok(())
+    }
+
+    fn validate_argument(
+        &self,
+        argument: &Argument,
+        previous_name: Option<&str>,
+    ) -> Result<(), Error> {
+        if argument.name().trim().is_empty() {
+            return Err(Error::EmptyName);
+        }
+        if previous_name != Some(argument.name())
+            && self.arguments.iter().any(|a| a.name() == argument.name())
+        {
+            return Err(Error::NameTaken);
+        }
+        if argument.args().trim().is_empty() {
+            return Err(Error::EmptyArgs);
+        }
+        Ok(())
     }
 }
 

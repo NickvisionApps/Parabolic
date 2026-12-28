@@ -9,6 +9,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSRect, NSString};
 use parabolic_core::{config, translation, window::Theme};
+use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -29,14 +30,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("Light")));
-                    theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("Dark")));
-                    theme_popup.addItemWithTitle(&NSString::from_str(&translation::_g("System")));
-                    theme_popup.selectItemAtIndex(match options.theme() {
-                        Theme::Light => 0,
-                        Theme::Dark => 1,
-                        Theme::System => 2,
-                    });
+                    for theme in Theme::VARIANTS {
+                        theme_popup.addItemWithTitle(&NSString::from_str(&theme.to_string()));
+                    }
+                    theme_popup.selectItemAtIndex(
+                        Theme::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.theme())
+                            .unwrap_or_default() as isize,
+                    );
                     unsafe { theme_popup.setTarget(Some(target)) };
                     unsafe { theme_popup.setAction(Some(sel!(themeChanged:))) };
                     theme_popup
@@ -52,12 +54,13 @@ define_class!(
                             )),
                             None,
                         )],
+                        None,
                         self.mtm(),
                     ))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());
-                    self.setView(&settings_view(&[], self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
         }
@@ -67,26 +70,21 @@ define_class!(
             match config::window_options() {
                 Ok(mut options) => {
                     let app = NSApplication::sharedApplication(self.mtm());
-                    let theme = match sender.indexOfSelectedItem() {
-                        0 => {
-                            app.setAppearance(
-                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
-                                    .as_deref(),
-                            );
-                            Theme::Light
-                        }
-                        1 => {
-                            app.setAppearance(
-                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
-                                    .as_deref(),
-                            );
-                            Theme::Dark
-                        }
-                        _ => {
-                            app.setAppearance(None);
-                            Theme::System
-                        }
-                    };
+                    let theme = Theme::VARIANTS
+                        .get(sender.indexOfSelectedItem() as usize)
+                        .copied()
+                        .unwrap_or(Theme::System);
+                    match theme {
+                        Theme::Light => app.setAppearance(
+                            NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
+                                .as_deref(),
+                        ),
+                        Theme::Dark => app.setAppearance(
+                            NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
+                                .as_deref(),
+                        ),
+                        Theme::System => app.setAppearance(None),
+                    }
                     options.set_theme(theme);
                     if let Err(error) = config::set_window_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());

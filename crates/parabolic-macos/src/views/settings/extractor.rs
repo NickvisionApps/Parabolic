@@ -21,6 +21,7 @@ use objc2_foundation::{
 };
 use parabolic_core::{config, cookies, translation};
 use std::cell::OnceCell;
+use strum::VariantArray;
 
 #[derive(Debug, Default)]
 pub struct Ivars {
@@ -91,17 +92,12 @@ define_class!(
         fn cookies_browser_changed(&self, sender: &NSPopUpButton) {
             match config::extractor_options() {
                 Ok(mut options) => {
-                    options.set_cookies_browser(match sender.indexOfSelectedItem() {
-                        1 => cookies::Browser::Brave,
-                        2 => cookies::Browser::Chrome,
-                        3 => cookies::Browser::Chromium,
-                        4 => cookies::Browser::Edge,
-                        5 => cookies::Browser::Firefox,
-                        6 => cookies::Browser::Opera,
-                        7 => cookies::Browser::Vivaldi,
-                        8 => cookies::Browser::Whale,
-                        _ => cookies::Browser::None,
-                    });
+                    options.set_cookies_browser(
+                        cookies::Browser::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(cookies::Browser::None),
+                    );
                     if let Err(error) = config::set_extractor_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
@@ -152,31 +148,16 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for browser in [
-                        cookies::Browser::None,
-                        cookies::Browser::Brave,
-                        cookies::Browser::Chrome,
-                        cookies::Browser::Chromium,
-                        cookies::Browser::Edge,
-                        cookies::Browser::Firefox,
-                        cookies::Browser::Opera,
-                        cookies::Browser::Vivaldi,
-                        cookies::Browser::Whale,
-                    ] {
+                    for browser in cookies::Browser::VARIANTS {
                         cookies_browser_popup
                             .addItemWithTitle(&NSString::from_str(&browser.to_string()));
                     }
-                    cookies_browser_popup.selectItemAtIndex(match options.cookies_browser() {
-                        cookies::Browser::None => 0,
-                        cookies::Browser::Brave => 1,
-                        cookies::Browser::Chrome => 2,
-                        cookies::Browser::Chromium => 3,
-                        cookies::Browser::Edge => 4,
-                        cookies::Browser::Firefox => 5,
-                        cookies::Browser::Opera => 6,
-                        cookies::Browser::Vivaldi => 7,
-                        cookies::Browser::Whale => 8,
-                    });
+                    cookies_browser_popup.selectItemAtIndex(
+                        cookies::Browser::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.cookies_browser())
+                            .unwrap_or_default() as isize,
+                    );
                     unsafe { cookies_browser_popup.setTarget(Some(target)) };
                     unsafe { cookies_browser_popup.setAction(Some(sel!(cookiesBrowserChanged:))) };
                     cookies_browser_popup
@@ -347,11 +328,11 @@ define_class!(
                                 "Cut sponsors, intros and other extras out of YouTube videos.",
                             )),
                         ),
-                    ], self.mtm()))
+                    ], None, self.mtm()))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());
-                    self.setView(&settings_view(&[], self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
         }

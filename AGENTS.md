@@ -35,7 +35,8 @@ Each platform has its own front end over the same core. Core calls are synchrono
 
 Shared by the front ends:
 
-- Views live in `src/views/`, one module per view, window or dialog.
+- Views live in `src/views/`, with a module per window or view. A dialog that only one view opens can be a private type in that view's module.
+- Reusable pieces live in `src/controls/`. They can include dialogs, if those are generic and do not rely on the backend (the app logic and settings in `parabolic-core`). They can use `translation`.
 - Import core modules and call through them (`config::window_options()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
@@ -123,7 +124,7 @@ Shared by the front ends:
 - Every struct and enum derives `Debug`.
 - Value enums (settings and state, with no or only `Copy` payloads) derive `Debug, Clone, Copy, PartialEq, Eq`.
 - Add any other derive only when the code needs it, and remove it when its last use goes.
-- Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize`.
+- Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, VariantArray`.
 
 ### Errors
 
@@ -141,7 +142,7 @@ Shared by the front ends:
 ### Dependencies
 
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
-- Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`).
+- Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`).
 - Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `objc2` 0.6, `objc2-foundation` and `objc2-app-kit` 0.3 on macOS.
 - Run every process synchronously through `process::run` in `parabolic-core`, which uses `process-wrap` 11.1 (`std`).
   - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.

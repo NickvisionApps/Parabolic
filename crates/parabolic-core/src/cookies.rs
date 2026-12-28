@@ -4,8 +4,9 @@ use crate::translation;
 use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{fmt, fs, path::PathBuf};
+use strum::VariantArray;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray)]
 #[repr(u8)]
 pub enum Browser {
     None,

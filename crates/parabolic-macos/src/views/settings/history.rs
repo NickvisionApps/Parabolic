@@ -6,6 +6,7 @@ use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyOb
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSRect, NSString};
 use parabolic_core::{config, history::Length, translation};
+use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -20,16 +21,12 @@ define_class!(
         fn length_changed(&self, sender: &NSPopUpButton) {
             match config::history_options() {
                 Ok(mut options) => {
-                    options.set_length(match sender.indexOfSelectedItem() {
-                        0 => Length::Never,
-                        1 => Length::OneDay,
-                        3 => Length::OneMonth,
-                        4 => Length::ThreeMonths,
-                        5 => Length::SixMonths,
-                        6 => Length::OneYear,
-                        7 => Length::Forever,
-                        _ => Length::OneWeek,
-                    });
+                    options.set_length(
+                        Length::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(Length::OneWeek),
+                    );
                     if let Err(error) = config::set_history_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
@@ -50,28 +47,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for length in [
-                        Length::Never,
-                        Length::OneDay,
-                        Length::OneWeek,
-                        Length::OneMonth,
-                        Length::ThreeMonths,
-                        Length::SixMonths,
-                        Length::OneYear,
-                        Length::Forever,
-                    ] {
+                    for length in Length::VARIANTS {
                         length_popup.addItemWithTitle(&NSString::from_str(&length.to_string()));
                     }
-                    length_popup.selectItemAtIndex(match options.length() {
-                        Length::Never => 0,
-                        Length::OneDay => 1,
-                        Length::OneWeek => 2,
-                        Length::OneMonth => 3,
-                        Length::ThreeMonths => 4,
-                        Length::SixMonths => 5,
-                        Length::OneYear => 6,
-                        Length::Forever => 7,
-                    });
+                    length_popup.selectItemAtIndex(
+                        Length::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.length())
+                            .unwrap_or_default() as isize,
+                    );
                     unsafe { length_popup.setTarget(Some(target)) };
                     unsafe { length_popup.setAction(Some(sel!(lengthChanged:))) };
                     length_popup
@@ -87,12 +71,13 @@ define_class!(
                             )),
                             None,
                         )],
+                        None,
                         self.mtm(),
                     ))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());
-                    self.setView(&settings_view(&[], self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
         }

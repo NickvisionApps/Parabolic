@@ -8,6 +8,7 @@ use std::{
     slice,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
+use strum::VariantArray;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -21,7 +22,7 @@ pub enum Error {
     Sqlite(#[from] rusqlite::Error),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray)]
 #[repr(i16)]
 pub enum Length {
     Never = 0,

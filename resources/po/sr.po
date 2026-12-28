@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:03-0500\n"
+"POT-Creation-Date: 2026-12-28 13:51-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -20,18 +20,20 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
-#: crates/parabolic-core/src/audio.rs:27
-#: crates/parabolic-core/src/subtitle.rs:26
-#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+#: crates/parabolic-core/src/audio.rs:28
+#: crates/parabolic-core/src/subtitle.rs:27
+#: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
 msgid "Any"
 msgstr "Било који"
 
-#: crates/parabolic-core/src/audio.rs:61
+#: crates/parabolic-core/src/audio.rs:62
 msgid "Audio Description"
 msgstr "Аудио Опис"
 
-#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/cookies.rs:189
 #: crates/parabolic-core/src/file.rs:361
+#: crates/parabolic-core/src/postprocessing.rs:165
+#: crates/parabolic-core/src/postprocessing.rs:176
 msgid "None"
 msgstr "Ниједан"
 
@@ -75,63 +77,76 @@ msgstr "{:.2f} KiB/s"
 msgid "{:.2f} B"
 msgstr "{:.2f} B"
 
-#: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:105
-#: crates/parabolic-core/src/video.rs:120
+#: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:106
+#: crates/parabolic-core/src/video.rs:121
 msgid "Best"
 msgstr "Најбољи"
 
-#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:107
-#: crates/parabolic-core/src/video.rs:122
+#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:108
+#: crates/parabolic-core/src/video.rs:123
 msgid "Worst"
 msgstr "Најгори"
 
-#: crates/parabolic-core/src/history.rs:55
+#: crates/parabolic-core/src/history.rs:56
 msgid "Never"
 msgstr "Никада"
 
-#: crates/parabolic-core/src/history.rs:56
+#: crates/parabolic-core/src/history.rs:57
 #, fuzzy
 msgid "1 Day"
 msgstr "Један дан"
 
-#: crates/parabolic-core/src/history.rs:57
+#: crates/parabolic-core/src/history.rs:58
 #, fuzzy
 msgid "1 Week"
 msgstr "Једна недеља"
 
-#: crates/parabolic-core/src/history.rs:58
+#: crates/parabolic-core/src/history.rs:59
 #, fuzzy
 msgid "1 Month"
 msgstr "Један месец"
 
-#: crates/parabolic-core/src/history.rs:59
+#: crates/parabolic-core/src/history.rs:60
 #, fuzzy
 msgid "3 Months"
 msgstr "Три месеца"
 
-#: crates/parabolic-core/src/history.rs:60
+#: crates/parabolic-core/src/history.rs:61
 #, fuzzy
 msgid "6 Months"
 msgstr "Шест месеци"
 
-#: crates/parabolic-core/src/history.rs:61
+#: crates/parabolic-core/src/history.rs:62
 msgid "1 Year"
 msgstr "Једна година"
 
-#: crates/parabolic-core/src/history.rs:62
+#: crates/parabolic-core/src/history.rs:63
 msgid "Forever"
 msgstr "Заувек"
 
-#: crates/parabolic-core/src/subtitle.rs:67
+#: crates/parabolic-core/src/subtitle.rs:68
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (Аутоматски генерисано)"
 
-#: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
-#: crates/parabolic-core/src/video.rs:60
+#: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
+#: crates/parabolic-core/src/video.rs:61
 #, fuzzy, c++-format
 msgid "{} FPS"
 msgstr "{0} FPS"
+
+#: crates/parabolic-core/src/window.rs:40
+msgid "Light"
+msgstr "Светла"
+
+#: crates/parabolic-core/src/window.rs:41
+msgid "Dark"
+msgstr "Тамна"
+
+#: crates/parabolic-core/src/window.rs:42
+#: crates/parabolic-macos/src/views/settings/translation.rs:53
+msgid "System"
+msgstr "Систем"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
 #: crates/parabolic-macos/src/views/main.rs:94
@@ -278,6 +293,7 @@ msgid "Error"
 msgstr "Грешка"
 
 #: crates/parabolic-macos/src/views/main.rs:46
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:267
 msgid "Add"
 msgstr "Додај"
 
@@ -313,104 +329,104 @@ msgstr ""
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:266
+#: crates/parabolic-macos/src/views/settings/discovery.rs:231
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:280
+#: crates/parabolic-macos/src/views/settings/discovery.rs:245
 msgid "Include Auto-Generated Subtitles"
 msgstr "Укључи Аутоматски Генерисане Титлове"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:296
+#: crates/parabolic-macos/src/views/settings/discovery.rs:261
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Укључи ИД Медије у Наслову"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:312
+#: crates/parabolic-macos/src/views/settings/discovery.rs:277
 msgid "Include Super Resolution Formats"
 msgstr "Укључи Формате Супер Резолуције"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:328
+#: crates/parabolic-macos/src/views/settings/discovery.rs:293
 msgid "Limit Filename Characters"
 msgstr "Ограничи Карактере у Имену Датотеке"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:341
+#: crates/parabolic-macos/src/views/settings/discovery.rs:306
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:367
+#: crates/parabolic-macos/src/views/settings/discovery.rs:332
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Жељени Видео Кодек"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:371
+#: crates/parabolic-macos/src/views/settings/discovery.rs:336
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:377
+#: crates/parabolic-macos/src/views/settings/discovery.rs:342
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Жељени Аудио Кодек"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:381
+#: crates/parabolic-macos/src/views/settings/discovery.rs:346
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:387
+#: crates/parabolic-macos/src/views/settings/discovery.rs:352
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Жељени Број Фрејмова у Секунди"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:391
+#: crates/parabolic-macos/src/views/settings/discovery.rs:356
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:397
+#: crates/parabolic-macos/src/views/settings/discovery.rs:362
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Жељени Формат Титлова"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:401
+#: crates/parabolic-macos/src/views/settings/discovery.rs:366
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:408
+#: crates/parabolic-macos/src/views/settings/discovery.rs:373
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:415
+#: crates/parabolic-macos/src/views/settings/discovery.rs:380
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:422
+#: crates/parabolic-macos/src/views/settings/discovery.rs:387
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Додај ИД медије у његовом подразумеваном наслову"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:429
+#: crates/parabolic-macos/src/views/settings/discovery.rs:394
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:436
+#: crates/parabolic-macos/src/views/settings/discovery.rs:401
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:443
+#: crates/parabolic-macos/src/views/settings/discovery.rs:408
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:449
+#: crates/parabolic-macos/src/views/settings/discovery.rs:414
 #: crates/parabolic-macos/src/views/settings/download.rs:134
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp Аргументи Преузимања"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:453
+#: crates/parabolic-macos/src/views/settings/discovery.rs:418
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "Додатни аргументи за прослеђивање yt-dlp-у приликом откривања медија"
@@ -439,84 +455,208 @@ msgstr "Спречите рачунар да пређе у режим спава
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr "Додатни аргументи за прослеђивање yt-dlp-у приликом преузимања медија"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:68
+#: crates/parabolic-macos/src/views/settings/extractor.rs:69
 #, fuzzy
 msgid "Clear"
 msgstr "Уклони"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:195
+#: crates/parabolic-macos/src/views/settings/extractor.rs:176
 msgid "No file selected"
 msgstr "Датотека није изабрана"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:220
+#: crates/parabolic-macos/src/views/settings/extractor.rs:201
 msgid "Limit Download Speed"
 msgstr "Ограничи Брзину Преузимања"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:247
+#: crates/parabolic-macos/src/views/settings/extractor.rs:228
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:257
+#: crates/parabolic-macos/src/views/settings/extractor.rs:238
 msgid "Translate Metadata and Chapters"
 msgstr "Преведите Метаподатке и Поглавља"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:273
+#: crates/parabolic-macos/src/views/settings/extractor.rs:254
 msgid "Use Part Files"
 msgstr "Користи Датотеке у Деловима"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:286
+#: crates/parabolic-macos/src/views/settings/extractor.rs:267
 msgid "Use SponsorBlock for YouTube"
 msgstr "Користи SponsorBlock за YouTube"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:301
+#: crates/parabolic-macos/src/views/settings/extractor.rs:282
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "Колачићи из Претраживача"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:305
+#: crates/parabolic-macos/src/views/settings/extractor.rs:286
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:311
+#: crates/parabolic-macos/src/views/settings/extractor.rs:292
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Датотека Колачића"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:315
+#: crates/parabolic-macos/src/views/settings/extractor.rs:296
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:321
+#: crates/parabolic-macos/src/views/settings/extractor.rs:302
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "URL проксија"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:325
+#: crates/parabolic-macos/src/views/settings/extractor.rs:306
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:333
+#: crates/parabolic-macos/src/views/settings/extractor.rs:314
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:340
+#: crates/parabolic-macos/src/views/settings/extractor.rs:321
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:347
+#: crates/parabolic-macos/src/views/settings/extractor.rs:328
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/history.rs:85
+#: crates/parabolic-macos/src/views/settings/history.rs:69
 #, fuzzy
 msgid "Download History Length:"
 msgstr "Дужина Историје Преузимања"
 
-#: crates/parabolic-macos/src/views/settings/translation.rs:53
-#: crates/parabolic-macos/src/views/settings/window.rs:34
-msgid "System"
-msgstr "Систем"
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+msgid "New Argument"
+msgstr "Нови Аргумент"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
+#, fuzzy
+msgid "Name:"
+msgstr "Име"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#, fuzzy
+msgid "Postprocessor:"
+msgstr "Постпроцесор"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
+#, fuzzy
+msgid "Executable:"
+msgstr "Извршна датотека"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
+#, fuzzy
+msgid "Arguments:"
+msgstr "Аргументи"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:349
+msgid "Done"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:357
+msgid "Postprocessing Arguments"
+msgstr "Аргументи за Постпроцесирања"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:365
+msgid "Saved arguments can be chosen when adding a download."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:555
+msgid "Crop Audio Thumbnails"
+msgstr "Исеци Аудио Сличице"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:568
+msgid "Embed Chapters"
+msgstr "Угради Поглавља"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:581
+msgid "Embed Metadata"
+msgstr "Угради Метаподатке"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:594
+msgid "Embed Subtitles"
+msgstr "Угради Титлове"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:607
+msgid "Embed Thumbnails"
+msgstr "Угради Сличице"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:620
+msgid "Remove Source Data"
+msgstr "Уклони Изворне Податке"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:644
+#, fuzzy
+msgid "Arguments…"
+msgstr "Аргументи"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
+msgid "Save details such as the title and artist inside the file."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
+msgid ""
+"Delete details in a file's metadata that show where it came from, such as "
+"its web address."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
+msgid ""
+"Add the cover image to the file, or save it separately if the file type "
+"cannot hold it."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#, fuzzy
+msgid "Trim the cover image of audio files into a square."
+msgstr "Исеци сличице од аудио датотека у квадрате"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:683
+msgid "Add chapter markers so you can jump between sections."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:690
+msgid ""
+"Subtitles are saved as separate files when this is off or the file type "
+"cannot hold them."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
+#, fuzzy
+msgid "FFmpeg Threads:"
+msgstr "FFmpeg Thread-ови"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:700
+msgid "Limit how much of your processor is used while converting files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:850
+#, fuzzy
+msgid "The arguments of the argument cannot be empty"
+msgstr "Аргументи аргумента не могу бити празни"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:854
+#, fuzzy
+msgid "The name of the argument cannot be empty"
+msgstr "Назив аргумента не може бити празан"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:856
+#, fuzzy
+msgid "An argument with that name already exists"
+msgstr "Аргумент са овим именом већ постоји"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:859
+#, fuzzy
+msgid "An argument with that name does not exist"
+msgstr "Аргумент са тим именом не постоји"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:85
 #, fuzzy
@@ -536,15 +676,7 @@ msgstr "Аутоматски Провери за нове верзије"
 msgid "Allow Preview Updates"
 msgstr "Примај Пробна Ажурирања"
 
-#: crates/parabolic-macos/src/views/settings/window.rs:32
-msgid "Light"
-msgstr "Светла"
-
-#: crates/parabolic-macos/src/views/settings/window.rs:33
-msgid "Dark"
-msgstr "Тамна"
-
-#: crates/parabolic-macos/src/views/settings/window.rs:50
+#: crates/parabolic-macos/src/views/settings/window.rs:52
 #, fuzzy
 msgid "Theme:"
 msgstr "Тема"
@@ -636,6 +768,22 @@ msgstr "Подешавања"
 #: crates/parabolic-windows/src/views/main.rs:352
 msgid "OK"
 msgstr "У реду"
+
+#~ msgid "Cancel"
+#~ msgstr "Откажи"
+
+#~ msgid "Save"
+#~ msgstr "Сачувај"
+
+#~ msgid "Name"
+#~ msgstr "Име"
+
+#~ msgid "Arguments"
+#~ msgstr "Аргументи"
+
+#, fuzzy
+#~ msgid "Edit…"
+#~ msgstr "Измени"
 
 #, fuzzy
 #~ msgid "Speed Limit (KiB/s):"
@@ -895,9 +1043,6 @@ msgstr "У реду"
 #~ msgid "Credentials"
 #~ msgstr "Аркедитиви"
 
-#~ msgid "Name"
-#~ msgstr "Име"
-
 #~ msgid "URL"
 #~ msgstr "УРЛ"
 
@@ -1029,19 +1174,10 @@ msgstr "У реду"
 #~ "Аутоматски преведите уграђене метаподатке и поглавља на језик апликације "
 #~ "на подржаним сајтовима и медијима"
 
-#~ msgid "Embed Metadata"
-#~ msgstr "Угради Метаподатке"
-
-#~ msgid "Remove Source Data"
-#~ msgstr "Уклони Изворне Податке"
-
 #~ msgid "Clear metadata fields containing identifying download information"
 #~ msgstr ""
 #~ "Уклони поља метаподатака које садрже идентификационе информације о "
 #~ "преузимању"
-
-#~ msgid "Embed Thumbnails"
-#~ msgstr "Угради Сличице"
 
 #~ msgid ""
 #~ "If the file type does not support embedding, the thumbnail will be "
@@ -1050,18 +1186,6 @@ msgstr "У реду"
 #~ "Ако тип датотеке не подржава уграђивање, сличица ће бити записана као "
 #~ "одвојена датотека слике"
 
-#~ msgid "Crop Audio Thumbnails"
-#~ msgstr "Исеци Аудио Сличице"
-
-#~ msgid "Crop thumbnails of audio files to squares"
-#~ msgstr "Исеци сличице од аудио датотека у квадрате"
-
-#~ msgid "Embed Chapters"
-#~ msgstr "Угради Поглавља"
-
-#~ msgid "Embed Subtitles"
-#~ msgstr "Угради Титлове"
-
 #~ msgid ""
 #~ "If disabled or if embedding is not supported, downloaded subtitles will "
 #~ "be saved to separate files"
@@ -1069,14 +1193,8 @@ msgstr "У реду"
 #~ "Ако је угашено или уграђивање није подржано, преузети титлови ће бити "
 #~ "сачувани као одвојене датотеке"
 
-#~ msgid "FFmpeg Threads"
-#~ msgstr "FFmpeg Thread-ови"
-
 #~ msgid "Limit the number of threads used by ffmpeg"
 #~ msgstr "Ограничи број нити које користи ffmpeg"
-
-#~ msgid "Postprocessing Arguments"
-#~ msgstr "Аргументи за Постпроцесирања"
 
 #~ msgid "Arguments will be shown for selection in the add download dialog"
 #~ msgstr ""
@@ -1087,13 +1205,6 @@ msgstr "У реду"
 
 #~ msgid "Argument"
 #~ msgstr "Аргумент"
-
-#, fuzzy
-#~ msgid "Post Processor"
-#~ msgstr "Постпроцесор"
-
-#~ msgid "Executable"
-#~ msgstr "Извршна датотека"
 
 #~ msgid "Args"
 #~ msgstr "Аргументи"
@@ -1174,9 +1285,6 @@ msgstr "У реду"
 #~ msgstr ""
 #~ "Да ли сте сигурни да желите да обришете сву историју преузимања? Ова "
 #~ "радња је неповратна"
-
-#~ msgid "Cancel"
-#~ msgstr "Откажи"
 
 #~ msgid "Download Again"
 #~ msgstr "Преузми Опет"
@@ -1484,22 +1592,6 @@ msgstr "У реду"
 #~ msgstr "H.265 (HEVC)"
 
 #, fuzzy
-#~ msgid "An argument with that name already exists"
-#~ msgstr "Аргумент са овим именом већ постоји"
-
-#, fuzzy
-#~ msgid "The name of the argument cannot be empty"
-#~ msgstr "Назив аргумента не може бити празан"
-
-#, fuzzy
-#~ msgid "The arguments of the argument cannot be empty"
-#~ msgstr "Аргументи аргумента не могу бити празни"
-
-#, fuzzy
-#~ msgid "An argument with that name does not exist"
-#~ msgstr "Аргумент са тим именом не постоји"
-
-#, fuzzy
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Датотека већ постоји и замена је онемогућена."
 
@@ -1774,9 +1866,6 @@ msgstr "У реду"
 #~ msgid "There are no downloads added"
 #~ msgstr "Нема додатих преузимања"
 
-#~ msgid "Arguments"
-#~ msgstr "Аргументи"
-
 #, fuzzy
 #~ msgid "The name cannot be empty."
 #~ msgstr "Име не може бити празно."
@@ -2038,9 +2127,6 @@ msgstr "У реду"
 #~ msgid "Edit Credential"
 #~ msgstr "Измени Акредитив"
 
-#~ msgid "Save"
-#~ msgstr "Сачувај"
-
 #~ msgid "Delete Credential"
 #~ msgstr "Обриши Акредитив"
 
@@ -2073,9 +2159,6 @@ msgstr "У реду"
 
 #~ msgid "Debug information copied to clipboard"
 #~ msgstr "Информације о дебаговању су копиране"
-
-#~ msgid "New Argument"
-#~ msgstr "Нови Аргумент"
 
 #, fuzzy
 #~ msgid ""

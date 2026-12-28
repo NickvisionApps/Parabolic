@@ -1,7 +1,12 @@
+use crate::translation;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
+use std::fmt;
+use strum::VariantArray;
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray,
+)]
 #[repr(u8)]
 pub enum Theme {
     Light,
@@ -27,6 +32,16 @@ pub struct WindowGeometry {
     x: i32,
     y: i32,
     is_maximized: bool,
+}
+
+impl fmt::Display for Theme {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Theme::Light => f.write_str(&translation::_g("Light")),
+            Theme::Dark => f.write_str(&translation::_g("Dark")),
+            Theme::System => f.write_str(&translation::_g("System")),
+        }
+    }
 }
 
 impl Options {

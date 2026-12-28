@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:03-0500\n"
+"POT-Creation-Date: 2026-12-28 13:51-0500\n"
 "PO-Revision-Date: 2026-12-27 18:14+0000\n"
 "Last-Translator: Davide Vangi <dvdvangi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,18 +19,20 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: crates/parabolic-core/src/audio.rs:27
-#: crates/parabolic-core/src/subtitle.rs:26
-#: crates/parabolic-core/src/video.rs:45 crates/parabolic-core/src/video.rs:57
+#: crates/parabolic-core/src/audio.rs:28
+#: crates/parabolic-core/src/subtitle.rs:27
+#: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
 msgid "Any"
 msgstr "N’importe lequel"
 
-#: crates/parabolic-core/src/audio.rs:61
+#: crates/parabolic-core/src/audio.rs:62
 msgid "Audio Description"
 msgstr "Audio-description"
 
-#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/cookies.rs:189
 #: crates/parabolic-core/src/file.rs:361
+#: crates/parabolic-core/src/postprocessing.rs:165
+#: crates/parabolic-core/src/postprocessing.rs:176
 msgid "None"
 msgstr "Aucun"
 
@@ -74,58 +76,71 @@ msgstr "{:.2f} KiB/s"
 msgid "{:.2f} B"
 msgstr "{:.2f} o"
 
-#: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:105
-#: crates/parabolic-core/src/video.rs:120
+#: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:106
+#: crates/parabolic-core/src/video.rs:121
 msgid "Best"
 msgstr "Meilleur"
 
-#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:107
-#: crates/parabolic-core/src/video.rs:122
+#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:108
+#: crates/parabolic-core/src/video.rs:123
 msgid "Worst"
 msgstr "Pire"
 
-#: crates/parabolic-core/src/history.rs:55
+#: crates/parabolic-core/src/history.rs:56
 msgid "Never"
 msgstr "Jamais"
 
-#: crates/parabolic-core/src/history.rs:56
+#: crates/parabolic-core/src/history.rs:57
 msgid "1 Day"
 msgstr "Un jour"
 
-#: crates/parabolic-core/src/history.rs:57
+#: crates/parabolic-core/src/history.rs:58
 msgid "1 Week"
 msgstr "Une semaine"
 
-#: crates/parabolic-core/src/history.rs:58
+#: crates/parabolic-core/src/history.rs:59
 msgid "1 Month"
 msgstr "Un mois"
 
-#: crates/parabolic-core/src/history.rs:59
+#: crates/parabolic-core/src/history.rs:60
 msgid "3 Months"
 msgstr "Trois mois"
 
-#: crates/parabolic-core/src/history.rs:60
+#: crates/parabolic-core/src/history.rs:61
 msgid "6 Months"
 msgstr "Six mois"
 
-#: crates/parabolic-core/src/history.rs:61
+#: crates/parabolic-core/src/history.rs:62
 msgid "1 Year"
 msgstr "Un an"
 
-#: crates/parabolic-core/src/history.rs:62
+#: crates/parabolic-core/src/history.rs:63
 msgid "Forever"
 msgstr "Toujours"
 
-#: crates/parabolic-core/src/subtitle.rs:67
+#: crates/parabolic-core/src/subtitle.rs:68
 #, fuzzy
 msgid "Auto-generated"
 msgstr "{0} (généré automatiquement)"
 
-#: crates/parabolic-core/src/video.rs:58 crates/parabolic-core/src/video.rs:59
-#: crates/parabolic-core/src/video.rs:60
+#: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
+#: crates/parabolic-core/src/video.rs:61
 #, fuzzy, c++-format
 msgid "{} FPS"
 msgstr "{0} FPS"
+
+#: crates/parabolic-core/src/window.rs:40
+msgid "Light"
+msgstr "Clair"
+
+#: crates/parabolic-core/src/window.rs:41
+msgid "Dark"
+msgstr "Sombre"
+
+#: crates/parabolic-core/src/window.rs:42
+#: crates/parabolic-macos/src/views/settings/translation.rs:53
+msgid "System"
+msgstr "Système"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
 #: crates/parabolic-macos/src/views/main.rs:94
@@ -270,6 +285,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: crates/parabolic-macos/src/views/main.rs:46
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:267
 msgid "Add"
 msgstr "Ajouter"
 
@@ -305,104 +321,104 @@ msgstr ""
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:266
+#: crates/parabolic-macos/src/views/settings/discovery.rs:231
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:280
+#: crates/parabolic-macos/src/views/settings/discovery.rs:245
 msgid "Include Auto-Generated Subtitles"
 msgstr "Inclure les sous-titres générés automatiquement"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:296
+#: crates/parabolic-macos/src/views/settings/discovery.rs:261
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Inclure l’identifiant du média dans le titre"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:312
+#: crates/parabolic-macos/src/views/settings/discovery.rs:277
 msgid "Include Super Resolution Formats"
 msgstr "Inclure les formats de super-résolution"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:328
+#: crates/parabolic-macos/src/views/settings/discovery.rs:293
 msgid "Limit Filename Characters"
 msgstr "Limiter les caractères dans les noms de fichier"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:341
+#: crates/parabolic-macos/src/views/settings/discovery.rs:306
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:367
+#: crates/parabolic-macos/src/views/settings/discovery.rs:332
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Codec vidéo préféré"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:371
+#: crates/parabolic-macos/src/views/settings/discovery.rs:336
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:377
+#: crates/parabolic-macos/src/views/settings/discovery.rs:342
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Codec audio préféré"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:381
+#: crates/parabolic-macos/src/views/settings/discovery.rs:346
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:387
+#: crates/parabolic-macos/src/views/settings/discovery.rs:352
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Nombre d’images par seconde préféré"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:391
+#: crates/parabolic-macos/src/views/settings/discovery.rs:356
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:397
+#: crates/parabolic-macos/src/views/settings/discovery.rs:362
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Format de sous-titres préféré"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:401
+#: crates/parabolic-macos/src/views/settings/discovery.rs:366
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:408
+#: crates/parabolic-macos/src/views/settings/discovery.rs:373
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:415
+#: crates/parabolic-macos/src/views/settings/discovery.rs:380
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:422
+#: crates/parabolic-macos/src/views/settings/discovery.rs:387
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Ajouter l’identifiant du média à son titre par défaut"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:429
+#: crates/parabolic-macos/src/views/settings/discovery.rs:394
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:436
+#: crates/parabolic-macos/src/views/settings/discovery.rs:401
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:443
+#: crates/parabolic-macos/src/views/settings/discovery.rs:408
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:449
+#: crates/parabolic-macos/src/views/settings/discovery.rs:414
 #: crates/parabolic-macos/src/views/settings/download.rs:134
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Arguments de téléchargements de yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:453
+#: crates/parabolic-macos/src/views/settings/discovery.rs:418
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "Arguments supplémentaires de yt-dlp pour la découverte de médias"
@@ -432,83 +448,203 @@ msgstr ""
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr "Arguments supplémentaires de yt-dlp pour le téléchargement de médias"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:68
+#: crates/parabolic-macos/src/views/settings/extractor.rs:69
 msgid "Clear"
 msgstr "Effacer"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:195
+#: crates/parabolic-macos/src/views/settings/extractor.rs:176
 msgid "No file selected"
 msgstr "Aucun fichier sélectionné"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:220
+#: crates/parabolic-macos/src/views/settings/extractor.rs:201
 msgid "Limit Download Speed"
 msgstr "Limiter la vitesse de téléchargement"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:247
+#: crates/parabolic-macos/src/views/settings/extractor.rs:228
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:257
+#: crates/parabolic-macos/src/views/settings/extractor.rs:238
 msgid "Translate Metadata and Chapters"
 msgstr "Traduire les métadonnées et les chapitres"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:273
+#: crates/parabolic-macos/src/views/settings/extractor.rs:254
 msgid "Use Part Files"
 msgstr "Utiliser des fichiers segmentés"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:286
+#: crates/parabolic-macos/src/views/settings/extractor.rs:267
 msgid "Use SponsorBlock for YouTube"
 msgstr "Utiliser SponsorBlock pour YouTube"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:301
+#: crates/parabolic-macos/src/views/settings/extractor.rs:282
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "Cookies du navigateur"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:305
+#: crates/parabolic-macos/src/views/settings/extractor.rs:286
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:311
+#: crates/parabolic-macos/src/views/settings/extractor.rs:292
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Fichier de cookies"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:315
+#: crates/parabolic-macos/src/views/settings/extractor.rs:296
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:321
+#: crates/parabolic-macos/src/views/settings/extractor.rs:302
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "URL de proxy"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:325
+#: crates/parabolic-macos/src/views/settings/extractor.rs:306
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:333
+#: crates/parabolic-macos/src/views/settings/extractor.rs:314
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:340
+#: crates/parabolic-macos/src/views/settings/extractor.rs:321
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:347
+#: crates/parabolic-macos/src/views/settings/extractor.rs:328
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/history.rs:85
+#: crates/parabolic-macos/src/views/settings/history.rs:69
 #, fuzzy
 msgid "Download History Length:"
 msgstr "Taille de l’historique des téléchargements"
 
-#: crates/parabolic-macos/src/views/settings/translation.rs:53
-#: crates/parabolic-macos/src/views/settings/window.rs:34
-msgid "System"
-msgstr "Système"
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+msgid "New Argument"
+msgstr "Nouvel argument"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
+#, fuzzy
+msgid "Name:"
+msgstr "Nom"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#, fuzzy
+msgid "Postprocessor:"
+msgstr "Post-processeur"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
+#, fuzzy
+msgid "Executable:"
+msgstr "Exécutable"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
+#, fuzzy
+msgid "Arguments:"
+msgstr "Arguments"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:349
+msgid "Done"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:357
+msgid "Postprocessing Arguments"
+msgstr "Arguments de post-traitement"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:365
+msgid "Saved arguments can be chosen when adding a download."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:555
+msgid "Crop Audio Thumbnails"
+msgstr "Rogner les vignettes des fichiers audio"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:568
+msgid "Embed Chapters"
+msgstr "Inclure les chapitres"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:581
+msgid "Embed Metadata"
+msgstr "Inclure les métadonnées"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:594
+msgid "Embed Subtitles"
+msgstr "Inclure les sous-titres"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:607
+msgid "Embed Thumbnails"
+msgstr "Inclure les vignettes"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:620
+msgid "Remove Source Data"
+msgstr "Retirer les données sur la source"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:644
+#, fuzzy
+msgid "Arguments…"
+msgstr "Arguments"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
+msgid "Save details such as the title and artist inside the file."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
+msgid ""
+"Delete details in a file's metadata that show where it came from, such as "
+"its web address."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
+msgid ""
+"Add the cover image to the file, or save it separately if the file type "
+"cannot hold it."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#, fuzzy
+msgid "Trim the cover image of audio files into a square."
+msgstr "Rogner les vignettes des fichiers audio en carrés"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:683
+msgid "Add chapter markers so you can jump between sections."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:690
+msgid ""
+"Subtitles are saved as separate files when this is off or the file type "
+"cannot hold them."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
+#, fuzzy
+msgid "FFmpeg Threads:"
+msgstr "Fils (Threads) FFmpeg"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:700
+msgid "Limit how much of your processor is used while converting files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:850
+msgid "The arguments of the argument cannot be empty"
+msgstr "Le contenu de l’argument ne peut pas être vide"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:854
+msgid "The name of the argument cannot be empty"
+msgstr "Le nom de l’argument ne peut pas être vide"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:856
+msgid "An argument with that name already exists"
+msgstr "Un argument avec ce nom existe déjà"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:859
+msgid "An argument with that name does not exist"
+msgstr "Un argument avec ce nom n’existe pas"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:85
 #, fuzzy
@@ -529,15 +665,7 @@ msgstr "Vérifier automatiquement les mises à jour"
 msgid "Allow Preview Updates"
 msgstr "Recevoir les mises à jour bêta de l’application"
 
-#: crates/parabolic-macos/src/views/settings/window.rs:32
-msgid "Light"
-msgstr "Clair"
-
-#: crates/parabolic-macos/src/views/settings/window.rs:33
-msgid "Dark"
-msgstr "Sombre"
-
-#: crates/parabolic-macos/src/views/settings/window.rs:50
+#: crates/parabolic-macos/src/views/settings/window.rs:52
 #, fuzzy
 msgid "Theme:"
 msgstr "Thème"
@@ -629,6 +757,22 @@ msgstr "Paramètres"
 #: crates/parabolic-windows/src/views/main.rs:352
 msgid "OK"
 msgstr "OK"
+
+#~ msgid "Cancel"
+#~ msgstr "Annuler"
+
+#~ msgid "Save"
+#~ msgstr "Enregistrer"
+
+#~ msgid "Name"
+#~ msgstr "Nom"
+
+#~ msgid "Arguments"
+#~ msgstr "Arguments"
+
+#, fuzzy
+#~ msgid "Edit…"
+#~ msgstr "Modifier"
 
 #, fuzzy
 #~ msgid "Speed Limit (KiB/s):"
@@ -879,9 +1023,6 @@ msgstr "OK"
 #~ msgid "Credentials"
 #~ msgstr "Identifiants"
 
-#~ msgid "Name"
-#~ msgstr "Nom"
-
 #~ msgid "URL"
 #~ msgstr "URL"
 
@@ -1005,19 +1146,10 @@ msgstr "OK"
 #~ "Traduire automatiquement les métadonnées incluses et les chapitres dans "
 #~ "la langue de l’application pour les sites et médias pris en charge"
 
-#~ msgid "Embed Metadata"
-#~ msgstr "Inclure les métadonnées"
-
-#~ msgid "Remove Source Data"
-#~ msgstr "Retirer les données sur la source"
-
 #~ msgid "Clear metadata fields containing identifying download information"
 #~ msgstr ""
 #~ "Effacer les champs de métadonnées contenant des informations "
 #~ "d’identification de téléchargement"
-
-#~ msgid "Embed Thumbnails"
-#~ msgstr "Inclure les vignettes"
 
 #~ msgid ""
 #~ "If the file type does not support embedding, the thumbnail will be "
@@ -1025,18 +1157,6 @@ msgstr "OK"
 #~ msgstr ""
 #~ "Si le type de fichier ne prend pas en charge l’inclusion d’une vignette, "
 #~ "celle-ci sera exportée vers un fichier d’image séparé"
-
-#~ msgid "Crop Audio Thumbnails"
-#~ msgstr "Rogner les vignettes des fichiers audio"
-
-#~ msgid "Crop thumbnails of audio files to squares"
-#~ msgstr "Rogner les vignettes des fichiers audio en carrés"
-
-#~ msgid "Embed Chapters"
-#~ msgstr "Inclure les chapitres"
-
-#~ msgid "Embed Subtitles"
-#~ msgstr "Inclure les sous-titres"
 
 #~ msgid ""
 #~ "If disabled or if embedding is not supported, downloaded subtitles will "
@@ -1046,14 +1166,8 @@ msgstr "OK"
 #~ "charge, les sous-titres téléchargés seront enregistrés dans des fichiers "
 #~ "séparés"
 
-#~ msgid "FFmpeg Threads"
-#~ msgstr "Fils (Threads) FFmpeg"
-
 #~ msgid "Limit the number of threads used by ffmpeg"
 #~ msgstr "Limiter le nombre de threads utilisés par ffmpeg"
-
-#~ msgid "Postprocessing Arguments"
-#~ msgstr "Arguments de post-traitement"
 
 #~ msgid "Arguments will be shown for selection in the add download dialog"
 #~ msgstr ""
@@ -1065,12 +1179,6 @@ msgstr "OK"
 
 #~ msgid "Argument"
 #~ msgstr "Argument"
-
-#~ msgid "Post Processor"
-#~ msgstr "Post-processeur"
-
-#~ msgid "Executable"
-#~ msgstr "Exécutable"
 
 #~ msgid "Args"
 #~ msgstr "Arguments"
@@ -1145,9 +1253,6 @@ msgstr "OK"
 #~ msgstr ""
 #~ "Êtes-vous sûr de vouloir effacer l'historique de téléchargement ? Cette "
 #~ "action est irréversible"
-
-#~ msgid "Cancel"
-#~ msgstr "Annuler"
 
 #~ msgid "Download Again"
 #~ msgstr "Télécharger à nouveau"
@@ -1450,18 +1555,6 @@ msgstr "OK"
 #~ msgid "H.265 (HEVC)"
 #~ msgstr "H.265 (HEVC)"
 
-#~ msgid "An argument with that name already exists"
-#~ msgstr "Un argument avec ce nom existe déjà"
-
-#~ msgid "The name of the argument cannot be empty"
-#~ msgstr "Le nom de l’argument ne peut pas être vide"
-
-#~ msgid "The arguments of the argument cannot be empty"
-#~ msgstr "Le contenu de l’argument ne peut pas être vide"
-
-#~ msgid "An argument with that name does not exist"
-#~ msgstr "Un argument avec ce nom n’existe pas"
-
 #~ msgid "The file already exists and overwriting is disabled."
 #~ msgstr "Le fichier existe déjà et l’écrasement n’est pas activé."
 
@@ -1736,9 +1829,6 @@ msgstr "OK"
 #~ msgid "Add a download to get started"
 #~ msgstr "Ajoutez un identifiant pour commencer."
 
-#~ msgid "Arguments"
-#~ msgstr "Arguments"
-
 #, fuzzy
 #~ msgid "The name cannot be empty."
 #~ msgstr "Le nom de l'argument ne peut pas être vide."
@@ -2009,9 +2099,6 @@ msgstr "OK"
 #~ msgid "Edit Credential"
 #~ msgstr "Modifier l’identifiant"
 
-#~ msgid "Save"
-#~ msgstr "Enregistrer"
-
 #~ msgid "Delete Credential"
 #~ msgstr "Supprimer les informations d'authentification"
 
@@ -2045,9 +2132,6 @@ msgstr "OK"
 
 #~ msgid "Debug information copied to clipboard"
 #~ msgstr "Informations de débogage copiées dans le presse-papiers"
-
-#~ msgid "New Argument"
-#~ msgstr "Nouvel argument"
 
 #, fuzzy
 #~ msgid ""

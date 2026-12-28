@@ -1,13 +1,14 @@
 use objc2::rc::Retained;
 use objc2_app_kit::{
-    NSColor, NSFont, NSGridCell, NSGridCellPlacement, NSGridRowAlignment, NSGridView, NSTextField,
-    NSView,
+    NSColor, NSFont, NSGridCell, NSGridCellPlacement, NSGridRowAlignment, NSGridView, NSStackView,
+    NSTextField, NSView,
 };
-use objc2_foundation::{MainThreadMarker, NSArray, NSString};
+use objc2_foundation::{MainThreadMarker, NSArray, NSEdgeInsets, NSString};
 
 #[derive(Debug)]
 pub struct SettingsDialogControllerRow<'a> {
     control: &'a NSView,
+    indented: bool,
     label: Option<&'a NSTextField>,
     subtitle: Option<String>,
 }
@@ -20,13 +21,27 @@ impl<'a> SettingsDialogControllerRow<'a> {
     ) -> Self {
         Self {
             control,
+            indented: false,
             label,
+            subtitle,
+        }
+    }
+
+    pub fn new_indented(control: &'a NSView, subtitle: Option<String>) -> Self {
+        Self {
+            control,
+            indented: true,
+            label: None,
             subtitle,
         }
     }
 
     pub fn control(&self) -> &'a NSView {
         self.control
+    }
+
+    pub fn indented(&self) -> bool {
+        self.indented
     }
 
     pub fn label(&self) -> Option<&'a NSTextField> {
@@ -40,6 +55,7 @@ impl<'a> SettingsDialogControllerRow<'a> {
 
 pub fn settings_view(
     rows: &[SettingsDialogControllerRow],
+    footer: Option<&NSView>,
     mtm: MainThreadMarker,
 ) -> Retained<NSView> {
     let view = if rows.is_empty() {
@@ -55,13 +71,35 @@ pub fn settings_view(
                 Some(label) => {
                     grid_rows.push(NSArray::from_slice(&[label as &NSView, row.control()]))
                 }
+                None if row.indented() => {
+                    let control_view = NSStackView::stackViewWithViews(
+                        &NSArray::from_slice(&[row.control()]),
+                        mtm,
+                    );
+                    control_view.setEdgeInsets(NSEdgeInsets {
+                        bottom: 0.0,
+                        left: 22.0,
+                        right: 0.0,
+                        top: 0.0,
+                    });
+                    grid_rows.push(NSArray::from_slice(&[
+                        &*NSGridCell::emptyContentView(mtm),
+                        &*control_view,
+                    ]))
+                }
                 None => grid_rows.push(NSArray::from_slice(&[
                     &*NSGridCell::emptyContentView(mtm),
                     row.control(),
                 ])),
             }
             if let Some(subtitle) = row.subtitle() {
-                let indent = if row.label().is_none() { 22.0 } else { 0.0 };
+                let indent = if row.indented() {
+                    44.0
+                } else if row.label().is_none() {
+                    22.0
+                } else {
+                    0.0
+                };
                 let label =
                     NSTextField::wrappingLabelWithString(&NSString::from_str(subtitle), mtm);
                 label.setFont(Some(&NSFont::systemFontOfSize(
@@ -123,5 +161,21 @@ pub fn settings_view(
     view.bottomAnchor()
         .constraintLessThanOrEqualToAnchor_constant(&root_view.bottomAnchor(), -20.0)
         .setActive(true);
+    if let Some(footer) = footer {
+        footer.setTranslatesAutoresizingMaskIntoConstraints(false);
+        root_view.addSubview(footer);
+        footer
+            .leadingAnchor()
+            .constraintEqualToAnchor_constant(&root_view.leadingAnchor(), 20.0)
+            .setActive(true);
+        footer
+            .topAnchor()
+            .constraintGreaterThanOrEqualToAnchor_constant(&view.bottomAnchor(), 12.0)
+            .setActive(true);
+        footer
+            .bottomAnchor()
+            .constraintEqualToAnchor_constant(&root_view.bottomAnchor(), -20.0)
+            .setActive(true);
+    }
     root_view
 }

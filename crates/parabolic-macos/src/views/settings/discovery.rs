@@ -14,6 +14,7 @@ use objc2_app_kit::{
 };
 use objc2_foundation::{MainThreadMarker, NSNotification, NSObjectProtocol, NSRect, NSString};
 use parabolic_core::{audio, config, subtitle, translation, video};
+use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -135,24 +136,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for value in [
-                        video::Codec::Any,
-                        video::Codec::H265,
-                        video::Codec::Vp9,
-                        video::Codec::Av01,
-                        video::Codec::H264,
-                    ] {
+                    for value in video::Codec::VARIANTS {
                         preferred_video_codec_popup
                             .addItemWithTitle(&NSString::from_str(&value.to_string()));
                     }
                     preferred_video_codec_popup.selectItemAtIndex(
-                        match options.preferred_video_codec() {
-                            video::Codec::Any => 0,
-                            video::Codec::H265 => 1,
-                            video::Codec::Vp9 => 2,
-                            video::Codec::Av01 => 3,
-                            video::Codec::H264 => 4,
-                        },
+                        video::Codec::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.preferred_video_codec())
+                            .unwrap_or_default() as isize,
                     );
                     unsafe { preferred_video_codec_popup.setTarget(Some(target)) };
                     unsafe {
@@ -168,26 +160,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for value in [
-                        audio::Codec::Any,
-                        audio::Codec::Flac,
-                        audio::Codec::Wav,
-                        audio::Codec::Opus,
-                        audio::Codec::Aac,
-                        audio::Codec::Mp3,
-                    ] {
+                    for value in audio::Codec::VARIANTS {
                         preferred_audio_codec_popup
                             .addItemWithTitle(&NSString::from_str(&value.to_string()));
                     }
                     preferred_audio_codec_popup.selectItemAtIndex(
-                        match options.preferred_audio_codec() {
-                            audio::Codec::Any => 0,
-                            audio::Codec::Flac => 1,
-                            audio::Codec::Wav => 2,
-                            audio::Codec::Opus => 3,
-                            audio::Codec::Aac => 4,
-                            audio::Codec::Mp3 => 5,
-                        },
+                        audio::Codec::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.preferred_audio_codec())
+                            .unwrap_or_default() as isize,
                     );
                     unsafe { preferred_audio_codec_popup.setTarget(Some(target)) };
                     unsafe {
@@ -203,22 +184,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for value in [
-                        video::FrameRate::Any,
-                        video::FrameRate::Fps24,
-                        video::FrameRate::Fps30,
-                        video::FrameRate::Fps60,
-                    ] {
+                    for value in video::FrameRate::VARIANTS {
                         preferred_frame_rate_popup
                             .addItemWithTitle(&NSString::from_str(&value.to_string()));
                     }
                     preferred_frame_rate_popup.selectItemAtIndex(
-                        match options.preferred_frame_rate() {
-                            video::FrameRate::Any => 0,
-                            video::FrameRate::Fps24 => 1,
-                            video::FrameRate::Fps30 => 2,
-                            video::FrameRate::Fps60 => 3,
-                        },
+                        video::FrameRate::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.preferred_frame_rate())
+                            .unwrap_or_default() as isize,
                     );
                     unsafe { preferred_frame_rate_popup.setTarget(Some(target)) };
                     unsafe {
@@ -233,24 +207,15 @@ define_class!(
                         NSRect::default(),
                         false,
                     );
-                    for value in [
-                        subtitle::Type::Any,
-                        subtitle::Type::Vtt,
-                        subtitle::Type::Srt,
-                        subtitle::Type::Ass,
-                        subtitle::Type::Lrc,
-                    ] {
+                    for value in subtitle::Type::VARIANTS {
                         preferred_subtitle_format_popup
                             .addItemWithTitle(&NSString::from_str(&value.to_string()));
                     }
                     preferred_subtitle_format_popup.selectItemAtIndex(
-                        match options.preferred_subtitle_format() {
-                            subtitle::Type::Any => 0,
-                            subtitle::Type::Vtt => 1,
-                            subtitle::Type::Srt => 2,
-                            subtitle::Type::Ass => 3,
-                            subtitle::Type::Lrc => 4,
-                        },
+                        subtitle::Type::VARIANTS
+                            .iter()
+                            .position(|value| *value == options.preferred_subtitle_format())
+                            .unwrap_or_default() as isize,
                     );
                     unsafe { preferred_subtitle_format_popup.setTarget(Some(target)) };
                     unsafe {
@@ -453,11 +418,11 @@ define_class!(
                                 "Extra arguments to pass to yt-dlp during discovery.",
                             )),
                         ),
-                    ], self.mtm()))
+                    ], None, self.mtm()))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());
-                    self.setView(&settings_view(&[], self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
         }
@@ -466,14 +431,12 @@ define_class!(
         fn preferred_audio_codec_changed(&self, sender: &NSPopUpButton) {
             match config::discovery_options() {
                 Ok(mut options) => {
-                    options.set_preferred_audio_codec(match sender.indexOfSelectedItem() {
-                        1 => audio::Codec::Flac,
-                        2 => audio::Codec::Wav,
-                        3 => audio::Codec::Opus,
-                        4 => audio::Codec::Aac,
-                        5 => audio::Codec::Mp3,
-                        _ => audio::Codec::Any,
-                    });
+                    options.set_preferred_audio_codec(
+                        audio::Codec::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(audio::Codec::Any),
+                    );
                     if let Err(error) = config::set_discovery_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
@@ -488,12 +451,12 @@ define_class!(
         fn preferred_frame_rate_changed(&self, sender: &NSPopUpButton) {
             match config::discovery_options() {
                 Ok(mut options) => {
-                    options.set_preferred_frame_rate(match sender.indexOfSelectedItem() {
-                        1 => video::FrameRate::Fps24,
-                        2 => video::FrameRate::Fps30,
-                        3 => video::FrameRate::Fps60,
-                        _ => video::FrameRate::Any,
-                    });
+                    options.set_preferred_frame_rate(
+                        video::FrameRate::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(video::FrameRate::Any),
+                    );
                     if let Err(error) = config::set_discovery_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
@@ -508,13 +471,12 @@ define_class!(
         fn preferred_subtitle_format_changed(&self, sender: &NSPopUpButton) {
             match config::discovery_options() {
                 Ok(mut options) => {
-                    options.set_preferred_subtitle_format(match sender.indexOfSelectedItem() {
-                        1 => subtitle::Type::Vtt,
-                        2 => subtitle::Type::Srt,
-                        3 => subtitle::Type::Ass,
-                        4 => subtitle::Type::Lrc,
-                        _ => subtitle::Type::Any,
-                    });
+                    options.set_preferred_subtitle_format(
+                        subtitle::Type::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(subtitle::Type::Any),
+                    );
                     if let Err(error) = config::set_discovery_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
@@ -529,13 +491,12 @@ define_class!(
         fn preferred_video_codec_changed(&self, sender: &NSPopUpButton) {
             match config::discovery_options() {
                 Ok(mut options) => {
-                    options.set_preferred_video_codec(match sender.indexOfSelectedItem() {
-                        1 => video::Codec::H265,
-                        2 => video::Codec::Vp9,
-                        3 => video::Codec::Av01,
-                        4 => video::Codec::H264,
-                        _ => video::Codec::Any,
-                    });
+                    options.set_preferred_video_codec(
+                        video::Codec::VARIANTS
+                            .get(sender.indexOfSelectedItem() as usize)
+                            .copied()
+                            .unwrap_or(video::Codec::Any),
+                    );
                     if let Err(error) = config::set_discovery_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
