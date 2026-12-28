@@ -1,8 +1,9 @@
-use crate::{config, database};
+use crate::{config, database, translation};
 use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{
+    fmt,
     path::{Path, PathBuf},
     slice,
     time::{Duration, SystemTime, UNIX_EPOCH},
@@ -46,6 +47,21 @@ pub struct Record {
     path: PathBuf,
     title: String,
     url: String,
+}
+
+impl fmt::Display for Length {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Length::Never => f.write_str(&translation::_g("Never")),
+            Length::OneDay => f.write_str(&translation::_g("1 Day")),
+            Length::OneWeek => f.write_str(&translation::_g("1 Week")),
+            Length::OneMonth => f.write_str(&translation::_g("1 Month")),
+            Length::ThreeMonths => f.write_str(&translation::_g("3 Months")),
+            Length::SixMonths => f.write_str(&translation::_g("6 Months")),
+            Length::OneYear => f.write_str(&translation::_g("1 Year")),
+            Length::Forever => f.write_str(&translation::_g("Forever")),
+        }
+    }
 }
 
 impl Options {

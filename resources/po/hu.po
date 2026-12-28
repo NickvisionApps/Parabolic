@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2026.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:56-0500\n"
+"POT-Creation-Date: 2026-12-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nickvision-"
@@ -83,6 +83,38 @@ msgstr "Legmagasabb"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Legalacsonyabb"
+
+#: crates/parabolic-core/src/history.rs:55
+msgid "Never"
+msgstr "Soha"
+
+#: crates/parabolic-core/src/history.rs:56
+msgid "1 Day"
+msgstr "Egy napig"
+
+#: crates/parabolic-core/src/history.rs:57
+msgid "1 Week"
+msgstr "Egy hétig"
+
+#: crates/parabolic-core/src/history.rs:58
+msgid "1 Month"
+msgstr "Egy hónapig"
+
+#: crates/parabolic-core/src/history.rs:59
+msgid "3 Months"
+msgstr "Három hónapig"
+
+#: crates/parabolic-core/src/history.rs:60
+msgid "6 Months"
+msgstr "Hat hónapig"
+
+#: crates/parabolic-core/src/history.rs:61
+msgid "1 Year"
+msgstr "Egy évig"
+
+#: crates/parabolic-core/src/history.rs:62
+msgid "Forever"
+msgstr "Korlátlan"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -464,6 +496,11 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/extractor.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/history.rs:85
+#, fuzzy
+msgid "Download History Length:"
+msgstr "Letöltési előzmények tárolása"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:53
 #: crates/parabolic-macos/src/views/settings/window.rs:34
@@ -899,9 +936,6 @@ msgstr "Rendben"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Előzetes kiadások fogadása és függőségek letöltése"
-
-#~ msgid "Download History Length"
-#~ msgstr "Letöltési előzmények tárolása"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "Ennyi ideig fogja listázni az alkalmazás a korábbi letöltéseket"
@@ -1356,30 +1390,6 @@ msgstr "Rendben"
 
 #~ msgid "Whale"
 #~ msgstr "Whale"
-
-#~ msgid "Never"
-#~ msgstr "Soha"
-
-#~ msgid "1 Day"
-#~ msgstr "Egy napig"
-
-#~ msgid "1 Week"
-#~ msgstr "Egy hétig"
-
-#~ msgid "1 Month"
-#~ msgstr "Egy hónapig"
-
-#~ msgid "3 Months"
-#~ msgstr "Három hónapig"
-
-#~ msgid "6 Months"
-#~ msgstr "Hat hónapig"
-
-#~ msgid "1 Year"
-#~ msgstr "Egy évig"
-
-#~ msgid "Forever"
-#~ msgstr "Korlátlan"
 
 #~ msgctxt "Theme"
 #~ msgid "System"

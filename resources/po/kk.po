@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:56-0500\n"
+"POT-Creation-Date: 2026-12-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Kazakh <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -83,6 +83,38 @@ msgstr "Ең жақсы"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Ең нашар"
+
+#: crates/parabolic-core/src/history.rs:55
+msgid "Never"
+msgstr "Ешқашан"
+
+#: crates/parabolic-core/src/history.rs:56
+msgid "1 Day"
+msgstr "1 күн"
+
+#: crates/parabolic-core/src/history.rs:57
+msgid "1 Week"
+msgstr "1 апта"
+
+#: crates/parabolic-core/src/history.rs:58
+msgid "1 Month"
+msgstr "1 ай"
+
+#: crates/parabolic-core/src/history.rs:59
+msgid "3 Months"
+msgstr "3 ай"
+
+#: crates/parabolic-core/src/history.rs:60
+msgid "6 Months"
+msgstr "6 ай"
+
+#: crates/parabolic-core/src/history.rs:61
+msgid "1 Year"
+msgstr "1 жыл"
+
+#: crates/parabolic-core/src/history.rs:62
+msgid "Forever"
+msgstr "Мәңгі"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -464,6 +496,11 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/extractor.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/history.rs:85
+#, fuzzy
+msgid "Download History Length:"
+msgstr "Жүктеу тарихының ұзақтығы"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:53
 #: crates/parabolic-macos/src/views/settings/window.rs:34
@@ -902,9 +939,6 @@ msgstr "ОК"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "yt-dlp сияқты тәуелділіктерді бета-нұсқаларға дейін жаңарту"
-
-#~ msgid "Download History Length"
-#~ msgstr "Жүктеу тарихының ұзақтығы"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "Алдыңғы жүктемелерді қолданба тарихында сақтау уақыты"
@@ -1358,30 +1392,6 @@ msgstr "ОК"
 
 #~ msgid "Whale"
 #~ msgstr "Whale"
-
-#~ msgid "Never"
-#~ msgstr "Ешқашан"
-
-#~ msgid "1 Day"
-#~ msgstr "1 күн"
-
-#~ msgid "1 Week"
-#~ msgstr "1 апта"
-
-#~ msgid "1 Month"
-#~ msgstr "1 ай"
-
-#~ msgid "3 Months"
-#~ msgstr "3 ай"
-
-#~ msgid "6 Months"
-#~ msgstr "6 ай"
-
-#~ msgid "1 Year"
-#~ msgstr "1 жыл"
-
-#~ msgid "Forever"
-#~ msgstr "Мәңгі"
 
 #~ msgctxt "Theme"
 #~ msgid "System"

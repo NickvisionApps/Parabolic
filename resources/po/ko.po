@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:56-0500\n"
+"POT-Creation-Date: 2026-12-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -83,6 +83,43 @@ msgstr "최고 품질"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr ""
+
+#: crates/parabolic-core/src/history.rs:55
+msgid "Never"
+msgstr "저장 안 함"
+
+#: crates/parabolic-core/src/history.rs:56
+#, fuzzy
+msgid "1 Day"
+msgstr "하루"
+
+#: crates/parabolic-core/src/history.rs:57
+#, fuzzy
+msgid "1 Week"
+msgstr "일주일"
+
+#: crates/parabolic-core/src/history.rs:58
+#, fuzzy
+msgid "1 Month"
+msgstr "한달"
+
+#: crates/parabolic-core/src/history.rs:59
+#, fuzzy
+msgid "3 Months"
+msgstr "한달"
+
+#: crates/parabolic-core/src/history.rs:60
+#, fuzzy
+msgid "6 Months"
+msgstr "한달"
+
+#: crates/parabolic-core/src/history.rs:61
+msgid "1 Year"
+msgstr ""
+
+#: crates/parabolic-core/src/history.rs:62
+msgid "Forever"
+msgstr "제한 없음"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -469,6 +506,11 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/extractor.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/history.rs:85
+#, fuzzy
+msgid "Download History Length:"
+msgstr "다운로드 기록 기간"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:53
 #: crates/parabolic-macos/src/views/settings/window.rs:34
@@ -900,9 +942,6 @@ msgstr ""
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "yt-dlp와 같은 종속 패키지를 베타 버전으로 업데이트하세요"
 
-#~ msgid "Download History Length"
-#~ msgstr "다운로드 기록 기간"
-
 #, fuzzy
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "모든 다운로드가 완료되면"
@@ -1272,32 +1311,6 @@ msgstr ""
 
 #~ msgid "Whale"
 #~ msgstr "웨일"
-
-#~ msgid "Never"
-#~ msgstr "저장 안 함"
-
-#, fuzzy
-#~ msgid "1 Day"
-#~ msgstr "하루"
-
-#, fuzzy
-#~ msgid "1 Week"
-#~ msgstr "일주일"
-
-#, fuzzy
-#~ msgid "1 Month"
-#~ msgstr "한달"
-
-#, fuzzy
-#~ msgid "3 Months"
-#~ msgstr "한달"
-
-#, fuzzy
-#~ msgid "6 Months"
-#~ msgstr "한달"
-
-#~ msgid "Forever"
-#~ msgstr "제한 없음"
 
 #~ msgctxt "Theme"
 #~ msgid "Light"

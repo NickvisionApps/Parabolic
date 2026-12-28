@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:56-0500\n"
+"POT-Creation-Date: 2026-12-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-29 22:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -83,6 +83,38 @@ msgstr "Parim"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Kõige kehvem"
+
+#: crates/parabolic-core/src/history.rs:55
+msgid "Never"
+msgstr "Mitte kunagi"
+
+#: crates/parabolic-core/src/history.rs:56
+msgid "1 Day"
+msgstr "Üks päev"
+
+#: crates/parabolic-core/src/history.rs:57
+msgid "1 Week"
+msgstr "Üks nädal"
+
+#: crates/parabolic-core/src/history.rs:58
+msgid "1 Month"
+msgstr "Üks kuu"
+
+#: crates/parabolic-core/src/history.rs:59
+msgid "3 Months"
+msgstr "Kolm kuud"
+
+#: crates/parabolic-core/src/history.rs:60
+msgid "6 Months"
+msgstr "Kuus kuud"
+
+#: crates/parabolic-core/src/history.rs:61
+msgid "1 Year"
+msgstr "Üks aasta"
+
+#: crates/parabolic-core/src/history.rs:62
+msgid "Forever"
+msgstr "Igavesti"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -467,6 +499,11 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/extractor.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/history.rs:85
+#, fuzzy
+msgid "Download History Length:"
+msgstr "Kirjete vanus allalaadimisete ajaloos"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:53
 #: crates/parabolic-macos/src/views/settings/window.rs:34
@@ -905,9 +942,6 @@ msgstr "Sobib"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Uuenda sõltuvused, nt yt-dlp, beetaversioonideks"
-
-#~ msgid "Download History Length"
-#~ msgstr "Kirjete vanus allalaadimisete ajaloos"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "Vanade allalaadimise hoidmise aeg rakenduse ajaloos"
@@ -1366,30 +1400,6 @@ msgstr "Sobib"
 
 #~ msgid "Whale"
 #~ msgstr "Whale"
-
-#~ msgid "Never"
-#~ msgstr "Mitte kunagi"
-
-#~ msgid "1 Day"
-#~ msgstr "Üks päev"
-
-#~ msgid "1 Week"
-#~ msgstr "Üks nädal"
-
-#~ msgid "1 Month"
-#~ msgstr "Üks kuu"
-
-#~ msgid "3 Months"
-#~ msgstr "Kolm kuud"
-
-#~ msgid "6 Months"
-#~ msgstr "Kuus kuud"
-
-#~ msgid "1 Year"
-#~ msgstr "Üks aasta"
-
-#~ msgid "Forever"
-#~ msgstr "Igavesti"
 
 #~ msgctxt "Theme"
 #~ msgid "Light"

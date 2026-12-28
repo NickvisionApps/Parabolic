@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:56-0500\n"
+"POT-Creation-Date: 2026-12-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/nickvision-"
@@ -83,6 +83,43 @@ msgstr "Най-добро"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Най-лошо"
+
+#: crates/parabolic-core/src/history.rs:55
+msgid "Never"
+msgstr "Никога"
+
+#: crates/parabolic-core/src/history.rs:56
+#, fuzzy
+msgid "1 Day"
+msgstr "Един ден"
+
+#: crates/parabolic-core/src/history.rs:57
+#, fuzzy
+msgid "1 Week"
+msgstr "Една седмица"
+
+#: crates/parabolic-core/src/history.rs:58
+#, fuzzy
+msgid "1 Month"
+msgstr "Един месец"
+
+#: crates/parabolic-core/src/history.rs:59
+#, fuzzy
+msgid "3 Months"
+msgstr "Един месец"
+
+#: crates/parabolic-core/src/history.rs:60
+#, fuzzy
+msgid "6 Months"
+msgstr "Един месец"
+
+#: crates/parabolic-core/src/history.rs:61
+msgid "1 Year"
+msgstr ""
+
+#: crates/parabolic-core/src/history.rs:62
+msgid "Forever"
+msgstr "Завинаги"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -467,6 +504,11 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/extractor.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/history.rs:85
+#, fuzzy
+msgid "Download History Length:"
+msgstr "Дължина на историята на изтегляния"
 
 #: crates/parabolic-macos/src/views/settings/translation.rs:53
 #: crates/parabolic-macos/src/views/settings/window.rs:34
@@ -900,9 +942,6 @@ msgstr "Добре"
 #~ msgid "User Interface"
 #~ msgstr "Потребителски интерфейс"
 
-#~ msgid "Download History Length"
-#~ msgstr "Дължина на историята на изтегляния"
-
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr ""
 #~ "Нужното време за да се запази последното изтегляне в историята на "
@@ -1307,32 +1346,6 @@ msgstr "Добре"
 
 #~ msgid "Whale"
 #~ msgstr "Whale"
-
-#~ msgid "Never"
-#~ msgstr "Никога"
-
-#, fuzzy
-#~ msgid "1 Day"
-#~ msgstr "Един ден"
-
-#, fuzzy
-#~ msgid "1 Week"
-#~ msgstr "Една седмица"
-
-#, fuzzy
-#~ msgid "1 Month"
-#~ msgstr "Един месец"
-
-#, fuzzy
-#~ msgid "3 Months"
-#~ msgstr "Един месец"
-
-#, fuzzy
-#~ msgid "6 Months"
-#~ msgstr "Един месец"
-
-#~ msgid "Forever"
-#~ msgstr "Завинаги"
 
 #~ msgctxt "Theme"
 #~ msgid "Light"
