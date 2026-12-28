@@ -29,3 +29,13 @@ function trimPlaylistFromUrl(url) {
   }
   return url;
 }
+
+// Identifies the video shown by a page, to match it with its captured stream
+function videoKey(url) {
+  try {
+    const urlObj = new URL(url);
+    return urlObj.origin + urlObj.pathname + (urlObj.searchParams.get('id') || urlObj.searchParams.get('UniqueId') || '');
+  } catch (e) {
+    return '';
+  }
+}

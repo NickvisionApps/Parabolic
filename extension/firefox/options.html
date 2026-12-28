@@ -88,6 +88,9 @@
       color: #666;
       margin-top: 4px;
     }
+    a {
+      color: #e63a3f;
+    }
     @media (prefers-color-scheme: dark) {
       body {
         background-color: #202020;
@@ -144,6 +147,25 @@
   </div>
   <div class="description">
     Remove playlist parameters (&amp;list=...) from YouTube URLs to download only the current video.
+  </div>
+  <hr>
+  <div class="setting">
+    <label for="youTubeButtonToggle">Show Parabolic button on YouTube
+    <div class="toggle">
+      <input type="checkbox" id="youTubeButtonToggle">
+      <span class="slider"></span>
+    </div>
+    </label>
+  </div>
+  <div class="description">
+    Add a button next to Subscribe that opens the video in Parabolic.
+  </div>
+  <hr>
+  <div class="setting">
+    <a href="parabolic://">Test connection</a>
+  </div>
+  <div class="description">
+    Parabolic should open. If nothing happens, install or reinstall Parabolic.
   </div>
 </div>
   <script src="options.js"></script>

@@ -1,6 +1,6 @@
 # Parabolic guide for agents
 
-Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it, and each crate with its own module or front end rules has an `AGENTS.md` in its folder. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
+Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it, and each crate with its own module or front end rules has an `AGENTS.md` in its folder, as do the browser extensions and the yt-dlp plugins. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
 
 ## Crate guides
 
@@ -45,6 +45,10 @@ Shared by the front ends:
 ## yt-dlp plugins
 
 `resources/yt-dlp-plugins/` holds the yt-dlp plugins shipped with the app. Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
+
+## Browser extension
+
+`extension/` holds the Chrome and Firefox extensions. Read [`extension/AGENTS.md`](extension/AGENTS.md) before changing them.
 
 ## Build
 
