@@ -81,6 +81,10 @@ pub fn arguments(
         "--js-runtimes".into(),
         OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
     ];
+    if cfg!(windows) {
+        arguments.push("--encoding".into());
+        arguments.push("utf-8".into());
+    }
     if let Some(plugins) = plugins_path() {
         arguments.push("--plugin-dir".into());
         arguments.push(plugins.into_os_string());
