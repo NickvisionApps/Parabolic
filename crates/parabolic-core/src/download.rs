@@ -813,7 +813,7 @@ pub fn run(
             additional.push("--exec".into());
             additional.push(
                 format!(
-                    "before_dl:\"{}\" -i %(thumbnails.-1.filepath)q -vf crop=\"'if(gt(ih,iw),iw,ih)':'if(gt(iw,ih),ih,iw)'\" %(thumbnails.-1.filepath)q.tmp.jpg",
+                    "before_dl:\"{}\" -y -i %(thumbnails.-1.filepath)q -vf crop=\"'if(gt(ih,iw),iw,ih)':'if(gt(iw,ih),ih,iw)'\" %(thumbnails.-1.filepath&{{}}.tmp.jpg|)q",
                     ffmpeg::executable_path().display()
                 )
                 .into(),
@@ -823,14 +823,14 @@ pub fn run(
                 additional.push("before_dl:del %(thumbnails.-1.filepath)q".into());
                 additional.push("--exec".into());
                 additional.push(
-                    "before_dl:move %(thumbnails.-1.filepath)q.tmp.jpg %(thumbnails.-1.filepath)q"
+                    "before_dl:move %(thumbnails.-1.filepath&{}.tmp.jpg|)q %(thumbnails.-1.filepath)q"
                         .into(),
                 );
             } else {
                 additional.push("before_dl:rm %(thumbnails.-1.filepath)q".into());
                 additional.push("--exec".into());
                 additional.push(
-                    "before_dl:mv %(thumbnails.-1.filepath)q.tmp.jpg %(thumbnails.-1.filepath)q"
+                    "before_dl:mv %(thumbnails.-1.filepath&{}.tmp.jpg|)q %(thumbnails.-1.filepath)q"
                         .into(),
                 );
             }
