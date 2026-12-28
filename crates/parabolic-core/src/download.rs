@@ -757,7 +757,7 @@ pub fn run(
     if !extractor_options.use_part_files() {
         additional.push("--no-part".into());
     }
-    if extractor_options.use_sponsorblock() {
+    if extractor_options.use_sponsorblock() && entry.time_frame().is_none() {
         additional.push("--sponsorblock-remove".into());
         additional.push("default".into());
     }
@@ -1058,10 +1058,10 @@ pub fn run(
             duration / 60 % 60,
             duration % 60
         );
+        additional.push("--use-postprocessor".into());
+        additional.push("FFmpegCopyStream:when=post_process".into());
+        additional.push("--postprocessor-args".into());
         if file_type.is_audio() {
-            additional.push("--use-postprocessor".into());
-            additional.push("FFmpegCopyStream:when=post_process".into());
-            additional.push("--postprocessor-args".into());
             additional.push(
                 format!(
                     "CopyStream:-threads {} {range}",
@@ -1070,8 +1070,7 @@ pub fn run(
                 .into(),
             );
         } else {
-            additional.push("--postprocessor-args".into());
-            additional.push(format!("Merger+ffmpeg_i:{range}").into());
+            additional.push(format!("CopyStream+ffmpeg_i:{range}").into());
         }
     }
     let skipped_lines = AtomicI32::new(0);
