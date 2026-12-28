@@ -15,7 +15,7 @@ Before planning or changing code in a crate, read its guide. It adds to this fil
 ## Repository layout
 
 - `Cargo.toml`: the workspace root. It holds `[workspace.package]` (edition, license, repository and the app version, which is the single source of truth for `app::VERSION`) and the shared dependency versions in `[workspace.dependencies]`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` or `cargo run` builds the app with only the current platform's front end.
-- `.cargo/config.toml`: static CRT for MSVC builds, and `resources/macos/bundle.sh` as the `cargo run` runner on macOS.
+- `.cargo/config.toml`: static CRT for MSVC builds, and on macOS the minimum version (`MACOSX_DEPLOYMENT_TARGET`, kept equal to `LSMinimumSystemVersion` in `Info.plist`) and `resources/macos/bundle.sh` as the `cargo run` runner.
 - `crates/parabolic-core`: the synchronous library with all app logic (see its guide). Its database schema migrations live in `migrations/` and are registered in order in `src/database.rs`.
 - `crates/parabolic-app`: the binary crate. Its binary is named `parabolic`; `src/main.rs` calls the `run()` function of the target's front end, and the front ends are target-specific dependencies. `build.rs` handles translations, plugins, the icon and the Windows App Runtime (see its guide).
 - `crates/parabolic-windows`, `crates/parabolic-macos`, `crates/parabolic-linux`: the native front ends (see Front ends). Each is a library exposing `run()`.

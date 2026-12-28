@@ -11,6 +11,7 @@ pub const CHANGELOG: &str =
 - Added DeArrow support for community-made YouTube titles
 - Added an option to flatten playlists for faster discovery
 - Added support for URLs without https://
+- Updated FFmpeg to 9.1
 - Improved credential storage by saving directly to the system keyring
 - Improved Firefox cookie detection on Linux
 - Improved YouTube title and chapter translations by using the closest supported language, such as English for American English

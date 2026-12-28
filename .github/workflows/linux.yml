@@ -65,9 +65,9 @@ jobs:
           cp target/release/icon.ico "$APP_DIR/usr/share/${{ env.APP_ID }}/"
           ln -s usr/bin/parabolic "$APP_DIR/AppRun"
           curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
-          curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n8.1.4-43-gfc652537fd-${{ matrix.variant.ffmpeg }}-gpl-8.1.tar.xz" -o ffmpeg.tar.xz
+          curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.tar.xz" -o ffmpeg.tar.xz
           tar -xf ffmpeg.tar.xz
-          cp ffmpeg-n8.1.4-43-gfc652537fd-${{ matrix.variant.ffmpeg }}-gpl-8.1/bin/* "$APP_DIR/usr/bin/"
+          cp ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1/bin/* "$APP_DIR/usr/bin/"
           curl -L "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.arch }}-unknown-linux-gnu.zip" -o deno.zip
           unzip -o deno.zip -d "$APP_DIR/usr/bin"
           curl -L "https://github.com/abcfy2/aria2-static-build/releases/download/1.37.0/aria2-${{ matrix.variant.arch }}-linux-musl_static.zip" -o aria2.zip
