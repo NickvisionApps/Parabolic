@@ -75,7 +75,6 @@ pub fn arguments(
     let mut arguments: Vec<OsString> = vec![
         url.into(),
         "--ignore-config".into(),
-        "--no-warnings".into(),
         "--ffmpeg-location".into(),
         ffmpeg::executable_path().into(),
         "--js-runtimes".into(),

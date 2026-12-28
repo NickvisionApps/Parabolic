@@ -15,6 +15,7 @@ pub const CHANGELOG: &str =
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
 - Improved translation of YouTube metadata and chapters to use the closest language YouTube supports, such as English for American English
 - Improved download delays to apply only to YouTube, with longer delays for auto-generated subtitles to reduce too many requests errors
+- Improved discovery progress reporting to show what yt-dlp is doing, including warnings and the number of playlist items processed
 - Fixed an issue where channel tabs and nested playlists were listed as single items instead of their videos
 - Fixed an issue where playlist downloads used expiring media links instead of each video's page, which could fail with a requested format is not available error
 - Fixed an issue where cropping audio thumbnails failed
