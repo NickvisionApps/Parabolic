@@ -59,11 +59,14 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
         if fields.len() > 3 {
             continue;
         }
-        let Some(url) = url::normalize(fields[0].trim()) else {
+        let Some(url) = url::normalize(fields[0]) else {
             continue;
         };
         let mut item = Item::new(url);
-        if let Some(save_folder) = fields.get(1).map(|field| field.trim()) {
+        if let Some(save_folder) = fields
+            .get(1)
+            .map(|field| field.trim().trim_matches('"').trim())
+        {
             let save_folder = match save_folder.strip_prefix('~') {
                 Some(rest) => {
                     let mut home = dirs::home_dir().unwrap_or_default().into_os_string();
@@ -76,7 +79,9 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
                 item.set_suggested_save_folder(save_folder);
             }
         }
-        if let Some(filename) = fields.get(2).map(|field| field.trim())
+        if let Some(filename) = fields
+            .get(2)
+            .map(|field| field.trim().trim_matches('"').trim())
             && !filename.is_empty()
         {
             item.set_suggested_filename(filename);
