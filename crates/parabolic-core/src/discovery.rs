@@ -12,7 +12,7 @@ use std::{
     time::Duration,
 };
 
-pub type ProgressCallback = Box<dyn Fn(usize, usize) + Send + Sync>;
+pub type ProgressCallback = dyn Fn(usize, usize);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -95,7 +95,7 @@ impl Entry {
                 })
                 .unwrap_or_default();
         }
-        if options.include_media_id_in_title
+        if options.include_media_id_in_title()
             && let Some(id) = json["display_id"]
                 .as_str()
                 .or_else(|| {
@@ -120,7 +120,7 @@ impl Entry {
             .map(file::Format::from_ytdlp_json)
         {
             if format.kind() == file::Kind::Image
-                || (!options.include_super_resolutions
+                || (!options.include_super_resolutions()
                     && format.id().to_ascii_lowercase().ends_with("-sr"))
             {
                 continue;
@@ -130,9 +130,9 @@ impl Entry {
                 file::Kind::Video => has_video_formats = true,
                 _ => {}
             }
-            if format.has_preferred_video_codec(options.preferred_video_codec)
-                && format.has_preferred_audio_codec(options.preferred_audio_codec)
-                && format.has_preferred_frame_rate(options.preferred_frame_rate)
+            if format.has_preferred_video_codec(options.preferred_video_codec())
+                && format.has_preferred_audio_codec(options.preferred_audio_codec())
+                && format.has_preferred_frame_rate(options.preferred_frame_rate())
             {
                 formats.push(format);
             } else {
@@ -143,8 +143,8 @@ impl Entry {
             let preferred_codec_formats: Vec<file::Format> = skipped_formats
                 .iter()
                 .filter(|format| {
-                    format.has_preferred_video_codec(options.preferred_video_codec)
-                        && format.has_preferred_audio_codec(options.preferred_audio_codec)
+                    format.has_preferred_video_codec(options.preferred_video_codec())
+                        && format.has_preferred_audio_codec(options.preferred_audio_codec())
                 })
                 .cloned()
                 .collect();
@@ -168,9 +168,9 @@ impl Entry {
                 .filter(|format| {
                     format.kind() == kind
                         && if kind == file::Kind::Video {
-                            format.has_preferred_video_codec(options.preferred_video_codec)
+                            format.has_preferred_video_codec(options.preferred_video_codec())
                         } else {
-                            format.has_preferred_audio_codec(options.preferred_audio_codec)
+                            format.has_preferred_audio_codec(options.preferred_audio_codec())
                         }
                 })
                 .cloned()
@@ -195,7 +195,7 @@ impl Entry {
         }
         let mut subtitle_languages: Vec<subtitle::Language> = json["automatic_captions"]
             .as_object()
-            .filter(|_| options.include_auto_generated_subtitles)
+            .filter(|_| options.include_auto_generated_subtitles())
             .into_iter()
             .flat_map(|captions| {
                 captions
@@ -248,7 +248,7 @@ impl Entry {
                 .map(|c| {
                     if c == '\0'
                         || c == '/'
-                        || ((cfg!(windows) || options.limit_characters)
+                        || ((cfg!(windows) || options.limit_characters())
                             && (c < ' ' || "<>:\"\\|?*".contains(c)))
                     {
                         '_'
@@ -287,6 +287,10 @@ impl Entry {
 
     pub fn requires_playlist_items_option(&self) -> bool {
         self.requires_playlist_items_option
+    }
+
+    fn set_requires_playlist_items_option(&mut self, value: bool) {
+        self.requires_playlist_items_option = value;
     }
 
     pub fn subtitle_languages(&self) -> &[subtitle::Language] {
@@ -481,13 +485,15 @@ impl Result {
                 for entry in result
                     .entries
                     .iter()
-                    .filter(|entry| entry.playlist_index.is_some() && !entry.url.is_empty())
+                    .filter(|entry| entry.playlist_index().is_some() && !entry.url().is_empty())
                 {
-                    *url_counts.entry(entry.url.clone()).or_default() += 1;
+                    *url_counts.entry(entry.url().to_owned()).or_default() += 1;
                 }
                 for entry in &mut result.entries {
-                    entry.requires_playlist_items_option = entry.playlist_index.is_some()
-                        && url_counts.get(&entry.url).is_some_and(|count| *count > 1);
+                    entry.set_requires_playlist_items_option(
+                        entry.playlist_index().is_some()
+                            && url_counts.get(entry.url()).is_some_and(|count| *count > 1),
+                    );
                 }
             }
             None => result.entries.push(Entry::new(
@@ -525,7 +531,7 @@ impl Result {
     }
 
     pub fn sort(&mut self) {
-        self.entries.sort_by(|a, b| a.title.cmp(&b.title));
+        self.entries.sort_by(|a, b| a.title().cmp(b.title()));
     }
 
     pub fn title(&self) -> &str {
@@ -554,17 +560,17 @@ impl<'a> IntoIterator for &'a Result {
     }
 }
 
-pub fn discover_file(
+pub fn run_for_file(
     path: &Path,
     credential: Option<&keyring::Credential>,
-    cancellation_token: &process::CancellationToken,
     progress: &ProgressCallback,
+    cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let mut error = Error::NoUrls;
     let mut results = Vec::new();
     let items = batch::read_file(path);
     for (index, item) in items.iter().enumerate() {
-        match discover(
+        match run(
             item.url(),
             item.suggested_save_folder(),
             item.suggested_filename(),
@@ -591,13 +597,13 @@ pub fn discover_file(
     ))
 }
 
-pub fn discover_url(
+pub fn run_for_url(
     url: impl Into<String>,
     credential: Option<&keyring::Credential>,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let url: String = url.into();
-    discover(
+    run(
         url::normalize(&url).unwrap_or(url),
         Path::new(""),
         "",
@@ -606,7 +612,7 @@ pub fn discover_url(
     )
 }
 
-fn discover(
+fn run(
     url: impl Into<String>,
     suggested_save_folder: &Path,
     suggested_filename: &str,
@@ -626,13 +632,13 @@ fn discover(
         "--skip-download".into(),
         "--ignore-errors".into(),
     ];
-    if discovery_options.limit_characters {
+    if discovery_options.limit_characters() {
         additional.push("--windows-filenames".into());
     }
-    if discovery_options.flatten_playlists {
+    if discovery_options.flatten_playlists() {
         additional.push("--flat-playlist".into());
     }
-    if discovery_options.use_dearrow {
+    if discovery_options.use_dearrow() {
         additional.push("--use-postprocessor".into());
         additional.push("DeArrow:when=pre_process".into());
     }
@@ -656,7 +662,7 @@ fn discover(
         &url,
         credential,
         additional,
-        &discovery_options.ytdlp_arguments,
+        discovery_options.ytdlp_arguments(),
     );
     let is_flat = arguments
         .iter()
@@ -671,8 +677,8 @@ fn discover(
     let output = process::run(
         ytdlp::executable_path(),
         arguments,
-        cancellation_token,
         None,
+        cancellation_token,
     )?;
     let stdout = String::from_utf8_lossy(&output.stdout);
     let Some(line) = stdout.lines().rfind(|line| line.starts_with('{')) else {
@@ -686,7 +692,7 @@ fn discover(
             .filter(|photo| photo.contains("tiktok.com/@") && photo.contains("/photo/"))
             .filter(|_| !url.contains("/video/"))
         {
-            return discover(
+            return run(
                 photo.replacen("/photo/", "/video/", 1),
                 suggested_save_folder,
                 suggested_filename,
@@ -708,7 +714,7 @@ fn discover(
             if entry["ie_key"].as_str() == Some("YoutubeTab")
                 && let Some(tab) = entry["url"].as_str()
             {
-                results.push(discover(
+                results.push(run(
                     tab,
                     suggested_save_folder,
                     suggested_filename,

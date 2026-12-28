@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:26-0500\n"
+"POT-Creation-Date: 2026-12-27 23:41-0500\n"
 "PO-Revision-Date: 2026-12-21 17:57+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -23,6 +23,26 @@ msgstr ""
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "Ljudbeskrivning"
+
+#: crates/parabolic-core/src/download.rs:584
+#, fuzzy, c++-format
+msgid "{:.2f} GB/s"
+msgstr "{:.2f} B/s"
+
+#: crates/parabolic-core/src/download.rs:586
+#, fuzzy, c++-format
+msgid "{:.2f} MB/s"
+msgstr "{:.2f} B/s"
+
+#: crates/parabolic-core/src/download.rs:588
+#, fuzzy, c++-format
+msgid "{:.2f} KB/s"
+msgstr "{:.2f} B/s"
+
+#: crates/parabolic-core/src/download.rs:590
+#, c++-format
+msgid "{:.2f} B/s"
+msgstr "{:.2f} B/s"
 
 #: crates/parabolic-core/src/file.rs:349
 #, fuzzy, c++-format
@@ -1552,9 +1572,6 @@ msgstr "OK"
 
 #~ msgid "{} has finished with an error"
 #~ msgstr "{} har avslutat med ett fel"
-
-#~ msgid "{:.2f} B/s"
-#~ msgstr "{:.2f} B/s"
 
 #, fuzzy
 #~ msgid "Unable to download yt-dlp update"

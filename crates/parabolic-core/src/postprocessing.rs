@@ -147,7 +147,7 @@ impl Options {
     }
 
     pub fn set_arguments(&mut self, mut value: Vec<Argument>) {
-        value.sort_by(|a, b| a.name.cmp(&b.name));
+        value.sort_by(|a, b| a.name().cmp(b.name()));
         self.arguments = value;
     }
 
@@ -232,6 +232,6 @@ fn deserialize_arguments<'de, D: Deserializer<'de>>(
     deserializer: D,
 ) -> Result<Vec<Argument>, D::Error> {
     let mut arguments: Vec<Argument> = Vec::deserialize(deserializer)?;
-    arguments.sort_by(|a, b| a.name.cmp(&b.name));
+    arguments.sort_by(|a, b| a.name().cmp(b.name()));
     Ok(arguments)
 }

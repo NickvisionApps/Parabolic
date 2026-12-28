@@ -13,6 +13,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 - `srt_fix`: a postprocessor that removes the duplicated lines from auto-generated SRT subtitles. It comes from `yt_dlp_plugins/postprocessor/srt_fix.py` in https://github.com/bindestriche/srt_fix. Our copy also has the "very short subtitle" fix that upstream made only in `simplesrt.py`; keep it when updating.
 - `dearrow`: the `DeArrow` postprocessor, which replaces YouTube titles with community ones from https://sponsor.ajay.app (data under CC BY-NC-SA 4.0). `discovery.rs` runs it when `discovery::Options::use_dearrow` is on. It comes from https://github.com/QuantumWarpCode/yt-dlp-dearrow.
+- `remove_source_data`: Parabolic's own postprocessor, which removes comment, description, URL and encoder tags from finished files, with `mutagen` where it can and ffmpeg otherwise. `download.rs` runs it when `postprocessing::Options::remove_source_data` is on.
 
 ## Adding and updating
 

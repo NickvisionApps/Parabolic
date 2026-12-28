@@ -76,7 +76,12 @@ pub fn parse_version(value: &str) -> Result<Version, Error> {
 }
 
 pub fn version(path: PathBuf, argument: &str, word: usize) -> Result<Version, Error> {
-    let output = process::run(path, [argument], &process::CancellationToken::new(), None)?;
+    let output = process::run(
+        path,
+        [argument],
+        None,
+        &process::CancellationToken::default(),
+    )?;
     if !output.status.success() {
         return Err(Error::Failed(output.status));
     }

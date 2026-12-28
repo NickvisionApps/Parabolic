@@ -1,5 +1,6 @@
 use crate::{app, config, deno, dependencies, ffmpeg, keyring, update};
 use semver::Version;
+use serde::Deserialize;
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
 use std::{
@@ -8,6 +9,8 @@ use std::{
     io, mem,
     path::PathBuf,
 };
+
+pub const PROGRESS_PREFIX: &str = "[Parabolic] Progress;";
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -21,6 +24,46 @@ pub enum Error {
     Io(#[from] io::Error),
     #[error(transparent)]
     Update(#[from] update::Error),
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Progress {
+    downloaded_bytes: Option<f64>,
+    eta: Option<f64>,
+    speed: Option<f64>,
+    status: Option<String>,
+    total_bytes: Option<f64>,
+    total_bytes_estimate: Option<f64>,
+}
+
+impl Progress {
+    pub fn from_line(line: &str) -> Option<Self> {
+        serde_json::from_str::<Self>(line.strip_prefix(PROGRESS_PREFIX)?)
+            .ok()
+            .filter(|progress| {
+                progress
+                    .status
+                    .as_deref()
+                    .is_some_and(|status| status != "finished" && status != "processing")
+            })
+    }
+
+    pub fn downloaded_bytes(&self) -> f64 {
+        self.downloaded_bytes.unwrap_or_default()
+    }
+
+    pub fn eta(&self) -> Option<f64> {
+        self.eta
+    }
+
+    pub fn speed(&self) -> f64 {
+        self.speed.unwrap_or_default()
+    }
+
+    pub fn total_bytes(&self) -> Option<f64> {
+        self.total_bytes.or(self.total_bytes_estimate)
+    }
 }
 
 pub fn arguments(
@@ -38,23 +81,7 @@ pub fn arguments(
         "--js-runtimes".into(),
         OsString::from_iter([OsStr::new("deno:"), deno::executable_path().as_os_str()]),
     ];
-    if let Some(plugins) = env::current_exe()
-        .ok()
-        .and_then(|path| {
-            path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
-                app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => directory
-                    .join("..")
-                    .join("share")
-                    .join(app::ID)
-                    .join("plugins"),
-                app::DeploymentMode::Local | app::DeploymentMode::Wsl => directory.join("plugins"),
-                app::DeploymentMode::MacOsBundle => {
-                    directory.join("..").join("Resources").join("plugins")
-                }
-            })
-        })
-        .filter(|plugins| plugins.exists())
-    {
+    if let Some(plugins) = plugins_path() {
         arguments.push("--plugin-dir".into());
         arguments.push(plugins.into_os_string());
     }
@@ -183,6 +210,25 @@ pub fn executable_path() -> PathBuf {
         return path;
     }
     PathBuf::from("yt-dlp")
+}
+
+pub fn plugins_path() -> Option<PathBuf> {
+    env::current_exe()
+        .ok()
+        .and_then(|path| {
+            path.parent().map(|directory| match *app::DEPLOYMENT_MODE {
+                app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => directory
+                    .join("..")
+                    .join("share")
+                    .join(app::ID)
+                    .join("plugins"),
+                app::DeploymentMode::Local | app::DeploymentMode::Wsl => directory.join("plugins"),
+                app::DeploymentMode::MacOsBundle => {
+                    directory.join("..").join("Resources").join("plugins")
+                }
+            })
+        })
+        .filter(|plugins| plugins.exists())
 }
 
 pub fn version() -> Result<Version, Error> {

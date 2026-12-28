@@ -66,6 +66,10 @@ impl Credential {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.created_on).unwrap_or_default())
     }
 
+    fn created_on_seconds(&self) -> i64 {
+        self.created_on
+    }
+
     pub fn icon(&self) -> &str {
         &self.icon
     }
@@ -76,6 +80,10 @@ impl Credential {
 
     pub fn modified_on(&self) -> SystemTime {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.modified_on).unwrap_or_default())
+    }
+
+    fn modified_on_seconds(&self) -> i64 {
+        self.modified_on
     }
 
     pub fn name(&self) -> &str {
@@ -147,10 +155,10 @@ impl PartialEq for Credential {
 }
 
 pub fn add_or_update(credential: &Credential) -> Result<(), Error> {
-    if credential.name.is_empty() {
+    if credential.name().is_empty() {
         return Err(Error::EmptyName);
     }
-    if credential.password.is_empty() {
+    if credential.password().is_empty() {
         return Err(Error::EmptyPassword);
     }
     let mut connection = database::connect()?;
@@ -158,23 +166,23 @@ pub fn add_or_update(credential: &Credential) -> Result<(), Error> {
     transaction.execute(
         "INSERT INTO credentials (name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         params![
-            &credential.name,
-            &credential.url,
-            &credential.username,
-            &credential.icon,
-            &credential.note,
-            credential.created_on,
-            credential.modified_on
+            credential.name(),
+            credential.url(),
+            credential.username(),
+            credential.icon(),
+            credential.note(),
+            credential.created_on_seconds(),
+            credential.modified_on_seconds()
         ],
     )?;
-    ::keyring::Entry::new(app::ID, &credential.name)?.set_password(&credential.password)?;
+    ::keyring::Entry::new(app::ID, credential.name())?.set_password(credential.password())?;
     transaction.commit()?;
     Ok(())
 }
 
 pub fn clear() -> Result<(), Error> {
     for credential in get_all()? {
-        match ::keyring::Entry::new(app::ID, &credential.name)
+        match ::keyring::Entry::new(app::ID, credential.name())
             .and_then(|entry| entry.delete_credential())
         {
             Ok(()) | Err(::keyring::Error::NoEntry) => {}
@@ -197,11 +205,11 @@ pub fn get(name: &str) -> Result<Credential, Error> {
         )
         .optional()?
         .ok_or(Error::NotFound)?;
-    credential.password = match ::keyring::Entry::new(app::ID, name)?.get_password() {
+    credential.set_password(match ::keyring::Entry::new(app::ID, name)?.get_password() {
         Ok(password) => password,
         Err(::keyring::Error::NoEntry) => String::new(),
         Err(e) => return Err(Error::Platform(e)),
-    };
+    });
     Ok(credential)
 }
 

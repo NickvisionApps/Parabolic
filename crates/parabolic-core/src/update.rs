@@ -13,7 +13,7 @@ use tempfile::NamedTempFile;
 
 const USER_AGENT: &str = "NickvisionParabolic-Updater";
 
-pub type ProgressCallback = Box<dyn Fn(u64, u64) + Send + Sync>;
+pub type ProgressCallback = dyn Fn(u64, u64);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -69,6 +69,20 @@ struct Release {
     draft: bool,
     prerelease: bool,
     tag_name: String,
+}
+
+impl Asset {
+    fn browser_download_url(&self) -> &str {
+        &self.browser_download_url
+    }
+
+    fn digest(&self) -> Option<&str> {
+        self.digest.as_deref()
+    }
+
+    fn name(&self) -> &str {
+        &self.name
+    }
 }
 
 impl Info {
@@ -136,6 +150,28 @@ impl Default for Options {
     }
 }
 
+impl Release {
+    fn assets(&self) -> &[Asset] {
+        &self.assets
+    }
+
+    fn body(&self) -> Option<&str> {
+        self.body.as_deref()
+    }
+
+    fn draft(&self) -> bool {
+        self.draft
+    }
+
+    fn prerelease(&self) -> bool {
+        self.prerelease
+    }
+
+    fn tag_name(&self) -> &str {
+        &self.tag_name
+    }
+}
+
 pub fn check_for_updates(
     owner: &str,
     repository: &str,
@@ -191,14 +227,14 @@ pub fn check_for_updates(
     };
     let latest = releases
         .into_iter()
-        .filter(|release| !release.draft && (allow_previews || !release.prerelease))
+        .filter(|release| !release.draft() && (allow_previews || !release.prerelease()))
         .filter_map(|release| {
             let asset = release
-                .assets
+                .assets()
                 .iter()
-                .find(|asset| asset.name.eq_ignore_ascii_case(asset_name))?
+                .find(|asset| asset.name().eq_ignore_ascii_case(asset_name))?
                 .clone();
-            let version = dependencies::parse_version(&release.tag_name).ok()?;
+            let version = dependencies::parse_version(release.tag_name()).ok()?;
             Some((version, release, asset))
         })
         .reduce(|best, next| {
@@ -211,18 +247,18 @@ pub fn check_for_updates(
     if let Some((version, release, asset)) = latest {
         Ok(Some(Info {
             asset_digest: asset
-                .digest
-                .and_then(|digest| digest.strip_prefix("sha256:").map(str::to_owned))
+                .digest()
+                .and_then(|digest| digest.strip_prefix("sha256:"))
                 .filter(|digest| !digest.is_empty())
                 .ok_or(Error::MissingDigest)?
                 .to_lowercase(),
-            asset_name: asset.name,
-            asset_url: asset.browser_download_url,
-            changelog: release.body.unwrap_or_default(),
-            is_prerelease: release.prerelease || preview_channel,
+            asset_name: asset.name().to_owned(),
+            asset_url: asset.browser_download_url().to_owned(),
+            changelog: release.body().unwrap_or_default().to_owned(),
+            is_prerelease: release.prerelease() || preview_channel,
             owner: owner.to_owned(),
             repository: repository.to_owned(),
-            tag: release.tag_name,
+            tag: release.tag_name().to_owned(),
             version,
         }))
     } else {
@@ -241,7 +277,7 @@ pub fn download_update(
         .user_agent(USER_AGENT)
         .connect_timeout(Duration::from_secs(15))
         .build()?
-        .get(&update.asset_url)
+        .get(update.asset_url())
         .header(header::ACCEPT, "application/octet-stream")
         .send()?
         .error_for_status()?;
@@ -264,7 +300,7 @@ pub fn download_update(
         .iter()
         .map(|byte| format!("{byte:02x}"))
         .collect::<String>()
-        != update.asset_digest
+        != update.asset_digest()
     {
         return Err(Error::DigestMismatch);
     }

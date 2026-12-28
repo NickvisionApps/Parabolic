@@ -7,3 +7,7 @@ Adapted from:
 Included as published:
 
 - https://github.com/QuantumWarpCode/yt-dlp-dearrow
+
+Written for Parabolic:
+
+- `remove_source_data`

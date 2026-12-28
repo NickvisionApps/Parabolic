@@ -19,7 +19,7 @@ use std::{
 #[cfg(target_os = "windows")]
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
-pub type OutputCallback = Box<dyn Fn(&str) + Send + Sync>;
+pub type OutputCallback<'a> = dyn Fn(&str) + Sync + 'a;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -51,8 +51,8 @@ impl CancellationToken {
 pub fn run(
     program: impl AsRef<OsStr>,
     arguments: impl IntoIterator<Item = impl AsRef<OsStr>>,
+    output_callback: Option<&OutputCallback<'_>>,
     cancellation_token: &CancellationToken,
-    output_callback: Option<&OutputCallback>,
 ) -> Result<Output, Error> {
     if cancellation_token.is_cancelled() {
         return Err(Error::Cancelled);
@@ -105,7 +105,10 @@ pub fn run(
     })
 }
 
-fn read_pipe(pipe: impl io::Read, callback: Option<&OutputCallback>) -> Result<Vec<u8>, io::Error> {
+fn read_pipe(
+    pipe: impl io::Read,
+    callback: Option<&OutputCallback<'_>>,
+) -> Result<Vec<u8>, io::Error> {
     let mut reader = io::BufReader::new(pipe);
     let mut output = Vec::new();
     loop {

@@ -50,8 +50,16 @@ impl Record {
         self.credential_required
     }
 
+    fn set_credential_required(&mut self, value: bool) {
+        self.credential_required = value;
+    }
+
     pub fn entry(&self) -> &download::Entry {
         &self.entry
+    }
+
+    fn entry_mut(&mut self) -> &mut download::Entry {
+        &mut self.entry
     }
 
     pub fn id(&self) -> u32 {
@@ -73,9 +81,9 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
         transaction.execute(
             "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
             params![
-                record.id,
-                serde_json::to_value(&record.entry)?,
-                record.credential_required
+                record.id(),
+                serde_json::to_value(record.entry())?,
+                record.credential_required()
             ],
         )?;
     }
@@ -97,16 +105,16 @@ pub fn get(id: u32) -> Result<Record, Error> {
         )
         .optional()?
         .ok_or(Error::NotFound)?;
-    if record.credential_required
+    if record.credential_required()
         && let Some(name) = record
-            .entry
+            .entry()
             .credential()
             .map(|credential| credential.name().to_owned())
     {
         match keyring::get(&name) {
             Ok(credential) => {
-                record.entry.set_credential(Some(credential));
-                record.credential_required = false;
+                record.entry_mut().set_credential(Some(credential));
+                record.set_credential_required(false);
             }
             Err(keyring::Error::NotFound) => {}
             Err(error) => return Err(error.into()),

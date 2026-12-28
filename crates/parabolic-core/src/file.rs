@@ -123,7 +123,7 @@ impl Type {
         match subtitle_type {
             subtitle::Type::Any | subtitle::Type::Vtt => self.is_video() && *self != Type::Avi,
             subtitle::Type::Srt => self.is_video() && !matches!(self, Type::Webm | Type::Avi),
-            subtitle::Type::Ass => self.is_video() && *self != Type::Mkv,
+            subtitle::Type::Ass => *self == Type::Mkv,
             subtitle::Type::Lrc => self.is_audio(),
         }
     }

@@ -17,6 +17,14 @@ pub struct Options {
     min_split_size: i32,
 }
 
+#[derive(Debug)]
+pub struct Progress {
+    downloaded_bytes: f64,
+    eta: f64,
+    speed: f64,
+    total_bytes: f64,
+}
+
 impl Options {
     pub fn use_aria(&self) -> bool {
         self.use_aria
@@ -57,6 +65,65 @@ impl Default for Options {
     }
 }
 
+impl Progress {
+    pub fn from_line(line: &str) -> Option<Self> {
+        if !line.starts_with("[#") {
+            return None;
+        }
+        line.rsplit('\r').find_map(|candidate| {
+            let fields: Vec<&str> = candidate.split_whitespace().collect();
+            if fields.len() != 5 {
+                return None;
+            }
+            let (downloaded, total) = fields[1].split_once('/')?;
+            if downloaded.is_empty() || total.is_empty() {
+                return None;
+            }
+            let mut eta = 0;
+            let mut number = 0;
+            for c in fields[4].strip_prefix("ETA:").unwrap_or_default().chars() {
+                if let Some(digit) = c.to_digit(10) {
+                    number = number * 10 + u64::from(digit);
+                } else {
+                    eta += number
+                        * match c {
+                            'h' => 3600,
+                            'm' => 60,
+                            's' => 1,
+                            _ => 0,
+                        };
+                    number = 0;
+                }
+            }
+            Some(Self {
+                downloaded_bytes: parse_size(downloaded),
+                eta: eta as f64,
+                speed: fields[3]
+                    .strip_prefix("DL:")
+                    .map(parse_size)
+                    .unwrap_or_default(),
+                total_bytes: parse_size(total),
+            })
+        })
+    }
+
+    pub fn downloaded_bytes(&self) -> f64 {
+        self.downloaded_bytes
+    }
+
+    pub fn eta(&self) -> f64 {
+        self.eta
+    }
+
+    pub fn speed(&self) -> f64 {
+        self.speed
+    }
+
+    pub fn total_bytes(&self) -> f64 {
+        self.total_bytes
+    }
+}
+
 pub fn executable_path() -> PathBuf {
     if let Some(path) = dependencies::find("aria2c", dependencies::SearchOption::Global) {
         return path;
@@ -66,4 +133,20 @@ pub fn executable_path() -> PathBuf {
 
 pub fn version() -> Result<Version, Error> {
     dependencies::version(executable_path(), "--version", 2).map_err(Error::from)
+}
+
+fn parse_size(value: &str) -> f64 {
+    [
+        ("GiB", 1024.0 * 1024.0 * 1024.0),
+        ("MiB", 1024.0 * 1024.0),
+        ("KiB", 1024.0),
+        ("B", 1.0),
+    ]
+    .into_iter()
+    .find_map(|(unit, multiplier)| {
+        value
+            .split_once(unit)
+            .map(|(number, _)| number.parse::<f64>().unwrap_or_default() * multiplier)
+    })
+    .unwrap_or_default()
 }

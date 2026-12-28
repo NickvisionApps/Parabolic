@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:26-0500\n"
+"POT-Creation-Date: 2026-12-27 23:41-0500\n"
 "PO-Revision-Date: 2026-12-26 07:50+0000\n"
 "Last-Translator: demazq <demazq@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -23,6 +23,26 @@ msgstr ""
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "Аудіоопис"
+
+#: crates/parabolic-core/src/download.rs:584
+#, fuzzy, c++-format
+msgid "{:.2f} GB/s"
+msgstr "{:.2f} Б/с"
+
+#: crates/parabolic-core/src/download.rs:586
+#, fuzzy, c++-format
+msgid "{:.2f} MB/s"
+msgstr "{:.2f} Б/с"
+
+#: crates/parabolic-core/src/download.rs:588
+#, fuzzy, c++-format
+msgid "{:.2f} KB/s"
+msgstr "{:.2f} Б/с"
+
+#: crates/parabolic-core/src/download.rs:590
+#, c++-format
+msgid "{:.2f} B/s"
+msgstr "{:.2f} Б/с"
 
 #: crates/parabolic-core/src/file.rs:349
 #, fuzzy, c++-format
@@ -1554,9 +1574,6 @@ msgstr "ОК"
 
 #~ msgid "{} has finished with an error"
 #~ msgstr "{} завершено з помилкою"
-
-#~ msgid "{:.2f} B/s"
-#~ msgstr "{:.2f} Б/с"
 
 #, fuzzy
 #~ msgid "Unable to download yt-dlp update"

@@ -1,13 +1,38 @@
-use crate::{file, keyring, postprocessing, subtitle, video};
+use crate::{
+    aria2, audio, config, cookies, ffmpeg, file, keyring, postprocessing, process, subtitle,
+    translation, video, ytdlp,
+};
+use ::url::Url;
 use serde::{Deserialize, Deserializer, Serialize};
 use std::{
     collections::HashMap,
+    ffi::{OsStr, OsString},
+    fs, io, iter,
     path::{Path, PathBuf},
+    sync::atomic::{AtomicI32, Ordering},
+    thread,
+    time::Duration,
 };
 
 const MAX_DOT_EXTENSION_LENGTH: usize = 15;
 const MAX_FILENAME_BYTES: usize = 200;
 const MAX_PATH_LENGTH: usize = if cfg!(windows) { 259 } else { 4095 };
+
+pub type ProgressCallback = dyn Fn(&Progress) + Sync;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error(transparent)]
+    Config(#[from] config::Error),
+    #[error("{0}")]
+    Failed(String),
+    #[error("the file already exists and overwriting is disabled")]
+    FileExists,
+    #[error(transparent)]
+    Io(#[from] io::Error),
+    #[error(transparent)]
+    Process(#[from] process::Error),
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Status {
@@ -71,15 +96,13 @@ pub struct PreviousDownloadOptions {
     video_resolution: video::Resolution,
 }
 
-#[derive(Debug, Default, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Debug, Default)]
 pub struct Progress {
-    downloaded_bytes: Option<f64>,
-    eta: Option<f64>,
-    speed: Option<f64>,
-    status: Option<String>,
-    total_bytes: Option<f64>,
-    total_bytes_estimate: Option<f64>,
+    eta: String,
+    log: String,
+    percentage: Option<f64>,
+    sleep_countdown: Option<u64>,
+    speed: String,
 }
 
 impl Entry {
@@ -526,6 +549,603 @@ impl Default for PreviousDownloadOptions {
             video_resolution: video::Resolution::default(),
         }
     }
+}
+
+impl Progress {
+    fn from_transfer(
+        downloaded_bytes: f64,
+        total_bytes: Option<f64>,
+        speed: f64,
+        eta: Option<f64>,
+    ) -> Self {
+        Self {
+            eta: eta
+                .filter(|eta| *eta >= 0.0)
+                .map(|eta| {
+                    let seconds = eta.round() as u64;
+                    if seconds >= 3600 {
+                        format!(
+                            "{}:{:02}:{:02}",
+                            seconds / 3600,
+                            seconds / 60 % 60,
+                            seconds % 60
+                        )
+                    } else {
+                        format!("{}:{:02}", seconds / 60, seconds % 60)
+                    }
+                })
+                .unwrap_or_default(),
+            log: String::new(),
+            percentage: total_bytes
+                .filter(|total| *total > 0.0)
+                .map(|total| (downloaded_bytes / total * 100.0).min(100.0)),
+            sleep_countdown: None,
+            speed: if speed >= 1024.0 * 1024.0 * 1024.0 {
+                translation::_f("{:.2f} GB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
+            } else if speed >= 1024.0 * 1024.0 {
+                translation::_f("{:.2f} MB/s", &[&(speed / (1024.0 * 1024.0))])
+            } else if speed >= 1024.0 {
+                translation::_f("{:.2f} KB/s", &[&(speed / 1024.0)])
+            } else {
+                translation::_f("{:.2f} B/s", &[&speed])
+            },
+        }
+    }
+
+    pub fn eta(&self) -> &str {
+        &self.eta
+    }
+
+    pub fn log(&self) -> &str {
+        &self.log
+    }
+
+    pub fn percentage(&self) -> Option<f64> {
+        self.percentage
+    }
+
+    pub fn sleep_countdown(&self) -> Option<u64> {
+        self.sleep_countdown
+    }
+
+    pub fn speed(&self) -> &str {
+        &self.speed
+    }
+}
+
+impl From<aria2::Progress> for Progress {
+    fn from(value: aria2::Progress) -> Self {
+        Self::from_transfer(
+            value.downloaded_bytes(),
+            Some(value.total_bytes()),
+            value.speed(),
+            Some(value.eta()),
+        )
+    }
+}
+
+impl From<ytdlp::Progress> for Progress {
+    fn from(value: ytdlp::Progress) -> Self {
+        Self::from_transfer(
+            value.downloaded_bytes(),
+            value.total_bytes(),
+            value.speed(),
+            value.eta(),
+        )
+    }
+}
+
+pub fn run(
+    entry: &Entry,
+    progress: &ProgressCallback,
+    cancellation_token: &process::CancellationToken,
+) -> Result<PathBuf, Error> {
+    let aria2_options = config::aria2_options()?;
+    let discovery_options = config::discovery_options()?;
+    let download_options = config::download_options()?;
+    let extractor_options = config::extractor_options()?;
+    let postprocessing_options = config::postprocessing_options()?;
+    if entry.path().exists() && !download_options.overwrite_existing_files() {
+        return Err(Error::FileExists);
+    }
+    fs::create_dir_all(entry.save_folder())?;
+    let file_type = entry.file_type();
+    let subtitle_type = discovery_options.preferred_subtitle_format();
+    let is_youtube = Url::parse(entry.url())
+        .is_ok_and(|url| url.host_str().is_some_and(|host| host.contains("youtube")));
+    let mut additional: Vec<OsString> = vec![
+        "--verbose".into(),
+        "--progress".into(),
+        "--newline".into(),
+        "--progress-template".into(),
+        format!("{}%(progress)j", ytdlp::PROGRESS_PREFIX).into(),
+        "--progress-delta".into(),
+        ".75".into(),
+        "-t".into(),
+        "sleep".into(),
+        "--no-mtime".into(),
+        "--no-embed-info-json".into(),
+        "--paths".into(),
+        entry.save_folder().into(),
+        "--paths".into(),
+        OsString::from_iter([OsStr::new("temp:"), entry.save_folder().as_os_str()]),
+        "--output".into(),
+        format!("{}.%(ext)s", entry.save_filename()).into(),
+        "--output".into(),
+        format!(
+            "chapter:%(section_number)03d - {}.%(ext)s",
+            entry.save_filename()
+        )
+        .into(),
+        "--print".into(),
+        "after_move:filepath".into(),
+    ];
+    if entry.requires_playlist_items()
+        && let Some(position) = entry.playlist_position()
+    {
+        additional.push("--playlist-items".into());
+        additional.push(position.to_string().into());
+    }
+    if subtitle_type == subtitle::Type::Srt && ytdlp::plugins_path().is_some() {
+        additional.push("--use-postprocessor".into());
+        additional.push("srt_fix".into());
+    }
+    let prefix = if cfg!(windows) {
+        entry.save_filename().to_lowercase()
+    } else {
+        entry.save_filename().to_owned()
+    };
+    if download_options.overwrite_existing_files()
+        && !fs::read_dir(entry.save_folder())?.flatten().any(|item| {
+            let mut name = item.file_name().to_string_lossy().into_owned();
+            if cfg!(windows) {
+                name = name.to_lowercase();
+            }
+            item.path().is_file()
+                && name.strip_prefix(&prefix).is_some_and(|suffix| {
+                    suffix.contains(".part")
+                        || [".vtt", ".srt", ".ass", ".lrc"]
+                            .iter()
+                            .any(|extension| suffix.ends_with(extension))
+                })
+        })
+    {
+        additional.push("--force-overwrites".into());
+    } else {
+        additional.push("--no-force-overwrites".into());
+    }
+    if discovery_options.limit_characters() {
+        additional.push("--windows-filenames".into());
+    }
+    let mut format_sort: Vec<&str> = [
+        match discovery_options.preferred_video_codec() {
+            video::Codec::Any => None,
+            video::Codec::Av01 => Some("+vcodec:av01,res"),
+            video::Codec::H264 => Some("+vcodec:h264,res"),
+            video::Codec::H265 => Some("+vcodec:h265,res"),
+            video::Codec::Vp9 => Some("+vcodec:vp9,res"),
+        },
+        match discovery_options.preferred_audio_codec() {
+            audio::Codec::Aac => Some("+acodec:aac,quality"),
+            audio::Codec::Any => None,
+            audio::Codec::Flac => Some("+acodec:flac,quality"),
+            audio::Codec::Mp3 => Some("+acodec:mp3,quality"),
+            audio::Codec::Opus => Some("+acodec:opus,quality"),
+            audio::Codec::Wav => Some("+acodec:wav,quality"),
+        },
+        match discovery_options.preferred_frame_rate() {
+            video::FrameRate::Any => None,
+            video::FrameRate::Fps24 => Some("+fps:24"),
+            video::FrameRate::Fps30 => Some("+fps:30"),
+            video::FrameRate::Fps60 => Some("+fps:60"),
+        },
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    if file_type.should_recode() && discovery_options.preferred_video_codec() == video::Codec::Any {
+        if file_type == file::Type::Webm {
+            format_sort.push("+vcodec:vp9");
+        } else {
+            format_sort.push("+vcodec:h264");
+        }
+    }
+    if !format_sort.is_empty() {
+        additional.push("--format-sort".into());
+        additional.push(format_sort.join(",").into());
+    }
+    if !extractor_options.use_part_files() {
+        additional.push("--no-part".into());
+    }
+    if extractor_options.use_sponsorblock() {
+        additional.push("--sponsorblock-remove".into());
+        additional.push("default".into());
+    }
+    if let Some(limit) = extractor_options.speed_limit() {
+        additional.push("--limit-rate".into());
+        additional.push(format!("{limit}K").into());
+    }
+    if !extractor_options.proxy_url().is_empty() {
+        additional.push("--proxy".into());
+        additional.push(extractor_options.proxy_url().into());
+    }
+    if extractor_options.cookies_browser() != cookies::Browser::None {
+        additional.push("--cookies-from-browser".into());
+        additional.push(
+            extractor_options
+                .cookies_browser()
+                .to_argument_string()
+                .into(),
+        );
+    } else if extractor_options.cookies_path().is_file() {
+        additional.push("--cookies".into());
+        additional.push(extractor_options.cookies_path().into());
+    }
+    if extractor_options.translate_metadata_and_chapters()
+        && let Some(language) = [
+            Some(config::translation_options()?.language().replace('_', "-")),
+            sys_locale::get_locale(),
+        ]
+        .into_iter()
+        .flatten()
+        .flat_map(|code| {
+            let base = code.split('-').next().map(str::to_owned);
+            iter::once(code).chain(base)
+        })
+        .find(|code| translation::is_youtube_supported_language(code))
+    {
+        additional.push("--extractor-args".into());
+        additional.push(format!("youtube:lang={language}").into());
+    }
+    if postprocessing_options.embed_metadata() {
+        additional.push("--embed-metadata".into());
+        if let Some(position) = entry.playlist_position() {
+            additional.push("--postprocessor-args".into());
+            additional.push(format!("Metadata+ffmpeg:-metadata track={position}").into());
+        }
+    }
+    if postprocessing_options.remove_source_data() && ytdlp::plugins_path().is_some() {
+        additional.push("--use-postprocessor".into());
+        additional.push("remove_source_data:when=after_move".into());
+    }
+    if postprocessing_options.embed_thumbnails() {
+        if file_type.supports_thumbnails() {
+            additional.push("--embed-thumbnail".into());
+        } else {
+            additional.push("--write-thumbnail".into());
+        }
+        additional.push("--convert-thumbnails".into());
+        additional.push("jpg".into());
+        if postprocessing_options.crop_audio_thumbnails() && file_type.is_audio() {
+            additional.push("--exec".into());
+            additional.push(
+                format!(
+                    "before_dl:\"{}\" -i %(thumbnails.-1.filepath)q -vf crop=\"'if(gt(ih,iw),iw,ih)':'if(gt(iw,ih),ih,iw)'\" %(thumbnails.-1.filepath)q.tmp.jpg",
+                    ffmpeg::executable_path().display()
+                )
+                .into(),
+            );
+            additional.push("--exec".into());
+            if cfg!(windows) {
+                additional.push("before_dl:del %(thumbnails.-1.filepath)q".into());
+                additional.push("--exec".into());
+                additional.push(
+                    "before_dl:move %(thumbnails.-1.filepath)q.tmp.jpg %(thumbnails.-1.filepath)q"
+                        .into(),
+                );
+            } else {
+                additional.push("before_dl:rm %(thumbnails.-1.filepath)q".into());
+                additional.push("--exec".into());
+                additional.push(
+                    "before_dl:mv %(thumbnails.-1.filepath)q.tmp.jpg %(thumbnails.-1.filepath)q"
+                        .into(),
+                );
+            }
+        }
+    }
+    if postprocessing_options.embed_chapters() {
+        additional.push("--embed-chapters".into());
+    }
+    if aria2_options.use_aria() {
+        additional.push("--downloader".into());
+        additional.push(aria2::executable_path().into());
+        additional.push("--downloader-args".into());
+        additional.push(
+            format!(
+                "aria2c:--summary-interval={} --enable-color=false -x {} -k {}M",
+                if cfg!(windows) { "0" } else { "1" },
+                aria2_options.max_connections_per_server(),
+                aria2_options.min_split_size()
+            )
+            .into(),
+        );
+        additional.push("--concurrent-fragments".into());
+        additional.push("8".into());
+    }
+    if file_type.is_audio() {
+        additional.push("--extract-audio".into());
+        additional.push("--audio-quality".into());
+        additional.push("0".into());
+        if !file_type.is_generic() {
+            additional.push("--audio-format".into());
+            if file_type == file::Type::Ogg {
+                additional.push("vorbis".into());
+            } else {
+                additional.push(file_type.dot_extension().trim_start_matches('.').into());
+            }
+        }
+    } else if file_type.is_video() && !file_type.is_generic() {
+        additional.push("--remux-video".into());
+        additional.push(file_type.dot_extension().trim_start_matches('.').into());
+        if file_type.should_recode() {
+            additional.push("--recode-video".into());
+            additional.push(file_type.dot_extension().trim_start_matches('.').into());
+        }
+    }
+    let audio_format = entry
+        .audio_format()
+        .filter(|format| format.id() != file::NONE_AUDIO_ID);
+    let avoid_opus = cfg!(windows)
+        && is_youtube
+        && discovery_options.preferred_audio_codec() == audio::Codec::Any
+        && file_type != file::Type::Webm;
+    let best_audio = if avoid_opus {
+        "(bestaudio[acodec!=opus]/bestaudio)"
+    } else {
+        "bestaudio"
+    };
+    let mut audio_selector = audio_format
+        .map(|format| match format.id() {
+            file::BEST_AUDIO_ID => best_audio.to_owned(),
+            file::WORST_AUDIO_ID => "worstaudio".to_owned(),
+            id => id.to_owned(),
+        })
+        .unwrap_or_default();
+    if let Some(bitrate) = entry.audio_bitrate() {
+        audio_selector = if bitrate == f64::MAX {
+            best_audio.to_owned()
+        } else if bitrate == -1.0 {
+            "worstaudio".to_owned()
+        } else {
+            let no_opus = if avoid_opus { "[acodec!=opus]" } else { "" };
+            format!(
+                "(bestaudio[abr={bitrate}]{no_opus}/bestaudio[abr<={bitrate}]{no_opus}/bestaudio)"
+            )
+        };
+    }
+    let mut format_string = String::new();
+    let mut audio_handled = false;
+    if let Some(format) = entry
+        .video_format()
+        .filter(|format| format.id() != file::NONE_VIDEO_ID)
+    {
+        if !file_type.is_audio() {
+            format_string = match format.id() {
+                file::BEST_VIDEO_ID => "bestvideo*".to_owned(),
+                file::WORST_VIDEO_ID => "worstvideo*".to_owned(),
+                id => id.to_owned(),
+            };
+        } else if audio_format.is_none()
+            && (format.kind() == file::Kind::Audio
+                || format.bitrate().is_some()
+                || format.audio_language().is_some()
+                || format.audio_codec().is_some())
+        {
+            format_string = format.id().to_owned();
+        }
+    } else if let Some(resolution) = entry.video_resolution()
+        && !file_type.is_audio()
+    {
+        let audio = if audio_selector.is_empty() {
+            String::new()
+        } else {
+            format!("+{audio_selector}")
+        };
+        format_string = if *resolution == video::Resolution::best() {
+            format!("bestvideo*{audio}")
+        } else if *resolution == video::Resolution::worst() {
+            format!("worstvideo*{audio}")
+        } else {
+            let height = resolution.height();
+            format!(
+                "bestvideo*[height={height}]{audio}/bestvideo*[width={height}]{audio}/bestvideo*[height<={height}]{audio}/bestvideo*[width<={height}]{audio}/bestvideo*{audio}"
+            )
+        };
+        audio_handled = !audio_selector.is_empty();
+    }
+    if !audio_handled && !audio_selector.is_empty() {
+        if !format_string.is_empty() {
+            format_string += &format!("+{audio_selector}");
+        } else if file_type.is_video()
+            && let Some(format) = audio_format
+        {
+            format_string = format!(
+                "{}+{audio_selector}",
+                if format.id() == file::WORST_AUDIO_ID {
+                    "worstvideo*"
+                } else {
+                    "bestvideo*"
+                }
+            );
+        } else {
+            format_string = audio_selector;
+        }
+    }
+    if !format_string.is_empty() {
+        if format_string
+            .rsplit('/')
+            .next()
+            .is_some_and(|fallback| fallback.contains('+'))
+        {
+            if format_string.starts_with("worst") {
+                format_string.push_str("/worst");
+            } else {
+                format_string.push_str("/best");
+            }
+        }
+        additional.push("--format".into());
+        additional.push(format_string.into());
+    }
+    if !entry.subtitle_languages().is_empty() {
+        additional.push("--sub-langs".into());
+        additional.push(
+            entry
+                .subtitle_languages()
+                .iter()
+                .map(subtitle::Language::language)
+                .chain(["-live_chat"])
+                .collect::<Vec<_>>()
+                .join(",")
+                .into(),
+        );
+        if is_youtube {
+            additional.push("--sleep-subtitles".into());
+            additional.push("30".into());
+        }
+        additional.push("--write-subs".into());
+        if discovery_options.include_auto_generated_subtitles() {
+            additional.push("--write-auto-subs".into());
+        }
+        let format = match subtitle_type {
+            subtitle::Type::Any | subtitle::Type::Vtt => "vtt",
+            subtitle::Type::Ass => "ass",
+            subtitle::Type::Lrc => "lrc",
+            subtitle::Type::Srt => "srt",
+        };
+        additional.push("--sub-format".into());
+        additional.push(format!("{format}/best").into());
+        additional.push("--convert-subs".into());
+        additional.push(format.into());
+        if postprocessing_options.embed_subtitles() && file_type.supports_subtitle(&subtitle_type) {
+            additional.push("--embed-subs".into());
+            additional.push("--compat-options".into());
+            additional.push("no-keep-subs".into());
+        }
+    }
+    if entry.split_chapters() {
+        additional.push("--split-chapters".into());
+        additional.push("--postprocessor-args".into());
+        if file_type == file::Type::Flac {
+            additional.push("SplitChapters:-map_metadata 0 -map_chapters -1 -c:a flac".into());
+        } else {
+            additional.push("SplitChapters:-map_metadata 0 -map_chapters -1".into());
+        }
+    }
+    if entry.export_description() {
+        additional.push("--write-description".into());
+    }
+    additional.push("--postprocessor-args".into());
+    if let Some(argument) = entry.postprocessing_argument() {
+        if argument.executable() == postprocessing::Executable::FFmpeg
+            && argument.step() == postprocessing::Step::None
+        {
+            additional.push(
+                format!(
+                    "{} -threads {}",
+                    argument.to_argument_string(),
+                    postprocessing_options.threads()
+                )
+                .into(),
+            );
+        } else {
+            additional.push(argument.to_argument_string().into());
+        }
+    } else {
+        additional.push(format!("ffmpeg:-threads {}", postprocessing_options.threads()).into());
+    }
+    if let Some(time_frame) = entry.time_frame() {
+        let start = time_frame.start().as_secs();
+        let duration = (time_frame.end() - time_frame.start()).as_secs();
+        additional.push("--postprocessor-args".into());
+        additional.push(
+            format!(
+                "Merger+ffmpeg_i:-ss {:02}:{:02}:{:02} -t {:02}:{:02}:{:02}",
+                start / 3600,
+                start / 60 % 60,
+                start % 60,
+                duration / 3600,
+                duration / 60 % 60,
+                duration % 60
+            )
+            .into(),
+        );
+    }
+    let skipped_lines = AtomicI32::new(0);
+    let output = process::run(
+        ytdlp::executable_path(),
+        ytdlp::arguments(
+            entry.url(),
+            entry.credential(),
+            additional,
+            download_options.ytdlp_arguments(),
+        ),
+        Some(&|line: &str| {
+            if skipped_lines.load(Ordering::Relaxed) > 0 {
+                skipped_lines.fetch_sub(1, Ordering::Relaxed);
+                return;
+            }
+            if line.trim().is_empty() {
+                return;
+            }
+            if line.starts_with(" ***") {
+                skipped_lines.store(4, Ordering::Relaxed);
+                return;
+            }
+            if let Some(transfer) = ytdlp::Progress::from_line(line) {
+                progress(&Progress {
+                    log: line.to_owned(),
+                    ..Progress::from(transfer)
+                });
+            } else if let Some(transfer) = aria2::Progress::from_line(line) {
+                progress(&Progress {
+                    log: line.to_owned(),
+                    ..Progress::from(transfer)
+                });
+            } else if let Some(seconds) = line
+                .strip_prefix("[download] Sleeping ")
+                .and_then(|rest| rest.split_once(" second"))
+                .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
+            {
+                progress(&Progress {
+                    log: line.to_owned(),
+                    sleep_countdown: Some(seconds as u64),
+                    ..Progress::default()
+                });
+                for tick in 1..=(seconds as u64) * 10 {
+                    if cancellation_token.is_cancelled() {
+                        return;
+                    }
+                    thread::sleep(Duration::from_millis(100));
+                    if tick % 10 == 0 {
+                        progress(&Progress {
+                            sleep_countdown: Some(seconds as u64 - tick / 10)
+                                .filter(|remaining| *remaining > 0),
+                            ..Progress::default()
+                        });
+                    }
+                }
+            } else {
+                progress(&Progress {
+                    log: line.to_owned(),
+                    ..Progress::default()
+                });
+            }
+        }),
+        cancellation_token,
+    )?;
+    if !output.status.success() {
+        return Err(Error::Failed(
+            String::from_utf8_lossy(&output.stderr).into_owned(),
+        ));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .rev()
+        .map(str::trim)
+        .find(|line| !line.is_empty())
+        .map(PathBuf::from)
+        .filter(|path| path.is_file())
+        .unwrap_or_else(|| entry.path()))
 }
 
 fn deserialize_format_ids<'de, D: Deserializer<'de>>(

@@ -108,6 +108,10 @@ impl Record {
             .unwrap_or_default();
     }
 
+    fn downloaded_on_seconds(&self) -> i64 {
+        self.downloaded_on
+    }
+
     pub fn path(&self) -> &Path {
         &self.path
     }
@@ -152,10 +156,10 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
         transaction.execute(
             "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
             params![
-                &record.url,
-                &record.title,
-                record.path.to_string_lossy().into_owned(),
-                record.downloaded_on
+                record.url(),
+                record.title(),
+                record.path().to_string_lossy().into_owned(),
+                record.downloaded_on_seconds()
             ],
         )?;
     }
