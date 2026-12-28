@@ -1,4 +1,5 @@
-use crate::{audio, batch, config, cookies, file, keyring, process, subtitle, video, ytdlp};
+use crate::{audio, batch, config, cookies, file, keyring, process, subtitle, url, video, ytdlp};
+use ::url::Url;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -10,7 +11,6 @@ use std::{
     sync::atomic::{self, AtomicU32},
     time::Duration,
 };
-use url::Url;
 
 pub type ProgressCallback = Box<dyn Fn(usize, usize) + Send + Sync>;
 
@@ -596,7 +596,14 @@ pub fn discover_url(
     credential: Option<&keyring::Credential>,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
-    discover(url, Path::new(""), "", credential, cancellation_token)
+    let url: String = url.into();
+    discover(
+        url::normalize(&url).unwrap_or(url),
+        Path::new(""),
+        "",
+        credential,
+        cancellation_token,
+    )
 }
 
 fn discover(

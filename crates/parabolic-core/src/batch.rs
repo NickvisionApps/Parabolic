@@ -1,8 +1,8 @@
+use crate::url;
 use std::{
     fs,
     path::{Path, PathBuf},
 };
-use url::Url;
 
 #[derive(Debug)]
 pub struct Item {
@@ -59,10 +59,9 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
         if fields.len() > 3 {
             continue;
         }
-        let url = fields[0].trim();
-        if Url::parse(url).is_err() {
+        let Some(url) = url::normalize(fields[0].trim()) else {
             continue;
-        }
+        };
         let mut item = Item::new(url);
         if let Some(save_folder) = fields.get(1).map(|field| field.trim()) {
             let save_folder = match save_folder.strip_prefix('~') {
