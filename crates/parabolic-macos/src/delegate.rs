@@ -8,10 +8,10 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
-    NSApplicationDelegate, NSEventModifierFlags, NSMenu, NSMenuItem,
+    NSApplicationDelegate, NSEventModifierFlags, NSMenu, NSMenuItem, NSWorkspace,
 };
-use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString, ns_string};
-use parabolic_core::{config, translation, window::Theme};
+use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString, NSURL, ns_string};
+use parabolic_core::{app, config, translation, window::Theme};
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
@@ -310,12 +310,55 @@ define_class!(
                     ns_string!(""),
                 )
             };
+            help_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("GitHub Repository")),
+                    Some(sel!(openRepository:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Report a Bug")),
+                    Some(sel!(openIssues:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Discussions")),
+                    Some(sel!(openDiscussions:)),
+                    ns_string!(""),
+                )
+            };
             app.setHelpMenu(Some(&help_menu));
             app.setMainMenu(Some(&main_menu));
         }
     }
 
     impl AppDelegate {
+        #[unsafe(method(openDiscussions:))]
+        fn open_discussions(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::DISCUSSIONS_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
+        #[unsafe(method(openIssues:))]
+        fn open_issues(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::ISSUES_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
+        #[unsafe(method(openRepository:))]
+        fn open_repository(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::REPO_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
         #[unsafe(method(openSettings:))]
         fn open_settings(&self, _sender: Option<&AnyObject>) {
             let controller = self
