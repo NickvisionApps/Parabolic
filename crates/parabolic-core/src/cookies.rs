@@ -1,8 +1,9 @@
 #[cfg(target_os = "linux")]
 use crate::app;
+use crate::translation;
 use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
-use std::{fs, path::PathBuf};
+use std::{fmt, fs, path::PathBuf};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -178,5 +179,21 @@ impl Browser {
             }
         }
         browser.to_owned()
+    }
+}
+
+impl fmt::Display for Browser {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Browser::None => f.write_str(&translation::_g("None")),
+            Browser::Brave => f.write_str("Brave"),
+            Browser::Chrome => f.write_str("Chrome"),
+            Browser::Chromium => f.write_str("Chromium"),
+            Browser::Edge => f.write_str("Edge"),
+            Browser::Firefox => f.write_str("Firefox"),
+            Browser::Opera => f.write_str("Opera"),
+            Browser::Vivaldi => f.write_str("Vivaldi"),
+            Browser::Whale => f.write_str("Whale"),
+        }
     }
 }

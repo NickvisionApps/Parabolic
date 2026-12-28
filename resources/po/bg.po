@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/nickvision-"
@@ -28,6 +28,11 @@ msgstr "Всякакъв"
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "Описание на аудиото"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "Без"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -78,10 +83,6 @@ msgstr "Най-добро"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Най-лошо"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "Без"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -209,9 +210,9 @@ msgid "Enter Full Screen"
 msgstr "Въведете адреса тук"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -247,183 +248,304 @@ msgstr "Добавяне"
 msgid "Add Download"
 msgstr "Добавяне на ново изтегляне"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#, fuzzy
+msgid "Clear"
+msgstr "Изчистване"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "Открий"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "Изтегляния"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "История"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Обработване"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "Превод Език"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 #, fuzzy
 msgid "Updates"
 msgstr "Обновяване"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+#, fuzzy
+msgid "Use aria2c"
+msgstr "Използване на aria2"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "Максимум връзки на сървър (-x)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "Минималният размер на разделите (-k)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "Включване на автоматично генерирани субтитри"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Включване на Ид. на медията в заглавието"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "Ограничаване на символите в името на файла"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Предпочитан кодер за видео"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Предпочитан кодек за аудио"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Предпочитана честота на кадри"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Предпочитан формат за субтитри"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 msgid "Add the media's ID to the end of its title."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Изтегляне отново"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "Презаписване на съществуващите файлове"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+#, fuzzy
+msgid "Prevent Suspend"
+msgstr "Предотвратяване на приспиването"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "Максимален брой текущи изтегляния"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "Предотвратяване на заспиването на компютъра,докато протича свалянето"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "Няма избран файл"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "Ограничаване на скоростта на изтегляне"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+#, fuzzy
+msgid "Use Part Files"
+msgstr "Използване на файл-пакет"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "Използване на SponsorBlock за YouTube"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "Бисквитки от уеб браузър"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Файл с бисквити"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "Адрес на сървър-посредник"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "Система"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "Език"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "Рестартирайте приложението, за да отключите ключодържателя."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 msgid "Automatically Check for Updates"
 msgstr "Автоматично проверяване за обновления"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Проверка за обновления"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 msgid "Light"
 msgstr "Светла"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 msgid "Dark"
 msgstr "Тъмна"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "Тема"
@@ -472,6 +594,10 @@ msgstr "Настройки"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "Добре"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "Ограничение на скоростта (КБ/с)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -774,14 +900,6 @@ msgstr "Добре"
 #~ msgid "User Interface"
 #~ msgstr "Потребителски интерфейс"
 
-#, fuzzy
-#~ msgid "Prevent Suspend"
-#~ msgstr "Предотвратяване на приспиването"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr ""
-#~ "Предотвратяване на заспиването на компютъра,докато протича свалянето"
-
 #~ msgid "Download History Length"
 #~ msgstr "Дължина на историята на изтегляния"
 
@@ -790,51 +908,17 @@ msgstr "Добре"
 #~ "Нужното време за да се запази последното изтегляне в историята на "
 #~ "приложението"
 
-#, fuzzy
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "Максимален брой текущи изтегляния"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "Презаписване на съществуващите файлове"
-
 #~ msgid "Downloader"
 #~ msgstr "Изтегляне"
 
-#, fuzzy
-#~ msgid "Use Part Files"
-#~ msgstr "Използване на файл-пакет"
-
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "Използване на SponsorBlock за YouTube"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "Опит за премахване на спонсорираните елементи от видеото"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "Ограничаване на скоростта на изтегляне"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "Ограничение на скоростта (КБ/с)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "Адрес на сървър-посредник"
-
-#, fuzzy
-#~ msgid "Cookies File"
-#~ msgstr "Файл с бисквити"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "Избиране на файл с бисквити"
 
 #~ msgid "Clear Cookies File"
 #~ msgstr "Изчистване на файл с бисквити"
-
-#~ msgid "Cookies from Browser"
-#~ msgstr "Бисквитки от уеб браузър"
-
-#, fuzzy
-#~ msgid "Use aria2c"
-#~ msgstr "Използване на aria2"
 
 #~ msgid "Max Connections Per Server (-x)"
 #~ msgstr "Максимум връзки на сървър (-x)"
@@ -991,10 +1075,6 @@ msgstr "Добре"
 #~ "irreversible"
 #~ msgstr "Сигурни ли сте, че искате да изтриете тези данни за идентификация?"
 
-#, fuzzy
-#~ msgid "Clear"
-#~ msgstr "Изчистване"
-
 #~ msgid "Cancel"
 #~ msgstr "Отказване"
 
@@ -1064,9 +1144,6 @@ msgstr "Добре"
 
 #~ msgid "Close"
 #~ msgstr "Затваряне"
-
-#~ msgid "No file selected"
-#~ msgstr "Няма избран файл"
 
 #, fuzzy
 #~ msgid "No Arguments"
@@ -1439,14 +1516,6 @@ msgstr "Добре"
 #, fuzzy
 #~ msgid "Cookies from File"
 #~ msgstr "Файл с бисквити"
-
-#, fuzzy
-#~ msgid "Max Connections Per Server"
-#~ msgstr "Максимум връзки на сървър (-x)"
-
-#, fuzzy
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "Минималният размер на разделите (-k)"
 
 #, fuzzy
 #~ msgid "Enter args here"

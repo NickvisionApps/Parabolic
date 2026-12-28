@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -29,6 +29,11 @@ msgstr "Οποιαδήποτε"
 #, fuzzy
 msgid "Audio Description"
 msgstr "Εξαγωγή Περιγραφής σε Αρχείο"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "Κανένα"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -79,10 +84,6 @@ msgstr "Καλύτερη"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Χειρότερη"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "Κανένα"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -208,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "Εισάγετε την διεύθυνση url εδώ"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -246,189 +247,310 @@ msgstr "Προσθήκη"
 msgid "Add Download"
 msgstr "Προσθήκη Λήψης"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+msgid "Clear"
+msgstr "Εκκαθάριση"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "Ανακαλύψτε"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "Λήψεις"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "Ιστορικό"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Γίνεται Επεξεργασία"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "Γλώσσα Μετάφρασης"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 #, fuzzy
 msgid "Updates"
 msgstr "Ενημέρωση"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "Χρήση aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "Μέγιστος Αριθμός Συνδέσεων Ανά Διακομιστή"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "Ελάχιστο Μέγεθος Διαμέρισης (MiB)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "Συμπερίληψη Αυτόματα-Δημιουργημένων Υποτίτλων"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Να συμπεριληφθεί ο Κωδικός Αναγνώρισης Μέσου στον Τίτλο"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "Περιορισμός Χαρακτήρων στο Όνομα Αρχείου"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Προτιμώμενος Κωδικοποιητής Βίντεο"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Προτιμώμενος Κωδικοποιητής Ήχου"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Προτιμώμενος Ρυθμός Καρέ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Προτιμώμενη Μορφή Υποτίτλων"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr ""
 "Προσθήκη του κωδικού αναγνώρισης του μέσου στον προεπιλεγμένο τίτλο του"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Παράμετροι Λήψης yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 "Πρόσθετες παράμετροι που θα μεταβιβαστούν στο yt-dlp κατά την αναζήτηση "
 "πολυμέσων"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "Αντικατάσταση Υπαρχόντων Αρχείων"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+msgid "Prevent Suspend"
+msgstr "Πρόληψη Αναστολής"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "Μέγιστος Αριθμός Ενεργών Λήψεων"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr ""
+"Αποτροπή της μετάβασης του υπολογιστή σε κατάσταση αναστολής λειτουργίας ενώ "
+"εκτελούνται λήψεις"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr ""
+"Πρόσθετες παράμετροι που θα μεταβιβαστούν στο yt-dlp κατά την λήψη πολυμέσων"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "Δεν έχει επιλεγεί αρχείο"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "Περιορισμός Ταχύτητας Λήψης"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr "Μετάφραση Μεταδεδομένων και Κεφαλαίων"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "Χρήση Αρχείων Part"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "Χρήση του SponsorBlock for YouTube"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "Cookie από Πρόγραμμα Περιήγησης"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Αρχείο Cookie"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "Διεύθυνση URL διακομιστή μεσολάβησης"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "Σύστημα"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 msgid "Language:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 msgid "Restart the app to use the new language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 #, fuzzy
 msgid "Automatically Check for Updates"
 msgstr "Έλεγχος για Ενημερώσεις"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Λήψη Ενημερώσεων Προεπισκόπησης"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 #, fuzzy
 msgid "Light"
 msgstr "Φωτεινό"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 #, fuzzy
 msgid "Dark"
 msgstr "Σκοτεινό"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "Θέμα"
@@ -477,6 +599,10 @@ msgstr "Ρυθμίσεις"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "ΟΚ"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "Όριο Ταχύτητας (KiB/s)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -794,14 +920,6 @@ msgstr "ΟΚ"
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Ενημέρωση εξαρτήσεων, όπως το yt-dlp, σε εκδόσεις beta"
 
-#~ msgid "Prevent Suspend"
-#~ msgstr "Πρόληψη Αναστολής"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr ""
-#~ "Αποτροπή της μετάβασης του υπολογιστή σε κατάσταση αναστολής λειτουργίας "
-#~ "ενώ εκτελούνται λήψεις"
-
 #~ msgid "Download History Length"
 #~ msgstr "Μήκος Ιστορικού Λήψεων"
 
@@ -810,17 +928,8 @@ msgstr "ΟΚ"
 #~ "Το χρονικό διάστημα για το οποίο διατηρούνται οι προηγούμενες λήψεις στο "
 #~ "ιστορικό της εφαρμογής"
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "Μέγιστος Αριθμός Ενεργών Λήψεων"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "Αντικατάσταση Υπαρχόντων Αρχείων"
-
 #~ msgid "Downloader"
 #~ msgstr "Πρόγραμμα Λήψης"
-
-#~ msgid "Use Part Files"
-#~ msgstr "Χρήση Αρχείων Part"
 
 #~ msgid ""
 #~ "Download media in separate .part files instead of directly into the "
@@ -828,32 +937,14 @@ msgstr "ΟΚ"
 #~ msgstr ""
 #~ "Λήψη πολυμέσων σε ξεχωριστά αρχεία .part αντί απευθείας στο αρχείο εξόδου"
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "Χρήση του SponsorBlock for YouTube"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "Προσπαθεί να αφαιρέσει τα διαφημιστικά τμήματα από τα βίντεο"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "Περιορισμός Ταχύτητας Λήψης"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "Όριο Ταχύτητας (KiB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "Διεύθυνση URL διακομιστή μεσολάβησης"
-
-#~ msgid "Cookies File"
-#~ msgstr "Αρχείο Cookie"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "Επιλογή Αρχείου Cookie"
 
 #~ msgid "Clear Cookies File"
 #~ msgstr "Εκκαθάριση Αρχείου Cookie"
-
-#~ msgid "Cookies from Browser"
-#~ msgstr "Cookie από Πρόγραμμα Περιήγησης"
 
 #~ msgid ""
 #~ "An alternative downloader that may be faster in some regions compared to "
@@ -862,9 +953,6 @@ msgstr "ΟΚ"
 #~ "Ένα εναλλακτικό πρόγραμμα λήψης που ενδέχεται να είναι ταχύτερο σε "
 #~ "ορισμένες περιοχές σε σύγκριση με το ενσωματωμένο πρόγραμμα λήψης του yt-"
 #~ "dlp"
-
-#~ msgid "Use aria2c"
-#~ msgstr "Χρήση aria2c"
 
 #~ msgid "Max Connections Per Server (-x)"
 #~ msgstr "Μέγιστος Αριθμός Συνδέσεων Ανά Διακομιστή (-x)"
@@ -880,9 +968,6 @@ msgstr "ΟΚ"
 
 #~ msgid "Converter"
 #~ msgstr "Πρόγραμμα Μετατροπής"
-
-#~ msgid "Translate Metadata and Chapters"
-#~ msgstr "Μετάφραση Μεταδεδομένων και Κεφαλαίων"
 
 #~ msgid ""
 #~ "Automatically translate embedded metadata and chapters to the app's "
@@ -1024,9 +1109,6 @@ msgstr "ΟΚ"
 #~ "Είστε σίγουροι ότι θέλετε να διαγράψετε όλο το ιστορικό λήψεων; Αυτή η "
 #~ "ενέργεια είναι μη αναστρέψιμη"
 
-#~ msgid "Clear"
-#~ msgstr "Εκκαθάριση"
-
 #~ msgid "Cancel"
 #~ msgstr "Ακύρωση"
 
@@ -1105,9 +1187,6 @@ msgstr "ΟΚ"
 
 #~ msgid "Close"
 #~ msgstr "Κλείσιμο"
-
-#~ msgid "No file selected"
-#~ msgstr "Δεν έχει επιλεγεί αρχείο"
 
 #~ msgid "No Arguments"
 #~ msgstr "Δεν Υπάρχουν Παράμετροι"
@@ -1533,25 +1612,14 @@ msgstr "ΟΚ"
 #~ "Ανεβάστε ένα αρχείο cookie σε μορφή txt από προγράμματα περιήγησης που "
 #~ "δεν περιλαμβάνονται στη λίστα"
 
-#~ msgid "Max Connections Per Server"
-#~ msgstr "Μέγιστος Αριθμός Συνδέσεων Ανά Διακομιστή"
-
 #~ msgid "Corresponds to -x option"
 #~ msgstr "Αντιστοιχεί στην επιλογή -x"
-
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "Ελάχιστο Μέγεθος Διαμέρισης (MiB)"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "Αντιστοιχεί στην επιλογή -k"
 
 #~ msgid "Enter args here"
 #~ msgstr "Εισάγετε τις παρ/τρους εδώ"
-
-#~ msgid "Extra arguments to pass to yt-dlp when downloading media"
-#~ msgstr ""
-#~ "Πρόσθετες παράμετροι που θα μεταβιβαστούν στο yt-dlp κατά την λήψη "
-#~ "πολυμέσων"
 
 #~ msgid "Post-Processor Arguments"
 #~ msgstr "Παράμετροι Μεταεπεξεργαστή"

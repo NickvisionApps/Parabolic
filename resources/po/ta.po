@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -28,6 +28,11 @@ msgstr "ஏதேனும்"
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "ஆடியோ விளக்கம்"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "எதுவுமில்லை"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -78,10 +83,6 @@ msgstr "சிறந்த"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "மோசமான"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "எதுவுமில்லை"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -208,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "இங்கே முகவரி ஐ உள்ளிடவும்"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -246,183 +247,302 @@ msgstr "சேர்"
 msgid "Add Download"
 msgstr "பதிவிறக்கத்தைச் சேர்க்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+#, fuzzy
+msgid "Clear"
+msgstr "தெளிவாக்கு"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "ARIA2C"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "மறுப்பு"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "பதிவிறக்கங்கள்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "வரலாறு"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 msgid "Postprocessing"
 msgstr "போச்ட்ரோசெசிங்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "ஒலி மொழி"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 #, fuzzy
 msgid "Updates"
 msgstr "புதுப்பிப்பு"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "ARIA2C ஐப் பயன்படுத்தவும்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "ஒரு சேவையகத்திற்கு அதிகபட்ச இணைப்புகள் (-x)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "குறைந்தபட்ச பிளவு அளவு (-k)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "தானாக உருவாக்கிய வசன வரிகள் சேர்க்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "தலைப்பில் மீடியா ஐடியைச் சேர்க்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "கோப்பு பெயர் எழுத்துக்களைக் கட்டுப்படுத்துங்கள்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "விருப்பமான வீடியோ கோடெக்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "விருப்பமான ஆடியோ கோடெக்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "விருப்பமான வசன வடிவமைப்பு"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "விருப்பமான வசன வடிவமைப்பு"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "பரபோலிக் அதன் இயல்புநிலை தலைப்பில் ஊடகத்தின் ஐடியை உள்ளடக்கும்."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "மீண்டும் பதிவிறக்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "ஏற்கனவே உள்ள கோப்புகளை மேலெழுதவும்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+#, fuzzy
+msgid "Prevent Suspend"
+msgstr "இடைநீக்கத்தைத் தடுக்கவும்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "இயங்கும் பதிவிறக்கங்களின் அதிகபட்ச எண்ணிக்கை"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "பதிவிறக்கங்கள் இயங்கும் போது கணினி தூங்குவதைத் தடுக்கும்."
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "எந்த கோப்பும் தேர்ந்தெடுக்கப்படவில்லை"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "பதிவிறக்க வேகத்தை கட்டுப்படுத்துங்கள்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "பகுதி கோப்புகளைப் பயன்படுத்தவும்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "YouTubeக்கு SponsorBlock ஐப் பயன்படுத்தவும்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "உலாவியில் இருந்து குக்கீகள்"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "குக்கீகள் கோப்பு"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "ப்ராக்ஸி URL"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "மண்டலம்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "மொழி"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "சாவி வலயத்தை திறக்க, பயன்பாட்டை மறுதொடக்கம் செய்யவும்."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 msgid "Automatically Check for Updates"
 msgstr "புதுப்பிப்புகளை தானாக சரிபார்க்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 msgid "Light"
 msgstr "ஒளி"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 msgid "Dark"
 msgstr "இருண்ட"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "கருப்பொருள்"
@@ -471,6 +591,10 @@ msgstr "அமைப்புகள்"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "வேக வரம்பு (KIB/s)"
 
 #, fuzzy
 #~ msgid ""
@@ -737,14 +861,6 @@ msgstr ""
 #~ msgid "User Interface"
 #~ msgstr "பயனர் இடைமுகம்"
 
-#, fuzzy
-#~ msgid "Prevent Suspend"
-#~ msgstr "இடைநீக்கத்தைத் தடுக்கவும்"
-
-#, fuzzy
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr "பதிவிறக்கங்கள் இயங்கும் போது கணினி தூங்குவதைத் தடுக்கும்."
-
 #~ msgid "Download History Length"
 #~ msgstr "வரலாற்று நீளத்தைப் பதிவிறக்கவும்"
 
@@ -752,17 +868,8 @@ msgstr ""
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "பயன்பாட்டின் வரலாற்றில் கடந்த பதிவிறக்கங்களை வைத்திருக்க வேண்டிய நேரம்."
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "இயங்கும் பதிவிறக்கங்களின் அதிகபட்ச எண்ணிக்கை"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "ஏற்கனவே உள்ள கோப்புகளை மேலெழுதவும்"
-
 #~ msgid "Downloader"
 #~ msgstr "பதிவிறக்குபவர்"
-
-#~ msgid "Use Part Files"
-#~ msgstr "பகுதி கோப்புகளைப் பயன்படுத்தவும்"
 
 #, fuzzy
 #~ msgid ""
@@ -771,39 +878,17 @@ msgstr ""
 #~ msgstr ""
 #~ "பரபோலிக் வெளியீட்டு கோப்பில் நேரடியாக பதிலாக ஊடகங்களை தனித்தனியாக பதிவிறக்கும்."
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "YouTubeக்கு SponsorBlock ஐப் பயன்படுத்தவும்"
-
 #, fuzzy
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr ""
 #~ "யூடியூப் வீடியோக்களிலிருந்து ஒப்புரவாளர் செய்யப்பட்ட பிரிவுகளை அகற்ற பரபோலிக் "
 #~ "முயற்சிக்கும்."
 
-#~ msgid "Limit Download Speed"
-#~ msgstr "பதிவிறக்க வேகத்தை கட்டுப்படுத்துங்கள்"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "வேக வரம்பு (KIB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "ப்ராக்ஸி URL"
-
-#, fuzzy
-#~ msgid "Cookies File"
-#~ msgstr "குக்கீகள் கோப்பு"
-
 #~ msgid "Select Cookies File"
 #~ msgstr "குக்கீகள் கோப்பைத் தேர்ந்தெடுக்கவும்"
 
 #~ msgid "Clear Cookies File"
 #~ msgstr "குக்கீகள் கோப்பை அழிக்கவும்"
-
-#~ msgid "Cookies from Browser"
-#~ msgstr "உலாவியில் இருந்து குக்கீகள்"
-
-#~ msgid "Use aria2c"
-#~ msgstr "ARIA2C ஐப் பயன்படுத்தவும்"
 
 #, fuzzy
 #~ msgid "Max Connections Per Server (-x)"
@@ -961,10 +1046,6 @@ msgstr ""
 #~ "irreversible"
 #~ msgstr "இந்த நற்சான்றிதழை நீக்க விரும்புகிறீர்களா?"
 
-#, fuzzy
-#~ msgid "Clear"
-#~ msgstr "தெளிவாக்கு"
-
 #~ msgid "Download Again"
 #~ msgstr "மீண்டும் பதிவிறக்கவும்"
 
@@ -1024,9 +1105,6 @@ msgstr ""
 
 #~ msgid "Close"
 #~ msgstr "மூடு"
-
-#~ msgid "No file selected"
-#~ msgstr "எந்த கோப்பும் தேர்ந்தெடுக்கப்படவில்லை"
 
 #~ msgid "No Arguments"
 #~ msgstr "வாதங்கள் இல்லை"
@@ -1396,14 +1474,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Cookies from File"
 #~ msgstr "குக்கீகள் கோப்பு"
-
-#, fuzzy
-#~ msgid "Max Connections Per Server"
-#~ msgstr "ஒரு சேவையகத்திற்கு அதிகபட்ச இணைப்புகள் (-x)"
-
-#, fuzzy
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "குறைந்தபட்ச பிளவு அளவு (-k)"
 
 #, fuzzy
 #~ msgid "Enter args here"

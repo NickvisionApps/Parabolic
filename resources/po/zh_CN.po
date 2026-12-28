@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -30,6 +30,11 @@ msgstr "全部"
 #, fuzzy
 msgid "Audio Description"
 msgstr "导出描述为文件"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "无"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -80,10 +85,6 @@ msgstr "最好"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "最差"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "无"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -211,9 +212,9 @@ msgid "Enter Full Screen"
 msgstr "在此处输入媒体URL"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -249,187 +250,306 @@ msgstr "添加"
 msgid "Add Download"
 msgstr "添加下载"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+msgid "Clear"
+msgstr "清除"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "发现"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "下载"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "历史"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 #, fuzzy
 msgid "Postprocessing"
 msgstr "处理中..."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "界面语言"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 #, fuzzy
 msgid "Updates"
 msgstr "更新"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "使用 aria2c"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "每台服务器的最大连接数 (-x)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "最小拆分大小 (-k)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "包括自动生成的字幕"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "标题中包含媒体文件ID"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr "包含超高分辨率格式"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "限制文件名字符"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "首选视频编解码器"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "首选音频编解码器"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "首选帧率"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "首选字幕格式"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "将媒体 ID 添加到其默认标题中"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp 下载参数"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "发现媒体时向 yt-dlp 传递的额外参数"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "覆盖现有文件"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+msgid "Prevent Suspend"
+msgstr "防止挂起"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "最大同时下载量"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "防止计算机在下载中进入睡眠状态"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "下载媒体文件时向 yt-dlp 传递的额外参数"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+#, fuzzy
+msgid "No file selected"
+msgstr "未选择任何文件"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "限制下载速度"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr "翻译元数据和章节信息"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "使用 .part 文件"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "为 YouTube 使用 SponsorBlock"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "使用浏览器的Cookies"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Cookies 文件"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "代理 URL"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "系统"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "音频语言"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "重新启动应用程序以解锁密钥环."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 msgid "Automatically Check for Updates"
 msgstr "自动检查更新"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "接收预览版更新通知"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 #, fuzzy
 msgid "Light"
 msgstr "亮色"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 #, fuzzy
 msgid "Dark"
 msgstr "暗色"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "主题"
@@ -478,6 +598,10 @@ msgstr "设置"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "OK"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "速度限制 (KiB/s)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -771,12 +895,6 @@ msgstr "OK"
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "将 yt-dlp 等依赖项更新到 beta 版本"
 
-#~ msgid "Prevent Suspend"
-#~ msgstr "防止挂起"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr "防止计算机在下载中进入睡眠状态"
-
 #, fuzzy
 #~ msgid "Download History Length"
 #~ msgstr "下载历史长度"
@@ -784,40 +902,16 @@ msgstr "OK"
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "保留历史记录的时长"
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "最大同时下载量"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "覆盖现有文件"
-
 #~ msgid "Downloader"
 #~ msgstr "下载器"
-
-#~ msgid "Use Part Files"
-#~ msgstr "使用 .part 文件"
 
 #~ msgid ""
 #~ "Download media in separate .part files instead of directly into the "
 #~ "output file"
 #~ msgstr "将媒体文件下载到单独的 .part 文件中，而不是直接下载到输出文件中"
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "为 YouTube 使用 SponsorBlock"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "尝试从视频中移除赞助内容"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "限制下载速度"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "速度限制 (KiB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "代理 URL"
-
-#~ msgid "Cookies File"
-#~ msgstr "Cookies 文件"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "选择 Cookies 文件"
@@ -825,16 +919,10 @@ msgstr "OK"
 #~ msgid "Clear Cookies File"
 #~ msgstr "清除 Cookie 文件"
 
-#~ msgid "Cookies from Browser"
-#~ msgstr "使用浏览器的Cookies"
-
 #~ msgid ""
 #~ "An alternative downloader that may be faster in some regions compared to "
 #~ "yt-dlp's native downloader"
 #~ msgstr "在某些地区，其他下载器的速度可能比 yt-dlp 的原生下载器更快"
-
-#~ msgid "Use aria2c"
-#~ msgstr "使用 aria2c"
 
 #, fuzzy
 #~ msgid "Max Connections Per Server (-x)"
@@ -853,9 +941,6 @@ msgstr "OK"
 
 #~ msgid "Converter"
 #~ msgstr "转换器"
-
-#~ msgid "Translate Metadata and Chapters"
-#~ msgstr "翻译元数据和章节信息"
 
 #~ msgid ""
 #~ "Automatically translate embedded metadata and chapters to the app's "
@@ -1002,9 +1087,6 @@ msgstr "OK"
 #~ "irreversible"
 #~ msgstr "确认清除所有下载历史记录？此操作不可逆"
 
-#~ msgid "Clear"
-#~ msgstr "清除"
-
 #~ msgid "Cancel"
 #~ msgstr "取消"
 
@@ -1079,10 +1161,6 @@ msgstr "OK"
 
 #~ msgid "Close"
 #~ msgstr "关闭"
-
-#, fuzzy
-#~ msgid "No file selected"
-#~ msgstr "未选择任何文件"
 
 #, fuzzy
 #~ msgid "No Arguments"
@@ -1523,19 +1601,8 @@ msgstr "OK"
 #~ msgid "Upload a txt cookies file from unlisted browsers"
 #~ msgstr "从未列举出的浏览器中上传包含 Cookies 的 TXT 文件"
 
-#, fuzzy
-#~ msgid "Max Connections Per Server"
-#~ msgstr "每台服务器的最大连接数 (-x)"
-
-#, fuzzy
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "最小拆分大小 (-k)"
-
 #~ msgid "Enter args here"
 #~ msgstr "在此处输入参数"
-
-#~ msgid "Extra arguments to pass to yt-dlp when downloading media"
-#~ msgstr "下载媒体文件时向 yt-dlp 传递的额外参数"
 
 #~ msgid "Post-Processor Arguments"
 #~ msgstr "后处理配置"

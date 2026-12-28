@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-12-10 12:52+0000\n"
 "Last-Translator: Rownok Shahariar "
 "<rownokshahriar@users.noreply.hosted.weblate.org>\n"
@@ -29,6 +29,11 @@ msgstr "যেকোনো"
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "অডিও বিবরণ"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "কোনোটিই নয়"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -79,10 +84,6 @@ msgstr "সর্বোচ্চ"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "সর্বনিম্ন"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "কোনোটিই নয়"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -209,9 +210,9 @@ msgid "Enter Full Screen"
 msgstr "এখানে url লিখুন"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -247,188 +248,306 @@ msgstr "যোগ করুন"
 msgid "Add Download"
 msgstr "ডাউনলোড করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+msgid "Clear"
+msgstr "মুছুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "খুঁজুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "ডাউনলোডসমূহ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "হিস্ট্রি"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 #, fuzzy
 msgid "Postprocessing"
 msgstr "ক্রিয়ান্বয়ন..।"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "অনুবাদের ভাষা"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 #, fuzzy
 msgid "Updates"
 msgstr "আপডেট করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "aria2c ব্যবহার করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "প্রতি সার্ভারে সর্বোচ্চ কানেকশন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "ফাইল ভাগের সর্বনিম্ন আকার (MiB)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "স্বয়ংক্রিয়ভাবে তৈরি সাবটাইটেল যুক্ত করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "শিরোনামে মিডিয়া আইডি যুক্ত করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr "সুপার রেজোলিউশন ফরম্যাট যুক্ত করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "ফাইলের নামের অক্ষর সীমিত করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "পছন্দের ভিডিও কোডেক"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "পছন্দের অডিও কোডেক"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "পছন্দের ফ্রেম রেট"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "পছন্দের সাবটাইটেল ফরম্যাট"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "মিডিয়ার ডিফল্ট শিরোনামে এর আইডি যোগ করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp ডাউনলোড আর্গুমেন্ট"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "মিডিয়া খোঁজার সময় yt-dlp-এ পাঠানোর অতিরিক্ত আর্গুমেন্ট"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "আগের ফাইল ওভাররাইট করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+msgid "Prevent Suspend"
+msgstr "সাসপেন্ড হওয়া থেকে বিরত রাখুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "একসাথে সর্বোচ্চ চলমান ডাউনলোড সংখ্যা"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "ডাউনলোড চলাকালীন কম্পিউটারকে স্লিপ মোডে যাওয়া থেকে বিরত রাখুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "মিডিয়া ডাউনলোডের সময় yt-dlp-এ পাঠানোর অতিরিক্ত আর্গুমেন্ট"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "কোনো ফাইল নির্বাচন করা হয়নি"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "ডাউনলোড স্পিড সীমিত করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr "মেটাডেটা ও চ্যাপ্টার অনুবাদ করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "পার্ট ফাইল ব্যবহার করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "ইউটিউবের জন্য SponsorBlock ব্যবহার করুন"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "ব্রাউজার থেকে কুকিজ"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "কুকিজ ফাইল"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "প্রক্সি URL"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "সিস্টেম"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "শব্দের ভাষা"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "কিরিং মুক্ত করতে অ্যাপটি পুনরায় চালু করুন।"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 #, fuzzy
 msgid "Automatically Check for Updates"
 msgstr "আপডেট খুঁজুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "প্রিভিউ আপডেট গ্রহণ করুন"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 #, fuzzy
 msgid "Light"
 msgstr "শুভ্র"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 #, fuzzy
 msgid "Dark"
 msgstr "গাঢ়"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "থিম"
@@ -477,6 +596,10 @@ msgstr "সেটিংস"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "ঠিক আছে"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "স্পিড লিমিট (KiB/s)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -777,52 +900,22 @@ msgstr "ঠিক আছে"
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "yt-dlp-এর মতো ডিপেন্ডেন্সিগুলো বেটা সংস্করণে আপডেট করুন"
 
-#~ msgid "Prevent Suspend"
-#~ msgstr "সাসপেন্ড হওয়া থেকে বিরত রাখুন"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr "ডাউনলোড চলাকালীন কম্পিউটারকে স্লিপ মোডে যাওয়া থেকে বিরত রাখুন"
-
 #~ msgid "Download History Length"
 #~ msgstr "ডাউনলোড হিস্ট্রির মেয়াদ"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "অ্যাপের হিস্ট্রিতে পূর্বের ডাউনলোডগুলো যত সময় ধরে সংরক্ষিত থাকবে"
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "একসাথে সর্বোচ্চ চলমান ডাউনলোড সংখ্যা"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "আগের ফাইল ওভাররাইট করুন"
-
 #~ msgid "Downloader"
 #~ msgstr "ডাউনলোডার"
-
-#~ msgid "Use Part Files"
-#~ msgstr "পার্ট ফাইল ব্যবহার করুন"
 
 #~ msgid ""
 #~ "Download media in separate .part files instead of directly into the "
 #~ "output file"
 #~ msgstr "সরাসরি আউটপুট ফাইলের পরিবর্তে আলাদা .part ফাইলে মিডিয়া ডাউনলোড করুন"
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "ইউটিউবের জন্য SponsorBlock ব্যবহার করুন"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "ভিডিও থেকে স্পন্সর অংশ সরানোর চেষ্টা করুন"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "ডাউনলোড স্পিড সীমিত করুন"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "স্পিড লিমিট (KiB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "প্রক্সি URL"
-
-#~ msgid "Cookies File"
-#~ msgstr "কুকিজ ফাইল"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "কুকিজ ফাইল নির্বাচন করুন"
@@ -830,18 +923,12 @@ msgstr "ঠিক আছে"
 #~ msgid "Clear Cookies File"
 #~ msgstr "কুকিজ ফাইল সরান"
 
-#~ msgid "Cookies from Browser"
-#~ msgstr "ব্রাউজার থেকে কুকিজ"
-
 #~ msgid ""
 #~ "An alternative downloader that may be faster in some regions compared to "
 #~ "yt-dlp's native downloader"
 #~ msgstr ""
 #~ "একটি বিকল্প ডাউনলোডার, যা কিছু অঞ্চলে yt-dlp-এর নিজস্ব ডাউনলোডারের চেয়ে দ্রুততর "
 #~ "হতে পারে"
-
-#~ msgid "Use aria2c"
-#~ msgstr "aria2c ব্যবহার করুন"
 
 #~ msgid "Max Connections Per Server (-x)"
 #~ msgstr "প্রতি সার্ভারে সর্বোচ্চ সংযোগ (-x)"
@@ -857,9 +944,6 @@ msgstr "ঠিক আছে"
 
 #~ msgid "Converter"
 #~ msgstr "কনভার্টার"
-
-#~ msgid "Translate Metadata and Chapters"
-#~ msgstr "মেটাডেটা ও চ্যাপ্টার অনুবাদ করুন"
 
 #~ msgid ""
 #~ "Automatically translate embedded metadata and chapters to the app's "
@@ -1003,9 +1087,6 @@ msgstr "ঠিক আছে"
 #~ "আপনি কি নিশ্চিত যে সব ডাউনলোড হিস্ট্রি মুছে ফেলতে চান? এই পরিবর্তন আর ফিরিয়ে "
 #~ "আনা যাবে না"
 
-#~ msgid "Clear"
-#~ msgstr "মুছুন"
-
 #~ msgid "Cancel"
 #~ msgstr "বাতিল"
 
@@ -1080,9 +1161,6 @@ msgstr "ঠিক আছে"
 
 #~ msgid "Close"
 #~ msgstr "বন্ধ করুন"
-
-#~ msgid "No file selected"
-#~ msgstr "কোনো ফাইল নির্বাচন করা হয়নি"
 
 #~ msgid "No Arguments"
 #~ msgstr "কোনো আর্গুমেন্ট নেই"
@@ -1517,23 +1595,14 @@ msgstr "ঠিক আছে"
 #~ msgid "Upload a txt cookies file from unlisted browsers"
 #~ msgstr "তালিকায় না থাকা ব্রাউজারগুলোর জন্য একটি txt কুকিজ ফাইল আপলোড করুন"
 
-#~ msgid "Max Connections Per Server"
-#~ msgstr "প্রতি সার্ভারে সর্বোচ্চ কানেকশন"
-
 #~ msgid "Corresponds to -x option"
 #~ msgstr "এটি -x অপশনের অনুরূপ"
-
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "ফাইল ভাগের সর্বনিম্ন আকার (MiB)"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "এটি -k অপশনের অনুরূপ"
 
 #~ msgid "Enter args here"
 #~ msgstr "এখানে আর্গুমেন্ট লিখুন"
-
-#~ msgid "Extra arguments to pass to yt-dlp when downloading media"
-#~ msgstr "মিডিয়া ডাউনলোডের সময় yt-dlp-এ পাঠানোর অতিরিক্ত আর্গুমেন্ট"
 
 #~ msgid "Post-Processor Arguments"
 #~ msgstr "পোস্ট-প্রসেসর আর্গুমেন্ট"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-29 22:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -28,6 +28,11 @@ msgstr "Ükspuha missugune"
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "Heliriba kirjeldus"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "Määratlemata"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -78,10 +83,6 @@ msgstr "Parim"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "Kõige kehvem"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "Määratlemata"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -208,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "Sisesta võrguaadress siia"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -246,183 +247,302 @@ msgstr "Lisa"
 msgid "Add Download"
 msgstr "Lisa allalaadimine"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+msgid "Clear"
+msgstr "Tühjenda"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "Otsi ja avasta"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "Allalaadimised"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "Ajalugu"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 msgid "Postprocessing"
 msgstr "Järeltöötlemisel"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "Tõlke keel"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 msgid "Updates"
 msgstr "Uuendused"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "Kasuta aria2c teenust"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "Serverikohaste ühenduste ülempiir"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "Mahu alampiir failide jagamisel (MiB)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "Kaasa automaatselt loodud subtiitrid"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Lisa meedia tunnus pealkirja"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr "Kaasa superresolutsiooniga vormingud"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "Piira failinimedes kasutatavaid tähemärke"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Eelistatud videokoodek"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Eelistatud helikoodek"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Eelistatud kaadrisageus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Eelistatud subtiitrivorming"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Lisa vaikimisi pealkirja meediumi tunnus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp allalaadimise argumendid"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 "Täiendavad argumendid, mis antakse meediumi tuvastamisel yt-dlp jaoks kaasa"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "Kirjuta olemasolevad failid üle"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+msgid "Prevent Suspend"
+msgstr "Keela arvuti uinumine"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "Töösolevate allalaadimisete lubatud suurim arv"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "Väldi arvuti uinumist allalaadimiste ajal"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr ""
+"Täiendavad argumendid, mis antakse meediumi allalaadimisel yt-dlp jaoks kaasa"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "Sa pole ühtegi faili valinud"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "Piira allalaadimise kiirust"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr "Tõlgi metateave ja peatükid"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "Kasuta osalisi faile"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "Kasuta YouTube'i jaoks SponsorBlockki"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "Brauseri küpsised"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Küpsiste fail"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "Proksiserveri aadress"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "Süsteemi kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "Keel"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 msgid "Restart the app to use the new language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 msgid "Automatically Check for Updates"
 msgstr "Kontrolli uuendusi automaatselt"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Uuenda beetaversioone"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 msgid "Light"
 msgstr "Hele kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 msgid "Dark"
 msgstr "Tume kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "Kujundus"
@@ -471,6 +591,10 @@ msgstr "Seadistused"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "Sobib"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "Kiiruspiirang allalaadimisel (KiB/s)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -782,52 +906,22 @@ msgstr "Sobib"
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Uuenda sõltuvused, nt yt-dlp, beetaversioonideks"
 
-#~ msgid "Prevent Suspend"
-#~ msgstr "Keela arvuti uinumine"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr "Väldi arvuti uinumist allalaadimiste ajal"
-
 #~ msgid "Download History Length"
 #~ msgstr "Kirjete vanus allalaadimisete ajaloos"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "Vanade allalaadimise hoidmise aeg rakenduse ajaloos"
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "Töösolevate allalaadimisete lubatud suurim arv"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "Kirjuta olemasolevad failid üle"
-
 #~ msgid "Downloader"
 #~ msgstr "Allalaadija"
-
-#~ msgid "Use Part Files"
-#~ msgstr "Kasuta osalisi faile"
 
 #~ msgid ""
 #~ "Download media in separate .part files instead of directly into the "
 #~ "output file"
 #~ msgstr "Ühe väljundfaili asemel laadi sisu eraldi .part failidesse"
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "Kasuta YouTube'i jaoks SponsorBlockki"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "Ürita videotest eemaldada sponsoreeritud lõigud"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "Piira allalaadimise kiirust"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "Kiiruspiirang allalaadimisel (KiB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "Proksiserveri aadress"
-
-#~ msgid "Cookies File"
-#~ msgstr "Küpsiste fail"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "Vali küpsiste fail"
@@ -835,18 +929,12 @@ msgstr "Sobib"
 #~ msgid "Clear Cookies File"
 #~ msgstr "Tühjenda küpsiste fail"
 
-#~ msgid "Cookies from Browser"
-#~ msgstr "Brauseri küpsised"
-
 #~ msgid ""
 #~ "An alternative downloader that may be faster in some regions compared to "
 #~ "yt-dlp's native downloader"
 #~ msgstr ""
 #~ "yt-dlp oma allalaadija asemel võib mõnedes piirkonnas alternatiivne "
 #~ "allalaadija toimida kiiremini"
-
-#~ msgid "Use aria2c"
-#~ msgstr "Kasuta aria2c teenust"
 
 #~ msgid "Max Connections Per Server (-x)"
 #~ msgstr "Serverikohaste ühenduste ülempiir (-x)"
@@ -862,9 +950,6 @@ msgstr "Sobib"
 
 #~ msgid "Converter"
 #~ msgstr "Meediakonverter"
-
-#~ msgid "Translate Metadata and Chapters"
-#~ msgstr "Tõlgi metateave ja peatükid"
 
 #~ msgid ""
 #~ "Automatically translate embedded metadata and chapters to the app's "
@@ -1011,9 +1096,6 @@ msgstr "Sobib"
 #~ "Kas oled kindel, et soovid allalaadimiste ajaloo kustutada? Seda tegevust "
 #~ "ei saa tagasi pöörata"
 
-#~ msgid "Clear"
-#~ msgstr "Tühjenda"
-
 #~ msgid "Cancel"
 #~ msgstr "Katkesta"
 
@@ -1091,9 +1173,6 @@ msgstr "Sobib"
 
 #~ msgid "Close"
 #~ msgstr "Sulge"
-
-#~ msgid "No file selected"
-#~ msgstr "Sa pole ühtegi faili valinud"
 
 #~ msgid "No Arguments"
 #~ msgstr "Argumente pole"
@@ -1544,25 +1623,14 @@ msgstr "Sobib"
 #~ "Laadi üles tekstifail küpsistega loendis mitteleiduvatest "
 #~ "veebibrauseritest"
 
-#~ msgid "Max Connections Per Server"
-#~ msgstr "Serverikohaste ühenduste ülempiir"
-
 #~ msgid "Corresponds to -x option"
 #~ msgstr "Vastab -x valikule"
-
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "Mahu alampiir failide jagamisel (MiB)"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "Vastab -k valikule"
 
 #~ msgid "Enter args here"
 #~ msgstr "Sisesta argumendid siia"
-
-#~ msgid "Extra arguments to pass to yt-dlp when downloading media"
-#~ msgstr ""
-#~ "Täiendavad argumendid, mis antakse meediumi allalaadimisel yt-dlp jaoks "
-#~ "kaasa"
 
 #~ msgid "Post-Processor Arguments"
 #~ msgstr "Järeltöötluse argumendid"

@@ -7,27 +7,33 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
-    NSBackingStoreType, NSButton, NSColor, NSControlStateValueOff, NSControlStateValueOn,
-    NSControlTextEditingDelegate, NSFont, NSGridCell, NSGridCellPlacement, NSGridRowAlignment,
-    NSGridView, NSImage, NSPopUpButton, NSTextField, NSTextFieldDelegate, NSToolbar,
-    NSToolbarDelegate, NSToolbarItem, NSView, NSViewController, NSWindow, NSWindowController,
+    NSBackingStoreType, NSButton, NSColor, NSControl, NSControlStateValueOff,
+    NSControlStateValueOn, NSControlTextEditingDelegate, NSFont, NSGridCell, NSGridCellPlacement,
+    NSGridRowAlignment, NSGridView, NSImage, NSMenu, NSMenuItem, NSPathControl,
+    NSPathControlDelegate, NSPathStyle, NSPopUpButton, NSStackView, NSStepper, NSTextField,
+    NSTextFieldDelegate, NSToolbar, NSToolbarDelegate, NSToolbarItem,
+    NSUserInterfaceItemIdentification, NSView, NSViewController, NSWindow, NSWindowController,
     NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
 };
 use objc2_foundation::{
-    NSArray, NSLocale, NSNotification, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString,
-    ns_string,
+    NSArray, NSEdgeInsets, NSLocale, NSNotification, NSObjectProtocol, NSPoint, NSRect, NSSize,
+    NSString, NSURL, ns_string,
 };
-use parabolic_core::{audio, config, subtitle, translation, video, window::Theme};
-use std::cell::OnceCell;
+use parabolic_core::{audio, config, cookies, subtitle, translation, video, window::Theme};
+use std::{cell::OnceCell, ops::RangeInclusive};
 
 #[derive(Debug, Default)]
 pub struct Ivars {
     aria2_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    cookies_path_control: OnceCell<Retained<NSPathControl>>,
     discovery_tab_view_controller: OnceCell<Retained<NSViewController>>,
     downloads_tab_view_controller: OnceCell<Retained<NSViewController>>,
     extractor_tab_view_controller: OnceCell<Retained<NSViewController>>,
     history_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    max_connections_view: OnceCell<Retained<NSStackView>>,
+    min_split_size_view: OnceCell<Retained<NSStackView>>,
     postprocessing_tab_view_controller: OnceCell<Retained<NSViewController>>,
+    speed_limit_view: OnceCell<Retained<NSStackView>>,
     translation_tab_view_controller: OnceCell<Retained<NSViewController>>,
     updates_tab_view_controller: OnceCell<Retained<NSViewController>>,
     window_tab_view_controller: OnceCell<Retained<NSViewController>>,
@@ -55,19 +61,90 @@ define_class!(
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Some(identifier) = field.identifier()
             {
-                match config::discovery_options() {
-                    Ok(mut options) => {
-                        options.set_ytdlp_arguments(field.stringValue().to_string());
-                        if let Err(error) = config::set_discovery_options(options) {
+                if *identifier == *ns_string!("discoveryArguments") {
+                    match config::discovery_options() {
+                        Ok(mut options) => {
+                            options.set_ytdlp_arguments(field.stringValue().to_string());
+                            if let Err(error) = config::set_discovery_options(options) {
+                                error::show_error_alert(error.to_string(), self.mtm());
+                            }
+                        }
+                        Err(error) => {
                             error::show_error_alert(error.to_string(), self.mtm());
                         }
+                    };
+                } else if *identifier == *ns_string!("downloadArguments") {
+                    match config::download_options() {
+                        Ok(mut options) => {
+                            options.set_ytdlp_arguments(field.stringValue().to_string());
+                            if let Err(error) = config::set_download_options(options) {
+                                error::show_error_alert(error.to_string(), self.mtm());
+                            }
+                        }
+                        Err(error) => {
+                            error::show_error_alert(error.to_string(), self.mtm());
+                        }
+                    };
+                } else if *identifier == *ns_string!("proxyUrl") {
+                    match config::extractor_options() {
+                        Ok(mut options) => {
+                            options.set_proxy_url(field.stringValue().to_string());
+                            if let Err(error) = config::set_extractor_options(options) {
+                                error::show_error_alert(error.to_string(), self.mtm());
+                            }
+                        }
+                        Err(error) => {
+                            error::show_error_alert(error.to_string(), self.mtm());
+                        }
+                    };
+                } else if let Ok(value) = field.stringValue().to_string().parse::<i32>()
+                    && let Some(number_view) = unsafe { field.superview() }
+                {
+                    for view in number_view.subviews() {
+                        if let Ok(stepper) = view.downcast::<NSStepper>()
+                            && (stepper.minValue()..=stepper.maxValue())
+                                .contains(&f64::from(value))
+                        {
+                            stepper.setIntValue(value);
+                            self.save_number(&identifier, value);
+                        }
                     }
-                    Err(error) => {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                };
+                }
             }
+        }
+
+        #[unsafe(method(controlTextDidEndEditing:))]
+        fn control_text_did_end_editing(&self, notification: &NSNotification) {
+            if let Some(field) = notification
+                .object()
+                .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Some(number_view) = unsafe { field.superview() }
+            {
+                for view in number_view.subviews() {
+                    if let Ok(stepper) = view.downcast::<NSStepper>() {
+                        field.setStringValue(&NSString::from_str(&stepper.intValue().to_string()));
+                    }
+                }
+            }
+        }
+    }
+
+    unsafe impl NSPathControlDelegate for SettingsDialogController {
+        #[unsafe(method(pathControl:willPopUpMenu:))]
+        fn path_control_will_pop_up_menu(&self, _path_control: &NSPathControl, menu: &NSMenu) {
+            let item = unsafe {
+                NSMenuItem::initWithTitle_action_keyEquivalent(
+                    NSMenuItem::alloc(self.mtm()),
+                    &NSString::from_str(&translation::_g("Clear")),
+                    Some(sel!(clearCookiesFile:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe { item.setTarget(Some(self)) };
+            menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            menu.addItem(&item);
         }
     }
 
@@ -263,6 +340,62 @@ define_class!(
             };
         }
 
+        #[unsafe(method(clearCookiesFile:))]
+        fn clear_cookies_file(&self, _sender: &NSMenuItem) {
+            if let Some(path_control) = self.ivars().cookies_path_control.get() {
+                path_control.setURL(None);
+                unsafe {
+                    path_control.sendAction_to(Some(sel!(cookiesFileChanged:)), Some(self))
+                };
+            }
+        }
+
+        #[unsafe(method(cookiesBrowserChanged:))]
+        fn cookies_browser_changed(&self, sender: &NSPopUpButton) {
+            match config::extractor_options() {
+                Ok(mut options) => {
+                    options.set_cookies_browser(match sender.indexOfSelectedItem() {
+                        1 => cookies::Browser::Brave,
+                        2 => cookies::Browser::Chrome,
+                        3 => cookies::Browser::Chromium,
+                        4 => cookies::Browser::Edge,
+                        5 => cookies::Browser::Firefox,
+                        6 => cookies::Browser::Opera,
+                        7 => cookies::Browser::Vivaldi,
+                        8 => cookies::Browser::Whale,
+                        _ => cookies::Browser::None,
+                    });
+                    if let Err(error) = config::set_extractor_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(cookiesFileChanged:))]
+        fn cookies_file_changed(&self, sender: &NSPathControl) {
+            match config::extractor_options() {
+                Ok(mut options) => {
+                    options.set_cookies_path(
+                        sender
+                            .URL()
+                            .and_then(|url| url.path())
+                            .map(|path| path.to_string())
+                            .unwrap_or_default(),
+                    );
+                    if let Err(error) = config::set_extractor_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
         #[unsafe(method(flattenPlaylistsChanged:))]
         fn flatten_playlists_changed(&self, sender: &NSButton) {
             match config::discovery_options() {
@@ -363,6 +496,63 @@ define_class!(
             };
         }
 
+        #[unsafe(method(limitDownloadSpeedChanged:))]
+        fn limit_download_speed_changed(&self, sender: &NSButton) {
+            if let Some(number_view) = self.ivars().speed_limit_view.get() {
+                let mut value = None;
+                for view in number_view.subviews() {
+                    if let Ok(control) = view.downcast::<NSControl>() {
+                        control.setEnabled(sender.state() == NSControlStateValueOn);
+                        value = Some(control.intValue());
+                    }
+                }
+                match config::extractor_options() {
+                    Ok(mut options) => {
+                        options.set_speed_limit(
+                            value.filter(|_| sender.state() == NSControlStateValueOn),
+                        );
+                        if let Err(error) = config::set_extractor_options(options) {
+                            error::show_error_alert(error.to_string(), self.mtm());
+                        }
+                    }
+                    Err(error) => {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                };
+            }
+        }
+
+        #[unsafe(method(numberStepperChanged:))]
+        fn number_stepper_changed(&self, sender: &NSStepper) {
+            if let Some(identifier) = sender.identifier()
+                && let Some(number_view) = unsafe { sender.superview() }
+            {
+                for view in number_view.subviews() {
+                    if let Ok(field) = view.downcast::<NSTextField>() {
+                        field.setStringValue(&NSString::from_str(&sender.intValue().to_string()));
+                    }
+                }
+                self.save_number(&identifier, sender.intValue());
+            }
+        }
+
+        #[unsafe(method(overwriteExistingFilesChanged:))]
+        fn overwrite_existing_files_changed(&self, sender: &NSButton) {
+            match config::download_options() {
+                Ok(mut options) => {
+                    options.set_overwrite_existing_files(
+                        sender.state() == NSControlStateValueOn,
+                    );
+                    if let Err(error) = config::set_download_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
         #[unsafe(method(preferredAudioCodecChanged:))]
         fn preferred_audio_codec_changed(&self, sender: &NSPopUpButton) {
             match config::discovery_options() {
@@ -438,6 +628,23 @@ define_class!(
                         _ => video::Codec::Any,
                     });
                     if let Err(error) = config::set_discovery_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(preventSuspendChanged:))]
+        fn prevent_suspend_changed(&self, sender: &NSButton) {
+            match config::download_options() {
+                Ok(mut options) => {
+                    options.set_prevent_suspend(
+                        sender.state() == NSControlStateValueOn,
+                    );
+                    if let Err(error) = config::set_download_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
                 }
@@ -547,12 +754,91 @@ define_class!(
             };
         }
 
+        #[unsafe(method(translateMetadataChanged:))]
+        fn translate_metadata_changed(&self, sender: &NSButton) {
+            match config::extractor_options() {
+                Ok(mut options) => {
+                    options.set_translate_metadata_and_chapters(
+                        sender.state() == NSControlStateValueOn,
+                    );
+                    if let Err(error) = config::set_extractor_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(useAriaChanged:))]
+        fn use_aria_changed(&self, sender: &NSButton) {
+            match config::aria2_options() {
+                Ok(mut options) => {
+                    options.set_use_aria(sender.state() == NSControlStateValueOn);
+                    for number_view in [
+                        self.ivars().max_connections_view.get(),
+                        self.ivars().min_split_size_view.get(),
+                    ]
+                    .into_iter()
+                    .flatten()
+                    {
+                        for view in number_view.subviews() {
+                            if let Ok(control) = view.downcast::<NSControl>() {
+                                control.setEnabled(options.use_aria());
+                            }
+                        }
+                    }
+                    if let Err(error) = config::set_aria2_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
         #[unsafe(method(useDearrowChanged:))]
         fn use_dearrow_changed(&self, sender: &NSButton) {
             match config::discovery_options() {
                 Ok(mut options) => {
                     options.set_use_dearrow(sender.state() == NSControlStateValueOn);
                     if let Err(error) = config::set_discovery_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(usePartFilesChanged:))]
+        fn use_part_files_changed(&self, sender: &NSButton) {
+            match config::extractor_options() {
+                Ok(mut options) => {
+                    options.set_use_part_files(
+                        sender.state() == NSControlStateValueOn,
+                    );
+                    if let Err(error) = config::set_extractor_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(useSponsorblockChanged:))]
+        fn use_sponsorblock_changed(&self, sender: &NSButton) {
+            match config::extractor_options() {
+                Ok(mut options) => {
+                    options.set_use_sponsorblock(
+                        sender.state() == NSControlStateValueOn,
+                    );
+                    if let Err(error) = config::set_extractor_options(options) {
                         error::show_error_alert(error.to_string(), self.mtm());
                     }
                 }
@@ -623,7 +909,102 @@ impl SettingsDialogController {
     fn aria2_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         match config::aria2_options() {
-            Ok(options) => self.wrap_view(&[]),
+            Ok(options) => {
+                let use_aria_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Use aria2c")),
+                        Some(target),
+                        Some(sel!(useAriaChanged:)),
+                        self.mtm(),
+                    )
+                };
+                use_aria_checkbox.setState(if options.use_aria() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let max_connections_view = self.ivars().max_connections_view.get_or_init(|| {
+                    self.number_view(
+                        ns_string!("maxConnections"),
+                        options.max_connections_per_server(),
+                        1..=16,
+                        1,
+                        90.0,
+                    )
+                });
+                let min_split_size_view = self.ivars().min_split_size_view.get_or_init(|| {
+                    self.number_view(
+                        ns_string!("minSplitSize"),
+                        options.min_split_size(),
+                        1..=1024,
+                        1,
+                        90.0,
+                    )
+                });
+                for number_view in [max_connections_view, min_split_size_view] {
+                    for view in number_view.subviews() {
+                        if let Ok(control) = view.downcast::<NSControl>() {
+                            control.setEnabled(options.use_aria());
+                        }
+                    }
+                }
+                let max_connections_label = NSTextField::labelWithString(
+                    &NSString::from_str(&translation::_g("Max Connections per Server:")),
+                    self.mtm(),
+                );
+                let min_split_size_label = NSTextField::labelWithString(
+                    &NSString::from_str(&translation::_g("Minimum Split Size (MiB):")),
+                    self.mtm(),
+                );
+                let label_width = max_connections_label
+                    .intrinsicContentSize()
+                    .width
+                    .max(min_split_size_label.intrinsicContentSize().width);
+                let [max_connections_row, min_split_size_row] = [
+                    (&max_connections_label, max_connections_view),
+                    (&min_split_size_label, min_split_size_view),
+                ]
+                .map(|(label, number_view)| {
+                    label
+                        .widthAnchor()
+                        .constraintEqualToConstant(label_width)
+                        .setActive(true);
+                    let row = NSStackView::stackViewWithViews(
+                        &NSArray::from_slice(&[label as &NSView, number_view]),
+                        self.mtm(),
+                    );
+                    row.setEdgeInsets(NSEdgeInsets {
+                        bottom: 0.0,
+                        left: 22.0,
+                        right: 0.0,
+                        top: 0.0,
+                    });
+                    row
+                });
+                self.wrap_view(&[
+                    SettingsDialogControllerRow::new(
+                        &use_aria_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Download with aria2c, which can be faster in some regions.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &max_connections_row,
+                        None,
+                        Some(translation::_g(
+                            "The most connections opened to one server at once.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &min_split_size_row,
+                        None,
+                        Some(translation::_g(
+                            "Files smaller than twice this size are not split.",
+                        )),
+                    ),
+                ])
+            }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 self.wrap_view(&[])
@@ -853,6 +1234,7 @@ impl SettingsDialogController {
                     self.mtm(),
                 );
                 unsafe { ytdlp_arguments_field.setDelegate(Some(ProtocolObject::from_ref(self))) };
+                ytdlp_arguments_field.setIdentifier(Some(ns_string!("discoveryArguments")));
                 ytdlp_arguments_field
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
@@ -962,7 +1344,85 @@ impl SettingsDialogController {
     fn downloads_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         match config::download_options() {
-            Ok(options) => self.wrap_view(&[]),
+            Ok(options) => {
+                let max_downloads_view = self.number_view(
+                    ns_string!("maxDownloads"),
+                    options.max_number_of_active_downloads(),
+                    1..=10,
+                    1,
+                    250.0,
+                );
+                let overwrite_existing_files_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Overwrite Existing Files")),
+                        Some(target),
+                        Some(sel!(overwriteExistingFilesChanged:)),
+                        self.mtm(),
+                    )
+                };
+                overwrite_existing_files_checkbox.setState(if options.overwrite_existing_files() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let prevent_suspend_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Prevent Suspend")),
+                        Some(target),
+                        Some(sel!(preventSuspendChanged:)),
+                        self.mtm(),
+                    )
+                };
+                prevent_suspend_checkbox.setState(if options.prevent_suspend() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let ytdlp_arguments_field = NSTextField::textFieldWithString(
+                    &NSString::from_str(options.ytdlp_arguments()),
+                    self.mtm(),
+                );
+                unsafe { ytdlp_arguments_field.setDelegate(Some(ProtocolObject::from_ref(self))) };
+                ytdlp_arguments_field.setIdentifier(Some(ns_string!("downloadArguments")));
+                ytdlp_arguments_field
+                    .widthAnchor()
+                    .constraintEqualToConstant(250.0)
+                    .setActive(true);
+                self.wrap_view(&[
+                    SettingsDialogControllerRow::new(
+                        &max_downloads_view,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g(
+                                "Max Number of Running Downloads:",
+                            )),
+                            self.mtm(),
+                        )),
+                        None,
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &overwrite_existing_files_checkbox,
+                        None,
+                        None,
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &prevent_suspend_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Keep your computer awake while downloads are running.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &ytdlp_arguments_field,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("yt-dlp Arguments:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Extra arguments to pass to yt-dlp while downloading.",
+                        )),
+                    ),
+                ])
+            }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 self.wrap_view(&[])
@@ -973,7 +1433,210 @@ impl SettingsDialogController {
     fn extractor_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         match config::extractor_options() {
-            Ok(options) => self.wrap_view(&[]),
+            Ok(options) => {
+                let cookies_browser_popup = NSPopUpButton::initWithFrame_pullsDown(
+                    NSPopUpButton::alloc(self.mtm()),
+                    NSRect::default(),
+                    false,
+                );
+                for browser in [
+                    cookies::Browser::None,
+                    cookies::Browser::Brave,
+                    cookies::Browser::Chrome,
+                    cookies::Browser::Chromium,
+                    cookies::Browser::Edge,
+                    cookies::Browser::Firefox,
+                    cookies::Browser::Opera,
+                    cookies::Browser::Vivaldi,
+                    cookies::Browser::Whale,
+                ] {
+                    cookies_browser_popup
+                        .addItemWithTitle(&NSString::from_str(&browser.to_string()));
+                }
+                cookies_browser_popup.selectItemAtIndex(match options.cookies_browser() {
+                    cookies::Browser::None => 0,
+                    cookies::Browser::Brave => 1,
+                    cookies::Browser::Chrome => 2,
+                    cookies::Browser::Chromium => 3,
+                    cookies::Browser::Edge => 4,
+                    cookies::Browser::Firefox => 5,
+                    cookies::Browser::Opera => 6,
+                    cookies::Browser::Vivaldi => 7,
+                    cookies::Browser::Whale => 8,
+                });
+                unsafe { cookies_browser_popup.setTarget(Some(target)) };
+                unsafe { cookies_browser_popup.setAction(Some(sel!(cookiesBrowserChanged:))) };
+                cookies_browser_popup
+                    .widthAnchor()
+                    .constraintEqualToConstant(250.0)
+                    .setActive(true);
+                let cookies_path_control = self
+                    .ivars()
+                    .cookies_path_control
+                    .get_or_init(|| NSPathControl::new(self.mtm()));
+                cookies_path_control.setPathStyle(NSPathStyle::PopUp);
+                cookies_path_control.setEditable(true);
+                cookies_path_control
+                    .setAllowedTypes(Some(&NSArray::from_slice(&[ns_string!("txt")])));
+                cookies_path_control.setPlaceholderString(Some(&NSString::from_str(
+                    &translation::_g("No file selected"),
+                )));
+                if options.cookies_path().is_file() {
+                    cookies_path_control.setURL(Some(&NSURL::fileURLWithPath(
+                        &NSString::from_str(&options.cookies_path().to_string_lossy()),
+                    )));
+                }
+                cookies_path_control.setDelegate(Some(ProtocolObject::from_ref(self)));
+                unsafe { cookies_path_control.setTarget(Some(target)) };
+                unsafe { cookies_path_control.setAction(Some(sel!(cookiesFileChanged:))) };
+                cookies_path_control
+                    .widthAnchor()
+                    .constraintEqualToConstant(250.0)
+                    .setActive(true);
+                let proxy_url_field = NSTextField::textFieldWithString(
+                    &NSString::from_str(options.proxy_url()),
+                    self.mtm(),
+                );
+                unsafe { proxy_url_field.setDelegate(Some(ProtocolObject::from_ref(self))) };
+                proxy_url_field.setIdentifier(Some(ns_string!("proxyUrl")));
+                proxy_url_field
+                    .widthAnchor()
+                    .constraintEqualToConstant(250.0)
+                    .setActive(true);
+                let limit_download_speed_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Limit Download Speed")),
+                        Some(target),
+                        Some(sel!(limitDownloadSpeedChanged:)),
+                        self.mtm(),
+                    )
+                };
+                limit_download_speed_checkbox.setState(if options.speed_limit().is_some() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let speed_limit_view = self.ivars().speed_limit_view.get_or_init(|| {
+                    self.number_view(
+                        ns_string!("speedLimit"),
+                        options.speed_limit().unwrap_or(1024),
+                        512..=10240,
+                        512,
+                        90.0,
+                    )
+                });
+                let speed_limit_row = NSStackView::stackViewWithViews(
+                    &NSArray::from_slice(&[
+                        &limit_download_speed_checkbox as &NSView,
+                        speed_limit_view,
+                        &NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("KiB/s")),
+                            self.mtm(),
+                        ),
+                    ]),
+                    self.mtm(),
+                );
+                for view in speed_limit_view.subviews() {
+                    if let Ok(control) = view.downcast::<NSControl>() {
+                        control.setEnabled(options.speed_limit().is_some());
+                    }
+                }
+                let translate_metadata_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Translate Metadata and Chapters")),
+                        Some(target),
+                        Some(sel!(translateMetadataChanged:)),
+                        self.mtm(),
+                    )
+                };
+                translate_metadata_checkbox.setState(
+                    if options.translate_metadata_and_chapters() {
+                        NSControlStateValueOn
+                    } else {
+                        NSControlStateValueOff
+                    },
+                );
+                let use_part_files_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Use Part Files")),
+                        Some(target),
+                        Some(sel!(usePartFilesChanged:)),
+                        self.mtm(),
+                    )
+                };
+                use_part_files_checkbox.setState(if options.use_part_files() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let use_sponsorblock_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Use SponsorBlock for YouTube")),
+                        Some(target),
+                        Some(sel!(useSponsorblockChanged:)),
+                        self.mtm(),
+                    )
+                };
+                use_sponsorblock_checkbox.setState(if options.use_sponsorblock() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                self.wrap_view(&[
+                    SettingsDialogControllerRow::new(
+                        &cookies_browser_popup,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Cookies from Browser:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Use your sign-ins from this browser to reach private or age-restricted media.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        cookies_path_control,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Cookies File:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &proxy_url_field,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Proxy URL:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Connect to sites through this proxy server.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(&speed_limit_row, None, None),
+                    SettingsDialogControllerRow::new(
+                        &translate_metadata_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Request YouTube titles and chapters in the app's language.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &use_part_files_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Keep unfinished downloads in separate .part files.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &use_sponsorblock_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Cut sponsors, intros and other extras out of YouTube videos.",
+                        )),
+                    ),
+                ])
+            }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 self.wrap_view(&[])
@@ -992,6 +1655,37 @@ impl SettingsDialogController {
         }
     }
 
+    fn number_view(
+        &self,
+        identifier: &NSString,
+        value: i32,
+        range: RangeInclusive<i32>,
+        increment: i32,
+        width: f64,
+    ) -> Retained<NSStackView> {
+        let field =
+            NSTextField::textFieldWithString(&NSString::from_str(&value.to_string()), self.mtm());
+        unsafe { field.setDelegate(Some(ProtocolObject::from_ref(self))) };
+        field.setIdentifier(Some(identifier));
+        let stepper = NSStepper::new(self.mtm());
+        stepper.setMinValue(f64::from(*range.start()));
+        stepper.setMaxValue(f64::from(*range.end()));
+        stepper.setIncrement(f64::from(increment));
+        stepper.setValueWraps(false);
+        stepper.setIntValue(value);
+        stepper.setIdentifier(Some(identifier));
+        unsafe { stepper.setTarget(Some(self)) };
+        unsafe { stepper.setAction(Some(sel!(numberStepperChanged:))) };
+        let view = NSStackView::stackViewWithViews(
+            &NSArray::from_slice(&[&field as &NSView, &stepper as &NSView]),
+            self.mtm(),
+        );
+        view.widthAnchor()
+            .constraintEqualToConstant(width)
+            .setActive(true);
+        view
+    }
+
     fn postprocessing_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         match config::postprocessing_options() {
@@ -1000,6 +1694,33 @@ impl SettingsDialogController {
                 error::show_error_alert(error.to_string(), self.mtm());
                 self.wrap_view(&[])
             }
+        }
+    }
+
+    fn save_number(&self, identifier: &NSString, value: i32) {
+        let result = if identifier == ns_string!("maxConnections") {
+            config::aria2_options().and_then(|mut options| {
+                options.set_max_connections_per_server(value);
+                config::set_aria2_options(options)
+            })
+        } else if identifier == ns_string!("maxDownloads") {
+            config::download_options().and_then(|mut options| {
+                options.set_max_number_of_active_downloads(value);
+                config::set_download_options(options)
+            })
+        } else if identifier == ns_string!("minSplitSize") {
+            config::aria2_options().and_then(|mut options| {
+                options.set_min_split_size(value);
+                config::set_aria2_options(options)
+            })
+        } else {
+            config::extractor_options().and_then(|mut options| {
+                options.set_speed_limit(Some(value));
+                config::set_extractor_options(options)
+            })
+        };
+        if let Err(error) = result {
+            error::show_error_alert(error.to_string(), self.mtm());
         }
     }
 

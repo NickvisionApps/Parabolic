@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:15-0500\n"
+"POT-Creation-Date: 2026-12-28 12:40-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -28,6 +28,11 @@ msgstr "Herhangi"
 #: crates/parabolic-core/src/audio.rs:61
 msgid "Audio Description"
 msgstr "Ses Açıklaması"
+
+#: crates/parabolic-core/src/cookies.rs:188
+#: crates/parabolic-core/src/file.rs:361
+msgid "None"
+msgstr "Hiçbiri"
 
 #: crates/parabolic-core/src/download.rs:584
 #, fuzzy, c++-format
@@ -78,10 +83,6 @@ msgstr "En İyi"
 #: crates/parabolic-core/src/video.rs:122
 msgid "Worst"
 msgstr "En Kötü"
-
-#: crates/parabolic-core/src/file.rs:361
-msgid "None"
-msgstr "Hiçbiri"
 
 #: crates/parabolic-core/src/subtitle.rs:67
 #, fuzzy
@@ -208,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "URLʼyi buraya girin"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:197
-#: crates/parabolic-macos/src/views/settings_dialog.rs:201
-#: crates/parabolic-macos/src/views/settings_dialog.rs:603
+#: crates/parabolic-macos/src/views/settings_dialog.rs:274
+#: crates/parabolic-macos/src/views/settings_dialog.rs:278
+#: crates/parabolic-macos/src/views/settings_dialog.rs:889
 msgid "Window"
 msgstr ""
 
@@ -246,183 +247,302 @@ msgstr "Ekle"
 msgid "Add Download"
 msgstr "İndirme Ekle"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:117
-#: crates/parabolic-macos/src/views/settings_dialog.rs:121
+#: crates/parabolic-macos/src/views/settings_dialog.rs:140
+msgid "Clear"
+msgstr "Temizle"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:194
+#: crates/parabolic-macos/src/views/settings_dialog.rs:198
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:127
-#: crates/parabolic-macos/src/views/settings_dialog.rs:131
+#: crates/parabolic-macos/src/views/settings_dialog.rs:204
+#: crates/parabolic-macos/src/views/settings_dialog.rs:208
 #, fuzzy
 msgid "Discovery"
 msgstr "Keşfet"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:137
-#: crates/parabolic-macos/src/views/settings_dialog.rs:141
+#: crates/parabolic-macos/src/views/settings_dialog.rs:214
+#: crates/parabolic-macos/src/views/settings_dialog.rs:218
 msgid "Downloads"
 msgstr "İndirilenler"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:147
-#: crates/parabolic-macos/src/views/settings_dialog.rs:151
+#: crates/parabolic-macos/src/views/settings_dialog.rs:224
+#: crates/parabolic-macos/src/views/settings_dialog.rs:228
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:157
-#: crates/parabolic-macos/src/views/settings_dialog.rs:161
+#: crates/parabolic-macos/src/views/settings_dialog.rs:234
+#: crates/parabolic-macos/src/views/settings_dialog.rs:238
 msgid "History"
 msgstr "Geçmiş"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:167
-#: crates/parabolic-macos/src/views/settings_dialog.rs:171
+#: crates/parabolic-macos/src/views/settings_dialog.rs:244
+#: crates/parabolic-macos/src/views/settings_dialog.rs:248
 msgid "Postprocessing"
 msgstr "Son işlem"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:177
-#: crates/parabolic-macos/src/views/settings_dialog.rs:181
+#: crates/parabolic-macos/src/views/settings_dialog.rs:254
+#: crates/parabolic-macos/src/views/settings_dialog.rs:258
 #, fuzzy
 msgid "Translation"
 msgstr "Çeviri Dili"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:191
+#: crates/parabolic-macos/src/views/settings_dialog.rs:264
+#: crates/parabolic-macos/src/views/settings_dialog.rs:268
 msgid "Updates"
 msgstr "Güncellemeler"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+msgid "Use aria2c"
+msgstr "aria2c kullan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#, fuzzy
+msgid "Max Connections per Server:"
+msgstr "Sunucu Başına En Çok Bağlantı"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#, fuzzy
+msgid "Minimum Split Size (MiB):"
+msgstr "En Düşük Bölme Boyutu (MiB)"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+#, fuzzy
+msgid "The most connections opened to one server at once."
+msgstr "Her indirme için bir sunucuya azami bağlantı sayısı."
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:782
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
 msgid "Include Auto-Generated Subtitles"
 msgstr "Kendiliğinden Oluşturulan Alt Yazıları Dahil Et"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:797
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Ortam Kimliğini Başlığına Ekle"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:812
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
 msgid "Include Super Resolution Formats"
 msgstr "Süper Çözünürlük Formatlarını Ekle"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
 msgid "Limit Filename Characters"
 msgstr "Dosya Adı Karakterlerini Sınırla"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:840
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Yeğlenen Kod Çözücü"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Yeğlenen Ses Kodu Çözücü"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Tercih Edilen Kare Hızı"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Yeğlenen Alt Yazı Biçimi"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Ortamın kimliğini öntanımlı başlığına ekle"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:946
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Tekrar İndir"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "yt-dlp'ye verilecek ek argümanları belirtin"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+msgid "Overwrite Existing Files"
+msgstr "Varolan Dosyaların Üzerine Yaz"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+msgid "Prevent Suspend"
+msgstr "Askıya Almayı Önle"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#, fuzzy
+msgid "Max Number of Running Downloads:"
+msgstr "Çalışan İndirme Sayısı Sınırı"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "İndirme sürerken bilgisayarın uyku kipine geçmesini önle"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "yt-dlp'ye verilecek ek argümanları belirtin"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+msgid "No file selected"
+msgstr "Dosya seçilmedi"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+msgid "Limit Download Speed"
+msgstr "İndirme Hızını Sınırla"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+msgid "Translate Metadata and Chapters"
+msgstr "Metadata ve Bölümleri çevir"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+msgid "Use Part Files"
+msgstr "Parça Dosyalarını Kullan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+msgid "Use SponsorBlock for YouTube"
+msgstr "YouTube için SponsorBlock kullan"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "Tarayıcıdan Çerezler"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Çerez Dosyası"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "Proxy URLʼsi"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
 msgid "System"
 msgstr "Sistem"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
 #, fuzzy
 msgid "Language:"
 msgstr "Dil"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "Anahtarlığı sıfırlamak için uygulamayı yeniden başlatın."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
 msgid "Automatically Check for Updates"
 msgstr "Güncellemeleri Kendiliğinden Denetle"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Ön İzleme Güncellemelerini Al"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
 msgid "Light"
 msgstr "Açık"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
 msgid "Dark"
 msgstr "Koyu"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
 #, fuzzy
 msgid "Theme:"
 msgstr "Tema"
@@ -471,6 +591,10 @@ msgstr "Ayarlar"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "Tamam"
+
+#, fuzzy
+#~ msgid "Speed Limit (KiB/s):"
+#~ msgstr "Hız Sınırı (KiB/s)"
 
 #~ msgid ""
 #~ "Prefer this codec when parsing video formats to show available to download"
@@ -779,29 +903,14 @@ msgstr "Tamam"
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "yt-dlp gibi bağımlılıkları beta sürümlerine güncelle"
 
-#~ msgid "Prevent Suspend"
-#~ msgstr "Askıya Almayı Önle"
-
-#~ msgid "Prevent the computer from sleeping while downloads are running"
-#~ msgstr "İndirme sürerken bilgisayarın uyku kipine geçmesini önle"
-
 #~ msgid "Download History Length"
 #~ msgstr "İndirme Geçmişi Uzunluğu"
 
 #~ msgid "The amount of time to keep past downloads in the app's history"
 #~ msgstr "Uygulama geçmişinde geçmiş indirmelerin saklama süresi"
 
-#~ msgid "Max Number of Running Downloads"
-#~ msgstr "Çalışan İndirme Sayısı Sınırı"
-
-#~ msgid "Overwrite Existing Files"
-#~ msgstr "Varolan Dosyaların Üzerine Yaz"
-
 #~ msgid "Downloader"
 #~ msgstr "İndirici"
-
-#~ msgid "Use Part Files"
-#~ msgstr "Parça Dosyalarını Kullan"
 
 #~ msgid ""
 #~ "Download media in separate .part files instead of directly into the "
@@ -810,23 +919,8 @@ msgstr "Tamam"
 #~ "Ortam dosyalarını doğrudan çıktı dosyasına değil, ayrı .part dosyalarına "
 #~ "indir"
 
-#~ msgid "Use SponsorBlock for YouTube"
-#~ msgstr "YouTube için SponsorBlock kullan"
-
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "Videolardan sponsorlu bölümleri kaldırmaya çalış"
-
-#~ msgid "Limit Download Speed"
-#~ msgstr "İndirme Hızını Sınırla"
-
-#~ msgid "Speed Limit (KiB/s)"
-#~ msgstr "Hız Sınırı (KiB/s)"
-
-#~ msgid "Proxy URL"
-#~ msgstr "Proxy URLʼsi"
-
-#~ msgid "Cookies File"
-#~ msgstr "Çerez Dosyası"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "Çerez Dosyasını Seç"
@@ -834,18 +928,12 @@ msgstr "Tamam"
 #~ msgid "Clear Cookies File"
 #~ msgstr "Çerez Dosyasını Temizle"
 
-#~ msgid "Cookies from Browser"
-#~ msgstr "Tarayıcıdan Çerezler"
-
 #~ msgid ""
 #~ "An alternative downloader that may be faster in some regions compared to "
 #~ "yt-dlp's native downloader"
 #~ msgstr ""
 #~ "Bazı bölgelerde yt-dlpʼnin yerel indiricisine göre daha hızlı olabilen "
 #~ "alternatif indirici"
-
-#~ msgid "Use aria2c"
-#~ msgstr "aria2c kullan"
 
 #~ msgid "Max Connections Per Server (-x)"
 #~ msgstr "Sunucu Başına En Çok Bağlantı (-x)"
@@ -862,9 +950,6 @@ msgstr "Tamam"
 
 #~ msgid "Converter"
 #~ msgstr "Dönüştürücü"
-
-#~ msgid "Translate Metadata and Chapters"
-#~ msgstr "Metadata ve Bölümleri çevir"
 
 #~ msgid "Embed Metadata"
 #~ msgstr "Üst Verileri Göm"
@@ -1002,9 +1087,6 @@ msgstr "Tamam"
 #~ "Tüm indirme geçmişini temizlemek istediğinizden emin misiniz? Bu işlem "
 #~ "geri alınamaz"
 
-#~ msgid "Clear"
-#~ msgstr "Temizle"
-
 #~ msgid "Cancel"
 #~ msgstr "İptal"
 
@@ -1082,9 +1164,6 @@ msgstr "Tamam"
 
 #~ msgid "Close"
 #~ msgstr "Kapat"
-
-#~ msgid "No file selected"
-#~ msgstr "Dosya seçilmedi"
 
 #~ msgid "No Arguments"
 #~ msgstr "Argüman Yok"
@@ -1524,14 +1603,8 @@ msgstr "Tamam"
 #~ msgid "Cookies from File"
 #~ msgstr "Dosyadan Çerezler"
 
-#~ msgid "Max Connections Per Server"
-#~ msgstr "Sunucu Başına En Çok Bağlantı"
-
 #~ msgid "Corresponds to -x option"
 #~ msgstr "-x seçeneğine karşılık gelir"
-
-#~ msgid "Minimum Split Size (MiB)"
-#~ msgstr "En Düşük Bölme Boyutu (MiB)"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "-k seçeneğine karşılık gelir"
@@ -2558,9 +2631,6 @@ msgstr "Tamam"
 #, fuzzy
 #~ msgid "Link pasted from clipboard."
 #~ msgstr "Panodan Yapıştır"
-
-#~ msgid "The maximum number of connections to one server for each download."
-#~ msgstr "Her indirme için bir sunucuya azami bağlantı sayısı."
 
 #~ msgid "If checked, media metadata will be included in the downloaded file."
 #~ msgstr "İşaretlenirse, ortam üst verileri indirilen dosyaya dahil eder."
