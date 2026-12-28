@@ -8,10 +8,11 @@ use std::{
     path::{Path, PathBuf},
     slice,
     sync::atomic::{self, AtomicU32},
-    thread,
     time::Duration,
 };
 use url::Url;
+
+pub type ProgressCallback = Box<dyn Fn(usize, usize) + Send + Sync>;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -27,8 +28,6 @@ pub enum Error {
     NoUrls,
     #[error(transparent)]
     Process(#[from] process::Error),
-    #[error("a discovery thread panicked")]
-    ThreadPanic,
 }
 
 #[derive(Debug)]
@@ -519,39 +518,25 @@ pub fn discover_file(
     path: &Path,
     credential: Option<&keyring::Credential>,
     cancellation_token: &process::CancellationToken,
+    progress: &ProgressCallback,
 ) -> std::result::Result<Result, Error> {
     let mut error = Error::NoUrls;
-    let mut discoveries = Vec::new();
-    for batch in batch::read_file(path).chunks(5) {
-        discoveries.extend(thread::scope(
-            |scope| -> std::result::Result<Vec<_>, Error> {
-                batch
-                    .iter()
-                    .map(|item| {
-                        scope.spawn(move || {
-                            discover(
-                                item.url(),
-                                item.suggested_save_folder(),
-                                item.suggested_filename(),
-                                credential,
-                                cancellation_token,
-                            )
-                        })
-                    })
-                    .collect::<Vec<_>>()
-                    .into_iter()
-                    .map(|thread| thread.join().map_err(|_| Error::ThreadPanic))
-                    .collect()
-            },
-        )?);
-    }
     let mut results = Vec::new();
-    for discovery in discoveries {
-        match discovery {
+    let items = batch::read_file(path);
+    for (index, item) in items.iter().enumerate() {
+        match discover(
+            item.url(),
+            item.suggested_save_folder(),
+            item.suggested_filename(),
+            credential,
+            cancellation_token,
+        ) {
             Ok(result) => results.push(result),
             Err(Error::Config(error)) => return Err(Error::Config(error)),
+            Err(Error::Process(process::Error::Cancelled)) => break,
             Err(e) => error = e,
         }
+        progress(index + 1, items.len());
     }
     if cancellation_token.is_cancelled() {
         return Err(process::Error::Cancelled.into());
@@ -637,36 +622,19 @@ fn discover(
         .as_array()
         .filter(|entries| !entries.is_empty())
     {
-        let tab_urls = entries
+        let mut results = Vec::new();
+        for tab_url in entries
             .iter()
             .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
             .filter_map(|entry| entry["url"].as_str())
-            .collect::<Vec<_>>();
-        let mut results = Vec::new();
-        for tab_batch in tab_urls.chunks(5) {
-            results.extend(
-                thread::scope(|scope| -> std::result::Result<Vec<_>, Error> {
-                    tab_batch
-                        .iter()
-                        .map(|tab_url| {
-                            scope.spawn(move || {
-                                discover(
-                                    tab_url,
-                                    suggested_save_folder,
-                                    suggested_filename,
-                                    credential,
-                                    cancellation_token,
-                                )
-                            })
-                        })
-                        .collect::<Vec<_>>()
-                        .into_iter()
-                        .map(|thread| thread.join().map_err(|_| Error::ThreadPanic))
-                        .collect()
-                })?
-                .into_iter()
-                .collect::<std::result::Result<Vec<_>, _>>()?,
-            );
+        {
+            results.push(discover(
+                tab_url,
+                suggested_save_folder,
+                suggested_filename,
+                credential,
+                cancellation_token,
+            )?);
         }
         if !results.is_empty()
             && let Some(title) = json["title"].as_str()

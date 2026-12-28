@@ -159,7 +159,7 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 
 pub fn download_update(
     update: &update::Info,
-    progress: impl Fn(u64, u64),
+    progress: &update::ProgressCallback,
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
     let temporary = update::download_update(update, &directory, progress)?;

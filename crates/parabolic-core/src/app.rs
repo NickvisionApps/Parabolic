@@ -104,7 +104,7 @@ pub fn debugging_information() -> String {
 
 pub fn download_update(
     update: &update::Info,
-    progress: impl Fn(u64, u64),
+    progress: &update::ProgressCallback,
 ) -> Result<PathBuf, Error> {
     let directory = dirs::cache_dir()
         .ok_or(Error::CacheDirectory)?

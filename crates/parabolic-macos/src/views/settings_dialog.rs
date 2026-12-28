@@ -44,30 +44,30 @@ define_class!(
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
             NSArray::from_slice(&[
-                ns_string!("aria2"),
+                ns_string!("window"),
+                ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("downloads"),
                 ns_string!("extractor"),
-                ns_string!("history"),
+                ns_string!("aria2"),
                 ns_string!("postprocessing"),
-                ns_string!("translation"),
-                ns_string!("updates"),
-                ns_string!("window")
+                ns_string!("history"),
+                ns_string!("updates")
             ])
         }
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
         fn default_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
             NSArray::from_slice(&[
-                ns_string!("aria2"),
+                ns_string!("window"),
+                ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("downloads"),
                 ns_string!("extractor"),
-                ns_string!("history"),
+                ns_string!("aria2"),
                 ns_string!("postprocessing"),
-                ns_string!("translation"),
-                ns_string!("updates"),
-                ns_string!("window")
+                ns_string!("history"),
+                ns_string!("updates")
             ])
         }
 
@@ -182,15 +182,15 @@ define_class!(
         #[unsafe(method_id(toolbarSelectableItemIdentifiers:))]
         fn selectable_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
             NSArray::from_slice(&[
-                ns_string!("aria2"),
+                ns_string!("window"),
+                ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("downloads"),
                 ns_string!("extractor"),
-                ns_string!("history"),
+                ns_string!("aria2"),
                 ns_string!("postprocessing"),
-                ns_string!("translation"),
-                ns_string!("updates"),
-                ns_string!("window")
+                ns_string!("history"),
+                ns_string!("updates")
             ])
         }
     }

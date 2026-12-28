@@ -118,7 +118,6 @@ Shared by the front ends:
 - Wrap other modules' and crates' errors with `#[error(transparent)]` and `#[from]`, for example `Database(#[from] database::Error)`.
 - Error messages are lowercase with no trailing punctuation (`"the credential could not be found"`).
 - Write `Result<T, io::Error>`, not `io::Result<T>`.
-- Avoid single-use `type` aliases, except where inlining the type trips clippy's `type_complexity`.
 - Front ends convert errors to text only to show them to the user.
 
 ### Type annotations

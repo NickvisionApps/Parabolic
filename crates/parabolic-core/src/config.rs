@@ -16,34 +16,31 @@ pub enum Error {
 }
 
 pub fn aria2_options() -> Result<aria2::Options, Error> {
-    get("aria2_options", aria2::Options::default)
+    get("aria2_options")
 }
 
 pub fn discovery_options() -> Result<discovery::Options, Error> {
-    get("discovery_options", discovery::Options::default)
+    get("discovery_options")
 }
 
 pub fn download_options() -> Result<download::Options, Error> {
-    get("download_options", download::Options::default)
+    get("download_options")
 }
 
 pub fn extractor_options() -> Result<extractor::Options, Error> {
-    get("extractor_options", extractor::Options::default)
+    get("extractor_options")
 }
 
 pub fn history_options() -> Result<history::Options, Error> {
-    get("history_options", history::Options::default)
+    get("history_options")
 }
 
 pub fn postprocessing_options() -> Result<postprocessing::Options, Error> {
-    get("postprocessing_options", postprocessing::Options::default)
+    get("postprocessing_options")
 }
 
 pub fn previous_download_options() -> Result<download::PreviousDownloadOptions, Error> {
-    get(
-        "previous_download_options",
-        download::PreviousDownloadOptions::default,
-    )
+    get("previous_download_options")
 }
 
 pub fn set_aria2_options(value: aria2::Options) -> Result<(), Error> {
@@ -90,18 +87,18 @@ pub fn set_window_options(value: window::Options) -> Result<(), Error> {
 }
 
 pub fn translation_options() -> Result<translation::Options, Error> {
-    get("translation_options", translation::Options::default)
+    get("translation_options")
 }
 
 pub fn update_options() -> Result<update::Options, Error> {
-    get("update_options", update::Options::default)
+    get("update_options")
 }
 
 pub fn window_options() -> Result<window::Options, Error> {
-    get("window_options", window::Options::default)
+    get("window_options")
 }
 
-fn get<T: DeserializeOwned>(key: &str, default: impl FnOnce() -> T) -> Result<T, Error> {
+fn get<T: Default + DeserializeOwned>(key: &str) -> Result<T, Error> {
     let connection = database::connect()?;
     match connection
         .query_row(
@@ -112,7 +109,7 @@ fn get<T: DeserializeOwned>(key: &str, default: impl FnOnce() -> T) -> Result<T,
         .optional()?
     {
         Some(value) => Ok(serde_json::from_value(value)?),
-        None => Ok(default()),
+        None => Ok(T::default()),
     }
 }
 

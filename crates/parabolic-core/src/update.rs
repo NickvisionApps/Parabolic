@@ -13,6 +13,8 @@ use tempfile::NamedTempFile;
 
 const USER_AGENT: &str = "NickvisionParabolic-Updater";
 
+pub type ProgressCallback = Box<dyn Fn(u64, u64) + Send + Sync>;
+
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error("the cache directory could not be determined")]
@@ -231,7 +233,7 @@ pub fn check_for_updates(
 pub fn download_update(
     update: &Info,
     directory: &Path,
-    progress: impl Fn(u64, u64),
+    progress: &ProgressCallback,
 ) -> Result<NamedTempFile, Error> {
     fs::create_dir_all(directory)?;
     let mut temporary = NamedTempFile::new_in(directory)?;
