@@ -55,6 +55,7 @@ pub struct Options {
     preferred_frame_rate: video::FrameRate,
     preferred_subtitle_format: subtitle::Type,
     preferred_video_codec: video::Codec,
+    use_dearrow: bool,
     ytdlp_arguments: String,
 }
 
@@ -367,6 +368,14 @@ impl Options {
         self.preferred_video_codec = value;
     }
 
+    pub fn use_dearrow(&self) -> bool {
+        self.use_dearrow
+    }
+
+    pub fn set_use_dearrow(&mut self, value: bool) {
+        self.use_dearrow = value;
+    }
+
     pub fn ytdlp_arguments(&self) -> &str {
         &self.ytdlp_arguments
     }
@@ -387,6 +396,7 @@ impl Default for Options {
             preferred_frame_rate: video::FrameRate::Any,
             preferred_subtitle_format: subtitle::Type::Any,
             preferred_video_codec: video::Codec::Any,
+            use_dearrow: false,
             ytdlp_arguments: String::new(),
         }
     }
@@ -585,6 +595,10 @@ fn discover(
     ];
     if discovery_options.limit_characters {
         additional.push("--windows-filenames".into());
+    }
+    if discovery_options.use_dearrow {
+        additional.push("--use-postprocessor".into());
+        additional.push("DeArrow:when=pre_process".into());
     }
     if !extractor_options.proxy_url().is_empty() {
         additional.push("--proxy".into());

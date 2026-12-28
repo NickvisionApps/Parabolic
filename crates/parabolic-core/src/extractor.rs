@@ -11,7 +11,7 @@ pub struct Options {
     speed_limit: Option<i32>,
     translate_metadata_and_chapters: bool,
     use_part_files: bool,
-    youtube_sponsor_block: bool,
+    use_sponsorblock: bool,
 }
 
 impl Options {
@@ -63,12 +63,12 @@ impl Options {
         self.use_part_files = value;
     }
 
-    pub fn youtube_sponsor_block(&self) -> bool {
-        self.youtube_sponsor_block
+    pub fn use_sponsorblock(&self) -> bool {
+        self.use_sponsorblock
     }
 
-    pub fn set_youtube_sponsor_block(&mut self, value: bool) {
-        self.youtube_sponsor_block = value;
+    pub fn set_use_sponsorblock(&mut self, value: bool) {
+        self.use_sponsorblock = value;
     }
 }
 
@@ -81,7 +81,7 @@ impl Default for Options {
             speed_limit: None,
             translate_metadata_and_chapters: true,
             use_part_files: true,
-            youtube_sponsor_block: false,
+            use_sponsorblock: false,
         }
     }
 }

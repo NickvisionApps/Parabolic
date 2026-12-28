@@ -7,11 +7,12 @@ These rules add to the [root guide](../../AGENTS.md).
 - Each plugin is a folder holding a `yt_dlp_plugins` namespace package: `<plugin>/yt_dlp_plugins/<extractor|postprocessor>/<module>.py`.
 - yt-dlp finds classes by suffix: extractors end in `IE` and postprocessors in `PP`. Do not use relative imports.
 - `crates/parabolic-app/build.rs` copies this folder, without `AGENTS.md` and `README.md`, to `target/<profile>/plugins`, and packaging takes it from there. `parabolic-core/src/ytdlp.rs` passes that folder to yt-dlp with `--plugin-dir`.
-- A postprocessor runs only when a download passes `--use-postprocessor <name>`. An extractor needs no argument: plugin extractors are matched before yt-dlp's own, so it takes over every URL it matches, on every platform.
+- A postprocessor runs only when yt-dlp is passed `--use-postprocessor <name>`. An extractor needs no argument: plugin extractors are matched before yt-dlp's own, so it takes over every URL it matches, on every platform.
 
 ## Plugins
 
 - `srt_fix`: a postprocessor that removes the duplicated lines from auto-generated SRT subtitles. It comes from `yt_dlp_plugins/postprocessor/srt_fix.py` in https://github.com/bindestriche/srt_fix. Our copy also has the "very short subtitle" fix that upstream made only in `simplesrt.py`; keep it when updating.
+- `dearrow`: the `DeArrow` postprocessor, which replaces YouTube titles with community ones from https://sponsor.ajay.app (data under CC BY-NC-SA 4.0). `discovery.rs` runs it when `discovery::Options::use_dearrow` is on. It comes from https://github.com/QuantumWarpCode/yt-dlp-dearrow.
 
 ## Adding and updating
 
