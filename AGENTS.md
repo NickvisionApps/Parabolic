@@ -1,6 +1,6 @@
 # Parabolic guide for agents
 
-Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it, and each crate with its own module or front end rules has an `AGENTS.md` in its folder, as do the browser extensions and the yt-dlp plugins. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
+Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library (`parabolic-core`), one native front end per platform (`parabolic-windows`, `parabolic-macos`, `parabolic-linux`) and a binary crate (`parabolic-app`) that starts the front end for the target platform. This file documents the project and the rules for changing it; the crates, browser extensions and yt-dlp plugins add their own in an `AGENTS.md` in their folders. When a rule here conflicts with what the surrounding code does, follow the surrounding code and point out the conflict.
 
 ## Crate guides
 
@@ -26,7 +26,7 @@ Before planning or changing code in a crate, read its guide. It adds to this fil
   - `macos/`: `Info.plist` template (`@VERSION@` is filled from the workspace version) and `bundle.sh`.
   - `windows/`: the Inno Setup script `setup.iss`.
   - App icons (`.svg`, `-symbolic.svg`, `.png`, `.ico`, and `-devel` variants), banners and `default_thumbnail.jpg` (embedded by `thumbnail.rs`).
-- `extension/`: the Chrome and Firefox browser extensions that send URLs to Parabolic through the `parabolic://` URL scheme.
+- `extension/`: the Chrome and Firefox browser extensions that send URLs to Parabolic through the `parabolic://` URL scheme. Read [`extension/AGENTS.md`](extension/AGENTS.md) before changing them.
 - `.github/workflows/`: CI (see the `parabolic-app` guide).
 
 ## Front ends
@@ -35,6 +35,7 @@ Each platform has its own front end over the same core. Core calls are synchrono
 
 Shared by the front ends:
 
+- Keep app logic in `parabolic-core`; front ends only present it and call it.
 - Views live in `src/views/`, with a module per window or view. A dialog that only one view opens can be a private type in that view's module.
 - Reusable pieces live in `src/controls/`. They can include dialogs, if those are generic and do not rely on the backend (the app logic and settings in `parabolic-core`). They can use `translation`.
 - Import core modules and call through them (`config::window_options()`, `translation::_g("Help")`).
@@ -42,7 +43,8 @@ Shared by the front ends:
 - Menu items, buttons and titles use title case.
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
 - Say "Remove", not "Delete", for taking something out of the app, such as a saved argument. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
-- Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off. The dialog title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
+- Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off.
+- A confirmation dialog's title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
 - A constructed object that needs more setup before it is returned is named `this`.
 
 ## yt-dlp plugins
@@ -51,10 +53,6 @@ Shared by the front ends:
 
 - Fix what yt-dlp gets wrong for a site with a plugin, not Rust: a URL its extractor does not accept, missing formats or metadata, or a file that needs postprocessing. Do not rewrite site URLs in `network::normalize_url` or match yt-dlp's error text to retry in `discovery`; a plugin covers discovery and downloads alike and is deleted once yt-dlp has the fix.
 - Change the Rust code for Parabolic's own behavior: the arguments it passes to yt-dlp, how it reads yt-dlp's output, the input it accepts (such as `parabolic://` or a URL without a scheme), its settings and its UI. Prefer an existing yt-dlp argument to a plugin.
-
-## Browser extension
-
-`extension/` holds the Chrome and Firefox extensions. Read [`extension/AGENTS.md`](extension/AGENTS.md) before changing them.
 
 ## Build
 
@@ -102,7 +100,6 @@ Shared by the front ends:
 - Declare every module as `pub mod`, in `lib.rs` or, for submodules, in the parent module's file (`views.rs`, not `views/mod.rs`). No `pub use` re-exports and no `pub(crate)`. The exception is `parabolic-app/src/main.rs`, which uses `pub use` to select the target's `run()`.
 - Write one `use` per crate, grouping its paths: `use rusqlite::{Connection, OptionalExtension, params};` and a single `use std::{...};`.
 - Never pass the app id, name, version or repository as parameters except when calling the generic repository updater. Use the constants in `crates/parabolic-core/src/app.rs` (`app::ID`, `app::NAME`, `app::REPO_OWNER`, `app::VERSION`, ...).
-- Keep app logic in `parabolic-core`; front ends only present it and call it.
 
 ### Layout and ordering
 
@@ -147,6 +144,9 @@ Shared by the front ends:
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
 - Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`). For the system proxy, `parabolic-core` uses `gio` 0.22 on Linux, `objc2-system-configuration` and `objc2-core-foundation` 0.3 on macOS and `windows-registry` 0.101 on Windows.
 - Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `block2` 0.6, `objc2` 0.6, `objc2-foundation`, `objc2-app-kit` and `dispatch2` 0.3 on macOS.
+
+### Processes
+
 - Run every process synchronously through `process::run` in `parabolic-core`, which uses `process-wrap` 11.1 (`std`).
   - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.
   - Add `KillOnDrop` last: wrappers apply in order, so dropping the child then kills the whole process tree.
