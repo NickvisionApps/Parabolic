@@ -881,9 +881,8 @@ pub fn run(
         .audio_format()
         .filter(|format| format.id() != file::NONE_AUDIO_ID);
     let avoid_opus = cfg!(windows)
-        && is_youtube
         && discovery_options.preferred_audio_codec() == audio::Codec::Any
-        && file_type != file::Type::Webm;
+        && !matches!(file_type, file::Type::Opus | file::Type::Webm);
     let best_audio = if avoid_opus {
         "(bestaudio[acodec!=opus]/bestaudio)"
     } else {
