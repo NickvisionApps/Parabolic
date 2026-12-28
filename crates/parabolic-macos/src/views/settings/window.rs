@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
@@ -59,7 +59,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -86,7 +86,7 @@ define_class!(
                 options.set_theme(theme);
                 config::set_window_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

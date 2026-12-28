@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
@@ -136,7 +136,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -148,7 +148,7 @@ define_class!(
                 options.set_max_connections_per_server(sender.value());
                 config::set_aria2_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -158,7 +158,7 @@ define_class!(
                 options.set_min_split_size(sender.value());
                 config::set_aria2_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -177,7 +177,7 @@ define_class!(
                 options.set_use_aria(sender.state() == NSControlStateValueOn);
                 config::set_aria2_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

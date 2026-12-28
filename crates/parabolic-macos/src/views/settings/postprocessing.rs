@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
@@ -213,13 +213,13 @@ define_class!(
                     match config::postprocessing_options() {
                         Ok(mut options) => {
                             if let Err(error) = options.remove_argument(name) {
-                                error::show_error_alert(error.to_string(), self.mtm());
+                                ErrorAlert::new(error.to_string(), self.mtm()).run();
                             } else if let Err(error) = config::set_postprocessing_options(options) {
-                                error::show_error_alert(error.to_string(), self.mtm());
+                                ErrorAlert::new(error.to_string(), self.mtm()).run();
                             }
                         }
                         Err(error) => {
-                            error::show_error_alert(error.to_string(), self.mtm());
+                            ErrorAlert::new(error.to_string(), self.mtm()).run();
                         }
                     };
                 }
@@ -471,7 +471,7 @@ define_class!(
                 options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -481,7 +481,7 @@ define_class!(
                 options.set_embed_chapters(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -491,7 +491,7 @@ define_class!(
                 options.set_embed_metadata(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -501,7 +501,7 @@ define_class!(
                 options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -514,7 +514,7 @@ define_class!(
                 options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -682,7 +682,7 @@ define_class!(
                         .get_or_init(|| crop_audio_thumbnails_checkbox);
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -694,7 +694,7 @@ define_class!(
                 options.set_remove_source_data(sender.state() == NSControlStateValueOn);
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -709,7 +709,7 @@ define_class!(
                 options.set_threads(sender.value());
                 config::set_postprocessing_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }
@@ -731,7 +731,7 @@ impl ArgumentsViewController {
     fn load_options(&self) {
         match config::postprocessing_options() {
             Ok(options) => *self.ivars().options.borrow_mut() = options,
-            Err(error) => error::show_error_alert(error.to_string(), self.mtm()),
+            Err(error) => ErrorAlert::new(error.to_string(), self.mtm()).run(),
         }
     }
 
@@ -798,7 +798,7 @@ impl ArgumentsViewController {
                     } {
                         Ok(()) => {
                             if let Err(error) = config::set_postprocessing_options(options) {
-                                error::show_error_alert(error.to_string(), self.mtm());
+                                ErrorAlert::new(error.to_string(), self.mtm()).run();
                             } else {
                                 *self.ivars().selection.borrow_mut() =
                                     Some(ArgumentsViewControllerSelection::Saved(name));
@@ -829,7 +829,7 @@ impl ArgumentsViewController {
                     error_label.setStringValue(&NSString::from_str(&message.unwrap_or_default()));
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                 }
             };
         }

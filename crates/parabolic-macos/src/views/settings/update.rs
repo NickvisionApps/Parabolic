@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
@@ -22,7 +22,7 @@ define_class!(
                 options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
                 config::set_update_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -33,7 +33,7 @@ define_class!(
                     .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
                 config::set_update_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -92,7 +92,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }

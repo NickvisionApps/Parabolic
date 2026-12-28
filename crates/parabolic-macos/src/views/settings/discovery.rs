@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{
@@ -35,7 +35,7 @@ define_class!(
                     config::set_discovery_options(options)
                 })
             {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }
@@ -49,7 +49,7 @@ define_class!(
                 options.set_flatten_playlists(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -60,7 +60,7 @@ define_class!(
                     .set_include_auto_generated_subtitles(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -70,7 +70,7 @@ define_class!(
                 options.set_include_media_id_in_title(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -80,7 +80,7 @@ define_class!(
                 options.set_include_super_resolutions(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -90,7 +90,7 @@ define_class!(
                 options.set_limit_characters(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -395,7 +395,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -412,7 +412,7 @@ define_class!(
                 );
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -427,7 +427,7 @@ define_class!(
                 );
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -442,7 +442,7 @@ define_class!(
                 );
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -457,7 +457,7 @@ define_class!(
                 );
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -467,7 +467,7 @@ define_class!(
                 options.set_use_dearrow(sender.state() == NSControlStateValueOn);
                 config::set_discovery_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{
@@ -44,7 +44,7 @@ define_class!(
                     config::set_network_options(options)
                 })
             {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }
@@ -88,7 +88,7 @@ define_class!(
                 );
                 config::set_network_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -104,7 +104,7 @@ define_class!(
                 );
                 config::set_network_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -209,7 +209,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:01-0500\n"
+"POT-Creation-Date: 2026-12-28 15:15-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -142,13 +142,13 @@ msgstr "Escuro"
 msgid "System"
 msgstr "Sistema"
 
-#: crates/parabolic-macos/src/controls/error.rs:9
+#: crates/parabolic-macos/src/controls/error.rs:18
 #: crates/parabolic-windows/src/views/main.rs:341
 msgid "Error"
 msgstr "Erro"
 
-#: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main.rs:100
+#: crates/parabolic-macos/src/delegate.rs:98
+#: crates/parabolic-macos/src/views/main.rs:425
 #: crates/parabolic-windows/src/views/main.rs:208
 #: crates/parabolic-windows/src/views/main.rs:232
 #, fuzzy
@@ -156,7 +156,7 @@ msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-macos/src/controls/menu.rs:15
+#: crates/parabolic-macos/src/delegate.rs:103
 #: crates/parabolic-windows/src/views/main.rs:271
 #: crates/parabolic-windows/src/views/main.rs:318
 #, fuzzy
@@ -164,136 +164,155 @@ msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "Sobre o Parabolic"
 
-#: crates/parabolic-macos/src/controls/menu.rs:23
+#: crates/parabolic-macos/src/delegate.rs:111
 #, fuzzy
 msgid "Settings…"
 msgstr "Configurações"
 
-#: crates/parabolic-macos/src/controls/menu.rs:31
+#: crates/parabolic-macos/src/delegate.rs:119
 msgid "Services"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:38
+#: crates/parabolic-macos/src/delegate.rs:126
 #, fuzzy
 msgctxt "AppName"
 msgid "Hide Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-macos/src/controls/menu.rs:46
+#: crates/parabolic-macos/src/delegate.rs:134
 msgid "Hide Others"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:56
+#: crates/parabolic-macos/src/delegate.rs:144
 #, fuzzy
 msgid "Show All"
 msgstr "Mostrar registros"
 
-#: crates/parabolic-macos/src/controls/menu.rs:64
+#: crates/parabolic-macos/src/delegate.rs:152
 #, fuzzy
 msgctxt "AppName"
 msgid "Quit Parabolic"
 msgstr "Sobre o Parabolic"
 
-#: crates/parabolic-macos/src/controls/menu.rs:71
+#: crates/parabolic-macos/src/delegate.rs:159
 msgid "File"
 msgstr "Arquivo"
 
-#: crates/parabolic-macos/src/controls/menu.rs:76
+#: crates/parabolic-macos/src/delegate.rs:164
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:83
+#: crates/parabolic-macos/src/delegate.rs:171
 msgid "Edit"
 msgstr "Editar"
 
-#: crates/parabolic-macos/src/controls/menu.rs:88
+#: crates/parabolic-macos/src/delegate.rs:176
 msgid "Undo"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:95
+#: crates/parabolic-macos/src/delegate.rs:183
 msgid "Redo"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:103
+#: crates/parabolic-macos/src/delegate.rs:191
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:110
+#: crates/parabolic-macos/src/delegate.rs:198
 msgid "Copy"
 msgstr "Copiar"
 
-#: crates/parabolic-macos/src/controls/menu.rs:117
+#: crates/parabolic-macos/src/delegate.rs:205
 msgid "Paste"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:124
+#: crates/parabolic-macos/src/delegate.rs:212
 msgid "Paste and Match Style"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:132
+#: crates/parabolic-macos/src/delegate.rs:220
 msgid "Delete"
 msgstr "Excluir"
 
-#: crates/parabolic-macos/src/controls/menu.rs:144
+#: crates/parabolic-macos/src/delegate.rs:232
 msgid "Select All"
 msgstr "Selecionar todos"
 
-#: crates/parabolic-macos/src/controls/menu.rs:151
+#: crates/parabolic-macos/src/delegate.rs:239
 msgid "View"
 msgstr "Visualizar"
 
-#: crates/parabolic-macos/src/controls/menu.rs:156
+#: crates/parabolic-macos/src/delegate.rs:244
 #, fuzzy
 msgid "Show Toolbar"
 msgstr "Mostrar registros"
 
-#: crates/parabolic-macos/src/controls/menu.rs:163
+#: crates/parabolic-macos/src/delegate.rs:251
 msgid "Customize Toolbar…"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:171
+#: crates/parabolic-macos/src/delegate.rs:259
 msgid "Show Sidebar"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:179
+#: crates/parabolic-macos/src/delegate.rs:267
 #, fuzzy
 msgid "Enter Full Screen"
 msgstr "Insira o link aqui"
 
-#: crates/parabolic-macos/src/controls/menu.rs:187
+#: crates/parabolic-macos/src/delegate.rs:275
 #: crates/parabolic-macos/src/views/settings.rs:213
 #: crates/parabolic-macos/src/views/settings.rs:217
 #: crates/parabolic-macos/src/views/settings.rs:337
 msgid "Window"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:192
+#: crates/parabolic-macos/src/delegate.rs:280
 msgid "Minimize"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:199
+#: crates/parabolic-macos/src/delegate.rs:287
 msgid "Zoom"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:207
+#: crates/parabolic-macos/src/delegate.rs:295
 msgid "Bring All to Front"
 msgstr ""
 
-#: crates/parabolic-macos/src/controls/menu.rs:215
+#: crates/parabolic-macos/src/delegate.rs:303
 #: crates/parabolic-windows/src/views/main.rs:280
 msgid "Help"
 msgstr "Ajuda"
 
-#: crates/parabolic-macos/src/views/main.rs:51
+#: crates/parabolic-macos/src/delegate.rs:308
+#: crates/parabolic-macos/src/views/main.rs:315
+#: crates/parabolic-windows/src/views/main.rs:268
+#: crates/parabolic-windows/src/views/main.rs:325
+msgid "What's New?"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:62
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:265
 msgid "Add"
 msgstr "Adicionar"
 
-#: crates/parabolic-macos/src/views/main.rs:52
-#: crates/parabolic-macos/src/views/main.rs:53
-#: crates/parabolic-macos/src/views/main.rs:57
+#: crates/parabolic-macos/src/views/main.rs:63
+#: crates/parabolic-macos/src/views/main.rs:64
+#: crates/parabolic-macos/src/views/main.rs:68
 msgid "Add Download"
 msgstr "Adicionar download"
+
+#: crates/parabolic-macos/src/views/main.rs:320
+#, c++-format
+msgid "Version {}"
+msgstr "Versão {}"
+
+#: crates/parabolic-macos/src/views/main.rs:342
+#: crates/parabolic-windows/src/views/main.rs:320
+#: crates/parabolic-windows/src/views/main.rs:336
+#: crates/parabolic-windows/src/views/main.rs:352
+msgid "OK"
+msgstr "OK"
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
 msgid "Use aria2c"
@@ -750,11 +769,6 @@ msgstr "Reportar um Bug"
 msgid "Discussions"
 msgstr "Discussões"
 
-#: crates/parabolic-windows/src/views/main.rs:268
-#: crates/parabolic-windows/src/views/main.rs:325
-msgid "What's New?"
-msgstr ""
-
 #: crates/parabolic-windows/src/views/main.rs:296
 msgid "Home"
 msgstr "Início"
@@ -762,12 +776,6 @@ msgstr "Início"
 #: crates/parabolic-windows/src/views/main.rs:301
 msgid "Settings"
 msgstr "Configurações"
-
-#: crates/parabolic-windows/src/views/main.rs:320
-#: crates/parabolic-windows/src/views/main.rs:336
-#: crates/parabolic-windows/src/views/main.rs:352
-msgid "OK"
-msgstr "OK"
 
 #~ msgid "Cancel"
 #~ msgstr "Cancelar"
@@ -2112,9 +2120,6 @@ msgstr "OK"
 
 #~ msgid "Check for pre-release (beta) versions of {}"
 #~ msgstr "Checa por versões de pré-lançamento (beta) do {}"
-
-#~ msgid "Version {}"
-#~ msgstr "Versão {}"
 
 #~ msgid "The installer will start once the download is complete"
 #~ msgstr "O instalador será iniciado após o download ser concluído"

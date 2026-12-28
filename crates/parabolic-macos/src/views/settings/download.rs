@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorAlert,
     number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
@@ -42,7 +42,7 @@ define_class!(
                     config::set_download_options(options)
                 })
             {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }
@@ -253,7 +253,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -265,7 +265,7 @@ define_class!(
                 options.set_max_number_of_active_downloads(sender.value());
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -275,7 +275,7 @@ define_class!(
                 options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -285,7 +285,7 @@ define_class!(
                 options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -301,7 +301,7 @@ define_class!(
                     .set_translate_metadata_and_chapters(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -311,7 +311,7 @@ define_class!(
                 options.set_use_part_files(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -321,7 +321,7 @@ define_class!(
                 options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
             }) {
-                error::show_error_alert(error.to_string(), self.mtm());
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }
@@ -338,7 +338,7 @@ impl DownloadViewController {
             options.set_speed_limit(value);
             config::set_download_options(options)
         }) {
-            error::show_error_alert(error.to_string(), self.mtm());
+            ErrorAlert::new(error.to_string(), self.mtm()).run();
         }
     }
 }
