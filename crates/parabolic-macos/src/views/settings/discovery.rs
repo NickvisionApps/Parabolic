@@ -19,11 +19,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct DiscoveryTabViewController;
+    pub struct DiscoveryViewController;
 
-    unsafe impl NSObjectProtocol for DiscoveryTabViewController {}
+    unsafe impl NSObjectProtocol for DiscoveryViewController {}
 
-    unsafe impl NSControlTextEditingDelegate for DiscoveryTabViewController {
+    unsafe impl NSControlTextEditingDelegate for DiscoveryViewController {
         #[unsafe(method(controlTextDidChange:))]
         fn control_text_did_change(&self, notification: &NSNotification) {
             if let Some(field) = notification
@@ -45,9 +45,9 @@ define_class!(
         }
     }
 
-    unsafe impl NSTextFieldDelegate for DiscoveryTabViewController {}
+    unsafe impl NSTextFieldDelegate for DiscoveryViewController {}
 
-    impl DiscoveryTabViewController {
+    impl DiscoveryViewController {
         #[unsafe(method(flattenPlaylistsChanged:))]
         fn flatten_playlists_changed(&self, sender: &NSButton) {
             match config::discovery_options() {
@@ -563,7 +563,7 @@ define_class!(
     }
 );
 
-impl DiscoveryTabViewController {
+impl DiscoveryViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

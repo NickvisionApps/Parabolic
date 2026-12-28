@@ -7,7 +7,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - `src/delegate.rs`: `AppDelegate` sets the menu, language and theme, and owns the window controllers, which are created on first use. The app stays running when its last window closes.
 - `src/controls/menu.rs`: the main menu.
 - `src/views/main.rs`: `MainWindowController` (window and toolbar).
-- `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>_tab_view.rs`, with its action and delegate methods.
+- `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>.rs`, with its action and delegate methods.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number_control.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/error.rs`: `show_error_alert`, used to report errors.

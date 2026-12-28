@@ -11,11 +11,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct TranslationTabViewController;
+    pub struct TranslationViewController;
 
-    unsafe impl NSObjectProtocol for TranslationTabViewController {}
+    unsafe impl NSObjectProtocol for TranslationViewController {}
 
-    impl TranslationTabViewController {
+    impl TranslationViewController {
         #[unsafe(method(languageChanged:))]
         fn language_changed(&self, sender: &NSPopUpButton) {
             match config::translation_options() {
@@ -99,7 +99,7 @@ define_class!(
     }
 );
 
-impl TranslationTabViewController {
+impl TranslationViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

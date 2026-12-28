@@ -22,11 +22,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct DownloadsTabViewController;
+    pub struct DownloadsViewController;
 
-    unsafe impl NSObjectProtocol for DownloadsTabViewController {}
+    unsafe impl NSObjectProtocol for DownloadsViewController {}
 
-    unsafe impl NSControlTextEditingDelegate for DownloadsTabViewController {
+    unsafe impl NSControlTextEditingDelegate for DownloadsViewController {
         #[unsafe(method(controlTextDidChange:))]
         fn control_text_did_change(&self, notification: &NSNotification) {
             if let Some(field) = notification
@@ -48,9 +48,9 @@ define_class!(
         }
     }
 
-    unsafe impl NSTextFieldDelegate for DownloadsTabViewController {}
+    unsafe impl NSTextFieldDelegate for DownloadsViewController {}
 
-    impl DownloadsTabViewController {
+    impl DownloadsViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -196,7 +196,7 @@ define_class!(
     }
 );
 
-impl DownloadsTabViewController {
+impl DownloadsViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

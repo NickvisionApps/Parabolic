@@ -14,11 +14,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct WindowTabViewController;
+    pub struct WindowViewController;
 
-    unsafe impl NSObjectProtocol for WindowTabViewController {}
+    unsafe impl NSObjectProtocol for WindowViewController {}
 
-    impl WindowTabViewController {
+    impl WindowViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -100,7 +100,7 @@ define_class!(
     }
 );
 
-impl WindowTabViewController {
+impl WindowViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

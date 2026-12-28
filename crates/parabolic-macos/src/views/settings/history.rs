@@ -8,11 +8,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct HistoryTabViewController;
+    pub struct HistoryViewController;
 
-    unsafe impl NSObjectProtocol for HistoryTabViewController {}
+    unsafe impl NSObjectProtocol for HistoryViewController {}
 
-    impl HistoryTabViewController {
+    impl HistoryViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -27,7 +27,7 @@ define_class!(
     }
 );
 
-impl HistoryTabViewController {
+impl HistoryViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

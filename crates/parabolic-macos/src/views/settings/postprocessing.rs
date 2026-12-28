@@ -8,11 +8,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct PostprocessingTabViewController;
+    pub struct PostprocessingViewController;
 
-    unsafe impl NSObjectProtocol for PostprocessingTabViewController {}
+    unsafe impl NSObjectProtocol for PostprocessingViewController {}
 
-    impl PostprocessingTabViewController {
+    impl PostprocessingViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -27,7 +27,7 @@ define_class!(
     }
 );
 
-impl PostprocessingTabViewController {
+impl PostprocessingViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

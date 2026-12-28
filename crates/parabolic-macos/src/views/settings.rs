@@ -1,20 +1,19 @@
-pub mod aria2_tab_view;
-pub mod discovery_tab_view;
-pub mod downloads_tab_view;
-pub mod extractor_tab_view;
-pub mod history_tab_view;
-pub mod postprocessing_tab_view;
-pub mod translation_tab_view;
-pub mod updates_tab_view;
-pub mod window_tab_view;
+pub mod aria2;
+pub mod discovery;
+pub mod downloads;
+pub mod extractor;
+pub mod history;
+pub mod postprocessing;
+pub mod translation;
+pub mod updates;
+pub mod window;
 
 use crate::views::settings::{
-    aria2_tab_view::Aria2TabViewController, discovery_tab_view::DiscoveryTabViewController,
-    downloads_tab_view::DownloadsTabViewController, extractor_tab_view::ExtractorTabViewController,
-    history_tab_view::HistoryTabViewController,
-    postprocessing_tab_view::PostprocessingTabViewController,
-    translation_tab_view::TranslationTabViewController, updates_tab_view::UpdatesTabViewController,
-    window_tab_view::WindowTabViewController,
+    aria2::Aria2ViewController, discovery::DiscoveryViewController,
+    downloads::DownloadsViewController, extractor::ExtractorViewController,
+    history::HistoryViewController, postprocessing::PostprocessingViewController,
+    translation::TranslationViewController, updates::UpdatesViewController,
+    window::WindowViewController,
 };
 use objc2::{
     DefinedClass, MainThreadOnly, define_class, msg_send,
@@ -30,20 +29,20 @@ use objc2_app_kit::{
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string,
 };
-use parabolic_core::translation;
+use parabolic_core::translation::_g;
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
 pub struct Ivars {
-    aria2_tab_view_controller: OnceCell<Retained<Aria2TabViewController>>,
-    discovery_tab_view_controller: OnceCell<Retained<DiscoveryTabViewController>>,
-    downloads_tab_view_controller: OnceCell<Retained<DownloadsTabViewController>>,
-    extractor_tab_view_controller: OnceCell<Retained<ExtractorTabViewController>>,
-    history_tab_view_controller: OnceCell<Retained<HistoryTabViewController>>,
-    postprocessing_tab_view_controller: OnceCell<Retained<PostprocessingTabViewController>>,
-    translation_tab_view_controller: OnceCell<Retained<TranslationTabViewController>>,
-    updates_tab_view_controller: OnceCell<Retained<UpdatesTabViewController>>,
-    window_tab_view_controller: OnceCell<Retained<WindowTabViewController>>,
+    aria2_view_controller: OnceCell<Retained<Aria2ViewController>>,
+    discovery_view_controller: OnceCell<Retained<DiscoveryViewController>>,
+    downloads_view_controller: OnceCell<Retained<DownloadsViewController>>,
+    extractor_view_controller: OnceCell<Retained<ExtractorViewController>>,
+    history_view_controller: OnceCell<Retained<HistoryViewController>>,
+    postprocessing_view_controller: OnceCell<Retained<PostprocessingViewController>>,
+    translation_view_controller: OnceCell<Retained<TranslationViewController>>,
+    updates_view_controller: OnceCell<Retained<UpdatesViewController>>,
+    window_view_controller: OnceCell<Retained<WindowViewController>>,
 }
 
 define_class!(
@@ -99,11 +98,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("aria2")));
+                item.setLabel(&NSString::from_str(&_g("aria2")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("apple.terminal.on.rectangle"),
-                        Some(&NSString::from_str(&translation::_g("aria2"))),
+                        Some(&NSString::from_str(&_g("aria2"))),
                     )
                     .as_deref(),
                 );
@@ -113,11 +112,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Discovery")));
+                item.setLabel(&NSString::from_str(&_g("Discovery")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("magnifyingglass"),
-                        Some(&NSString::from_str(&translation::_g("Discovery"))),
+                        Some(&NSString::from_str(&_g("Discovery"))),
                     )
                     .as_deref(),
                 );
@@ -127,11 +126,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Downloads")));
+                item.setLabel(&NSString::from_str(&_g("Downloads")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("square.and.arrow.down"),
-                        Some(&NSString::from_str(&translation::_g("Downloads"))),
+                        Some(&NSString::from_str(&_g("Downloads"))),
                     )
                     .as_deref(),
                 );
@@ -141,11 +140,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Extractor")));
+                item.setLabel(&NSString::from_str(&_g("Extractor")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("puzzlepiece.extension"),
-                        Some(&NSString::from_str(&translation::_g("Extractor"))),
+                        Some(&NSString::from_str(&_g("Extractor"))),
                     )
                     .as_deref(),
                 );
@@ -155,11 +154,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("History")));
+                item.setLabel(&NSString::from_str(&_g("History")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("clock"),
-                        Some(&NSString::from_str(&translation::_g("History"))),
+                        Some(&NSString::from_str(&_g("History"))),
                     )
                     .as_deref(),
                 );
@@ -169,11 +168,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Postprocessing")));
+                item.setLabel(&NSString::from_str(&_g("Postprocessing")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("wrench.and.screwdriver"),
-                        Some(&NSString::from_str(&translation::_g("Postprocessing"))),
+                        Some(&NSString::from_str(&_g("Postprocessing"))),
                     )
                     .as_deref(),
                 );
@@ -183,11 +182,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Translation")));
+                item.setLabel(&NSString::from_str(&_g("Translation")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("translate"),
-                        Some(&NSString::from_str(&translation::_g("Translation"))),
+                        Some(&NSString::from_str(&_g("Translation"))),
                     )
                     .as_deref(),
                 );
@@ -197,11 +196,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Updates")));
+                item.setLabel(&NSString::from_str(&_g("Updates")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("arrow.trianglehead.2.clockwise.rotate.90"),
-                        Some(&NSString::from_str(&translation::_g("Updates"))),
+                        Some(&NSString::from_str(&_g("Updates"))),
                     )
                     .as_deref(),
                 );
@@ -211,11 +210,11 @@ define_class!(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Window")));
+                item.setLabel(&NSString::from_str(&_g("Window")));
                 item.setImage(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("interface.window"),
-                        Some(&NSString::from_str(&translation::_g("Window"))),
+                        Some(&NSString::from_str(&_g("Window"))),
                     )
                     .as_deref(),
                 );
@@ -255,40 +254,40 @@ define_class!(
                 let identifier = &*sender.itemIdentifier();
                 let view_controller: &NSViewController = if identifier == ns_string!("aria2") {
                     self.ivars()
-                        .aria2_tab_view_controller
-                        .get_or_init(|| Aria2TabViewController::new(self.mtm()))
+                        .aria2_view_controller
+                        .get_or_init(|| Aria2ViewController::new(self.mtm()))
                 } else if identifier == ns_string!("discovery") {
                     self.ivars()
-                        .discovery_tab_view_controller
-                        .get_or_init(|| DiscoveryTabViewController::new(self.mtm()))
+                        .discovery_view_controller
+                        .get_or_init(|| DiscoveryViewController::new(self.mtm()))
                 } else if identifier == ns_string!("downloads") {
                     self.ivars()
-                        .downloads_tab_view_controller
-                        .get_or_init(|| DownloadsTabViewController::new(self.mtm()))
+                        .downloads_view_controller
+                        .get_or_init(|| DownloadsViewController::new(self.mtm()))
                 } else if identifier == ns_string!("extractor") {
                     self.ivars()
-                        .extractor_tab_view_controller
-                        .get_or_init(|| ExtractorTabViewController::new(self.mtm()))
+                        .extractor_view_controller
+                        .get_or_init(|| ExtractorViewController::new(self.mtm()))
                 } else if identifier == ns_string!("history") {
                     self.ivars()
-                        .history_tab_view_controller
-                        .get_or_init(|| HistoryTabViewController::new(self.mtm()))
+                        .history_view_controller
+                        .get_or_init(|| HistoryViewController::new(self.mtm()))
                 } else if identifier == ns_string!("postprocessing") {
                     self.ivars()
-                        .postprocessing_tab_view_controller
-                        .get_or_init(|| PostprocessingTabViewController::new(self.mtm()))
+                        .postprocessing_view_controller
+                        .get_or_init(|| PostprocessingViewController::new(self.mtm()))
                 } else if identifier == ns_string!("translation") {
                     self.ivars()
-                        .translation_tab_view_controller
-                        .get_or_init(|| TranslationTabViewController::new(self.mtm()))
+                        .translation_view_controller
+                        .get_or_init(|| TranslationViewController::new(self.mtm()))
                 } else if identifier == ns_string!("updates") {
                     self.ivars()
-                        .updates_tab_view_controller
-                        .get_or_init(|| UpdatesTabViewController::new(self.mtm()))
+                        .updates_view_controller
+                        .get_or_init(|| UpdatesViewController::new(self.mtm()))
                 } else if identifier == ns_string!("window") {
                     self.ivars()
-                        .window_tab_view_controller
-                        .get_or_init(|| WindowTabViewController::new(self.mtm()))
+                        .window_view_controller
+                        .get_or_init(|| WindowViewController::new(self.mtm()))
                 } else {
                     return;
                 };
@@ -335,7 +334,7 @@ impl SettingsDialogController {
             )
         };
         unsafe { window.setReleasedWhenClosed(false) };
-        window.setTitle(&NSString::from_str(&translation::_g("Window")));
+        window.setTitle(&NSString::from_str(&_g("Window")));
         window.setToolbarStyle(NSWindowToolbarStyle::Preference);
         window.setContentMinSize(NSSize::new(700.0, 150.0));
         window.center();
@@ -347,11 +346,11 @@ impl SettingsDialogController {
         toolbar.setDelegate(Some(ProtocolObject::from_ref(&*this)));
         toolbar.setSelectedItemIdentifier(Some(ns_string!("window")));
         window.setToolbar(Some(&toolbar));
-        let window_tab_view_controller = this
+        let window_view_controller = this
             .ivars()
-            .window_tab_view_controller
-            .get_or_init(|| WindowTabViewController::new(mtm));
-        window.setContentViewController(Some(window_tab_view_controller));
+            .window_view_controller
+            .get_or_init(|| WindowViewController::new(mtm));
+        window.setContentViewController(Some(window_view_controller));
         this
     }
 }

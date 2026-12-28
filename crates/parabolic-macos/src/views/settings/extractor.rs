@@ -33,11 +33,11 @@ define_class!(
     #[thread_kind = MainThreadOnly]
     #[ivars = Ivars]
     #[derive(Debug)]
-    pub struct ExtractorTabViewController;
+    pub struct ExtractorViewController;
 
-    unsafe impl NSObjectProtocol for ExtractorTabViewController {}
+    unsafe impl NSObjectProtocol for ExtractorViewController {}
 
-    unsafe impl NSControlTextEditingDelegate for ExtractorTabViewController {
+    unsafe impl NSControlTextEditingDelegate for ExtractorViewController {
         #[unsafe(method(controlTextDidChange:))]
         fn control_text_did_change(&self, notification: &NSNotification) {
             if let Some(field) = notification
@@ -59,7 +59,7 @@ define_class!(
         }
     }
 
-    unsafe impl NSPathControlDelegate for ExtractorTabViewController {
+    unsafe impl NSPathControlDelegate for ExtractorViewController {
         #[unsafe(method(pathControl:willPopUpMenu:))]
         fn path_control_will_pop_up_menu(&self, _path_control: &NSPathControl, menu: &NSMenu) {
             let item = unsafe {
@@ -76,9 +76,9 @@ define_class!(
         }
     }
 
-    unsafe impl NSTextFieldDelegate for ExtractorTabViewController {}
+    unsafe impl NSTextFieldDelegate for ExtractorViewController {}
 
-    impl ExtractorTabViewController {
+    impl ExtractorViewController {
         #[unsafe(method(clearCookiesFile:))]
         fn clear_cookies_file(&self, _sender: &NSMenuItem) {
             if let Some(path_control) = self.ivars().cookies_path_control.get() {
@@ -410,7 +410,7 @@ define_class!(
     }
 );
 
-impl ExtractorTabViewController {
+impl ExtractorViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(Ivars::default());
         unsafe { msg_send![super(this), init] }

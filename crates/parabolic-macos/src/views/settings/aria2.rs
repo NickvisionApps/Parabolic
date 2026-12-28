@@ -27,11 +27,11 @@ define_class!(
     #[thread_kind = MainThreadOnly]
     #[ivars = Ivars]
     #[derive(Debug)]
-    pub struct Aria2TabViewController;
+    pub struct Aria2ViewController;
 
-    unsafe impl NSObjectProtocol for Aria2TabViewController {}
+    unsafe impl NSObjectProtocol for Aria2ViewController {}
 
-    impl Aria2TabViewController {
+    impl Aria2ViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -199,7 +199,7 @@ define_class!(
     }
 );
 
-impl Aria2TabViewController {
+impl Aria2ViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(Ivars::default());
         unsafe { msg_send![super(this), init] }
