@@ -1,9 +1,7 @@
-use crate::{
-    controls::{
-        number_control::NumberControl,
-        settings::{SettingsDialogControllerRow, settings_view},
-    },
+use crate::controls::{
     error,
+    number_control::NumberControl,
+    settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{
     DefinedClass, MainThreadOnly, define_class, msg_send,

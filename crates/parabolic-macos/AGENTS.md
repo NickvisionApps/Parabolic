@@ -10,7 +10,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>.rs`, with its action and delegate methods. A sheet that only one tab opens is a private class in that tab's module (`ArgumentsViewController` in `postprocessing.rs`, which lists the saved arguments beside the fields of the selected one; they save as they change, and a new one is listed at once and saved when core accepts it). Show sheets with `presentViewControllerAsSheet`, one at a time.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number_control.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
-- `src/error.rs`: `show_error_alert`, used to report errors.
+- `src/controls/error.rs`: `show_error_alert`, used to report errors.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class that shares a module).
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
 - Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's own action methods. Rust methods go in a separate `impl` after the macro.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:55-0500\n"
+"POT-Creation-Date: 2026-12-28 13:56-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -146,6 +146,11 @@ msgstr "어두운모드"
 #: crates/parabolic-macos/src/views/settings/translation.rs:48
 msgid "System"
 msgstr "시스템"
+
+#: crates/parabolic-macos/src/controls/error.rs:9
+#: crates/parabolic-windows/src/views/main.rs:341
+msgid "Error"
+msgstr "오류"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
 #: crates/parabolic-macos/src/views/main.rs:94
@@ -286,13 +291,8 @@ msgstr ""
 msgid "Help"
 msgstr "도움말"
 
-#: crates/parabolic-macos/src/error.rs:9
-#: crates/parabolic-windows/src/views/main.rs:341
-msgid "Error"
-msgstr "오류"
-
 #: crates/parabolic-macos/src/views/main.rs:46
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:267
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:265
 msgid "Add"
 msgstr "추가"
 
@@ -302,30 +302,30 @@ msgstr "추가"
 msgid "Add Download"
 msgstr "다운로드 추가"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:42
+#: crates/parabolic-macos/src/views/settings/aria2.rs:40
 #, fuzzy
 msgid "Use aria2c"
 msgstr "aria2 사용"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:80
+#: crates/parabolic-macos/src/views/settings/aria2.rs:78
 #, fuzzy
 msgid "Max Connections per Server:"
 msgstr "서버당 최대 연결 수 (-x)"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:84
+#: crates/parabolic-macos/src/views/settings/aria2.rs:82
 #, fuzzy
 msgid "Minimum Split Size (MiB):"
 msgstr "최소 분할 크기 (-k)"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:118
+#: crates/parabolic-macos/src/views/settings/aria2.rs:116
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:125
+#: crates/parabolic-macos/src/views/settings/aria2.rs:123
 msgid "The most connections opened to one server at once."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:132
+#: crates/parabolic-macos/src/views/settings/aria2.rs:130
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
@@ -421,7 +421,7 @@ msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:382
-#: crates/parabolic-macos/src/views/settings/download.rs:128
+#: crates/parabolic-macos/src/views/settings/download.rs:126
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "다시 다운로드"
@@ -430,96 +430,96 @@ msgstr "다시 다운로드"
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:64
+#: crates/parabolic-macos/src/views/settings/download.rs:62
 msgid "Overwrite Existing Files"
 msgstr "기존 파일 덮어쓰기"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:79
+#: crates/parabolic-macos/src/views/settings/download.rs:77
 msgid "Prevent Suspend"
 msgstr "절전 방지"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:107
+#: crates/parabolic-macos/src/views/settings/download.rs:105
 #, fuzzy
 msgid "Max Number of Running Downloads:"
 msgstr "최대 활성 다운로드 수"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:122
+#: crates/parabolic-macos/src/views/settings/download.rs:120
 #, fuzzy
 msgid "Keep your computer awake while downloads are running."
 msgstr ""
 "다운로드가 진행되는 동안 컴퓨터가 절전 모드로 들어가지 않도록 방지합니다"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:132
+#: crates/parabolic-macos/src/views/settings/download.rs:130
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:63
+#: crates/parabolic-macos/src/views/settings/extractor.rs:61
 #, fuzzy
 msgid "Clear"
 msgstr "지우기"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:160
+#: crates/parabolic-macos/src/views/settings/extractor.rs:158
 msgid "No file selected"
 msgstr "선택한 파일 없음"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:185
+#: crates/parabolic-macos/src/views/settings/extractor.rs:183
 msgid "Limit Download Speed"
 msgstr "다운로드 속도 제한"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:212
+#: crates/parabolic-macos/src/views/settings/extractor.rs:210
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:222
+#: crates/parabolic-macos/src/views/settings/extractor.rs:220
 msgid "Translate Metadata and Chapters"
 msgstr "메타데이터와 챕터 번역"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:238
+#: crates/parabolic-macos/src/views/settings/extractor.rs:236
 #, fuzzy
 msgid "Use Part Files"
 msgstr "배치 파일 사용"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:251
+#: crates/parabolic-macos/src/views/settings/extractor.rs:249
 msgid "Use SponsorBlock for YouTube"
 msgstr "YouTube용 SponsorBlock 사용"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:266
+#: crates/parabolic-macos/src/views/settings/extractor.rs:264
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "브라우저에서 쿠키 가져오기"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:270
+#: crates/parabolic-macos/src/views/settings/extractor.rs:268
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:276
+#: crates/parabolic-macos/src/views/settings/extractor.rs:274
 #, fuzzy
 msgid "Cookies File:"
 msgstr "쿠키 파일"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:280
+#: crates/parabolic-macos/src/views/settings/extractor.rs:278
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:286
+#: crates/parabolic-macos/src/views/settings/extractor.rs:284
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "프록시 URL"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:290
+#: crates/parabolic-macos/src/views/settings/extractor.rs:288
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:298
+#: crates/parabolic-macos/src/views/settings/extractor.rs:296
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:305
+#: crates/parabolic-macos/src/views/settings/extractor.rs:303
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:312
+#: crates/parabolic-macos/src/views/settings/extractor.rs:310
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
@@ -528,134 +528,134 @@ msgstr ""
 msgid "Download History Length:"
 msgstr "다운로드 기록 기간"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:125
 #, fuzzy
 msgid "New Argument"
 msgstr "새 자격 증명"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:266
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:321
 #, fuzzy
 msgid "Name:"
 msgstr "이름"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:322
 #, fuzzy
 msgid "Postprocessor:"
 msgstr "처리 중"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
 #, fuzzy
 msgid "Executable:"
 msgstr "실행 파일"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
 #, fuzzy
 msgid "Arguments:"
 msgstr "새 자격 증명"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:349
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:347
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:357
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:355
 #, fuzzy
 msgid "Postprocessing Arguments"
 msgstr "후처리 스레드"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:365
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:363
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:530
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:528
 msgid "Crop Audio Thumbnails"
 msgstr "오디오 썸네일 자르기"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:543
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:541
 msgid "Embed Chapters"
 msgstr "챕터 포함"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:556
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:554
 msgid "Embed Metadata"
 msgstr "메타데이터 포함"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:569
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:567
 msgid "Embed Subtitles"
 msgstr "자막 포함"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:582
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:580
 #, fuzzy
 msgid "Embed Thumbnails"
 msgstr "자막 포함"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:595
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:593
 msgid "Remove Source Data"
 msgstr "소스 데이터 제거"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:619
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:617
 #, fuzzy
 msgid "Arguments…"
 msgstr "새 자격 증명"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:631
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:629
 msgid "Save details such as the title and artist inside the file."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:638
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:636
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:645
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:643
 msgid ""
 "Add the cover image to the file, or save it separately if the file type "
 "cannot hold it."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:651
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr "활성화되면, Parabolic은 오디오 파일의 썸네일을 정사각형으로 자릅니다."
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:658
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
 msgid "Add chapter markers so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:665
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:671
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
 #, fuzzy
 msgid "FFmpeg Threads:"
 msgstr "후처리 스레드"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:675
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:815
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:813
 #, fuzzy
 msgid "The arguments of the argument cannot be empty"
 msgstr "자격 증명 이름은 비워둘 수 없습니다."
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:819
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:817
 #, fuzzy
 msgid "The name of the argument cannot be empty"
 msgstr "자격 증명 이름은 비워둘 수 없습니다."
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:821
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:819
 #, fuzzy
 msgid "An argument with that name already exists"
 msgstr "이 이름의 자격 증명이 이미 존재합니다."
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:824
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:822
 #, fuzzy
 msgid "An argument with that name does not exist"
 msgstr "이 이름의 자격 증명이 이미 존재합니다."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:55-0500\n"
+"POT-Creation-Date: 2026-12-28 13:56-0500\n"
 "PO-Revision-Date: 2026-12-27 18:14+0000\n"
 "Last-Translator: Davide Vangi <dvdvangi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/nickvision-"
@@ -141,6 +141,11 @@ msgstr ""
 msgid "System"
 msgstr ""
 
+#: crates/parabolic-macos/src/controls/error.rs:9
+#: crates/parabolic-windows/src/views/main.rs:341
+msgid "Error"
+msgstr ""
+
 #: crates/parabolic-macos/src/controls/menu.rs:10
 #: crates/parabolic-macos/src/views/main.rs:94
 #: crates/parabolic-windows/src/views/main.rs:208
@@ -270,13 +275,8 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: crates/parabolic-macos/src/error.rs:9
-#: crates/parabolic-windows/src/views/main.rs:341
-msgid "Error"
-msgstr ""
-
 #: crates/parabolic-macos/src/views/main.rs:46
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:267
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:265
 msgid "Add"
 msgstr ""
 
@@ -286,27 +286,27 @@ msgstr ""
 msgid "Add Download"
 msgstr "Aldonu elŝuton"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:42
+#: crates/parabolic-macos/src/views/settings/aria2.rs:40
 msgid "Use aria2c"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:80
+#: crates/parabolic-macos/src/views/settings/aria2.rs:78
 msgid "Max Connections per Server:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:84
+#: crates/parabolic-macos/src/views/settings/aria2.rs:82
 msgid "Minimum Split Size (MiB):"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:118
+#: crates/parabolic-macos/src/views/settings/aria2.rs:116
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:125
+#: crates/parabolic-macos/src/views/settings/aria2.rs:123
 msgid "The most connections opened to one server at once."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:132
+#: crates/parabolic-macos/src/views/settings/aria2.rs:130
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
@@ -396,7 +396,7 @@ msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:382
-#: crates/parabolic-macos/src/views/settings/download.rs:128
+#: crates/parabolic-macos/src/views/settings/download.rs:126
 msgid "yt-dlp Arguments:"
 msgstr ""
 
@@ -404,88 +404,88 @@ msgstr ""
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:64
+#: crates/parabolic-macos/src/views/settings/download.rs:62
 msgid "Overwrite Existing Files"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:79
+#: crates/parabolic-macos/src/views/settings/download.rs:77
 msgid "Prevent Suspend"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:107
+#: crates/parabolic-macos/src/views/settings/download.rs:105
 msgid "Max Number of Running Downloads:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:122
+#: crates/parabolic-macos/src/views/settings/download.rs:120
 msgid "Keep your computer awake while downloads are running."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:132
+#: crates/parabolic-macos/src/views/settings/download.rs:130
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:63
+#: crates/parabolic-macos/src/views/settings/extractor.rs:61
 msgid "Clear"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:160
+#: crates/parabolic-macos/src/views/settings/extractor.rs:158
 msgid "No file selected"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:185
+#: crates/parabolic-macos/src/views/settings/extractor.rs:183
 msgid "Limit Download Speed"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:212
+#: crates/parabolic-macos/src/views/settings/extractor.rs:210
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:222
+#: crates/parabolic-macos/src/views/settings/extractor.rs:220
 msgid "Translate Metadata and Chapters"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:238
+#: crates/parabolic-macos/src/views/settings/extractor.rs:236
 msgid "Use Part Files"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:251
+#: crates/parabolic-macos/src/views/settings/extractor.rs:249
 msgid "Use SponsorBlock for YouTube"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:266
+#: crates/parabolic-macos/src/views/settings/extractor.rs:264
 msgid "Cookies from Browser:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:270
+#: crates/parabolic-macos/src/views/settings/extractor.rs:268
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:276
+#: crates/parabolic-macos/src/views/settings/extractor.rs:274
 msgid "Cookies File:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:280
+#: crates/parabolic-macos/src/views/settings/extractor.rs:278
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:286
+#: crates/parabolic-macos/src/views/settings/extractor.rs:284
 msgid "Proxy URL:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:290
+#: crates/parabolic-macos/src/views/settings/extractor.rs:288
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:298
+#: crates/parabolic-macos/src/views/settings/extractor.rs:296
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:305
+#: crates/parabolic-macos/src/views/settings/extractor.rs:303
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:312
+#: crates/parabolic-macos/src/views/settings/extractor.rs:310
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
@@ -493,122 +493,122 @@ msgstr ""
 msgid "Download History Length:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:125
 msgid "New Argument"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:268
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:266
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:321
 msgid "Name:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:322
 msgid "Postprocessor:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:325
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:323
 msgid "Executable:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:324
 msgid "Arguments:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:349
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:347
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:357
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:355
 msgid "Postprocessing Arguments"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:365
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:363
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:530
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:528
 msgid "Crop Audio Thumbnails"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:543
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:541
 msgid "Embed Chapters"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:556
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:554
 msgid "Embed Metadata"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:569
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:567
 #, fuzzy
 msgid "Embed Subtitles"
 msgstr "Serĉu subtekstojn"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:582
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:580
 msgid "Embed Thumbnails"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:595
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:593
 msgid "Remove Source Data"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:619
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:617
 msgid "Arguments…"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:631
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:629
 msgid "Save details such as the title and artist inside the file."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:638
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:636
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:645
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:643
 msgid ""
 "Add the cover image to the file, or save it separately if the file type "
 "cannot hold it."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:651
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
 msgid "Trim the cover image of audio files into a square."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:658
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
 msgid "Add chapter markers so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:665
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:671
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
 msgid "FFmpeg Threads:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:675
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:815
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:813
 msgid "The arguments of the argument cannot be empty"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:819
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:817
 msgid "The name of the argument cannot be empty"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:821
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:819
 msgid "An argument with that name already exists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:824
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:822
 msgid "An argument with that name does not exist"
 msgstr ""
 

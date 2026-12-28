@@ -1,6 +1,6 @@
-use crate::{
-    controls::settings::{SettingsDialogControllerRow, settings_view},
+use crate::controls::{
     error,
+    settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
 use objc2_app_kit::{

@@ -1,6 +1,5 @@
 use crate::{
-    controls::menu,
-    error,
+    controls::{error, menu},
     views::{main::MainWindowController, settings::SettingsDialogController},
 };
 use objc2::{
@@ -41,10 +40,15 @@ define_class!(
                 Ok(options) => {
                     app.setAppearance(
                         match options.theme() {
-                            Theme::Light => NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }),
-                            Theme::Dark => NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua }),
+                            Theme::Light => {
+                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
+                            }
+                            Theme::Dark => {
+                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
+                            }
                             Theme::System => None,
-                        }.as_deref()
+                        }
+                        .as_deref(),
                     );
                 }
                 Err(error) => {
@@ -56,7 +60,11 @@ define_class!(
         }
 
         #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
-        fn should_handle_reopen_has_visible_windows(&self, _app: &NSApplication, has_visible: bool) -> bool {
+        fn should_handle_reopen_has_visible_windows(
+            &self,
+            _app: &NSApplication,
+            has_visible: bool,
+        ) -> bool {
             if !has_visible {
                 self.show_main_window();
             }

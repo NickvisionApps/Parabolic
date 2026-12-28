@@ -1,6 +1,5 @@
 pub mod controls;
 pub mod delegate;
-pub mod error;
 pub mod views;
 
 use crate::delegate::AppDelegate;
