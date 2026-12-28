@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -210,7 +210,7 @@ msgstr "여기에 URL을 입력하세요"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -291,26 +291,35 @@ msgstr "표시 언어"
 msgid "Updates"
 msgstr "업데이트"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "언어"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "시스템"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "자동으로 업데이트 확인"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "업데이트 확인"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "테마"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 msgid "Light"
 msgstr "밝은모드"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 msgid "Dark"
 msgstr "어두운모드"
 
@@ -621,10 +630,6 @@ msgstr ""
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "변경 사항을 적용하려면 애플리케이션을 다시 시작해야 합니다"
-
-#, fuzzy
-#~ msgid "Receive Preview Updates"
-#~ msgstr "업데이트 확인"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "yt-dlp와 같은 종속 패키지를 베타 버전으로 업데이트하세요"
@@ -1596,9 +1601,6 @@ msgstr ""
 
 #~ msgid "Back"
 #~ msgstr "뒤로"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "자동으로 업데이트 확인"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "명령 복사하기"

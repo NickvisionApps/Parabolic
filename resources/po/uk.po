@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-12-26 07:50+0000\n"
 "Last-Translator: demazq <demazq@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -209,7 +209,7 @@ msgstr "Введіть URL-адресу медіа"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -290,26 +290,35 @@ msgstr "Мова перекладу"
 msgid "Updates"
 msgstr "Оновити"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "Мова"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "Системна"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "Автоматично перевіряти оновлення"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Перевірити наявність оновлень"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "Стиль"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 msgid "Light"
 msgstr "Світла"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 msgid "Dark"
 msgstr "Темна"
 
@@ -632,10 +641,6 @@ msgstr "ОК"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "Треба перезавантажити додаток, щоб застосувати зміни"
-
-#, fuzzy
-#~ msgid "Receive Preview Updates"
-#~ msgstr "Перевірити наявність оновлень"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Оновити залежності, наприклад yt-dlp, до бета-верс"
@@ -1806,9 +1811,6 @@ msgstr "ОК"
 #~ "finishes"
 #~ msgstr ""
 #~ "Оновлення завантажується у фоновому режимі й розпочнеться після завершення"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "Автоматично перевіряти оновлення"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "Скопіювати команду в буфер обміну"

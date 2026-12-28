@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-12-01 16:51+0000\n"
 "Last-Translator: Shlomo <109761222+DeveShlomo@users.noreply.github.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -209,7 +209,7 @@ msgstr "נא למלא כאן כתובת"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -290,27 +290,36 @@ msgstr "שפת תרגום"
 msgid "Updates"
 msgstr "עדכון"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "שפה"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "מערכת"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "בדיקת עדכונים אוטומטית"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "קבל עדכוני גרסאות beta"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "ערכת נושא"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 #, fuzzy
 msgid "Light"
 msgstr "בהיר"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 #, fuzzy
 msgid "Dark"
 msgstr "כהה"
@@ -618,9 +627,6 @@ msgstr "אישור"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "נדרשת הפעלה מחדש של היישום כדי שהשינויים ייכנסו לתוקף"
-
-#~ msgid "Receive Preview Updates"
-#~ msgstr "קבל עדכוני גרסאות beta"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "עדכן תלויות, כגון yt-dlp, לגרסאות בטא"
@@ -1810,9 +1816,6 @@ msgstr "אישור"
 
 #~ msgid "Back"
 #~ msgstr "חזרה"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "בדיקת עדכונים אוטומטית"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "העתקת הפקודה ללוח הגזירים"

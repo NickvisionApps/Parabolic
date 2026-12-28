@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/nickvision-"
@@ -209,7 +209,7 @@ msgstr "Въведете адреса тук"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -290,26 +290,35 @@ msgstr "Превод Език"
 msgid "Updates"
 msgstr "Обновяване"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "Език"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "Система"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "Автоматично проверяване за обновления"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Проверка за обновления"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "Тема"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 msgid "Light"
 msgstr "Светла"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 msgid "Dark"
 msgstr "Тъмна"
 
@@ -614,10 +623,6 @@ msgstr "Добре"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "Необходимо е да рестартирате програмата влезнат в сила промените"
-
-#, fuzzy
-#~ msgid "Receive Preview Updates"
-#~ msgstr "Проверка за обновления"
 
 #, fuzzy
 #~ msgid "Prevent Suspend"
@@ -1663,9 +1668,6 @@ msgstr "Добре"
 #~ "finishes"
 #~ msgstr ""
 #~ "Обновлението се изтегля във фона и ще се стартира, след като приключи"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "Автоматично проверяване за обновления"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "Копиране на командата в буфера за обмен"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2026.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/nickvision-"
@@ -206,7 +206,7 @@ msgstr "Hivatkozás beillesztése"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -287,26 +287,36 @@ msgstr "Nyelv"
 msgid "Updates"
 msgstr "Frissítés"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 msgid "Language:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "Rendszer"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+#, fuzzy
+msgid "Automatically Check for Updates"
+msgstr "Frissítések keresése"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Előzetes kiadások fogadása"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "Téma"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 #, fuzzy
 msgid "Light"
 msgstr "Világos"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 #, fuzzy
 msgid "Dark"
 msgstr "Sötét"
@@ -615,9 +625,6 @@ msgstr "Rendben"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "A beállítás érvénybe lépéséhez az alkalmazás újraindítása szükséges"
-
-#~ msgid "Receive Preview Updates"
-#~ msgstr "Előzetes kiadások fogadása"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Előzetes kiadások fogadása és függőségek letöltése"

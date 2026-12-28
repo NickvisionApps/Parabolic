@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-12-21 17:57+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -209,7 +209,7 @@ msgstr "Skriv in webbadress här"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -290,26 +290,35 @@ msgstr "Översättningsspråk"
 msgid "Updates"
 msgstr "Uppdatera"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "Språk"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "System"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "Sök automatiskt efter uppdateringar"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Ta emot förhandsgranskningsuppdateringar"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "Tema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 msgid "Light"
 msgstr "Ljus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 msgid "Dark"
 msgstr "Mörk"
 
@@ -622,9 +631,6 @@ msgstr "OK"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "En omstart av ett program krävs för att en ändring ska få effekt"
-
-#~ msgid "Receive Preview Updates"
-#~ msgstr "Ta emot förhandsgranskningsuppdateringar"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Uppdatera beroenden, såsom yt-dlp, till beta-versioner"
@@ -1809,9 +1815,6 @@ msgstr "OK"
 #~ msgstr ""
 #~ "Uppdateringen laddas ner i bakgrunden och kommer att starta när den är "
 #~ "klar"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "Sök automatiskt efter uppdateringar"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "Kopiera kommandot till Urklipp"

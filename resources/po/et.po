@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:41-0500\n"
+"POT-Creation-Date: 2026-12-28 11:49-0500\n"
 "PO-Revision-Date: 2026-11-29 22:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -208,7 +208,7 @@ msgstr "Sisesta võrguaadress siia"
 #: crates/parabolic-macos/src/controls/menu.rs:187
 #: crates/parabolic-macos/src/views/settings_dialog.rs:164
 #: crates/parabolic-macos/src/views/settings_dialog.rs:168
-#: crates/parabolic-macos/src/views/settings_dialog.rs:318
+#: crates/parabolic-macos/src/views/settings_dialog.rs:348
 msgid "Window"
 msgstr ""
 
@@ -287,26 +287,35 @@ msgstr "Tõlke keel"
 msgid "Updates"
 msgstr "Uuendused"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:409
+#: crates/parabolic-macos/src/views/settings_dialog.rs:439
 #, fuzzy
 msgid "Language:"
 msgstr "Keel"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:417
-#: crates/parabolic-macos/src/views/settings_dialog.rs:487
+#: crates/parabolic-macos/src/views/settings_dialog.rs:447
+#: crates/parabolic-macos/src/views/settings_dialog.rs:557
 msgid "System"
 msgstr "Süsteemi kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:477
+#: crates/parabolic-macos/src/views/settings_dialog.rs:497
+msgid "Automatically Check for Updates"
+msgstr "Kontrolli uuendusi automaatselt"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:512
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Uuenda beetaversioone"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:547
 #, fuzzy
 msgid "Theme:"
 msgstr "Kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:485
+#: crates/parabolic-macos/src/views/settings_dialog.rs:555
 msgid "Light"
 msgstr "Hele kujundus"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:486
+#: crates/parabolic-macos/src/views/settings_dialog.rs:556
 msgid "Dark"
 msgstr "Tume kujundus"
 
@@ -619,9 +628,6 @@ msgstr "Sobib"
 
 #~ msgid "An application restart is required for a change to take effect"
 #~ msgstr "Nende muutuste kasutuselevõtmiseks palun käivita rakendus uuesti"
-
-#~ msgid "Receive Preview Updates"
-#~ msgstr "Uuenda beetaversioone"
 
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Uuenda sõltuvused, nt yt-dlp, beetaversioonideks"
@@ -1902,9 +1908,6 @@ msgstr "Sobib"
 
 #~ msgid "Artists"
 #~ msgstr "Kunstnikud"
-
-#~ msgid "Automatically Check for Updates"
-#~ msgstr "Kontrolli uuendusi automaatselt"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "Kopeeri käsk lõikelauale"

@@ -7,10 +7,10 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
-    NSBackingStoreType, NSGridCellPlacement, NSGridRowAlignment, NSGridView, NSImage,
-    NSPopUpButton, NSTextField, NSToolbar, NSToolbarDelegate, NSToolbarItem, NSView,
-    NSViewController, NSWindow, NSWindowController, NSWindowDelegate, NSWindowStyleMask,
-    NSWindowToolbarStyle,
+    NSBackingStoreType, NSButton, NSControlStateValueOff, NSControlStateValueOn,
+    NSGridCellPlacement, NSGridRowAlignment, NSGridView, NSImage, NSPopUpButton, NSTextField,
+    NSToolbar, NSToolbarDelegate, NSToolbarItem, NSView, NSViewController, NSWindow,
+    NSWindowController, NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
 };
 use objc2_foundation::{
     NSArray, NSLocale, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string,
@@ -198,6 +198,36 @@ define_class!(
     unsafe impl NSWindowDelegate for SettingsDialogController {}
 
     impl SettingsDialogController {
+        #[unsafe(method(allowPreviewUpdatesChanged:))]
+        fn allow_preview_updates_changed(&self, sender: &NSButton) {
+            match config::update_options() {
+                Ok(mut options) => {
+                    options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
+                    if let Err(error) = config::set_update_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
+        #[unsafe(method(automaticallyCheckForUpdatesChanged:))]
+        fn automatically_check_for_updates_changed(&self, sender: &NSButton) {
+            match config::update_options() {
+                Ok(mut options) => {
+                    options.set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
+                    if let Err(error) = config::set_update_options(options) {
+                        error::show_error_alert(error.to_string(), self.mtm());
+                    }
+                }
+                Err(error) => {
+                    error::show_error_alert(error.to_string(), self.mtm());
+                }
+            };
+        }
+
         #[unsafe(method(languageChanged:))]
         fn language_changed(&self, sender: &NSPopUpButton) {
             match config::translation_options() {
@@ -461,7 +491,47 @@ impl SettingsDialogController {
     fn updates_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
         self.wrap_view(match config::update_options() {
-            Ok(options) => NSView::new(self.mtm()),
+            Ok(options) => {
+                let automatically_check_for_updates_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Automatically Check for Updates")),
+                        Some(target),
+                        Some(sel!(automaticallyCheckForUpdatesChanged:)),
+                        self.mtm(),
+                    )
+                };
+                automatically_check_for_updates_checkbox.setState(
+                    if options.automatically_check_for_updates() {
+                        NSControlStateValueOn
+                    } else {
+                        NSControlStateValueOff
+                    },
+                );
+                let allow_preview_updates_checkbox = unsafe {
+                    NSButton::checkboxWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Allow Preview Updates")),
+                        Some(target),
+                        Some(sel!(allowPreviewUpdatesChanged:)),
+                        self.mtm(),
+                    )
+                };
+                allow_preview_updates_checkbox.setState(if options.allow_preview_updates() {
+                    NSControlStateValueOn
+                } else {
+                    NSControlStateValueOff
+                });
+                let grid_view = NSGridView::gridViewWithViews(
+                    &NSArray::from_slice(&[
+                        &*NSArray::from_slice(&[
+                            &automatically_check_for_updates_checkbox as &NSView
+                        ]),
+                        &*NSArray::from_slice(&[&allow_preview_updates_checkbox as &NSView]),
+                    ]),
+                    self.mtm(),
+                );
+                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
+                Retained::into_super(grid_view)
+            }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
                 NSView::new(self.mtm())
