@@ -1,6 +1,9 @@
 use crate::dependencies;
 use semver::Version;
-use std::path::PathBuf;
+use std::{
+    path::{Path, PathBuf},
+    sync::LazyLock,
+};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -8,11 +11,12 @@ pub enum Error {
     Dependencies(#[from] dependencies::Error),
 }
 
-pub fn executable_path() -> PathBuf {
-    if let Some(path) = dependencies::find("ffmpeg", dependencies::SearchOption::Global) {
-        return path;
-    }
-    PathBuf::from("ffmpeg")
+pub fn executable_path() -> &'static Path {
+    static EXECUTABLE_PATH: LazyLock<PathBuf> = LazyLock::new(|| {
+        dependencies::find("ffmpeg", dependencies::SearchOption::Global)
+            .unwrap_or_else(|| PathBuf::from("ffmpeg"))
+    });
+    &EXECUTABLE_PATH
 }
 
 pub fn version() -> Result<Version, Error> {

@@ -1,6 +1,6 @@
 use crate::process;
 use semver::Version;
-use std::{env, path::PathBuf, process::ExitStatus, string::FromUtf8Error};
+use std::{env, ffi::OsStr, path::PathBuf, process::ExitStatus, string::FromUtf8Error};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -75,7 +75,7 @@ pub fn parse_version(value: &str) -> Result<Version, Error> {
     .map_err(|_| Error::InvalidVersion(value.to_owned()))
 }
 
-pub fn version(path: PathBuf, argument: &str, word: usize) -> Result<Version, Error> {
+pub fn version(path: impl AsRef<OsStr>, argument: &str, word: usize) -> Result<Version, Error> {
     let output = process::run(
         path,
         [argument],

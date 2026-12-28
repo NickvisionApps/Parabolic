@@ -8,10 +8,12 @@ use std::{
     ffi::{OsStr, OsString},
     io, mem,
     path::PathBuf,
+    sync::{Mutex, PoisonError},
 };
 
 pub const PROGRESS_PREFIX: &str = "[Parabolic] Progress;";
 pub const YOUTUBE_COOKIES_PLAYER_CLIENTS: &str = "youtube:player_client=default,web_embedded";
+static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -203,17 +205,35 @@ pub fn download_update(
     temporary
         .persist(&destination)
         .map_err(|error| error.error)?;
+    *EXECUTABLE_PATH
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner) = None;
     Ok(destination)
 }
 
 pub fn executable_path() -> PathBuf {
-    if let Some(path) = dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
-        return path;
-    }
-    if let Some(path) = dependencies::find("yt-dlp", dependencies::SearchOption::Global) {
-        return path;
-    }
-    PathBuf::from("yt-dlp")
+    EXECUTABLE_PATH
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .get_or_insert_with(|| {
+            let global = dependencies::find("yt-dlp", dependencies::SearchOption::Global);
+            match dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
+                Some(local)
+                    if global.as_ref().is_none_or(|global| {
+                        dependencies::version(global, "--version", 0)
+                            .ok()
+                            .map(|version| (version.major, version.minor, version.patch))
+                            <= dependencies::version(&local, "--version", 0)
+                                .ok()
+                                .map(|version| (version.major, version.minor, version.patch))
+                    }) =>
+                {
+                    local
+                }
+                _ => global.unwrap_or_else(|| PathBuf::from("yt-dlp")),
+            }
+        })
+        .clone()
 }
 
 pub fn plugins_path() -> Option<PathBuf> {

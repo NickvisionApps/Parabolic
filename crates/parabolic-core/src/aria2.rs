@@ -1,7 +1,10 @@
 use crate::dependencies;
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::{
+    path::{Path, PathBuf},
+    sync::LazyLock,
+};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -124,11 +127,12 @@ impl Progress {
     }
 }
 
-pub fn executable_path() -> PathBuf {
-    if let Some(path) = dependencies::find("aria2c", dependencies::SearchOption::Global) {
-        return path;
-    }
-    PathBuf::from("aria2c")
+pub fn executable_path() -> &'static Path {
+    static EXECUTABLE_PATH: LazyLock<PathBuf> = LazyLock::new(|| {
+        dependencies::find("aria2c", dependencies::SearchOption::Global)
+            .unwrap_or_else(|| PathBuf::from("aria2c"))
+    });
+    &EXECUTABLE_PATH
 }
 
 pub fn version() -> Result<Version, Error> {
