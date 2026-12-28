@@ -48,7 +48,7 @@ pub fn find(name: &str, option: SearchOption) -> Option<PathBuf> {
 }
 
 pub fn parse_version(value: &str) -> Result<Version, Error> {
-    let value = value.trim().trim_start_matches(['v', 'V', 'n']);
+    let value = value.trim().trim_start_matches(['v', 'V', 'n', 'N', '-']);
     if let Ok(version) = Version::parse(value) {
         return Ok(version);
     }

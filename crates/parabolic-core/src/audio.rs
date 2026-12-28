@@ -11,7 +11,6 @@ pub enum Codec {
     Wav,
     Opus,
     Aac,
-    Mp4a,
     Mp3,
 }
 
@@ -30,7 +29,6 @@ impl fmt::Display for Codec {
             Codec::Wav => "WAV",
             Codec::Opus => "OPUS",
             Codec::Aac => "AAC",
-            Codec::Mp4a => "MP4A",
             Codec::Mp3 => "MP3",
         })
     }

@@ -178,12 +178,12 @@ impl Format {
                 Some(audio::Codec::Wav)
             } else if acodec.contains("opus") {
                 Some(audio::Codec::Opus)
-            } else if acodec.contains("aac") {
-                Some(audio::Codec::Aac)
-            } else if acodec.contains("mp4a") {
-                Some(audio::Codec::Mp4a)
-            } else if acodec.contains("mp3") {
+            } else if acodec.contains("mp3")
+                || ["mp4a.40.34", "mp4a.69", "mp4a.6b"].contains(&acodec.as_str())
+            {
                 Some(audio::Codec::Mp3)
+            } else if acodec.contains("aac") || acodec.contains("mp4a") {
+                Some(audio::Codec::Aac)
             } else {
                 None
             },
@@ -216,7 +216,11 @@ impl Format {
                 Some(video::Codec::Av01)
             } else if vcodec.contains("avc1") || vcodec.contains("h264") {
                 Some(video::Codec::H264)
-            } else if vcodec.contains("hevc") || vcodec.contains("h265") {
+            } else if vcodec.contains("hevc")
+                || vcodec.contains("h265")
+                || vcodec.contains("hvc1")
+                || vcodec.contains("hev1")
+            {
                 Some(video::Codec::H265)
             } else {
                 None

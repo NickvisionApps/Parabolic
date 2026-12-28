@@ -9,11 +9,14 @@ use std::{
 pub const CHANGELOG: &str =
     "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
 - Added an option to use DeArrow to discover community titles for YouTube videos
+- Added an option to flatten playlists for faster playlist discovery
 - Improved the storage of credentials directly to the system's keyring
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
 - Fixed an issue where channel tabs and nested playlists were listed as single items instead of their videos
+- Fixed an issue where playlist downloads used expiring media links instead of each video's page, which could fail with a requested format is not available error
 - Fixed an issue where cropping audio thumbnails failed
-- Fixed an issue where downloads with very long titles failed because the file name was too long";
+- Fixed an issue where downloads with very long titles failed because the file name was too long
+- Fixed an issue where custom discovery arguments that print extra output, such as --list-formats, caused discovery to fail";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {

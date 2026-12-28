@@ -50,7 +50,11 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
         return Vec::new();
     }
     let mut items = Vec::new();
-    for line in fs::read_to_string(path).unwrap_or_default().lines() {
+    for line in fs::read_to_string(path)
+        .unwrap_or_default()
+        .trim_start_matches('\u{feff}')
+        .lines()
+    {
         let fields: Vec<&str> = line.split('|').collect();
         if fields.len() > 3 {
             continue;

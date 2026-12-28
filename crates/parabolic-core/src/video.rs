@@ -105,6 +105,8 @@ impl fmt::Display for Resolution {
             f.write_str(&translation::_g("Best"))
         } else if *self == Self::worst() {
             f.write_str(&translation::_g("Worst"))
+        } else if self.width == 0 {
+            write!(f, "{}p", self.height)
         } else {
             write!(f, "{}x{}", self.width, self.height)
         }
@@ -119,6 +121,13 @@ impl FromStr for Resolution {
             Ok(Self::best())
         } else if s == "Worst" || s == translation::_g("Worst") {
             Ok(Self::worst())
+        } else if let Some(height) = s.strip_suffix('p') {
+            Ok(Self {
+                height: height
+                    .parse()
+                    .map_err(|_| Error::InvalidHeight(height.to_owned()))?,
+                width: 0,
+            })
         } else {
             let parts: Vec<&str> = s.split('x').collect();
             if parts.len() != 2 {
@@ -137,9 +146,9 @@ impl FromStr for Resolution {
 
 impl Ord for Resolution {
     fn cmp(&self, other: &Self) -> cmp::Ordering {
-        self.width
-            .cmp(&other.width)
-            .then(self.height.cmp(&other.height))
+        self.height
+            .cmp(&other.height)
+            .then(self.width.cmp(&other.width))
     }
 }
 

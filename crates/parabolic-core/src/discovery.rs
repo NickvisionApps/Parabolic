@@ -47,6 +47,7 @@ pub struct Entry {
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
+    flatten_playlists: bool,
     include_auto_generated_subtitles: bool,
     include_media_id_in_title: bool,
     include_super_resolutions: bool,
@@ -80,14 +81,33 @@ impl Entry {
         let webpage_url = json["webpage_url"].as_str().unwrap_or_default();
         let mut title: String = suggested_filename.into();
         if title.is_empty() {
-            title = json["title"].as_str().unwrap_or_default().to_owned();
+            title = json["title"]
+                .as_str()
+                .map(str::to_owned)
+                .or_else(|| {
+                    Url::parse(url).ok().and_then(|parsed| {
+                        parsed.path_segments().and_then(|mut segments| {
+                            segments
+                                .rfind(|segment| !segment.is_empty())
+                                .map(str::to_owned)
+                        })
+                    })
+                })
+                .unwrap_or_default();
         }
         if options.include_media_id_in_title
-            && let Some(display_id) = json["display_id"]
+            && let Some(id) = json["display_id"]
                 .as_str()
-                .filter(|display_id| !display_id.is_empty())
+                .or_else(|| {
+                    json["id"].as_str().filter(|_| {
+                        json["_type"]
+                            .as_str()
+                            .is_some_and(|kind| kind.starts_with("url"))
+                    })
+                })
+                .filter(|id| !id.is_empty())
         {
-            title += &format!(" [{display_id}]");
+            title += &format!(" [{id}]");
         }
         let mut has_audio_formats = false;
         let mut has_video_formats = false;
@@ -208,6 +228,12 @@ impl Entry {
             suggested_save_folder: suggested_save_folder.into(),
             thumbnail_url: json["thumbnail"]
                 .as_str()
+                .or_else(|| {
+                    json["thumbnails"]
+                        .as_array()
+                        .and_then(|thumbnails| thumbnails.last())
+                        .and_then(|thumbnail| thumbnail["url"].as_str())
+                })
                 .filter(|thumbnail| Url::parse(thumbnail).is_ok())
                 .unwrap_or_default()
                 .to_owned(),
@@ -231,21 +257,14 @@ impl Entry {
                     }
                 })
                 .collect(),
-            url: if playlist_index.is_some() {
-                if Url::parse(url).is_ok()
-                    && ![".m3u8", ".mpd", ".f4m", ".ism"]
-                        .iter()
-                        .any(|manifest| url.contains(manifest))
-                {
-                    url
-                } else if Url::parse(webpage_url).is_ok() {
-                    webpage_url
-                } else {
-                    ""
-                }
-            } else if Url::parse(webpage_url).is_ok() {
+            url: if Url::parse(webpage_url).is_ok() {
                 webpage_url
-            } else if Url::parse(url).is_ok() {
+            } else if Url::parse(url).is_ok()
+                && (playlist_index.is_none()
+                    || ![".m3u8", ".mpd", ".f4m", ".ism"]
+                        .iter()
+                        .any(|manifest| url.contains(manifest)))
+            {
                 url
             } else {
                 ""
@@ -304,6 +323,14 @@ impl PartialEq for Entry {
 }
 
 impl Options {
+    pub fn flatten_playlists(&self) -> bool {
+        self.flatten_playlists
+    }
+
+    pub fn set_flatten_playlists(&mut self, value: bool) {
+        self.flatten_playlists = value;
+    }
+
     pub fn include_auto_generated_subtitles(&self) -> bool {
         self.include_auto_generated_subtitles
     }
@@ -388,6 +415,7 @@ impl Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
+            flatten_playlists: false,
             include_auto_generated_subtitles: true,
             include_media_id_in_title: true,
             include_super_resolutions: true,
@@ -437,10 +465,7 @@ impl Result {
         let suggested_filename = suggested_filename.into();
         let mut result = Self::new(url, json["title"].as_str().unwrap_or(&suggested_filename));
         result.has_suggested_save_folder = !suggested_save_folder.as_os_str().is_empty();
-        match json["entries"]
-            .as_array()
-            .filter(|entries| !entries.is_empty())
-        {
+        match json["entries"].as_array() {
             Some(entries) => {
                 let mut pending: Vec<&Value> = entries.iter().rev().collect();
                 while let Some(entry) = pending.pop() {
@@ -596,6 +621,9 @@ fn discover(
     if discovery_options.limit_characters {
         additional.push("--windows-filenames".into());
     }
+    if discovery_options.flatten_playlists {
+        additional.push("--flat-playlist".into());
+    }
     if discovery_options.use_dearrow {
         additional.push("--use-postprocessor".into());
         additional.push("DeArrow:when=pre_process".into());
@@ -616,26 +644,71 @@ fn discover(
         additional.push("--cookies".into());
         additional.push(extractor_options.cookies_path().into());
     }
+    let arguments = ytdlp::arguments(
+        url,
+        credential,
+        additional,
+        &discovery_options.ytdlp_arguments,
+    );
+    let is_flat = arguments
+        .iter()
+        .rev()
+        .find(|argument| {
+            matches!(
+                argument.to_str(),
+                Some("--flat-playlist" | "--no-flat-playlist")
+            )
+        })
+        .is_some_and(|argument| argument.to_str() == Some("--flat-playlist"));
     let output = process::run(
         ytdlp::executable_path(),
-        ytdlp::arguments(
-            url,
-            credential,
-            additional,
-            &discovery_options.ytdlp_arguments,
-        ),
+        arguments,
         cancellation_token,
         None,
     )?;
     let stdout = String::from_utf8_lossy(&output.stdout);
-    if !stdout.trim_start().starts_with('{') {
+    let Some(line) = stdout.lines().rfind(|line| line.starts_with('{')) else {
         return Err(if output.status.success() {
             Error::InvalidOutput
         } else {
             Error::Failed(String::from_utf8_lossy(&output.stderr).into_owned())
         });
+    };
+    let json = serde_json::from_str::<Value>(line)?;
+    if is_flat
+        && let Some(entries) = json["entries"].as_array()
+        && entries
+            .iter()
+            .any(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
+    {
+        let mut results = Vec::new();
+        for entry in entries {
+            if entry["ie_key"].as_str() == Some("YoutubeTab")
+                && let Some(tab) = entry["url"].as_str()
+            {
+                results.push(discover(
+                    tab,
+                    suggested_save_folder,
+                    suggested_filename,
+                    credential,
+                    cancellation_token,
+                )?);
+            } else if entry.is_object() {
+                results.push(Result::from_ytdlp_json(
+                    entry,
+                    &discovery_options,
+                    url,
+                    suggested_save_folder,
+                    "",
+                ));
+            }
+        }
+        return Ok(Result::from_results(
+            url,
+            json["title"].as_str().unwrap_or(suggested_filename),
+            results,
+        ));
     }
-    let json = serde_json::from_str::<Value>(&stdout)?;
     Ok(Result::from_ytdlp_json(
         &json,
         &discovery_options,
