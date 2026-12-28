@@ -27,13 +27,11 @@ pub enum Error {
     Cancelled,
     #[error(transparent)]
     Io(#[from] io::Error),
-    #[error("failed to read process output")]
-    MissingOutput,
 }
 
 #[derive(Debug, Clone, Default)]
 pub struct CancellationToken {
-    is_canceled: Arc<AtomicBool>,
+    is_cancelled: Arc<AtomicBool>,
 }
 
 impl CancellationToken {
@@ -42,11 +40,11 @@ impl CancellationToken {
     }
 
     pub fn cancel(&self) {
-        self.is_canceled.store(true, Ordering::Release);
+        self.is_cancelled.store(true, Ordering::Release);
     }
 
     pub fn is_cancelled(&self) -> bool {
-        self.is_canceled.load(Ordering::Acquire)
+        self.is_cancelled.load(Ordering::Acquire)
     }
 }
 
@@ -77,8 +75,7 @@ pub fn run(
     command.wrap(KillOnDrop);
     let mut child = command.spawn()?;
     let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
-        let _ = child.kill();
-        return Err(Error::MissingOutput);
+        return Err(io::Error::other("failed to read process output").into());
     };
     thread::scope(|scope| -> Result<Output, Error> {
         let stdout = scope.spawn(|| read_pipe(stdout, output_callback));
