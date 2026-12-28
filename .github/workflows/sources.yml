@@ -3,19 +3,48 @@ on:
   pull_request:
     branches: [ "main" ]
     paths:
+      - ".github/workflows/linux.yml"
+      - ".github/workflows/sources.yml"
       - "Cargo.lock"
+      - "resources/linux/python3-modules.json"
   push:
     branches: [ "main" ]
     paths:
+      - ".github/workflows/linux.yml"
+      - ".github/workflows/sources.yml"
       - "Cargo.lock"
+      - "resources/linux/python3-modules.json"
 name: Sources
 permissions:
   contents: write
   pull-requests: write
 jobs:
+  python-sources:
+    name: "Generate Python Sources"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref }}
+      - name: "Install generator"
+        run: |
+          pip3 install requirements-parser packaging
+          curl -fsSL -o /tmp/flatpak-pip-generator.py https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/pip/flatpak-pip-generator.py
+      - name: "Generate python3-modules.json"
+        run: |
+          version=$(grep -oP 'yt-dlp/releases/download/\K[^/]+' .github/workflows/linux.yml)
+          python3 /tmp/flatpak-pip-generator.py --runtime=org.freedesktop.Sdk//26.08 --prefer-wheels=curl_cffi --output resources/linux/python3-modules "yt-dlp[default,curl-cffi]==$version"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python3-modules
+          path: resources/linux/python3-modules.json
   update-sources:
     name: "Update Sources"
-    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    needs: python-sources
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -32,15 +61,19 @@ jobs:
         run: cargo update
       - name: "Generate cargo-sources.json"
         run: python3 /tmp/flatpak-builder-tools/cargo/flatpak-cargo-generator.py Cargo.lock -o resources/linux/cargo-sources.json
+      - uses: actions/download-artifact@v8
+        with:
+          name: python3-modules
+          path: resources/linux
       - name: "Check for changes"
         id: diff
-        run: echo "changed=$(git diff --quiet -- Cargo.lock resources/linux/cargo-sources.json && echo false || echo true)" >> "$GITHUB_OUTPUT"
+        run: echo "changed=$(git diff --quiet -- Cargo.lock resources/linux/cargo-sources.json resources/linux/python3-modules.json && echo false || echo true)" >> "$GITHUB_OUTPUT"
       - name: "Commit to existing PR"
         if: steps.diff.outputs.changed == 'true' && github.event_name == 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Cargo.lock resources/linux/cargo-sources.json
+          git add Cargo.lock resources/linux/cargo-sources.json resources/linux/python3-modules.json
           git commit -m "chore: Sync sources"
           git push
       - name: "Open PR with sync"
@@ -49,8 +82,9 @@ jobs:
         with:
           commit-message: "chore: Sync sources"
           title: "chore: Sync sources"
-          body: "Automated update of Cargo.lock and resources/linux/cargo-sources.json to match."
+          body: "Automated update of Cargo.lock and the Flatpak sources to match."
           branch: sync-sources
           add-paths: |
             Cargo.lock
             resources/linux/cargo-sources.json
+            resources/linux/python3-modules.json
