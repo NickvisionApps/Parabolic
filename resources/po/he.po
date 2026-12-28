@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:06-0500\n"
+"POT-Creation-Date: 2026-12-28 12:15-0500\n"
 "PO-Revision-Date: 2026-12-01 16:51+0000\n"
 "Last-Translator: Shlomo <109761222+DeveShlomo@users.noreply.github.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -209,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "נא למלא כאן כתובת"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:190
-#: crates/parabolic-macos/src/views/settings_dialog.rs:194
-#: crates/parabolic-macos/src/views/settings_dialog.rs:574
+#: crates/parabolic-macos/src/views/settings_dialog.rs:197
+#: crates/parabolic-macos/src/views/settings_dialog.rs:201
+#: crates/parabolic-macos/src/views/settings_dialog.rs:603
 msgid "Window"
 msgstr ""
 
@@ -247,134 +247,190 @@ msgstr "הוסף"
 msgid "Add Download"
 msgstr "הוסף הורדה"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:110
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:121
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:120
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
+#: crates/parabolic-macos/src/views/settings_dialog.rs:131
 #, fuzzy
 msgid "Discovery"
 msgstr "טעינה"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:130
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
+#: crates/parabolic-macos/src/views/settings_dialog.rs:141
 msgid "Downloads"
 msgstr "הורדות"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:140
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
+#: crates/parabolic-macos/src/views/settings_dialog.rs:147
+#: crates/parabolic-macos/src/views/settings_dialog.rs:151
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:150
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
+#: crates/parabolic-macos/src/views/settings_dialog.rs:157
+#: crates/parabolic-macos/src/views/settings_dialog.rs:161
 msgid "History"
 msgstr "היסטוריה"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:160
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
+#: crates/parabolic-macos/src/views/settings_dialog.rs:167
+#: crates/parabolic-macos/src/views/settings_dialog.rs:171
 #, fuzzy
 msgid "Postprocessing"
 msgstr "בתהליך"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:170
-#: crates/parabolic-macos/src/views/settings_dialog.rs:174
+#: crates/parabolic-macos/src/views/settings_dialog.rs:177
+#: crates/parabolic-macos/src/views/settings_dialog.rs:181
 #, fuzzy
 msgid "Translation"
 msgstr "שפת תרגום"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:184
+#: crates/parabolic-macos/src/views/settings_dialog.rs:187
+#: crates/parabolic-macos/src/views/settings_dialog.rs:191
 #, fuzzy
 msgid "Updates"
 msgstr "עדכון"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:610
-#, fuzzy
-msgid "Preferred Video Codec:"
-msgstr "מקודד וידאו מועדף"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:646
-#, fuzzy
-msgid "Preferred Audio Codec:"
-msgstr "מפענח שמע מועדף"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:684
-#, fuzzy
-msgid "Preferred Frame Rate:"
-msgstr "קצב תמוניות מועדף"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:718
-#, fuzzy
-msgid "Preferred Subtitle Format:"
-msgstr "תסדיר כתוביות מועדף"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:782
 msgid "Include Auto-Generated Subtitles"
 msgstr "כלול כתוביות אוטומטיות"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#: crates/parabolic-macos/src/views/settings_dialog.rs:797
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "הוספת מזהה וידאו לכותרת"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+#: crates/parabolic-macos/src/views/settings_dialog.rs:812
 msgid "Include Super Resolution Formats"
 msgstr "לכלול תסדירי רזולוציות על"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
 msgid "Limit Filename Characters"
 msgstr "הגבל תווים בשם קובץ"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:840
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "מקודד וידאו מועדף"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+msgid ""
+"Show only video formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "מפענח שמע מועדף"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+msgid ""
+"Show only audio formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "קצב תמוניות מועדף"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+msgid ""
+"Show only video formats with this frame rate, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "תסדיר כתוביות מועדף"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+msgid ""
+"Load playlists faster by skipping each video's formats, subtitles and other "
+"details."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "הוספת הקידוד הייחודי של הסרטון לשם הקובץ"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+msgid "Replace YouTube titles with community-written ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:946
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "פרמטרים להורדה ב-yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:963
+#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+msgid "System"
+msgstr "מערכת"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
 #, fuzzy
 msgid "Language:"
 msgstr "שפה"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:971
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
-msgid "System"
-msgstr "מערכת"
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+#, fuzzy
+msgid "Restart the app to use the new language."
+msgstr "יש להפעיל את היישום מחדש על מנת לשחרר את קבוצת המפתחות."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
 msgid "Automatically Check for Updates"
 msgstr "בדיקת עדכונים אוטומטית"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "קבל עדכוני גרסאות beta"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
-#, fuzzy
-msgid "Theme:"
-msgstr "ערכת נושא"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
 #, fuzzy
 msgid "Light"
 msgstr "בהיר"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
 #, fuzzy
 msgid "Dark"
 msgstr "כהה"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#, fuzzy
+msgid "Theme:"
+msgstr "ערכת נושא"
 
 #: crates/parabolic-windows/src/views/main_view.rs:234
 msgid "Preview"
@@ -420,6 +476,43 @@ msgstr "הגדרות"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "אישור"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing video formats to show available to download"
+#~ msgstr "העדפת מפענח זה בעת טעינת סוגי וידאו זמינים להורדה"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing audio formats to show available to download"
+#~ msgstr "העדפת מפענח זה בעת פיענוח סוגי שמע כדי להציג את הזמינות להורדה"
+
+#~ msgid ""
+#~ "Prefer this frame rate when parsing video formats to show available to "
+#~ "download"
+#~ msgstr "העדפת קצב התמוניות הזה בעת פיענוח סוגי וידאו להצגה שזמינים להורדה"
+
+#~ msgid "Prefer this subtitle file format when downloading"
+#~ msgstr "העדפת תסדיר כתוביות זה בזמן ההורדה"
+
+#~ msgid ""
+#~ "Show auto-generated subtitles to download in addition to available "
+#~ "subtitles"
+#~ msgstr "הצג כתוביות שנוצרו אוטומטית בנוסף לכתוביות הקיימות"
+
+#~ msgid ""
+#~ "Show super (AI-scaled) resolution formats to download in addition to "
+#~ "regular formats"
+#~ msgstr ""
+#~ "להציג רזולוציות על (קנה מידה מתואם עם בינה מלאכותית) להורדה בנוסף "
+#~ "לתסדירים הרגילים"
+
+#~ msgid "Restrict characters in filenames to those supported only by Windows"
+#~ msgstr "הגבל את התווים בשמות הקבצים רק לתווים הנתמכים ב־Windows"
+
+#~ msgid "Specify extra arguments to pass to yt-dlp"
+#~ msgstr "ציון פרמטרים נוספים להעברה ל־yt-dlp"
+
+#~ msgid "An application restart is required for a change to take effect"
+#~ msgstr "נדרשת הפעלה מחדש של היישום כדי שהשינויים ייכנסו לתוקף"
 
 #, c++-format
 #~ msgid "{} items"
@@ -677,9 +770,6 @@ msgstr "אישור"
 #~ msgid "User Interface"
 #~ msgstr "ממשק משתמש"
 
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "נדרשת הפעלה מחדש של היישום כדי שהשינויים ייכנסו לתוקף"
-
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "עדכן תלויות, כגון yt-dlp, לגרסאות בטא"
 
@@ -700,40 +790,6 @@ msgstr "אישור"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "דרוס קבצים קיימים"
-
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr "הגבל את התווים בשמות הקבצים רק לתווים הנתמכים ב־Windows"
-
-#~ msgid "Add the media's id to its default title"
-#~ msgstr "הוספת הקידוד הייחודי של הסרטון לשם הקובץ"
-
-#~ msgid ""
-#~ "Show auto-generated subtitles to download in addition to available "
-#~ "subtitles"
-#~ msgstr "הצג כתוביות שנוצרו אוטומטית בנוסף לכתוביות הקיימות"
-
-#~ msgid ""
-#~ "Show super (AI-scaled) resolution formats to download in addition to "
-#~ "regular formats"
-#~ msgstr ""
-#~ "להציג רזולוציות על (קנה מידה מתואם עם בינה מלאכותית) להורדה בנוסף "
-#~ "לתסדירים הרגילים"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing video formats to show available to download"
-#~ msgstr "העדפת מפענח זה בעת טעינת סוגי וידאו זמינים להורדה"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing audio formats to show available to download"
-#~ msgstr "העדפת מפענח זה בעת פיענוח סוגי שמע כדי להציג את הזמינות להורדה"
-
-#~ msgid "Prefer this subtitle file format when downloading"
-#~ msgstr "העדפת תסדיר כתוביות זה בזמן ההורדה"
-
-#~ msgid ""
-#~ "Prefer this frame rate when parsing video formats to show available to "
-#~ "download"
-#~ msgstr "העדפת קצב התמוניות הזה בעת פיענוח סוגי וידאו להצגה שזמינים להורדה"
 
 #~ msgid "Downloader"
 #~ msgstr "מוריד"
@@ -791,9 +847,6 @@ msgstr "אישור"
 
 #~ msgid "The minimum size of which to split a file (in MiB)"
 #~ msgstr "הגודל המינימלי לפיצול קובץ (ב-MiB)"
-
-#~ msgid "Specify extra arguments to pass to yt-dlp"
-#~ msgstr "ציון פרמטרים נוספים להעברה ל־yt-dlp"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "פרמטרים לטעינה של yt-dlp"
@@ -1476,9 +1529,6 @@ msgstr "אישור"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "מקביל לפקודה -k"
-
-#~ msgid "Extra arguments to pass to yt-dlp when discovering media"
-#~ msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
 
 #~ msgid "Enter args here"
 #~ msgstr "פרמטרים נוספים"
@@ -2186,9 +2236,6 @@ msgstr "אישור"
 
 #~ msgid "Reset to default"
 #~ msgstr "איפוס לברירות המחדל"
-
-#~ msgid "Restart the app to unlock the keyring."
-#~ msgstr "יש להפעיל את היישום מחדש על מנת לשחרר את קבוצת המפתחות."
 
 #~ msgid "Restart To Apply Theme?"
 #~ msgstr "להפעיל מחדש על מנת להחיל את ערכת הנושא?"

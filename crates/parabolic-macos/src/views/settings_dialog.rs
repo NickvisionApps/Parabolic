@@ -7,11 +7,11 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
-    NSBackingStoreType, NSButton, NSControlStateValueOff, NSControlStateValueOn,
-    NSControlTextEditingDelegate, NSGridCell, NSGridCellPlacement, NSGridRowAlignment, NSGridView,
-    NSImage, NSPopUpButton, NSTextField, NSTextFieldDelegate, NSToolbar, NSToolbarDelegate,
-    NSToolbarItem, NSView, NSViewController, NSWindow, NSWindowController, NSWindowDelegate,
-    NSWindowStyleMask, NSWindowToolbarStyle,
+    NSBackingStoreType, NSButton, NSColor, NSControlStateValueOff, NSControlStateValueOn,
+    NSControlTextEditingDelegate, NSFont, NSGridCell, NSGridCellPlacement, NSGridRowAlignment,
+    NSGridView, NSImage, NSPopUpButton, NSTextField, NSTextFieldDelegate, NSToolbar,
+    NSToolbarDelegate, NSToolbarItem, NSView, NSViewController, NSWindow, NSWindowController,
+    NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
 };
 use objc2_foundation::{
     NSArray, NSLocale, NSNotification, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString,
@@ -31,6 +31,13 @@ pub struct Ivars {
     translation_tab_view_controller: OnceCell<Retained<NSViewController>>,
     updates_tab_view_controller: OnceCell<Retained<NSViewController>>,
     window_tab_view_controller: OnceCell<Retained<NSViewController>>,
+}
+
+#[derive(Debug)]
+struct SettingsDialogControllerRow<'a> {
+    control: &'a NSView,
+    label: Option<&'a NSTextField>,
+    subtitle: Option<String>,
 }
 
 define_class!(
@@ -557,6 +564,28 @@ define_class!(
     }
 );
 
+impl<'a> SettingsDialogControllerRow<'a> {
+    fn new(control: &'a NSView, label: Option<&'a NSTextField>, subtitle: Option<String>) -> Self {
+        Self {
+            control,
+            label,
+            subtitle,
+        }
+    }
+
+    fn control(&self) -> &'a NSView {
+        self.control
+    }
+
+    fn label(&self) -> Option<&'a NSTextField> {
+        self.label
+    }
+
+    fn subtitle(&self) -> Option<&str> {
+        self.subtitle.as_deref()
+    }
+}
+
 impl SettingsDialogController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let window = unsafe {
@@ -593,23 +622,19 @@ impl SettingsDialogController {
 
     fn aria2_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::aria2_options() {
-            Ok(options) => NSView::new(self.mtm()),
+        match config::aria2_options() {
+            Ok(options) => self.wrap_view(&[]),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn discovery_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::discovery_options() {
+        match config::discovery_options() {
             Ok(options) => {
-                let preferred_video_codec_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Preferred Video Codec:")),
-                    self.mtm(),
-                );
                 let preferred_video_codec_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -642,10 +667,6 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let preferred_audio_codec_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
-                    self.mtm(),
-                );
                 let preferred_audio_codec_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -680,10 +701,6 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let preferred_frame_rate_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Preferred Frame Rate:")),
-                    self.mtm(),
-                );
                 let preferred_frame_rate_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -714,10 +731,6 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let preferred_subtitle_format_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Preferred Subtitle Format:")),
-                    self.mtm(),
-                );
                 let preferred_subtitle_format_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -835,10 +848,6 @@ impl SettingsDialogController {
                 } else {
                     NSControlStateValueOff
                 });
-                let ytdlp_arguments_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("yt-dlp Arguments:")),
-                    self.mtm(),
-                );
                 let ytdlp_arguments_field = NSTextField::textFieldWithString(
                     &NSString::from_str(options.ytdlp_arguments()),
                     self.mtm(),
@@ -848,121 +857,156 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let grid_view = NSGridView::gridViewWithViews(
-                    &NSArray::from_slice(&[
-                        &*NSArray::from_slice(&[
-                            &preferred_video_codec_label as &NSView,
-                            &preferred_video_codec_popup as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &preferred_audio_codec_label as &NSView,
-                            &preferred_audio_codec_popup as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &preferred_frame_rate_label as &NSView,
-                            &preferred_frame_rate_popup as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &preferred_subtitle_format_label as &NSView,
-                            &preferred_subtitle_format_popup as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &flatten_playlists_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &include_auto_generated_subtitles_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &include_media_id_in_title_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &include_super_resolutions_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &limit_characters_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(self.mtm()),
-                            &use_dearrow_checkbox as &NSView,
-                        ]),
-                        &*NSArray::from_slice(&[
-                            &ytdlp_arguments_label as &NSView,
-                            &ytdlp_arguments_field as &NSView,
-                        ]),
-                    ]),
-                    self.mtm(),
-                );
-                grid_view
-                    .columnAtIndex(0)
-                    .setXPlacement(NSGridCellPlacement::Trailing);
-                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
-                grid_view.setRowSpacing(10.0);
-                Retained::into_super(grid_view)
+                self.wrap_view(&[
+                    SettingsDialogControllerRow::new(
+                        &preferred_video_codec_popup,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Preferred Video Codec:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Show only video formats with this codec, or all of them when none match.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &preferred_audio_codec_popup,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Show only audio formats with this codec, or all of them when none match.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &preferred_frame_rate_popup,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Preferred Frame Rate:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Show only video formats with this frame rate, or all of them when none match.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &preferred_subtitle_format_popup,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("Preferred Subtitle Format:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Save subtitles in this format. Any saves them as VTT.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &flatten_playlists_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Load playlists faster by skipping each video's formats, subtitles and other details.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &include_auto_generated_subtitles_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Offer automatically generated subtitles as well as uploaded ones.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &include_media_id_in_title_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Add the media's ID to the end of its title.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &include_super_resolutions_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Offer AI-upscaled video formats as well as original ones.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &limit_characters_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Replace characters that Windows does not allow in filenames.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &use_dearrow_checkbox,
+                        None,
+                        Some(translation::_g(
+                            "Replace YouTube titles with community-written ones.",
+                        )),
+                    ),
+                    SettingsDialogControllerRow::new(
+                        &ytdlp_arguments_field,
+                        Some(&NSTextField::labelWithString(
+                            &NSString::from_str(&translation::_g("yt-dlp Arguments:")),
+                            self.mtm(),
+                        )),
+                        Some(translation::_g(
+                            "Extra arguments to pass to yt-dlp during discovery.",
+                        )),
+                    ),
+                ])
             }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn downloads_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::download_options() {
-            Ok(options) => NSView::new(self.mtm()),
+        match config::download_options() {
+            Ok(options) => self.wrap_view(&[]),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn extractor_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::extractor_options() {
-            Ok(options) => NSView::new(self.mtm()),
+        match config::extractor_options() {
+            Ok(options) => self.wrap_view(&[]),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn history_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::history_options() {
-            Ok(options) => NSView::new(self.mtm()),
+        match config::history_options() {
+            Ok(options) => self.wrap_view(&[]),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn postprocessing_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::postprocessing_options() {
-            Ok(options) => NSView::new(self.mtm()),
+        match config::postprocessing_options() {
+            Ok(options) => self.wrap_view(&[]),
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn translation_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::translation_options() {
+        match config::translation_options() {
             Ok(options) => {
-                let language_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Language:")),
-                    self.mtm(),
-                );
                 let language_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -996,30 +1040,25 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let grid_view = NSGridView::gridViewWithViews(
-                    &NSArray::from_slice(&[&*NSArray::from_slice(&[
-                        &language_label as &NSView,
-                        &language_popup as &NSView,
-                    ])]),
-                    self.mtm(),
-                );
-                grid_view
-                    .columnAtIndex(0)
-                    .setXPlacement(NSGridCellPlacement::Trailing);
-                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
-                grid_view.setRowSpacing(10.0);
-                Retained::into_super(grid_view)
+                self.wrap_view(&[SettingsDialogControllerRow::new(
+                    &language_popup,
+                    Some(&NSTextField::labelWithString(
+                        &NSString::from_str(&translation::_g("Language:")),
+                        self.mtm(),
+                    )),
+                    Some(translation::_g("Restart the app to use the new language.")),
+                )])
             }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn updates_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::update_options() {
+        match config::update_options() {
             Ok(options) => {
                 let automatically_check_for_updates_checkbox = unsafe {
                     NSButton::checkboxWithTitle_target_action(
@@ -1049,34 +1088,26 @@ impl SettingsDialogController {
                 } else {
                     NSControlStateValueOff
                 });
-                let grid_view = NSGridView::gridViewWithViews(
-                    &NSArray::from_slice(&[
-                        &*NSArray::from_slice(&[
-                            &automatically_check_for_updates_checkbox as &NSView
-                        ]),
-                        &*NSArray::from_slice(&[&allow_preview_updates_checkbox as &NSView]),
-                    ]),
-                    self.mtm(),
-                );
-                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
-                grid_view.setRowSpacing(10.0);
-                Retained::into_super(grid_view)
+                self.wrap_view(&[
+                    SettingsDialogControllerRow::new(
+                        &automatically_check_for_updates_checkbox,
+                        None,
+                        None,
+                    ),
+                    SettingsDialogControllerRow::new(&allow_preview_updates_checkbox, None, None),
+                ])
             }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
     fn window_tab_view_controller(&self) -> Retained<NSViewController> {
         let target: &AnyObject = self;
-        self.wrap_view(match config::window_options() {
+        match config::window_options() {
             Ok(options) => {
-                let theme_label = NSTextField::labelWithString(
-                    &NSString::from_str(&translation::_g("Theme:")),
-                    self.mtm(),
-                );
                 let theme_popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
                     NSRect::default(),
@@ -1096,28 +1127,96 @@ impl SettingsDialogController {
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
-                let grid_view = NSGridView::gridViewWithViews(
-                    &NSArray::from_slice(&[&*NSArray::from_slice(&[
-                        &theme_label as &NSView,
-                        &theme_popup as &NSView,
-                    ])]),
-                    self.mtm(),
-                );
-                grid_view
-                    .columnAtIndex(0)
-                    .setXPlacement(NSGridCellPlacement::Trailing);
-                grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
-                grid_view.setRowSpacing(10.0);
-                Retained::into_super(grid_view)
+                self.wrap_view(&[SettingsDialogControllerRow::new(
+                    &theme_popup,
+                    Some(&NSTextField::labelWithString(
+                        &NSString::from_str(&translation::_g("Theme:")),
+                        self.mtm(),
+                    )),
+                    None,
+                )])
             }
             Err(error) => {
                 error::show_error_alert(error.to_string(), self.mtm());
-                NSView::new(self.mtm())
+                self.wrap_view(&[])
             }
-        })
+        }
     }
 
-    fn wrap_view(&self, view: Retained<NSView>) -> Retained<NSViewController> {
+    fn wrap_view(&self, rows: &[SettingsDialogControllerRow]) -> Retained<NSViewController> {
+        let view = if rows.is_empty() {
+            NSView::new(self.mtm())
+        } else {
+            let mut grid_rows = Vec::new();
+            let mut padded_rows = Vec::new();
+            for row in rows {
+                if !grid_rows.is_empty() {
+                    padded_rows.push(grid_rows.len() as isize);
+                }
+                match row.label() {
+                    Some(label) => {
+                        grid_rows.push(NSArray::from_slice(&[label as &NSView, row.control()]))
+                    }
+                    None => grid_rows.push(NSArray::from_slice(&[
+                        &*NSGridCell::emptyContentView(self.mtm()),
+                        row.control(),
+                    ])),
+                }
+                if let Some(subtitle) = row.subtitle() {
+                    let indent = if row.label().is_none() { 22.0 } else { 0.0 };
+                    let label = NSTextField::wrappingLabelWithString(
+                        &NSString::from_str(subtitle),
+                        self.mtm(),
+                    );
+                    label.setFont(Some(&NSFont::systemFontOfSize(
+                        NSFont::smallSystemFontSize(),
+                    )));
+                    label.setPreferredMaxLayoutWidth(250.0 - indent);
+                    label.setSelectable(false);
+                    label.setTextColor(Some(&NSColor::secondaryLabelColor()));
+                    label.setTranslatesAutoresizingMaskIntoConstraints(false);
+                    let subtitle_view = NSView::new(self.mtm());
+                    subtitle_view.addSubview(&label);
+                    label
+                        .bottomAnchor()
+                        .constraintEqualToAnchor(&subtitle_view.bottomAnchor())
+                        .setActive(true);
+                    label
+                        .leadingAnchor()
+                        .constraintEqualToAnchor_constant(&subtitle_view.leadingAnchor(), indent)
+                        .setActive(true);
+                    label
+                        .topAnchor()
+                        .constraintEqualToAnchor(&subtitle_view.topAnchor())
+                        .setActive(true);
+                    label
+                        .trailingAnchor()
+                        .constraintEqualToAnchor(&subtitle_view.trailingAnchor())
+                        .setActive(true);
+                    label
+                        .widthAnchor()
+                        .constraintEqualToConstant(250.0 - indent)
+                        .setActive(true);
+                    grid_rows.push(NSArray::from_slice(&[
+                        &*NSGridCell::emptyContentView(self.mtm()),
+                        &*subtitle_view,
+                    ]));
+                }
+            }
+            let grid_view = NSGridView::gridViewWithViews(
+                &NSArray::from_retained_slice(&grid_rows),
+                self.mtm(),
+            );
+            grid_view
+                .columnAtIndex(0)
+                .setXPlacement(NSGridCellPlacement::Trailing);
+            grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
+            grid_view.setRowSpacing(4.0);
+            for index in padded_rows {
+                grid_view.rowAtIndex(index).setTopPadding(6.0);
+            }
+            Retained::into_super(grid_view)
+        };
         let root_view = NSView::new(self.mtm());
         view.setTranslatesAutoresizingMaskIntoConstraints(false);
         root_view.addSubview(&view);

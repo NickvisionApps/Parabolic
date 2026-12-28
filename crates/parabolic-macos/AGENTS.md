@@ -19,8 +19,9 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - Use `ns_string!` for literals (identifiers, key equivalents, symbol names) and `NSString::from_str(&translation::_g(...))` for translated text.
 - Menus are built item by item in `set_main_menu`, using the standard AppKit selectors where one exists.
 - Use `…` (not `...`) on menu items that need more input, SF Symbols with an accessibility description for toolbar images, and a trailing colon on form labels (`"Theme:"`).
-- Settings tabs have one `<group>_tab_view_controller` method each. It reads its options group, shows an error alert and uses an empty `NSView` if that fails, and returns the view through `wrap_view`. Forms are `NSGridView` rows of label and control.
-- In settings tabs, popup buttons and text fields are 250 points wide and grid rows are 10 points apart. `selectTab:` resizes the window to the tab's fitting height, keeping its top edge and width.
+- Settings tabs have one `<group>_tab_view_controller` method each. It reads its options group, shows an error alert and passes no rows if that fails, and passes its settings to `wrap_view` as `SettingsDialogControllerRow`s (control, form label, subtitle).
+- `wrap_view` builds every tab's `NSGridView`: 4 points between a control and its subtitle, 10 points between settings, and subtitles indented 22 points under a checkbox (a row without a label). Popup buttons and text fields are 250 points wide. `selectTab:` resizes the window to the tab's fitting height, keeping its top edge and width.
+- Setting subtitles end with a period.
 - Toolbar items and settings tabs have a deliberate on-screen order: never alphabetize or otherwise reorder it unless asked. The allowed, default and selectable identifier lists follow that order. Alphabetize only their code (instance variables, `match` or `if` branches and methods), including inside `define_class!`.
 
 ## Upkeep

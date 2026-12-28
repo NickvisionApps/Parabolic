@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:06-0500\n"
+"POT-Creation-Date: 2026-12-28 12:15-0500\n"
 "PO-Revision-Date: 2026-12-08 06:51+0000\n"
 "Last-Translator: Pavel Miniutka <miniduck@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Belarusian <https://hosted.weblate.org/projects/nickvision-"
@@ -209,9 +209,9 @@ msgid "Enter Full Screen"
 msgstr "Увядзіце URL-адрас"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:190
-#: crates/parabolic-macos/src/views/settings_dialog.rs:194
-#: crates/parabolic-macos/src/views/settings_dialog.rs:574
+#: crates/parabolic-macos/src/views/settings_dialog.rs:197
+#: crates/parabolic-macos/src/views/settings_dialog.rs:201
+#: crates/parabolic-macos/src/views/settings_dialog.rs:603
 msgid "Window"
 msgstr ""
 
@@ -247,129 +247,184 @@ msgstr "Дадаць"
 msgid "Add Download"
 msgstr "Новая спампоўка"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:110
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:121
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:120
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
+#: crates/parabolic-macos/src/views/settings_dialog.rs:131
 #, fuzzy
 msgid "Discovery"
 msgstr "Выявіць"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:130
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
+#: crates/parabolic-macos/src/views/settings_dialog.rs:141
 msgid "Downloads"
 msgstr "Спампоўванні"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:140
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
+#: crates/parabolic-macos/src/views/settings_dialog.rs:147
+#: crates/parabolic-macos/src/views/settings_dialog.rs:151
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:150
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
+#: crates/parabolic-macos/src/views/settings_dialog.rs:157
+#: crates/parabolic-macos/src/views/settings_dialog.rs:161
 msgid "History"
 msgstr "Гісторыя"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:160
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
+#: crates/parabolic-macos/src/views/settings_dialog.rs:167
+#: crates/parabolic-macos/src/views/settings_dialog.rs:171
 msgid "Postprocessing"
 msgstr "Постапрацоўка"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:170
-#: crates/parabolic-macos/src/views/settings_dialog.rs:174
+#: crates/parabolic-macos/src/views/settings_dialog.rs:177
+#: crates/parabolic-macos/src/views/settings_dialog.rs:181
 #, fuzzy
 msgid "Translation"
 msgstr "Мова"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:184
+#: crates/parabolic-macos/src/views/settings_dialog.rs:187
+#: crates/parabolic-macos/src/views/settings_dialog.rs:191
 msgid "Updates"
 msgstr "Абнаўленні"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:610
-#, fuzzy
-msgid "Preferred Video Codec:"
-msgstr "Прыярытэтны відэакодэк"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:646
-#, fuzzy
-msgid "Preferred Audio Codec:"
-msgstr "Прыярытэтны аўдыякодэк"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:684
-#, fuzzy
-msgid "Preferred Frame Rate:"
-msgstr "Прыярытэтная частата кадраў"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:718
-#, fuzzy
-msgid "Preferred Subtitle Format:"
-msgstr "Прыярытэтны фармат субцітраў"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:782
 msgid "Include Auto-Generated Subtitles"
 msgstr "Уключаць аўтаматычна згенерыраваныя субцітры"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#: crates/parabolic-macos/src/views/settings_dialog.rs:797
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Уключаць ідэнтыфікатар медыя ў загаловак"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+#: crates/parabolic-macos/src/views/settings_dialog.rs:812
 msgid "Include Super Resolution Formats"
 msgstr "Уключыць фарматы з высокай раздзяляльнасцю"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
 msgid "Limit Filename Characters"
 msgstr "Абмежаваць сімвалы ў назвах файлаў"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:840
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Прыярытэтны відэакодэк"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+msgid ""
+"Show only video formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Прыярытэтны аўдыякодэк"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+msgid ""
+"Show only audio formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Прыярытэтная частата кадраў"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+msgid ""
+"Show only video formats with this frame rate, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Прыярытэтны фармат субцітраў"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+msgid ""
+"Load playlists faster by skipping each video's formats, subtitles and other "
+"details."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "Уключаць ідэнтыфікатар медыя ў яго прадвызначаны загаловак"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+msgid "Replace YouTube titles with community-written ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:946
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Аргументы спампоўвання yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:963
-msgid "Language:"
-msgstr ""
+#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры выяўленні медыя"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:971
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
 msgid "System"
 msgstr "Сістэмная"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
+msgid "Language:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+msgid "Restart the app to use the new language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
 msgid "Automatically Check for Updates"
 msgstr "Аўтаматычна правяраць наяўнасць абнаўленняў"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Атрымліваць перадпрагляд абнаўленняў"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
-#, fuzzy
-msgid "Theme:"
-msgstr "Тэма"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
 msgid "Light"
 msgstr "Светлая"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
 msgid "Dark"
 msgstr "Цёмная"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#, fuzzy
+msgid "Theme:"
+msgstr "Тэма"
 
 #: crates/parabolic-windows/src/views/main_view.rs:234
 msgid "Preview"
@@ -415,6 +470,52 @@ msgstr "Налады"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "ОК"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing video formats to show available to download"
+#~ msgstr ""
+#~ "Аддаваць перавагу гэтаму кодэку пры аналізе даступных для спампоўвання "
+#~ "відэафарматаў"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing audio formats to show available to download"
+#~ msgstr ""
+#~ "Аддаваць перавагу гэтаму кодэку пры аналізе даступных для спампоўвання "
+#~ "аўдыяфарматаў"
+
+#~ msgid ""
+#~ "Prefer this frame rate when parsing video formats to show available to "
+#~ "download"
+#~ msgstr ""
+#~ "Аддаваць перавагу гэтай частаце кадраў пры аналізе даступных для "
+#~ "спампоўвання відэафарматаў"
+
+#~ msgid "Prefer this subtitle file format when downloading"
+#~ msgstr "Аддаваць перавагу гэтаму фармату субцітраў пры спампоўванні"
+
+#~ msgid ""
+#~ "Show auto-generated subtitles to download in addition to available "
+#~ "subtitles"
+#~ msgstr ""
+#~ "Прадстаўляць для спампоўвання аўтаматычна згенерыраваныя субцітры ў "
+#~ "дадатак да наяўных"
+
+#~ msgid ""
+#~ "Show super (AI-scaled) resolution formats to download in addition to "
+#~ "regular formats"
+#~ msgstr ""
+#~ "Паказваць фарматы з высокай раздзяляльнасцю (маштабаваныя з дапамогай ШІ) "
+#~ "для спампоўвання ў дадатак да звычайных фарматаў"
+
+#~ msgid "Restrict characters in filenames to those supported only by Windows"
+#~ msgstr ""
+#~ "Абмяжоўваць сімвалы ў назвах файлаў толькі тымі, якія падтрымлівае Windows"
+
+#~ msgid "Specify extra arguments to pass to yt-dlp"
+#~ msgstr "Укажыце дадатковыя аргументы для перадачы ў yt-dlp"
+
+#~ msgid "An application restart is required for a change to take effect"
+#~ msgstr "Каб змяненні ўступілі ў сілу, патрабуецца перазапуск праграмы"
 
 #, c++-format
 #~ msgid "{} items"
@@ -676,9 +777,6 @@ msgstr "ОК"
 #~ msgid "User Interface"
 #~ msgstr "Інтэрфейс"
 
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "Каб змяненні ўступілі ў сілу, патрабуецца перазапуск праграмы"
-
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Абнаўляць залежнасці, такія як yt-dlp, да бэта-версій"
 
@@ -701,49 +799,6 @@ msgstr "ОК"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Перазапісваць існуючыя файлы"
-
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr ""
-#~ "Абмяжоўваць сімвалы ў назвах файлаў толькі тымі, якія падтрымлівае Windows"
-
-#~ msgid "Add the media's id to its default title"
-#~ msgstr "Уключаць ідэнтыфікатар медыя ў яго прадвызначаны загаловак"
-
-#~ msgid ""
-#~ "Show auto-generated subtitles to download in addition to available "
-#~ "subtitles"
-#~ msgstr ""
-#~ "Прадстаўляць для спампоўвання аўтаматычна згенерыраваныя субцітры ў "
-#~ "дадатак да наяўных"
-
-#~ msgid ""
-#~ "Show super (AI-scaled) resolution formats to download in addition to "
-#~ "regular formats"
-#~ msgstr ""
-#~ "Паказваць фарматы з высокай раздзяляльнасцю (маштабаваныя з дапамогай ШІ) "
-#~ "для спампоўвання ў дадатак да звычайных фарматаў"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing video formats to show available to download"
-#~ msgstr ""
-#~ "Аддаваць перавагу гэтаму кодэку пры аналізе даступных для спампоўвання "
-#~ "відэафарматаў"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing audio formats to show available to download"
-#~ msgstr ""
-#~ "Аддаваць перавагу гэтаму кодэку пры аналізе даступных для спампоўвання "
-#~ "аўдыяфарматаў"
-
-#~ msgid "Prefer this subtitle file format when downloading"
-#~ msgstr "Аддаваць перавагу гэтаму фармату субцітраў пры спампоўванні"
-
-#~ msgid ""
-#~ "Prefer this frame rate when parsing video formats to show available to "
-#~ "download"
-#~ msgstr ""
-#~ "Аддаваць перавагу гэтай частаце кадраў пры аналізе даступных для "
-#~ "спампоўвання відэафарматаў"
 
 #~ msgid "Downloader"
 #~ msgstr "Менеджар спамповак"
@@ -802,9 +857,6 @@ msgstr "ОК"
 
 #~ msgid "The minimum size of which to split a file (in MiB)"
 #~ msgstr "Мінімальны памер, на які паздзяляць файл (у MiB)"
-
-#~ msgid "Specify extra arguments to pass to yt-dlp"
-#~ msgstr "Укажыце дадатковыя аргументы для перадачы ў yt-dlp"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "Аргументы выяўлення yt-dlp"
@@ -1504,9 +1556,6 @@ msgstr "ОК"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "Адпавядае параметру -k"
-
-#~ msgid "Extra arguments to pass to yt-dlp when discovering media"
-#~ msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры выяўленні медыя"
 
 #~ msgid "Enter args here"
 #~ msgstr "Увядзіце аргументы"

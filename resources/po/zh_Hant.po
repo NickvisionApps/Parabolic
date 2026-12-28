@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:06-0500\n"
+"POT-Creation-Date: 2026-12-28 12:15-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -208,9 +208,9 @@ msgid "Enter Full Screen"
 msgstr "請在這裡輸入 URL"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:190
-#: crates/parabolic-macos/src/views/settings_dialog.rs:194
-#: crates/parabolic-macos/src/views/settings_dialog.rs:574
+#: crates/parabolic-macos/src/views/settings_dialog.rs:197
+#: crates/parabolic-macos/src/views/settings_dialog.rs:201
+#: crates/parabolic-macos/src/views/settings_dialog.rs:603
 msgid "Window"
 msgstr ""
 
@@ -246,132 +246,187 @@ msgstr "增加"
 msgid "Add Download"
 msgstr "新增下載項目"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:110
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:121
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:120
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
+#: crates/parabolic-macos/src/views/settings_dialog.rs:131
 #, fuzzy
 msgid "Discovery"
 msgstr "探索"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:130
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
+#: crates/parabolic-macos/src/views/settings_dialog.rs:141
 msgid "Downloads"
 msgstr "下載"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:140
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
+#: crates/parabolic-macos/src/views/settings_dialog.rs:147
+#: crates/parabolic-macos/src/views/settings_dialog.rs:151
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:150
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
+#: crates/parabolic-macos/src/views/settings_dialog.rs:157
+#: crates/parabolic-macos/src/views/settings_dialog.rs:161
 msgid "History"
 msgstr "歷史記錄"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:160
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
+#: crates/parabolic-macos/src/views/settings_dialog.rs:167
+#: crates/parabolic-macos/src/views/settings_dialog.rs:171
 #, fuzzy
 msgid "Postprocessing"
 msgstr "處理中"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:170
-#: crates/parabolic-macos/src/views/settings_dialog.rs:174
+#: crates/parabolic-macos/src/views/settings_dialog.rs:177
+#: crates/parabolic-macos/src/views/settings_dialog.rs:181
 #, fuzzy
 msgid "Translation"
 msgstr "翻譯語言"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:184
+#: crates/parabolic-macos/src/views/settings_dialog.rs:187
+#: crates/parabolic-macos/src/views/settings_dialog.rs:191
 #, fuzzy
 msgid "Updates"
 msgstr "更新"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:610
-#, fuzzy
-msgid "Preferred Video Codec:"
-msgstr "偏好的影片編碼"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:646
-#, fuzzy
-msgid "Preferred Audio Codec:"
-msgstr "偏好的音訊編碼"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:684
-#, fuzzy
-msgid "Preferred Frame Rate:"
-msgstr "偏好的影格率"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:718
-#, fuzzy
-msgid "Preferred Subtitle Format:"
-msgstr "偏好的字幕格式"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:782
 msgid "Include Auto-Generated Subtitles"
 msgstr "包含自動生成字幕"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#: crates/parabolic-macos/src/views/settings_dialog.rs:797
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "在標題中包含媒體 ID"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+#: crates/parabolic-macos/src/views/settings_dialog.rs:812
 msgid "Include Super Resolution Formats"
 msgstr "包含超高解析度格式"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
 msgid "Limit Filename Characters"
 msgstr "限制檔案名稱字元"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:840
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "偏好的影片編碼"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+msgid ""
+"Show only video formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "偏好的音訊編碼"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+msgid ""
+"Show only audio formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "偏好的影格率"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+msgid ""
+"Show only video formats with this frame rate, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "偏好的字幕格式"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+msgid ""
+"Load playlists faster by skipping each video's formats, subtitles and other "
+"details."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "將媒體 ID 加入預設標題"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+msgid "Replace YouTube titles with community-written ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:946
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp 下載引數"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:963
+#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr "探索媒體時傳遞給 yt-dlp 的額外引數"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+msgid "System"
+msgstr "系統"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
 #, fuzzy
 msgid "Language:"
 msgstr "語言"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:971
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
-msgid "System"
-msgstr "系統"
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+msgid "Restart the app to use the new language."
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
 msgid "Automatically Check for Updates"
 msgstr "自動檢查更新"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "接收預覽版更新"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
-#, fuzzy
-msgid "Theme:"
-msgstr "主題"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
 msgid "Light"
 msgstr "明亮"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
 msgid "Dark"
 msgstr "暗色"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#, fuzzy
+msgid "Theme:"
+msgstr "主題"
 
 #: crates/parabolic-windows/src/views/main_view.rs:234
 msgid "Preview"
@@ -417,6 +472,41 @@ msgstr "設定"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "確定"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing video formats to show available to download"
+#~ msgstr "解析影片格式時偏好此編碼，以顯示可下載的選項"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing audio formats to show available to download"
+#~ msgstr "解析音訊格式時偏好此編碼，以顯示可下載的選項"
+
+#~ msgid ""
+#~ "Prefer this frame rate when parsing video formats to show available to "
+#~ "download"
+#~ msgstr "解析影片格式時偏好此影格率，以顯示可下載的選項"
+
+#~ msgid "Prefer this subtitle file format when downloading"
+#~ msgstr "下載時偏好此字幕檔案格式"
+
+#~ msgid ""
+#~ "Show auto-generated subtitles to download in addition to available "
+#~ "subtitles"
+#~ msgstr "除了現有字幕外，一併顯示自動產生的字幕供下載"
+
+#~ msgid ""
+#~ "Show super (AI-scaled) resolution formats to download in addition to "
+#~ "regular formats"
+#~ msgstr "除了一般格式外，一併顯示超高（AI 放大）解析度格式供下載"
+
+#~ msgid "Restrict characters in filenames to those supported only by Windows"
+#~ msgstr "限制只能使用支援 Windows 的檔案字元"
+
+#~ msgid "Specify extra arguments to pass to yt-dlp"
+#~ msgstr "指定要傳遞給 yt-dlp 的額外引數"
+
+#~ msgid "An application restart is required for a change to take effect"
+#~ msgstr "變更設定後需重新啟動應用程式才能生效"
 
 #, c++-format
 #~ msgid "{} items"
@@ -671,9 +761,6 @@ msgstr "確定"
 #~ msgid "User Interface"
 #~ msgstr "使用者介面"
 
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "變更設定後需重新啟動應用程式才能生效"
-
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "將 yt-dlp 等相依元件更新至 Beta 版本"
 
@@ -694,38 +781,6 @@ msgstr "確定"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "取代現有檔案"
-
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr "限制只能使用支援 Windows 的檔案字元"
-
-#~ msgid "Add the media's id to its default title"
-#~ msgstr "將媒體 ID 加入預設標題"
-
-#~ msgid ""
-#~ "Show auto-generated subtitles to download in addition to available "
-#~ "subtitles"
-#~ msgstr "除了現有字幕外，一併顯示自動產生的字幕供下載"
-
-#~ msgid ""
-#~ "Show super (AI-scaled) resolution formats to download in addition to "
-#~ "regular formats"
-#~ msgstr "除了一般格式外，一併顯示超高（AI 放大）解析度格式供下載"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing video formats to show available to download"
-#~ msgstr "解析影片格式時偏好此編碼，以顯示可下載的選項"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing audio formats to show available to download"
-#~ msgstr "解析音訊格式時偏好此編碼，以顯示可下載的選項"
-
-#~ msgid "Prefer this subtitle file format when downloading"
-#~ msgstr "下載時偏好此字幕檔案格式"
-
-#~ msgid ""
-#~ "Prefer this frame rate when parsing video formats to show available to "
-#~ "download"
-#~ msgstr "解析影片格式時偏好此影格率，以顯示可下載的選項"
 
 #~ msgid "Downloader"
 #~ msgstr "下載器"
@@ -781,9 +836,6 @@ msgstr "確定"
 
 #~ msgid "The minimum size of which to split a file (in MiB)"
 #~ msgstr "分割檔案的最小大小（單位：MiB）"
-
-#~ msgid "Specify extra arguments to pass to yt-dlp"
-#~ msgstr "指定要傳遞給 yt-dlp 的額外引數"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "yt-dlp 探索引數"
@@ -1461,9 +1513,6 @@ msgstr "確定"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "對應 -k 選項"
-
-#~ msgid "Extra arguments to pass to yt-dlp when discovering media"
-#~ msgstr "探索媒體時傳遞給 yt-dlp 的額外引數"
 
 #~ msgid "Enter args here"
 #~ msgstr "在這裡輸入引數"

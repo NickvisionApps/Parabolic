@@ -84,7 +84,7 @@ Shared by the front ends:
 
 - No comments in code, including doc comments.
 - Do not insert blank lines between statements or control-flow blocks inside functions.
-- No single-use helper functions. Inline the logic at its only call site, and duplicate a few lines across methods rather than extracting a helper. Define reusable helpers at module scope rather than as named local closures.
+- No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. Extract a helper for longer repeated code. Define reusable helpers at module scope rather than as named local closures.
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
 - Do not construct and destructure tuples of collections just to combine them; build one collection directly in the desired order.
 - Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
@@ -152,6 +152,11 @@ Shared by the front ends:
 
 - Resolve files shipped with the app (locale, plugins, icon) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup.
 - Every string a front end shows goes through the `translation` functions.
+- Give a setting a subtitle only when the feature is unclear to non-technical people who do not know yt-dlp. A subtitle says what the setting does, in plain everyday words:
+  - write one short sentence (two at most), starting with a verb where possible;
+  - do not repeat the title or explain jargon with more jargon;
+  - check the code for what the setting does before describing it;
+  - use sentence case.
 - Translations are extracted by `crates/parabolic-app/build.rs` with the keywords `_g _n _p _pn _f _fn _fp _fpn`. Add a keyword there when adding a new translation function.
 
 ## Upkeep

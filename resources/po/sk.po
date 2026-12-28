@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Parabolic 2024.10.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:06-0500\n"
+"POT-Creation-Date: 2026-12-28 12:15-0500\n"
 "PO-Revision-Date: 2026-11-27 16:51+0000\n"
 "Last-Translator: Jozef Gaal <preklady@mayday.sk>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -208,9 +208,9 @@ msgid "Enter Full Screen"
 msgstr "Tu zadajte adresu url"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:190
-#: crates/parabolic-macos/src/views/settings_dialog.rs:194
-#: crates/parabolic-macos/src/views/settings_dialog.rs:574
+#: crates/parabolic-macos/src/views/settings_dialog.rs:197
+#: crates/parabolic-macos/src/views/settings_dialog.rs:201
+#: crates/parabolic-macos/src/views/settings_dialog.rs:603
 msgid "Window"
 msgstr ""
 
@@ -246,130 +246,186 @@ msgstr "Pridať"
 msgid "Add Download"
 msgstr "Pridať stiahnutie"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:110
-#: crates/parabolic-macos/src/views/settings_dialog.rs:114
+#: crates/parabolic-macos/src/views/settings_dialog.rs:117
+#: crates/parabolic-macos/src/views/settings_dialog.rs:121
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:120
-#: crates/parabolic-macos/src/views/settings_dialog.rs:124
+#: crates/parabolic-macos/src/views/settings_dialog.rs:127
+#: crates/parabolic-macos/src/views/settings_dialog.rs:131
 #, fuzzy
 msgid "Discovery"
 msgstr "Nájsť"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:130
-#: crates/parabolic-macos/src/views/settings_dialog.rs:134
+#: crates/parabolic-macos/src/views/settings_dialog.rs:137
+#: crates/parabolic-macos/src/views/settings_dialog.rs:141
 msgid "Downloads"
 msgstr "Stiahnutia"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:140
-#: crates/parabolic-macos/src/views/settings_dialog.rs:144
+#: crates/parabolic-macos/src/views/settings_dialog.rs:147
+#: crates/parabolic-macos/src/views/settings_dialog.rs:151
 msgid "Extractor"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:150
-#: crates/parabolic-macos/src/views/settings_dialog.rs:154
+#: crates/parabolic-macos/src/views/settings_dialog.rs:157
+#: crates/parabolic-macos/src/views/settings_dialog.rs:161
 msgid "History"
 msgstr "História"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:160
-#: crates/parabolic-macos/src/views/settings_dialog.rs:164
+#: crates/parabolic-macos/src/views/settings_dialog.rs:167
+#: crates/parabolic-macos/src/views/settings_dialog.rs:171
 msgid "Postprocessing"
 msgstr "Následné spracovanie"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:170
-#: crates/parabolic-macos/src/views/settings_dialog.rs:174
+#: crates/parabolic-macos/src/views/settings_dialog.rs:177
+#: crates/parabolic-macos/src/views/settings_dialog.rs:181
 #, fuzzy
 msgid "Translation"
 msgstr "Jazyk prekladu"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:180
-#: crates/parabolic-macos/src/views/settings_dialog.rs:184
+#: crates/parabolic-macos/src/views/settings_dialog.rs:187
+#: crates/parabolic-macos/src/views/settings_dialog.rs:191
 msgid "Updates"
 msgstr "Aktualizácie"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:610
-#, fuzzy
-msgid "Preferred Video Codec:"
-msgstr "Uprednostňovaný video kodek"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:646
-#, fuzzy
-msgid "Preferred Audio Codec:"
-msgstr "Uprednostňovaný audio kodek"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:684
-#, fuzzy
-msgid "Preferred Frame Rate:"
-msgstr "Uprednostňovaná snímková frekvencia"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:718
-#, fuzzy
-msgid "Preferred Subtitle Format:"
-msgstr "Uprednostňovaný formát tituliek"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:756
+#: crates/parabolic-macos/src/views/settings_dialog.rs:769
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:769
+#: crates/parabolic-macos/src/views/settings_dialog.rs:782
 msgid "Include Auto-Generated Subtitles"
 msgstr "Zahrnúť automaticky generované titulky"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:784
+#: crates/parabolic-macos/src/views/settings_dialog.rs:797
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Zahrnúť ID média do názvu"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:799
+#: crates/parabolic-macos/src/views/settings_dialog.rs:812
 msgid "Include Super Resolution Formats"
 msgstr "Zahrnúť formáty s vysokým rozlíšením"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:814
+#: crates/parabolic-macos/src/views/settings_dialog.rs:827
 msgid "Limit Filename Characters"
 msgstr "Obmedziť znaky názvu súboru"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:827
+#: crates/parabolic-macos/src/views/settings_dialog.rs:840
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:839
+#: crates/parabolic-macos/src/views/settings_dialog.rs:864
+#, fuzzy
+msgid "Preferred Video Codec:"
+msgstr "Uprednostňovaný video kodek"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:868
+msgid ""
+"Show only video formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:874
+#, fuzzy
+msgid "Preferred Audio Codec:"
+msgstr "Uprednostňovaný audio kodek"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:878
+msgid ""
+"Show only audio formats with this codec, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:884
+#, fuzzy
+msgid "Preferred Frame Rate:"
+msgstr "Uprednostňovaná snímková frekvencia"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:888
+msgid ""
+"Show only video formats with this frame rate, or all of them when none match."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:894
+#, fuzzy
+msgid "Preferred Subtitle Format:"
+msgstr "Uprednostňovaný formát tituliek"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:898
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:905
+msgid ""
+"Load playlists faster by skipping each video's formats, subtitles and other "
+"details."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:912
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:919
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "Pridať ID média k jeho predvolenému názvu"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:926
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:933
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:940
+msgid "Replace YouTube titles with community-written ones."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:946
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Argumenty sťahovania yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:963
+#: crates/parabolic-macos/src/views/settings_dialog.rs:950
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr ""
+"Dodatočné argumenty, ktoré sa majú odovzdať yt-dlp pri vyhľadávaní médií"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1015
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1118
+msgid "System"
+msgstr "Systémový"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1046
 #, fuzzy
 msgid "Language:"
 msgstr "Jazyk"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:971
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1087
-msgid "System"
-msgstr "Systémový"
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1049
+msgid "Restart the app to use the new language."
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1026
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1065
 msgid "Automatically Check for Updates"
 msgstr "Automatická kontrola aktualizácií"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1041
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1080
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Prijímať aktualizácie beta verzie"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1077
-#, fuzzy
-msgid "Theme:"
-msgstr "Motív"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1085
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1116
 msgid "Light"
 msgstr "Svetlý"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1086
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1117
 msgid "Dark"
 msgstr "Tmavý"
+
+#: crates/parabolic-macos/src/views/settings_dialog.rs:1133
+#, fuzzy
+msgid "Theme:"
+msgstr "Motív"
 
 #: crates/parabolic-windows/src/views/main_view.rs:234
 msgid "Preview"
@@ -415,6 +471,53 @@ msgstr "Nastavenia"
 #: crates/parabolic-windows/src/views/main_view.rs:352
 msgid "OK"
 msgstr "OK"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing video formats to show available to download"
+#~ msgstr ""
+#~ "Uprednostniť tento kodek pri analýze video formátov na zobrazenie "
+#~ "dostupných na stiahnutie"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing audio formats to show available to download"
+#~ msgstr ""
+#~ "Uprednostniť tento kodek pri analýze audio formátov na zobrazenie "
+#~ "dostupných na stiahnutie"
+
+#~ msgid ""
+#~ "Prefer this frame rate when parsing video formats to show available to "
+#~ "download"
+#~ msgstr ""
+#~ "Pri analýze formátov videa uprednostniť túto snímkovú frekvenciu, aby sa "
+#~ "zobrazili dostupné na stiahnutie"
+
+#~ msgid "Prefer this subtitle file format when downloading"
+#~ msgstr "Uprednostniť tento formát titulkov pri sťahovaní"
+
+#~ msgid ""
+#~ "Show auto-generated subtitles to download in addition to available "
+#~ "subtitles"
+#~ msgstr ""
+#~ "Zobraziť automaticky vygenerované titulky na stiahnutie spolu s "
+#~ "dostupnými titulkami"
+
+#~ msgid ""
+#~ "Show super (AI-scaled) resolution formats to download in addition to "
+#~ "regular formats"
+#~ msgstr ""
+#~ "Zobraziť na stiahnutie aj formáty s vysokým rozlíšením (škálované umelou "
+#~ "inteligenciou) okrem bežných formátov"
+
+#~ msgid "Restrict characters in filenames to those supported only by Windows"
+#~ msgstr ""
+#~ "Obmedziť znaky v názvoch súborov na tie, ktoré sú podporované iba "
+#~ "systémom Windows"
+
+#~ msgid "Specify extra arguments to pass to yt-dlp"
+#~ msgstr "Špecifikujte ďalšie argumenty, ktoré sa majú odovzdať yt-dlp"
+
+#~ msgid "An application restart is required for a change to take effect"
+#~ msgstr "Vyžaduje reštart aplikácie aby sa zmena prejavila"
 
 #, c++-format
 #~ msgid "{} items"
@@ -676,9 +779,6 @@ msgstr "OK"
 #~ msgid "User Interface"
 #~ msgstr "Používateľské rozhranie"
 
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "Vyžaduje reštart aplikácie aby sa zmena prejavila"
-
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Aktualizovať závislosti, ako napríklad yt-dlp, na beta verzie"
 
@@ -699,50 +799,6 @@ msgstr "OK"
 
 #~ msgid "Overwrite Existing Files"
 #~ msgstr "Prepísať existujúce súbory"
-
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr ""
-#~ "Obmedziť znaky v názvoch súborov na tie, ktoré sú podporované iba "
-#~ "systémom Windows"
-
-#~ msgid "Add the media's id to its default title"
-#~ msgstr "Pridať ID média k jeho predvolenému názvu"
-
-#~ msgid ""
-#~ "Show auto-generated subtitles to download in addition to available "
-#~ "subtitles"
-#~ msgstr ""
-#~ "Zobraziť automaticky vygenerované titulky na stiahnutie spolu s "
-#~ "dostupnými titulkami"
-
-#~ msgid ""
-#~ "Show super (AI-scaled) resolution formats to download in addition to "
-#~ "regular formats"
-#~ msgstr ""
-#~ "Zobraziť na stiahnutie aj formáty s vysokým rozlíšením (škálované umelou "
-#~ "inteligenciou) okrem bežných formátov"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing video formats to show available to download"
-#~ msgstr ""
-#~ "Uprednostniť tento kodek pri analýze video formátov na zobrazenie "
-#~ "dostupných na stiahnutie"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing audio formats to show available to download"
-#~ msgstr ""
-#~ "Uprednostniť tento kodek pri analýze audio formátov na zobrazenie "
-#~ "dostupných na stiahnutie"
-
-#~ msgid "Prefer this subtitle file format when downloading"
-#~ msgstr "Uprednostniť tento formát titulkov pri sťahovaní"
-
-#~ msgid ""
-#~ "Prefer this frame rate when parsing video formats to show available to "
-#~ "download"
-#~ msgstr ""
-#~ "Pri analýze formátov videa uprednostniť túto snímkovú frekvenciu, aby sa "
-#~ "zobrazili dostupné na stiahnutie"
 
 #~ msgid "Downloader"
 #~ msgstr "Sťahovač"
@@ -802,9 +858,6 @@ msgstr "OK"
 
 #~ msgid "The minimum size of which to split a file (in MiB)"
 #~ msgstr "Minimálna veľkosť, na ktorú sa má súbor rozdeliť (v MiB)"
-
-#~ msgid "Specify extra arguments to pass to yt-dlp"
-#~ msgstr "Špecifikujte ďalšie argumenty, ktoré sa majú odovzdať yt-dlp"
 
 #~ msgid "yt-dlp Discovery Arguments"
 #~ msgstr "Argumenty vyhľadávania yt-dlp"
@@ -1502,10 +1555,6 @@ msgstr "OK"
 
 #~ msgid "Corresponds to -k option"
 #~ msgstr "Odpovedá voľbe -k"
-
-#~ msgid "Extra arguments to pass to yt-dlp when discovering media"
-#~ msgstr ""
-#~ "Dodatočné argumenty, ktoré sa majú odovzdať yt-dlp pri vyhľadávaní médií"
 
 #~ msgid "Enter args here"
 #~ msgstr "Tu zadajte argumenty"
