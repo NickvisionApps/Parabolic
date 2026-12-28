@@ -7,7 +7,7 @@ The extensions that send URLs to Parabolic, for Chromium browsers and Firefox.
 ## Layout
 
 - `chrome/` and `firefox/` are self-contained copies: each is zipped and published to its store as is, with no build step. Make every change in both.
-- `background.js` handles the icon, context menu, shortcuts and Microsoft Stream capture, `utils.js` holds URL helpers, `youtube.js` adds the YouTube button and `options.html` / `options.js` are the settings page.
+- `background.js` handles the icon, context menu, shortcuts and Microsoft Stream capture, `utils.js` holds URL helpers, `youtube.js` adds the YouTube button and `options.html` / `options.js` are the settings page, styled by Franken UI's `core.min.css` from jsDelivr (pinned version, CSS only) with `theme.js` following the system theme.
 - Chrome uses the `chrome` namespace and a service worker that loads `utils.js` with `importScripts`; Firefox uses `browser` and lists both scripts in its manifest.
 - `resources/`: images and videos for the README and store listings.
 

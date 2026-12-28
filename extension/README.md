@@ -20,7 +20,7 @@
 [![get-the-addon](resources/firefox.png)](https://addons.mozilla.org/en-US/firefox/addon/parabolic/)
 
 # Troubleshooting
-- **Nothing happens**: Open the extension's options and click `Test connection`. If Parabolic does not open, install or reinstall it.
+- **Nothing happens**: Open the extension's options and click `Test`. If Parabolic does not open, install or reinstall it.
 - **No YouTube button or Stream download**: Allow the extension to access the site in your browser's extension settings.
 - **A red `!` on the icon**: Hover over the icon to see why the page could not be sent.
 
@@ -30,4 +30,5 @@
 - Added a `Parabolic` button next to the Subscribe button on YouTube, which can be turned off in the options
 - Added support for Microsoft Stream recordings
 - Added a red `!` badge that explains why a page could not be sent
-- Added a `Test connection` link to the options
+- Added a `Test connection` button to the options
+- Redesigned the options page

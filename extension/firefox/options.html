@@ -1,173 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="uk-theme-red">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parabolic Settings</title>
   <link rel="shortcut icon" href="icons/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/franken-ui@2.1.2/dist/css/core.min.css">
   <style>
     body {
-      padding: 12px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 14px;
       margin: 0;
+      padding: 2rem 1rem;
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+    }
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
     }
-    .container {
-      max-width: 500px;
-      padding: 10px;
-      width: 100%;
+    header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    h1 {
       margin: 0;
-      border-radius: 10px;
-      margin-top: 20px;
-    }
-    h3 {
-      margin: 0 0 12px 0;
-      font-size: 16px;
+      font-size: 1.5rem;
       font-weight: 600;
+      letter-spacing: -0.025em;
     }
-    hr {
-      border: none;
-      border-top: 1px solid #ddd;
-      margin: 12px 0;
-    }
-    .setting {
+    .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 0;
+      gap: 1.5rem;
+      padding: 1rem 1.25rem;
     }
-    .setting label {
-      flex: 1;
+    .row + .row {
+      border-top: 1px solid hsl(var(--border) / var(--border-alpha, 1));
+    }
+    label.row {
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
-    .toggle {
-      position: relative;
-      width: 40px;
-      height: 22px;
-    }
-    .toggle input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #ccc;
-      transition: 0.3s;
-      border-radius: 22px;
-    }
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 16px;
-      width: 16px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: 0.3s;
-      border-radius: 50%;
-    }
-    input:checked + .slider {
-      background-color: #e63a3f;
-    }
-    input:checked + .slider:before {
-      transform: translateX(18px);
+    .title {
+      display: block;
+      font-weight: 500;
     }
     .description {
-      font-size: 12px;
-      color: #666;
-      margin-top: 4px;
+      display: block;
+      font-size: 0.875rem;
+      color: hsl(var(--muted-foreground));
     }
-    a {
-      color: #e63a3f;
-    }
-    @media (prefers-color-scheme: dark) {
-      body {
-        background-color: #202020;
-        color: #e6e6e6;
-      }
-      .container {
-        background-color: #272727;
-      }
-      h3 {
-        color: #fff;
-      }
-      hr {
-        border-top-color: #333;
-      }
-      .description {
-        color: #bdbdbd;
-      }
-      .slider {
-        background-color: #444;
-      }
-      .slider:before {
-        background-color: #f5f5f5;
-      }
-      input:checked + .slider {
-        background-color: #e63a3f;
-      }
+    .row > input,
+    .row > a {
+      flex-shrink: 0;
     }
   </style>
+  <script src="theme.js"></script>
 </head>
 <body>
-  <div class="container">
-  <h3>Parabolic Settings</h3>
-  <hr>
-  <div class="setting">
-      <label for="contextMenuToggle">
-        <span>Show 'Open link in Parabolic' context menu</span>
-        <span class="toggle">
-          <input type="checkbox" id="contextMenuToggle">
-          <span class="slider"></span>
+  <main>
+    <header>
+      <img src="icons/icon48.png" width="40" height="40" alt="">
+      <h1>Parabolic Settings</h1>
+    </header>
+    <section class="uk-card">
+      <label class="row">
+        <span>
+          <span class="title">Context menu</span>
+          <span class="description">Show "Open link in Parabolic" when right-clicking a page or link.</span>
         </span>
+        <input type="checkbox" id="contextMenuToggle" class="uk-toggle-switch uk-toggle-switch-primary">
       </label>
-    </div>
-  <div class="description">
-    Display the "Open link in Parabolic" option when right-clicking on a webpage or link.
-  </div>
-  <hr>
-  <div class="setting">
-    <label for="trimPlaylist">Trim playlist from URL
-    <div class="toggle">
-      <input type="checkbox" id="trimPlaylist">
-      <span class="slider"></span>
-    </div>
-    </label>
-  </div>
-  <div class="description">
-    Remove playlist parameters (&amp;list=...) from YouTube URLs to download only the current video.
-  </div>
-  <hr>
-  <div class="setting">
-    <label for="youTubeButtonToggle">Show Parabolic button on YouTube
-    <div class="toggle">
-      <input type="checkbox" id="youTubeButtonToggle">
-      <span class="slider"></span>
-    </div>
-    </label>
-  </div>
-  <div class="description">
-    Add a button next to Subscribe that opens the video in Parabolic.
-  </div>
-  <hr>
-  <div class="setting">
-    <a href="parabolic://">Test connection</a>
-  </div>
-  <div class="description">
-    Parabolic should open. If nothing happens, install or reinstall Parabolic.
-  </div>
-</div>
+      <label class="row">
+        <span>
+          <span class="title">YouTube button</span>
+          <span class="description">Add a button next to Subscribe that opens the video in Parabolic.</span>
+        </span>
+        <input type="checkbox" id="youTubeButtonToggle" class="uk-toggle-switch uk-toggle-switch-primary">
+      </label>
+      <label class="row">
+        <span>
+          <span class="title">Trim playlist from URL</span>
+          <span class="description">Send only the current video by removing playlist parameters from YouTube links.</span>
+        </span>
+        <input type="checkbox" id="trimPlaylist" class="uk-toggle-switch uk-toggle-switch-primary">
+      </label>
+    </section>
+    <section class="uk-card">
+      <div class="row">
+        <span>
+          <span class="title">Test connection</span>
+          <span class="description">Parabolic should open. If nothing happens, install or reinstall it.</span>
+        </span>
+        <a class="uk-btn uk-btn-default uk-btn-sm" href="parabolic://">Test</a>
+      </div>
+    </section>
+  </main>
   <script src="options.js"></script>
 </body>
 </html>
