@@ -28,7 +28,7 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 
 - `format.yml`: `cargo fmt --check`, and `cargo clippy --all-targets --locked -- -D warnings` on Linux, macOS and Windows, which checks `parabolic-core`, `parabolic-app` and that platform's front end.
 - `linux.yml`: AppImages `NickvisionParabolic-{x64,arm64}.AppImage` with yt-dlp, ffmpeg, deno and a static aria2c.
-- `macos.yml`: `bundle.sh` plus yt-dlp, deno, ffmpeg and aria2c (with dylibbundler), ad-hoc signed, as `NickvisionParabolic-{x64,arm64}.dmg`.
+- `macos.yml`: `bundle.sh` (which fills `@VERSION@` and, from `resources/po/LINGUAS`, `@LOCALIZATIONS@` in `Info.plist`) plus yt-dlp, deno, ffmpeg and aria2c (with dylibbundler), ad-hoc signed, as `NickvisionParabolic-{x64,arm64}.dmg`.
 - `windows.yml`: `iscc /DMyAppArch=<arch> setup.iss` with the downloaded tools in `resources/windows/`, as `NickvisionParabolicSetup-{x64,arm64}.exe`. The installer ships everything in `target/release` except Cargo's build directories and files, which includes the staged Windows App Runtime and `icon.ico`.
 - `flatpak.yml`: builds the manifest on the Freedesktop 26.08 runtime as `org.nickvision.tubeconverter.{x86_64,aarch64}.flatpak`. The Flatpak build is offline and installs to FHS paths under `/app`.
 - `sources.yml`: when `Cargo.lock` changes, runs `cargo update`, regenerates `resources/linux/cargo-sources.json` and commits both to the pull request, or opens one.

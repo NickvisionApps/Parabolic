@@ -8,6 +8,10 @@
     <string>org.nickvision.tubeconverter.icns</string>
     <key>CFBundleIdentifier</key>
     <string>org.nickvision.tubeconverter</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        @LOCALIZATIONS@
+    </array>
     <key>CFBundleName</key>
     <string>Parabolic</string>
     <key>CFBundlePackageType</key>
@@ -27,8 +31,14 @@
     </array>
     <key>CFBundleVersion</key>
     <string>@VERSION@</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.video</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>26.0</string>
     <key>NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac</key>
     <true/>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Parabolic saves your downloads to this folder.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
