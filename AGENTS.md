@@ -46,6 +46,9 @@ Shared by the front ends:
 
 `resources/yt-dlp-plugins/` holds the yt-dlp plugins shipped with the app. Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
 
+- Fix what yt-dlp gets wrong for a site with a plugin, not Rust: a URL its extractor does not accept, missing formats or metadata, or a file that needs postprocessing. Do not rewrite site URLs in `url::normalize` or match yt-dlp's error text to retry in `discovery`; a plugin covers discovery and downloads alike and is deleted once yt-dlp has the fix.
+- Change the Rust code for Parabolic's own behavior: the arguments it passes to yt-dlp, how it reads yt-dlp's output, the input it accepts (such as `parabolic://` or a URL without a scheme), its settings and its UI. Prefer an existing yt-dlp argument to a plugin.
+
 ## Browser extension
 
 `extension/` holds the Chrome and Firefox extensions. Read [`extension/AGENTS.md`](extension/AGENTS.md) before changing them.
