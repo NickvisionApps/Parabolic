@@ -12,7 +12,7 @@
 #define StartYearCopyright   "2021"
 #define CurrentYear          GetDateTimeString('yyyy','','')
 #ifndef MyAppArch
-  #define MyAppArch          "x64"
+   #define MyAppArch          "x64"
 #endif
 
 [Setup]
@@ -31,7 +31,7 @@ VersionInfoDescription={#MyAppName} installer
 VersionInfoProductName={#MyAppName}
 VersionInfoVersion={#MyAppVersion}
 
-UninstallDisplayName={#MyAppName} {#MyAppVersion}
+UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 AppPublisher={#MyAppPublisher}
 
@@ -40,22 +40,24 @@ UsePreviousLanguage=no
 LanguageDetectionMethod=uilanguage
 
 #if MyAppArch == "arm64"
-ArchitecturesAllowed=arm64
-ArchitecturesInstallIn64BitMode=arm64
+   ArchitecturesAllowed=arm64
+   ArchitecturesInstallIn64BitMode=arm64
 #else
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+   ArchitecturesAllowed=x64compatible
+   ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 
 WizardStyle=modern dynamic windows11
 WizardResizable=yes
 WizardSizePercent=120,130
 
-DefaultDirName={autopf}\{#MyAppName}
 LicenseFile=..\..\LICENSE
+
+SetupIconFile=..\org.nickvision.tubeconverter.ico
+
+DefaultDirName={autopf}\{#MyAppName}
 OutputDir=.
 OutputBaseFilename=NickvisionParabolicSetup-{#MyAppArch}
-SetupIconFile=..\org.nickvision.tubeconverter.ico
 Compression=lzma
 SolidCompression=yes
 PrivilegesRequired=admin
@@ -63,19 +65,25 @@ CloseApplications=yes
 RestartIfNeededByRun=no
 
 [Languages]
-Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
-Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl"
-Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "french"; MessagesFile: "compiler:Languages\French.isl"
-Name: "german"; MessagesFile: "compiler:Languages\German.isl"
-Name: "hungarian"; MessagesFile: "compiler:Languages\Hungarian.isl"
-Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
-Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
-Name: "portuguese"; MessagesFile: "compiler:Languages\Portuguese.isl"
-Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
-Name: "slovak"; MessagesFile: "compiler:Languages\Slovak.isl"
-Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
-Name: "tamil"; MessagesFile: "compiler:Languages\Tamil.isl"
+Name: "brazilianportuguese";  MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "czech";                MessagesFile: "compiler:Languages\Czech.isl"
+Name: "english";              MessagesFile: "compiler:Default.isl"
+Name: "french";               MessagesFile: "compiler:Languages\French.isl"
+Name: "german";               MessagesFile: "compiler:Languages\German.isl"
+Name: "hungarian";            MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: "italian";              MessagesFile: "compiler:Languages\Italian.isl"
+Name: "japanese";             MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "portuguese";           MessagesFile: "compiler:Languages\Portuguese.isl"
+Name: "russian";              MessagesFile: "compiler:Languages\Russian.isl"
+Name: "slovak";               MessagesFile: "compiler:Languages\Slovak.isl"
+Name: "spanish";              MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "tamil";                MessagesFile: "compiler:Languages\Tamil.isl"
+
+[CustomMessages]
+italian.LaunchProgram=Esegui %1
+italian.AdditionalIcons=Processi aggiuntivi:
+italian.CreateDesktopIcon=Crea collegamento programma sul &desktop
+italian.CreateQuickLaunchIcon=Crea collegamento programma nella &barra 'Avvio veloce'
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\*"
