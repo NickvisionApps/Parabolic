@@ -31,7 +31,7 @@ pub enum Error {
     ThreadPanic,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct Entry {
     formats: Vec<file::Format>,
     kind: file::Kind,
@@ -45,7 +45,7 @@ pub struct Entry {
     url: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     include_auto_generated_subtitles: bool,
@@ -59,7 +59,7 @@ pub struct Options {
     ytdlp_arguments: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct Result {
     entries: Vec<Entry>,
     has_suggested_save_folder: bool,

@@ -19,7 +19,7 @@ pub enum Error {
     Sqlite(#[from] rusqlite::Error),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Credential {
     created_on: i64,

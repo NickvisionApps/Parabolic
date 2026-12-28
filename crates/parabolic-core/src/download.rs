@@ -9,16 +9,15 @@ const MAX_DOT_EXTENSION_LENGTH: usize = 15;
 const MAX_FILENAME_BYTES: usize = 200;
 const MAX_PATH_LENGTH: usize = if cfg!(windows) { 259 } else { 4095 };
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Status {
     Completed(bool),
-    #[default]
     Queued,
     Running,
     Stopped,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Entry {
     audio_bitrate: Option<f64>,
@@ -39,7 +38,7 @@ pub struct Entry {
     video_resolution: Option<video::Resolution>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     max_number_of_active_downloads: i32,
@@ -48,7 +47,7 @@ pub struct Options {
     ytdlp_arguments: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct PreviousDownloadOptions {
     audio_bitrate: f64,
@@ -72,7 +71,7 @@ pub struct PreviousDownloadOptions {
     video_resolution: video::Resolution,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Progress {
     downloaded_bytes: Option<f64>,

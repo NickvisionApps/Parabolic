@@ -35,7 +35,7 @@ pub enum Step {
     FixupDuration,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Argument {
     args: String,
@@ -45,7 +45,7 @@ pub struct Argument {
     step: Step,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     #[serde(deserialize_with = "deserialize_arguments")]

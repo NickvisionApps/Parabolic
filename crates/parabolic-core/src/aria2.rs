@@ -9,7 +9,7 @@ pub enum Error {
     Dependencies(#[from] dependencies::Error),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     use_aria: bool,

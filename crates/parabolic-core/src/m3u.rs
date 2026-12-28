@@ -13,7 +13,7 @@ pub enum Error {
     Multiple(Vec<Error>),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct M3uFile {
     content: String,
     title: String,

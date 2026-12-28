@@ -16,7 +16,7 @@ pub enum Error {
     Sqlite(#[from] rusqlite::Error),
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct Record {
     credential_required: bool,
     entry: download::Entry,

@@ -16,6 +16,7 @@ use parabolic_core::translation;
 define_class!(
     #[unsafe(super = NSWindowController)]
     #[thread_kind = MainThreadOnly]
+    #[derive(Debug)]
     pub struct MainWindowController;
 
     unsafe impl NSObjectProtocol for MainWindowController {}

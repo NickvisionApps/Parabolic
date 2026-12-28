@@ -8,6 +8,7 @@ Before planning or changing code in a crate, read its guide. It adds to this fil
 
 - [`crates/parabolic-app/AGENTS.md`](crates/parabolic-app/AGENTS.md): `build.rs`, runtime paths, packaging and CI. Also read it before changing `resources/`, `.github/workflows/` or the app version.
 - [`crates/parabolic-core/AGENTS.md`](crates/parabolic-core/AGENTS.md): the module map and the data and persistence rules.
+- [`crates/parabolic-linux/AGENTS.md`](crates/parabolic-linux/AGENTS.md): the Linux front end.
 - [`crates/parabolic-windows/AGENTS.md`](crates/parabolic-windows/AGENTS.md): the Windows front end and its conventions.
 - [`crates/parabolic-macos/AGENTS.md`](crates/parabolic-macos/AGENTS.md): the macOS front end and its conventions.
 
@@ -41,37 +42,34 @@ Shared by the front ends:
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
 - A constructed object that needs more setup before it is returned is named `this`.
 
-### parabolic-linux
-
-The native Linux front end. `src/lib.rs` exposes `run()`.
-
 ## Build
 
-- `cargo build` / `cargo run` from the root. On macOS the runner wraps the binary into `target/<profile>/Parabolic.app` and launches it; with `PARABOLIC_BUNDLE_ONLY=1` it only builds the bundle. Other binaries (tests) run directly.
-- Each front end compiles only for its own platform, so `--workspace` commands include front ends that do not build on the current platform. Leave `--workspace` off to check the current platform: `cargo clippy --all-targets -- -D warnings`.
+- `cargo build` / `cargo run` from the root. On macOS the runner bundles the binary into `target/<profile>/Parabolic.app` and launches it (`PARABOLIC_BUNDLE_ONLY=1` only bundles); test binaries run directly.
 - gettext (`xgettext`, `msgmerge`, `msgfmt`) must be on `PATH` on every platform (MSYS2 on Windows, Homebrew on macOS).
 
 ## Workflow
 
-- Never run `git commit` or `git push`. Leave every change uncommitted for review.
-- Do not add tests. Never run tests or the application. The maintainer does both and reports problems.
-- After every code change, run `cargo fmt --all` and then `cargo clippy --all-targets -- -D warnings`, and fix every error and warning before reporting the change as done. Clippy checks only the current platform's code, so say which changed code it could not check.
-- Make only the change that was asked for. A bug or build fix gets the smallest change that fixes it: no renames, refactors or unrelated cleanups.
-- Ask instead of guessing, especially about API specs and other external details.
-- Raise design decisions, extra fixes and confirmations as questions before acting on them.
-- Before moving, inlining or changing code, work out what the change leaves behind: types, getters or parameters that only pass a value through, single-use helpers, unused variants and imports, and stale guide text. Suggest these cleanups up front with the ask question tool and complete the approved ones in the same change, so they never have to be asked for afterwards.
-- Plans must contain the complete code for every file they create or change, so the code itself can be approved. Settle open questions first, then apply the code exactly as approved.
-- Check each review comment (Copilot or a human reviewer) against the actual code before applying it. Say whether it holds; if it is wrong or only partly right, say so instead of applying it.
-- Always keep this file and the crate guides current. For every change, review them for affected descriptions and rules, remove or update outdated guidance, and update every affected section in the same change.
-- Keep this file and each crate guide under about 200 lines. When one would grow past that, move crate-specific content to that crate's guide or tighten the wording.
-- Keep `CONTRIBUTING.md` current too; update any affected contributor guidance in the same change.
-- Re-read this file and the guides of the crates involved before planning or writing code in every task; they change between tasks.
-- Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it with Clippy or rust-analyzer diagnostics; if it is unverified, say so.
-- Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
-- Verify subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before reporting or using them.
-- Before handing off, check the new code against every rule in this file and the guides of the crates changed.
+### Planning and scope
 
-## All languages
+- Re-read this file and the guides of the crates involved before planning or writing code in every task; they change between tasks.
+- Make only the change that was asked for. A bug or build fix gets the smallest change that fixes it: no renames, refactors or unrelated cleanups.
+- Ask instead of guessing, especially about API specs and other external details, and ask before acting on design decisions, extra fixes and confirmations.
+- Before changing, moving or inlining code, work out what it leaves behind (pass-through types, getters and parameters, single-use helpers, unused variants and imports, stale guide text). Suggest these cleanups up front with the ask question tool and complete the approved ones in the same change.
+- Plans contain the complete code for every file they create or change. Settle open questions first, then apply the code exactly as approved.
+- Never run `git commit` or `git push`; leave every change uncommitted for review.
+- Do not add tests, and never run tests or the application. The maintainer does both and reports problems.
+
+### Verification
+
+- Check review comments (Copilot or human) and subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before acting on or reporting them. Say when one is wrong or only partly right.
+- Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it with Clippy or rust-analyzer; if it is unverified, say so.
+- Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
+- After every code change, run `cargo fmt --all` and then `cargo clippy --all-targets -- -D warnings`, and fix every error and warning. Do not pass `--workspace`: front ends compile only on their own platform. Say which changed code Clippy could not check.
+- Check the new code against every rule in this file and the guides of the crates changed.
+
+## Rust
+
+### Code style
 
 - No comments in code, including doc comments.
 - Do not insert blank lines between statements or control-flow blocks inside functions.
@@ -80,9 +78,7 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Do not construct and destructure tuples of collections just to combine them; build one collection directly in the desired order.
 - Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
 - Follow the existing structure, formatting and naming of the code around the change.
-- When a branch decides which object a statement acts on, write a braced `if`/`else` block instead of a ternary such as `(cond ? a : b)->call()`. A ternary is fine for choosing a value.
-
-## Rust
+- When a branch decides which object a statement acts on, call it inside each branch of an `if`/`else` block instead of on an `if` expression, such as `(if cond { a } else { b }).call()`. An `if` expression is fine for choosing a value.
 
 ### Modules and imports
 
@@ -108,6 +104,13 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Operations that need persisted app settings read them synchronously through the `config` module instead of maintaining independently updated option copies. Cached derived data, such as the translation catalog, reloads when settings change.
 - Serialized options use `#[serde(default, rename_all = "camelCase")]` without field-level renames or legacy PascalCase aliases.
 - Serialized enums are stored as integers, never as variant-name strings: derive `Serialize_repr` and `Deserialize_repr` from `serde_repr` with the smallest integer `#[repr]` that fits, `u8` first, then `u16`. Use a signed repr only when a value is negative, as in `history::Length` (`i16`, `Forever = -1`). The stored value is the variant's discriminant, so append new variants at the end (or give them explicit values) and never reorder existing ones.
+
+### Derives
+
+- Every struct and enum derives `Debug`.
+- Value enums (settings and state, with no or only `Copy` payloads) derive `Debug, Clone, Copy, PartialEq, Eq`.
+- Add any other derive only when the code needs it, and remove it when its last use goes.
+- Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize`.
 
 ### Errors
 
@@ -138,3 +141,8 @@ The native Linux front end. `src/lib.rs` exposes `run()`.
 - Resolve files shipped with the app (locale, plugins, icon) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup.
 - Every string a front end shows goes through the `translation` functions.
 - Translations are extracted by `crates/parabolic-app/build.rs` with the keywords `_g _n _p _pn _f _fn _fp _fpn`. Add a keyword there when adding a new translation function.
+
+## Upkeep
+
+- Keep this file, the crate guides and `CONTRIBUTING.md` current: in the same change, update every affected description and rule and remove outdated ones.
+- Keep this file and each crate guide under about 200 lines by moving crate-specific content to its guide or tightening the wording.

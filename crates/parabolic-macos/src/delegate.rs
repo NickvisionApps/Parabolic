@@ -15,7 +15,7 @@ use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol};
 use parabolic_core::{config, translation, window::Theme};
 use std::cell::OnceCell;
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct Ivars {
     main_window: OnceCell<Retained<MainWindowController>>,
     settings_dialog: OnceCell<Retained<SettingsDialogController>>,
@@ -25,6 +25,7 @@ define_class!(
     #[unsafe(super = NSObject)]
     #[thread_kind = MainThreadOnly]
     #[ivars = Ivars]
+    #[derive(Debug)]
     pub struct AppDelegate;
 
     unsafe impl NSObjectProtocol for AppDelegate {}

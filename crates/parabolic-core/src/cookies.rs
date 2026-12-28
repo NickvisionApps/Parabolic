@@ -4,10 +4,9 @@ use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{fs, path::PathBuf};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Browser {
-    #[default]
     None,
     Brave,
     Chrome,
@@ -19,7 +18,7 @@ pub enum Browser {
     Whale,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FirefoxProfilePriority {
     DefaultProfile,
     Install,

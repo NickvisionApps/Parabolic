@@ -3,10 +3,9 @@ use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, str::FromStr};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Codec {
-    #[default]
     Any,
     H265,
     Vp9,
@@ -24,10 +23,9 @@ pub enum Error {
     InvalidWidth(String),
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum FrameRate {
-    #[default]
     Any,
     Fps24,
     Fps30,

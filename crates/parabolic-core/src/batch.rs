@@ -4,7 +4,7 @@ use std::{
 };
 use url::Url;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug)]
 pub struct Item {
     suggested_filename: String,
     suggested_save_folder: PathBuf,

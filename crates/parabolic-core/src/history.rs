@@ -20,12 +20,11 @@ pub enum Error {
     Sqlite(#[from] rusqlite::Error),
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(i16)]
 pub enum Length {
     Never = 0,
     OneDay = 1,
-    #[default]
     OneWeek = 7,
     OneMonth = 30,
     ThreeMonths = 90,
@@ -34,14 +33,14 @@ pub enum Length {
     Forever = -1,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     length: Length,
     sort_newest: bool,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct Record {
     downloaded_on: i64,
     path: PathBuf,

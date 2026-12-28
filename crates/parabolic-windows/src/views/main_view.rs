@@ -14,7 +14,7 @@ use windows_reactor::{
     WindowTheme, WindowTitleBarHeight, WindowVisuals,
 };
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub enum Dialog {
     About,
     Error(String),

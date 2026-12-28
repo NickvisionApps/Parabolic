@@ -1,10 +1,11 @@
 use windows_reactor::{Component, ComponentContext, Grid, View, ViewContext};
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub enum SettingsPageMessage {
     Ignore,
 }
 
+#[derive(Debug)]
 pub struct SettingsPage;
 
 impl Component for SettingsPage {

@@ -18,7 +18,7 @@ use objc2_foundation::{
 use parabolic_core::{config, translation, window::Theme};
 use std::cell::OnceCell;
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct Ivars {
     aria2_tab_view_controller: OnceCell<Retained<NSViewController>>,
     discovery_tab_view_controller: OnceCell<Retained<NSViewController>>,
@@ -35,6 +35,7 @@ define_class!(
     #[unsafe(super = NSWindowController)]
     #[thread_kind = MainThreadOnly]
     #[ivars = Ivars]
+    #[derive(Debug)]
     pub struct SettingsDialogController;
 
     unsafe impl NSObjectProtocol for SettingsDialogController {}
