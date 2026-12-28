@@ -1,5 +1,5 @@
-use crate::dependencies;
-use reqwest::{blocking::Client, header};
+use crate::{dependencies, http};
+use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -11,8 +11,6 @@ use std::{
 };
 use tempfile::NamedTempFile;
 
-const USER_AGENT: &str = "NickvisionParabolic-Updater";
-
 pub type ProgressCallback = dyn Fn(u64, u64);
 
 #[derive(Debug, thiserror::Error)]
@@ -21,6 +19,8 @@ pub enum Error {
     CacheDirectory,
     #[error("the downloaded update does not match its checksum")]
     DigestMismatch,
+    #[error(transparent)]
+    Http(#[from] http::Error),
     #[error("the repository name is invalid")]
     InvalidRepository,
     #[error(transparent)]
@@ -204,11 +204,7 @@ pub fn check_for_updates(
     {
         Some(releases) => releases,
         None => {
-            let bytes = Client::builder()
-                .user_agent(USER_AGENT)
-                .connect_timeout(Duration::from_secs(15))
-                .timeout(Duration::from_secs(30))
-                .build()?
+            let bytes = http::blocking_client()?
                 .get(format!(
                     "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
                 ))
@@ -273,10 +269,7 @@ pub fn download_update(
 ) -> Result<NamedTempFile, Error> {
     fs::create_dir_all(directory)?;
     let mut temporary = NamedTempFile::new_in(directory)?;
-    let mut response = Client::builder()
-        .user_agent(USER_AGENT)
-        .connect_timeout(Duration::from_secs(15))
-        .build()?
+    let mut response = http::blocking_client()?
         .get(update.asset_url())
         .header(header::ACCEPT, "application/octet-stream")
         .send()?

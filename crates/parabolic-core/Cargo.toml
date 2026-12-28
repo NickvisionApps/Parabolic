@@ -12,7 +12,7 @@ dirs = { workspace = true }
 gettext = { workspace = true }
 keyring = { workspace = true }
 process-wrap = { workspace = true }
-reqwest = { workspace = true }
+reqwest = { workspace = true, features = ["socks"] }
 rusqlite = { workspace = true }
 rust-ini = { workspace = true, features = ["case-insensitive"] }
 semver = { workspace = true }

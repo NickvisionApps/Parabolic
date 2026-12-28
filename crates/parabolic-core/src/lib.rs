@@ -13,6 +13,7 @@ pub mod extractor;
 pub mod ffmpeg;
 pub mod file;
 pub mod history;
+pub mod http;
 pub mod keyring;
 pub mod m3u;
 pub mod postprocessing;
