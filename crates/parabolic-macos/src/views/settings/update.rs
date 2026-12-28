@@ -11,11 +11,11 @@ define_class!(
     #[unsafe(super = NSViewController)]
     #[thread_kind = MainThreadOnly]
     #[derive(Debug)]
-    pub struct UpdatesViewController;
+    pub struct UpdateViewController;
 
-    unsafe impl NSObjectProtocol for UpdatesViewController {}
+    unsafe impl NSObjectProtocol for UpdateViewController {}
 
-    impl UpdatesViewController {
+    impl UpdateViewController {
         #[unsafe(method(allowPreviewUpdatesChanged:))]
         fn allow_preview_updates_changed(&self, sender: &NSButton) {
             match config::update_options() {
@@ -108,7 +108,7 @@ define_class!(
     }
 );
 
-impl UpdatesViewController {
+impl UpdateViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(());
         unsafe { msg_send![super(this), init] }

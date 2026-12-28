@@ -1,18 +1,18 @@
 pub mod aria2;
 pub mod discovery;
-pub mod downloads;
+pub mod download;
 pub mod extractor;
 pub mod history;
 pub mod postprocessing;
 pub mod translation;
-pub mod updates;
+pub mod update;
 pub mod window;
 
 use crate::views::settings::{
     aria2::Aria2ViewController, discovery::DiscoveryViewController,
-    downloads::DownloadsViewController, extractor::ExtractorViewController,
+    download::DownloadViewController, extractor::ExtractorViewController,
     history::HistoryViewController, postprocessing::PostprocessingViewController,
-    translation::TranslationViewController, updates::UpdatesViewController,
+    translation::TranslationViewController, update::UpdateViewController,
     window::WindowViewController,
 };
 use objc2::{
@@ -36,12 +36,12 @@ use std::cell::OnceCell;
 pub struct Ivars {
     aria2_view_controller: OnceCell<Retained<Aria2ViewController>>,
     discovery_view_controller: OnceCell<Retained<DiscoveryViewController>>,
-    downloads_view_controller: OnceCell<Retained<DownloadsViewController>>,
+    download_view_controller: OnceCell<Retained<DownloadViewController>>,
     extractor_view_controller: OnceCell<Retained<ExtractorViewController>>,
     history_view_controller: OnceCell<Retained<HistoryViewController>>,
     postprocessing_view_controller: OnceCell<Retained<PostprocessingViewController>>,
     translation_view_controller: OnceCell<Retained<TranslationViewController>>,
-    updates_view_controller: OnceCell<Retained<UpdatesViewController>>,
+    update_view_controller: OnceCell<Retained<UpdateViewController>>,
     window_view_controller: OnceCell<Retained<WindowViewController>>,
 }
 
@@ -61,12 +61,12 @@ define_class!(
                 ns_string!("window"),
                 ns_string!("translation"),
                 ns_string!("discovery"),
-                ns_string!("downloads"),
+                ns_string!("download"),
                 ns_string!("extractor"),
                 ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
-                ns_string!("updates"),
+                ns_string!("update"),
             ])
         }
 
@@ -76,12 +76,12 @@ define_class!(
                 ns_string!("window"),
                 ns_string!("translation"),
                 ns_string!("discovery"),
-                ns_string!("downloads"),
+                ns_string!("download"),
                 ns_string!("extractor"),
                 ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
-                ns_string!("updates"),
+                ns_string!("update"),
             ])
         }
 
@@ -121,7 +121,7 @@ define_class!(
                     .as_deref(),
                 );
                 Some(item)
-            } else if identifier == ns_string!("downloads") {
+            } else if identifier == ns_string!("download") {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
@@ -191,7 +191,7 @@ define_class!(
                     .as_deref(),
                 );
                 Some(item)
-            } else if identifier == ns_string!("updates") {
+            } else if identifier == ns_string!("update") {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
@@ -235,12 +235,12 @@ define_class!(
                 ns_string!("window"),
                 ns_string!("translation"),
                 ns_string!("discovery"),
-                ns_string!("downloads"),
+                ns_string!("download"),
                 ns_string!("extractor"),
                 ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
-                ns_string!("updates"),
+                ns_string!("update"),
             ])
         }
     }
@@ -260,10 +260,10 @@ define_class!(
                     self.ivars()
                         .discovery_view_controller
                         .get_or_init(|| DiscoveryViewController::new(self.mtm()))
-                } else if identifier == ns_string!("downloads") {
+                } else if identifier == ns_string!("download") {
                     self.ivars()
-                        .downloads_view_controller
-                        .get_or_init(|| DownloadsViewController::new(self.mtm()))
+                        .download_view_controller
+                        .get_or_init(|| DownloadViewController::new(self.mtm()))
                 } else if identifier == ns_string!("extractor") {
                     self.ivars()
                         .extractor_view_controller
@@ -280,10 +280,10 @@ define_class!(
                     self.ivars()
                         .translation_view_controller
                         .get_or_init(|| TranslationViewController::new(self.mtm()))
-                } else if identifier == ns_string!("updates") {
+                } else if identifier == ns_string!("update") {
                     self.ivars()
-                        .updates_view_controller
-                        .get_or_init(|| UpdatesViewController::new(self.mtm()))
+                        .update_view_controller
+                        .get_or_init(|| UpdateViewController::new(self.mtm()))
                 } else if identifier == ns_string!("window") {
                     self.ivars()
                         .window_view_controller
