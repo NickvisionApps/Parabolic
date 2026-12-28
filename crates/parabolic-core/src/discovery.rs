@@ -592,7 +592,7 @@ pub fn discover_file(
 }
 
 pub fn discover_url(
-    url: &str,
+    url: impl Into<String>,
     credential: Option<&keyring::Credential>,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
@@ -600,12 +600,13 @@ pub fn discover_url(
 }
 
 fn discover(
-    url: &str,
+    url: impl Into<String>,
     suggested_save_folder: &Path,
     suggested_filename: &str,
     credential: Option<&keyring::Credential>,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
+    let url: String = url.into();
     let discovery_options = config::discovery_options()?;
     let extractor_options = config::extractor_options()?;
     let mut additional: Vec<OsString> = vec![
@@ -645,11 +646,7 @@ fn discover(
         additional.push(extractor_options.cookies_path().into());
     }
     let arguments = ytdlp::arguments(
-        if url.contains("tiktok.com/@") {
-            url.replacen("/photo/", "/video/", 1)
-        } else {
-            url.to_owned()
-        },
+        &url,
         credential,
         additional,
         &discovery_options.ytdlp_arguments,
@@ -672,11 +669,25 @@ fn discover(
     )?;
     let stdout = String::from_utf8_lossy(&output.stdout);
     let Some(line) = stdout.lines().rfind(|line| line.starts_with('{')) else {
-        return Err(if output.status.success() {
-            Error::InvalidOutput
-        } else {
-            Error::Failed(String::from_utf8_lossy(&output.stderr).into_owned())
-        });
+        if output.status.success() {
+            return Err(Error::InvalidOutput);
+        }
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        if let Some(photo) = stderr
+            .lines()
+            .find_map(|line| line.strip_prefix("ERROR: Unsupported URL: "))
+            .filter(|photo| photo.contains("tiktok.com/@") && photo.contains("/photo/"))
+            .filter(|_| !url.contains("/video/"))
+        {
+            return discover(
+                photo.replacen("/photo/", "/video/", 1),
+                suggested_save_folder,
+                suggested_filename,
+                credential,
+                cancellation_token,
+            );
+        }
+        return Err(Error::Failed(stderr.into_owned()));
     };
     let json = serde_json::from_str::<Value>(line)?;
     if is_flat
@@ -701,7 +712,7 @@ fn discover(
                 results.push(Result::from_ytdlp_json(
                     entry,
                     &discovery_options,
-                    url,
+                    &url,
                     suggested_save_folder,
                     "",
                 ));
