@@ -10,5 +10,7 @@ Included as published:
 
 Written for Parabolic:
 
+- `bilibili_prefix`
 - `gaia_languages`
 - `remove_source_data`
+- `tiktok_photo`

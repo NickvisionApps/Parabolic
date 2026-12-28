@@ -749,23 +749,9 @@ fn run(
         if output.status.success() {
             return Err(Error::InvalidOutput);
         }
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        if let Some(photo) = stderr
-            .lines()
-            .find_map(|line| line.strip_prefix("ERROR: Unsupported URL: "))
-            .filter(|photo| photo.contains("tiktok.com/@") && photo.contains("/photo/"))
-            .filter(|_| !url.contains("/video/"))
-        {
-            return run(
-                photo.replacen("/photo/", "/video/", 1),
-                suggested_save_folder,
-                suggested_filename,
-                credential,
-                output_callback,
-                cancellation_token,
-            );
-        }
-        return Err(Error::Failed(stderr.into_owned()));
+        return Err(Error::Failed(
+            String::from_utf8_lossy(&output.stderr).into_owned(),
+        ));
     };
     let json = serde_json::from_str::<Value>(line)?;
     if is_flat
