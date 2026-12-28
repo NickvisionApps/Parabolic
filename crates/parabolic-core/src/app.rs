@@ -8,6 +8,7 @@ use std::{
 
 pub const CHANGELOG: &str =
     "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
+- Added an option to use DeArrow to discover community titles for YouTube videos
 - Improved the storage of credentials directly to the system's keyring
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
 - Fixed an issue where channel tabs and nested playlists were listed as single items instead of their videos
