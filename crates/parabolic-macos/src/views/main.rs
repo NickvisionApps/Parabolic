@@ -449,6 +449,8 @@ impl MainWindowController {
         this
     }
 
+    pub fn check_for_updates(&self) {}
+
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window()
             && window.attachedSheet().is_none()

@@ -14,9 +14,9 @@ use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString, NSU
 use parabolic_core::{app, config, translation, window::Theme};
 use std::cell::OnceCell;
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct Ivars {
-    main_window: OnceCell<Retained<MainWindowController>>,
+    main_window: Retained<MainWindowController>,
     settings_dialog: OnceCell<Retained<SettingsDialogController>>,
 }
 
@@ -32,10 +32,35 @@ define_class!(
     unsafe impl NSApplicationDelegate for AppDelegate {
         #[unsafe(method(applicationDidFinishLaunching:))]
         fn did_finish_launching(&self, _notification: &NSNotification) {
-            let app = NSApplication::sharedApplication(self.mtm());
-            if let Err(error) = translation::use_user_language() {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            unsafe { self.ivars().main_window.showWindow(None) };
+            NSApplication::sharedApplication(self.mtm()).activate();
+        }
+
+        #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
+        fn should_handle_reopen_has_visible_windows(
+            &self,
+            _app: &NSApplication,
+            has_visible: bool,
+        ) -> bool {
+            if !has_visible {
+                unsafe { self.ivars().main_window.showWindow(None) };
             }
+            true
+        }
+
+        #[unsafe(method(applicationShouldTerminateAfterLastWindowClosed:))]
+        fn should_terminate_after_last_window_closed(&self, _app: &NSApplication) -> bool {
+            false
+        }
+
+        #[unsafe(method(applicationSupportsSecureRestorableState:))]
+        fn supports_secure_restorable_state(&self, _app: &NSApplication) -> bool {
+            true
+        }
+
+        #[unsafe(method(applicationWillFinishLaunching:))]
+        fn will_finish_launching(&self, _notification: &NSNotification) {
+            let app = NSApplication::sharedApplication(self.mtm());
             match config::window_options() {
                 Ok(options) => {
                     app.setAppearance(
@@ -55,43 +80,6 @@ define_class!(
                     ErrorAlert::new(error.to_string(), self.mtm()).run();
                 }
             };
-            let controller = self
-                .ivars()
-                .main_window
-                .get_or_init(|| MainWindowController::new(self.mtm()));
-            unsafe { controller.showWindow(None) };
-            app.activate();
-        }
-
-        #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
-        fn should_handle_reopen_has_visible_windows(
-            &self,
-            _app: &NSApplication,
-            has_visible: bool,
-        ) -> bool {
-            if !has_visible {
-                let controller = self
-                    .ivars()
-                    .main_window
-                    .get_or_init(|| MainWindowController::new(self.mtm()));
-                unsafe { controller.showWindow(None) };
-            }
-            true
-        }
-
-        #[unsafe(method(applicationShouldTerminateAfterLastWindowClosed:))]
-        fn should_terminate_after_last_window_closed(&self, _app: &NSApplication) -> bool {
-            false
-        }
-
-        #[unsafe(method(applicationSupportsSecureRestorableState:))]
-        fn supports_secure_restorable_state(&self, _app: &NSApplication) -> bool {
-            true
-        }
-
-        #[unsafe(method(applicationWillFinishLaunching:))]
-        fn will_finish_launching(&self, _notification: &NSNotification) {
-            let app = NSApplication::sharedApplication(self.mtm());
             let main_menu = NSMenu::new(self.mtm());
             let app_menu = add_submenu(
                 &main_menu,
@@ -102,6 +90,13 @@ define_class!(
                 app_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_p("AppName", "About Parabolic")),
                     Some(sel!(orderFrontStandardAboutPanel:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Check for Updates…")),
+                    Some(sel!(checkForUpdates:)),
                     ns_string!(""),
                 )
             };
@@ -338,6 +333,12 @@ define_class!(
     }
 
     impl AppDelegate {
+        #[unsafe(method(checkForUpdates:))]
+        fn check_for_updates(&self, _sender: Option<&AnyObject>) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.check_for_updates();
+        }
+
         #[unsafe(method(openDiscussions:))]
         fn open_discussions(&self, _sender: Option<&AnyObject>) {
             if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::DISCUSSIONS_URL)) {
@@ -370,19 +371,21 @@ define_class!(
 
         #[unsafe(method(showWhatsNew:))]
         fn show_whats_new(&self, _sender: Option<&AnyObject>) {
-            let controller = self
-                .ivars()
-                .main_window
-                .get_or_init(|| MainWindowController::new(self.mtm()));
-            unsafe { controller.showWindow(None) };
-            controller.show_whats_new();
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.show_whats_new();
         }
     }
 );
 
 impl AppDelegate {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let this = Self::alloc(mtm).set_ivars(Ivars::default());
+        if let Err(error) = translation::use_user_language() {
+            ErrorAlert::new(error.to_string(), mtm).run();
+        }
+        let this = Self::alloc(mtm).set_ivars(Ivars {
+            main_window: MainWindowController::new(mtm),
+            settings_dialog: OnceCell::new(),
+        });
         unsafe { msg_send![super(this), init] }
     }
 }

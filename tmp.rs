@@ -1,0 +1,356 @@
+mod m {
+    #[unsafe(super = NSObject)]
+    #[thread_kind = MainThreadOnly]
+    #[ivars = Ivars]
+    #[derive(Debug)]
+    pub struct AppDelegate;
+
+    unsafe impl NSObjectProtocol for AppDelegate {}
+
+    unsafe impl NSApplicationDelegate for AppDelegate {
+        #[unsafe(method(applicationDidFinishLaunching:))]
+        fn did_finish_launching(&self, _notification: &NSNotification) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            NSApplication::sharedApplication(self.mtm()).activate();
+        }
+
+        #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
+        fn should_handle_reopen_has_visible_windows(
+            &self,
+            _app: &NSApplication,
+            has_visible: bool,
+        ) -> bool {
+            if !has_visible {
+                unsafe { self.ivars().main_window.showWindow(None) };
+            }
+            true
+        }
+
+        #[unsafe(method(applicationShouldTerminateAfterLastWindowClosed:))]
+        fn should_terminate_after_last_window_closed(&self, _app: &NSApplication) -> bool {
+            false
+        }
+
+        #[unsafe(method(applicationSupportsSecureRestorableState:))]
+        fn supports_secure_restorable_state(&self, _app: &NSApplication) -> bool {
+            true
+        }
+
+        #[unsafe(method(applicationWillFinishLaunching:))]
+        fn will_finish_launching(&self, _notification: &NSNotification) {
+            let app = NSApplication::sharedApplication(self.mtm());
+            match config::window_options() {
+                Ok(options) => {
+                    app.setAppearance(
+                        match options.theme() {
+                            Theme::Light => {
+                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
+                            }
+                            Theme::Dark => {
+                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
+                            }
+                            Theme::System => None,
+                        }
+                        .as_deref(),
+                    );
+                }
+                Err(error) => {
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                }
+            };
+            let main_menu = NSMenu::new(self.mtm());
+            let app_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_p("AppName", "Parabolic")),
+                self.mtm(),
+            );
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_p("AppName", "About Parabolic")),
+                    Some(sel!(orderFrontStandardAboutPanel:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Check for Updates…")),
+                    Some(sel!(checkForUpdates:)),
+                    ns_string!(""),
+                )
+            };
+            app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Settings…")),
+                    Some(sel!(openSettings:)),
+                    ns_string!(","),
+                )
+            };
+            app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            let services_menu = add_submenu(
+                &app_menu,
+                &NSString::from_str(&translation::_g("Services")),
+                self.mtm(),
+            );
+            app.setServicesMenu(Some(&services_menu));
+            app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_p("AppName", "Hide Parabolic")),
+                    Some(sel!(hide:)),
+                    ns_string!("h"),
+                )
+            };
+            unsafe {
+                app_menu
+                    .addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Hide Others")),
+                        Some(sel!(hideOtherApplications:)),
+                        ns_string!("h"),
+                    )
+                    .setKeyEquivalentModifierMask(
+                        NSEventModifierFlags::Command | NSEventModifierFlags::Option,
+                    );
+            };
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Show All")),
+                    Some(sel!(unhideAllApplications:)),
+                    ns_string!(""),
+                )
+            };
+            app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_p("AppName", "Quit Parabolic")),
+                    Some(sel!(terminate:)),
+                    ns_string!("q"),
+                )
+            };
+            let file_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_g("File")),
+                self.mtm(),
+            );
+            unsafe {
+                file_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Close Window")),
+                    Some(sel!(performClose:)),
+                    ns_string!("w"),
+                )
+            };
+            let edit_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_g("Edit")),
+                self.mtm(),
+            );
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Undo")),
+                    Some(sel!(undo:)),
+                    ns_string!("z"),
+                )
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Redo")),
+                    Some(sel!(redo:)),
+                    ns_string!("Z"),
+                )
+            };
+            edit_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Cut")),
+                    Some(sel!(cut:)),
+                    ns_string!("x"),
+                )
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Copy")),
+                    Some(sel!(copy:)),
+                    ns_string!("c"),
+                )
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Paste")),
+                    Some(sel!(paste:)),
+                    ns_string!("v"),
+                )
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Paste and Match Style")),
+                    Some(sel!(pasteAsPlainText:)),
+                    ns_string!("V"),
+                )
+            };
+            unsafe {
+                edit_menu
+                    .addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Delete")),
+                        Some(sel!(delete:)),
+                        ns_string!(""),
+                    )
+                    .setKeyEquivalentModifierMask(
+                        NSEventModifierFlags::Command
+                            | NSEventModifierFlags::Option
+                            | NSEventModifierFlags::Shift,
+                    );
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Select All")),
+                    Some(sel!(selectAll:)),
+                    ns_string!("a"),
+                )
+            };
+            let view_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_g("View")),
+                self.mtm(),
+            );
+            unsafe {
+                view_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Show Toolbar")),
+                    Some(sel!(toggleToolbarShown:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                view_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Customize Toolbar…")),
+                    Some(sel!(runToolbarCustomizationPalette:)),
+                    ns_string!(""),
+                )
+            };
+            view_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                view_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Show Sidebar")),
+                    Some(sel!(toggleSidebar:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                view_menu
+                    .addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Enter Full Screen")),
+                        Some(sel!(toggleFullScreen:)),
+                        ns_string!("f"),
+                    )
+                    .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
+            }
+            let window_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_g("Window")),
+                self.mtm(),
+            );
+            unsafe {
+                window_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Minimize")),
+                    Some(sel!(performMiniaturize:)),
+                    ns_string!("m"),
+                )
+            };
+            unsafe {
+                window_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Zoom")),
+                    Some(sel!(performZoom:)),
+                    ns_string!(""),
+                )
+            };
+            window_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                window_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Bring All to Front")),
+                    Some(sel!(arrangeInFront:)),
+                    ns_string!(""),
+                )
+            };
+            app.setWindowsMenu(Some(&window_menu));
+            let help_menu = add_submenu(
+                &main_menu,
+                &NSString::from_str(&translation::_g("Help")),
+                self.mtm(),
+            );
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("What's New?")),
+                    Some(sel!(showWhatsNew:)),
+                    ns_string!(""),
+                )
+            };
+            help_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("GitHub Repository")),
+                    Some(sel!(openRepository:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Report a Bug")),
+                    Some(sel!(openIssues:)),
+                    ns_string!(""),
+                )
+            };
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Discussions")),
+                    Some(sel!(openDiscussions:)),
+                    ns_string!(""),
+                )
+            };
+            app.setHelpMenu(Some(&help_menu));
+            app.setMainMenu(Some(&main_menu));
+        }
+    }
+
+    impl AppDelegate {
+        #[unsafe(method(checkForUpdates:))]
+        fn check_for_updates(&self, _sender: Option<&AnyObject>) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.check_for_updates();
+        }
+
+        #[unsafe(method(openDiscussions:))]
+        fn open_discussions(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::DISCUSSIONS_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
+        #[unsafe(method(openIssues:))]
+        fn open_issues(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::ISSUES_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
+        #[unsafe(method(openRepository:))]
+        fn open_repository(&self, _sender: Option<&AnyObject>) {
+            if let Some(url) = NSURL::URLWithString(&NSString::from_str(app::REPO_URL)) {
+                NSWorkspace::sharedWorkspace().openURL(&url);
+            }
+        }
+
+        #[unsafe(method(openSettings:))]
+        fn open_settings(&self, _sender: Option<&AnyObject>) {
+            let controller = self
+                .ivars()
+                .settings_dialog
+                .get_or_init(|| SettingsDialogController::new(self.mtm()));
+            unsafe { controller.showWindow(None) };
+        }
+
+        #[unsafe(method(showWhatsNew:))]
+        fn show_whats_new(&self, _sender: Option<&AnyObject>) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.show_whats_new();
+        }
+    }
+}
