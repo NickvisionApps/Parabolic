@@ -82,7 +82,9 @@ define_class!(
                             SettingsDialogControllerRow::new(
                                 &allow_preview_updates_checkbox,
                                 None,
-                                None,
+                                Some(translation::_g(
+                                    "Include preview versions of the app and its dependencies, such as yt-dlp nightly builds.",
+                                )),
                             ),
                         ],
                         None,

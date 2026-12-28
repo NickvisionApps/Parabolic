@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:58-0500\n"
+"POT-Creation-Date: 2026-12-28 14:06-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Thai <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -345,7 +345,8 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:305
 msgid ""
-"Show only video formats with this codec, or all of them when none match."
+"Offer video formats only with this codec, or fall back to all codecs when "
+"none match."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:311
@@ -354,7 +355,8 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:315
 msgid ""
-"Show only audio formats with this codec, or all of them when none match."
+"Offer audio formats only with this codec, or fall back to all codecs when "
+"none match."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:321
@@ -363,7 +365,8 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:325
 msgid ""
-"Show only video formats with this frame rate, or all of them when none match."
+"Offer video formats only with this frame rate, or fall back to all frame "
+"rates when none match."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:332
@@ -376,8 +379,8 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:344
 msgid ""
-"Load playlists faster by skipping each video's formats, subtitles and other "
-"details."
+"Discover playlists faster by skipping each video's formats, subtitles and "
+"other details."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:351
@@ -397,7 +400,9 @@ msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:379
-msgid "Replace YouTube titles with community-written ones."
+msgid ""
+"Fetch community-written titles instead of the original titles of YouTube "
+"videos."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:385
@@ -571,7 +576,7 @@ msgid "Arguments…"
 msgstr "เพิ่มการดาวน์โหลด"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:629
-msgid "Save details such as the title and artist inside the file."
+msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:636
@@ -582,8 +587,8 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:643
 msgid ""
-"Add the cover image to the file, or save it separately if the file type "
-"cannot hold it."
+"Add the cover image to a file, or save it separately if the file type cannot "
+"hold it."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
@@ -591,7 +596,7 @@ msgid "Trim the cover image of audio files into a square."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
-msgid "Add chapter markers so you can jump between sections."
+msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
@@ -638,6 +643,12 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/update.rs:64
 msgid "Allow Preview Updates"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/update.rs:86
+msgid ""
+"Include preview versions of the app and its dependencies, such as yt-dlp "
+"nightly builds."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/window.rs:52

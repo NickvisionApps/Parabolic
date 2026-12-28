@@ -1,6 +1,6 @@
 use crate::controls::{
     error,
-    number_control::NumberControl,
+    number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{

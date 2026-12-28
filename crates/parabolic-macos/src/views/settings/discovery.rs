@@ -302,7 +302,7 @@ define_class!(
                                     self.mtm(),
                                 )),
                                 Some(translation::_g(
-                                    "Show only video formats with this codec, or all of them when none match.",
+                                    "Offer video formats only with this codec, or fall back to all codecs when none match.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -312,7 +312,7 @@ define_class!(
                                     self.mtm(),
                                 )),
                                 Some(translation::_g(
-                                    "Show only audio formats with this codec, or all of them when none match.",
+                                    "Offer audio formats only with this codec, or fall back to all codecs when none match.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -322,7 +322,7 @@ define_class!(
                                     self.mtm(),
                                 )),
                                 Some(translation::_g(
-                                    "Show only video formats with this frame rate, or all of them when none match.",
+                                    "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -341,7 +341,7 @@ define_class!(
                                 &flatten_playlists_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Load playlists faster by skipping each video's formats, subtitles and other details.",
+                                    "Discover playlists faster by skipping each video's formats, subtitles and other details.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -376,7 +376,7 @@ define_class!(
                                 &use_dearrow_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Replace YouTube titles with community-written ones.",
+                                    "Fetch community-written titles instead of the original titles of YouTube videos.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(

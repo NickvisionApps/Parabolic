@@ -1,6 +1,6 @@
 use crate::controls::{
     error,
-    number_control::NumberControl,
+    number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
 use objc2::{
@@ -626,7 +626,7 @@ define_class!(
                                 &embed_metadata_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Save details such as the title and artist inside the file.",
+                                    "Save details such as the title and artist inside a file.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -640,7 +640,7 @@ define_class!(
                                 &embed_thumbnails_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Add the cover image to the file, or save it separately if the file type cannot hold it.",
+                                    "Add the cover image to a file, or save it separately if the file type cannot hold it.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new_indented(
@@ -653,7 +653,7 @@ define_class!(
                                 &embed_chapters_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Add chapter markers so you can jump between sections.",
+                                    "Add chapter markers to a file so you can jump between sections.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
