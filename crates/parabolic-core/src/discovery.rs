@@ -432,11 +432,16 @@ impl Result {
             .filter(|entries| !entries.is_empty())
         {
             Some(entries) => {
-                result.entries = entries
-                    .iter()
-                    .filter(|entry| entry.is_object())
-                    .map(|entry| Entry::new(entry, options, suggested_save_folder, ""))
-                    .collect();
+                let mut pending: Vec<&Value> = entries.iter().rev().collect();
+                while let Some(entry) = pending.pop() {
+                    if let Some(entries) = entry["entries"].as_array() {
+                        pending.extend(entries.iter().rev());
+                    } else if entry.is_object() {
+                        result
+                            .entries
+                            .push(Entry::new(entry, options, suggested_save_folder, ""));
+                    }
+                }
                 let mut url_counts: HashMap<String, usize> = HashMap::new();
                 for entry in result
                     .entries
@@ -608,40 +613,15 @@ fn discover(
         cancellation_token,
         None,
     )?;
-    if !output.status.success() {
-        return Err(Error::Failed(
-            String::from_utf8_lossy(&output.stderr).into_owned(),
-        ));
-    }
     let stdout = String::from_utf8_lossy(&output.stdout);
     if !stdout.trim_start().starts_with('{') {
-        return Err(Error::InvalidOutput);
+        return Err(if output.status.success() {
+            Error::InvalidOutput
+        } else {
+            Error::Failed(String::from_utf8_lossy(&output.stderr).into_owned())
+        });
     }
     let json = serde_json::from_str::<Value>(&stdout)?;
-    if let Some(entries) = json["entries"]
-        .as_array()
-        .filter(|entries| !entries.is_empty())
-    {
-        let mut results = Vec::new();
-        for tab_url in entries
-            .iter()
-            .filter(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
-            .filter_map(|entry| entry["url"].as_str())
-        {
-            results.push(discover(
-                tab_url,
-                suggested_save_folder,
-                suggested_filename,
-                credential,
-                cancellation_token,
-            )?);
-        }
-        if !results.is_empty()
-            && let Some(title) = json["title"].as_str()
-        {
-            return Ok(Result::from_results(url, title, results));
-        }
-    }
     Ok(Result::from_ytdlp_json(
         &json,
         &discovery_options,

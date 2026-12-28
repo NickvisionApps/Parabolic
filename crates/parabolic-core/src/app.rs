@@ -10,6 +10,7 @@ pub const CHANGELOG: &str =
     "- Rewrote Parabolic from C# to Rust with a native user interface for each platform
 - Improved the storage of credentials directly to the system's keyring
 - Improved detection of Firefox cookies on Linux when using Cookies from Browser option
+- Fixed an issue where channel tabs and nested playlists were listed as single items instead of their videos
 - Fixed an issue where cropping audio thumbnails failed
 - Fixed an issue where downloads with very long titles failed because the file name was too long";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
