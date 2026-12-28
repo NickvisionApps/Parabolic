@@ -87,7 +87,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     for source in files(&plugins)? {
         let path = source.strip_prefix(&plugins)?;
-        if path != Path::new("README.md") {
+        if path != Path::new("AGENTS.md") && path != Path::new("README.md") {
             let destination = output.join("plugins").join(path);
             if let Some(parent) = destination.parent() {
                 fs::create_dir_all(parent)?;

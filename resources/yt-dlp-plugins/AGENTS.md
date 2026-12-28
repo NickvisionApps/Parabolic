@@ -1,0 +1,23 @@
+# yt-dlp plugins guide
+
+These rules add to the [root guide](../../AGENTS.md).
+
+## Layout and loading
+
+- Each plugin is a folder holding a `yt_dlp_plugins` namespace package: `<plugin>/yt_dlp_plugins/<extractor|postprocessor>/<module>.py`.
+- yt-dlp finds classes by suffix: extractors end in `IE` and postprocessors in `PP`. Do not use relative imports.
+- `crates/parabolic-app/build.rs` copies this folder, without `AGENTS.md` and `README.md`, to `target/<profile>/plugins`, and packaging takes it from there. `parabolic-core/src/ytdlp.rs` passes that folder to yt-dlp with `--plugin-dir`.
+- A postprocessor runs only when a download passes `--use-postprocessor <name>`. An extractor needs no argument: plugin extractors are matched before yt-dlp's own, so it takes over every URL it matches, on every platform.
+
+## Plugins
+
+- `srt_fix`: a postprocessor that removes the duplicated lines from auto-generated SRT subtitles. It comes from `yt_dlp_plugins/postprocessor/srt_fix.py` in https://github.com/bindestriche/srt_fix. Our copy also has the "very short subtitle" fix that upstream made only in `simplesrt.py`; keep it when updating.
+
+## Adding and updating
+
+- Before adding a plugin, check that neither yt-dlp nor a published plugin already does the job.
+- Do not add an extractor that matches URLs yt-dlp already supports; fix those in yt-dlp.
+- List every plugin's source in `README.md` and in this guide.
+- Update a plugin against the plugin file in its upstream repository. Upstream may fix other copies of the same code (`srt_fix` also has `simplesrt.py` for its command line tool) without changing the plugin, so check those too and ask before porting a fix.
+- Remove a plugin, and the code that passes its arguments, once yt-dlp does the same job.
+- These are Python files from other projects: keep their structure and comments so they stay comparable with upstream. The Rust style rules do not apply to them.

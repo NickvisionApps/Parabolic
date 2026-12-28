@@ -42,6 +42,10 @@ Shared by the front ends:
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
 - A constructed object that needs more setup before it is returned is named `this`.
 
+## yt-dlp plugins
+
+`resources/yt-dlp-plugins/` holds the yt-dlp plugins shipped with the app. Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
+
 ## Build
 
 - `cargo build` / `cargo run` from the root. On macOS the runner bundles the binary into `target/<profile>/Parabolic.app` and launches it (`PARABOLIC_BUNDLE_ONLY=1` only bundles); test binaries run directly.

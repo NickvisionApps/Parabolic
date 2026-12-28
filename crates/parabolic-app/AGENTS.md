@@ -8,7 +8,7 @@ These rules add to the [root guide](../../AGENTS.md).
   - runs `xgettext --language=C++` over every `crates/*/src/**/*.rs` (the Rust parser misses method calls), with the keywords `_g _n:1,2 _p:1c,2 _pn:1c,2,3 _f _fn:1,2 _fp:1c,2 _fpn:1c,2,3`;
   - replaces `resources/po/parabolic.pot` and runs `msgmerge --update` on every `.po` only when the extracted messages changed (ignoring `POT-Creation-Date`);
   - compiles each `LINGUAS` language with `msgfmt` into `target/<profile>/locale/<lang>/LC_MESSAGES/parabolic.mo`;
-  - copies `resources/yt-dlp-plugins` (without `README.md`) to `target/<profile>/plugins`;
+  - copies `resources/yt-dlp-plugins` (without `AGENTS.md` and `README.md`) to `target/<profile>/plugins`;
   - copies `resources/org.nickvision.tubeconverter.ico` to `target/<profile>/icon.ico`;
   - on Windows, calls `windows_reactor_setup::as_self_contained()`, which stages the Windows App Runtime into `target/<profile>` and embeds its manifest in the executable. The first build downloads it from nuget.org with `curl.exe` and `tar.exe` and caches it in `%LOCALAPPDATA%\windows-reactor-setup`.
 
