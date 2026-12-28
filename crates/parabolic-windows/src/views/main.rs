@@ -13,11 +13,12 @@ use std::rc::Rc;
 use windows::{Foundation::Uri, System::Launcher, core::HSTRING};
 use windows_reactor::{
     Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
-    ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
-    Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
-    ProgressRing, ScrollBarVisibility, ScrollViewer, Symbol, SystemBackdrop, Thickness, TitleBar,
-    TooltipExt, View, ViewContext, WindowPlacement, WindowSize, WindowTheme, WindowTitleBarHeight,
-    WindowVisuals,
+    ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, FontWeight, Grid, GridLength,
+    HorizontalAlignment, Icon, Image, Key, Menu, MenuExt, MenuItem, NavigationView,
+    NavigationViewBackButtonVisible, NavigationViewItem, ProgressRing, ScrollBarVisibility,
+    ScrollViewer, StackPanel, Symbol, SystemBackdrop, TextAlignment, TextBlock, TextWrapping,
+    Thickness, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowSize, WindowTheme,
+    WindowTitleBarHeight, WindowVisuals,
 };
 
 #[derive(Debug)]
@@ -317,8 +318,41 @@ impl Component for MainView {
             .content_dialog(match &self.dialog {
                 Some(Dialog::About) => ContentDialog::new()
                     .is_open(true)
-                    .title(translation::_p("AppName", "About Parabolic"))
-                    .content("TODO")
+                    .title(translation::_g("About"))
+                    .content(
+                        StackPanel::new()
+                            .margin(Thickness::new(0.0, 12.0, 0.0, 0.0))
+                            .spacing(2.0)
+                            .children((
+                                Image::new()
+                                    .source_svg(EncodedImage::from_static(app::ICON_SVG))
+                                    .width(64.0)
+                                    .height(64.0)
+                                    .margin(Thickness::new(0.0, 0.0, 0.0, 10.0))
+                                    .horizontal_alignment(HorizontalAlignment::Center),
+                                TextBlock::new()
+                                    .text(translation::_p("AppName", "Parabolic"))
+                                    .font_size(20.0)
+                                    .font_weight(FontWeight::SEMI_BOLD)
+                                    .horizontal_alignment(HorizontalAlignment::Center),
+                                TextBlock::new()
+                                    .text(translation::_g("Download web video and audio"))
+                                    .text_wrapping(TextWrapping::Wrap)
+                                    .text_alignment(TextAlignment::Center)
+                                    .horizontal_alignment(HorizontalAlignment::Center),
+                                TextBlock::new()
+                                    .text(translation::_f("Version {}", &[&*app::VERSION]))
+                                    .font_size(12.0)
+                                    .margin(Thickness::new(0.0, 10.0, 0.0, 0.0))
+                                    .opacity(0.7)
+                                    .horizontal_alignment(HorizontalAlignment::Center),
+                                TextBlock::new()
+                                    .text(app::COPYRIGHT)
+                                    .font_size(12.0)
+                                    .opacity(0.7)
+                                    .horizontal_alignment(HorizontalAlignment::Center),
+                            )),
+                    )
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),

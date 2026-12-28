@@ -3,14 +3,19 @@ use crate::{
     views::{main::MainWindowController, settings::SettingsDialogController},
 };
 use objc2::{
-    DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained,
-    runtime::AnyObject, sel,
+    AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
+    rc::Retained, runtime::AnyObject, sel,
 };
 use objc2_app_kit::{
-    NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication,
-    NSApplicationDelegate, NSEventModifierFlags, NSMenu, NSMenuItem, NSWorkspace,
+    NSAboutPanelOptionCredits, NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua,
+    NSApplication, NSApplicationDelegate, NSColor, NSEventModifierFlags, NSFont,
+    NSFontAttributeName, NSForegroundColorAttributeName, NSMenu, NSMenuItem,
+    NSMutableParagraphStyle, NSParagraphStyleAttributeName, NSTextAlignment, NSWorkspace,
 };
-use objc2_foundation::{NSNotification, NSObject, NSObjectProtocol, NSString, NSURL, ns_string};
+use objc2_foundation::{
+    NSAttributedString, NSDictionary, NSNotification, NSObject, NSObjectProtocol, NSString, NSURL,
+    ns_string,
+};
 use parabolic_core::{app, config, translation, window::Theme};
 use std::cell::OnceCell;
 
@@ -99,7 +104,7 @@ define_class!(
             unsafe {
                 app_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_p("AppName", "About Parabolic")),
-                    Some(sel!(orderFrontStandardAboutPanel:)),
+                    Some(sel!(showAbout:)),
                     ns_string!(""),
                 )
             };
@@ -377,6 +382,38 @@ define_class!(
                 .settings_dialog
                 .get_or_init(|| SettingsDialogController::new(self.mtm()));
             unsafe { controller.showWindow(None) };
+        }
+
+        #[unsafe(method(showAbout:))]
+        fn show_about(&self, _sender: Option<&AnyObject>) {
+            let paragraph_style = NSMutableParagraphStyle::new();
+            paragraph_style.setAlignment(NSTextAlignment::Center);
+            let credits = unsafe {
+                NSAttributedString::initWithString_attributes(
+                    NSAttributedString::alloc(),
+                    &NSString::from_str(&translation::_g("Download web video and audio")),
+                    Some(&NSDictionary::from_slices(
+                        &[
+                            NSFontAttributeName,
+                            NSForegroundColorAttributeName,
+                            NSParagraphStyleAttributeName,
+                        ],
+                        &[
+                            &*NSFont::systemFontOfSize(NSFont::smallSystemFontSize()) as &AnyObject,
+                            &NSColor::labelColor(),
+                            &paragraph_style,
+                        ],
+                    )),
+                )
+            };
+            let options = NSDictionary::from_slices(
+                &[unsafe { NSAboutPanelOptionCredits }],
+                &[&*credits as &AnyObject],
+            );
+            unsafe {
+                NSApplication::sharedApplication(self.mtm())
+                    .orderFrontStandardAboutPanelWithOptions(&options)
+            };
         }
 
         #[unsafe(method(showWhatsNew:))]
