@@ -306,16 +306,6 @@ define_class!(
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
-                                &preferred_audio_codec_popup,
-                                Some(&NSTextField::labelWithString(
-                                    &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
-                                    self.mtm(),
-                                )),
-                                Some(translation::_g(
-                                    "Offer audio formats only with this codec, or fall back to all codecs when none match.",
-                                )),
-                            ),
-                            SettingsDialogControllerRow::new(
                                 &preferred_frame_rate_popup,
                                 Some(&NSTextField::labelWithString(
                                     &NSString::from_str(&translation::_g("Preferred Frame Rate:")),
@@ -323,6 +313,16 @@ define_class!(
                                 )),
                                 Some(translation::_g(
                                     "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &preferred_audio_codec_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Offer audio formats only with this codec, or fall back to all codecs when none match.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -338,10 +338,10 @@ define_class!(
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
-                                &flatten_playlists_checkbox,
+                                &include_super_resolutions_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Discover playlists faster by skipping each video's formats, subtitles and other details.",
+                                    "Offer AI-upscaled video formats as well as original ones.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -352,17 +352,17 @@ define_class!(
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
+                                &use_dearrow_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Fetch community-written titles instead of the original titles of YouTube videos.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
                                 &include_media_id_in_title_checkbox,
                                 None,
                                 Some(translation::_g(
                                     "Add the media's ID to the end of its title.",
-                                )),
-                            ),
-                            SettingsDialogControllerRow::new(
-                                &include_super_resolutions_checkbox,
-                                None,
-                                Some(translation::_g(
-                                    "Offer AI-upscaled video formats as well as original ones.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
@@ -373,10 +373,10 @@ define_class!(
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
-                                &use_dearrow_checkbox,
+                                &flatten_playlists_checkbox,
                                 None,
                                 Some(translation::_g(
-                                    "Fetch community-written titles instead of the original titles of YouTube videos.",
+                                    "Discover playlists faster by skipping each video's formats, subtitles and other details.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(

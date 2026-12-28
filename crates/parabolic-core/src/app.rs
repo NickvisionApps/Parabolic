@@ -14,6 +14,7 @@ pub const CHANGELOG: &str =
 - Updated FFmpeg to 9.1
 - Improved credential storage by saving directly to the system keyring
 - Improved Firefox cookie detection on Linux
+- Improved proxy support by using the system proxy when no proxy URL is set
 - Improved YouTube title and chapter translations by using the closest supported language, such as English for American English
 - Improved download delays: now only for YouTube, and longer for auto-generated subtitles to avoid too many requests errors
 - Improved discovery progress to show yt-dlp activity, warnings and playlist item counts
@@ -26,7 +27,8 @@ pub const CHANGELOG: &str =
 - Fixed start and end times being ignored for some downloads (SponsorBlock is skipped when they are set)
 - Fixed only English audio being available for Gaia videos
 - Fixed some YouTube subtitles, such as styled English ones, not being listed when using cookies
-- Fixed thumbnails and update checks not using the proxy URL";
+- Fixed thumbnails and update checks not using the proxy URL
+- Fixed downloads failing when aria2 is used with a SOCKS proxy";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")
         && env::current_exe().is_ok_and(|path| {

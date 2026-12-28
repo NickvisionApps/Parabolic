@@ -1,4 +1,4 @@
-use crate::{dependencies, http};
+use crate::{dependencies, network};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -19,8 +19,6 @@ pub enum Error {
     CacheDirectory,
     #[error("the downloaded update does not match its checksum")]
     DigestMismatch,
-    #[error(transparent)]
-    Http(#[from] http::Error),
     #[error("the repository name is invalid")]
     InvalidRepository,
     #[error(transparent)]
@@ -29,6 +27,8 @@ pub enum Error {
     Json(#[from] serde_json::Error),
     #[error("the release asset has no sha256 digest")]
     MissingDigest,
+    #[error(transparent)]
+    Network(#[from] network::Error),
     #[error(transparent)]
     Request(#[from] reqwest::Error),
 }
@@ -204,7 +204,7 @@ pub fn check_for_updates(
     {
         Some(releases) => releases,
         None => {
-            let bytes = http::blocking_client()?
+            let bytes = network::blocking_http_client()?
                 .get(format!(
                     "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
                 ))
@@ -269,7 +269,7 @@ pub fn download_update(
 ) -> Result<NamedTempFile, Error> {
     fs::create_dir_all(directory)?;
     let mut temporary = NamedTempFile::new_in(directory)?;
-    let mut response = http::blocking_client()?
+    let mut response = network::blocking_http_client()?
         .get(update.asset_url())
         .header(header::ACCEPT, "application/octet-stream")
         .send()?

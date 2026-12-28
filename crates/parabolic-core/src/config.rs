@@ -1,5 +1,5 @@
 use crate::{
-    aria2, database, discovery, download, extractor, history, postprocessing, translation, update,
+    aria2, database, discovery, download, history, network, postprocessing, translation, update,
     window,
 };
 use rusqlite::{OptionalExtension, params};
@@ -27,12 +27,12 @@ pub fn download_options() -> Result<download::Options, Error> {
     get("download_options")
 }
 
-pub fn extractor_options() -> Result<extractor::Options, Error> {
-    get("extractor_options")
-}
-
 pub fn history_options() -> Result<history::Options, Error> {
     get("history_options")
+}
+
+pub fn network_options() -> Result<network::Options, Error> {
+    get("network_options")
 }
 
 pub fn postprocessing_options() -> Result<postprocessing::Options, Error> {
@@ -55,12 +55,12 @@ pub fn set_download_options(value: download::Options) -> Result<(), Error> {
     set("download_options", value)
 }
 
-pub fn set_extractor_options(value: extractor::Options) -> Result<(), Error> {
-    set("extractor_options", value)
-}
-
 pub fn set_history_options(value: history::Options) -> Result<(), Error> {
     set("history_options", value)
+}
+
+pub fn set_network_options(value: network::Options) -> Result<(), Error> {
+    set("network_options", value)
 }
 
 pub fn set_postprocessing_options(value: postprocessing::Options) -> Result<(), Error> {

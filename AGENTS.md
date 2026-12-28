@@ -47,7 +47,7 @@ Shared by the front ends:
 
 `resources/yt-dlp-plugins/` holds the yt-dlp plugins shipped with the app. Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
 
-- Fix what yt-dlp gets wrong for a site with a plugin, not Rust: a URL its extractor does not accept, missing formats or metadata, or a file that needs postprocessing. Do not rewrite site URLs in `url::normalize` or match yt-dlp's error text to retry in `discovery`; a plugin covers discovery and downloads alike and is deleted once yt-dlp has the fix.
+- Fix what yt-dlp gets wrong for a site with a plugin, not Rust: a URL its extractor does not accept, missing formats or metadata, or a file that needs postprocessing. Do not rewrite site URLs in `network::normalize_url` or match yt-dlp's error text to retry in `discovery`; a plugin covers discovery and downloads alike and is deleted once yt-dlp has the fix.
 - Change the Rust code for Parabolic's own behavior: the arguments it passes to yt-dlp, how it reads yt-dlp's output, the input it accepts (such as `parabolic://` or a URL without a scheme), its settings and its UI. Prefer an existing yt-dlp argument to a plugin.
 
 ## Browser extension
@@ -142,7 +142,7 @@ Shared by the front ends:
 ### Dependencies
 
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
-- Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`).
+- Current shared choices: `keyring` 4.2 with default features, `rust-ini` 0.21, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`). For the system proxy, `parabolic-core` uses `gio` 0.22 on Linux, `objc2-system-configuration` and `objc2-core-foundation` 0.3 on macOS and `windows-registry` 0.101 on Windows.
 - Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `objc2` 0.6, `objc2-foundation` and `objc2-app-kit` 0.3 on macOS.
 - Run every process synchronously through `process::run` in `parabolic-core`, which uses `process-wrap` 11.1 (`std`).
   - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.

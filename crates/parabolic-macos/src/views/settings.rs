@@ -1,8 +1,8 @@
 pub mod aria2;
 pub mod discovery;
 pub mod download;
-pub mod extractor;
 pub mod history;
+pub mod network;
 pub mod postprocessing;
 pub mod translation;
 pub mod update;
@@ -10,8 +10,8 @@ pub mod window;
 
 use crate::views::settings::{
     aria2::Aria2ViewController, discovery::DiscoveryViewController,
-    download::DownloadViewController, extractor::ExtractorViewController,
-    history::HistoryViewController, postprocessing::PostprocessingViewController,
+    download::DownloadViewController, history::HistoryViewController,
+    network::NetworkViewController, postprocessing::PostprocessingViewController,
     translation::TranslationViewController, update::UpdateViewController,
     window::WindowViewController,
 };
@@ -37,8 +37,8 @@ pub struct Ivars {
     aria2_view_controller: OnceCell<Retained<Aria2ViewController>>,
     discovery_view_controller: OnceCell<Retained<DiscoveryViewController>>,
     download_view_controller: OnceCell<Retained<DownloadViewController>>,
-    extractor_view_controller: OnceCell<Retained<ExtractorViewController>>,
     history_view_controller: OnceCell<Retained<HistoryViewController>>,
+    network_view_controller: OnceCell<Retained<NetworkViewController>>,
     postprocessing_view_controller: OnceCell<Retained<PostprocessingViewController>>,
     translation_view_controller: OnceCell<Retained<TranslationViewController>>,
     update_view_controller: OnceCell<Retained<UpdateViewController>>,
@@ -62,10 +62,10 @@ define_class!(
                 ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("download"),
-                ns_string!("extractor"),
-                ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
+                ns_string!("network"),
+                ns_string!("aria2"),
                 ns_string!("update"),
             ])
         }
@@ -77,10 +77,10 @@ define_class!(
                 ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("download"),
-                ns_string!("extractor"),
-                ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
+                ns_string!("network"),
+                ns_string!("aria2"),
                 ns_string!("update"),
             ])
         }
@@ -135,20 +135,6 @@ define_class!(
                     .as_deref(),
                 );
                 Some(item)
-            } else if identifier == ns_string!("extractor") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Extractor")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("puzzlepiece.extension"),
-                        Some(&NSString::from_str(&_g("Extractor"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
             } else if identifier == ns_string!("history") {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
@@ -159,6 +145,20 @@ define_class!(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("clock"),
                         Some(&NSString::from_str(&_g("History"))),
+                    )
+                    .as_deref(),
+                );
+                Some(item)
+            } else if identifier == ns_string!("network") {
+                let item = NSToolbarItem::initWithItemIdentifier(
+                    NSToolbarItem::alloc(self.mtm()),
+                    identifier,
+                );
+                item.setLabel(&NSString::from_str(&_g("Network")));
+                item.setImage(
+                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
+                        ns_string!("globe"),
+                        Some(&NSString::from_str(&_g("Network"))),
                     )
                     .as_deref(),
                 );
@@ -236,10 +236,10 @@ define_class!(
                 ns_string!("translation"),
                 ns_string!("discovery"),
                 ns_string!("download"),
-                ns_string!("extractor"),
-                ns_string!("aria2"),
                 ns_string!("postprocessing"),
                 ns_string!("history"),
+                ns_string!("network"),
+                ns_string!("aria2"),
                 ns_string!("update"),
             ])
         }
@@ -264,14 +264,14 @@ define_class!(
                     self.ivars()
                         .download_view_controller
                         .get_or_init(|| DownloadViewController::new(self.mtm()))
-                } else if identifier == ns_string!("extractor") {
-                    self.ivars()
-                        .extractor_view_controller
-                        .get_or_init(|| ExtractorViewController::new(self.mtm()))
                 } else if identifier == ns_string!("history") {
                     self.ivars()
                         .history_view_controller
                         .get_or_init(|| HistoryViewController::new(self.mtm()))
+                } else if identifier == ns_string!("network") {
+                    self.ivars()
+                        .network_view_controller
+                        .get_or_init(|| NetworkViewController::new(self.mtm()))
                 } else if identifier == ns_string!("postprocessing") {
                     self.ivars()
                         .postprocessing_view_controller

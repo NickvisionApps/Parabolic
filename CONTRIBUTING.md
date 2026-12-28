@@ -230,17 +230,17 @@ Each platform also requires the following:
 
 ##### Linux
 
-- A C compiler and gettext:
+- A C compiler, gettext and the GLib development files:
   - Debian/Ubuntu:
 
     ```bash
-    sudo apt install build-essential gettext
+    sudo apt install build-essential gettext libglib2.0-dev pkg-config
     ```
 
   - Fedora:
 
     ```bash
-    sudo dnf install gcc gettext
+    sudo dnf install gcc gettext glib2-devel pkgconf-pkg-config
     ```
 
 #### Building and Running

@@ -1,5 +1,6 @@
-use crate::{audio, batch, config, cookies, file, keyring, process, subtitle, url, video, ytdlp};
-use ::url::Url;
+use crate::{
+    audio, batch, config, cookies, file, keyring, network, process, subtitle, video, ytdlp,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -11,6 +12,7 @@ use std::{
     sync::atomic::{self, AtomicU32, AtomicUsize},
     time::Duration,
 };
+use url::Url;
 
 pub type ProgressCallback = dyn Fn(&Progress) + Sync;
 
@@ -24,6 +26,8 @@ pub enum Error {
     InvalidOutput,
     #[error(transparent)]
     Json(#[from] serde_json::Error),
+    #[error(transparent)]
+    Network(#[from] network::Error),
     #[error("no urls were found in the batch file")]
     NoUrls,
     #[error(transparent)]
@@ -637,7 +641,7 @@ pub fn run_for_url(
     let completed = AtomicUsize::new(0);
     let total = AtomicUsize::new(1);
     let result = run(
-        url::normalize(&url).unwrap_or(url),
+        network::normalize_url(&url).unwrap_or(url),
         Path::new(""),
         "",
         credential,
@@ -676,7 +680,7 @@ fn run(
 ) -> std::result::Result<Result, Error> {
     let url: String = url.into();
     let discovery_options = config::discovery_options()?;
-    let extractor_options = config::extractor_options()?;
+    let network_options = config::network_options()?;
     let mut additional: Vec<OsString> = vec![
         "--paths".into(),
         OsString::from_iter([
@@ -698,23 +702,24 @@ fn run(
         additional.push("--use-postprocessor".into());
         additional.push("DeArrow:when=pre_process".into());
     }
-    if !extractor_options.proxy_url().is_empty() {
+    let proxy_url = network::proxy_url()?;
+    if !proxy_url.is_empty() {
         additional.push("--proxy".into());
-        additional.push(extractor_options.proxy_url().into());
+        additional.push(proxy_url.into());
     }
-    if extractor_options.cookies_browser() != cookies::Browser::None {
+    if network_options.cookies_browser() != cookies::Browser::None {
         additional.push("--cookies-from-browser".into());
         additional.push(
-            extractor_options
+            network_options
                 .cookies_browser()
                 .to_argument_string()
                 .into(),
         );
-    } else if extractor_options.cookies_path().is_file() {
+    } else if network_options.cookies_path().is_file() {
         additional.push("--cookies".into());
-        additional.push(extractor_options.cookies_path().into());
+        additional.push(network_options.cookies_path().into());
     }
-    if extractor_options.has_cookies() {
+    if network_options.has_cookies() {
         additional.push("--extractor-args".into());
         additional.push(ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.into());
     }

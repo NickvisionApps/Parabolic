@@ -623,6 +623,16 @@ define_class!(
                     self.setView(&settings_view(
                         &[
                             SettingsDialogControllerRow::new(
+                                &threads_control,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("FFmpeg Threads:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Limit how much of your processor is used while converting files.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
                                 &embed_metadata_checkbox,
                                 None,
                                 Some(translation::_g(
@@ -661,16 +671,6 @@ define_class!(
                                 None,
                                 Some(translation::_g(
                                     "Subtitles are saved as separate files when this is off or the file type cannot hold them.",
-                                )),
-                            ),
-                            SettingsDialogControllerRow::new(
-                                &threads_control,
-                                Some(&NSTextField::labelWithString(
-                                    &NSString::from_str(&translation::_g("FFmpeg Threads:")),
-                                    self.mtm(),
-                                )),
-                                Some(translation::_g(
-                                    "Limit how much of your processor is used while converting files.",
                                 )),
                             ),
                         ],

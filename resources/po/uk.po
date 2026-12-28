@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 14:06-0500\n"
+"POT-Creation-Date: 2026-12-28 15:01-0500\n"
 "PO-Revision-Date: 2026-12-26 07:50+0000\n"
 "Last-Translator: demazq <demazq@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -37,22 +37,22 @@ msgstr "Аудіоопис"
 msgid "None"
 msgstr "Немає"
 
-#: crates/parabolic-core/src/download.rs:584
+#: crates/parabolic-core/src/download.rs:626
 #, fuzzy, c++-format
 msgid "{:.2f} GB/s"
 msgstr "{:.2f} Б/с"
 
-#: crates/parabolic-core/src/download.rs:586
+#: crates/parabolic-core/src/download.rs:628
 #, fuzzy, c++-format
 msgid "{:.2f} MB/s"
 msgstr "{:.2f} Б/с"
 
-#: crates/parabolic-core/src/download.rs:588
+#: crates/parabolic-core/src/download.rs:630
 #, fuzzy, c++-format
 msgid "{:.2f} KB/s"
 msgstr "{:.2f} Б/с"
 
-#: crates/parabolic-core/src/download.rs:590
+#: crates/parabolic-core/src/download.rs:632
 #, c++-format
 msgid "{:.2f} B/s"
 msgstr "{:.2f} Б/с"
@@ -367,24 +367,24 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:311
 #, fuzzy
-msgid "Preferred Audio Codec:"
-msgstr "Переважний відеокодек"
+msgid "Preferred Frame Rate:"
+msgstr "Бажана частота кадрів"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:315
 msgid ""
-"Offer audio formats only with this codec, or fall back to all codecs when "
-"none match."
+"Offer video formats only with this frame rate, or fall back to all frame "
+"rates when none match."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:321
 #, fuzzy
-msgid "Preferred Frame Rate:"
-msgstr "Бажана частота кадрів"
+msgid "Preferred Audio Codec:"
+msgstr "Переважний відеокодек"
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:325
 msgid ""
-"Offer video formats only with this frame rate, or fall back to all frame "
-"rates when none match."
+"Offer audio formats only with this codec, or fall back to all codecs when "
+"none match."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:332
@@ -397,9 +397,7 @@ msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:344
-msgid ""
-"Discover playlists faster by skipping each video's formats, subtitles and "
-"other details."
+msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:351
@@ -407,13 +405,15 @@ msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:358
+msgid ""
+"Fetch community-written titles instead of the original titles of YouTube "
+"videos."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/discovery.rs:365
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Додати ідентифікатор медіа до його назви за замовчуванням"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:365
-msgid "Offer AI-upscaled video formats as well as original ones."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:372
 msgid "Replace characters that Windows does not allow in filenames."
@@ -421,12 +421,12 @@ msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:379
 msgid ""
-"Fetch community-written titles instead of the original titles of YouTube "
-"videos."
+"Discover playlists faster by skipping each video's formats, subtitles and "
+"other details."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:385
-#: crates/parabolic-macos/src/views/settings/download.rs:126
+#: crates/parabolic-macos/src/views/settings/download.rs:243
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Завантажити знову"
@@ -436,104 +436,105 @@ msgstr "Завантажити знову"
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "Вказати додаткові аргументи для передачі yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:62
+#: crates/parabolic-macos/src/views/settings/download.rs:78
+msgid "Limit Download Speed"
+msgstr "Обмежити швидкість завантаження"
+
+#: crates/parabolic-macos/src/views/settings/download.rs:105
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/download.rs:114
 msgid "Overwrite Existing Files"
 msgstr "Перезаписати наявні файли"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:77
+#: crates/parabolic-macos/src/views/settings/download.rs:129
 #, fuzzy
 msgid "Prevent Suspend"
 msgstr "Запобігти призупиненню системи"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:105
-#, fuzzy
-msgid "Max Number of Running Downloads:"
-msgstr "Максимальна кількість активних завантажень"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:120
-#, fuzzy
-msgid "Keep your computer awake while downloads are running."
-msgstr "Запобігати переходу комп'ютера в режим сну під час виконання завантаж"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:130
-#, fuzzy
-msgid "Extra arguments to pass to yt-dlp while downloading."
-msgstr "Вказати додаткові аргументи для передачі yt-dlp"
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:61
-#, fuzzy
-msgid "Clear"
-msgstr "Чисто"
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:158
-msgid "No file selected"
-msgstr "Файл не вибрано"
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:183
-msgid "Limit Download Speed"
-msgstr "Обмежити швидкість завантаження"
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:210
-msgid "KiB/s"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:220
+#: crates/parabolic-macos/src/views/settings/download.rs:154
 msgid "Translate Metadata and Chapters"
 msgstr "Перекласти метадані та розділи"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:236
+#: crates/parabolic-macos/src/views/settings/download.rs:170
 #, fuzzy
 msgid "Use Part Files"
 msgstr "Використовувати пакетний файл"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:249
-msgid "Use SponsorBlock for YouTube"
+#: crates/parabolic-macos/src/views/settings/download.rs:183
+#, fuzzy
+msgid "Use SponsorBlock"
 msgstr "Використовувати SponsorBlock для YouTube"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:265
+#: crates/parabolic-macos/src/views/settings/download.rs:200
 #, fuzzy
-msgid "Cookies from Browser:"
-msgstr "Файли cookie з браузера"
+msgid "Max Number of Running Downloads:"
+msgstr "Максимальна кількість активних завантажень"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:269
-msgid ""
-"Use your sign-ins from this browser to reach private or age-restricted media."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:275
+#: crates/parabolic-macos/src/views/settings/download.rs:211
 #, fuzzy
-msgid "Cookies File:"
-msgstr "Файл cookie"
+msgid "Keep your computer awake while downloads are running."
+msgstr "Запобігати переходу комп'ютера в режим сну під час виконання завантаж"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:279
-msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:285
-#, fuzzy
-msgid "Proxy URL:"
-msgstr "Проксі URL"
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:289
-msgid "Connect to sites through this proxy server."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:297
-msgid "Request YouTube titles and chapters in the app's language."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/extractor.rs:304
+#: crates/parabolic-macos/src/views/settings/download.rs:223
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:311
+#: crates/parabolic-macos/src/views/settings/download.rs:230
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/download.rs:237
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/download.rs:247
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "Вказати додаткові аргументи для передачі yt-dlp"
 
 #: crates/parabolic-macos/src/views/settings/history.rs:64
 #, fuzzy
 msgid "Download History Length:"
 msgstr "Довжина історії завантажень"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:58
+#, fuzzy
+msgid "Clear"
+msgstr "Чисто"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:160
+msgid "No file selected"
+msgstr "Файл не вибрано"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:179
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "Файли cookie з браузера"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:183
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/network.rs:189
+#, fuzzy
+msgid "Cookies File:"
+msgstr "Файл cookie"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:193
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/network.rs:199
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "Проксі URL"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:203
+msgid "Connect to sites through this proxy server."
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:125
 #, fuzzy
@@ -606,45 +607,45 @@ msgstr "Вилучити вихідні дані"
 msgid "Arguments…"
 msgstr "Нові облікові дані"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:629
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:628
+#, fuzzy
+msgid "FFmpeg Threads:"
+msgstr "Аргументи FFmpeg"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:632
+msgid "Limit how much of your processor is used while converting files."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:639
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:636
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:646
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:643
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:653
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:649
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:659
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr ""
 "Якщо увімкнено, Parabolic обрізає ескізи аудіофайлів до квадратної форми."
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:656
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
-#, fuzzy
-msgid "FFmpeg Threads:"
-msgstr "Аргументи FFmpeg"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:673
-msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:813
@@ -716,13 +717,13 @@ msgstr "Завантаження"
 
 #: crates/parabolic-macos/src/views/settings.rs:143
 #: crates/parabolic-macos/src/views/settings.rs:147
-msgid "Extractor"
-msgstr ""
+msgid "History"
+msgstr "Історія"
 
 #: crates/parabolic-macos/src/views/settings.rs:157
 #: crates/parabolic-macos/src/views/settings.rs:161
-msgid "History"
-msgstr "Історія"
+msgid "Network"
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings.rs:171
 #: crates/parabolic-macos/src/views/settings.rs:175

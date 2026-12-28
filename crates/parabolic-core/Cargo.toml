@@ -28,7 +28,13 @@ url = { workspace = true }
 zip = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
+gio = { workspace = true }
 process-wrap = { workspace = true, features = ["propagate-thread-death"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { workspace = true, features = ["CFDictionary", "CFNumber", "CFString"] }
+objc2-system-configuration = { workspace = true, features = ["SCDynamicStore", "SCDynamicStoreCopySpecific", "SCSchemaDefinitions"] }
 
 [target.'cfg(windows)'.dependencies]
 windows = { workspace = true }
+windows-registry = { workspace = true }

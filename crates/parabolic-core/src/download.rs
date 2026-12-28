@@ -1,8 +1,7 @@
 use crate::{
-    aria2, audio, config, cookies, ffmpeg, file, keyring, postprocessing, process, subtitle,
-    translation, video, ytdlp,
+    aria2, audio, config, cookies, ffmpeg, file, keyring, network, postprocessing, process,
+    subtitle, translation, video, ytdlp,
 };
-use ::url::Url;
 use serde::{Deserialize, Deserializer, Serialize};
 use std::{
     collections::HashMap,
@@ -13,6 +12,7 @@ use std::{
     thread,
     time::Duration,
 };
+use url::Url;
 
 const MAX_DOT_EXTENSION_LENGTH: usize = 15;
 const MAX_FILENAME_BYTES: usize = 200;
@@ -30,6 +30,8 @@ pub enum Error {
     FileExists,
     #[error(transparent)]
     Io(#[from] io::Error),
+    #[error(transparent)]
+    Network(#[from] network::Error),
     #[error(transparent)]
     Process(#[from] process::Error),
 }
@@ -69,6 +71,10 @@ pub struct Options {
     max_number_of_active_downloads: i32,
     overwrite_existing_files: bool,
     prevent_suspend: bool,
+    speed_limit: Option<i32>,
+    translate_metadata_and_chapters: bool,
+    use_part_files: bool,
+    use_sponsorblock: bool,
     ytdlp_arguments: String,
 }
 
@@ -325,6 +331,38 @@ impl Options {
         self.prevent_suspend = value;
     }
 
+    pub fn speed_limit(&self) -> Option<i32> {
+        self.speed_limit
+    }
+
+    pub fn set_speed_limit(&mut self, value: Option<i32>) {
+        self.speed_limit = value.filter(|value| (512..=10240).contains(value));
+    }
+
+    pub fn translate_metadata_and_chapters(&self) -> bool {
+        self.translate_metadata_and_chapters
+    }
+
+    pub fn set_translate_metadata_and_chapters(&mut self, value: bool) {
+        self.translate_metadata_and_chapters = value;
+    }
+
+    pub fn use_part_files(&self) -> bool {
+        self.use_part_files
+    }
+
+    pub fn set_use_part_files(&mut self, value: bool) {
+        self.use_part_files = value;
+    }
+
+    pub fn use_sponsorblock(&self) -> bool {
+        self.use_sponsorblock
+    }
+
+    pub fn set_use_sponsorblock(&mut self, value: bool) {
+        self.use_sponsorblock = value;
+    }
+
     pub fn ytdlp_arguments(&self) -> &str {
         &self.ytdlp_arguments
     }
@@ -340,6 +378,10 @@ impl Default for Options {
             max_number_of_active_downloads: 5,
             overwrite_existing_files: true,
             prevent_suspend: false,
+            speed_limit: None,
+            translate_metadata_and_chapters: true,
+            use_part_files: true,
+            use_sponsorblock: false,
             ytdlp_arguments: String::new(),
         }
     }
@@ -643,7 +685,7 @@ pub fn run(
     let aria2_options = config::aria2_options()?;
     let discovery_options = config::discovery_options()?;
     let download_options = config::download_options()?;
-    let extractor_options = config::extractor_options()?;
+    let network_options = config::network_options()?;
     let postprocessing_options = config::postprocessing_options()?;
     if entry.path().exists() && !download_options.overwrite_existing_files() {
         return Err(Error::FileExists);
@@ -756,47 +798,48 @@ pub fn run(
         additional.push("--format-sort".into());
         additional.push(format_sort.join(",").into());
     }
-    if !extractor_options.use_part_files() {
+    if !download_options.use_part_files() {
         additional.push("--no-part".into());
     }
-    if extractor_options.use_sponsorblock() && entry.time_frame().is_none() {
+    if download_options.use_sponsorblock() && entry.time_frame().is_none() {
         additional.push("--sponsorblock-remove".into());
         additional.push("default".into());
     }
-    if let Some(limit) = extractor_options.speed_limit() {
+    if let Some(limit) = download_options.speed_limit() {
         additional.push("--limit-rate".into());
         additional.push(format!("{limit}K").into());
     }
-    if !extractor_options.proxy_url().is_empty() {
+    let proxy_url = network::proxy_url()?;
+    if !proxy_url.is_empty() {
         additional.push("--proxy".into());
-        additional.push(extractor_options.proxy_url().into());
+        additional.push(proxy_url.as_str().into());
     }
-    if extractor_options.cookies_browser() != cookies::Browser::None {
+    if network_options.cookies_browser() != cookies::Browser::None {
         additional.push("--cookies-from-browser".into());
         additional.push(
-            extractor_options
+            network_options
                 .cookies_browser()
                 .to_argument_string()
                 .into(),
         );
-    } else if extractor_options.cookies_path().is_file() {
+    } else if network_options.cookies_path().is_file() {
         additional.push("--cookies".into());
-        additional.push(extractor_options.cookies_path().into());
+        additional.push(network_options.cookies_path().into());
     }
-    if extractor_options.translate_metadata_and_chapters()
+    if download_options.translate_metadata_and_chapters()
         && let Some(language) =
             translation::youtube_language(config::translation_options()?.language()).or_else(|| {
                 sys_locale::get_locale().and_then(|locale| translation::youtube_language(&locale))
             })
     {
         additional.push("--extractor-args".into());
-        if extractor_options.has_cookies() {
+        if network_options.has_cookies() {
             additional
                 .push(format!("{};lang={language}", ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS).into());
         } else {
             additional.push(format!("youtube:lang={language}").into());
         }
-    } else if extractor_options.has_cookies() {
+    } else if network_options.has_cookies() {
         additional.push("--extractor-args".into());
         additional.push(ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.into());
     }
@@ -849,7 +892,7 @@ pub fn run(
     if postprocessing_options.embed_chapters() {
         additional.push("--embed-chapters".into());
     }
-    if aria2_options.use_aria() {
+    if aria2_options.use_aria() && !proxy_url.to_ascii_lowercase().starts_with("socks") {
         additional.push("--downloader".into());
         additional.push(aria2::executable_path().into());
         additional.push("--downloader-args".into());

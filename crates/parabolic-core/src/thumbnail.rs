@@ -1,4 +1,4 @@
-use crate::http;
+use crate::network;
 use bytes::Bytes;
 use std::{
     collections::HashMap,
@@ -17,7 +17,7 @@ pub fn image_bytes(url: &str) -> Bytes {
     {
         return bytes.clone();
     }
-    if let Some(bytes) = http::blocking_client()
+    if let Some(bytes) = network::blocking_http_client()
         .ok()
         .and_then(|client| client.get(url).send().ok())
         .filter(|response| response.status() == reqwest::StatusCode::OK)

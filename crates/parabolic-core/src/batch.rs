@@ -1,4 +1,4 @@
-use crate::url;
+use crate::network;
 use std::{
     fs,
     path::{Path, PathBuf},
@@ -59,7 +59,7 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
         if fields.len() > 3 {
             continue;
         }
-        let Some(url) = url::normalize(fields[0]) else {
+        let Some(url) = network::normalize_url(fields[0]) else {
             continue;
         };
         let mut item = Item::new(url);

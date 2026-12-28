@@ -13,7 +13,10 @@ version = "2027.1.0-alpha.1"
 bytes = "1.12"
 dirs = "7.0"
 gettext = "0.4"
+gio = "0.22"
 keyring = "4.2"
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std"] }
+objc2-system-configuration = { version = "0.3", default-features = false, features = ["std"] }
 parabolic-core = { path = "crates/parabolic-core" }
 process-wrap = { version = "11.1", features = ["std"] }
 reqwest = { version = "0.13", features = ["blocking"] }
@@ -31,4 +34,5 @@ thiserror = "2.0"
 url = "2.5"
 whoami = "2.1"
 windows = { version = "0.101", features = ["Win32_System_Threading"] }
+windows-registry = "0.101"
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
