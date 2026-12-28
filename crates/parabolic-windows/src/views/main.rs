@@ -1,4 +1,4 @@
-use crate::views::{home_page::HomePage, settings_page::SettingsPage};
+use crate::views::{home::HomePage, settings::SettingsPage};
 use parabolic_core::{
     app, config, deno, translation, update,
     window::{Theme, WindowGeometry},

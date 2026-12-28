@@ -1,6 +1,6 @@
 pub mod views;
 
-use crate::views::main_view::MainView;
+use crate::views::main::MainView;
 use windows_reactor::App;
 
 pub fn run() {
