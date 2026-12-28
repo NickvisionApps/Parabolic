@@ -1850,6 +1850,7 @@ name = "parabolic-windows"
 version = "2027.1.0-alpha.1"
 dependencies = [
  "parabolic-core",
+ "pulldown-cmark",
  "strum",
  "whoami",
  "windows",
@@ -1948,6 +1949,17 @@ dependencies = [
  "indexmap",
  "nix",
  "windows",
+]
+
+[[package]]
+name = "pulldown-cmark"
+version = "0.13.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3db2be46835f013dd3f4fa7f5f7402c537787b54ebb6fe2b94bbdd7e2669bb7b"
+dependencies = [
+ "bitflags",
+ "memchr",
+ "unicase",
 ]
 
 [[package]]

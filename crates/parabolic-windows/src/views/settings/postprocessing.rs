@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
 use parabolic_core::{
@@ -338,10 +338,10 @@ impl Component for ArgumentsView {
                 .default_button(ContentDialogButton::Close)
                 .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
         } else {
-            error::dialog(
-                self.error.as_deref(),
-                context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed),
-            )
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed))
+                .into()
         })
     }
 }
@@ -526,9 +526,9 @@ impl Component for PostprocessingView {
                                         ),
                                 ),
                                 View::component::<ArgumentsView>(*alignment)]))
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| PostprocessingViewMessage::DialogClosed),
-        ))
+        .content_dialog(ErrorDialog::new()
+            .error(self.error.clone())
+            .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed))
+            .into())
     }
 }

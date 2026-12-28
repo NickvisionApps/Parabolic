@@ -1,5 +1,5 @@
 use crate::{
-    controls::{error, settings::ContentAlignment},
+    controls::{error::ErrorDialog, markdown::MarkdownLabel, settings::ContentAlignment},
     views::{
         home::HomePage,
         settings::{SettingsPage, SettingsPageInput},
@@ -15,9 +15,9 @@ use windows_reactor::{
     Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
     Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
-    ProgressRing, ScrollBarVisibility, ScrollViewer, Symbol, SystemBackdrop, TextBlock,
-    TextWrapping, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowSize,
-    WindowTheme, WindowTitleBarHeight, WindowVisuals,
+    ProgressRing, ScrollBarVisibility, ScrollViewer, Symbol, SystemBackdrop, Thickness, TitleBar,
+    TooltipExt, View, ViewContext, WindowPlacement, WindowSize, WindowTheme, WindowTitleBarHeight,
+    WindowVisuals,
 };
 
 #[derive(Debug)]
@@ -330,17 +330,18 @@ impl Component for MainView {
                             .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
                             .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
                             .content(
-                                TextBlock::new()
+                                MarkdownLabel::new()
                                     .text(app::CHANGELOG)
-                                    .text_wrapping(TextWrapping::Wrap),
+                                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0)),
                             ),
                     )
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
-                Some(Dialog::Error(error)) => {
-                    error::dialog(Some(error), context.callback(MainViewMessage::DialogClosed))
-                }
+                Some(Dialog::Error(error)) => ErrorDialog::new()
+                    .error(Some(error.clone()))
+                    .on_closed(context.callback(MainViewMessage::DialogClosed))
+                    .into(),
                 None => ContentDialog::new(),
             })
     }

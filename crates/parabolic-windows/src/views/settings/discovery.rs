@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{audio, config, subtitle, translation, video};
@@ -363,9 +363,9 @@ impl Component for DiscoveryView {
                 ),
             ]),
         )
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| DiscoveryViewMessage::DialogClosed),
-        ))
+        .content_dialog(ErrorDialog::new()
+            .error(self.error.clone())
+            .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed))
+            .into())
     }
 }

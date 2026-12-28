@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, translation};
@@ -96,9 +96,11 @@ impl Component for TranslationView {
                         ),
                 )]),
         )
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| TranslationViewMessage::DialogClosed),
-        ))
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| TranslationViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }

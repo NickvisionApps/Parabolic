@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, cookies, network, translation};
@@ -168,9 +168,9 @@ impl Component for NetworkView {
                                                 .on_text_changed(context.callback(NetworkViewMessage::ProxyUrlChanged)),
                                         ),
                                 )]))
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| NetworkViewMessage::DialogClosed),
-        ))
+        .content_dialog(ErrorDialog::new()
+            .error(self.error.clone())
+            .on_closed(context.callback(|_| NetworkViewMessage::DialogClosed))
+            .into())
     }
 }

@@ -1,6 +1,6 @@
 use crate::{
     controls::{
-        error,
+        error::ErrorDialog,
         settings::{SettingsCard, SettingsLayout},
     },
     views::settings::SettingsPageInput,
@@ -81,9 +81,11 @@ impl Component for WindowView {
                         ),
                 )]),
         )
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| WindowViewMessage::DialogClosed),
-        ))
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| WindowViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }

@@ -1,12 +1,35 @@
 use parabolic_core::translation;
 use windows_reactor::{
-    Callback, ContentDialog, ContentDialogButton, ContentDialogResult, ScrollBarVisibility,
-    ScrollViewer, TextBlock, TextWrapping,
+    Callback, ContentDialog, ContentDialogButton, ContentDialogResult, IntoPayloadCallback,
+    ScrollBarVisibility, ScrollViewer, TextBlock, TextWrapping,
 };
 
-pub fn dialog(error: Option<&str>, on_closed: Callback<ContentDialogResult>) -> ContentDialog {
-    match error {
-        Some(error) => ContentDialog::new()
+#[derive(Debug, Default)]
+pub struct ErrorDialog {
+    error: Option<String>,
+    on_closed: Option<Callback<ContentDialogResult>>,
+}
+
+impl ErrorDialog {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn error(mut self, error: Option<String>) -> Self {
+        self.error = error;
+        self
+    }
+
+    pub fn on_closed(mut self, callback: impl IntoPayloadCallback<ContentDialogResult>) -> Self {
+        self.on_closed = Some(callback.into_payload_callback());
+        self
+    }
+
+    pub fn view(self) -> ContentDialog {
+        let Some(error) = self.error else {
+            return ContentDialog::new();
+        };
+        let dialog = ContentDialog::new()
             .is_open(true)
             .title(translation::_g("Error"))
             .content(
@@ -20,8 +43,17 @@ pub fn dialog(error: Option<&str>, on_closed: Callback<ContentDialogResult>) -> 
                     ),
             )
             .close_button_text(translation::_g("OK"))
-            .default_button(ContentDialogButton::Close)
-            .on_closed(on_closed),
-        None => ContentDialog::new(),
+            .default_button(ContentDialogButton::Close);
+        if let Some(callback) = self.on_closed {
+            dialog.on_closed(callback)
+        } else {
+            dialog
+        }
+    }
+}
+
+impl From<ErrorDialog> for ContentDialog {
+    fn from(dialog: ErrorDialog) -> Self {
+        dialog.view()
     }
 }

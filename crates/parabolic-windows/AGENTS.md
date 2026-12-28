@@ -7,13 +7,15 @@ WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App 
 - `src/views/`: `main.rs` has `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog and About dialogs, window placement and theme), `home.rs` has `HomePage` and `settings.rs` has `SettingsPage`.
 - `src/views/settings.rs`: `SettingsPage`, an inner left `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is a private component in that module (`ArgumentsView` in `postprocessing.rs`). Each group view passes its page title and settings cards to `SettingsLayout`.
 - `src/controls/settings.rs`: `SettingsLayout` (a settings page's title and scrolling column of cards), and `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
-- `src/controls/error.rs`: `error::dialog`, used to show errors.
+- `src/controls/error.rs`: `error::ErrorDialog`, used to show errors.
+- `src/controls/markdown.rs`: `markdown::MarkdownLabel`, which shows Markdown (headings, paragraphs, lists, bold, italic and links) as native text, such as the changelog. Give scrolled content a 16 px right margin so the scroll bar does not cover it.
+- Always implement a new `windows-reactor` control in `src/controls/` this way, as `SettingsCard`, `MarkdownLabel` and `ErrorDialog` do, never as a free function that returns an element: a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`.
 - The inner navigation items have a deliberate on-screen order: never reorder them unless asked.
 - Setting titles have no trailing colon, and subtitles end with a period.
 - A setting view reads its options group in `view`, and `update` chains the load and the save so both errors are handled once. `DialogClosed` only clears the error, so a dialog for a load that keeps failing can be closed.
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - Slow work runs through `context.spawn_background`, returning a message. `MainView` calls `app::check_for_updates` this way, on startup when automatic checks are enabled and from the Help menu.
-- Errors are shown through `error::dialog`.
+- Errors are shown through `error::ErrorDialog`.
 - A button shows a `FontIcon` glyph at 16 px with a translated tooltip and the same `automation_name`, not text, unless a text button is asked for. `ContentDialog` buttons use text.
 - Message variants are named for the event that happened (`DialogClosed`, `NavigationPaneBackRequested`, `WindowPlacementChanged`) and, with their `match` arms, are alphabetized.
 - A background task maps its `Result` straight to a message: the success variant carries the value and the error variant carries `error.to_string()`.

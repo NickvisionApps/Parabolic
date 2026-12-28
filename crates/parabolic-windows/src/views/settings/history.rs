@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, history::Length, translation};
@@ -78,9 +78,11 @@ impl Component for HistoryView {
                         ),
                 )]),
         )
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| HistoryViewMessage::DialogClosed),
-        ))
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| HistoryViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }

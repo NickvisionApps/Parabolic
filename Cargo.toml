@@ -19,6 +19,7 @@ objc2-core-foundation = { version = "0.3", default-features = false, features = 
 objc2-system-configuration = { version = "0.3", default-features = false, features = ["std"] }
 parabolic-core = { path = "crates/parabolic-core" }
 process-wrap = { version = "11.1", features = ["std"] }
+pulldown-cmark = { version = "0.13", default-features = false }
 reqwest = { version = "0.13", features = ["blocking"] }
 rusqlite = { version = "0.44", features = ["bundled", "chrono", "serde_json", "time", "url", "uuid"] }
 rust-ini = "0.21"

@@ -1,5 +1,5 @@
 use crate::controls::{
-    error,
+    error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
 use parabolic_core::{config, translation};
@@ -280,9 +280,11 @@ impl Component for DownloadView {
                     ),
                 ]),
         )
-        .content_dialog(error::dialog(
-            self.error.as_deref(),
-            context.callback(|_| DownloadViewMessage::DialogClosed),
-        ))
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| DownloadViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }
