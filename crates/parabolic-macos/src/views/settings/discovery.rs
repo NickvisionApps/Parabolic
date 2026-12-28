@@ -293,100 +293,106 @@ define_class!(
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)
                         .setActive(true);
-                    self.setView(&settings_view(&[
-                        SettingsDialogControllerRow::new(
-                            &preferred_video_codec_popup,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Preferred Video Codec:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Show only video formats with this codec, or all of them when none match.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &preferred_audio_codec_popup,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Show only audio formats with this codec, or all of them when none match.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &preferred_frame_rate_popup,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Preferred Frame Rate:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Show only video formats with this frame rate, or all of them when none match.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &preferred_subtitle_format_popup,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Preferred Subtitle Format:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Save subtitles in this format. Any saves them as VTT.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &flatten_playlists_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Load playlists faster by skipping each video's formats, subtitles and other details.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &include_auto_generated_subtitles_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Offer automatically generated subtitles as well as uploaded ones.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &include_media_id_in_title_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Add the media's ID to the end of its title.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &include_super_resolutions_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Offer AI-upscaled video formats as well as original ones.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &limit_characters_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Replace characters that Windows does not allow in filenames.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &use_dearrow_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Replace YouTube titles with community-written ones.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &ytdlp_arguments_field,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("yt-dlp Arguments:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Extra arguments to pass to yt-dlp during discovery.",
-                            )),
-                        ),
-                    ], None, self.mtm()))
+                    self.setView(&settings_view(
+                        &[
+                            SettingsDialogControllerRow::new(
+                                &preferred_video_codec_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Preferred Video Codec:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Show only video formats with this codec, or all of them when none match.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &preferred_audio_codec_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Preferred Audio Codec:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Show only audio formats with this codec, or all of them when none match.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &preferred_frame_rate_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Preferred Frame Rate:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Show only video formats with this frame rate, or all of them when none match.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &preferred_subtitle_format_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g(
+                                        "Preferred Subtitle Format:",
+                                    )),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Save subtitles in this format. Any saves them as VTT.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &flatten_playlists_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Load playlists faster by skipping each video's formats, subtitles and other details.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &include_auto_generated_subtitles_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Offer automatically generated subtitles as well as uploaded ones.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &include_media_id_in_title_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Add the media's ID to the end of its title.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &include_super_resolutions_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Offer AI-upscaled video formats as well as original ones.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &limit_characters_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Replace characters that Windows does not allow in filenames.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &use_dearrow_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Replace YouTube titles with community-written ones.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &ytdlp_arguments_field,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("yt-dlp Arguments:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Extra arguments to pass to yt-dlp during discovery.",
+                                )),
+                            ),
+                        ],
+                        None,
+                        self.mtm(),
+                    ))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());

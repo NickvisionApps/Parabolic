@@ -257,60 +257,64 @@ define_class!(
                     } else {
                         NSControlStateValueOff
                     });
-                    self.setView(&settings_view(&[
-                        SettingsDialogControllerRow::new(
-                            &cookies_browser_popup,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Cookies from Browser:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Use your sign-ins from this browser to reach private or age-restricted media.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            cookies_path_control,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Cookies File:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &proxy_url_field,
-                            Some(&NSTextField::labelWithString(
-                                &NSString::from_str(&translation::_g("Proxy URL:")),
-                                self.mtm(),
-                            )),
-                            Some(translation::_g(
-                                "Connect to sites through this proxy server.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(&speed_limit_row, None, None),
-                        SettingsDialogControllerRow::new(
-                            &translate_metadata_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Request YouTube titles and chapters in the app's language.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &use_part_files_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Keep unfinished downloads in separate .part files.",
-                            )),
-                        ),
-                        SettingsDialogControllerRow::new(
-                            &use_sponsorblock_checkbox,
-                            None,
-                            Some(translation::_g(
-                                "Cut sponsors, intros and other extras out of YouTube videos.",
-                            )),
-                        ),
-                    ], None, self.mtm()))
+                    self.setView(&settings_view(
+                        &[
+                            SettingsDialogControllerRow::new(
+                                &cookies_browser_popup,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Cookies from Browser:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Use your sign-ins from this browser to reach private or age-restricted media.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                cookies_path_control,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Cookies File:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &proxy_url_field,
+                                Some(&NSTextField::labelWithString(
+                                    &NSString::from_str(&translation::_g("Proxy URL:")),
+                                    self.mtm(),
+                                )),
+                                Some(translation::_g(
+                                    "Connect to sites through this proxy server.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(&speed_limit_row, None, None),
+                            SettingsDialogControllerRow::new(
+                                &translate_metadata_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Request YouTube titles and chapters in the app's language.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &use_part_files_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Keep unfinished downloads in separate .part files.",
+                                )),
+                            ),
+                            SettingsDialogControllerRow::new(
+                                &use_sponsorblock_checkbox,
+                                None,
+                                Some(translation::_g(
+                                    "Cut sponsors, intros and other extras out of YouTube videos.",
+                                )),
+                            ),
+                        ],
+                        None,
+                        self.mtm(),
+                    ))
                 }
                 Err(error) => {
                     error::show_error_alert(error.to_string(), self.mtm());

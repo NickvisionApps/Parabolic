@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:56-0500\n"
+"POT-Creation-Date: 2026-12-28 13:58-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -148,7 +148,7 @@ msgid "Error"
 msgstr "錯誤"
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main.rs:94
+#: crates/parabolic-macos/src/views/main.rs:100
 #: crates/parabolic-windows/src/views/main.rs:208
 #: crates/parabolic-windows/src/views/main.rs:232
 #, fuzzy
@@ -284,14 +284,14 @@ msgstr ""
 msgid "Help"
 msgstr "說明"
 
-#: crates/parabolic-macos/src/views/main.rs:46
+#: crates/parabolic-macos/src/views/main.rs:51
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:265
 msgid "Add"
 msgstr "增加"
 
-#: crates/parabolic-macos/src/views/main.rs:47
-#: crates/parabolic-macos/src/views/main.rs:48
 #: crates/parabolic-macos/src/views/main.rs:52
+#: crates/parabolic-macos/src/views/main.rs:53
+#: crates/parabolic-macos/src/views/main.rs:57
 msgid "Add Download"
 msgstr "新增下載項目"
 
@@ -346,79 +346,79 @@ msgstr "限制檔案名稱字元"
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:300
+#: crates/parabolic-macos/src/views/settings/discovery.rs:301
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "偏好的影片編碼"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:304
+#: crates/parabolic-macos/src/views/settings/discovery.rs:305
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:310
+#: crates/parabolic-macos/src/views/settings/discovery.rs:311
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "偏好的音訊編碼"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:314
+#: crates/parabolic-macos/src/views/settings/discovery.rs:315
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:320
+#: crates/parabolic-macos/src/views/settings/discovery.rs:321
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "偏好的影格率"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:324
+#: crates/parabolic-macos/src/views/settings/discovery.rs:325
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:330
+#: crates/parabolic-macos/src/views/settings/discovery.rs:332
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "偏好的字幕格式"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:334
+#: crates/parabolic-macos/src/views/settings/discovery.rs:337
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:341
+#: crates/parabolic-macos/src/views/settings/discovery.rs:344
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:348
+#: crates/parabolic-macos/src/views/settings/discovery.rs:351
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:355
+#: crates/parabolic-macos/src/views/settings/discovery.rs:358
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "將媒體 ID 加入預設標題"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:362
+#: crates/parabolic-macos/src/views/settings/discovery.rs:365
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:369
+#: crates/parabolic-macos/src/views/settings/discovery.rs:372
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:376
+#: crates/parabolic-macos/src/views/settings/discovery.rs:379
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:382
+#: crates/parabolic-macos/src/views/settings/discovery.rs:385
 #: crates/parabolic-macos/src/views/settings/download.rs:126
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "yt-dlp 下載引數"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:386
+#: crates/parabolic-macos/src/views/settings/discovery.rs:389
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "探索媒體時傳遞給 yt-dlp 的額外引數"
@@ -474,43 +474,43 @@ msgstr "使用分段檔案 (.part)"
 msgid "Use SponsorBlock for YouTube"
 msgstr "YouTube 使用 SponsorBlock"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:264
+#: crates/parabolic-macos/src/views/settings/extractor.rs:265
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "瀏覽器的 Cookies"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:268
+#: crates/parabolic-macos/src/views/settings/extractor.rs:269
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:274
+#: crates/parabolic-macos/src/views/settings/extractor.rs:275
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Cookies 檔案"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:278
+#: crates/parabolic-macos/src/views/settings/extractor.rs:279
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:284
+#: crates/parabolic-macos/src/views/settings/extractor.rs:285
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "代理 URL"
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:288
+#: crates/parabolic-macos/src/views/settings/extractor.rs:289
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:296
+#: crates/parabolic-macos/src/views/settings/extractor.rs:297
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:303
+#: crates/parabolic-macos/src/views/settings/extractor.rs:304
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/extractor.rs:310
+#: crates/parabolic-macos/src/views/settings/extractor.rs:311
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 

@@ -15,7 +15,10 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
 - Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's own action methods. Rust methods go in a separate `impl` after the macro.
 - A Rust method is named after its selector in snake_case (`themeChanged:` is `theme_changed`).
-- rustfmt does not format the inside of `define_class!`, so format it by hand in rustfmt's style.
+- `cargo fmt` does not format inside `define_class!`. After changing code in one, and before Clippy, format it with rustfmt through a temporary file, using a script kept outside the repository:
+  - for each `define_class!(` block, put everything between the macro's parentheses inside `mod m {` and `}`, run `rustfmt --edition 2024` on that, then put the result back without the wrapper;
+  - rustfmt leaves code it cannot fit unformatted without saying so, usually because of a long string, so swap strings over 60 characters for 60-character placeholders first and restore them afterwards;
+  - check that only whitespace, commas, braces and semicolons changed, run `cargo fmt --all`, then recheck every `define_class!` block in the crate: no unindented code, and nothing over 100 characters except a string.
 - A constructor takes `mtm: MainThreadMarker` and returns `Retained<Self>`. A class without instance variables has no `Ivars` and calls `set_ivars(())`.
 - Views created on demand are `OnceCell<Retained<...>>` instance variables filled with `get_or_init`.
 - Keep each `unsafe` block around a single call.

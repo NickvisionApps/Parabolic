@@ -24,9 +24,11 @@ define_class!(
     unsafe impl NSToolbarDelegate for MainWindowController {
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            NSArray::from_slice(&[ns_string!("addDownload"), unsafe {
-                NSToolbarFlexibleSpaceItemIdentifier
-            }, unsafe { NSToolbarSpaceItemIdentifier }])
+            NSArray::from_slice(&[
+                ns_string!("addDownload"),
+                unsafe { NSToolbarFlexibleSpaceItemIdentifier },
+                unsafe { NSToolbarSpaceItemIdentifier },
+            ])
         }
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
@@ -39,10 +41,13 @@ define_class!(
             &self,
             _toolbar: &NSToolbar,
             identifier: &NSString,
-            _will_be_inserted: bool
+            _will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
             if identifier == ns_string!("addDownload") {
-                let item = NSToolbarItem::initWithItemIdentifier(NSToolbarItem::alloc(self.mtm()), identifier);
+                let item = NSToolbarItem::initWithItemIdentifier(
+                    NSToolbarItem::alloc(self.mtm()),
+                    identifier,
+                );
                 item.setLabel(&NSString::from_str(&translation::_g("Add")));
                 item.setToolTip(Some(&NSString::from_str(&translation::_g("Add Download"))));
                 item.setPaletteLabel(&NSString::from_str(&translation::_g("Add Download")));
@@ -50,7 +55,8 @@ define_class!(
                     NSImage::imageWithSystemSymbolName_accessibilityDescription(
                         ns_string!("plus"),
                         Some(&NSString::from_str(&translation::_g("Add Download"))),
-                    ).as_deref()
+                    )
+                    .as_deref(),
                 );
                 item.setBordered(true);
                 let target: &AnyObject = self;
