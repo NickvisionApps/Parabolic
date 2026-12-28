@@ -1,4 +1,4 @@
-use crate::{config, update};
+use crate::{config, deno, update, ytdlp};
 use semver::Version;
 use std::{
     env, fs, io,
@@ -82,16 +82,20 @@ pub enum Error {
     CacheDirectory,
     #[error(transparent)]
     Config(#[from] config::Error),
+    #[error(transparent)]
+    Deno(#[from] deno::Error),
     #[error("the asset name is invalid")]
     InvalidAsset,
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
     Update(#[from] update::Error),
+    #[error(transparent)]
+    Ytdlp(#[from] ytdlp::Error),
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
-    Ok(update::check_for_updates(
+    if let Some(info) = update::check_for_updates(
         REPO_OWNER,
         REPO_NAME,
         #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
@@ -114,7 +118,14 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
         config::update_options()?.allow_preview_updates(),
         false,
     )?
-    .filter(|update| update.version().cmp_precedence(&VERSION).is_gt()))
+    .filter(|update| update.version().cmp_precedence(&VERSION).is_gt())
+    {
+        return Ok(Some(info));
+    }
+    if let Some(info) = ytdlp::check_for_updates()? {
+        return Ok(Some(info));
+    }
+    Ok(deno::check_for_updates()?)
 }
 
 pub fn debugging_information() -> String {

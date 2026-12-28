@@ -1,5 +1,8 @@
+use crate::controls::error::ErrorAlert;
+use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
-    AllocAnyThread, MainThreadMarker, MainThreadOnly, define_class, msg_send,
+    AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class,
+    msg_send,
     rc::Retained,
     runtime::{AnyObject, ProtocolObject},
     sel,
@@ -23,10 +26,17 @@ use objc2_foundation::{
     ns_string,
 };
 use parabolic_core::{app, translation};
+use std::{cell::Cell, thread};
+
+#[derive(Debug, Default)]
+pub struct Ivars {
+    checking_for_updates: Cell<bool>,
+}
 
 define_class!(
     #[unsafe(super = NSWindowController)]
     #[thread_kind = MainThreadOnly]
+    #[ivars = Ivars]
     #[derive(Debug)]
     pub struct MainWindowController;
 
@@ -435,7 +445,7 @@ impl MainWindowController {
         window.setContentViewController(Some(&content_view_controller));
         window.setContentMinSize(NSSize::new(800.0, 600.0));
         window.center();
-        let this = Self::alloc(mtm).set_ivars(());
+        let this = Self::alloc(mtm).set_ivars(Ivars::default());
         let this: Retained<Self> = unsafe { msg_send![super(this), initWithWindow: &*window] };
         this.setWindowFrameAutosaveName(ns_string!("MainWindow"));
         window.setDelegate(Some(ProtocolObject::from_ref(&*this)));
@@ -449,7 +459,36 @@ impl MainWindowController {
         this
     }
 
-    pub fn check_for_updates(&self) {}
+    pub fn check_for_updates(&self) {
+        if self.ivars().checking_for_updates.get() {
+            return;
+        }
+        self.ivars().checking_for_updates.set(true);
+        if let Some(window) = self.window() {
+            window.setSubtitle(&NSString::from_str(&translation::_g(
+                "Checking for updates...",
+            )));
+        }
+        let this = MainThreadBound::new(self.retain(), self.mtm());
+        thread::spawn(move || {
+            let update = app::check_for_updates();
+            DispatchQueue::main().exec_async(move || {
+                if let Some(mtm) = MainThreadMarker::new() {
+                    let this = this.get(mtm);
+                    this.ivars().checking_for_updates.set(false);
+                    if let Some(window) = this.window() {
+                        window.setSubtitle(ns_string!(""));
+                    }
+                    match update {
+                        Ok(_) => {
+                            //TODO
+                        }
+                        Err(error) => ErrorAlert::new(error.to_string(), mtm).run(),
+                    }
+                }
+            });
+        });
+    }
 
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window()

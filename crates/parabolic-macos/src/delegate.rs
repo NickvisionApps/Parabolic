@@ -34,6 +34,16 @@ define_class!(
         fn did_finish_launching(&self, _notification: &NSNotification) {
             unsafe { self.ivars().main_window.showWindow(None) };
             NSApplication::sharedApplication(self.mtm()).activate();
+            match config::update_options() {
+                Ok(options) => {
+                    if options.automatically_check_for_updates() {
+                        self.ivars().main_window.check_for_updates();
+                    }
+                }
+                Err(error) => {
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                }
+            }
         }
 
         #[unsafe(method(applicationShouldHandleReopen:hasVisibleWindows:))]
