@@ -328,7 +328,7 @@ impl Component for ArgumentsView {
                 .content(
                     TextBlock::new()
                         .text(translation::_f(
-                            "\"{}\" will be permanently removed.",
+                            "\"{0}\" will be permanently removed.",
                             &[name],
                         ))
                         .text_wrapping(TextWrapping::Wrap),

@@ -623,13 +623,13 @@ impl Progress {
                 .map(|total| (downloaded_bytes / total * 100.0).min(100.0)),
             sleep_countdown: None,
             speed: if speed >= 1024.0 * 1024.0 * 1024.0 {
-                translation::_f("{:.2f} GB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
+                translation::_f("{0:.2f} GB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
             } else if speed >= 1024.0 * 1024.0 {
-                translation::_f("{:.2f} MB/s", &[&(speed / (1024.0 * 1024.0))])
+                translation::_f("{0:.2f} MB/s", &[&(speed / (1024.0 * 1024.0))])
             } else if speed >= 1024.0 {
-                translation::_f("{:.2f} KB/s", &[&(speed / 1024.0)])
+                translation::_f("{0:.2f} KB/s", &[&(speed / 1024.0)])
             } else {
-                translation::_f("{:.2f} B/s", &[&speed])
+                translation::_f("{0:.2f} B/s", &[&speed])
             },
         }
     }

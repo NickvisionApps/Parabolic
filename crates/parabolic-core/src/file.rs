@@ -346,13 +346,13 @@ impl fmt::Display for Format {
         if self.bytes > 0 {
             let bytes = self.bytes as f64;
             sections.push(if bytes > 1024.0 * 1024.0 * 1024.0 {
-                translation::_f("{:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
+                translation::_f("{0:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
             } else if bytes > 1024.0 * 1024.0 {
-                translation::_f("{:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
+                translation::_f("{0:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
             } else if bytes > 1024.0 {
-                translation::_f("{:.2f} KiB", &[&(bytes / 1024.0)])
+                translation::_f("{0:.2f} KiB", &[&(bytes / 1024.0)])
             } else {
-                translation::_f("{:.2f} B", &[&bytes])
+                translation::_f("{0:.2f} B", &[&bytes])
             });
         }
         let id = match self.id.as_str() {

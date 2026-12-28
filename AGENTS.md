@@ -156,6 +156,7 @@ Shared by the front ends:
 
 - Resolve files shipped with the app (locale, plugins, icon) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup.
 - Every string a front end shows goes through the `translation` functions.
+- Always number the placeholders in a translated string (`{0}`, `{1}`, and so on, or `{0:.2f}` with a format), never `{}`, so translators can reorder them.
 - Give a setting a subtitle only when the feature is unclear to non-technical people who do not know yt-dlp. A subtitle says what the setting does, in plain everyday words:
   - write one short sentence (two at most), starting with a verb where possible;
   - do not repeat the title or explain jargon with more jargon (a tool name may follow the plain words, as in "such as yt-dlp nightly builds");

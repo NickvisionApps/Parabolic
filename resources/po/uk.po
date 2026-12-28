@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:18-0500\n"
+"POT-Creation-Date: 2026-12-28 18:25-0500\n"
 "PO-Revision-Date: 2026-12-26 07:50+0000\n"
 "Last-Translator: demazq <demazq@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -39,43 +39,43 @@ msgstr "Немає"
 
 #: crates/parabolic-core/src/download.rs:626
 #, fuzzy, c++-format
-msgid "{:.2f} GB/s"
-msgstr "{:.2f} Б/с"
+msgid "{0:.2f} GB/s"
+msgstr "{0:.2f} Б/с"
 
 #: crates/parabolic-core/src/download.rs:628
 #, fuzzy, c++-format
-msgid "{:.2f} MB/s"
-msgstr "{:.2f} Б/с"
+msgid "{0:.2f} MB/s"
+msgstr "{0:.2f} Б/с"
 
 #: crates/parabolic-core/src/download.rs:630
 #, fuzzy, c++-format
-msgid "{:.2f} KB/s"
-msgstr "{:.2f} Б/с"
+msgid "{0:.2f} KB/s"
+msgstr "{0:.2f} Б/с"
 
 #: crates/parabolic-core/src/download.rs:632
 #, c++-format
-msgid "{:.2f} B/s"
-msgstr "{:.2f} Б/с"
+msgid "{0:.2f} B/s"
+msgstr "{0:.2f} Б/с"
 
 #: crates/parabolic-core/src/file.rs:349
 #, fuzzy, c++-format
-msgid "{:.2f} GiB"
-msgstr "{:.2f} ГіБ/с"
+msgid "{0:.2f} GiB"
+msgstr "{0:.2f} ГіБ/с"
 
 #: crates/parabolic-core/src/file.rs:351
 #, fuzzy, c++-format
-msgid "{:.2f} MiB"
-msgstr "{:.2f} МіБ/с"
+msgid "{0:.2f} MiB"
+msgstr "{0:.2f} МіБ/с"
 
 #: crates/parabolic-core/src/file.rs:353
 #, fuzzy, c++-format
-msgid "{:.2f} KiB"
-msgstr "{:.2f} КіБ/с"
+msgid "{0:.2f} KiB"
+msgstr "{0:.2f} КіБ/с"
 
 #: crates/parabolic-core/src/file.rs:355
 #, fuzzy, c++-format
-msgid "{:.2f} B"
-msgstr "{:.2f} Б/с"
+msgid "{0:.2f} B"
+msgstr "{0:.2f} Б/с"
 
 #: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:106
 #: crates/parabolic-core/src/video.rs:121
@@ -132,7 +132,7 @@ msgstr "Автоматично згенеровано"
 #: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
 #: crates/parabolic-core/src/video.rs:61
 #, c++-format
-msgid "{} FPS"
+msgid "{0} FPS"
 msgstr ""
 
 #: crates/parabolic-core/src/window.rs:40
@@ -346,7 +346,7 @@ msgstr "Додати завантаження"
 #: crates/parabolic-macos/src/views/main.rs:330
 #: crates/parabolic-windows/src/views/main.rs:344
 #, fuzzy, c++-format
-msgid "Version {}"
+msgid "Version {0}"
 msgstr "Версія: {0}"
 
 #: crates/parabolic-macos/src/views/main.rs:352
@@ -356,11 +356,23 @@ msgstr "Версія: {0}"
 msgid "OK"
 msgstr "ОК"
 
-#: crates/parabolic-macos/src/views/main.rs:469
+#: crates/parabolic-macos/src/views/main.rs:440
+#: crates/parabolic-macos/src/views/main.rs:493
+#: crates/parabolic-windows/src/views/main.rs:232
+msgid "Preview"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:474
+#: crates/parabolic-macos/src/views/main.rs:478
 #: crates/parabolic-windows/src/views/main.rs:246
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Перевірити наявність оновлень"
+
+#: crates/parabolic-macos/src/views/main.rs:477
+#, c++-format
+msgid "Preview | {0}"
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
 #: crates/parabolic-windows/src/views/settings/aria2.rs:66
@@ -665,7 +677,7 @@ msgstr "Видалити аргумент?"
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
 #, c++-format
-msgid "\"{}\" will be permanently removed."
+msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:229
@@ -926,10 +938,6 @@ msgstr "Мова перекладу"
 #, fuzzy
 msgid "Updates"
 msgstr "Оновити"
-
-#: crates/parabolic-windows/src/views/main.rs:232
-msgid "Preview"
-msgstr ""
 
 #: crates/parabolic-windows/src/views/main.rs:260
 msgid "Check for Updates"

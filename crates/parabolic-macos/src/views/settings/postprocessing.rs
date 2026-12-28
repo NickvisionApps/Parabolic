@@ -222,7 +222,7 @@ define_class!(
                     let alert = NSAlert::new(self.mtm());
                     alert.setMessageText(&NSString::from_str(&translation::_g("Remove Argument?")));
                     alert.setInformativeText(&NSString::from_str(&translation::_f(
-                        "\"{}\" will be permanently removed.",
+                        "\"{0}\" will be permanently removed.",
                         &[&name],
                     )));
                     alert

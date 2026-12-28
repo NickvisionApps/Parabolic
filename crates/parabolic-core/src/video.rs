@@ -56,9 +56,9 @@ impl fmt::Display for FrameRate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&match self {
             FrameRate::Any => translation::_g("Any"),
-            FrameRate::Fps24 => translation::_f("{} FPS", &[&24]),
-            FrameRate::Fps30 => translation::_f("{} FPS", &[&30]),
-            FrameRate::Fps60 => translation::_f("{} FPS", &[&60]),
+            FrameRate::Fps24 => translation::_f("{0} FPS", &[&24]),
+            FrameRate::Fps30 => translation::_f("{0} FPS", &[&30]),
+            FrameRate::Fps60 => translation::_f("{0} FPS", &[&60]),
         })
     }
 }

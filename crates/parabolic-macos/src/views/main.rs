@@ -327,7 +327,7 @@ define_class!(
             );
             heading.setFont(Some(&NSFont::boldSystemFontOfSize(22.0)));
             let version = NSTextField::labelWithString(
-                &NSString::from_str(&translation::_f("Version {}", &[&*app::VERSION])),
+                &NSString::from_str(&translation::_f("Version {0}", &[&*app::VERSION])),
                 self.mtm(),
             );
             version.setTextColor(Some(&NSColor::secondaryLabelColor()));
@@ -434,6 +434,11 @@ impl MainWindowController {
             "AppName",
             "Parabolic",
         )));
+        window.setSubtitle(&NSString::from_str(&if app::VERSION.pre.is_empty() {
+            String::new()
+        } else {
+            translation::_g("Preview")
+        }));
         window.setTitlebarAppearsTransparent(true);
         window.setTitlebarSeparatorStyle(NSTitlebarSeparatorStyle::Automatic);
         window.setToolbarStyle(NSWindowToolbarStyle::Unified);
@@ -465,9 +470,14 @@ impl MainWindowController {
         }
         self.ivars().checking_for_updates.set(true);
         if let Some(window) = self.window() {
-            window.setSubtitle(&NSString::from_str(&translation::_g(
-                "Checking for updates...",
-            )));
+            window.setSubtitle(&NSString::from_str(&if app::VERSION.pre.is_empty() {
+                translation::_g("Checking for updates...")
+            } else {
+                translation::_f(
+                    "Preview | {0}",
+                    &[&translation::_g("Checking for updates...")],
+                )
+            }));
         }
         let this = MainThreadBound::new(self.retain(), self.mtm());
         thread::spawn(move || {
@@ -477,7 +487,11 @@ impl MainWindowController {
                     let this = this.get(mtm);
                     this.ivars().checking_for_updates.set(false);
                     if let Some(window) = this.window() {
-                        window.setSubtitle(ns_string!(""));
+                        window.setSubtitle(&NSString::from_str(&if app::VERSION.pre.is_empty() {
+                            String::new()
+                        } else {
+                            translation::_g("Preview")
+                        }));
                     }
                     match update {
                         Ok(_) => {

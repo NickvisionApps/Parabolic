@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:18-0500\n"
+"POT-Creation-Date: 2026-12-28 18:25-0500\n"
 "PO-Revision-Date: 2026-11-26 15:52+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Interlingua <https://hosted.weblate.org/projects/nickvision-"
@@ -38,42 +38,42 @@ msgstr ""
 
 #: crates/parabolic-core/src/download.rs:626
 #, c++-format
-msgid "{:.2f} GB/s"
+msgid "{0:.2f} GB/s"
 msgstr ""
 
 #: crates/parabolic-core/src/download.rs:628
 #, c++-format
-msgid "{:.2f} MB/s"
+msgid "{0:.2f} MB/s"
 msgstr ""
 
 #: crates/parabolic-core/src/download.rs:630
 #, c++-format
-msgid "{:.2f} KB/s"
+msgid "{0:.2f} KB/s"
 msgstr ""
 
 #: crates/parabolic-core/src/download.rs:632
 #, c++-format
-msgid "{:.2f} B/s"
+msgid "{0:.2f} B/s"
 msgstr ""
 
 #: crates/parabolic-core/src/file.rs:349
 #, c++-format
-msgid "{:.2f} GiB"
+msgid "{0:.2f} GiB"
 msgstr ""
 
 #: crates/parabolic-core/src/file.rs:351
 #, c++-format
-msgid "{:.2f} MiB"
+msgid "{0:.2f} MiB"
 msgstr ""
 
 #: crates/parabolic-core/src/file.rs:353
 #, c++-format
-msgid "{:.2f} KiB"
+msgid "{0:.2f} KiB"
 msgstr ""
 
 #: crates/parabolic-core/src/file.rs:355
 #, c++-format
-msgid "{:.2f} B"
+msgid "{0:.2f} B"
 msgstr ""
 
 #: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:106
@@ -125,7 +125,7 @@ msgstr ""
 #: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
 #: crates/parabolic-core/src/video.rs:61
 #, c++-format
-msgid "{} FPS"
+msgid "{0} FPS"
 msgstr ""
 
 #: crates/parabolic-core/src/window.rs:40
@@ -328,7 +328,7 @@ msgstr ""
 #: crates/parabolic-macos/src/views/main.rs:330
 #: crates/parabolic-windows/src/views/main.rs:344
 #, c++-format
-msgid "Version {}"
+msgid "Version {0}"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/main.rs:352
@@ -338,9 +338,21 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:469
+#: crates/parabolic-macos/src/views/main.rs:440
+#: crates/parabolic-macos/src/views/main.rs:493
+#: crates/parabolic-windows/src/views/main.rs:232
+msgid "Preview"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:474
+#: crates/parabolic-macos/src/views/main.rs:478
 #: crates/parabolic-windows/src/views/main.rs:246
 msgid "Checking for updates..."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:477
+#, c++-format
+msgid "Preview | {0}"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
@@ -621,7 +633,7 @@ msgstr ""
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
 #, c++-format
-msgid "\"{}\" will be permanently removed."
+msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:229
@@ -859,10 +871,6 @@ msgstr ""
 #: crates/parabolic-windows/src/views/settings/update.rs:61
 #: crates/parabolic-windows/src/views/settings.rs:152
 msgid "Updates"
-msgstr ""
-
-#: crates/parabolic-windows/src/views/main.rs:232
-msgid "Preview"
 msgstr ""
 
 #: crates/parabolic-windows/src/views/main.rs:260

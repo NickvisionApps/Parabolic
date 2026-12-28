@@ -341,7 +341,7 @@ impl Component for MainView {
                                     .text_alignment(TextAlignment::Center)
                                     .horizontal_alignment(HorizontalAlignment::Center),
                                 TextBlock::new()
-                                    .text(translation::_f("Version {}", &[&*app::VERSION]))
+                                    .text(translation::_f("Version {0}", &[&*app::VERSION]))
                                     .font_size(12.0)
                                     .margin(Thickness::new(0.0, 10.0, 0.0, 0.0))
                                     .opacity(0.7)
