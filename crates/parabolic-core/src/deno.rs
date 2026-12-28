@@ -96,12 +96,8 @@ pub fn executable_path() -> PathBuf {
             match dependencies::find("deno", dependencies::SearchOption::Local) {
                 Some(local)
                     if global.as_ref().is_none_or(|global| {
-                        dependencies::version(global, "--version", 1)
-                            .ok()
-                            .map(|version| (version.major, version.minor, version.patch))
-                            <= dependencies::version(&local, "--version", 1)
-                                .ok()
-                                .map(|version| (version.major, version.minor, version.patch))
+                        dependencies::version(global, "--version", 1).ok()
+                            <= dependencies::version(&local, "--version", 1).ok()
                     }) =>
                 {
                     local

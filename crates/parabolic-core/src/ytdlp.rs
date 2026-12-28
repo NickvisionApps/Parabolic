@@ -183,10 +183,16 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
         )?;
     }
     Ok(latest.filter(|update| {
-        version()
-            .ok()
-            .as_ref()
-            .is_none_or(|version| update.version().cmp_precedence(version).is_gt())
+        version().ok().as_ref().is_none_or(|version| {
+            update.version().cmp_precedence(version).is_gt()
+                || (version.pre.is_empty()
+                    && !update.version().pre.is_empty()
+                    && (
+                        update.version().major,
+                        update.version().minor,
+                        update.version().patch,
+                    ) == (version.major, version.minor, version.patch))
+        })
     }))
 }
 
