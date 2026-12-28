@@ -35,6 +35,8 @@ jobs:
           pip3 install requirements-parser packaging
           curl -fsSL -o /tmp/flatpak-pip-generator.py https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/pip/flatpak-pip-generator.py
       - name: "Generate python3-modules.json"
+        env:
+          PYTHONHASHSEED: "0"
         run: |
           version=$(grep -oP 'yt-dlp/releases/download/\K[^/]+' .github/workflows/linux.yml)
           python3 /tmp/flatpak-pip-generator.py --runtime=org.freedesktop.Sdk//26.08 --prefer-wheels=curl_cffi --output resources/linux/python3-modules "yt-dlp[default,curl-cffi]==$version"
