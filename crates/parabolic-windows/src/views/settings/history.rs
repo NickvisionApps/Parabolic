@@ -1,13 +1,12 @@
 use crate::controls::{
     error,
-    settings::{ContentAlignment, SettingsCard},
+    settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, history::Length, translation};
+use std::iter;
 use strum::VariantArray;
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, FontWeight, Grid, GridLength,
-    HorizontalAlignment, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextWrapping,
-    Thickness, View, ViewContext,
+    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -51,62 +50,33 @@ impl Component for HistoryView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::history_options().unwrap_or_default();
         View::from(
-            Grid::new()
-                .rows([GridLength::Auto, GridLength::STAR])
-                .children((
-                    StackPanel::new()
-                        .grid_row(0)
-                        .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
-                        .max_width(1000.0)
-                        .children((TextBlock::new()
-                            .text(translation::_g("History"))
-                            .font_size(28.0)
-                            .font_weight(FontWeight::SEMI_BOLD)
-                            .text_wrapping(TextWrapping::Wrap),)),
-                    ScrollViewer::new()
-                        .grid_row(1)
-                        .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                        .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+            SettingsLayout::new()
+                .title(translation::_g("History"))
+                .cards([View::from(
+                    SettingsCard::new()
+                        .header(translation::_g("Download History Length"))
+                        .content_alignment(*alignment)
                         .content(
-                            Grid::new().children((StackPanel::new()
-                                .spacing(4.0)
-                                .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
-                                .max_width(1000.0)
-                                .children((View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Download History Length"))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ComboBox::new()
-                                                .width(200.0)
-                                                .horizontal_alignment(HorizontalAlignment::Left)
-                                                .automation_name(translation::_g(
-                                                    "Download History Length",
-                                                ))
-                                                .items_source(
-                                                    Length::VARIANTS
-                                                        .iter()
-                                                        .map(ToString::to_string),
-                                                )
-                                                .selected_index(
-                                                    Length::VARIANTS
-                                                        .iter()
-                                                        .position(|value| {
-                                                            *value == options.length()
-                                                        })
-                                                        .unwrap_or_default(),
-                                                )
-                                                .on_selection_changed(
-                                                    context.callback(
-                                                        HistoryViewMessage::LengthSelected,
-                                                    ),
-                                                ),
-                                        ),
-                                ),)),)),
+                            ComboBox::new()
+                                .width(200.0)
+                                .horizontal_alignment(HorizontalAlignment::Left)
+                                .automation_name(translation::_g("Download History Length"))
+                                .items_source(Length::VARIANTS.iter().map(ToString::to_string))
+                                .selected_index(
+                                    Length::VARIANTS
+                                        .iter()
+                                        .zip(iter::repeat(
+                                            config::history_options().unwrap_or_default().length(),
+                                        ))
+                                        .position(|(value, length)| *value == length)
+                                        .unwrap_or_default(),
+                                )
+                                .on_selection_changed(
+                                    context.callback(HistoryViewMessage::LengthSelected),
+                                ),
                         ),
-                )),
+                )]),
         )
         .content_dialog(error::dialog(
             self.error.as_deref(),

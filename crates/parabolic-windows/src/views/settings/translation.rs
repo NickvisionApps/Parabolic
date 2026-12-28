@@ -1,14 +1,12 @@
 use crate::controls::{
     error,
-    settings::{ContentAlignment, SettingsCard},
+    settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, translation};
 use std::iter;
 use windows::{Globalization::Language, core::HSTRING};
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, FontWeight, Grid, GridLength,
-    HorizontalAlignment, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextWrapping,
-    Thickness, View, ViewContext,
+    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -57,76 +55,46 @@ impl Component for TranslationView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::translation_options().unwrap_or_default();
         View::from(
-            Grid::new()
-                .rows([GridLength::Auto, GridLength::STAR])
-                .children((
-                    StackPanel::new()
-                        .grid_row(0)
-                        .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
-                        .max_width(1000.0)
-                        .children((TextBlock::new()
-                            .text(translation::_g("Translation"))
-                            .font_size(28.0)
-                            .font_weight(FontWeight::SEMI_BOLD)
-                            .text_wrapping(TextWrapping::Wrap),)),
-                    ScrollViewer::new()
-                        .grid_row(1)
-                        .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                        .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+            SettingsLayout::new()
+                .title(translation::_g("Translation"))
+                .cards([View::from(
+                    SettingsCard::new()
+                        .header(translation::_g("Language"))
+                        .description(translation::_g("Restart the app to use the new language."))
+                        .content_alignment(*alignment)
                         .content(
-                            Grid::new().children((StackPanel::new()
-                                .spacing(4.0)
-                                .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
-                                .max_width(1000.0)
-                                .children((View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Language"))
-                                        .description(translation::_g(
-                                            "Restart the app to use the new language.",
+                            ComboBox::new()
+                                .width(200.0)
+                                .horizontal_alignment(HorizontalAlignment::Left)
+                                .automation_name(translation::_g("Language"))
+                                .items_source(iter::once(translation::_g("System")).chain(
+                                    translation::available_languages().iter().map(|language| {
+                                        Language::CreateLanguage(&HSTRING::from(
+                                            language.replace('_', "-"),
                                         ))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ComboBox::new()
-                                                .width(200.0)
-                                                .horizontal_alignment(HorizontalAlignment::Left)
-                                                .automation_name(translation::_g("Language"))
-                                                .items_source(
-                                                    iter::once(translation::_g("System")).chain(
-                                                        translation::available_languages()
-                                                            .iter()
-                                                            .map(|language| {
-                                                                Language::CreateLanguage(
-                                                                    &HSTRING::from(
-                                                                        language.replace('_', "-"),
-                                                                    ),
-                                                                )
-                                                                .and_then(|value| {
-                                                                    value.NativeName()
-                                                                })
-                                                                .map_or_else(
-                                                                    |_| language.clone(),
-                                                                    |name| name.to_string_lossy(),
-                                                                )
-                                                            }),
-                                                    ),
-                                                )
-                                                .selected_index(
-                                                    translation::available_languages()
-                                                        .iter()
-                                                        .position(|language| {
-                                                            language == options.language()
-                                                        })
-                                                        .map_or(0, |index| index + 1),
-                                                )
-                                                .on_selection_changed(context.callback(
-                                                    TranslationViewMessage::LanguageSelected,
-                                                )),
-                                        ),
-                                ),)),)),
+                                        .and_then(|value| value.NativeName())
+                                        .map_or_else(
+                                            |_| language.clone(),
+                                            |name| name.to_string_lossy(),
+                                        )
+                                    }),
+                                ))
+                                .selected_index(
+                                    config::translation_options()
+                                        .ok()
+                                        .and_then(|options| {
+                                            translation::available_languages()
+                                                .iter()
+                                                .position(|language| language == options.language())
+                                        })
+                                        .map_or(0, |index| index + 1),
+                                )
+                                .on_selection_changed(
+                                    context.callback(TranslationViewMessage::LanguageSelected),
+                                ),
                         ),
-                )),
+                )]),
         )
         .content_dialog(error::dialog(
             self.error.as_deref(),

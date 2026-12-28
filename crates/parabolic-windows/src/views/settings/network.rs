@@ -1,15 +1,14 @@
 use crate::controls::{
     error,
-    settings::{ContentAlignment, SettingsCard},
+    settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, cookies, network, translation};
 use std::{path::PathBuf, rc::Rc};
 use strum::VariantArray;
 use windows_pickers::OpenFilePicker;
 use windows_reactor::{
-    Button, ComboBox, Component, ComponentContext, ContentDialogExt, FontIcon, FontWeight, Grid,
-    GridLength, HorizontalAlignment, Orientation, ScrollBarVisibility, ScrollViewer, StackPanel,
-    TextBlock, TextBox, TextTrimming, TextWrapping, Thickness, TooltipExt, VerticalAlignment, View,
+    Button, ComboBox, Component, ComponentContext, ContentDialogExt, FontIcon, HorizontalAlignment,
+    Orientation, StackPanel, TextBlock, TextBox, TextTrimming, TooltipExt, VerticalAlignment, View,
     ViewContext,
 };
 
@@ -53,6 +52,7 @@ impl Component for NetworkView {
                     });
             }
             NetworkViewMessage::CookiesFileFailed(error) => self.error = Some(error),
+            NetworkViewMessage::DialogClosed => self.error = None,
             message => {
                 self.error = config::network_options()
                     .and_then(|mut options| {
@@ -85,28 +85,7 @@ impl Component for NetworkView {
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         let options = config::network_options().unwrap_or_default();
-        View::from(
-            Grid::new().rows([GridLength::Auto, GridLength::STAR]).children((
-                StackPanel::new()
-                    .grid_row(0)
-                    .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
-                    .max_width(1000.0)
-                    .children((TextBlock::new()
-                        .text(translation::_g("Network"))
-                        .font_size(28.0)
-                        .font_weight(FontWeight::SEMI_BOLD)
-                        .text_wrapping(TextWrapping::Wrap),)),
-                ScrollViewer::new()
-                    .grid_row(1)
-                    .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                    .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                    .content(
-                        Grid::new().children((StackPanel::new()
-                            .spacing(4.0)
-                            .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
-                            .max_width(1000.0)
-                            .children((
-                                View::from(
+        View::from(SettingsLayout::new().title(translation::_g("Network")).cards([View::from(
                                     SettingsCard::new()
                                         .header(translation::_g("Cookies from Browser"))
                                         .description(translation::_g("Use your sign-ins from this browser to reach private or age-restricted media."))
@@ -188,11 +167,7 @@ impl Component for NetworkView {
                                                 .text(options.proxy_url())
                                                 .on_text_changed(context.callback(NetworkViewMessage::ProxyUrlChanged)),
                                         ),
-                                ),
-                            )),)),
-                    ),
-            )),
-        )
+                                )]))
         .content_dialog(error::dialog(
             self.error.as_deref(),
             context.callback(|_| NetworkViewMessage::DialogClosed),

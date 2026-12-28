@@ -20,13 +20,12 @@ use parabolic_core::translation::_g;
 use std::rc::Rc;
 use windows_reactor::{
     Callback, Component, ComponentContext, Icon, NavigationView, NavigationViewBackButtonVisible,
-    NavigationViewItem, NavigationViewPaneDisplayMode, Thickness, View, ViewContext, WindowSize,
+    NavigationViewItem, NavigationViewPaneDisplayMode, Thickness, View, ViewContext,
 };
 
 #[derive(Debug)]
 pub enum SettingsPageMessage {
     SectionSelected(Option<Rc<str>>),
-    WindowResized(f64),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,17 +43,38 @@ enum SettingsPageSection {
 
 #[derive(Debug)]
 pub struct SettingsPage {
-    alignment: ContentAlignment,
     section: SettingsPageSection,
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct SettingsPageInput {
+    alignment: ContentAlignment,
+    theme_changed: Callback<()>,
+}
+
+impl SettingsPageInput {
+    pub fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
+        Self {
+            alignment,
+            theme_changed,
+        }
+    }
+
+    pub fn alignment(&self) -> ContentAlignment {
+        self.alignment
+    }
+
+    pub fn theme_changed(&self) -> &Callback<()> {
+        &self.theme_changed
+    }
+}
+
 impl Component for SettingsPage {
-    type Input = Callback<()>;
+    type Input = SettingsPageInput;
     type Message = SettingsPageMessage;
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            alignment: ContentAlignment::Right,
             section: SettingsPageSection::Window,
         }
     }
@@ -75,20 +95,10 @@ impl Component for SettingsPage {
                     _ => return,
                 }
             }
-            SettingsPageMessage::WindowResized(width) => {
-                self.alignment = if width < 792.0 {
-                    ContentAlignment::Vertical
-                } else {
-                    ContentAlignment::Right
-                }
-            }
         }
     }
 
     fn view(&self, input: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        context.on_window_size(
-            context.callback(|size: WindowSize| SettingsPageMessage::WindowResized(size.width)),
-        );
         NavigationView::new()
             .margin(Thickness::new(0.0, -1.0, 0.0, 0.0))
             .pane_display_mode(NavigationViewPaneDisplayMode::Left)
@@ -144,21 +154,21 @@ impl Component for SettingsPage {
                     .is_selected(self.section == SettingsPageSection::Update),
             ))
             .content(match self.section {
-                SettingsPageSection::Aria2 => View::component::<Aria2View>(self.alignment),
-                SettingsPageSection::Discovery => View::component::<DiscoveryView>(self.alignment),
-                SettingsPageSection::Download => View::component::<DownloadView>(self.alignment),
-                SettingsPageSection::History => View::component::<HistoryView>(self.alignment),
-                SettingsPageSection::Network => View::component::<NetworkView>(self.alignment),
+                SettingsPageSection::Aria2 => View::component::<Aria2View>(input.alignment()),
+                SettingsPageSection::Discovery => {
+                    View::component::<DiscoveryView>(input.alignment())
+                }
+                SettingsPageSection::Download => View::component::<DownloadView>(input.alignment()),
+                SettingsPageSection::History => View::component::<HistoryView>(input.alignment()),
+                SettingsPageSection::Network => View::component::<NetworkView>(input.alignment()),
                 SettingsPageSection::Postprocessing => {
-                    View::component::<PostprocessingView>(self.alignment)
+                    View::component::<PostprocessingView>(input.alignment())
                 }
                 SettingsPageSection::Translation => {
-                    View::component::<TranslationView>(self.alignment)
+                    View::component::<TranslationView>(input.alignment())
                 }
-                SettingsPageSection::Update => View::component::<UpdateView>(self.alignment),
-                SettingsPageSection::Window => {
-                    View::component::<WindowView>((input.clone(), self.alignment))
-                }
+                SettingsPageSection::Update => View::component::<UpdateView>(input.alignment()),
+                SettingsPageSection::Window => View::component::<WindowView>(input.clone()),
             })
             .on_selected_tag_changed(context.callback(SettingsPageMessage::SectionSelected))
             .into()

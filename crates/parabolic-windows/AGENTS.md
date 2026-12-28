@@ -5,12 +5,12 @@ These rules add to the [root guide](../../AGENTS.md).
 WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
 - `src/views/`: `main.rs` has `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog and About dialogs, window placement and theme), `home.rs` has `HomePage` and `settings.rs` has `SettingsPage`.
-- `src/views/settings.rs`: `SettingsPage`, an inner left `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is a private component in that module (`ArgumentsView` in `postprocessing.rs`). Each group view builds its page title and scrolling column of settings cards inline in `view`.
-- `src/controls/settings.rs`: `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls) (its MIT notice is in `LICENSE-reactor-settings-controls`).
+- `src/views/settings.rs`: `SettingsPage`, an inner left `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is a private component in that module (`ArgumentsView` in `postprocessing.rs`). Each group view passes its page title and settings cards to `SettingsLayout`.
+- `src/controls/settings.rs`: `SettingsLayout` (a settings page's title and scrolling column of cards), and `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/error.rs`: `error::dialog`, used to show errors.
 - The inner navigation items have a deliberate on-screen order: never reorder them unless asked.
 - Setting titles have no trailing colon, and subtitles end with a period.
-- A setting view reads its options group in `view`, and `update` chains the load and the save so both errors are handled once.
+- A setting view reads its options group in `view`, and `update` chains the load and the save so both errors are handled once. `DialogClosed` only clears the error, so a dialog for a load that keeps failing can be closed.
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - Slow work runs through `context.spawn_background`, returning a message. `MainView` calls `app::check_for_updates` this way, on startup when automatic checks are enabled and from the Help menu.
 - Errors are shown through `error::dialog`.
@@ -21,11 +21,6 @@ WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App 
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
 - `view` falls back with `unwrap_or_default()` when reading options; errors are reported from `create` and `update`.
 - Menu item keys and navigation tags are lowercase strings (`"about"`, `"settings"`); separators are `"separator-1"`, `"separator-2"`.
-
-## Upkeep
-
-- Always keep this file current: update or remove affected guidance in the same change that affects it.
-- Keep this file under about 200 lines.
 
 ## Settings layout guidelines
 
@@ -38,4 +33,9 @@ Settings pages follow Microsoft's [forms](https://learn.microsoft.com/windows/ap
 - A removal confirmation is a `ContentDialog` with the action as the primary button, Cancel as the close button and the close button as the default.
 - Keep the default On and Off toggle labels, translated.
 - Each setting is a `SettingsCard`, and a switch with dependent settings is a `SettingsExpander` that is open while it is on. The title and cards are centered at up to 1000 px.
-- Pass `content_alignment` the value `SettingsPage` derives from the window width, so cards stack in a narrow window.
+- Pass `content_alignment` the value `MainView` derives from the window width, so cards stack in a narrow window.
+
+## Upkeep
+
+- Always keep this file current: update or remove affected guidance in the same change that affects it.
+- Keep this file under about 200 lines.

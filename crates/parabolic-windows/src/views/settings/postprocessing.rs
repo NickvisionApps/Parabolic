@@ -1,6 +1,6 @@
 use crate::controls::{
     error,
-    settings::{ContentAlignment, SettingsCard, SettingsExpander},
+    settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
 use parabolic_core::{
     config,
@@ -11,10 +11,9 @@ use std::{rc::Rc, thread};
 use strum::VariantArray;
 use windows_reactor::{
     Button, ComboBox, Component, ComponentContext, ContentDialog, ContentDialogButton,
-    ContentDialogExt, ContentDialogResult, FontIcon, FontWeight, Grid, GridLength,
-    HorizontalAlignment, NumberBox, NumberBoxSpinButtonPlacementMode, Orientation,
-    ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextBox, TextWrapping, ThemeBrush,
-    Thickness, ToggleSwitch, TooltipExt, View, ViewContext,
+    ContentDialogExt, ContentDialogResult, FontIcon, HorizontalAlignment, NumberBox,
+    NumberBoxSpinButtonPlacementMode, Orientation, StackPanel, TextBlock, TextBox, TextWrapping,
+    ThemeBrush, ToggleSwitch, TooltipExt, View, ViewContext,
 };
 
 #[derive(Debug, Clone)]
@@ -292,7 +291,14 @@ impl Component for ArgumentsView {
                                     translation::_g("The arguments of the argument cannot be empty")
                                 }
                                 Some(Error::EmptyName) => {
-                                    translation::_g("The name of the argument cannot be empty")
+                                    if matches!(self.selection, Some(ArgumentsViewSelection::New))
+                                        && self.args.is_empty()
+                                        && self.name.is_empty()
+                                    {
+                                        String::new()
+                                    } else {
+                                        translation::_g("The name of the argument cannot be empty")
+                                    }
                                 }
                                 Some(Error::NameTaken) => {
                                     translation::_g("An argument with that name already exists")
@@ -353,63 +359,46 @@ impl Component for PostprocessingView {
     }
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                match message {
-                    PostprocessingViewMessage::CropAudioThumbnailsToggled(value) => {
-                        options.set_crop_audio_thumbnails(value)
-                    }
-                    PostprocessingViewMessage::DialogClosed => return Ok(()),
-                    PostprocessingViewMessage::EmbedChaptersToggled(value) => {
-                        options.set_embed_chapters(value)
-                    }
-                    PostprocessingViewMessage::EmbedMetadataToggled(value) => {
-                        options.set_embed_metadata(value)
-                    }
-                    PostprocessingViewMessage::EmbedSubtitlesToggled(value) => {
-                        options.set_embed_subtitles(value)
-                    }
-                    PostprocessingViewMessage::EmbedThumbnailsToggled(value) => {
-                        options.set_embed_thumbnails(value)
-                    }
-                    PostprocessingViewMessage::RemoveSourceDataToggled(value) => {
-                        options.set_remove_source_data(value)
-                    }
-                    PostprocessingViewMessage::ThreadsChanged(value) => match value {
-                        Some(value) => options.set_threads(value as i32),
-                        None => return Ok(()),
-                    },
-                }
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        match message {
+            PostprocessingViewMessage::DialogClosed => self.error = None,
+            message => {
+                self.error = config::postprocessing_options()
+                    .and_then(|mut options| {
+                        match message {
+                            PostprocessingViewMessage::CropAudioThumbnailsToggled(value) => {
+                                options.set_crop_audio_thumbnails(value)
+                            }
+                            PostprocessingViewMessage::EmbedChaptersToggled(value) => {
+                                options.set_embed_chapters(value)
+                            }
+                            PostprocessingViewMessage::EmbedMetadataToggled(value) => {
+                                options.set_embed_metadata(value)
+                            }
+                            PostprocessingViewMessage::EmbedSubtitlesToggled(value) => {
+                                options.set_embed_subtitles(value)
+                            }
+                            PostprocessingViewMessage::EmbedThumbnailsToggled(value) => {
+                                options.set_embed_thumbnails(value)
+                            }
+                            PostprocessingViewMessage::RemoveSourceDataToggled(value) => {
+                                options.set_remove_source_data(value)
+                            }
+                            PostprocessingViewMessage::ThreadsChanged(Some(value)) => {
+                                options.set_threads(value as i32)
+                            }
+                            _ => return Ok(()),
+                        }
+                        config::set_postprocessing_options(options)
+                    })
+                    .err()
+                    .map(|error| error.to_string());
+            }
+        }
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         let options = config::postprocessing_options().unwrap_or_default();
-        View::from(
-            Grid::new().rows([GridLength::Auto, GridLength::STAR]).children((
-                StackPanel::new()
-                    .grid_row(0)
-                    .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
-                    .max_width(1000.0)
-                    .children((TextBlock::new()
-                        .text(translation::_g("Postprocessing"))
-                        .font_size(28.0)
-                        .font_weight(FontWeight::SEMI_BOLD)
-                        .text_wrapping(TextWrapping::Wrap),)),
-                ScrollViewer::new()
-                    .grid_row(1)
-                    .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                    .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                    .content(
-                        Grid::new().children((StackPanel::new()
-                            .spacing(4.0)
-                            .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
-                            .max_width(1000.0)
-                            .children((
-                                View::from(
+        View::from(SettingsLayout::new().title(translation::_g("Postprocessing")).cards([View::from(
                                     SettingsCard::new()
                                         .header(translation::_g("FFmpeg Threads"))
                                         .description(translation::_g("Limit how much of your processor is used while converting files."))
@@ -536,11 +525,7 @@ impl Component for PostprocessingView {
                                                 ),
                                         ),
                                 ),
-                                View::component::<ArgumentsView>(*alignment),
-                            )),)),
-                    ),
-            )),
-        )
+                                View::component::<ArgumentsView>(*alignment)]))
         .content_dialog(error::dialog(
             self.error.as_deref(),
             context.callback(|_| PostprocessingViewMessage::DialogClosed),

@@ -1,7 +1,8 @@
 use std::iter;
 use windows_reactor::{
-    Border, Callback, Expander, Grid, GridLength, HorizontalAlignment, IntoPayloadCallback,
-    StackPanel, TextBlock, TextWrapping, ThemeBrush, Thickness, VerticalAlignment, View,
+    Border, Callback, Expander, FontWeight, Grid, GridLength, HorizontalAlignment,
+    IntoPayloadCallback, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextWrapping,
+    ThemeBrush, Thickness, VerticalAlignment, View,
 };
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -34,6 +35,12 @@ pub struct SettingsExpander {
     is_expanded: bool,
     items: Vec<SettingsCard>,
     on_is_expanded_changed: Option<Callback<bool>>,
+}
+
+#[derive(Debug, Default)]
+pub struct SettingsLayout {
+    cards: Vec<View>,
+    title: String,
 }
 
 impl SettingsCard {
@@ -182,27 +189,18 @@ impl SettingsExpander {
         self.on_is_expanded_changed = Some(callback.into_payload_callback());
         self
     }
-}
 
-impl From<SettingsCard> for View {
-    fn from(card: SettingsCard) -> Self {
-        card.view(SettingsCardStyle::Card)
-    }
-}
-
-impl From<SettingsExpander> for View {
-    fn from(expander: SettingsExpander) -> Self {
+    pub fn view(self) -> View {
         let view = Expander::new()
-            .is_expanded(expander.is_expanded)
+            .is_expanded(self.is_expanded)
             .horizontal_alignment(HorizontalAlignment::Stretch)
             .horizontal_content_alignment(HorizontalAlignment::Stretch)
-            .header(expander.card.view(SettingsCardStyle::ExpanderHeader))
+            .header(self.card.view(SettingsCardStyle::ExpanderHeader))
             .content(
                 StackPanel::new()
                     .margin(Thickness::uniform(-16.0))
                     .children(
-                        expander
-                            .items
+                        self.items
                             .into_iter()
                             .enumerate()
                             .map(|(index, item)| {
@@ -215,10 +213,73 @@ impl From<SettingsExpander> for View {
                             .collect::<Vec<View>>(),
                     ),
             );
-        if let Some(callback) = expander.on_is_expanded_changed {
+        if let Some(callback) = self.on_is_expanded_changed {
             view.on_is_expanded_changed(callback).into()
         } else {
             view.into()
         }
+    }
+}
+
+impl SettingsLayout {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn cards(mut self, cards: impl IntoIterator<Item = View>) -> Self {
+        self.cards = cards.into_iter().collect();
+        self
+    }
+
+    pub fn title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+
+    pub fn view(self) -> View {
+        Grid::new()
+            .rows([GridLength::Auto, GridLength::STAR])
+            .row_spacing(6.0)
+            .children((
+                StackPanel::new()
+                    .grid_row(0)
+                    .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
+                    .max_width(1000.0)
+                    .children((TextBlock::new()
+                        .text(self.title)
+                        .font_size(28.0)
+                        .font_weight(FontWeight::SEMI_BOLD)
+                        .text_wrapping(TextWrapping::Wrap),)),
+                ScrollViewer::new()
+                    .grid_row(1)
+                    .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                    .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                    .content(
+                        Grid::new().children((StackPanel::new()
+                            .spacing(4.0)
+                            .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
+                            .max_width(1000.0)
+                            .children(self.cards),)),
+                    ),
+            ))
+            .into()
+    }
+}
+
+impl From<SettingsCard> for View {
+    fn from(card: SettingsCard) -> Self {
+        card.view(SettingsCardStyle::Card)
+    }
+}
+
+impl From<SettingsExpander> for View {
+    fn from(expander: SettingsExpander) -> Self {
+        expander.view()
+    }
+}
+
+impl From<SettingsLayout> for View {
+    fn from(layout: SettingsLayout) -> Self {
+        layout.view()
     }
 }

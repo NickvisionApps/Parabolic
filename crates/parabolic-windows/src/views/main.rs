@@ -1,6 +1,9 @@
 use crate::{
-    controls::error,
-    views::{home::HomePage, settings::SettingsPage},
+    controls::{error, settings::ContentAlignment},
+    views::{
+        home::HomePage,
+        settings::{SettingsPage, SettingsPageInput},
+    },
 };
 use parabolic_core::{
     app, config, translation, update,
@@ -13,8 +16,8 @@ use windows_reactor::{
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, Grid, GridLength, Icon, Key,
     Menu, MenuExt, MenuItem, NavigationView, NavigationViewBackButtonVisible, NavigationViewItem,
     ProgressRing, ScrollBarVisibility, ScrollViewer, Symbol, SystemBackdrop, TextBlock,
-    TextWrapping, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowTheme,
-    WindowTitleBarHeight, WindowVisuals,
+    TextWrapping, TitleBar, TooltipExt, View, ViewContext, WindowPlacement, WindowSize,
+    WindowTheme, WindowTitleBarHeight, WindowVisuals,
 };
 
 #[derive(Debug)]
@@ -36,6 +39,7 @@ pub enum MainViewMessage {
     UpdateChecked(Option<update::Info>),
     UpdateError(String),
     WindowPlacementChanged(WindowPlacement),
+    WindowResized(f64),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -47,6 +51,7 @@ enum MainViewPage {
 #[derive(Debug)]
 pub struct MainView {
     checking_for_updates: bool,
+    content_alignment: ContentAlignment,
     dialog: Option<Dialog>,
     navigation_current_page: MainViewPage,
     navigation_page_history: Vec<MainViewPage>,
@@ -76,6 +81,7 @@ impl Component for MainView {
         if let Err(error) = translation::use_user_language() {
             return Self {
                 checking_for_updates: false,
+                content_alignment: ContentAlignment::Right,
                 dialog: Some(Dialog::Error(error.to_string())),
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
@@ -87,6 +93,7 @@ impl Component for MainView {
             Ok(options) => {
                 let mut this = Self {
                     checking_for_updates: false,
+                    content_alignment: ContentAlignment::Right,
                     dialog: None,
                     navigation_current_page: MainViewPage::Home,
                     navigation_page_history: Vec::new(),
@@ -100,6 +107,7 @@ impl Component for MainView {
             }
             Err(error) => Self {
                 checking_for_updates: false,
+                content_alignment: ContentAlignment::Right,
                 dialog: Some(Dialog::Error(error.to_string())),
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
@@ -179,6 +187,13 @@ impl Component for MainView {
                 }
                 Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
             },
+            MainViewMessage::WindowResized(width) => {
+                self.content_alignment = if width < 792.0 {
+                    ContentAlignment::Vertical
+                } else {
+                    ContentAlignment::Right
+                }
+            }
         }
     }
 
@@ -203,6 +218,9 @@ impl Component for MainView {
                 .icon(app::icon_ico_path().to_string_lossy()),
         );
         context.on_window_placement(context.callback(MainViewMessage::WindowPlacementChanged));
+        context.on_window_size(
+            context.callback(|size: WindowSize| MainViewMessage::WindowResized(size.width)),
+        );
         Grid::new()
             .rows([GridLength::Auto, GridLength::STAR])
             .children((
@@ -282,9 +300,12 @@ impl Component for MainView {
                         .is_selected(self.navigation_current_page == MainViewPage::Settings),))
                     .content(match self.navigation_current_page {
                         MainViewPage::Home => View::component::<HomePage>(()),
-                        MainViewPage::Settings => View::component::<SettingsPage>(
-                            context.message(MainViewMessage::ThemeChanged),
-                        ),
+                        MainViewPage::Settings => {
+                            View::component::<SettingsPage>(SettingsPageInput::new(
+                                self.content_alignment,
+                                context.message(MainViewMessage::ThemeChanged),
+                            ))
+                        }
                     })
                     .on_is_pane_open_changed(
                         context.callback(MainViewMessage::NavigationPaneOpenChanged),

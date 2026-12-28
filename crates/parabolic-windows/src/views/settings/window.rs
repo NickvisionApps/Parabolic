@@ -1,13 +1,15 @@
-use crate::controls::{
-    error,
-    settings::{ContentAlignment, SettingsCard},
+use crate::{
+    controls::{
+        error,
+        settings::{SettingsCard, SettingsLayout},
+    },
+    views::settings::SettingsPageInput,
 };
 use parabolic_core::{config, translation, window::Theme};
+use std::iter;
 use strum::VariantArray;
 use windows_reactor::{
-    Callback, ComboBox, Component, ComponentContext, ContentDialogExt, FontWeight, Grid,
-    GridLength, HorizontalAlignment, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock,
-    TextWrapping, Thickness, View, ViewContext,
+    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -22,7 +24,7 @@ pub struct WindowView {
 }
 
 impl Component for WindowView {
-    type Input = (Callback<()>, ContentAlignment);
+    type Input = SettingsPageInput;
     type Message = WindowViewMessage;
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
@@ -42,7 +44,7 @@ impl Component for WindowView {
                         options.set_theme(*theme);
                         config::set_window_options(options)
                     }) {
-                        Ok(()) => context.input().0.call(()),
+                        Ok(()) => context.input().theme_changed().call(()),
                         Err(error) => self.error = Some(error.to_string()),
                     }
                 }
@@ -51,56 +53,33 @@ impl Component for WindowView {
     }
 
     fn view(&self, input: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let alignment = &input.1;
-        let options = config::window_options().unwrap_or_default();
         View::from(
-            Grid::new()
-                .rows([GridLength::Auto, GridLength::STAR])
-                .children((
-                    StackPanel::new()
-                        .grid_row(0)
-                        .margin(Thickness::new(24.0, 24.0, 24.0, 16.0))
-                        .max_width(1000.0)
-                        .children((TextBlock::new()
-                            .text(translation::_g("Window"))
-                            .font_size(28.0)
-                            .font_weight(FontWeight::SEMI_BOLD)
-                            .text_wrapping(TextWrapping::Wrap),)),
-                    ScrollViewer::new()
-                        .grid_row(1)
-                        .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                        .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+            SettingsLayout::new()
+                .title(translation::_g("Window"))
+                .cards([View::from(
+                    SettingsCard::new()
+                        .header(translation::_g("Theme"))
+                        .content_alignment(input.alignment())
                         .content(
-                            Grid::new().children((StackPanel::new()
-                                .spacing(4.0)
-                                .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
-                                .max_width(1000.0)
-                                .children((View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Theme"))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ComboBox::new()
-                                                .width(200.0)
-                                                .horizontal_alignment(HorizontalAlignment::Left)
-                                                .automation_name(translation::_g("Theme"))
-                                                .items_source(
-                                                    Theme::VARIANTS.iter().map(ToString::to_string),
-                                                )
-                                                .selected_index(
-                                                    Theme::VARIANTS
-                                                        .iter()
-                                                        .position(|value| *value == options.theme())
-                                                        .unwrap_or_default(),
-                                                )
-                                                .on_selection_changed(
-                                                    context
-                                                        .callback(WindowViewMessage::ThemeSelected),
-                                                ),
-                                        ),
-                                ),)),)),
+                            ComboBox::new()
+                                .width(200.0)
+                                .horizontal_alignment(HorizontalAlignment::Left)
+                                .automation_name(translation::_g("Theme"))
+                                .items_source(Theme::VARIANTS.iter().map(ToString::to_string))
+                                .selected_index(
+                                    Theme::VARIANTS
+                                        .iter()
+                                        .zip(iter::repeat(
+                                            config::window_options().unwrap_or_default().theme(),
+                                        ))
+                                        .position(|(value, theme)| *value == theme)
+                                        .unwrap_or_default(),
+                                )
+                                .on_selection_changed(
+                                    context.callback(WindowViewMessage::ThemeSelected),
+                                ),
                         ),
-                )),
+                )]),
         )
         .content_dialog(error::dialog(
             self.error.as_deref(),
