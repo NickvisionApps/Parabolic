@@ -1,7 +1,7 @@
 use crate::{
     controls::menu,
     error,
-    views::{main_window::MainWindowController, settings_dialog::SettingsDialogController},
+    views::{main::MainWindowController, settings::SettingsDialogController},
 };
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained,

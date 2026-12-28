@@ -6,7 +6,10 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 
 - `src/delegate.rs`: `AppDelegate` sets the menu, language and theme, and owns the window controllers, which are created on first use. The app stays running when its last window closes.
 - `src/controls/menu.rs`: the main menu.
-- `src/views/`: `MainWindowController` (window and toolbar) and `SettingsDialogController` (one toolbar tab per options group).
+- `src/views/main.rs`: `MainWindowController` (window and toolbar).
+- `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>_tab_view.rs`, with its action and delegate methods.
+- `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
+- `src/controls/number_control.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/error.rs`: `show_error_alert`, used to report errors.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file.
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
@@ -19,10 +22,10 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - Use `ns_string!` for literals (identifiers, key equivalents, symbol names) and `NSString::from_str(&translation::_g(...))` for translated text.
 - Menus are built item by item in `set_main_menu`, using the standard AppKit selectors where one exists.
 - Use `…` (not `...`) on menu items that need more input, SF Symbols with an accessibility description for toolbar images, and a trailing colon on form labels (`"Theme:"`).
-- Settings tabs have one `<group>_tab_view_controller` method each. It reads its options group, shows an error alert and passes no rows if that fails, and passes its settings to `wrap_view` as `SettingsDialogControllerRow`s (control, form label, subtitle).
-- `wrap_view` builds every tab's `NSGridView`: 4 points between a control and its subtitle, 10 points between settings, and subtitles indented 22 points under a checkbox (a row without a label). Popup buttons and text fields are 250 points wide. `selectTab:` resizes the window to the tab's fitting height, keeping its top edge and width.
+- A settings tab builds its view in `loadView`: it reads its options group, shows an error alert and passes no rows if that fails, and passes its settings to `settings_view` as `SettingsDialogControllerRow`s (control, form label, subtitle).
+- `settings_view` builds every tab's `NSGridView`: 4 points between a control and its subtitle, 10 points between settings, and subtitles indented 22 points under a checkbox (a row without a label). Popup buttons and text fields are 250 points wide. `selectTab:` resizes the window to the tab's fitting height, keeping its top edge and width.
 - Setting subtitles end with a period.
-- Every settings text field has an identifier, which `controlTextDidChange:` branches on. A number setting is a `number_view` (field and stepper sharing an identifier), saved through `save_number` only while the value is in range.
+- A number setting is a `NumberControl`, which only takes values in its range. A tab with more than one text field of its own tells them apart by identifier.
 - A setting that depends on a checkbox is disabled while it is off and sits with it: on the same row when there is one, else in rows indented 22 points below it.
 - Toolbar items and settings tabs have a deliberate on-screen order: never alphabetize or otherwise reorder it unless asked. The allowed, default and selectable identifier lists follow that order. Alphabetize only their code (instance variables, `match` or `if` branches and methods), including inside `define_class!`.
 

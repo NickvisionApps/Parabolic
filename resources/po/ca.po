@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 12:40-0500\n"
+"POT-Creation-Date: 2026-12-28 12:50-0500\n"
 "PO-Revision-Date: 2026-12-05 05:15+0000\n"
 "Last-Translator: Aniplup <aniplup@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -96,7 +96,7 @@ msgid "{} FPS"
 msgstr ""
 
 #: crates/parabolic-macos/src/controls/menu.rs:10
-#: crates/parabolic-macos/src/views/main_window.rs:94
+#: crates/parabolic-macos/src/views/main.rs:94
 #: crates/parabolic-windows/src/views/main_view.rs:208
 #: crates/parabolic-windows/src/views/main_view.rs:232
 #, fuzzy
@@ -210,9 +210,9 @@ msgid "Enter Full Screen"
 msgstr "Introduïu l’URL ací"
 
 #: crates/parabolic-macos/src/controls/menu.rs:187
-#: crates/parabolic-macos/src/views/settings_dialog.rs:274
-#: crates/parabolic-macos/src/views/settings_dialog.rs:278
-#: crates/parabolic-macos/src/views/settings_dialog.rs:889
+#: crates/parabolic-macos/src/views/settings.rs:214
+#: crates/parabolic-macos/src/views/settings.rs:218
+#: crates/parabolic-macos/src/views/settings.rs:338
 msgid "Window"
 msgstr ""
 
@@ -238,316 +238,316 @@ msgstr "Ajuda"
 msgid "Error"
 msgstr "Error"
 
-#: crates/parabolic-macos/src/views/main_window.rs:46
+#: crates/parabolic-macos/src/views/main.rs:46
 msgid "Add"
 msgstr "Afegeix"
 
-#: crates/parabolic-macos/src/views/main_window.rs:47
-#: crates/parabolic-macos/src/views/main_window.rs:48
-#: crates/parabolic-macos/src/views/main_window.rs:52
+#: crates/parabolic-macos/src/views/main.rs:47
+#: crates/parabolic-macos/src/views/main.rs:48
+#: crates/parabolic-macos/src/views/main.rs:52
 msgid "Add Download"
 msgstr "Afegeix baixada"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:140
-#, fuzzy
-msgid "Clear"
-msgstr "Neteja"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:194
-#: crates/parabolic-macos/src/views/settings_dialog.rs:198
-#, fuzzy
-msgid "aria2"
-msgstr "aria2"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:204
-#: crates/parabolic-macos/src/views/settings_dialog.rs:208
-#, fuzzy
-msgid "Discovery"
-msgstr "Descobreix"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:214
-#: crates/parabolic-macos/src/views/settings_dialog.rs:218
-msgid "Downloads"
-msgstr "Baixades"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:224
-#: crates/parabolic-macos/src/views/settings_dialog.rs:228
-msgid "Extractor"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:234
-#: crates/parabolic-macos/src/views/settings_dialog.rs:238
-msgid "History"
-msgstr "Historial"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:244
-#: crates/parabolic-macos/src/views/settings_dialog.rs:248
-#, fuzzy
-msgid "Postprocessing"
-msgstr "Processant"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:254
-#: crates/parabolic-macos/src/views/settings_dialog.rs:258
-#, fuzzy
-msgid "Translation"
-msgstr "Llengua de l’àudio"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:264
-#: crates/parabolic-macos/src/views/settings_dialog.rs:268
-#, fuzzy
-msgid "Updates"
-msgstr "Actualitzar"
-
-#: crates/parabolic-macos/src/views/settings_dialog.rs:915
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:42
 #, fuzzy
 msgid "Use aria2c"
 msgstr "Utilitza l’aria2"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:952
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:80
 #, fuzzy
 msgid "Max Connections per Server:"
 msgstr "Connexions màximes per servidor (-x)"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:956
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:84
 #, fuzzy
 msgid "Minimum Split Size (MiB):"
 msgstr "Mida mínima de la partició (-k)"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:989
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:118
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:996
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:125
 msgid "The most connections opened to one server at once."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1003
+#: crates/parabolic-macos/src/views/settings/aria2_tab_view.rs:132
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1150
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:266
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1163
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:280
 msgid "Include Auto-Generated Subtitles"
 msgstr "Inclou subtítols generats automàticament"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1178
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:296
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Incloure l'identificador del medi en el títol després de la validació"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1193
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:312
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1208
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:328
 msgid "Limit Filename Characters"
 msgstr "Limita els caràcters del nom del fitxer"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1221
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:341
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1246
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:367
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Còdec de vídeo preferit"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1250
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:371
 msgid ""
 "Show only video formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1256
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:377
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Còdec de vídeo preferit"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1260
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:381
 msgid ""
 "Show only audio formats with this codec, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1266
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:387
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Format de subtítols preferits"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1270
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:391
 msgid ""
 "Show only video formats with this frame rate, or all of them when none match."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1276
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:397
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Format de subtítols preferits"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1280
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:401
 msgid "Save subtitles in this format. Any saves them as VTT."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1287
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:408
 msgid ""
 "Load playlists faster by skipping each video's formats, subtitles and other "
 "details."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1294
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:415
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1301
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:422
 msgid "Add the media's ID to the end of its title."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1308
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:429
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1315
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:436
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1322
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:443
 msgid "Replace YouTube titles with community-written ones."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1328
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1417
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:449
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:134
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "Baixa novament"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1332
+#: crates/parabolic-macos/src/views/settings/discovery_tab_view.rs:453
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1357
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:70
 msgid "Overwrite Existing Files"
 msgstr "Sobreescriu els fitxers existents"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1370
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:85
 #, fuzzy
 msgid "Prevent Suspend"
 msgstr "Evita la suspensió"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1396
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:113
 #, fuzzy
 msgid "Max Number of Running Downloads:"
 msgstr "Nombre màxim de descàrregues actives"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1411
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:128
 msgid "Keep your computer awake while downloads are running."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1421
+#: crates/parabolic-macos/src/views/settings/downloads_tab_view.rs:138
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1482
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:68
+#, fuzzy
+msgid "Clear"
+msgstr "Neteja"
+
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:195
 msgid "No file selected"
 msgstr "No s’ha seleccionat cap fitxer"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1508
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:220
 msgid "Limit Download Speed"
 msgstr "Limita la velocitat de baixada"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1533
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:247
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1546
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:257
 msgid "Translate Metadata and Chapters"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1561
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:273
 #, fuzzy
 msgid "Use Part Files"
 msgstr "Utilitzeu el fitxer de lots"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1574
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:286
 msgid "Use SponsorBlock for YouTube"
 msgstr "Utilitza l’SponsorBlock al YouTube"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1589
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:301
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "Galetes del navegador"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1593
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:305
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1599
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:311
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Fitxer de galetes"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1603
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:315
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1609
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:321
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "URL del servidor intermediari"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1613
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:325
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1621
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:333
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1628
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:340
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1635
+#: crates/parabolic-macos/src/views/settings/extractor_tab_view.rs:347
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1736
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1839
+#: crates/parabolic-macos/src/views/settings/translation_tab_view.rs:53
+#: crates/parabolic-macos/src/views/settings/window_tab_view.rs:34
 msgid "System"
 msgstr "Del sistema"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1767
+#: crates/parabolic-macos/src/views/settings/translation_tab_view.rs:85
 #, fuzzy
 msgid "Language:"
 msgstr "Llengua"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1770
+#: crates/parabolic-macos/src/views/settings/translation_tab_view.rs:88
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "Reinicieu l’aplicació per desbloquejar el clauer."
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1786
+#: crates/parabolic-macos/src/views/settings/updates_tab_view.rs:59
 msgid "Automatically Check for Updates"
 msgstr "Comprova automàticament les actualitzacions"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1801
+#: crates/parabolic-macos/src/views/settings/updates_tab_view.rs:75
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Comprova les actualitzacions"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1837
+#: crates/parabolic-macos/src/views/settings/window_tab_view.rs:32
 msgid "Light"
 msgstr "Clar"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1838
+#: crates/parabolic-macos/src/views/settings/window_tab_view.rs:33
 msgid "Dark"
 msgstr "Fosc"
 
-#: crates/parabolic-macos/src/views/settings_dialog.rs:1854
+#: crates/parabolic-macos/src/views/settings/window_tab_view.rs:50
 #, fuzzy
 msgid "Theme:"
 msgstr "Tema"
+
+#: crates/parabolic-macos/src/views/settings.rs:102
+#: crates/parabolic-macos/src/views/settings.rs:106
+#, fuzzy
+msgid "aria2"
+msgstr "aria2"
+
+#: crates/parabolic-macos/src/views/settings.rs:116
+#: crates/parabolic-macos/src/views/settings.rs:120
+#, fuzzy
+msgid "Discovery"
+msgstr "Descobreix"
+
+#: crates/parabolic-macos/src/views/settings.rs:130
+#: crates/parabolic-macos/src/views/settings.rs:134
+msgid "Downloads"
+msgstr "Baixades"
+
+#: crates/parabolic-macos/src/views/settings.rs:144
+#: crates/parabolic-macos/src/views/settings.rs:148
+msgid "Extractor"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings.rs:158
+#: crates/parabolic-macos/src/views/settings.rs:162
+msgid "History"
+msgstr "Historial"
+
+#: crates/parabolic-macos/src/views/settings.rs:172
+#: crates/parabolic-macos/src/views/settings.rs:176
+#, fuzzy
+msgid "Postprocessing"
+msgstr "Processant"
+
+#: crates/parabolic-macos/src/views/settings.rs:186
+#: crates/parabolic-macos/src/views/settings.rs:190
+#, fuzzy
+msgid "Translation"
+msgstr "Llengua de l’àudio"
+
+#: crates/parabolic-macos/src/views/settings.rs:200
+#: crates/parabolic-macos/src/views/settings.rs:204
+#, fuzzy
+msgid "Updates"
+msgstr "Actualitzar"
 
 #: crates/parabolic-windows/src/views/main_view.rs:234
 msgid "Preview"
