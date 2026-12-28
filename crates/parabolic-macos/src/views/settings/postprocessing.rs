@@ -469,62 +469,42 @@ define_class!(
     impl PostprocessingViewController {
         #[unsafe(method(cropAudioThumbnailsChanged:))]
         fn crop_audio_thumbnails_changed(&self, sender: &NSButton) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(embedChaptersChanged:))]
         fn embed_chapters_changed(&self, sender: &NSButton) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_embed_chapters(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_chapters(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(embedMetadataChanged:))]
         fn embed_metadata_changed(&self, sender: &NSButton) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_embed_metadata(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_metadata(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(embedSubtitlesChanged:))]
         fn embed_subtitles_changed(&self, sender: &NSButton) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(embedThumbnailsChanged:))]
@@ -532,17 +512,12 @@ define_class!(
             if let Some(checkbox) = self.ivars().crop_audio_thumbnails_checkbox.get() {
                 checkbox.setEnabled(sender.state() == NSControlStateValueOn);
             }
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(loadView))]
@@ -717,17 +692,12 @@ define_class!(
 
         #[unsafe(method(removeSourceDataChanged:))]
         fn remove_source_data_changed(&self, sender: &NSButton) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_remove_source_data(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_remove_source_data(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(showArguments:))]
@@ -737,17 +707,12 @@ define_class!(
 
         #[unsafe(method(threadsChanged:))]
         fn threads_changed(&self, sender: &NumberControl) {
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    options.set_threads(sender.value());
-                    if let Err(error) = config::set_postprocessing_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_threads(sender.value());
+                config::set_postprocessing_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
     }
 );

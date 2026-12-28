@@ -44,18 +44,12 @@ define_class!(
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Err(error) = config::extractor_options().and_then(|mut options| {
+                    options.set_proxy_url(field.stringValue().to_string());
+                    config::set_extractor_options(options)
+                })
             {
-                match config::extractor_options() {
-                    Ok(mut options) => {
-                        options.set_proxy_url(field.stringValue().to_string());
-                        if let Err(error) = config::set_extractor_options(options) {
-                            error::show_error_alert(error.to_string(), self.mtm());
-                        }
-                    }
-                    Err(error) => {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                };
+                error::show_error_alert(error.to_string(), self.mtm());
             }
         }
     }
@@ -90,43 +84,33 @@ define_class!(
 
         #[unsafe(method(cookiesBrowserChanged:))]
         fn cookies_browser_changed(&self, sender: &NSPopUpButton) {
-            match config::extractor_options() {
-                Ok(mut options) => {
-                    options.set_cookies_browser(
-                        cookies::Browser::VARIANTS
-                            .get(sender.indexOfSelectedItem() as usize)
-                            .copied()
-                            .unwrap_or(cookies::Browser::None),
-                    );
-                    if let Err(error) = config::set_extractor_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::extractor_options().and_then(|mut options| {
+                options.set_cookies_browser(
+                    cookies::Browser::VARIANTS
+                        .get(sender.indexOfSelectedItem() as usize)
+                        .copied()
+                        .unwrap_or(cookies::Browser::None),
+                );
+                config::set_extractor_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(cookiesFileChanged:))]
         fn cookies_file_changed(&self, sender: &NSPathControl) {
-            match config::extractor_options() {
-                Ok(mut options) => {
-                    options.set_cookies_path(
-                        sender
-                            .URL()
-                            .and_then(|url| url.path())
-                            .map(|path| path.to_string())
-                            .unwrap_or_default(),
-                    );
-                    if let Err(error) = config::set_extractor_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::extractor_options().and_then(|mut options| {
+                options.set_cookies_path(
+                    sender
+                        .URL()
+                        .and_then(|url| url.path())
+                        .map(|path| path.to_string())
+                        .unwrap_or_default(),
+                );
+                config::set_extractor_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(limitDownloadSpeedChanged:))]
@@ -344,49 +328,33 @@ define_class!(
 
         #[unsafe(method(translateMetadataChanged:))]
         fn translate_metadata_changed(&self, sender: &NSButton) {
-            match config::extractor_options() {
-                Ok(mut options) => {
-                    options.set_translate_metadata_and_chapters(
-                        sender.state() == NSControlStateValueOn,
-                    );
-                    if let Err(error) = config::set_extractor_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::extractor_options().and_then(|mut options| {
+                options
+                    .set_translate_metadata_and_chapters(sender.state() == NSControlStateValueOn);
+                config::set_extractor_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(usePartFilesChanged:))]
         fn use_part_files_changed(&self, sender: &NSButton) {
-            match config::extractor_options() {
-                Ok(mut options) => {
-                    options.set_use_part_files(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_extractor_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::extractor_options().and_then(|mut options| {
+                options.set_use_part_files(sender.state() == NSControlStateValueOn);
+                config::set_extractor_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(useSponsorblockChanged:))]
         fn use_sponsorblock_changed(&self, sender: &NSButton) {
-            match config::extractor_options() {
-                Ok(mut options) => {
-                    options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_extractor_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::extractor_options().and_then(|mut options| {
+                options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
+                config::set_extractor_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
     }
 );
@@ -398,16 +366,11 @@ impl ExtractorViewController {
     }
 
     fn save_speed_limit(&self, value: Option<i32>) {
-        match config::extractor_options() {
-            Ok(mut options) => {
-                options.set_speed_limit(value);
-                if let Err(error) = config::set_extractor_options(options) {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            }
-            Err(error) => {
-                error::show_error_alert(error.to_string(), self.mtm());
-            }
-        };
+        if let Err(error) = config::extractor_options().and_then(|mut options| {
+            options.set_speed_limit(value);
+            config::set_extractor_options(options)
+        }) {
+            error::show_error_alert(error.to_string(), self.mtm());
+        }
     }
 }

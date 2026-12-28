@@ -19,22 +19,17 @@ define_class!(
     impl HistoryViewController {
         #[unsafe(method(lengthChanged:))]
         fn length_changed(&self, sender: &NSPopUpButton) {
-            match config::history_options() {
-                Ok(mut options) => {
-                    options.set_length(
-                        Length::VARIANTS
-                            .get(sender.indexOfSelectedItem() as usize)
-                            .copied()
-                            .unwrap_or(Length::OneWeek),
-                    );
-                    if let Err(error) = config::set_history_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::history_options().and_then(|mut options| {
+                options.set_length(
+                    Length::VARIANTS
+                        .get(sender.indexOfSelectedItem() as usize)
+                        .copied()
+                        .unwrap_or(Length::OneWeek),
+                );
+                config::set_history_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(loadView))]

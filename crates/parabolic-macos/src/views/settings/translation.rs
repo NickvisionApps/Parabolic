@@ -18,25 +18,20 @@ define_class!(
     impl TranslationViewController {
         #[unsafe(method(languageChanged:))]
         fn language_changed(&self, sender: &NSPopUpButton) {
-            match config::translation_options() {
-                Ok(mut options) => {
-                    let index = sender.indexOfSelectedItem();
-                    options.set_language(if index <= 0 {
-                        translation::FOLLOW_SYSTEM_LANGUAGE
-                    } else {
-                        translation::available_languages()
-                            .get((index - 1) as usize)
-                            .map(String::as_str)
-                            .unwrap_or(translation::FOLLOW_SYSTEM_LANGUAGE)
-                    });
-                    if let Err(error) = config::set_translation_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::translation_options().and_then(|mut options| {
+                let index = sender.indexOfSelectedItem();
+                options.set_language(if index <= 0 {
+                    translation::FOLLOW_SYSTEM_LANGUAGE
+                } else {
+                    translation::available_languages()
+                        .get((index - 1) as usize)
+                        .map(String::as_str)
+                        .unwrap_or(translation::FOLLOW_SYSTEM_LANGUAGE)
+                });
+                config::set_translation_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(loadView))]

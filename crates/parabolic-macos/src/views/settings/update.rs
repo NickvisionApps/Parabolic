@@ -18,34 +18,23 @@ define_class!(
     impl UpdateViewController {
         #[unsafe(method(allowPreviewUpdatesChanged:))]
         fn allow_preview_updates_changed(&self, sender: &NSButton) {
-            match config::update_options() {
-                Ok(mut options) => {
-                    options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_update_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::update_options().and_then(|mut options| {
+                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
+                config::set_update_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(automaticallyCheckForUpdatesChanged:))]
         fn automatically_check_for_updates_changed(&self, sender: &NSButton) {
-            match config::update_options() {
-                Ok(mut options) => {
-                    options.set_automatically_check_for_updates(
-                        sender.state() == NSControlStateValueOn,
-                    );
-                    if let Err(error) = config::set_update_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::update_options().and_then(|mut options| {
+                options
+                    .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
+                config::set_update_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(loadView))]

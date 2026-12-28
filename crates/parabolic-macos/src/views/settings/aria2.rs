@@ -146,32 +146,22 @@ define_class!(
 
         #[unsafe(method(maxConnectionsChanged:))]
         fn max_connections_changed(&self, sender: &NumberControl) {
-            match config::aria2_options() {
-                Ok(mut options) => {
-                    options.set_max_connections_per_server(sender.value());
-                    if let Err(error) = config::set_aria2_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::aria2_options().and_then(|mut options| {
+                options.set_max_connections_per_server(sender.value());
+                config::set_aria2_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(minSplitSizeChanged:))]
         fn min_split_size_changed(&self, sender: &NumberControl) {
-            match config::aria2_options() {
-                Ok(mut options) => {
-                    options.set_min_split_size(sender.value());
-                    if let Err(error) = config::set_aria2_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::aria2_options().and_then(|mut options| {
+                options.set_min_split_size(sender.value());
+                config::set_aria2_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(useAriaChanged:))]
@@ -185,17 +175,12 @@ define_class!(
             {
                 control.set_enabled(sender.state() == NSControlStateValueOn);
             }
-            match config::aria2_options() {
-                Ok(mut options) => {
-                    options.set_use_aria(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_aria2_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::aria2_options().and_then(|mut options| {
+                options.set_use_aria(sender.state() == NSControlStateValueOn);
+                config::set_aria2_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
     }
 );

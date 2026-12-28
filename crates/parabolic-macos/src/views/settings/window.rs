@@ -67,33 +67,27 @@ define_class!(
 
         #[unsafe(method(themeChanged:))]
         fn theme_changed(&self, sender: &NSPopUpButton) {
-            match config::window_options() {
-                Ok(mut options) => {
-                    let app = NSApplication::sharedApplication(self.mtm());
-                    let theme = Theme::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
-                        .unwrap_or(Theme::System);
-                    match theme {
-                        Theme::Light => app.setAppearance(
-                            NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
-                                .as_deref(),
-                        ),
-                        Theme::Dark => app.setAppearance(
-                            NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
-                                .as_deref(),
-                        ),
-                        Theme::System => app.setAppearance(None),
-                    }
-                    options.set_theme(theme);
-                    if let Err(error) = config::set_window_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
+            if let Err(error) = config::window_options().and_then(|mut options| {
+                let app = NSApplication::sharedApplication(self.mtm());
+                let theme = Theme::VARIANTS
+                    .get(sender.indexOfSelectedItem() as usize)
+                    .copied()
+                    .unwrap_or(Theme::System);
+                match theme {
+                    Theme::Light => app.setAppearance(
+                        NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }).as_deref(),
+                    ),
+                    Theme::Dark => app.setAppearance(
+                        NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
+                            .as_deref(),
+                    ),
+                    Theme::System => app.setAppearance(None),
                 }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+                options.set_theme(theme);
+                config::set_window_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
     }
 );

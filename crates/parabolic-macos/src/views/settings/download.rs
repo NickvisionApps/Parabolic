@@ -32,18 +32,12 @@ define_class!(
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Err(error) = config::download_options().and_then(|mut options| {
+                    options.set_ytdlp_arguments(field.stringValue().to_string());
+                    config::set_download_options(options)
+                })
             {
-                match config::download_options() {
-                    Ok(mut options) => {
-                        options.set_ytdlp_arguments(field.stringValue().to_string());
-                        if let Err(error) = config::set_download_options(options) {
-                            error::show_error_alert(error.to_string(), self.mtm());
-                        }
-                    }
-                    Err(error) => {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                };
+                error::show_error_alert(error.to_string(), self.mtm());
             }
         }
     }
@@ -152,47 +146,32 @@ define_class!(
 
         #[unsafe(method(maxDownloadsChanged:))]
         fn max_downloads_changed(&self, sender: &NumberControl) {
-            match config::download_options() {
-                Ok(mut options) => {
-                    options.set_max_number_of_active_downloads(sender.value());
-                    if let Err(error) = config::set_download_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::download_options().and_then(|mut options| {
+                options.set_max_number_of_active_downloads(sender.value());
+                config::set_download_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(overwriteExistingFilesChanged:))]
         fn overwrite_existing_files_changed(&self, sender: &NSButton) {
-            match config::download_options() {
-                Ok(mut options) => {
-                    options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_download_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::download_options().and_then(|mut options| {
+                options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
+                config::set_download_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
 
         #[unsafe(method(preventSuspendChanged:))]
         fn prevent_suspend_changed(&self, sender: &NSButton) {
-            match config::download_options() {
-                Ok(mut options) => {
-                    options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
-                    if let Err(error) = config::set_download_options(options) {
-                        error::show_error_alert(error.to_string(), self.mtm());
-                    }
-                }
-                Err(error) => {
-                    error::show_error_alert(error.to_string(), self.mtm());
-                }
-            };
+            if let Err(error) = config::download_options().and_then(|mut options| {
+                options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
+                config::set_download_options(options)
+            }) {
+                error::show_error_alert(error.to_string(), self.mtm());
+            }
         }
     }
 );
