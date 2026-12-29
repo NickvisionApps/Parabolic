@@ -25,7 +25,7 @@ pub struct Ivars {
     copyable: bool,
     heading: String,
     markdown: String,
-    subtitle: String,
+    subtitle: Option<String>,
     symbol: &'static NSString,
 }
 
@@ -269,11 +269,6 @@ define_class!(
                 self.mtm(),
             );
             heading.setFont(Some(&NSFont::boldSystemFontOfSize(22.0)));
-            let subtitle = NSTextField::labelWithString(
-                &NSString::from_str(&self.ivars().subtitle),
-                self.mtm(),
-            );
-            subtitle.setTextColor(Some(&NSColor::secondaryLabelColor()));
             let scroll_view = NSTextView::scrollableTextView(self.mtm());
             scroll_view.setDrawsBackground(false);
             if let Some(text_view) = scroll_view
@@ -301,13 +296,7 @@ define_class!(
             done_button.setControlSize(NSControlSize::ExtraLarge);
             done_button.setKeyEquivalent(ns_string!("\r"));
             let view = NSView::new(self.mtm());
-            for subview in [
-                &*icon as &NSView,
-                &heading,
-                &subtitle,
-                &scroll_view,
-                &done_button,
-            ] {
+            for subview in [&*icon as &NSView, &heading, &scroll_view, &done_button] {
                 subview.setTranslatesAutoresizingMaskIntoConstraints(false);
                 view.addSubview(subview);
             }
@@ -324,15 +313,6 @@ define_class!(
                 heading
                     .leadingAnchor()
                     .constraintEqualToAnchor_constant(&view.leadingAnchor(), 60.0),
-                subtitle
-                    .topAnchor()
-                    .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 4.0),
-                subtitle
-                    .leadingAnchor()
-                    .constraintEqualToAnchor(&heading.leadingAnchor()),
-                scroll_view
-                    .topAnchor()
-                    .constraintEqualToAnchor_constant(&subtitle.bottomAnchor(), 20.0),
                 scroll_view
                     .leadingAnchor()
                     .constraintEqualToAnchor_constant(&view.leadingAnchor(), 44.0),
@@ -351,6 +331,30 @@ define_class!(
                     .constraintEqualToAnchor_constant(&view.bottomAnchor(), -20.0),
             ] {
                 constraint.setActive(true);
+            }
+            if let Some(text) = &self.ivars().subtitle {
+                let subtitle = NSTextField::labelWithString(&NSString::from_str(text), self.mtm());
+                subtitle.setTextColor(Some(&NSColor::secondaryLabelColor()));
+                subtitle.setTranslatesAutoresizingMaskIntoConstraints(false);
+                view.addSubview(&subtitle);
+                for constraint in [
+                    subtitle
+                        .topAnchor()
+                        .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 4.0),
+                    subtitle
+                        .leadingAnchor()
+                        .constraintEqualToAnchor(&heading.leadingAnchor()),
+                    scroll_view
+                        .topAnchor()
+                        .constraintEqualToAnchor_constant(&subtitle.bottomAnchor(), 20.0),
+                ] {
+                    constraint.setActive(true);
+                }
+            } else {
+                scroll_view
+                    .topAnchor()
+                    .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 20.0)
+                    .setActive(true);
             }
             if self.ivars().copyable {
                 let copy_button = unsafe {
@@ -385,7 +389,7 @@ impl MarkdownViewController {
     pub fn new(
         symbol: &'static NSString,
         heading: impl Into<String>,
-        subtitle: impl Into<String>,
+        subtitle: Option<String>,
         markdown: impl Into<String>,
         button: impl Into<String>,
         copyable: bool,
@@ -396,7 +400,7 @@ impl MarkdownViewController {
             copyable,
             heading: heading.into(),
             markdown: markdown.into(),
-            subtitle: subtitle.into(),
+            subtitle,
             symbol,
         });
         unsafe { msg_send![super(this), init] }

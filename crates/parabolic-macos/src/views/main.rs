@@ -200,7 +200,7 @@ impl MainWindowController {
                                 &MarkdownViewController::new(
                                     ns_string!("ladybug"),
                                     translation::_g("Debugging Information"),
-                                    translation::_f("Version {0}", &[&*app::VERSION]),
+                                    None,
                                     information,
                                     translation::_g("Done"),
                                     true,
@@ -224,7 +224,7 @@ impl MainWindowController {
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("hammer"),
                     translation::_g("Legal Copyright Disclaimer"),
-                    "",
+                    None,
                     format!(
                         "{}\n\n{}",
                         translation::_p(
@@ -237,7 +237,7 @@ impl MainWindowController {
                         ),
                     ),
                     translation::_g("I understand"),
-                    true,
+                    false,
                     self.mtm(),
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
@@ -256,9 +256,9 @@ impl MainWindowController {
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("sparkles"),
                     translation::_g("What's New?"),
-                    translation::_f("Version {0}", &[&*app::VERSION]),
+                    Some(translation::_f("Version {0}", &[&*app::VERSION])),
                     app::CHANGELOG,
-                    translation::_g("OK"),
+                    translation::_g("Done"),
                     false,
                     self.mtm(),
                 )),

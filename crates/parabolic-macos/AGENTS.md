@@ -10,9 +10,9 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/controls/loading.rs`: `LoadingViewController`, a sheet with a Please Wait heading, a spinner and a gray subtitle.
-- `src/controls/markdown.rs`: `MarkdownViewController`, a sheet with a symbol, heading, subtitle and Markdown (adding block breaks, list markers and fonts from the presentation intents). It has one button with the given title, which closes it, and a Copy button when `copyable`.
+- `src/controls/markdown.rs`: `MarkdownViewController`, a sheet with a symbol, heading, optional subtitle and Markdown (adding block breaks, list markers and fonts from the presentation intents). It has one button with the given title, which closes it, and a Copy button when `copyable`.
 - `src/controls/error.rs`: `ErrorAlert`, created with the error text and shown with `run`; used to report errors. It is a critical sheet on the main window, so it shows above any open sheet and `run` returns at once; with no main window, such as at launch, it is app-modal.
-- A removal confirmation is an `NSAlert` shown as a sheet on the window or sheet that holds the item, with the action button first, then Cancel, and neither as the default button.
+- A removal confirmation is an `NSAlert` shown as a sheet on the window or sheet that holds the item, with the action button first (with `hasDestructiveAction` set), then Cancel, and neither as the default button.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class that shares a module).
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
 - Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's own action methods. Rust methods go in a separate `impl` after the macro.
@@ -50,6 +50,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
   - let people use other windows while a sheet is up: attach it to its window, and keep app-modal `runModal` for when there is no window;
   - bring the parent window to the front when opening a sheet (`showWindow` before a menu command opens one);
   - use a panel instead of a sheet when people need to give input repeatedly and watch the results.
+- A sheet that only shows information, such as What's New, is dismissed with a `"Done"` button, never `"OK"`.
 - `ErrorAlert` and removal confirmations are alerts, not sheets of content, and may show over an open sheet.
 - A menu item without a target sends its action along the responder chain (first responder and its superviews, window, window controller, window delegate, `NSApplication`, `AppDelegate`). Set a target and action on toolbar items and controls.
 

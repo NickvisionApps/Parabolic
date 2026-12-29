@@ -227,9 +227,10 @@ define_class!(
                         "\"{0}\" will be permanently removed.",
                         &[&name],
                     )));
-                    alert
-                        .addButtonWithTitle(&NSString::from_str(&translation::_g("Remove")))
-                        .setKeyEquivalent(ns_string!(""));
+                    let remove_button =
+                        alert.addButtonWithTitle(&NSString::from_str(&translation::_g("Remove")));
+                    remove_button.setHasDestructiveAction(true);
+                    remove_button.setKeyEquivalent(ns_string!(""));
                     alert
                         .addButtonWithTitle(&NSString::from_str(&translation::_g("Cancel")))
                         .setKeyEquivalent(ns_string!("\u{1b}"));

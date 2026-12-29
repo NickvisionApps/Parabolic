@@ -43,10 +43,10 @@ define_class!(
                 view.addSubview(subview);
             }
             for constraint in [
-                view.widthAnchor().constraintEqualToConstant(260.0),
+                view.widthAnchor().constraintEqualToConstant(300.0),
                 heading
                     .topAnchor()
-                    .constraintEqualToAnchor_constant(&view.topAnchor(), 20.0),
+                    .constraintEqualToAnchor_constant(&view.topAnchor(), 32.0),
                 heading
                     .centerXAnchor()
                     .constraintEqualToAnchor(&view.centerXAnchor()),
@@ -54,22 +54,22 @@ define_class!(
                 spinner.heightAnchor().constraintEqualToConstant(32.0),
                 spinner
                     .topAnchor()
-                    .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 12.0),
+                    .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 20.0),
                 spinner
                     .centerXAnchor()
                     .constraintEqualToAnchor(&view.centerXAnchor()),
                 subtitle
                     .topAnchor()
-                    .constraintEqualToAnchor_constant(&spinner.bottomAnchor(), 12.0),
+                    .constraintEqualToAnchor_constant(&spinner.bottomAnchor(), 20.0),
                 subtitle
                     .leadingAnchor()
-                    .constraintEqualToAnchor_constant(&view.leadingAnchor(), 20.0),
+                    .constraintEqualToAnchor_constant(&view.leadingAnchor(), 32.0),
                 subtitle
                     .trailingAnchor()
-                    .constraintEqualToAnchor_constant(&view.trailingAnchor(), -20.0),
+                    .constraintEqualToAnchor_constant(&view.trailingAnchor(), -32.0),
                 subtitle
                     .bottomAnchor()
-                    .constraintEqualToAnchor_constant(&view.bottomAnchor(), -20.0),
+                    .constraintEqualToAnchor_constant(&view.bottomAnchor(), -32.0),
             ] {
                 constraint.setActive(true);
             }
