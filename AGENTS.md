@@ -171,4 +171,7 @@ Shared by the front ends:
 ## Upkeep
 
 - Keep this file, the crate guides and `CONTRIBUTING.md` current: in the same change, update every affected description and rule and remove outdated ones.
-- Keep this file and each crate guide under about 200 lines by moving crate-specific content to its guide or tightening the wording.
+- Keep this file under 20,000 characters and each other guide under 10,000, counted with `wc -c`: lines can be any length, so a line limit does not work. Check after editing a guide. When one is over, move crate-specific content to its guide or cut what the code already says.
+- A guide holds rules, where things live and the reasons the code cannot show. Do not describe what a function, `match` or list already says, such as mappings, argument lists or edge cases.
+- A module map entry says what the module owns in one or two sentences, plus any rule or trap a caller must know.
+- When a change makes a guide entry longer, first see whether the addition belongs in it at all, and replace old text rather than adding to it.

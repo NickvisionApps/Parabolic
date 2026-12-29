@@ -40,4 +40,4 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 ## Upkeep
 
 - Always keep this file current: update or remove affected guidance in the same change that affects it.
-- Keep this file under about 200 lines.
+- Keep this file under 10,000 characters. The root guide's Upkeep says what belongs in a guide.
