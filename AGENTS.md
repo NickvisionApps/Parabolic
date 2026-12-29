@@ -87,6 +87,8 @@ Shared by the front ends:
 - Do not insert blank lines between statements or control-flow blocks inside functions.
 - No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Extract a helper for longer repeated code, or for recursion. Define reusable helpers at module scope rather than as named local closures.
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
+- Write procedural code: build a result one statement at a time, in its final order, appending to it directly. Do not nest `match` blocks inside a collection literal or a `format!` argument, or fill a `Vec` only to join it.
+- Write fixed items out one statement each, such as a report's lines and their queries. Do not loop over a hardcoded array of labels and values.
 - Do not construct and destructure tuples of collections just to combine them; build one collection directly in the desired order.
 - Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
 - Follow the existing structure, formatting and naming of the code around the change.
