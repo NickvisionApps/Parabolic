@@ -827,10 +827,12 @@ pub fn run(
         additional.push(network_options.cookies_path().into());
     }
     if download_options.translate_metadata_and_chapters()
-        && let Some(language) =
-            translation::youtube_language(config::translation_options()?.language()).or_else(|| {
-                sys_locale::get_locale().and_then(|locale| translation::youtube_language(&locale))
-            })
+        && let Some(language) = ytdlp::normalize_youtube_language(
+            config::translation_options()?.language(),
+        )
+        .or_else(|| {
+            sys_locale::get_locale().and_then(|locale| ytdlp::normalize_youtube_language(&locale))
+        })
     {
         additional.push("--extractor-args".into());
         if network_options.has_cookies() {

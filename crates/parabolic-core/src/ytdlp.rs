@@ -242,6 +242,61 @@ pub fn executable_path() -> PathBuf {
         .clone()
 }
 
+pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
+    [language, language.split('-').next().unwrap_or_default()]
+        .into_iter()
+        .map(|code| match code {
+            "he" => "iw",
+            "nb" | "nb-NO" => "no",
+            "pt" => {
+                if language == "pt" || language.split('-').any(|subtag| subtag == "BR") {
+                    "pt"
+                } else {
+                    "pt-PT"
+                }
+            }
+            "sr" => {
+                if language.split('-').any(|subtag| subtag == "Latn") {
+                    "sr-Latn"
+                } else {
+                    "sr"
+                }
+            }
+            "tl" => "fil",
+            "zh" => {
+                if language.split('-').any(|subtag| subtag == "Hans") {
+                    "zh-CN"
+                } else if language
+                    .split('-')
+                    .any(|subtag| matches!(subtag, "HK" | "MO"))
+                {
+                    "zh-HK"
+                } else if language
+                    .split('-')
+                    .any(|subtag| matches!(subtag, "Hant" | "TW"))
+                {
+                    "zh-TW"
+                } else {
+                    "zh-CN"
+                }
+            }
+            code => code,
+        })
+        .find_map(|code| {
+            [
+                "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el",
+                "en", "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil",
+                "fr", "fr-CA", "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja",
+                "ka", "kk", "km", "kn", "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms",
+                "my", "ne", "nl", "no", "or", "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk",
+                "sl", "sq", "sr", "sr-Latn", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz",
+                "vi", "zh-CN", "zh-HK", "zh-TW", "zu",
+            ]
+            .into_iter()
+            .find(|supported| *supported == code)
+        })
+}
+
 pub fn plugins_path() -> Option<PathBuf> {
     env::current_exe()
         .ok()

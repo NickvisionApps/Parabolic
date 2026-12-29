@@ -11,7 +11,7 @@ use std::{
 };
 
 static CATALOG: LazyLock<RwLock<(Catalog, String)>> =
-    LazyLock::new(|| RwLock::new((Catalog::empty(), "en_US".to_owned())));
+    LazyLock::new(|| RwLock::new((Catalog::empty(), "en-US".to_owned())));
 pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
 
 #[derive(Debug, thiserror::Error)]
@@ -120,7 +120,7 @@ pub fn _pn(msgctxt: &str, msgid: &str, msgid_plural: &str, n: impl Into<u64>) ->
 
 pub fn available_languages() -> &'static [String] {
     static AVAILABLE_LANGUAGES: LazyLock<Vec<String>> = LazyLock::new(|| {
-        let mut languages = vec!["en_US".to_owned()];
+        let mut languages = vec!["en-US".to_owned()];
         if let Ok(entries) = read_dir(locale_dir()) {
             for entry in entries.flatten() {
                 let path = entry.path();
@@ -130,9 +130,11 @@ pub fn available_languages() -> &'static [String] {
                         .join(format!("{}.mo", app::SHORT_NAME.to_lowercase()))
                         .exists()
                     && let Some(name) = path.file_name().and_then(|name| name.to_str())
-                    && !languages.iter().any(|language| language == name)
                 {
-                    languages.push(name.to_owned());
+                    let name = name.replace('_', "-");
+                    if !languages.contains(&name) {
+                        languages.push(name);
+                    }
                 }
             }
         }
@@ -152,32 +154,52 @@ pub fn current_language() -> String {
 
 pub fn use_user_language() -> Result<(), Error> {
     let options = config::translation_options()?;
-    let mut language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
-        normalize_language(
-            &["LC_ALL", "LC_MESSAGES", "LANG"]
-                .iter()
-                .find_map(|name| env::var(name).ok().filter(|value| !value.is_empty()))
-                .or_else(sys_locale::get_locale)
-                .unwrap_or_default(),
-        )
+    let language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
+        sys_locale::get_locale().unwrap_or_default()
     } else {
-        normalize_language(options.language())
+        options.language().to_owned()
     };
     let available_languages = available_languages();
-    if language != "en_US" && !available_languages.contains(&language) {
-        language = match language.split_once('_') {
-            Some((base, _)) if available_languages.iter().any(|l| l == base) => base.to_owned(),
-            _ => "en_US".to_owned(),
-        };
-    }
+    let base = language.split('-').next().unwrap_or_default();
+    let language = [
+        language.as_str(),
+        match base {
+            "iw" => "he",
+            "nb" | "no" => "nb-NO",
+            "pt" => {
+                if language == "pt" {
+                    "pt-BR"
+                } else {
+                    "pt-PT"
+                }
+            }
+            "tl" => "fil",
+            "zh" => {
+                if !language.split('-').any(|subtag| subtag == "Hans")
+                    && language
+                        .split('-')
+                        .any(|subtag| matches!(subtag, "Hant" | "HK" | "MO" | "TW"))
+                {
+                    "zh-Hant"
+                } else {
+                    "zh-CN"
+                }
+            }
+            base => base,
+        },
+    ]
+    .into_iter()
+    .find(|code| available_languages.iter().any(|l| l == code))
+    .unwrap_or("en-US")
+    .to_owned();
     let mut catalog = CATALOG.write().expect("the catalog lock is poisoned");
     if language != catalog.1 {
-        catalog.0 = if language == "en_US" {
+        catalog.0 = if language == "en-US" {
             Catalog::empty()
         } else {
             File::open(
                 locale_dir()
-                    .join(&language)
+                    .join(language.replace('-', "_"))
                     .join("LC_MESSAGES")
                     .join(format!("{}.mo", app::SHORT_NAME.to_lowercase())),
             )
@@ -188,34 +210,6 @@ pub fn use_user_language() -> Result<(), Error> {
     }
     catalog.1 = language;
     Ok(())
-}
-
-pub fn youtube_language(language: &str) -> Option<&'static str> {
-    let language = language.replace('_', "-");
-    [
-        language.as_str(),
-        language.split('-').next().unwrap_or_default(),
-    ]
-    .into_iter()
-    .map(|code| match code {
-        "he" => "iw",
-        "nb" | "nb-NO" => "no",
-        "zh-Hant" => "zh-TW",
-        code => code,
-    })
-    .find_map(|code| {
-        [
-            "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el",
-            "en", "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr",
-            "fr-CA", "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk",
-            "km", "kn", "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "ne",
-            "nl", "no", "or", "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr",
-            "sr-Latn", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-CN",
-            "zh-HK", "zh-TW", "zu",
-        ]
-        .into_iter()
-        .find(|supported| *supported == code)
-    })
 }
 
 fn format(s: &str, args: &[&dyn Display]) -> String {
@@ -338,17 +332,4 @@ fn locale_dir() -> PathBuf {
             })
         })
         .unwrap_or_default()
-}
-
-fn normalize_language(language: &str) -> String {
-    let language = language
-        .split(['.', '@'])
-        .next()
-        .unwrap_or_default()
-        .replace('-', "_");
-    if language.is_empty() || language == FOLLOW_SYSTEM_LANGUAGE || language == "POSIX" {
-        "en_US".to_owned()
-    } else {
-        language
-    }
 }

@@ -247,7 +247,7 @@ impl SettingsLayout {
                     .max_width(1000.0)
                     .children((TextBlock::new()
                         .text(self.title)
-                        .font_size(28.0)
+                        .font_size(22.0)
                         .font_weight(FontWeight::SEMI_BOLD)
                         .text_wrapping(TextWrapping::Wrap),)),
                 ScrollViewer::new()

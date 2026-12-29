@@ -70,14 +70,12 @@ impl Component for TranslationView {
                                 .automation_name(translation::_g("Language"))
                                 .items_source(iter::once(translation::_g("System")).chain(
                                     translation::available_languages().iter().map(|language| {
-                                        Language::CreateLanguage(&HSTRING::from(
-                                            language.replace('_', "-"),
-                                        ))
-                                        .and_then(|value| value.NativeName())
-                                        .map_or_else(
-                                            |_| language.clone(),
-                                            |name| name.to_string_lossy(),
-                                        )
+                                        Language::CreateLanguage(&HSTRING::from(language))
+                                            .and_then(|value| value.NativeName())
+                                            .map_or_else(
+                                                |_| language.clone(),
+                                                |name| name.to_string_lossy(),
+                                            )
                                     }),
                                 ))
                                 .selected_index(
