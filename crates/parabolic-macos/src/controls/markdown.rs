@@ -301,8 +301,8 @@ define_class!(
                 view.addSubview(subview);
             }
             for constraint in [
-                view.widthAnchor().constraintEqualToConstant(500.0),
-                view.heightAnchor().constraintEqualToConstant(560.0),
+                view.widthAnchor().constraintEqualToConstant(560.0),
+                view.heightAnchor().constraintEqualToConstant(600.0),
                 icon.topAnchor()
                     .constraintEqualToAnchor_constant(&view.topAnchor(), 48.0),
                 icon.leadingAnchor()

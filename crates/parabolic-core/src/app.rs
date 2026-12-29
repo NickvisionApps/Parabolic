@@ -216,6 +216,9 @@ pub fn debugging_information() -> String {
     report += "\n## Settings\n";
     match config::get_all_raw() {
         Ok(settings) => {
+            if settings.is_empty() {
+                report += "- `[Default]`\n";
+            }
             for (key, mut value) in settings {
                 redact(&mut value);
                 report += &format!("- `{key} = {value}`\n");
