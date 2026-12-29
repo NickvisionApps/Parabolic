@@ -132,25 +132,26 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 
 pub fn debugging_information() -> String {
     let mut lines = vec![
-        format!("Version: {}", *VERSION),
+        "## System".to_owned(),
+        format!("- Version: `{}`", *VERSION),
         format!(
-            "Operating System: {}",
+            "- Operating System: `{}`",
             whoami::distro().unwrap_or_else(|error| format!("unknown ({error})"))
         ),
-        format!("Architecture: {}", env::consts::ARCH),
-        format!("Deployment Mode: {:?}", *DEPLOYMENT_MODE),
+        format!("- Architecture: `{}`", env::consts::ARCH),
+        format!("- Deployment Mode: `{:?}`", *DEPLOYMENT_MODE),
         format!(
-            "Running From: {}",
+            "- Running From: `{}`",
             env::current_exe().unwrap_or_default().display()
         ),
         format!(
-            "System Locale: {}",
+            "- System Locale: `{}`",
             sys_locale::get_locale().unwrap_or_else(|| "unknown".to_owned())
         ),
-        format!("App Language: {}", translation::current_language()),
+        format!("- App Language: `{}`", translation::current_language()),
         match config::network_options() {
             Ok(options) => format!(
-                "Proxy Source: {}",
+                "- Proxy Source: `{}`",
                 if !options.proxy_url().is_empty() {
                     "settings"
                 } else if network::has_proxy_environment_variable() {
@@ -161,42 +162,52 @@ pub fn debugging_information() -> String {
                     "not detected"
                 }
             ),
-            Err(error) => format!("Proxy Source: {error}"),
+            Err(error) => format!("- Proxy Source: `{error}`"),
         },
         String::new(),
+        "## Dependencies".to_owned(),
         match ytdlp::version() {
-            Ok(version) => format!("yt-dlp: {version} ({})", ytdlp::executable_path().display()),
+            Ok(version) => format!(
+                "- yt-dlp: `{version} ({})`",
+                ytdlp::executable_path().display()
+            ),
             Err(error) => format!(
-                "yt-dlp: unavailable: {error} ({})",
+                "- yt-dlp: `unavailable: {error} ({})`",
                 ytdlp::executable_path().display()
             ),
         },
         match ffmpeg::version() {
             Ok(version) => format!(
-                "ffmpeg: {version} ({})",
+                "- ffmpeg: `{version} ({})`",
                 ffmpeg::executable_path().display()
             ),
             Err(error) => format!(
-                "ffmpeg: unavailable: {error} ({})",
+                "- ffmpeg: `unavailable: {error} ({})`",
                 ffmpeg::executable_path().display()
             ),
         },
         match aria2::version() {
-            Ok(version) => format!("aria2c: {version} ({})", aria2::executable_path().display()),
+            Ok(version) => format!(
+                "- aria2c: `{version} ({})`",
+                aria2::executable_path().display()
+            ),
             Err(error) => format!(
-                "aria2c: unavailable: {error} ({})",
+                "- aria2c: `unavailable: {error} ({})`",
                 aria2::executable_path().display()
             ),
         },
         match deno::version() {
-            Ok(version) => format!("deno: {version} ({})", deno::executable_path().display()),
+            Ok(version) => format!(
+                "- deno: `{version} ({})`",
+                deno::executable_path().display()
+            ),
             Err(error) => format!(
-                "deno: unavailable: {error} ({})",
+                "- deno: `unavailable: {error} ({})`",
                 deno::executable_path().display()
             ),
         },
         format!(
-            "yt-dlp Plugins: {}",
+            "- yt-dlp Plugins: `{}`",
             match ytdlp::plugins_path().map(fs::read_dir) {
                 Some(Ok(entries)) => {
                     let mut names: Vec<_> = entries
@@ -212,7 +223,8 @@ pub fn debugging_information() -> String {
             }
         ),
         String::new(),
-        format!("Database: {}", database::path().display()),
+        "## Database".to_owned(),
+        format!("- Path: `{}`", database::path().display()),
     ];
     match database::connect() {
         Ok(connection) => {
@@ -223,23 +235,23 @@ pub fn debugging_information() -> String {
                 ("Credentials", "SELECT COUNT(*) FROM credentials"),
             ] {
                 match connection.query_row(query, [], |row| row.get::<_, i64>(0)) {
-                    Ok(value) => lines.push(format!("{label}: {value}")),
-                    Err(error) => lines.push(format!("{label}: {error}")),
+                    Ok(value) => lines.push(format!("- {label}: `{value}`")),
+                    Err(error) => lines.push(format!("- {label}: `{error}`")),
                 }
             }
         }
-        Err(error) => lines.push(format!("Database Error: {error}")),
+        Err(error) => lines.push(format!("- Error: `{error}`")),
     }
     lines.push(String::new());
-    lines.push("Settings:".to_owned());
+    lines.push("## Settings".to_owned());
     match config::get_all_raw() {
         Ok(settings) => {
             for (key, mut value) in settings {
                 redact(&mut value);
-                lines.push(format!("{key} = {value}"));
+                lines.push(format!("- `{key} = {value}`"));
             }
         }
-        Err(error) => lines.push(error.to_string()),
+        Err(error) => lines.push(format!("- `{error}`")),
     }
     let mut report = lines.join("\n");
     if let Some(home) = dirs::home_dir().filter(|home| home.parent().is_some()) {

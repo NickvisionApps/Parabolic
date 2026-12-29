@@ -4,9 +4,10 @@ These rules add to the [root guide](../../AGENTS.md).
 
 WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
-- `src/views/`: `main.rs` has `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog and About dialogs, window placement and theme), `home.rs` has `HomePage` and `settings.rs` has `SettingsPage`.
+- `src/views/`: `main.rs` has `MainView` (title bar, navigation, Help menu, update check spinner, error, changelog, About, loading and debugging information dialogs (the debugging report is built with `context.spawn_background` behind a Please Wait dialog), window placement and theme), `home.rs` has `HomePage` and `settings.rs` has `SettingsPage`.
 - `src/views/settings.rs`: `SettingsPage`, an inner left `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is a private component in that module (`ArgumentsView` in `postprocessing.rs`). Each group view passes its page title and settings cards to `SettingsLayout`.
 - `src/controls/settings.rs`: `SettingsLayout` (a settings page's title and scrolling column of cards), and `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
+- `src/controls/loading.rs`: `loading::LoadingDialog`, a Please Wait dialog with a spinner over a gray subtitle, without buttons.
 - `src/controls/error.rs`: `error::ErrorDialog`, used to show errors.
 - `src/controls/markdown.rs`: `markdown::MarkdownLabel`, which shows Markdown (headings, paragraphs, lists, bold, italic and links) as native text, such as the changelog. Give scrolled content a 16 px right margin so the scroll bar does not cover it.
 - Always implement a new `windows-reactor` control in `src/controls/` this way, as `SettingsCard`, `MarkdownLabel` and `ErrorDialog` do, never as a free function that returns an element: a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`.

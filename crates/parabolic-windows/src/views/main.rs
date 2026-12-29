@@ -1,5 +1,8 @@
 use crate::{
-    controls::{error::ErrorDialog, markdown::MarkdownLabel, settings::ContentAlignment},
+    controls::{
+        error::ErrorDialog, loading::LoadingDialog, markdown::MarkdownLabel,
+        settings::ContentAlignment,
+    },
     views::{
         home::HomePage,
         settings::{SettingsPage, SettingsPageInput},
@@ -10,7 +13,12 @@ use parabolic_core::{
     window::{Theme, WindowGeometry},
 };
 use std::rc::Rc;
-use windows::{Foundation::Uri, System::Launcher, core::HSTRING};
+use windows::{
+    ApplicationModel::DataTransfer::{Clipboard, DataPackage},
+    Foundation::Uri,
+    System::Launcher,
+    core::HSTRING,
+};
 use windows_reactor::{
     Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, FontWeight, Grid, GridLength,
@@ -25,11 +33,14 @@ use windows_reactor::{
 pub enum Dialog {
     About,
     Changelog,
+    Debug(String),
     Error(String),
+    Loading,
 }
 
 #[derive(Debug, Clone)]
 pub enum MainViewMessage {
+    DebuggingInformationLoaded(String),
     DialogClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     NavigationPaneBackRequested,
@@ -120,10 +131,36 @@ impl Component for MainView {
 
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
-            MainViewMessage::DialogClosed(_result) => self.dialog = None,
+            MainViewMessage::DebuggingInformationLoaded(information) => {
+                if let Some(Dialog::Loading) = self.dialog {
+                    self.dialog = Some(Dialog::Debug(information));
+                }
+            }
+            MainViewMessage::DialogClosed(result) => {
+                self.dialog = match self.dialog.take() {
+                    Some(Dialog::Debug(information)) if result == ContentDialogResult::Primary => {
+                        match DataPackage::new().and_then(|package| {
+                            package.SetText(&HSTRING::from(information))?;
+                            Clipboard::SetContent(&package).map(|()| {
+                                let _ = Clipboard::Flush();
+                            })
+                        }) {
+                            Ok(()) => None,
+                            Err(error) => Some(Dialog::Error(error.to_string())),
+                        }
+                    }
+                    _ => None,
+                }
+            }
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
                 "about" => self.dialog = Some(Dialog::About),
                 "changelog" => self.dialog = Some(Dialog::Changelog),
+                "debugging" => {
+                    self.dialog = Some(Dialog::Loading);
+                    context.spawn_background(|_| {
+                        MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
+                    });
+                }
                 "github" => {
                     if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
                         let _ = Launcher::LaunchUriAsync(&uri);
@@ -265,6 +302,10 @@ impl Component for MainView {
                                     MenuItem::separator("separator-2"),
                                     MenuItem::item("changelog", translation::_g("What's New?")),
                                     MenuItem::item(
+                                        "debugging",
+                                        translation::_g("View Debugging Information"),
+                                    ),
+                                    MenuItem::item(
                                         "about",
                                         translation::_p("AppName", "About Parabolic"),
                                     ),
@@ -372,8 +413,29 @@ impl Component for MainView {
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                Some(Dialog::Debug(information)) => ContentDialog::new()
+                    .is_open(true)
+                    .title(translation::_g("Debugging Information"))
+                    .content(
+                        ScrollViewer::new()
+                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                            .content(
+                                MarkdownLabel::new()
+                                    .text(information.clone())
+                                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0)),
+                            ),
+                    )
+                    .primary_button_text(translation::_g("Copy"))
+                    .close_button_text(translation::_g("OK"))
+                    .default_button(ContentDialogButton::Close)
+                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
                 Some(Dialog::Error(error)) => ErrorDialog::new()
                     .error(Some(error.clone()))
+                    .on_closed(context.callback(MainViewMessage::DialogClosed))
+                    .into(),
+                Some(Dialog::Loading) => LoadingDialog::new()
+                    .subtitle(translation::_g("Loading debugging information..."))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 None => ContentDialog::new(),

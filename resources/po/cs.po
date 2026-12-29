@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:25-0500\n"
+"POT-Creation-Date: 2026-12-28 19:28-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -148,18 +148,43 @@ msgstr "Systémový"
 msgid "Error"
 msgstr "Chyba"
 
+#: crates/parabolic-macos/src/controls/loading.rs:27
+#: crates/parabolic-windows/src/controls/loading.rs:31
+#, fuzzy
+msgid "Please Wait"
+msgstr "Čekejte prosím..."
+
+#: crates/parabolic-macos/src/controls/markdown.rs:291
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:367
+msgid "Done"
+msgstr ""
+
+#: crates/parabolic-macos/src/controls/markdown.rs:293
+#: crates/parabolic-windows/src/controls/error.rs:45
+#: crates/parabolic-windows/src/views/main.rs:397
+#: crates/parabolic-windows/src/views/main.rs:413
+#: crates/parabolic-windows/src/views/main.rs:430
+msgid "OK"
+msgstr "OK"
+
+#: crates/parabolic-macos/src/controls/markdown.rs:357
+#: crates/parabolic-macos/src/delegate.rs:208
+#: crates/parabolic-windows/src/views/main.rs:429
+msgid "Copy"
+msgstr "Kopírovat"
+
 #: crates/parabolic-macos/src/delegate.rs:101
-#: crates/parabolic-macos/src/views/main.rs:435
-#: crates/parabolic-windows/src/views/main.rs:203
-#: crates/parabolic-windows/src/views/main.rs:230
-#: crates/parabolic-windows/src/views/main.rs:334
+#: crates/parabolic-macos/src/views/main.rs:111
+#: crates/parabolic-windows/src/views/main.rs:240
+#: crates/parabolic-windows/src/views/main.rs:267
+#: crates/parabolic-windows/src/views/main.rs:375
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
 #: crates/parabolic-macos/src/delegate.rs:106
-#: crates/parabolic-windows/src/views/main.rs:269
+#: crates/parabolic-windows/src/views/main.rs:310
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -226,10 +251,6 @@ msgstr ""
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:208
-msgid "Copy"
-msgstr "Kopírovat"
-
 #: crates/parabolic-macos/src/delegate.rs:215
 msgid "Paste"
 msgstr ""
@@ -290,40 +311,46 @@ msgid "Bring All to Front"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:313
-#: crates/parabolic-windows/src/views/main.rs:278
+#: crates/parabolic-windows/src/views/main.rs:319
 msgid "Help"
 msgstr "Nápověda"
 
 #: crates/parabolic-macos/src/delegate.rs:318
-#: crates/parabolic-macos/src/views/main.rs:325
-#: crates/parabolic-windows/src/views/main.rs:266
-#: crates/parabolic-windows/src/views/main.rs:361
+#: crates/parabolic-macos/src/views/main.rs:221
+#: crates/parabolic-windows/src/views/main.rs:303
+#: crates/parabolic-windows/src/views/main.rs:402
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:326
-#: crates/parabolic-windows/src/views/main.rs:262
+#: crates/parabolic-macos/src/delegate.rs:325
+#: crates/parabolic-windows/src/views/main.rs:306
+#, fuzzy
+msgid "View Debugging Information"
+msgstr "Kopírovat informace o ladění"
+
+#: crates/parabolic-macos/src/delegate.rs:333
+#: crates/parabolic-windows/src/views/main.rs:299
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Repozitář GitHub"
 
-#: crates/parabolic-macos/src/delegate.rs:333
-#: crates/parabolic-windows/src/views/main.rs:263
+#: crates/parabolic-macos/src/delegate.rs:340
+#: crates/parabolic-windows/src/views/main.rs:300
 msgid "Report a Bug"
 msgstr "Nahlásit chybu"
 
-#: crates/parabolic-macos/src/delegate.rs:340
-#: crates/parabolic-windows/src/views/main.rs:264
+#: crates/parabolic-macos/src/delegate.rs:347
+#: crates/parabolic-windows/src/views/main.rs:301
 msgid "Discussions"
 msgstr "Diskuze"
 
-#: crates/parabolic-macos/src/delegate.rs:394
-#: crates/parabolic-windows/src/views/main.rs:339
+#: crates/parabolic-macos/src/delegate.rs:401
+#: crates/parabolic-windows/src/views/main.rs:380
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "Stáhnout webové video a zvuk."
 
-#: crates/parabolic-macos/src/views/main.rs:72
+#: crates/parabolic-macos/src/views/main.rs:62
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:285
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
@@ -331,42 +358,48 @@ msgstr "Stáhnout webové video a zvuk."
 msgid "Add"
 msgstr "Přidat"
 
-#: crates/parabolic-macos/src/views/main.rs:73
-#: crates/parabolic-macos/src/views/main.rs:74
-#: crates/parabolic-macos/src/views/main.rs:78
+#: crates/parabolic-macos/src/views/main.rs:63
+#: crates/parabolic-macos/src/views/main.rs:64
+#: crates/parabolic-macos/src/views/main.rs:68
 msgid "Add Download"
 msgstr "Přidat stahování"
 
-#: crates/parabolic-macos/src/views/main.rs:330
-#: crates/parabolic-windows/src/views/main.rs:344
-#, c++-format
-msgid "Version {0}"
-msgstr "Verze {0}"
-
-#: crates/parabolic-macos/src/views/main.rs:352
-#: crates/parabolic-windows/src/controls/error.rs:45
-#: crates/parabolic-windows/src/views/main.rs:356
-#: crates/parabolic-windows/src/views/main.rs:372
-msgid "OK"
-msgstr "OK"
-
-#: crates/parabolic-macos/src/views/main.rs:440
-#: crates/parabolic-macos/src/views/main.rs:493
-#: crates/parabolic-windows/src/views/main.rs:232
+#: crates/parabolic-macos/src/views/main.rs:116
+#: crates/parabolic-macos/src/views/main.rs:169
+#: crates/parabolic-windows/src/views/main.rs:269
 msgid "Preview"
 msgstr "Náhled"
 
-#: crates/parabolic-macos/src/views/main.rs:474
-#: crates/parabolic-macos/src/views/main.rs:478
-#: crates/parabolic-windows/src/views/main.rs:246
+#: crates/parabolic-macos/src/views/main.rs:150
+#: crates/parabolic-macos/src/views/main.rs:154
+#: crates/parabolic-windows/src/views/main.rs:283
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Zkontrolovat aktualizace"
 
-#: crates/parabolic-macos/src/views/main.rs:477
+#: crates/parabolic-macos/src/views/main.rs:153
 #, fuzzy, c++-format
 msgid "Preview | {0}"
 msgstr "Náhled"
+
+#: crates/parabolic-macos/src/views/main.rs:189
+#: crates/parabolic-windows/src/views/main.rs:438
+#, fuzzy
+msgid "Loading debugging information..."
+msgstr "Kopírovat informace o ladění"
+
+#: crates/parabolic-macos/src/views/main.rs:202
+#: crates/parabolic-windows/src/views/main.rs:418
+#, fuzzy
+msgid "Debugging Information"
+msgstr "Kopírovat informace o ladění"
+
+#: crates/parabolic-macos/src/views/main.rs:203
+#: crates/parabolic-macos/src/views/main.rs:222
+#: crates/parabolic-windows/src/views/main.rs:385
+#, c++-format
+msgid "Version {0}"
+msgstr "Verze {0}"
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
 #: crates/parabolic-windows/src/views/settings/aria2.rs:66
@@ -701,10 +734,6 @@ msgstr "Spustitelný soubor"
 msgid "Arguments:"
 msgstr "Argumenty"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:367
-msgid "Done"
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:375
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
 msgid "Postprocessing Arguments"
@@ -918,19 +947,19 @@ msgstr "Jazyk překladu"
 msgid "Updates"
 msgstr "Aktualizace"
 
-#: crates/parabolic-windows/src/views/main.rs:260
+#: crates/parabolic-windows/src/views/main.rs:297
 msgid "Check for Updates"
 msgstr "Zkontrolovat aktualizace"
 
-#: crates/parabolic-windows/src/views/main.rs:294
+#: crates/parabolic-windows/src/views/main.rs:335
 msgid "Home"
 msgstr "Domů"
 
-#: crates/parabolic-windows/src/views/main.rs:299
+#: crates/parabolic-windows/src/views/main.rs:340
 msgid "Settings"
 msgstr "Nastavení"
 
-#: crates/parabolic-windows/src/views/main.rs:321
+#: crates/parabolic-windows/src/views/main.rs:362
 #, fuzzy
 msgid "About"
 msgstr "O aplikaci {0}"
@@ -1888,9 +1917,6 @@ msgstr "Motiv"
 #~ msgid "Credits"
 #~ msgstr "Zásluhy"
 
-#~ msgid "Copy Debug Information"
-#~ msgstr "Kopírovat informace o ladění"
-
 #, csharp-format
 #~ msgid ""
 #~ "Developers:\n"
@@ -1993,9 +2019,6 @@ msgstr "Motiv"
 
 #~ msgid "Sort"
 #~ msgstr "Seřadit"
-
-#~ msgid "Please wait..."
-#~ msgstr "Čekejte prosím..."
 
 #~ msgid "There are no downloads in your history"
 #~ msgstr "Ve vaší historii se nenachází žádná stahování"
