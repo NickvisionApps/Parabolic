@@ -20,7 +20,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - `postprocessing`, `aria2`: postprocessor, embedding and aria2 options.
 - `file`, `audio`, `video`, `subtitle`: media types. Their `Display` output is translated, and resolution parsing accepts both English and translated best/worst labels.
 - `cookies`: browsers and `--cookies-from-browser`.
-- `thumbnail`: fetches and caches thumbnails, with an embedded fallback.
+- `thumbnail`: fetches and caches thumbnails, with an embedded fallback. WebP is converted to PNG because a system may lack a WebP decoder.
 - `batch`: reads `.txt` files of URLs with optional folders and filenames, separated by `|`.
 - `m3u`: writes `.m3u` playlists.
 - `update`: update options and verified downloads of GitHub release assets, for Linux, macOS and Windows on aarch64 and x86_64 only.

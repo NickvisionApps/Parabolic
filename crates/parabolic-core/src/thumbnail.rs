@@ -1,7 +1,9 @@
 use crate::network;
 use bytes::Bytes;
+use image::ImageFormat;
 use std::{
     collections::HashMap,
+    io::Cursor,
     sync::{LazyLock, Mutex, PoisonError},
 };
 
@@ -23,6 +25,17 @@ pub fn image_bytes(url: &str) -> Bytes {
         .filter(|response| response.status() == reqwest::StatusCode::OK)
         .and_then(|response| response.bytes().ok())
         .filter(|bytes| !bytes.is_empty())
+        .and_then(|bytes| {
+            if matches!(image::guess_format(&bytes), Ok(ImageFormat::WebP)) {
+                let mut png = Cursor::new(Vec::new());
+                image::load_from_memory_with_format(&bytes, ImageFormat::WebP)
+                    .and_then(|image| image.write_to(&mut png, ImageFormat::Png))
+                    .ok()
+                    .map(|()| Bytes::from(png.into_inner()))
+            } else {
+                Some(bytes)
+            }
+        })
     {
         CACHE
             .lock()

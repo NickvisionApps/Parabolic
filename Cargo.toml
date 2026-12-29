@@ -14,6 +14,7 @@ bytes = "1.12"
 dirs = "7.0"
 gettext = "0.4"
 gio = "0.22"
+image = { version = "0.25", default-features = false, features = ["png", "webp"] }
 keyring = "4.2"
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std"] }
 objc2-system-configuration = { version = "0.3", default-features = false, features = ["std"] }
