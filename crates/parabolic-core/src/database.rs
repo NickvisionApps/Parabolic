@@ -1,6 +1,6 @@
 use crate::app;
 use rusqlite::{Connection, TransactionBehavior};
-use std::{fs, io};
+use std::{fs, io, path::PathBuf};
 
 const MIGRATIONS: [&str; 4] = [
     include_str!("../migrations/0001_create_config.sql"),
@@ -20,9 +20,11 @@ pub enum Error {
 }
 
 pub fn connect() -> Result<Connection, Error> {
-    let directory = dirs::config_dir().unwrap_or_default().join(app::NAME);
-    fs::create_dir_all(&directory)?;
-    let mut connection = Connection::open(directory.join("parabolic.db"))?;
+    let path = path();
+    if let Some(directory) = path.parent() {
+        fs::create_dir_all(directory)?;
+    }
+    let mut connection = Connection::open(path)?;
     if connection.pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))?
         == MIGRATIONS.len() as u32
     {
@@ -43,4 +45,11 @@ pub fn connect() -> Result<Connection, Error> {
     }
     transaction.commit()?;
     Ok(connection)
+}
+
+pub fn path() -> PathBuf {
+    dirs::config_dir()
+        .unwrap_or_default()
+        .join(app::NAME)
+        .join("parabolic.db")
 }

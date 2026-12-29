@@ -4,6 +4,7 @@ use crate::{
 };
 use rusqlite::{OptionalExtension, params};
 use serde::{Serialize, de::DeserializeOwned};
+use serde_json::Value;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -25,6 +26,14 @@ pub fn discovery_options() -> Result<discovery::Options, Error> {
 
 pub fn download_options() -> Result<download::Options, Error> {
     get("download_options")
+}
+
+pub fn get_all_raw() -> Result<Vec<(String, Value)>, Error> {
+    let connection = database::connect()?;
+    let mut statement = connection.prepare("SELECT key, value FROM config ORDER BY key")?;
+    Ok(statement
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect::<Result<_, _>>()?)
 }
 
 pub fn history_options() -> Result<history::Options, Error> {
