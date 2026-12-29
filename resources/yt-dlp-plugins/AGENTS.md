@@ -13,6 +13,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 - `bilibili_prefix`: Parabolic's own extractor, which redirects BiliBili URLs with a prefix such as `/en/video/` to `/video/`.
 - `dearrow`: the `DeArrow` postprocessor, which replaces YouTube titles with community ones from https://sponsor.ajay.app (data under CC BY-NC-SA 4.0). `discovery.rs` runs it when `discovery::Options::use_dearrow` is on. It comes from https://github.com/QuantumWarpCode/yt-dlp-dearrow.
+- `forbidden_chunks`: Parabolic's own patch of yt-dlp's HTTP downloader, so that a download rejected with HTTP 403 twice is tried again in 1 MiB chunks (https://github.com/NickvisionApps/Parabolic/issues/1978). It is in `extractor` only to be loaded without an argument.
 - `gaia_languages`: Parabolic's own override of yt-dlp's Gaia extractor, which adds the formats of every audio language from `mediaUrls.byLang`; yt-dlp reads only the English manifest.
 - `remove_source_data`: Parabolic's own postprocessor, which removes comment, description, URL and encoder tags from finished files, with `mutagen` where it can and ffmpeg otherwise. `download.rs` runs it when `postprocessing::Options::remove_source_data` is on.
 - `resume_range`: Parabolic's own patch of yt-dlp's HTTP downloader, so that resuming a file the server rejects with HTTP 416 starts over instead of failing (https://github.com/yt-dlp/yt-dlp/issues/12994). It is in `extractor` only to be loaded without an argument.

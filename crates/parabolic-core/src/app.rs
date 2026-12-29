@@ -32,7 +32,8 @@ pub const CHANGELOG: &str =
 - Fixed downloads failing when aria2 is used with a SOCKS proxy
 - Fixed browser impersonation not working in the Flatpak version
 - Fixed some Facebook videos failing with cannot parse data
-- Fixed resumed downloads failing with requested range not satisfiable";
+- Fixed resumed downloads failing with requested range not satisfiable
+- Fixed some downloads failing with HTTP Error 403: Forbidden by retrying them in smaller chunks";
 pub const COPYRIGHT: &str = "Copyright (c) 2021-2027 Nickvision";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")

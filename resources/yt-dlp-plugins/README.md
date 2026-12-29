@@ -11,6 +11,7 @@ Included as published:
 Written for Parabolic:
 
 - `bilibili_prefix`
+- `forbidden_chunks`
 - `gaia_languages`
 - `remove_source_data`
 - `resume_range`
