@@ -1,5 +1,5 @@
-use objc2::{MainThreadMarker, rc::Retained};
-use objc2_app_kit::{NSAlert, NSAlertStyle};
+use objc2::{MainThreadMarker, MainThreadOnly, rc::Retained};
+use objc2_app_kit::{NSAlert, NSAlertStyle, NSApplication};
 use objc2_foundation::NSString;
 use parabolic_core::translation;
 
@@ -22,6 +22,11 @@ impl ErrorAlert {
     }
 
     pub fn run(&self) {
-        self.alert.runModal();
+        if let Some(window) = NSApplication::sharedApplication(self.alert.mtm()).mainWindow() {
+            self.alert
+                .beginSheetModalForWindow_completionHandler(&window, None);
+        } else {
+            self.alert.runModal();
+        }
     }
 }

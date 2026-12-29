@@ -5,13 +5,13 @@ These rules add to the [root guide](../../AGENTS.md).
 AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 
 - `src/delegate.rs`: `AppDelegate` sets the menu, language and theme, and owns the window controllers. About is the standard AppKit panel (icon, name, version and `NSHumanReadableCopyright` from the bundle) with the translated description as its credits. `new` loads the language before anything translated is built and creates the main window; other windows are created on first use. The app stays running when its last window closes.
-- `src/views/main.rs`: `MainWindowController` (window and toolbar). `check_for_updates` (the app menu through `AppDelegate`, and at launch when automatic checks are on) calls `app::check_for_updates` on a background thread. The window subtitle is "Preview" for a prerelease version (else empty), with "Checking for updates..." after it (`Preview | Checking for updates...`) during the check, and returns to the main thread with `dispatch2`. The window has a content view controller so it can present sheets, and shows What's New and View Debugging Information (Help menu, through `AppDelegate`) in a `MarkdownViewController` sheet. The debugging report is built on a background thread while a `LoadingViewController` sheet is up.
-- `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>.rs`, with its action and delegate methods. A sheet that only one tab opens is a private class in that tab's module (`ArgumentsViewController` in `postprocessing.rs`, which lists the saved arguments beside the fields of the selected one; they save as they change, and a new one is listed at once and saved when core accepts it). Show sheets with `presentViewControllerAsSheet`, one at a time.
+- `src/views/main.rs`: `MainWindowController` (window and toolbar). `check_for_updates` (the app menu through `AppDelegate`, and at launch when automatic checks are on) calls `app::check_for_updates` on a background thread. The window subtitle is "Preview" for a prerelease version (else empty), with "Checking for updates..." after it (`Preview | Checking for updates...`) during the check, and returns to the main thread with `dispatch2`. It shows What's New and View Debugging Information (Help menu, through `AppDelegate`) in a `MarkdownViewController` sheet. The debugging report is built on a background thread while a `LoadingViewController` sheet is up.
+- `src/views/settings.rs`: `SettingsDialogController` (window, one toolbar tab per options group and resizing between them). In `src/views/settings/`, each tab is an `NSViewController` subclass in its own `<group>.rs`, with its action and delegate methods. A sheet that only one tab opens is a private class in that tab's module (`ArgumentsViewController` in `postprocessing.rs`, which lists the saved arguments beside the fields of the selected one; they save as they change, and a new one is listed at once and saved when core accepts it). Its sheets follow the rules under Windows and sheets.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/controls/loading.rs`: `LoadingViewController`, a sheet with a Please Wait heading, a spinner and a gray subtitle.
 - `src/controls/markdown.rs`: `MarkdownViewController`, a sheet with a symbol, heading, subtitle and Markdown (adding block breaks, list markers and fonts from the presentation intents). It has a Done button and a Copy button when `copyable`, else an OK button.
-- `src/controls/error.rs`: `ErrorAlert`, created with the error text and shown with `run`; used to report errors.
+- `src/controls/error.rs`: `ErrorAlert`, created with the error text and shown with `run`; used to report errors. It is a critical sheet on the main window, so it shows above any open sheet and `run` returns at once; with no main window, such as at launch, it is app-modal.
 - A removal confirmation is an `NSAlert` shown as a sheet on the window or sheet that holds the item, with the action button first, then Cancel, and neither as the default button.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class that shares a module).
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
@@ -34,6 +34,23 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - A number setting is a `NumberControl`, which only takes values in its range. A tab with more than one text field of its own tells them apart by identifier.
 - A setting that depends on a checkbox is disabled while it is off and sits with it: on the same row when there is one, else in rows indented 22 points below it (`SettingsDialogControllerRow::new_indented` for a checkbox).
 - Toolbar items and settings tabs have a deliberate on-screen order: never alphabetize or otherwise reorder it unless asked. The allowed, default and selectable identifier lists follow that order. Alphabetize only their code (instance variables, `match` or `if` branches and methods), including inside `define_class!`.
+
+## Windows and sheets
+
+- A top-level window is managed by an `NSWindowController` subclass, which is also its window and toolbar delegate. The contents of a tab, pane or sheet are an `NSViewController` subclass.
+- A window holds its delegate and window controller weakly, so something else must keep the controller alive (`AppDelegate` does). Call `setReleasedWhenClosed(false)` on a window that is shown again after closing.
+- AppKit has no sheet class: a sheet is an `NSWindow` or `NSPanel` attached to another window. While one is up, it is the key window and its parent stays the main window.
+- Open a sheet according to what presents it, and close it the matching way:
+  - from a window controller, make the window with `NSWindow::windowWithContentViewController`, show it with `beginSheet` and close it with `endSheet` (the sheet's own buttons call `endSheet` on its `sheetParent`);
+  - from a view controller, show it with `presentViewControllerAsSheet` and close it with `dismissViewController` on the presenter (the sheet's own buttons reach it through `presentingViewController`).
+- Follow Apple's [Human Interface Guidelines for sheets](https://developer.apple.com/design/human-interface-guidelines/sheets):
+  - show only one sheet at a time: do not open one while another is up on the same window (check `attachedSheet`), rather than letting `beginSheet` queue it;
+  - when one sheet leads to another, close the first before showing the second;
+  - let people use other windows while a sheet is up: attach it to its window, and keep app-modal `runModal` for when there is no window;
+  - bring the parent window to the front when opening a sheet (`showWindow` before a menu command opens one);
+  - use a panel instead of a sheet when people need to give input repeatedly and watch the results.
+- `ErrorAlert` and removal confirmations are alerts, not sheets of content, and may show over an open sheet.
+- A menu item without a target sends its action along the responder chain (first responder and its superviews, window, window controller, window delegate, `NSApplication`, `AppDelegate`). Set a target and action on toolbar items and controls.
 
 ## Upkeep
 

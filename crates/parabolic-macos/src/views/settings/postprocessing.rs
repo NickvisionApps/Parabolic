@@ -190,8 +190,10 @@ define_class!(
             if self.is_new() {
                 self.save(true);
             }
-            if !self.is_new() {
-                unsafe { self.dismissController(None) };
+            if !self.is_new()
+                && let Some(presenter) = unsafe { self.presentingViewController() }
+            {
+                presenter.dismissViewController(self);
             }
         }
 

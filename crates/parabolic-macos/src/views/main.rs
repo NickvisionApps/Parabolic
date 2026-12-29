@@ -11,8 +11,8 @@ use objc2::{
 use objc2_app_kit::{
     NSBackingStoreType, NSImage, NSTitlebarSeparatorStyle, NSToolbar, NSToolbarDelegate,
     NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
-    NSToolbarSpaceItemIdentifier, NSView, NSViewController, NSWindow, NSWindowController,
-    NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
+    NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
+    NSWindowStyleMask, NSWindowToolbarStyle,
 };
 use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
 use parabolic_core::{app, translation};
@@ -118,12 +118,6 @@ impl MainWindowController {
         window.setTitlebarAppearsTransparent(true);
         window.setTitlebarSeparatorStyle(NSTitlebarSeparatorStyle::Automatic);
         window.setToolbarStyle(NSWindowToolbarStyle::Unified);
-        let content_view_controller = NSViewController::new(mtm);
-        content_view_controller.setView(&NSView::initWithFrame(
-            NSView::alloc(mtm),
-            NSRect::new(NSPoint::new(0.0, 0.0), NSSize::new(900.0, 700.0)),
-        ));
-        window.setContentViewController(Some(&content_view_controller));
         window.setContentMinSize(NSSize::new(800.0, 600.0));
         window.center();
         let this = Self::alloc(mtm).set_ivars(Ivars::default());
@@ -183,28 +177,32 @@ impl MainWindowController {
     pub fn show_debugging_information(&self) {
         if let Some(window) = self.window()
             && window.attachedSheet().is_none()
-            && let Some(controller) = window.contentViewController()
         {
-            let loading = LoadingViewController::new(
+            let loading = NSWindow::windowWithContentViewController(&LoadingViewController::new(
                 translation::_g("Loading debugging information..."),
                 self.mtm(),
-            );
-            controller.presentViewControllerAsSheet(&loading);
-            let this = MainThreadBound::new((controller, loading), self.mtm());
+            ));
+            window.beginSheet_completionHandler(&loading, None);
+            let this = MainThreadBound::new((window, loading), self.mtm());
             thread::spawn(move || {
                 let information = app::debugging_information();
                 DispatchQueue::main().exec_async(move || {
                     if let Some(mtm) = MainThreadMarker::new() {
-                        let (controller, loading) = this.get(mtm);
-                        unsafe { loading.dismissController(None) };
-                        controller.presentViewControllerAsSheet(&MarkdownViewController::new(
-                            ns_string!("ladybug"),
-                            translation::_g("Debugging Information"),
-                            translation::_f("Version {0}", &[&*app::VERSION]),
-                            information,
-                            true,
-                            mtm,
-                        ));
+                        let (window, loading) = this.get(mtm);
+                        window.endSheet(loading);
+                        window.beginSheet_completionHandler(
+                            &NSWindow::windowWithContentViewController(
+                                &MarkdownViewController::new(
+                                    ns_string!("ladybug"),
+                                    translation::_g("Debugging Information"),
+                                    translation::_f("Version {0}", &[&*app::VERSION]),
+                                    information,
+                                    true,
+                                    mtm,
+                                ),
+                            ),
+                            None,
+                        );
                     }
                 });
             });
@@ -214,16 +212,18 @@ impl MainWindowController {
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window()
             && window.attachedSheet().is_none()
-            && let Some(controller) = window.contentViewController()
         {
-            controller.presentViewControllerAsSheet(&MarkdownViewController::new(
-                ns_string!("sparkles"),
-                translation::_g("What's New?"),
-                translation::_f("Version {0}", &[&*app::VERSION]),
-                app::CHANGELOG,
-                false,
-                self.mtm(),
-            ));
+            window.beginSheet_completionHandler(
+                &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
+                    ns_string!("sparkles"),
+                    translation::_g("What's New?"),
+                    translation::_f("Version {0}", &[&*app::VERSION]),
+                    app::CHANGELOG,
+                    false,
+                    self.mtm(),
+                )),
+                None,
+            );
         }
     }
 }

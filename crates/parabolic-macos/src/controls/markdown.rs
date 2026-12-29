@@ -49,7 +49,11 @@ define_class!(
 
         #[unsafe(method(done:))]
         fn done(&self, _sender: &NSButton) {
-            unsafe { self.dismissController(None) };
+            if let Some(sheet) = self.view().window()
+                && let Some(parent) = sheet.sheetParent()
+            {
+                parent.endSheet(&sheet);
+            }
         }
 
         #[unsafe(method(loadView))]
