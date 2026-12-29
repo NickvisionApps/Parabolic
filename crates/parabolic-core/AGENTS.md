@@ -4,10 +4,10 @@ These rules add to the [root guide](../../AGENTS.md).
 
 ## Module map
 
-- `app`: constants, deployment mode, app updates and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is Markdown: new features, then improvements, then fixes. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
+- `app`: constants, deployment mode, app updates and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
 - `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. Saving translation options reloads the catalog. Old `config.json` files are not imported.
 - `window`: theme, window geometry and sidebar state.
-- `tour`: which one-time tours the user has completed. Each `Tour` discriminant is its database key.
+- `tours`: which tours the user has completed, and the app version that completed each. Each `Tour` discriminant is its database key.
 - `translation`: the gettext catalog and `_g`-style functions. Front ends call `use_user_language()` at startup and refresh displayed strings after a language change. Codes are BCP 47 (`pt-BR`) everywhere; only `.po` file names, `LINGUAS` and locale folders use gettext's `_`.
 - `database`: the SQLite file `parabolic.db` and its migrations.
 - `keyring`: credentials, with metadata in the database and passwords in the system keyring.
@@ -27,6 +27,16 @@ These rules add to the [root guide](../../AGENTS.md).
 - `update`: update options and verified downloads of GitHub release assets, for Linux, macOS and Windows on aarch64 and x86_64 only.
 - `dependencies`, `ffmpeg`, `deno`, `aria2`: find the tools and read their versions. yt-dlp and Deno use the downloaded copy unless the bundled or `PATH` one is newer.
 
+## Changelog
+
+`resources/CHANGELOG.md` is shown to users in What's New (`app::CHANGELOG`). Keep this layout and leave out empty sections:
+
+- `## 🚀 Highlights`: a short paragraph on the release's biggest change.
+- `## ✨ New`: each item is an action to try (`Paste links without `https://` in the Add Download dialog`). A new setting says that it is turned on and where (`by turning on DeArrow in Settings → Discovery`). Bundled tool updates go here, yt-dlp first.
+- `## 💪 Improved`: each item starts with a title-case name, then reads on as one phrase (`Proxy Support by using ...`).
+- `## 🛠️ Fixed`: plain items naming what was broken, under `### 📥 Downloads` and `### 🔍 Discovery`.
+- Never bold anything in a list item. Emojis go on headings only. Never put a colon after an item's name. Use plain words, and drop an item that another line already covers.
+
 ## Data and ordering
 
 - Persistence functions open their own connection with `database::connect()`. Callers never pass one.
@@ -40,6 +50,13 @@ These rules add to the [root guide](../../AGENTS.md).
 - Shared caches and HTTP clients live in a `static LazyLock` inside the function that uses them (see `thumbnail::image_bytes`), except the translation catalog shared by several functions.
 - An enum's `Display` impl lists every variant: no `_` arm and no `Debug` output, so renaming a variant cannot change what users see.
 - An enum offered as a list of choices derives strum's `VariantArray`, and front ends use its `VARIANTS`. Declare it in the order shown, not alphabetically.
+
+## Processes
+
+- Run every process synchronously through `process::run`, which uses `process-wrap` 11.1 (`std`).
+  - It applies `ProcessGroup::leader()` on Unix, `PropagateThreadDeath` on Linux, `CreationFlags(CREATE_NO_WINDOW)` and `JobObject` on Windows, and `KillOnDrop`.
+  - Add `KillOnDrop` last: wrappers apply in order, so dropping the child then kills the whole process tree.
+  - Pass the executable separately from its arguments, and keep yt-dlp's arguments as `OsString`.
 
 ## Callbacks
 

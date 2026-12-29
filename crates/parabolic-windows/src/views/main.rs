@@ -9,7 +9,9 @@ use crate::{
     },
 };
 use parabolic_core::{
-    app, config, translation, update,
+    app, config,
+    tours::{self, Tour},
+    translation, update,
     window::{Theme, WindowGeometry},
 };
 use std::rc::Rc;
@@ -42,6 +44,7 @@ pub enum Dialog {
 pub enum MainViewMessage {
     DebuggingInformationLoaded(String),
     DialogClosed(ContentDialogResult),
+    LegalDisclaimerClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
@@ -68,6 +71,7 @@ pub struct MainView {
     navigation_current_page: MainViewPage,
     navigation_page_history: Vec<MainViewPage>,
     navigation_pane_open: bool,
+    show_legal_disclaimer: bool,
     update_info: Option<update::Info>,
 }
 
@@ -98,6 +102,7 @@ impl Component for MainView {
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
+                show_legal_disclaimer: false,
                 update_info: None,
             };
         }
@@ -110,8 +115,18 @@ impl Component for MainView {
                     navigation_current_page: MainViewPage::Home,
                     navigation_page_history: Vec::new(),
                     navigation_pane_open: true,
+                    show_legal_disclaimer: false,
                     update_info: None,
                 };
+                match tours::is_completed(Tour::LegalDisclaimer, false) {
+                    Ok(complete) => this.show_legal_disclaimer = !complete,
+                    Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+                }
+                match tours::is_completed(Tour::Changelog, true) {
+                    Ok(true) => {}
+                    Ok(false) => this.dialog = Some(Dialog::Changelog),
+                    Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+                }
                 if options.automatically_check_for_updates() {
                     this.check_for_updates(context);
                 }
@@ -124,6 +139,7 @@ impl Component for MainView {
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
+                show_legal_disclaimer: false,
                 update_info: None,
             },
         }
@@ -138,6 +154,10 @@ impl Component for MainView {
             }
             MainViewMessage::DialogClosed(result) => {
                 self.dialog = match self.dialog.take() {
+                    Some(Dialog::Changelog) => match tours::complete(Tour::Changelog) {
+                        Ok(()) => None,
+                        Err(error) => Some(Dialog::Error(error.to_string())),
+                    },
                     Some(Dialog::Debug(information)) if result == ContentDialogResult::Primary => {
                         match DataPackage::new().and_then(|package| {
                             package.SetText(&HSTRING::from(information))?;
@@ -150,6 +170,14 @@ impl Component for MainView {
                         }
                     }
                     _ => None,
+                }
+            }
+            MainViewMessage::LegalDisclaimerClosed(result) => {
+                self.show_legal_disclaimer = false;
+                if result == ContentDialogResult::Primary
+                    && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+                {
+                    self.dialog = Some(Dialog::Error(error.to_string()));
                 }
             }
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
@@ -354,7 +382,31 @@ impl Component for MainView {
                     )
                     .on_selected_tag_changed(context.callback(|tag: Option<Rc<str>>| {
                         MainViewMessage::NavigationPaneTagChanged(tag.map(|t| t.to_string()))
-                    })),
+                    }))
+                    .content_dialog(if self.show_legal_disclaimer {
+                        ContentDialog::new()
+                            .is_open(true)
+                            .title(translation::_g("Legal Copyright Disclaimer"))
+                            .content(StackPanel::new().spacing(12.0).children((
+                                TextBlock::new()
+                                    .text(translation::_p(
+                                        "AppName",
+                                        "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
+                                    ))
+                                    .text_wrapping(TextWrapping::Wrap),
+                                TextBlock::new()
+                                    .text(translation::_f(
+                                        "Clicking '{0}' is your acceptance to this disclaimer.",
+                                        &[&translation::_g("I understand")],
+                                    ))
+                                    .text_wrapping(TextWrapping::Wrap),
+                            )))
+                            .primary_button_text(translation::_g("I understand"))
+                            .default_button(ContentDialogButton::Primary)
+                            .on_closed(context.callback(MainViewMessage::LegalDisclaimerClosed))
+                    } else {
+                        ContentDialog::new()
+                    }),
             ))
             .content_dialog(match &self.dialog {
                 Some(Dialog::About) => ContentDialog::new()
@@ -399,7 +451,10 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
                 Some(Dialog::Changelog) => ContentDialog::new()
                     .is_open(true)
-                    .title(translation::_g("What's New?"))
+                    .title(translation::_f(
+                        "What's New? ({0})",
+                        &[&*app::VERSION],
+                    ))
                     .content(
                         ScrollViewer::new()
                             .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)

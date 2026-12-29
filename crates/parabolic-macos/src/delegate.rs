@@ -16,7 +16,12 @@ use objc2_foundation::{
     NSAttributedString, NSDictionary, NSNotification, NSObject, NSObjectProtocol, NSString, NSURL,
     ns_string,
 };
-use parabolic_core::{app, config, translation, window::Theme};
+use parabolic_core::{
+    app, config,
+    tours::{self, Tour},
+    translation,
+    window::Theme,
+};
 use std::cell::OnceCell;
 
 #[derive(Debug)]
@@ -39,6 +44,20 @@ define_class!(
         fn did_finish_launching(&self, _notification: &NSNotification) {
             unsafe { self.ivars().main_window.showWindow(None) };
             NSApplication::sharedApplication(self.mtm()).activate();
+            match tours::is_completed(Tour::LegalDisclaimer, false) {
+                Ok(true) => {}
+                Ok(false) => self.ivars().main_window.show_legal_disclaimer(),
+                Err(error) => {
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                }
+            }
+            match tours::is_completed(Tour::Changelog, true) {
+                Ok(true) => {}
+                Ok(false) => self.ivars().main_window.show_whats_new(),
+                Err(error) => {
+                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                }
+            }
             match config::update_options() {
                 Ok(options) => {
                     if options.automatically_check_for_updates() {

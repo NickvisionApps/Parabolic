@@ -1,6 +1,7 @@
 use crate::controls::{
     error::ErrorAlert, loading::LoadingViewController, markdown::MarkdownViewController,
 };
+use block2::RcBlock;
 use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send,
@@ -9,13 +10,17 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSBackingStoreType, NSImage, NSTitlebarSeparatorStyle, NSToolbar, NSToolbarDelegate,
-    NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
+    NSBackingStoreType, NSImage, NSModalResponse, NSTitlebarSeparatorStyle, NSToolbar,
+    NSToolbarDelegate, NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
     NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
     NSWindowStyleMask, NSWindowToolbarStyle,
 };
 use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
-use parabolic_core::{app, translation};
+use parabolic_core::{
+    app,
+    tours::{self, Tour},
+    translation,
+};
 use std::{cell::Cell, thread};
 
 #[derive(Debug, Default)]
@@ -197,6 +202,7 @@ impl MainWindowController {
                                     translation::_g("Debugging Information"),
                                     translation::_f("Version {0}", &[&*app::VERSION]),
                                     information,
+                                    translation::_g("Done"),
                                     true,
                                     mtm,
                                 ),
@@ -209,20 +215,58 @@ impl MainWindowController {
         }
     }
 
-    pub fn show_whats_new(&self) {
+    pub fn show_legal_disclaimer(&self) {
         if let Some(window) = self.window()
             && window.attachedSheet().is_none()
         {
+            let mtm = self.mtm();
+            window.beginSheet_completionHandler(
+                &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
+                    ns_string!("hammer"),
+                    translation::_g("Legal Copyright Disclaimer"),
+                    "",
+                    format!(
+                        "{}\n\n{}",
+                        translation::_p(
+                            "AppName",
+                            "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
+                        ),
+                        translation::_f(
+                            "Clicking '{0}' is your acceptance to this disclaimer.",
+                            &[&translation::_g("I understand")],
+                        ),
+                    ),
+                    translation::_g("I understand"),
+                    true,
+                    self.mtm(),
+                )),
+                Some(&RcBlock::new(move |_: NSModalResponse| {
+                    if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
+                        ErrorAlert::new(error.to_string(), mtm).run();
+                    }
+                })),
+            );
+        }
+    }
+
+    pub fn show_whats_new(&self) {
+        if let Some(window) = self.window() {
+            let mtm = self.mtm();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("sparkles"),
                     translation::_g("What's New?"),
                     translation::_f("Version {0}", &[&*app::VERSION]),
                     app::CHANGELOG,
+                    translation::_g("OK"),
                     false,
                     self.mtm(),
                 )),
-                None,
+                Some(&RcBlock::new(move |_: NSModalResponse| {
+                    if let Err(error) = tours::complete(Tour::Changelog) {
+                        ErrorAlert::new(error.to_string(), mtm).run();
+                    }
+                })),
             );
         }
     }

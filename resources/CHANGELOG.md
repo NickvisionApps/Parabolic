@@ -1,0 +1,38 @@
+## 🚀 Highlights
+Parabolic has been **rewritten in Rust**, with a native interface for each platform (Windows, macOS, and Linux).
+
+## ✨ New
+- Download media with yt-dlp 2026.12.12
+- Get community-made YouTube titles by turning on DeArrow in Settings → Discovery
+- Discover playlists faster by turning on Flatten Playlists in Settings → Discovery
+- Paste links without `https://` in the Add Download dialog
+- Process files with FFmpeg 9.1
+
+## 💪 Improved
+- Credential Storage by saving sign-ins directly to your system keyring
+- Proxy Support by using your system proxy when you don't set one in Parabolic
+- Discovery Progress with yt-dlp activity, warnings and playlist item counts
+- YouTube Translations of titles and chapters using the closest supported language
+- Download Speed by enforcing sleep delays only on YouTube videos
+- Cookie Detection by scanning more browser paths across platforms
+
+## 🛠️ Fixed
+### 📥 Downloads
+- "Too many requests" errors with auto-generated subtitles, by waiting longer between them
+- "Requested format is not available" in playlists
+- "HTTP Error 403: Forbidden", by retrying in smaller chunks
+- "Requested range not satisfiable" when resuming
+- File path too long errors
+- Start and end times being ignored (SponsorBlock is skipped when they're set)
+- Using aria2 with a SOCKS proxy
+- Audio thumbnail cropping errors
+- Browser impersonation on Flatpak
+
+### 🔍 Discovery
+- Channel tabs and nested playlists showing as single items
+- TikTok photo posts (you can now download their audio)
+- Only English audio for Gaia videos
+- Missing YouTube subtitles when using cookies
+- Some Facebook videos failing with "cannot parse data"
+- Custom arguments such as `--list-formats`
+- Infinite discoveries on Windows with some WebP thumbnails

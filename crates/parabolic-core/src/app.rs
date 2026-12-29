@@ -7,34 +7,7 @@ use std::{
     sync::LazyLock,
 };
 
-pub const CHANGELOG: &str =
-    "- Rewrote Parabolic in Rust, with a native interface for each platform
-- Added DeArrow support for community-made YouTube titles
-- Added an option to flatten playlists for faster discovery
-- Added support for URLs without https://
-- Updated FFmpeg to 9.1
-- Improved credential storage by saving directly to the system keyring
-- Improved Firefox cookie detection on Linux
-- Improved proxy support by using the system proxy when no proxy URL is set
-- Improved YouTube title and chapter translations by using the closest supported language, such as English for American English
-- Improved download delays: now only for YouTube, and longer for auto-generated subtitles to avoid too many requests errors
-- Improved discovery progress to show yt-dlp activity, warnings and playlist item counts
-- Fixed channel tabs and nested playlists appearing as single items
-- Fixed playlist downloads failing with requested format is not available
-- Fixed audio thumbnail cropping
-- Fixed downloads failing for very long titles
-- Fixed discovery failing with custom arguments such as --list-formats
-- Fixed TikTok photo posts being unsupported (you can now download their audio)
-- Fixed start and end times being ignored for some downloads (SponsorBlock is skipped when they are set)
-- Fixed only English audio being available for Gaia videos
-- Fixed some YouTube subtitles, such as styled English ones, not being listed when using cookies
-- Fixed thumbnails and update checks not using the proxy URL
-- Fixed downloads failing when aria2 is used with a SOCKS proxy
-- Fixed browser impersonation not working in the Flatpak version
-- Fixed some Facebook videos failing with cannot parse data
-- Fixed resumed downloads failing with requested range not satisfiable
-- Fixed some downloads failing with HTTP Error 403: Forbidden by retrying them in smaller chunks
-- Fixed discovery never finishing on some Windows systems when a thumbnail is in the WebP format";
+pub const CHANGELOG: &str = include_str!("../../../resources/CHANGELOG.md");
 pub const COPYRIGHT: &str = "Copyright (c) 2021-2027 Nickvision";
 pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
     if cfg!(target_os = "macos")

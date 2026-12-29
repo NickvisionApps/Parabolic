@@ -20,7 +20,7 @@ pub mod process;
 pub mod recovery;
 pub mod subtitle;
 pub mod thumbnail;
-pub mod tour;
+pub mod tours;
 pub mod translation;
 pub mod update;
 pub mod video;

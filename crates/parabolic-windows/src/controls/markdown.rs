@@ -56,6 +56,16 @@ impl MarkdownLabel {
                 blocks.push(
                     Grid::new()
                         .columns([GridLength::Pixel(indent), GridLength::STAR])
+                        .margin(Thickness::new(
+                            0.0,
+                            if font_size > 14.0 && !blocks.is_empty() {
+                                12.0
+                            } else {
+                                0.0
+                            },
+                            0.0,
+                            0.0,
+                        ))
                         .children((
                             TextBlock::new()
                                 .grid_column(0)

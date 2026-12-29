@@ -21,6 +21,7 @@ use parabolic_core::translation;
 
 #[derive(Debug)]
 pub struct Ivars {
+    button: String,
     copyable: bool,
     heading: String,
     markdown: String,
@@ -291,11 +292,7 @@ define_class!(
             }
             let done_button = unsafe {
                 NSButton::buttonWithTitle_target_action(
-                    &NSString::from_str(&if self.ivars().copyable {
-                        translation::_g("Done")
-                    } else {
-                        translation::_g("OK")
-                    }),
+                    &NSString::from_str(&self.ivars().button),
                     Some(target),
                     Some(sel!(done:)),
                     self.mtm(),
@@ -390,10 +387,12 @@ impl MarkdownViewController {
         heading: impl Into<String>,
         subtitle: impl Into<String>,
         markdown: impl Into<String>,
+        button: impl Into<String>,
         copyable: bool,
         mtm: MainThreadMarker,
     ) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(Ivars {
+            button: button.into(),
             copyable,
             heading: heading.into(),
             markdown: markdown.into(),
