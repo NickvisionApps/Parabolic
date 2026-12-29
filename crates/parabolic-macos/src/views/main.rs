@@ -180,9 +180,7 @@ impl MainWindowController {
     }
 
     pub fn show_debugging_information(&self) {
-        if let Some(window) = self.window()
-            && window.attachedSheet().is_none()
-        {
+        if let Some(window) = self.window() {
             let loading = NSWindow::windowWithContentViewController(&LoadingViewController::new(
                 translation::_g("Loading debugging information..."),
                 self.mtm(),
@@ -216,9 +214,7 @@ impl MainWindowController {
     }
 
     pub fn show_legal_disclaimer(&self) {
-        if let Some(window) = self.window()
-            && window.attachedSheet().is_none()
-        {
+        if let Some(window) = self.window() {
             let mtm = self.mtm();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(

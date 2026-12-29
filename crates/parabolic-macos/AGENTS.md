@@ -45,7 +45,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
   - from a window controller, make the window with `NSWindow::windowWithContentViewController`, show it with `beginSheet` and close it with `endSheet` (the sheet's own buttons call `endSheet` on its `sheetParent`);
   - from a view controller, show it with `presentViewControllerAsSheet` and close it with `dismissViewController` on the presenter (the sheet's own buttons reach it through `presentingViewController`).
 - Follow Apple's [Human Interface Guidelines for sheets](https://developer.apple.com/design/human-interface-guidelines/sheets):
-  - show only one sheet at a time: do not open one while another is up on the same window (check `attachedSheet`), rather than letting `beginSheet` queue it, except What's New, which queues behind the legal disclaimer at launch;
+  - show one sheet at a time by letting them queue: call `beginSheet` even while another is up, never skip a sheet by checking `attachedSheet`, and AppKit presents each after the ones before it close (`endSheet` also removes a queued one);
   - when one sheet leads to another, close the first before showing the second;
   - let people use other windows while a sheet is up: attach it to its window, and keep app-modal `runModal` for when there is no window;
   - bring the parent window to the front when opening a sheet (`showWindow` before a menu command opens one);
