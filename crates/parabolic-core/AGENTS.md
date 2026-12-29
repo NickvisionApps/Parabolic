@@ -6,7 +6,8 @@ These rules add to the [root guide](../../AGENTS.md).
 
 - `app`: constants, deployment mode, app updates and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is Markdown: new features, then improvements, then fixes. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
 - `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. Saving translation options reloads the catalog. Old `config.json` files are not imported.
-- `window`: theme, window geometry, startup disclaimer and sidebar state.
+- `window`: theme, window geometry and sidebar state.
+- `tour`: which one-time tours the user has completed. Each `Tour` discriminant is its database key.
 - `translation`: the gettext catalog and `_g`-style functions. Front ends call `use_user_language()` at startup and refresh displayed strings after a language change. Codes are BCP 47 (`pt-BR`) everywhere; only `.po` file names, `LINGUAS` and locale folders use gettext's `_`.
 - `database`: the SQLite file `parabolic.db` and its migrations.
 - `keyring`: credentials, with metadata in the database and passwords in the system keyring.
@@ -29,7 +30,8 @@ These rules add to the [root guide](../../AGENTS.md).
 ## Data and ordering
 
 - Persistence functions open their own connection with `database::connect()`. Callers never pass one.
-- Build persisted records with a private `from_row` constructor, shared by single-record and list queries.
+- Build what a row holds, a record or an enum, with a private `from_row` constructor returning `rusqlite::Result<Self>`, shared by all of its queries. A stored value it does not know is an error. Do not implement `FromSql` or filter rows after `query_map`.
+- An enum stored in a column is its integer discriminant: give it explicit values and never change them. Do not seed rows for what an enum already lists; a missing row means the default.
 - Persistence modules expose only the operations they need: `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk operations start no transaction for an empty slice. Each `Error` has `Sqlite(#[from] rusqlite::Error)` for direct rusqlite errors and `Database` for `database::connect()`.
 - For a schema change, add the next numbered file in `migrations/` and register it with `include_str!` at the end of the array in `database.rs`. Never edit an applied migration or add a migration table (`PRAGMA user_version` tracks them).
 - Secrets never reach the database or serialized JSON: passwords use `#[serde(skip_serializing)]`. Use rusqlite's `serde_json` support for JSON in `TEXT` columns.

@@ -2,11 +2,12 @@ use crate::app;
 use rusqlite::{Connection, TransactionBehavior};
 use std::{fs, io, path::PathBuf};
 
-const MIGRATIONS: [&str; 4] = [
+const MIGRATIONS: [&str; 5] = [
     include_str!("../migrations/0001_create_config.sql"),
     include_str!("../migrations/0002_create_credentials.sql"),
     include_str!("../migrations/0003_create_history.sql"),
     include_str!("../migrations/0004_create_recovery.sql"),
+    include_str!("../migrations/0005_create_tours.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

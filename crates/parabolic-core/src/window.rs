@@ -15,12 +15,11 @@ pub enum Theme {
     System,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     collapse_sidebar: bool,
     geometry: WindowGeometry,
-    show_disclaimer_on_startup: bool,
     theme: Theme,
 }
 
@@ -64,31 +63,12 @@ impl Options {
         self.geometry = value;
     }
 
-    pub fn show_disclaimer_on_startup(&self) -> bool {
-        self.show_disclaimer_on_startup
-    }
-
-    pub fn set_show_disclaimer_on_startup(&mut self, value: bool) {
-        self.show_disclaimer_on_startup = value;
-    }
-
     pub fn theme(&self) -> Theme {
         self.theme
     }
 
     pub fn set_theme(&mut self, value: Theme) {
         self.theme = value;
-    }
-}
-
-impl Default for Options {
-    fn default() -> Self {
-        Self {
-            collapse_sidebar: false,
-            geometry: WindowGeometry::default(),
-            show_disclaimer_on_startup: true,
-            theme: Theme::default(),
-        }
     }
 }
 
