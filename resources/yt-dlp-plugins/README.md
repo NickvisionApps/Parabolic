@@ -13,5 +13,6 @@ Written for Parabolic:
 - `bilibili_prefix`
 - `gaia_languages`
 - `remove_source_data`
+- `resume_range`
 - `soundcloud_titles`
 - `tiktok_photo`
