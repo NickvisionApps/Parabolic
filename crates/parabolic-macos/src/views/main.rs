@@ -1,30 +1,20 @@
-use crate::controls::error::ErrorAlert;
+use crate::controls::{
+    error::ErrorAlert, loading::LoadingViewController, markdown::MarkdownViewController,
+};
 use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
-    AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class,
-    msg_send,
+    DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send,
     rc::Retained,
     runtime::{AnyObject, ProtocolObject},
     sel,
 };
 use objc2_app_kit::{
-    NSBackingStoreType, NSButton, NSColor, NSControlSize, NSFont, NSFontAttributeName,
-    NSFontDescriptorSymbolicTraits, NSFontWeightRegular, NSForegroundColorAttributeName, NSImage,
-    NSImageSymbolConfiguration, NSImageView, NSLinkAttributeName, NSMutableParagraphStyle,
-    NSParagraphStyleAttributeName, NSStrikethroughStyleAttributeName, NSTextAlignment, NSTextField,
-    NSTextTab, NSTextView, NSTitlebarSeparatorStyle, NSToolbar, NSToolbarDelegate,
+    NSBackingStoreType, NSImage, NSTitlebarSeparatorStyle, NSToolbar, NSToolbarDelegate,
     NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
     NSToolbarSpaceItemIdentifier, NSView, NSViewController, NSWindow, NSWindowController,
     NSWindowDelegate, NSWindowStyleMask, NSWindowToolbarStyle,
 };
-use objc2_foundation::{
-    NSArray, NSAttributedString, NSAttributedStringMarkdownInterpretedSyntax,
-    NSAttributedStringMarkdownParsingFailurePolicy, NSAttributedStringMarkdownParsingOptions,
-    NSDictionary, NSInlinePresentationIntent, NSInlinePresentationIntentAttributeName,
-    NSMutableAttributedString, NSNumber, NSObjectProtocol, NSPoint, NSPresentationIntent,
-    NSPresentationIntentAttributeName, NSPresentationIntentKind, NSRange, NSRect, NSSize, NSString,
-    ns_string,
-};
+use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
 use parabolic_core::{app, translation};
 use std::{cell::Cell, thread};
 
@@ -96,320 +86,6 @@ define_class!(
         #[unsafe(method(addDownload:))]
         fn add_download(&self, _sender: Option<&AnyObject>) {
             //TODO
-        }
-    }
-);
-
-define_class!(
-    #[unsafe(super = NSViewController)]
-    #[thread_kind = MainThreadOnly]
-    #[derive(Debug)]
-    struct WhatsNewViewController;
-
-    unsafe impl NSObjectProtocol for WhatsNewViewController {}
-
-    impl WhatsNewViewController {
-        #[unsafe(method(ok:))]
-        fn ok(&self, _sender: &NSButton) {
-            unsafe { self.dismissController(None) };
-        }
-
-        #[unsafe(method(loadView))]
-        fn load_view(&self) {
-            let target: &AnyObject = self;
-            let parsing_options = NSAttributedStringMarkdownParsingOptions::new();
-            parsing_options.setInterpretedSyntax(NSAttributedStringMarkdownInterpretedSyntax::Full);
-            parsing_options.setFailurePolicy(
-                NSAttributedStringMarkdownParsingFailurePolicy::ReturnPartiallyParsedIfPossible,
-            );
-            let markdown = NSAttributedString::initWithMarkdownString_options_baseURL_error(
-                NSAttributedString::alloc(),
-                &NSString::from_str(app::CHANGELOG),
-                Some(&parsing_options),
-                None,
-            )
-            .unwrap_or_else(|_| {
-                NSAttributedString::initWithString(
-                    NSAttributedString::alloc(),
-                    &NSString::from_str(app::CHANGELOG),
-                )
-            });
-            let changelog = NSMutableAttributedString::new();
-            let mut block = None;
-            let mut index = 0;
-            let mut list_item = None;
-            let mut paragraph_style = NSMutableParagraphStyle::new();
-            while index < markdown.length() {
-                let mut range = NSRange::new(0, 0);
-                let attributes =
-                    unsafe { markdown.attributesAtIndex_effectiveRange(index, &mut range) };
-                index = range.end();
-                let intent = attributes
-                    .objectForKey(unsafe { NSPresentationIntentAttributeName })
-                    .and_then(|value| value.downcast::<NSPresentationIntent>().ok());
-                let mut code_block = false;
-                let mut header_level = 0;
-                let mut item = None;
-                let mut list_depth = 0;
-                let mut ordered = false;
-                let mut quote = false;
-                let mut parent = intent.clone();
-                while let Some(current) = parent {
-                    match current.intentKind() {
-                        NSPresentationIntentKind::BlockQuote => quote = true,
-                        NSPresentationIntentKind::CodeBlock => code_block = true,
-                        NSPresentationIntentKind::Header => header_level = current.headerLevel(),
-                        NSPresentationIntentKind::ListItem => {
-                            if item.is_none() {
-                                item = Some(current.clone());
-                            }
-                        }
-                        NSPresentationIntentKind::OrderedList => {
-                            ordered |= list_depth == 0;
-                            list_depth += 1;
-                        }
-                        NSPresentationIntentKind::UnorderedList => list_depth += 1,
-                        _ => {}
-                    }
-                    parent = current.parentIntent();
-                }
-                let size = match header_level {
-                    0 => NSFont::systemFontSize(),
-                    1 => 20.0,
-                    2 => 17.0,
-                    _ => 15.0,
-                };
-                let color = if quote {
-                    NSColor::secondaryLabelColor()
-                } else {
-                    NSColor::labelColor()
-                };
-                let identity = intent.map(|intent| intent.identity());
-                if identity != block {
-                    block = identity;
-                    if changelog.length() > 0 {
-                        changelog.mutableString().appendString(ns_string!("\n"));
-                    }
-                    let indent = 20.0 * (list_depth + usize::from(quote)) as f64;
-                    paragraph_style = NSMutableParagraphStyle::new();
-                    paragraph_style.setFirstLineHeadIndent(indent);
-                    paragraph_style.setHeadIndent(indent);
-                    paragraph_style.setParagraphSpacing(8.0);
-                    if let Some(item) = item
-                        && list_item != Some(item.identity())
-                    {
-                        list_item = Some(item.identity());
-                        paragraph_style.setFirstLineHeadIndent(indent - 20.0);
-                        paragraph_style.setTabStops(Some(&NSArray::from_retained_slice(&[
-                            unsafe {
-                                NSTextTab::initWithTextAlignment_location_options(
-                                    NSTextTab::alloc(),
-                                    NSTextAlignment::Left,
-                                    indent,
-                                    &NSDictionary::new(),
-                                )
-                            },
-                        ])));
-                        let marker = if ordered {
-                            format!("{}.\t", item.ordinal())
-                        } else {
-                            "•\t".to_owned()
-                        };
-                        changelog.appendAttributedString(&*unsafe {
-                            NSAttributedString::initWithString_attributes(
-                                NSAttributedString::alloc(),
-                                &NSString::from_str(&marker),
-                                Some(&NSDictionary::from_slices(
-                                    &[
-                                        NSFontAttributeName,
-                                        NSForegroundColorAttributeName,
-                                        NSParagraphStyleAttributeName,
-                                    ],
-                                    &[
-                                        &*NSFont::systemFontOfSize(size) as &AnyObject,
-                                        &color,
-                                        &paragraph_style,
-                                    ],
-                                )),
-                            )
-                        });
-                    }
-                }
-                let inline = NSInlinePresentationIntent(
-                    attributes
-                        .objectForKey(unsafe { NSInlinePresentationIntentAttributeName })
-                        .and_then(|value| value.downcast::<NSNumber>().ok())
-                        .map_or(0, |value| value.unsignedIntegerValue()),
-                );
-                let mut font = if code_block || inline.contains(NSInlinePresentationIntent::Code) {
-                    NSFont::monospacedSystemFontOfSize_weight(size, unsafe { NSFontWeightRegular })
-                } else {
-                    NSFont::systemFontOfSize(size)
-                };
-                let mut traits = font.fontDescriptor().symbolicTraits();
-                if header_level > 0
-                    || inline.contains(NSInlinePresentationIntent::StronglyEmphasized)
-                {
-                    traits |= NSFontDescriptorSymbolicTraits::TraitBold;
-                }
-                if inline.contains(NSInlinePresentationIntent::Emphasized) {
-                    traits |= NSFontDescriptorSymbolicTraits::TraitItalic;
-                }
-                if let Some(styled_font) = NSFont::fontWithDescriptor_size(
-                    &font
-                        .fontDescriptor()
-                        .fontDescriptorWithSymbolicTraits(traits),
-                    size,
-                ) {
-                    font = styled_font;
-                }
-                let run = markdown
-                    .attributedSubstringFromRange(range)
-                    .string()
-                    .to_string();
-                let text = NSMutableAttributedString::initWithString(
-                    NSMutableAttributedString::alloc(),
-                    &NSString::from_str(if code_block {
-                        run.strip_suffix('\n').unwrap_or(&run)
-                    } else {
-                        &run
-                    }),
-                );
-                let text_range = NSRange::new(0, text.length());
-                unsafe { text.addAttribute_value_range(NSFontAttributeName, &font, text_range) };
-                unsafe {
-                    text.addAttribute_value_range(
-                        NSForegroundColorAttributeName,
-                        &color,
-                        text_range,
-                    )
-                };
-                unsafe {
-                    text.addAttribute_value_range(
-                        NSParagraphStyleAttributeName,
-                        &paragraph_style,
-                        text_range,
-                    )
-                };
-                if inline.contains(NSInlinePresentationIntent::Strikethrough) {
-                    unsafe {
-                        text.addAttribute_value_range(
-                            NSStrikethroughStyleAttributeName,
-                            &NSNumber::new_isize(1),
-                            text_range,
-                        )
-                    };
-                }
-                if let Some(link) = attributes.objectForKey(unsafe { NSLinkAttributeName }) {
-                    unsafe {
-                        text.addAttribute_value_range(NSLinkAttributeName, &link, text_range)
-                    };
-                }
-                changelog.appendAttributedString(&text);
-            }
-            let icon = NSImageView::imageViewWithImage(
-                &NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                    ns_string!("sparkles"),
-                    None,
-                )
-                .unwrap_or_default(),
-                self.mtm(),
-            );
-            icon.setContentTintColor(Some(&NSColor::systemBlueColor()));
-            icon.setSymbolConfiguration(Some(
-                &NSImageSymbolConfiguration::configurationWithPointSize_weight(48.0, unsafe {
-                    NSFontWeightRegular
-                }),
-            ));
-            let heading = NSTextField::labelWithString(
-                &NSString::from_str(&translation::_g("What's New?")),
-                self.mtm(),
-            );
-            heading.setFont(Some(&NSFont::boldSystemFontOfSize(22.0)));
-            let version = NSTextField::labelWithString(
-                &NSString::from_str(&translation::_f("Version {0}", &[&*app::VERSION])),
-                self.mtm(),
-            );
-            version.setTextColor(Some(&NSColor::secondaryLabelColor()));
-            let scroll_view = NSTextView::scrollableTextView(self.mtm());
-            scroll_view.setDrawsBackground(false);
-            if let Some(text_view) = scroll_view
-                .documentView()
-                .and_then(|view| view.downcast::<NSTextView>().ok())
-            {
-                text_view.setDrawsBackground(false);
-                text_view.setEditable(false);
-                text_view.setTextContainerInset(NSSize::new(16.0, 0.0));
-                if let Some(text_container) = unsafe { text_view.textContainer() } {
-                    text_container.setLineFragmentPadding(0.0);
-                }
-                if let Some(text_storage) = unsafe { text_view.textStorage() } {
-                    text_storage.setAttributedString(&changelog);
-                }
-            }
-            let ok_button = unsafe {
-                NSButton::buttonWithTitle_target_action(
-                    &NSString::from_str(&translation::_g("OK")),
-                    Some(target),
-                    Some(sel!(ok:)),
-                    self.mtm(),
-                )
-            };
-            ok_button.setControlSize(NSControlSize::ExtraLarge);
-            ok_button.setKeyEquivalent(ns_string!("\r"));
-            let view = NSView::new(self.mtm());
-            for subview in [
-                &*icon as &NSView,
-                &heading,
-                &version,
-                &scroll_view,
-                &ok_button,
-            ] {
-                subview.setTranslatesAutoresizingMaskIntoConstraints(false);
-                view.addSubview(subview);
-            }
-            for constraint in [
-                view.widthAnchor().constraintEqualToConstant(500.0),
-                view.heightAnchor().constraintEqualToConstant(560.0),
-                icon.topAnchor()
-                    .constraintEqualToAnchor_constant(&view.topAnchor(), 48.0),
-                icon.leadingAnchor()
-                    .constraintEqualToAnchor(&heading.leadingAnchor()),
-                heading
-                    .topAnchor()
-                    .constraintEqualToAnchor_constant(&icon.bottomAnchor(), 40.0),
-                heading
-                    .leadingAnchor()
-                    .constraintEqualToAnchor_constant(&view.leadingAnchor(), 60.0),
-                version
-                    .topAnchor()
-                    .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 4.0),
-                version
-                    .leadingAnchor()
-                    .constraintEqualToAnchor(&heading.leadingAnchor()),
-                scroll_view
-                    .topAnchor()
-                    .constraintEqualToAnchor_constant(&version.bottomAnchor(), 20.0),
-                scroll_view
-                    .leadingAnchor()
-                    .constraintEqualToAnchor_constant(&view.leadingAnchor(), 44.0),
-                scroll_view
-                    .trailingAnchor()
-                    .constraintEqualToAnchor_constant(&view.trailingAnchor(), -44.0),
-                scroll_view
-                    .bottomAnchor()
-                    .constraintEqualToAnchor_constant(&ok_button.topAnchor(), -16.0),
-                ok_button.widthAnchor().constraintEqualToConstant(128.0),
-                ok_button
-                    .trailingAnchor()
-                    .constraintEqualToAnchor_constant(&view.trailingAnchor(), -20.0),
-                ok_button
-                    .bottomAnchor()
-                    .constraintEqualToAnchor_constant(&view.bottomAnchor(), -20.0),
-            ] {
-                constraint.setActive(true);
-            }
-            self.setView(&view);
         }
     }
 );
@@ -504,19 +180,50 @@ impl MainWindowController {
         });
     }
 
+    pub fn show_debugging_information(&self) {
+        if let Some(window) = self.window()
+            && window.attachedSheet().is_none()
+            && let Some(controller) = window.contentViewController()
+        {
+            let loading = LoadingViewController::new(
+                translation::_g("Loading debugging information..."),
+                self.mtm(),
+            );
+            controller.presentViewControllerAsSheet(&loading);
+            let this = MainThreadBound::new((controller, loading), self.mtm());
+            thread::spawn(move || {
+                let information = app::debugging_information();
+                DispatchQueue::main().exec_async(move || {
+                    if let Some(mtm) = MainThreadMarker::new() {
+                        let (controller, loading) = this.get(mtm);
+                        unsafe { loading.dismissController(None) };
+                        controller.presentViewControllerAsSheet(&MarkdownViewController::new(
+                            ns_string!("ladybug"),
+                            translation::_g("Debugging Information"),
+                            translation::_f("Version {0}", &[&*app::VERSION]),
+                            information,
+                            true,
+                            mtm,
+                        ));
+                    }
+                });
+            });
+        }
+    }
+
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window()
             && window.attachedSheet().is_none()
             && let Some(controller) = window.contentViewController()
         {
-            controller.presentViewControllerAsSheet(&WhatsNewViewController::new(self.mtm()));
+            controller.presentViewControllerAsSheet(&MarkdownViewController::new(
+                ns_string!("sparkles"),
+                translation::_g("What's New?"),
+                translation::_f("Version {0}", &[&*app::VERSION]),
+                app::CHANGELOG,
+                false,
+                self.mtm(),
+            ));
         }
-    }
-}
-
-impl WhatsNewViewController {
-    fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let this = Self::alloc(mtm).set_ivars(());
-        unsafe { msg_send![super(this), init] }
     }
 }

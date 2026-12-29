@@ -320,6 +320,13 @@ define_class!(
                     ns_string!(""),
                 )
             };
+            unsafe {
+                help_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("View Debugging Information")),
+                    Some(sel!(showDebuggingInformation:)),
+                    ns_string!(""),
+                )
+            };
             help_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
             unsafe {
                 help_menu.addItemWithTitle_action_keyEquivalent(
@@ -414,6 +421,12 @@ define_class!(
                 NSApplication::sharedApplication(self.mtm())
                     .orderFrontStandardAboutPanelWithOptions(&options)
             };
+        }
+
+        #[unsafe(method(showDebuggingInformation:))]
+        fn show_debugging_information(&self, _sender: Option<&AnyObject>) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.show_debugging_information();
         }
 
         #[unsafe(method(showWhatsNew:))]
