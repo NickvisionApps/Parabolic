@@ -20,6 +20,11 @@ pub enum Tour {
     NewRustEngine = 2,
 }
 
+pub fn clear_all() -> Result<(), Error> {
+    database::connect()?.execute("DELETE FROM tours", [])?;
+    Ok(())
+}
+
 pub fn complete(tour: Tour) -> Result<(), Error> {
     database::connect()?.execute(
         "INSERT OR REPLACE INTO tours (key, completed, version) VALUES (?, TRUE, ?)",

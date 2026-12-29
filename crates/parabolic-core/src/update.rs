@@ -102,6 +102,10 @@ impl Info {
         &self.changelog
     }
 
+    pub fn set_changelog(&mut self, value: impl Into<String>) {
+        self.changelog = value.into();
+    }
+
     pub fn is_prerelease(&self) -> bool {
         self.is_prerelease
     }

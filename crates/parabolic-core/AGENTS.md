@@ -4,7 +4,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 ## Module map
 
-- `app`: constants, deployment mode, app updates and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
+- `app`: constants, deployment mode, downloading any update (Parabolic, yt-dlp or Deno) and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
 - `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. Saving translation options reloads the catalog. Old `config.json` files are not imported.
 - `window`: theme, window geometry and sidebar state.
 - `tours`: which tours the user has completed, and the app version that completed each. Each `Tour` discriminant is its database key.
@@ -15,7 +15,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - `recovery`: unfinished downloads. `get(id)` resolves the password, `get_all()` does not.
 - `discovery`: runs yt-dlp on a URL or batch file and returns the media it offers. `use_dearrow` is a discovery option because DeArrow only changes the suggested title.
 - `download`: download entries, their options and `run`. SponsorBlock is skipped for a time frame because its segment times refer to the full video. aria2c is not used with a SOCKS proxy, which it does not support.
-- `ytdlp`: the yt-dlp executable, its updates, arguments and progress lines, and YouTube language codes. The user's argument string stays last so it can override the others. Windows passes `--encoding utf-8` so non-ASCII text survives the pipe. A nightly is offered over the stable release of the same date, which semver would sort after it. Cookies add the `web_embedded` player client, because logged-in clients can omit subtitles; other `youtube:` extractor arguments must be joined into that argument.
+- `ytdlp`: the yt-dlp executable, its updates, arguments and progress lines, and YouTube language codes. The user's argument string stays last so it can override the others. Windows passes `--encoding utf-8` so non-ASCII text survives the pipe. A nightly is offered over the stable release of the same date, which semver would sort after it. Cookies add the `web_embedded` player client, because logged-in clients can omit subtitles; other `youtube:` extractor arguments must be joined into that argument. `mark_outdated()` here and in `deno` makes checks offer the latest release until it is installed or the app restarts.
 - `process`: runs a process with line callbacks and cancellation, killing leftover children.
 - `network`: proxy, cookies, the shared HTTP client and URL cleanup. Every HTTP request uses `blocking_http_client()`; requests and yt-dlp both use `proxy_url()`. `system_proxy_url()` returns only what reqwest would not read itself. Front ends validate URLs with `normalize_url`.
 - `postprocessing`, `aria2`: postprocessor, embedding and aria2 options.
@@ -25,7 +25,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - `batch`: reads `.txt` files of URLs with optional folders and filenames, separated by `|`.
 - `m3u`: writes `.m3u` playlists.
 - `update`: update options and verified downloads of GitHub release assets, for Linux, macOS and Windows on aarch64 and x86_64 only.
-- `dependencies`, `ffmpeg`, `deno`, `aria2`: find the tools and read their versions. yt-dlp and Deno use the downloaded copy unless the bundled or `PATH` one is newer.
+- `dependencies`, `ffmpeg`, `deno`, `aria2`: find the tools and read their versions. yt-dlp and Deno use the downloaded copy unless the bundled or `PATH` one is newer. The chosen path is cached until an update or until its file is gone.
 
 ## Changelog
 

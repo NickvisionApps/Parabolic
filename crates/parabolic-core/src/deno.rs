@@ -5,10 +5,14 @@ use std::os::unix::fs::PermissionsExt;
 use std::{
     env, io,
     path::PathBuf,
-    sync::{Mutex, PoisonError},
+    sync::{
+        Mutex, PoisonError,
+        atomic::{AtomicBool, Ordering},
+    },
 };
 use tempfile::NamedTempFile;
 
+static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 #[derive(Debug, thiserror::Error)]
@@ -52,10 +56,11 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
         false,
     )?;
     Ok(latest.filter(|update| {
-        version()
-            .ok()
-            .as_ref()
-            .is_none_or(|version| update.version().cmp_precedence(version).is_gt())
+        MARKED_OUTDATED.load(Ordering::Relaxed)
+            || version()
+                .ok()
+                .as_ref()
+                .is_none_or(|version| update.version().cmp_precedence(version).is_gt())
     }))
 }
 
@@ -84,28 +89,34 @@ pub fn download_update(
     *EXECUTABLE_PATH
         .lock()
         .unwrap_or_else(PoisonError::into_inner) = None;
+    MARKED_OUTDATED.store(false, Ordering::Relaxed);
     Ok(destination)
 }
 
 pub fn executable_path() -> PathBuf {
-    EXECUTABLE_PATH
+    let mut path = EXECUTABLE_PATH
         .lock()
-        .unwrap_or_else(PoisonError::into_inner)
-        .get_or_insert_with(|| {
-            let global = dependencies::find("deno", dependencies::SearchOption::Global);
-            match dependencies::find("deno", dependencies::SearchOption::Local) {
-                Some(local)
-                    if global.as_ref().is_none_or(|global| {
-                        dependencies::version(global, "--version", 1).ok()
-                            <= dependencies::version(&local, "--version", 1).ok()
-                    }) =>
-                {
-                    local
-                }
-                _ => global.unwrap_or_else(|| PathBuf::from("deno")),
+        .unwrap_or_else(PoisonError::into_inner);
+    path.take_if(|path| !path.is_file());
+    path.get_or_insert_with(|| {
+        let global = dependencies::find("deno", dependencies::SearchOption::Global);
+        match dependencies::find("deno", dependencies::SearchOption::Local) {
+            Some(local)
+                if global.as_ref().is_none_or(|global| {
+                    dependencies::version(global, "--version", 1).ok()
+                        <= dependencies::version(&local, "--version", 1).ok()
+                }) =>
+            {
+                local
             }
-        })
-        .clone()
+            _ => global.unwrap_or_else(|| PathBuf::from("deno")),
+        }
+    })
+    .clone()
+}
+
+pub fn mark_outdated() {
+    MARKED_OUTDATED.store(true, Ordering::Relaxed);
 }
 
 pub fn version() -> Result<Version, Error> {

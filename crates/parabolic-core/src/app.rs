@@ -246,19 +246,26 @@ pub fn download_update(
     update: &update::Info,
     progress: &update::ProgressCallback,
 ) -> Result<PathBuf, Error> {
-    let directory = dirs::cache_dir()
-        .ok_or(Error::CacheDirectory)?
-        .join(REPO_OWNER)
-        .join(REPO_NAME);
-    let destination = directory.join(
-        Path::new(update.asset_name())
-            .file_name()
-            .ok_or(Error::InvalidAsset)?,
-    );
-    update::download_update(update, &directory, progress)?
-        .persist(&destination)
-        .map_err(|error| error.error)?;
-    Ok(destination)
+    match update.owner() {
+        "denoland" => Ok(deno::download_update(update, progress)?),
+        "yt-dlp" => Ok(ytdlp::download_update(update, progress)?),
+        REPO_OWNER => {
+            let directory = dirs::cache_dir()
+                .ok_or(Error::CacheDirectory)?
+                .join(REPO_OWNER)
+                .join(REPO_NAME);
+            let destination = directory.join(
+                Path::new(update.asset_name())
+                    .file_name()
+                    .ok_or(Error::InvalidAsset)?,
+            );
+            update::download_update(update, &directory, progress)?
+                .persist(&destination)
+                .map_err(|error| error.error)?;
+            Ok(destination)
+        }
+        _ => Err(Error::InvalidAsset),
+    }
 }
 
 pub fn icon_ico_path() -> PathBuf {

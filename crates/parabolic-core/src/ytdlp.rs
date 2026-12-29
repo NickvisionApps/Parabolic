@@ -8,11 +8,15 @@ use std::{
     ffi::{OsStr, OsString},
     io, mem,
     path::PathBuf,
-    sync::{Mutex, PoisonError},
+    sync::{
+        Mutex, PoisonError,
+        atomic::{AtomicBool, Ordering},
+    },
 };
 
 pub const PROGRESS_PREFIX: &str = "[Parabolic] Progress;";
 pub const YOUTUBE_COOKIES_PLAYER_CLIENTS: &str = "youtube:player_client=default,web_embedded";
+static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 #[derive(Debug, thiserror::Error)]
@@ -182,18 +186,30 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
             false,
         )?;
     }
-    Ok(latest.filter(|update| {
-        version().ok().as_ref().is_none_or(|version| {
-            update.version().cmp_precedence(version).is_gt()
-                || (version.pre.is_empty()
-                    && !update.version().pre.is_empty()
-                    && (
-                        update.version().major,
-                        update.version().minor,
-                        update.version().patch,
-                    ) == (version.major, version.minor, version.patch))
+    Ok(latest
+        .filter(|update| {
+            MARKED_OUTDATED.load(Ordering::Relaxed)
+                || version().ok().as_ref().is_none_or(|version| {
+                    update.version().cmp_precedence(version).is_gt()
+                        || (version.pre.is_empty()
+                            && !update.version().pre.is_empty()
+                            && (
+                                update.version().major,
+                                update.version().minor,
+                                update.version().patch,
+                            ) == (version.major, version.minor, version.patch))
+                })
         })
-    }))
+        .map(|mut update| {
+            if let Some(changelog) = update
+                .changelog()
+                .split_once("</summary>")
+                .map(|(_, changelog)| changelog.replace("</details>", "").trim().to_owned())
+            {
+                update.set_changelog(changelog);
+            }
+            update
+        }))
 }
 
 pub fn download_update(
@@ -214,32 +230,34 @@ pub fn download_update(
     *EXECUTABLE_PATH
         .lock()
         .unwrap_or_else(PoisonError::into_inner) = None;
+    MARKED_OUTDATED.store(false, Ordering::Relaxed);
     Ok(destination)
 }
 
 pub fn executable_path() -> PathBuf {
-    EXECUTABLE_PATH
+    let mut path = EXECUTABLE_PATH
         .lock()
-        .unwrap_or_else(PoisonError::into_inner)
-        .get_or_insert_with(|| {
-            let global = dependencies::find("yt-dlp", dependencies::SearchOption::Global);
-            match dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
-                Some(local)
-                    if global.as_ref().is_none_or(|global| {
-                        dependencies::version(global, "--version", 0)
+        .unwrap_or_else(PoisonError::into_inner);
+    path.take_if(|path| !path.is_file());
+    path.get_or_insert_with(|| {
+        let global = dependencies::find("yt-dlp", dependencies::SearchOption::Global);
+        match dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
+            Some(local)
+                if global.as_ref().is_none_or(|global| {
+                    dependencies::version(global, "--version", 0)
+                        .ok()
+                        .map(|version| (version.major, version.minor, version.patch))
+                        <= dependencies::version(&local, "--version", 0)
                             .ok()
                             .map(|version| (version.major, version.minor, version.patch))
-                            <= dependencies::version(&local, "--version", 0)
-                                .ok()
-                                .map(|version| (version.major, version.minor, version.patch))
-                    }) =>
-                {
-                    local
-                }
-                _ => global.unwrap_or_else(|| PathBuf::from("yt-dlp")),
+                }) =>
+            {
+                local
             }
-        })
-        .clone()
+            _ => global.unwrap_or_else(|| PathBuf::from("yt-dlp")),
+        }
+    })
+    .clone()
 }
 
 pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
@@ -295,6 +313,10 @@ pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
             .into_iter()
             .find(|supported| *supported == code)
         })
+}
+
+pub fn mark_outdated() {
+    MARKED_OUTDATED.store(true, Ordering::Relaxed);
 }
 
 pub fn plugins_path() -> Option<PathBuf> {
