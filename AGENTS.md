@@ -71,6 +71,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 - Check review comments (Copilot or human) and subagent or research findings against the code, and against the docs for the exact crate version in `Cargo.toml`, before acting on or reporting them. Say when one is wrong or only partly right.
 - Never state what the compiler needs (type annotations, lifetimes, clones, trait bounds) without verifying it with Clippy or rust-analyzer; if it is unverified, say so.
 - Before adding a derive or trait impl, search for an existing `impl Trait for Type` (for example a hand-written `Deserialize`).
+- After every change, look for dead code it leaves behind (search for callers: Clippy misses unused `pub` items), review the diff and report the findings.
 - After every code change, run `cargo fmt --all` and then `cargo clippy --all-targets -- -D warnings`, and fix every error and warning. Do not pass `--workspace`: front ends compile only on their own platform. Say which changed code Clippy could not check.
 - Check the new code against every rule in this file and the guides of the crates changed.
 
@@ -82,7 +83,8 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 - Do not insert blank lines between statements or control-flow blocks inside functions.
 - No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Building and showing a system control, such as an alert, is also a short repeat: write it at each call site, even past 4 lines. Extract a helper only for long or intricate repeated code, or for recursion. Define reusable helpers at module scope rather than as named local closures.
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
-- Write procedural code: build a result one statement at a time, in its final order, appending to it directly. Do not nest `match` blocks inside a collection literal or a `format!` argument, or fill a `Vec` only to join it.
+- Write procedural code: build a result one statement at a time, in its final order, appending to it directly. Do not nest `match` blocks inside a collection literal or a `format!` argument, or fill a `Vec` only to join it. A nested `format!` is fine.
+- Do not `match` a tuple of conditions to write out every combination, such as `(false, false)`, `(false, true)`, and so on. Choose the base value with one `if`/`else`, then apply each modifier in its own `if`, so every string appears once.
 - Write fixed items out one statement each, such as a report's lines and their queries. Do not loop over a hardcoded array of labels and values.
 - Do not construct and destructure tuples of collections just to combine them; build one collection directly in the desired order.
 - Represent distinct priorities or phases with descriptive enum variants instead of magic numbers; use an explicit sequence when their order matters.
@@ -144,7 +146,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 
 ### Resources and translations
 
-- Resolve files shipped with the app (locale, plugins, icon) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup.
+- Resolve files shipped with the app (locale, plugins) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup. The exception is `icon.ico`, which only the Windows front end reads, from next to the executable.
 - Every string a front end shows goes through the `translation` functions.
 - Always number the placeholders in a translated string (`{0}`, `{1}`, and so on, or `{0:.2f}` with a format), never `{}`, so translators can reorder them.
 - Give a setting a subtitle only when the feature is unclear to non-technical people who do not know yt-dlp. A subtitle says what the setting does, in plain everyday words:

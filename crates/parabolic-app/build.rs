@@ -10,16 +10,13 @@ fn main() -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
     let po = root.join("resources").join("po");
     let plugins = root.join("resources").join("yt-dlp-plugins");
-    let ico = root
-        .join("resources")
-        .join("org.nickvision.tubeconverter.ico");
     let out = PathBuf::from(env::var("OUT_DIR")?);
     let output = out
         .ancestors()
         .find(|directory| directory.ends_with("build"))
         .and_then(Path::parent)
         .ok_or("the cargo profile directory could not be found")?;
-    for path in [&root.join("crates"), &po, &plugins, &ico] {
+    for path in [&root.join("crates"), &po, &plugins] {
         println!("cargo:rerun-if-changed={}", path.display());
     }
     let mut sources: Vec<_> = files(&root.join("crates"))?
@@ -95,9 +92,35 @@ fn main() -> Result<(), Box<dyn Error>> {
             fs::copy(source.as_path(), destination)?;
         }
     }
-    fs::copy(&ico, output.join("icon.ico"))?;
+    #[cfg(target_os = "linux")]
+    {
+        let resources = root.join("resources");
+        let linux = resources.join("linux");
+        for path in [
+            &linux.join("icons"),
+            &linux.join("org.nickvision.tubeconverter.gresource.xml"),
+            &resources.join("org.nickvision.tubeconverter.svg"),
+            &resources.join("org.nickvision.tubeconverter-devel.svg"),
+            &resources.join("org.nickvision.tubeconverter-symbolic.svg"),
+        ] {
+            println!("cargo:rerun-if-changed={}", path.display());
+        }
+        run(Command::new("glib-compile-resources")
+            .arg("--sourcedir")
+            .arg(linux.join("icons"))
+            .arg("--target")
+            .arg(output.join("org.nickvision.tubeconverter.gresource"))
+            .arg(linux.join("org.nickvision.tubeconverter.gresource.xml")))?;
+    }
     #[cfg(target_os = "windows")]
-    windows_reactor_setup::as_self_contained();
+    {
+        let ico = root
+            .join("resources")
+            .join("org.nickvision.tubeconverter.ico");
+        println!("cargo:rerun-if-changed={}", ico.display());
+        fs::copy(ico, output.join("icon.ico"))?;
+        windows_reactor_setup::as_self_contained();
+    }
     Ok(())
 }
 

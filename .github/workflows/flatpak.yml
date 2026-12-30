@@ -20,7 +20,7 @@ jobs:
     name: "Build on Flatpak"
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
       options: --privileged
     strategy:
       fail-fast: false
@@ -29,7 +29,7 @@ jobs:
           - arch: x86_64
             runner: ubuntu-latest
           - arch: aarch64
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.variant.runner }}
     steps:
       - uses: actions/checkout@v7

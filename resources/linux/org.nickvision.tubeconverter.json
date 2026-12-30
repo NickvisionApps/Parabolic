@@ -1,8 +1,8 @@
 {
     "app-id" : "org.nickvision.tubeconverter",
-    "runtime" : "org.freedesktop.Platform",
-    "runtime-version" : "26.08",
-    "sdk" : "org.freedesktop.Sdk",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "50",
+    "sdk" : "org.gnome.Sdk",
     "sdk-extensions": [
         "org.freedesktop.Sdk.Extension.rust-stable"
     ],
@@ -160,7 +160,7 @@
                 "mkdir -p /app/share/locale /app/share/org.nickvision.tubeconverter",
                 "cp -r target/release/locale/. /app/share/locale",
                 "cp -r target/release/plugins /app/share/org.nickvision.tubeconverter/plugins",
-                "cp -r target/release/icon.ico /app/share/org.nickvision.tubeconverter",
+                "install -Dm644 target/release/org.nickvision.tubeconverter.gresource -t /app/share/org.nickvision.tubeconverter",
                 "install -Dm644 resources/linux/org.nickvision.tubeconverter.desktop -t /app/share/applications",
                 "install -Dm644 resources/linux/org.nickvision.tubeconverter.metainfo.xml -t /app/share/metainfo",
                 "install -Dm644 resources/org.nickvision.tubeconverter.svg -t /app/share/icons/hicolor/scalable/apps",

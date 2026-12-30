@@ -1,0 +1,83 @@
+use crate::views::main::PrbMainWindow;
+use adw::{
+    glib::{self, Object},
+    gtk::gio::{self, ActionEntry, ApplicationFlags},
+    prelude::*,
+    subclass::prelude::*,
+};
+use parabolic_core::app;
+
+pub mod imp {
+    use super::*;
+
+    #[derive(Debug, Default)]
+    pub struct PrbApplication;
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for PrbApplication {
+        type ParentType = adw::Application;
+        type Type = super::PrbApplication;
+
+        const NAME: &'static str = "PrbApplication";
+    }
+
+    impl AdwApplicationImpl for PrbApplication {}
+
+    impl ApplicationImpl for PrbApplication {
+        fn activate(&self) {
+            match self.obj().active_window() {
+                Some(window) => window.present(),
+                None => PrbMainWindow::new(&self.obj()).present(),
+            }
+        }
+
+        fn open(&self, _files: &[gio::File], _hint: &str) {
+            self.activate();
+        }
+
+        fn startup(&self) {
+            self.parent_startup();
+            self.obj().add_action_entries([ActionEntry::builder("quit")
+                .activate(|application: &super::PrbApplication, _, _| {
+                    for window in application.windows() {
+                        window.close();
+                    }
+                })
+                .build()]);
+            self.obj()
+                .set_accels_for_action("app.quit", &["<Control>q"]);
+            self.obj().set_accels_for_action("win.about", &["F1"]);
+            self.obj()
+                .set_accels_for_action("win.keyboard-shortcuts", &["<Control>question"]);
+            self.obj()
+                .set_accels_for_action("win.preferences", &["<Control>comma"]);
+            self.obj()
+                .set_accels_for_action("window.close", &["<Control>w"]);
+        }
+    }
+
+    impl GtkApplicationImpl for PrbApplication {}
+
+    impl ObjectImpl for PrbApplication {}
+}
+
+glib::wrapper! {
+    pub struct PrbApplication(ObjectSubclass<imp::PrbApplication>)
+        @extends adw::Application, gtk::Application, gio::Application,
+        @implements gio::ActionGroup, gio::ActionMap;
+}
+
+impl PrbApplication {
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+impl Default for PrbApplication {
+    fn default() -> Self {
+        Object::builder()
+            .property("application-id", app::ID)
+            .property("flags", ApplicationFlags::HANDLES_OPEN)
+            .build()
+    }
+}

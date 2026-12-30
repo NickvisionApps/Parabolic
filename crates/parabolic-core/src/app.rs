@@ -76,30 +76,31 @@ pub enum Error {
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
-    if let Some(info) = update::check_for_updates(
-        REPO_OWNER,
-        REPO_NAME,
-        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-        "NickvisionParabolic-arm64.AppImage",
-        #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-        "NickvisionParabolic-x64.AppImage",
-        #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
-        "NickvisionParabolic-arm64.dmg",
-        #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
-        "NickvisionParabolic-x64.dmg",
-        #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
-        "NickvisionParabolicSetup-arm64.exe",
-        #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-        "NickvisionParabolicSetup-x64.exe",
-        #[cfg(not(all(
-            any(target_os = "linux", target_os = "macos", target_os = "windows"),
-            any(target_arch = "aarch64", target_arch = "x86_64")
-        )))]
-        compile_error!("unsupported platform"),
-        config::update_options()?.allow_preview_updates(),
-        false,
-    )?
-    .filter(|update| update.version().cmp_precedence(&VERSION).is_gt())
+    if (!cfg!(target_os = "linux") || *DEPLOYMENT_MODE == DeploymentMode::AppImage)
+        && let Some(info) = update::check_for_updates(
+            REPO_OWNER,
+            REPO_NAME,
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            "NickvisionParabolic-arm64.AppImage",
+            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+            "NickvisionParabolic-x64.AppImage",
+            #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+            "NickvisionParabolic-arm64.dmg",
+            #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
+            "NickvisionParabolic-x64.dmg",
+            #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+            "NickvisionParabolicSetup-arm64.exe",
+            #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+            "NickvisionParabolicSetup-x64.exe",
+            #[cfg(not(all(
+                any(target_os = "linux", target_os = "macos", target_os = "windows"),
+                any(target_arch = "aarch64", target_arch = "x86_64")
+            )))]
+            compile_error!("unsupported platform"),
+            config::update_options()?.allow_preview_updates(),
+            false,
+        )?
+        .filter(|update| update.version().cmp_precedence(&VERSION).is_gt())
     {
         return Ok(Some(info));
     }
@@ -274,23 +275,6 @@ pub fn download_update(
         }
         _ => Err(Error::InvalidAsset),
     }
-}
-
-pub fn icon_ico_path() -> PathBuf {
-    env::current_exe()
-        .ok()
-        .and_then(|path| {
-            path.parent().map(|directory| match *DEPLOYMENT_MODE {
-                DeploymentMode::AppImage | DeploymentMode::Flatpak => {
-                    directory.join("..").join("share").join(ID).join("icon.ico")
-                }
-                DeploymentMode::Local | DeploymentMode::Wsl => directory.join("icon.ico"),
-                DeploymentMode::MacOsBundle => {
-                    directory.join("..").join("Resources").join("icon.ico")
-                }
-            })
-        })
-        .unwrap_or_default()
 }
 
 fn redact(value: &mut Value) {

@@ -4,7 +4,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 ## Module map
 
-- `app`: constants, deployment mode, downloading any update (Parabolic, yt-dlp or Deno) and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
+- `app`: constants, deployment mode, checking for and downloading any update (Parabolic, yt-dlp or Deno; on Linux only an AppImage checks for Parabolic itself) and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
 - `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. Saving translation options reloads the catalog. Old `config.json` files are not imported.
 - `window`: theme, window geometry and sidebar state.
 - `tours`: which tours the user has completed, and the app version that completed each. Each `Tour` discriminant is its database key.

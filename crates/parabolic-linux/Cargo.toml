@@ -7,4 +7,8 @@ repository.workspace = true
 version.workspace = true
 
 [dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_9"] }
+async-channel = "2.5"
+gtk = { package = "gtk4", version = "0.11", features = ["gnome_50"] }
 parabolic-core = { workspace = true }
+pulldown-cmark = { workspace = true, features = ["html"] }

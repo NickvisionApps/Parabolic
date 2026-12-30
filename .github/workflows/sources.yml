@@ -24,7 +24,7 @@ jobs:
     if: ${{ github.event.pull_request.user.login != 'weblate' }}
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
       options: --privileged
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +39,7 @@ jobs:
           PYTHONHASHSEED: "0"
         run: |
           version=$(grep -oP 'yt-dlp/releases/download/\K[^/]+' .github/workflows/linux.yml)
-          python3 /tmp/flatpak-pip-generator.py --runtime=org.freedesktop.Sdk//26.08 --prefer-wheels=curl_cffi --output resources/linux/python3-modules "yt-dlp[default,curl-cffi]==$version"
+          python3 /tmp/flatpak-pip-generator.py --runtime=org.gnome.Sdk//50 --prefer-wheels=curl_cffi --output resources/linux/python3-modules "yt-dlp[default,curl-cffi]==$version"
       - uses: actions/upload-artifact@v7
         with:
           name: python3-modules
