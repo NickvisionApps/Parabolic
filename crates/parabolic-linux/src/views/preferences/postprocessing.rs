@@ -207,10 +207,10 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             let page = self.obj().clone();
-            page.set_title(&translation::_g("Postprocessing"));
+            page.set_title(&translation::_g("Processing"));
             page.set_icon_name(Some("wrench-symbolic"));
-            let files_group = adw::PreferencesGroup::builder()
-                .title(translation::_g("Files"))
+            let postprocessing_group = adw::PreferencesGroup::builder()
+                .title(translation::_g("Postprocessing"))
                 .build();
             match config::postprocessing_options() {
                 Ok(options) => {
@@ -238,7 +238,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&threads_row);
+                    postprocessing_group.add(&threads_row);
                     let metadata_row = adw::SwitchRow::builder()
                         .title(translation::_g("Embed Metadata"))
                         .subtitle(translation::_g(
@@ -260,7 +260,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&metadata_row);
+                    postprocessing_group.add(&metadata_row);
                     let source_data_row = adw::SwitchRow::builder()
                         .title(translation::_g("Remove Source Data"))
                         .subtitle(translation::_g(
@@ -282,7 +282,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&source_data_row);
+                    postprocessing_group.add(&source_data_row);
                     let thumbnails_row = adw::ExpanderRow::builder()
                         .title(translation::_g("Embed Thumbnails"))
                         .subtitle(translation::_g(
@@ -327,7 +327,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&thumbnails_row);
+                    postprocessing_group.add(&thumbnails_row);
                     let chapters_row = adw::SwitchRow::builder()
                         .title(translation::_g("Embed Chapters"))
                         .subtitle(translation::_g(
@@ -349,7 +349,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&chapters_row);
+                    postprocessing_group.add(&chapters_row);
                     let subtitles_row = adw::SwitchRow::builder()
                         .title(translation::_g("Embed Subtitles"))
                         .subtitle(translation::_g(
@@ -371,7 +371,7 @@ pub mod imp {
                             }
                         }
                     ));
-                    files_group.add(&subtitles_row);
+                    postprocessing_group.add(&subtitles_row);
                 }
                 Err(error) => {
                     glib::idle_add_local_once(clone!(
@@ -381,7 +381,7 @@ pub mod imp {
                     ));
                 }
             }
-            page.add(&files_group);
+            page.add(&postprocessing_group);
             self.arguments_group
                 .set_title(&translation::_g("Arguments"));
             self.arguments_group.set_description(Some(&translation::_g(
