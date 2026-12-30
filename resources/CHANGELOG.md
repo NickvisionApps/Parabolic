@@ -1,5 +1,5 @@
 ## 🚀 Highlights
-Parabolic has been **rewritten in Rust**, with a native interface for each platform (Windows, macOS, and Linux).
+Parabolic has been **rewritten in Rust**, with a native interface for each platform (Windows, macOS, and Linux). Unfortunately, your configuration and credentials will need to be set up again because the new version stores them in an incompatible way.
 
 ## ✨ New
 - Download media with yt-dlp 2026.12.12

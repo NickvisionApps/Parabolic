@@ -17,7 +17,6 @@ pub enum Error {
 pub enum Tour {
     LegalDisclaimer = 0,
     Changelog = 1,
-    NewRustEngine = 2,
 }
 
 pub fn clear_all() -> Result<(), Error> {
