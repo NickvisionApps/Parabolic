@@ -29,7 +29,8 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
   - for each `.rs` file, swap strings of 40 characters or more for 40-character placeholders, run `rustfmt --edition 2024` on the result and restore them;
   - run `cargo fmt --all`, then check that only whitespace, commas, braces and semicolons changed and that no line over 100 characters holds anything but a string that cannot be wrapped.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
-- Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`); alphabetize them and their `match` arms.
+- Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`).
+- The root guide's Layout rules apply to every view enum, `...Message`, `...Dialog` and the rest: alphabetize the variants and the matching `match` arms, and put a new one in its place, not at the end.
 - Run slow work with `context.spawn_background`, mapping its `Result` straight to a message: the success variant carries the value and the error variant `error.to_string()`.
 - A setting view reads its options group in `view`, falling back with `unwrap_or_default()`, and reports load errors from `create` and `update`. `update` chains the load and the save so both errors are handled once, and `DialogClosed` only clears the error, so a dialog for a load that keeps failing can be closed.
 - Menu item keys and navigation tags are lowercase strings (`"about"`); separators are `"separator-1"`, `"separator-2"`.
@@ -37,7 +38,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 ## Dialogs and buttons
 
 - WinUI throws if a second `ContentDialog` is opened while one is open in a window. `windows-reactor` 0.101 queues the dialogs set with `content_dialog`, so two may be in the element tree; never call `ShowAsync` yourself.
-- A footer button that leads to another screen sets a new `Dialog` variant, and the dialog reopens. A found update waits for any open dialog.
+- A footer button that leads to another screen sets a new `MainViewDialog` variant, and the dialog reopens. A found update waits for any open dialog.
 - A removal confirmation has the action as the primary button, Cancel as the close button and the close button as the default.
 - A missing value gets no message: disable the primary button until the required fields hold more than spaces. Check a filled-in value, such as a name already taken, when the button is clicked: the dialog stays open with a message until the value changes. `windows-reactor` 0.101 cannot cancel a close, so the component keeps the dialog declared open and it shows again.
 - Give scrolled dialog content a 16 px right margin so the scroll bar does not cover it.

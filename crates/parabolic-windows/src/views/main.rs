@@ -33,7 +33,7 @@ use windows_reactor::{
 };
 
 #[derive(Debug)]
-pub enum Dialog {
+enum MainViewDialog {
     About,
     Changelog,
     Debug(String),
@@ -54,9 +54,9 @@ pub enum MainViewMessage {
     DebuggingInformationLoaded(String),
     DeveloperMenuItemClicked(String),
     DialogClosed(ContentDialogResult),
-    LegalDisclaimerClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     InfoBarClosed,
+    LegalDisclaimerClosed(ContentDialogResult),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
     NavigationPaneTagChanged(Option<String>),
@@ -81,7 +81,7 @@ enum MainViewPage {
 pub struct MainView {
     checking_for_updates: bool,
     content_alignment: ContentAlignment,
-    dialog: Option<Dialog>,
+    dialog: Option<MainViewDialog>,
     download_token: process::CancellationToken,
     info_bar: Option<MainViewInfoBar>,
     navigation_current_page: MainViewPage,
@@ -153,20 +153,20 @@ impl Component for MainView {
             update_requested: false,
         };
         if let Err(error) = translation::use_user_language() {
-            this.dialog = Some(Dialog::Error(error.to_string()));
+            this.dialog = Some(MainViewDialog::Error(error.to_string()));
         }
         match tours::is_completed(Tour::LegalDisclaimer, false) {
             Ok(complete) => this.show_legal_disclaimer = !complete,
-            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
         }
         match tours::is_completed(Tour::Changelog, true) {
             Ok(true) => {}
             Ok(false) => {
                 if this.dialog.is_none() {
-                    this.dialog = Some(Dialog::Changelog);
+                    this.dialog = Some(MainViewDialog::Changelog);
                 }
             }
-            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
         }
         match config::update_options() {
             Ok(options) => {
@@ -174,7 +174,7 @@ impl Component for MainView {
                     this.check_for_updates(false, context);
                 }
             }
-            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
         }
         this
     }
@@ -182,8 +182,8 @@ impl Component for MainView {
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
             MainViewMessage::DebuggingInformationLoaded(information) => {
-                if let Some(Dialog::Loading) = self.dialog {
-                    self.dialog = Some(Dialog::Debug(information));
+                if let Some(MainViewDialog::Loading) = self.dialog {
+                    self.dialog = Some(MainViewDialog::Debug(information));
                 }
             }
             MainViewMessage::DeveloperMenuItemClicked(key) => match key.as_str() {
@@ -191,18 +191,20 @@ impl Component for MainView {
                 "mark-ytdlp-outdated" => ytdlp::mark_outdated(),
                 "reset-tours" => {
                     if let Err(error) = tours::clear_all() {
-                        self.dialog = Some(Dialog::Error(error.to_string()));
+                        self.dialog = Some(MainViewDialog::Error(error.to_string()));
                     }
                 }
                 _ => {}
             },
             MainViewMessage::DialogClosed(result) => {
                 self.dialog = match self.dialog.take() {
-                    Some(Dialog::Changelog) => match tours::complete(Tour::Changelog) {
+                    Some(MainViewDialog::Changelog) => match tours::complete(Tour::Changelog) {
                         Ok(()) => None,
-                        Err(error) => Some(Dialog::Error(error.to_string())),
+                        Err(error) => Some(MainViewDialog::Error(error.to_string())),
                     },
-                    Some(Dialog::Debug(information)) if result == ContentDialogResult::Primary => {
+                    Some(MainViewDialog::Debug(information))
+                        if result == ContentDialogResult::Primary =>
+                    {
                         match DataPackage::new().and_then(|package| {
                             package.SetText(&HSTRING::from(information))?;
                             Clipboard::SetContent(&package).map(|()| {
@@ -210,35 +212,27 @@ impl Component for MainView {
                             })
                         }) {
                             Ok(()) => None,
-                            Err(error) => Some(Dialog::Error(error.to_string())),
+                            Err(error) => Some(MainViewDialog::Error(error.to_string())),
                         }
                     }
-                    Some(Dialog::UpdateAvailable(info))
+                    Some(MainViewDialog::UpdateAvailable(info))
                         if result == ContentDialogResult::Primary =>
                     {
                         self.download_update(info.as_ref().clone(), context);
-                        Some(Dialog::UpdateDownloading(info, 0))
+                        Some(MainViewDialog::UpdateDownloading(info, 0))
                     }
-                    Some(Dialog::UpdateDownloading(..)) => {
+                    Some(MainViewDialog::UpdateDownloading(..)) => {
                         self.download_token.cancel();
                         None
                     }
                     _ => None,
                 }
             }
-            MainViewMessage::LegalDisclaimerClosed(result) => {
-                self.show_legal_disclaimer = false;
-                if result == ContentDialogResult::Primary
-                    && let Err(error) = tours::complete(Tour::LegalDisclaimer)
-                {
-                    self.dialog = Some(Dialog::Error(error.to_string()));
-                }
-            }
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
-                "about" => self.dialog = Some(Dialog::About),
-                "changelog" => self.dialog = Some(Dialog::Changelog),
+                "about" => self.dialog = Some(MainViewDialog::About),
+                "changelog" => self.dialog = Some(MainViewDialog::Changelog),
                 "debugging" => {
-                    self.dialog = Some(Dialog::Loading);
+                    self.dialog = Some(MainViewDialog::Loading);
                     context.spawn_background(|_| {
                         MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
                     });
@@ -262,6 +256,14 @@ impl Component for MainView {
                 _ => {}
             },
             MainViewMessage::InfoBarClosed => self.info_bar = None,
+            MainViewMessage::LegalDisclaimerClosed(result) => {
+                self.show_legal_disclaimer = false;
+                if result == ContentDialogResult::Primary
+                    && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+                {
+                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
+                }
+            }
             MainViewMessage::NavigationPaneBackRequested => {
                 if let Some(previous_page) = self.navigation_page_history.pop() {
                     self.navigation_current_page = previous_page;
@@ -301,7 +303,9 @@ impl Component for MainView {
                             Ok(_) => {
                                 let _ = context.close_window();
                             }
-                            Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
+                            Err(error) => {
+                                self.dialog = Some(MainViewDialog::Error(error.to_string()))
+                            }
                         }
                     } else {
                         self.info_bar = Some(MainViewInfoBar::DependencyUpdated(info));
@@ -310,19 +314,19 @@ impl Component for MainView {
             }
             MainViewMessage::UpdateDownloadFailed(error, token) => {
                 if !token.is_cancelled() {
-                    self.dialog = Some(Dialog::Error(error));
+                    self.dialog = Some(MainViewDialog::Error(error));
                 }
             }
             MainViewMessage::UpdateDownloadProgressed(value, token) => {
                 if !token.is_cancelled()
-                    && let Some(Dialog::UpdateDownloading(_, progress)) = &mut self.dialog
+                    && let Some(MainViewDialog::UpdateDownloading(_, progress)) = &mut self.dialog
                 {
                     *progress = value;
                 }
             }
             MainViewMessage::UpdateError(error) => {
                 if self.update_requested {
-                    self.dialog = Some(Dialog::Error(error));
+                    self.dialog = Some(MainViewDialog::Error(error));
                 }
                 self.checking_for_updates = false;
                 self.update_requested = false;
@@ -337,10 +341,10 @@ impl Component for MainView {
                         placement.maximized,
                     ));
                     if let Err(error) = config::set_window_options(options) {
-                        self.dialog = Some(Dialog::Error(error.to_string()));
+                        self.dialog = Some(MainViewDialog::Error(error.to_string()));
                     }
                 }
-                Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
+                Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
             },
             MainViewMessage::WindowResized(width) => {
                 self.content_alignment = if width < 792.0 {
@@ -353,7 +357,7 @@ impl Component for MainView {
         if self.dialog.is_none()
             && let Some(info) = self.pending_update.take()
         {
-            self.dialog = Some(Dialog::UpdateAvailable(info));
+            self.dialog = Some(MainViewDialog::UpdateAvailable(info));
         }
     }
 
@@ -599,7 +603,7 @@ impl Component for MainView {
                     .on_closed(context.message(MainViewMessage::InfoBarClosed)),
             ))
             .content_dialog(match &self.dialog {
-                Some(Dialog::About) => ContentDialog::new()
+                Some(MainViewDialog::About) => ContentDialog::new()
                     .is_open(true)
                     .title(translation::_g("About"))
                     .content(
@@ -639,7 +643,7 @@ impl Component for MainView {
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
-                Some(Dialog::Changelog) => MarkdownDialog::new()
+                Some(MainViewDialog::Changelog) => MarkdownDialog::new()
                     .title(translation::_g("What's New?"))
                     .description(translation::_f("Version {0}", &[&*app::VERSION]))
                     .text(app::CHANGELOG)
@@ -647,7 +651,7 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(Dialog::Debug(information)) => MarkdownDialog::new()
+                Some(MainViewDialog::Debug(information)) => MarkdownDialog::new()
                     .title(translation::_g("Debugging Information"))
                     .text(information.clone())
                     .primary_button_text(translation::_g("Copy"))
@@ -655,16 +659,16 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(Dialog::Error(error)) => ErrorDialog::new()
+                Some(MainViewDialog::Error(error)) => ErrorDialog::new()
                     .error(Some(error.clone()))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(Dialog::Loading) => LoadingDialog::new()
+                Some(MainViewDialog::Loading) => LoadingDialog::new()
                     .title(translation::_g("Loading Debugging Information"))
                     .description(translation::_g("Scanning your environment…"))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(Dialog::UpdateAvailable(info)) => {
+                Some(MainViewDialog::UpdateAvailable(info)) => {
                     let mut description = if info.owner() == app::REPO_OWNER {
                         translation::_f("Version {0}", &[info.version()])
                     } else {
@@ -705,7 +709,7 @@ impl Component for MainView {
                         .on_closed(context.callback(MainViewMessage::DialogClosed))
                         .into()
                 }
-                Some(Dialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
+                Some(MainViewDialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
                     .title(match info.owner() {
                         "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
                         "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
