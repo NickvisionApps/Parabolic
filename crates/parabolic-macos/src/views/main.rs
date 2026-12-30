@@ -8,7 +8,7 @@ use objc2::{
     runtime::ProtocolObject, sel,
 };
 use objc2_app_kit::{
-    NSAlert, NSApplication, NSBackingStoreType, NSButton, NSControlSize, NSImage, NSModalResponse,
+    NSAlert, NSApplication, NSBackingStoreType, NSButton, NSControlSize, NSModalResponse,
     NSProgressIndicator, NSProgressIndicatorStyle, NSTitlebarSeparatorStyle, NSToolbar,
     NSToolbarDelegate, NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
     NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
@@ -49,11 +49,9 @@ define_class!(
     unsafe impl NSToolbarDelegate for MainWindowController {
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            NSArray::from_slice(&[
-                ns_string!("update"),
-                unsafe { NSToolbarFlexibleSpaceItemIdentifier },
-                unsafe { NSToolbarSpaceItemIdentifier },
-            ])
+            NSArray::from_slice(&[unsafe { NSToolbarFlexibleSpaceItemIdentifier }, unsafe {
+                NSToolbarSpaceItemIdentifier
+            }])
         }
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
@@ -66,36 +64,24 @@ define_class!(
             &self,
             _toolbar: &NSToolbar,
             identifier: &NSString,
-            will_be_inserted: bool,
+            _will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
-            if identifier == ns_string!("update") {
+            if identifier == ns_string!("update") && self.ivars().update_requested.get() {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
                 item.setLabel(&NSString::from_str(&translation::_g("Update")));
-                item.setPaletteLabel(&NSString::from_str(&translation::_g("Update")));
-                if self.ivars().update_requested.get() {
-                    let spinner = NSProgressIndicator::new(self.mtm());
-                    spinner.setStyle(NSProgressIndicatorStyle::Spinning);
-                    spinner.setControlSize(NSControlSize::Small);
-                    unsafe { spinner.startAnimation(None) };
-                    item.setToolTip(Some(&NSString::from_str(&translation::_g(
-                        "Checking for updates…",
-                    ))));
-                    item.setView(Some(&spinner));
-                    item.setBordered(false);
-                    Some(item)
-                } else {
-                    item.setImage(
-                        NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                            ns_string!("desktopcomputer.and.arrow.down"),
-                            Some(&NSString::from_str(&translation::_g("Update"))),
-                        )
-                        .as_deref(),
-                    );
-                    (!will_be_inserted).then_some(item)
-                }
+                let spinner = NSProgressIndicator::new(self.mtm());
+                spinner.setStyle(NSProgressIndicatorStyle::Spinning);
+                spinner.setControlSize(NSControlSize::Small);
+                unsafe { spinner.startAnimation(None) };
+                item.setToolTip(Some(&NSString::from_str(&translation::_g(
+                    "Checking for updates…",
+                ))));
+                item.setView(Some(&spinner));
+                item.setBordered(false);
+                Some(item)
             } else {
                 None
             }
