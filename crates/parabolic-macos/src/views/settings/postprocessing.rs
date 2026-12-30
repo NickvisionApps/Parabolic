@@ -44,6 +44,7 @@ enum ArgumentsViewControllerSelection {
 #[derive(Debug, Default)]
 struct ArgumentsViewControllerIvars {
     args_field: OnceCell<Retained<NSTextField>>,
+    done_button: OnceCell<Retained<NSButton>>,
     error_label: OnceCell<Retained<NSTextField>>,
     error_row: OnceCell<Retained<NSGridRow>>,
     executable_popup: OnceCell<Retained<NSPopUpButton>>,
@@ -73,7 +74,7 @@ define_class!(
     unsafe impl NSControlTextEditingDelegate for ArgumentsViewController {
         #[unsafe(method(controlTextDidChange:))]
         fn control_text_did_change(&self, _notification: &NSNotification) {
-            self.save(false);
+            self.save();
         }
     }
 
@@ -182,17 +183,12 @@ define_class!(
     impl ArgumentsViewController {
         #[unsafe(method(argumentChanged:))]
         fn argument_changed(&self, _sender: &NSPopUpButton) {
-            self.save(false);
+            self.save();
         }
 
         #[unsafe(method(done:))]
         fn done(&self, _sender: &NSButton) {
-            if self.is_new() {
-                self.save(true);
-            }
-            if !self.is_new()
-                && let Some(presenter) = unsafe { self.presentingViewController() }
-            {
+            if let Some(presenter) = unsafe { self.presentingViewController() } {
                 presenter.dismissViewController(self);
             }
         }
@@ -200,13 +196,8 @@ define_class!(
         #[unsafe(method(listSegmentClicked:))]
         fn list_segment_clicked(&self, sender: &NSSegmentedControl) {
             if sender.selectedSegment() == 0 {
-                if self.is_new() {
-                    self.save(true);
-                }
-                if !self.is_new() {
-                    self.show(Some(ArgumentsViewControllerSelection::New));
-                    self.reload_table();
-                }
+                self.show(Some(ArgumentsViewControllerSelection::New));
+                self.reload_table();
                 if let Some(window) = self.view().window()
                     && let Some(name_field) = self.ivars().name_field.get()
                 {
@@ -461,6 +452,7 @@ define_class!(
                 constraint.setActive(true);
             }
             self.ivars().args_field.get_or_init(|| args_field);
+            self.ivars().done_button.get_or_init(|| done_button);
             self.ivars().error_label.get_or_init(|| error_label);
             self.ivars().error_row.get_or_init(|| error_row);
             self.ivars()
@@ -786,8 +778,9 @@ impl ArgumentsViewController {
         }
     }
 
-    fn save(&self, completing: bool) {
+    fn save(&self) {
         if let Some(args_field) = self.ivars().args_field.get()
+            && let Some(done_button) = self.ivars().done_button.get()
             && let Some(error_label) = self.ivars().error_label.get()
             && let Some(error_row) = self.ivars().error_row.get()
             && let Some(executable_popup) = self.ivars().executable_popup.get()
@@ -801,7 +794,9 @@ impl ArgumentsViewController {
             };
             match config::postprocessing_options() {
                 Ok(mut options) => {
+                    let args = args_field.stringValue().to_string();
                     let name = name_field.stringValue().to_string();
+                    let blank = args.is_empty() && name.is_empty();
                     let argument = Argument::new(
                         name.clone(),
                         Step::VARIANTS
@@ -812,13 +807,15 @@ impl ArgumentsViewController {
                             .get(executable_popup.indexOfSelectedItem() as usize)
                             .copied()
                             .unwrap_or_default(),
-                        args_field.stringValue().to_string(),
+                        args,
                     );
-                    let message = match if let Some(previous_name) = &previous_name {
+                    let result = if let Some(previous_name) = &previous_name {
                         options.update_argument(previous_name, argument)
                     } else {
                         options.add_argument(argument)
-                    } {
+                    };
+                    done_button.setEnabled(result.is_ok() || (previous_name.is_none() && blank));
+                    let message = match result {
                         Ok(()) => {
                             if let Err(error) = config::set_postprocessing_options(options) {
                                 ErrorAlert::new(error.to_string(), self.mtm()).run();
@@ -831,13 +828,7 @@ impl ArgumentsViewController {
                             }
                             None
                         }
-                        Err(Error::EmptyArgs) => {
-                            (completing || previous_name.is_some()).then(|| {
-                                translation::_g("The arguments of the argument cannot be empty")
-                            })
-                        }
-                        Err(Error::EmptyName) => (completing || previous_name.is_some())
-                            .then(|| translation::_g("The name of the argument cannot be empty")),
+                        Err(Error::EmptyArgs | Error::EmptyName) => None,
                         Err(Error::NameTaken) => {
                             Some(translation::_g("An argument with that name already exists"))
                         }
@@ -869,6 +860,7 @@ impl ArgumentsViewController {
 
     fn show(&self, selection: Option<ArgumentsViewControllerSelection>) {
         if let Some(args_field) = self.ivars().args_field.get()
+            && let Some(done_button) = self.ivars().done_button.get()
             && let Some(error_row) = self.ivars().error_row.get()
             && let Some(executable_popup) = self.ivars().executable_popup.get()
             && let Some(name_field) = self.ivars().name_field.get()
@@ -899,6 +891,7 @@ impl ArgumentsViewController {
             executable_popup.setEnabled(selection.is_some());
             name_field.setEnabled(selection.is_some());
             step_popup.setEnabled(selection.is_some());
+            done_button.setEnabled(true);
             error_row.setHidden(true);
         }
         *self.ivars().selection.borrow_mut() = selection;
@@ -924,6 +917,7 @@ impl ArgumentsViewController {
 
     fn update_list_control(&self) {
         if let Some(list_control) = self.ivars().list_control.get() {
+            list_control.setEnabled_forSegment(!self.is_new(), 0);
             list_control.setEnabled_forSegment(self.ivars().selection.borrow().is_some(), 1);
         }
     }

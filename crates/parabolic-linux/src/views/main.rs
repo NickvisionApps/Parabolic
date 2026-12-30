@@ -419,12 +419,9 @@ impl PrbMainWindow {
                 _ => translation::_p("AppName", "Parabolic"),
             },
             &message,
-            &format!(
-                "{}\n\n[{}]({})",
-                info.changelog(),
-                translation::_g("View on GitHub"),
-                info.release_url()
-            ),
+            info.changelog(),
+            &translation::_g("View on GitHub"),
+            &info.release_url(),
             &translation::_g("Download"),
         );
         if dialog.choose(self).await {

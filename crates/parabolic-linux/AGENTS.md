@@ -12,10 +12,10 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
 - `src/views/main.rs`: `PrbMainWindow`, the window, main menu, Keyboard Shortcuts (add each new app shortcut to it), About, update flow and tours. Only an update check from the menu shows a spinner, "No Update Available" or an error.
-- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
+- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. A combo row with a long subtitle turns off ellipsizing on the default factory's label before its model is set, or its selected value is cut off. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Close it with `force_close`.
-- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with Cancel and one action button in the header bar, no default widget and focus on Cancel, for release notes. `appstream` keeps only the tags `adw::AboutDialog` accepts.
+- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with Cancel and one action button in the header bar, no default widget and focus on Cancel, for release notes. Its labels hold no links, only a `gtk::LinkButton` below them: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.
 
 ## Widgets and subclassing
 
@@ -49,6 +49,7 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 - Use `pill` only for a primary text button in open space.
 - Outside header bars a button has an icon or a label, not both. Buttons side by side are the same width, and a window uses at most two widths.
 - Make a button insensitive rather than showing an error after a click.
+- Show a validation message only for an entered value that is wrong, such as a name already taken, in the title of its entry row as it is typed ("Name (Already Exists)"), with the `error` style class on the row and no separate label. A missing value gets no message: the insensitive button covers it, and a message would appear before its field is reached.
 - Open a dialog only for a user action. The launch tours and the automatic update prompt are the exceptions.
 
 ## Icons

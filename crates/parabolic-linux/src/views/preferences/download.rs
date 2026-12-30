@@ -247,8 +247,23 @@ pub mod imp {
                         .subtitle(translation::_g(
                             "Use your sign-ins from this browser to reach private or age-restricted media.",
                         ))
-                        .model(&browser_model)
                         .build();
+                    if let Some(factory) = browser_row
+                        .factory()
+                        .and_downcast::<gtk::SignalListItemFactory>()
+                    {
+                        factory.connect_setup(|_, item| {
+                            if let Some(label) = item
+                                .downcast_ref::<gtk::ListItem>()
+                                .and_then(|item| item.child())
+                                .and_then(|child| child.first_child())
+                                .and_downcast::<gtk::Label>()
+                            {
+                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+                            }
+                        });
+                    }
+                    browser_row.set_model(Some(&browser_model));
                     browser_row.set_selected(
                         cookies::Browser::VARIANTS
                             .iter()
@@ -290,6 +305,7 @@ pub mod imp {
                     ));
                     file_label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
                     file_label.set_max_width_chars(16);
+                    file_label.set_width_chars(16);
                     file_label.add_css_class("dimmed");
                     let browse_button = gtk::Button::from_icon_name("document-open-symbolic");
                     browse_button.set_tooltip_text(Some(&translation::_g("Browse")));

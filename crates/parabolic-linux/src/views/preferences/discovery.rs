@@ -41,8 +41,23 @@ pub mod imp {
                         .subtitle(translation::_g(
                             "Offer video formats only with this codec, or fall back to all codecs when none match.",
                         ))
-                        .model(&video_codec_model)
                         .build();
+                    if let Some(factory) = video_codec_row
+                        .factory()
+                        .and_downcast::<gtk::SignalListItemFactory>()
+                    {
+                        factory.connect_setup(|_, item| {
+                            if let Some(label) = item
+                                .downcast_ref::<gtk::ListItem>()
+                                .and_then(|item| item.child())
+                                .and_then(|child| child.first_child())
+                                .and_downcast::<gtk::Label>()
+                            {
+                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+                            }
+                        });
+                    }
+                    video_codec_row.set_model(Some(&video_codec_model));
                     video_codec_row.set_selected(
                         video::Codec::VARIANTS
                             .iter()
@@ -75,8 +90,23 @@ pub mod imp {
                         .subtitle(translation::_g(
                             "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
                         ))
-                        .model(&frame_rate_model)
                         .build();
+                    if let Some(factory) = frame_rate_row
+                        .factory()
+                        .and_downcast::<gtk::SignalListItemFactory>()
+                    {
+                        factory.connect_setup(|_, item| {
+                            if let Some(label) = item
+                                .downcast_ref::<gtk::ListItem>()
+                                .and_then(|item| item.child())
+                                .and_then(|child| child.first_child())
+                                .and_downcast::<gtk::Label>()
+                            {
+                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+                            }
+                        });
+                    }
+                    frame_rate_row.set_model(Some(&frame_rate_model));
                     frame_rate_row.set_selected(
                         video::FrameRate::VARIANTS
                             .iter()
@@ -109,8 +139,23 @@ pub mod imp {
                         .subtitle(translation::_g(
                             "Offer audio formats only with this codec, or fall back to all codecs when none match.",
                         ))
-                        .model(&audio_codec_model)
                         .build();
+                    if let Some(factory) = audio_codec_row
+                        .factory()
+                        .and_downcast::<gtk::SignalListItemFactory>()
+                    {
+                        factory.connect_setup(|_, item| {
+                            if let Some(label) = item
+                                .downcast_ref::<gtk::ListItem>()
+                                .and_then(|item| item.child())
+                                .and_then(|child| child.first_child())
+                                .and_downcast::<gtk::Label>()
+                            {
+                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+                            }
+                        });
+                    }
+                    audio_codec_row.set_model(Some(&audio_codec_model));
                     audio_codec_row.set_selected(
                         audio::Codec::VARIANTS
                             .iter()
@@ -143,8 +188,23 @@ pub mod imp {
                         .subtitle(translation::_g(
                             "Save subtitles in this format. Any saves them as VTT.",
                         ))
-                        .model(&subtitle_format_model)
                         .build();
+                    if let Some(factory) = subtitle_format_row
+                        .factory()
+                        .and_downcast::<gtk::SignalListItemFactory>()
+                    {
+                        factory.connect_setup(|_, item| {
+                            if let Some(label) = item
+                                .downcast_ref::<gtk::ListItem>()
+                                .and_then(|item| item.child())
+                                .and_then(|child| child.first_child())
+                                .and_downcast::<gtk::Label>()
+                            {
+                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+                            }
+                        });
+                    }
+                    subtitle_format_row.set_model(Some(&subtitle_format_model));
                     subtitle_format_row.set_selected(
                         subtitle::Type::VARIANTS
                             .iter()

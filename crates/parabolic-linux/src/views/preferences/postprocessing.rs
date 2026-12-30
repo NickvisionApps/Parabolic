@@ -19,7 +19,6 @@ pub mod imp {
     pub struct PrbArgumentDialog {
         args_row: adw::EntryRow,
         button: gtk::Button,
-        error_label: gtk::Label,
         executable_row: adw::ComboRow,
         name_row: adw::EntryRow,
         original: RefCell<Option<String>>,
@@ -33,10 +32,6 @@ pub mod imp {
 
         pub fn button(&self) -> &gtk::Button {
             &self.button
-        }
-
-        pub fn error_label(&self) -> &gtk::Label {
-            &self.error_label
         }
 
         pub fn executable_row(&self) -> &adw::ComboRow {
@@ -111,8 +106,6 @@ pub mod imp {
                 dialog,
                 move |_| dialog.validate()
             ));
-            self.error_label.add_css_class("error");
-            self.error_label.set_wrap(true);
             self.button.add_css_class("suggested-action");
             self.button.connect_clicked(clone!(
                 #[weak]
@@ -154,13 +147,10 @@ pub mod imp {
             group.add(&self.step_row);
             group.add(&self.executable_row);
             group.add(&self.args_row);
-            let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
-            content.set_margin_bottom(12);
-            content.set_margin_end(12);
-            content.set_margin_start(12);
-            content.set_margin_top(12);
-            content.append(&group);
-            content.append(&self.error_label);
+            group.set_margin_bottom(12);
+            group.set_margin_end(12);
+            group.set_margin_start(12);
+            group.set_margin_top(12);
             let toolbar_view = adw::ToolbarView::new();
             let header_bar = adw::HeaderBar::new();
             header_bar.set_show_end_title_buttons(false);
@@ -176,7 +166,7 @@ pub mod imp {
             header_bar.pack_start(&cancel_button);
             header_bar.pack_end(&self.button);
             toolbar_view.add_top_bar(&header_bar);
-            toolbar_view.set_content(Some(&content));
+            toolbar_view.set_content(Some(&group));
             dialog.set_child(Some(&toolbar_view));
             dialog.set_default_widget(Some(&self.button));
             dialog.set_focus(Some(&self.name_row));
@@ -491,26 +481,15 @@ impl PrbArgumentDialog {
             None => options.add_argument(argument),
         };
         self.imp().button().set_sensitive(result.is_ok());
-        let message = match result {
-            Err(Error::EmptyArgs) => {
-                translation::_g("The arguments of the argument cannot be empty")
-            }
-            Err(Error::EmptyName) => {
-                if self.imp().original().is_none()
-                    && self.imp().args_row().text().is_empty()
-                    && self.imp().name_row().text().is_empty()
-                {
-                    String::new()
-                } else {
-                    translation::_g("The name of the argument cannot be empty")
-                }
-            }
-            Err(Error::NameTaken) => translation::_g("An argument with that name already exists"),
-            Err(Error::NotFound) => translation::_g("An argument with that name does not exist"),
-            Ok(()) => String::new(),
-        };
-        self.imp().error_label().set_label(&message);
-        self.imp().error_label().set_visible(!message.is_empty());
+        if matches!(result, Err(Error::NameTaken)) {
+            self.imp().name_row().add_css_class("error");
+            self.imp()
+                .name_row()
+                .set_title(&translation::_g("Name (Already Exists)"));
+        } else {
+            self.imp().name_row().remove_css_class("error");
+            self.imp().name_row().set_title(&translation::_g("Name"));
+        }
     }
 }
 
@@ -525,11 +504,9 @@ impl PrbPostprocessingPage {
         }
         let options = config::postprocessing_options().unwrap_or_default();
         for argument in options.arguments() {
-            let row = adw::ActionRow::builder()
-                .use_markup(false)
-                .title(argument.name())
-                .subtitle(argument.to_argument_string())
-                .build();
+            let row = adw::ActionRow::builder().use_markup(false).build();
+            row.set_title(argument.name());
+            row.set_subtitle(&argument.to_argument_string());
             let edit_button = gtk::Button::from_icon_name("document-edit-symbolic");
             edit_button.set_tooltip_text(Some(&translation::_g("Edit")));
             edit_button.set_valign(gtk::Align::Center);

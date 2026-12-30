@@ -15,6 +15,7 @@ pub mod imp {
     pub struct PrbMarkdownDialog {
         button: gtk::Button,
         label: gtk::Label,
+        link_button: gtk::LinkButton,
         status_page: adw::StatusPage,
     }
 
@@ -25,6 +26,10 @@ pub mod imp {
 
         pub fn label(&self) -> &gtk::Label {
             &self.label
+        }
+
+        pub fn link_button(&self) -> &gtk::LinkButton {
+            &self.link_button
         }
 
         pub fn status_page(&self) -> &adw::StatusPage {
@@ -61,7 +66,11 @@ pub mod imp {
             self.label.set_wrap(true);
             self.label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
             self.label.set_xalign(0.0);
-            self.status_page.set_child(Some(&self.label));
+            let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
+            content.append(&self.label);
+            self.link_button.set_halign(gtk::Align::Start);
+            content.append(&self.link_button);
+            self.status_page.set_child(Some(&content));
             self.status_page.add_css_class("compact");
             self.button.add_css_class("suggested-action");
             header_bar.pack_end(&self.button);
@@ -88,6 +97,8 @@ impl PrbMarkdownDialog {
         title: &str,
         description: &str,
         markdown: &str,
+        link_label: &str,
+        link_url: &str,
         button_label: &str,
     ) -> Self {
         let this: Self = Object::builder()
@@ -108,7 +119,6 @@ impl PrbMarkdownDialog {
                 Event::End(TagEnd::Emphasis) => markup += "</i>",
                 Event::End(TagEnd::Heading(_)) => markup += "</b>\n\n",
                 Event::End(TagEnd::Item) => markup += "\n",
-                Event::End(TagEnd::Link) => markup += "</a>",
                 Event::End(TagEnd::List(_)) => markup += "\n",
                 Event::End(TagEnd::Paragraph) => markup += "\n\n",
                 Event::End(TagEnd::Strong) => markup += "</b>",
@@ -116,9 +126,6 @@ impl PrbMarkdownDialog {
                 Event::Start(Tag::Emphasis) => markup += "<i>",
                 Event::Start(Tag::Heading { .. } | Tag::Strong) => markup += "<b>",
                 Event::Start(Tag::Item) => markup += "• ",
-                Event::Start(Tag::Link { dest_url, .. }) => {
-                    markup += &format!("<a href=\"{}\">", glib::markup_escape_text(&dest_url));
-                }
                 Event::Start(Tag::List(_)) => {
                     if !markup.is_empty() && !markup.ends_with('\n') {
                         markup += "\n";
@@ -129,6 +136,8 @@ impl PrbMarkdownDialog {
             }
         }
         this.imp().label().set_markup(markup.trim_end());
+        this.imp().link_button().set_label(link_label);
+        this.imp().link_button().set_uri(link_url);
         this.imp().button().set_label(button_label);
         this
     }

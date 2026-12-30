@@ -56,6 +56,7 @@ struct ArgumentsView {
     executable: Executable,
     expanded: bool,
     name: String,
+    name_taken: bool,
     removing: Option<String>,
     selection: Option<ArgumentsViewSelection>,
     step: Step,
@@ -89,6 +90,7 @@ impl Component for ArgumentsView {
                     return;
                 };
                 if !matches!(result, ContentDialogResult::Primary) {
+                    self.name_taken = false;
                     return;
                 }
                 match config::postprocessing_options() {
@@ -99,13 +101,18 @@ impl Component for ArgumentsView {
                             self.executable,
                             self.args.clone(),
                         );
-                        if let Err(error) = match selection {
+                        if let Err(error) = match &selection {
                             ArgumentsViewSelection::New => options.add_argument(argument),
                             ArgumentsViewSelection::Saved(name) => {
-                                options.update_argument(&name, argument)
+                                options.update_argument(name, argument)
                             }
                         } {
-                            self.error = Some(error.to_string());
+                            if matches!(error, Error::NameTaken) {
+                                self.name_taken = true;
+                                self.selection = Some(selection);
+                            } else {
+                                self.error = Some(error.to_string());
+                            }
                         } else if let Err(error) = config::set_postprocessing_options(options) {
                             self.error = Some(error.to_string());
                         } else {
@@ -138,7 +145,10 @@ impl Component for ArgumentsView {
                 }
             }
             ArgumentsViewMessage::ExpandedChanged(expanded) => self.expanded = expanded,
-            ArgumentsViewMessage::NameChanged(name) => self.name = name.to_string(),
+            ArgumentsViewMessage::NameChanged(name) => {
+                self.name = name.to_string();
+                self.name_taken = false;
+            }
             ArgumentsViewMessage::RemoveDialogClosed(result) => {
                 let Some(name) = self.removing.take() else {
                     return;
@@ -168,20 +178,6 @@ impl Component for ArgumentsView {
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         let options = config::postprocessing_options().unwrap_or_default();
-        let invalid = self.selection.as_ref().and_then(|selection| {
-            let mut options = config::postprocessing_options().unwrap_or_default();
-            let argument = Argument::new(
-                self.name.clone(),
-                self.step,
-                self.executable,
-                self.args.clone(),
-            );
-            match selection {
-                ArgumentsViewSelection::New => options.add_argument(argument),
-                ArgumentsViewSelection::Saved(name) => options.update_argument(name, argument),
-            }
-            .err()
-        });
         View::from(
             SettingsExpander::new()
                 .content_alignment(*alignment)
@@ -286,34 +282,19 @@ impl Component for ArgumentsView {
                             .text(&self.args)
                             .on_text_changed(context.callback(ArgumentsViewMessage::ArgsChanged)),
                         TextBlock::new()
-                            .text(match invalid {
-                                Some(Error::EmptyArgs) => {
-                                    translation::_g("The arguments of the argument cannot be empty")
-                                }
-                                Some(Error::EmptyName) => {
-                                    if matches!(self.selection, Some(ArgumentsViewSelection::New))
-                                        && self.args.is_empty()
-                                        && self.name.is_empty()
-                                    {
-                                        String::new()
-                                    } else {
-                                        translation::_g("The name of the argument cannot be empty")
-                                    }
-                                }
-                                Some(Error::NameTaken) => {
-                                    translation::_g("An argument with that name already exists")
-                                }
-                                Some(Error::NotFound) => {
-                                    translation::_g("An argument with that name does not exist")
-                                }
-                                None => String::new(),
+                            .text(if self.name_taken {
+                                translation::_g("An argument with that name already exists")
+                            } else {
+                                String::new()
                             })
                             .font_size(12.0)
                             .foreground(ThemeBrush::SystemCritical)
                             .text_wrapping(TextWrapping::Wrap),
                     )),
                 )
-                .is_primary_button_enabled(invalid.is_none())
+                .is_primary_button_enabled(
+                    !self.name.trim().is_empty() && !self.args.trim().is_empty(),
+                )
                 .primary_button_text(match selection {
                     ArgumentsViewSelection::New => translation::_g("Add"),
                     ArgumentsViewSelection::Saved(_) => translation::_g("Save"),

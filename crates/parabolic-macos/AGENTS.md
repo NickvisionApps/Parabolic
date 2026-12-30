@@ -62,6 +62,7 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
   - use a panel instead when people need to give input repeatedly and watch the results.
 - Information sheets use a large symbol and extra-large buttons; progress sheets use an icon beside the bar and regular buttons.
 - A sheet that only shows information is dismissed with `"Done"`, never `"OK"`.
+- A missing value gets no message: disable the default button until the required fields hold more than spaces. A wrong value, such as a name already taken, shows its message as it is typed and disables that button too. The Arguments sheet saves as it changes, so its Done stays enabled for a blank draft, which it discards, and its Add segment is disabled while a draft is open.
 - A sheet's closing buttons sit at the bottom right, Cancel left of the default; others, such as Copy, at the bottom left.
 - A removal confirmation is an `NSAlert` sheet on the window or sheet holding the item: the action button first (with `hasDestructiveAction`), then Cancel, neither the default. Alerts may show over an open sheet.
 

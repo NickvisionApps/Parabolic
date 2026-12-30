@@ -34,6 +34,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - WinUI throws if a second `ContentDialog` is opened while one is open in a window. `windows-reactor` 0.101 queues the dialogs set with `content_dialog`, so two may be in the element tree; never call `ShowAsync` yourself.
 - A footer button that leads to another screen sets a new `Dialog` variant, and the dialog reopens. A found update waits for any open dialog.
 - A removal confirmation has the action as the primary button, Cancel as the close button and the close button as the default.
+- A missing value gets no message: disable the primary button until the required fields hold more than spaces. Check a filled-in value, such as a name already taken, when the button is clicked: the dialog stays open with a message until the value changes. `windows-reactor` 0.101 cannot cancel a close, so the component keeps the dialog declared open and it shows again.
 - Give scrolled dialog content a 16 px right margin so the scroll bar does not cover it.
 - A button shows a 16 px `FontIcon` glyph with a translated tooltip and the same `automation_name`, not text, unless a text button is asked for. `ContentDialog` buttons use text.
 
