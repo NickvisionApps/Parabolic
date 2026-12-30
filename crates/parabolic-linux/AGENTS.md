@@ -6,6 +6,8 @@ GTK 4 and libadwaita through the `gtk4` and `libadwaita` crates (imported as `gt
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here keep an icon, while Windows dialogs use a plain title.
 
+Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
+
 ## Module map
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.

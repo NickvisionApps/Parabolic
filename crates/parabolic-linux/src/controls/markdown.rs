@@ -1,9 +1,11 @@
 use adw::{
+    gio,
     glib::{self, Object},
     prelude::*,
     subclass::prelude::*,
 };
 use pulldown_cmark::{Event, Parser, Tag, TagEnd, html};
+use std::{cell::Cell, rc::Rc};
 
 pub mod imp {
     use super::*;
@@ -124,21 +126,28 @@ impl PrbMarkdownDialog {
     }
 
     pub async fn choose(&self, parent: &impl IsA<gtk::Widget>) -> bool {
-        let (sender, receiver) = async_channel::bounded(1);
-        let button_sender = sender.clone();
-        self.imp().button().connect_clicked(glib::clone!(
-            #[weak(rename_to = this)]
-            self,
-            move |_| {
-                let _ = button_sender.try_send(true);
-                this.close();
-            }
-        ));
-        self.connect_closed(move |_| {
-            let _ = sender.try_send(false);
+        let response = gio::GioFuture::new(self, |this, _, result| {
+            let result = Rc::new(Cell::new(Some(result)));
+            this.imp().button().connect_clicked(glib::clone!(
+                #[weak]
+                this,
+                #[strong]
+                result,
+                move |_| {
+                    if let Some(result) = result.take() {
+                        result.resolve(true);
+                    }
+                    this.close();
+                }
+            ));
+            this.connect_closed(move |_| {
+                if let Some(result) = result.take() {
+                    result.resolve(false);
+                }
+            });
         });
         self.present(Some(parent));
-        receiver.recv().await.unwrap_or_default()
+        response.await
     }
 }
 

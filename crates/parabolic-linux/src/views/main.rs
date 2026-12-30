@@ -319,8 +319,8 @@ impl PrbMainWindow {
             move || token.cancel()
         ));
         dialog.present(Some(self));
-        let (sender, receiver) = async_channel::unbounded();
-        let download = gio::spawn_blocking(clone!(
+        let progress = glib::SendWeakRef::from(dialog.downgrade());
+        let result = gio::spawn_blocking(clone!(
             #[strong]
             info,
             #[strong]
@@ -334,17 +334,20 @@ impl PrbMainWindow {
                             && value != percent.get()
                         {
                             percent.set(value);
-                            let _ = sender.send_blocking(value);
+                            let progress = progress.clone();
+                            glib::idle_add_once(move || {
+                                if let Some(dialog) = progress.upgrade() {
+                                    dialog.set_fraction(value as f64 / 100.0);
+                                }
+                            });
                         }
                     },
                     &token,
                 )
             }
-        ));
-        while let Ok(value) = receiver.recv().await {
-            dialog.set_fraction(value as f64 / 100.0);
-        }
-        let result = download.await.expect("the update download panicked");
+        ))
+        .await
+        .expect("the update download panicked");
         if token.is_cancelled() {
             return;
         }
@@ -512,9 +515,13 @@ impl PrbMainWindow {
 
     async fn show_whats_new(&self) {
         let dialog = self.about_dialog();
-        let (sender, receiver) = async_channel::bounded(1);
-        dialog.connect_closed(move |_| {
-            let _ = sender.try_send(());
+        let closed = gio::GioFuture::new(&dialog, |dialog, _, result| {
+            let result = Cell::new(Some(result));
+            dialog.connect_closed(move |_| {
+                if let Some(result) = result.take() {
+                    result.resolve(());
+                }
+            });
         });
         dialog.present(Some(self));
         let mut widgets = vec![dialog.clone().upcast::<gtk::Widget>()];
@@ -538,9 +545,8 @@ impl PrbMainWindow {
                 );
             }
         ));
-        if receiver.recv().await.is_ok()
-            && let Err(error) = tours::complete(Tour::Changelog)
-        {
+        closed.await;
+        if let Err(error) = tours::complete(Tour::Changelog) {
             PrbErrorDialog::new(&error.to_string()).present(Some(self));
         }
     }

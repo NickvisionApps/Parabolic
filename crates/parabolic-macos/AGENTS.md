@@ -6,6 +6,8 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: sheets here keep a symbol, while Windows dialogs use a plain title.
 
+Choose what the platform provides (AppKit, Foundation and the other macOS frameworks) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
+
 ## Module map
 
 - `src/delegate.rs`: `AppDelegate` builds the menu, applies the language and theme, owns the window controllers and runs the launch flow (legal disclaimer, What's New, update check). Developer menu items (prerelease only) are alphabetical. The app stays running when its last window closes. `new` loads the language first; build nothing translated before it.

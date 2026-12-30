@@ -6,6 +6,8 @@ WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App 
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here use the plain `ContentDialog` title, while Linux and macOS dialogs keep an icon.
 
+Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
+
 ## Module map
 
 - `src/views/main.rs`: `MainView`, the window, title bar, navigation, menus (Developer menu for prerelease versions only, items alphabetical), dialogs, info bar, update flow and tours. The legal disclaimer is attached to the `NavigationView`, apart from the other dialogs, so they cannot replace it. Only an update check from the Help menu shows a spinner, "No Update Available" or an error.
