@@ -4,7 +4,7 @@ use crate::{
         number::NumberControl,
         settings::{SettingsDialogControllerRow, settings_view},
     },
-    helpers::traits::{NSButtonExt, NSPopUpButtonExt},
+    helpers::traits::{NSButtonExt, NSControlExt, NSPopUpButtonExt},
 };
 use block2::RcBlock;
 use objc2::{
@@ -310,8 +310,7 @@ define_class!(
                     NSRect::default(),
                     false,
                 );
-                unsafe { popup.setTarget(Some(target)) };
-                unsafe { popup.setAction(Some(sel!(argumentChanged:))) };
+                popup.set_target_action(target, sel!(argumentChanged:));
                 popup
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)

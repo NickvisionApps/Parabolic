@@ -17,7 +17,7 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
 - `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`.
 - `src/controls/markdown.rs`: `MarkdownViewController`, the sheet for Markdown. Only its titled button ends the sheet with `NSModalResponseOK`; `set_action` replaces that closing with an action.
-- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one.
+- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSControlExt` sets a control's target and action, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one. Constraints are not wrapped in one: write a fixed width as its `widthAnchor()` chain at each view, though it repeats. This is an exception to the root rule on shared control setup.
 - `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once when there is a main window and is app-modal when there is none.
 
 ## Classes

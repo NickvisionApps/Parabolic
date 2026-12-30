@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSControlExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
@@ -66,8 +69,7 @@ define_class!(
                                 .unwrap_or(0)
                         },
                     );
-                    unsafe { language_popup.setTarget(Some(self)) };
-                    unsafe { language_popup.setAction(Some(sel!(languageChanged:))) };
+                    language_popup.set_target_action(self, sel!(languageChanged:));
                     language_popup
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)

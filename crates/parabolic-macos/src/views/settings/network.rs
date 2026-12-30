@@ -3,7 +3,7 @@ use crate::{
         error::ErrorAlert,
         settings::{SettingsDialogControllerRow, settings_view},
     },
-    helpers::traits::NSPopUpButtonExt,
+    helpers::traits::{NSControlExt, NSPopUpButtonExt},
 };
 use objc2::{
     DefinedClass, MainThreadOnly, define_class, msg_send,
@@ -151,8 +151,7 @@ define_class!(
                         )));
                     }
                     cookies_path_control.setDelegate(Some(ProtocolObject::from_ref(self)));
-                    unsafe { cookies_path_control.setTarget(Some(target)) };
-                    unsafe { cookies_path_control.setAction(Some(sel!(cookiesFileChanged:))) };
+                    cookies_path_control.set_target_action(target, sel!(cookiesFileChanged:));
                     cookies_path_control
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)

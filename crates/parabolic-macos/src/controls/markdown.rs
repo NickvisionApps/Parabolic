@@ -1,3 +1,4 @@
+use crate::helpers::traits::NSControlExt;
 use objc2::{
     AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class,
     msg_send,
@@ -310,8 +311,7 @@ define_class!(
                 )
             };
             if let Some((target, action)) = self.ivars().action.get() {
-                unsafe { done_button.setTarget(Some(target)) };
-                unsafe { done_button.setAction(Some(*action)) };
+                done_button.set_target_action(target, *action);
             }
             done_button.setControlSize(NSControlSize::ExtraLarge);
             done_button.setKeyEquivalent(ns_string!("\r"));

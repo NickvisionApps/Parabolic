@@ -1,4 +1,7 @@
-use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+use crate::{
+    controls::error::PrbErrorDialog,
+    helpers::traits::{PrbButtonExt, PrbComboRowExt},
+};
 use adw::{
     glib::{self, Object, clone},
     prelude::*,
@@ -489,10 +492,8 @@ impl PrbPostprocessingPage {
             let row = adw::ActionRow::builder().use_markup(false).build();
             row.set_title(argument.name());
             row.set_subtitle(&argument.to_argument_string());
-            let edit_button = gtk::Button::from_icon_name("document-edit-symbolic");
-            edit_button.set_tooltip_text(Some(&translation::_g("Edit")));
-            edit_button.set_valign(gtk::Align::Center);
-            edit_button.add_css_class("flat");
+            let edit_button =
+                gtk::Button::with_flat_icon("document-edit-symbolic", &translation::_g("Edit"));
             edit_button.connect_clicked(clone!(
                 #[weak(rename_to = this)]
                 self,
@@ -508,10 +509,8 @@ impl PrbPostprocessingPage {
                     dialog.present(Some(&this));
                 }
             ));
-            let remove_button = gtk::Button::from_icon_name("list-remove-symbolic");
-            remove_button.set_tooltip_text(Some(&translation::_g("Remove")));
-            remove_button.set_valign(gtk::Align::Center);
-            remove_button.add_css_class("flat");
+            let remove_button =
+                gtk::Button::with_flat_icon("list-remove-symbolic", &translation::_g("Remove"));
             remove_button.connect_clicked(clone!(
                 #[weak(rename_to = this)]
                 self,

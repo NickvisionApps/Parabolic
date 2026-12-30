@@ -1,4 +1,7 @@
-use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+use crate::{
+    controls::error::PrbErrorDialog,
+    helpers::traits::{PrbButtonExt, PrbComboRowExt},
+};
 use adw::{
     glib::{self, Object, clone},
     gtk::gio,
@@ -281,14 +284,14 @@ pub mod imp {
                     file_label.set_max_width_chars(16);
                     file_label.set_width_chars(16);
                     file_label.add_css_class("dimmed");
-                    let browse_button = gtk::Button::from_icon_name("document-open-symbolic");
-                    browse_button.set_tooltip_text(Some(&translation::_g("Browse")));
-                    browse_button.set_valign(gtk::Align::Center);
-                    browse_button.add_css_class("flat");
-                    let clear_button = gtk::Button::from_icon_name("edit-clear-symbolic");
-                    clear_button.set_tooltip_text(Some(&translation::_g("Clear")));
-                    clear_button.set_valign(gtk::Align::Center);
-                    clear_button.add_css_class("flat");
+                    let browse_button = gtk::Button::with_flat_icon(
+                        "document-open-symbolic",
+                        &translation::_g("Browse"),
+                    );
+                    let clear_button = gtk::Button::with_flat_icon(
+                        "edit-clear-symbolic",
+                        &translation::_g("Clear"),
+                    );
                     clear_button.set_sensitive(options.cookies_path().is_file());
                     browse_button.connect_clicked(clone!(
                         #[weak]

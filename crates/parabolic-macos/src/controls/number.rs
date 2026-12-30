@@ -1,3 +1,4 @@
+use crate::helpers::traits::NSControlExt;
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
     rc::{Retained, Weak},
@@ -79,8 +80,9 @@ impl NumberControl {
         this.ivars().stepper.setIncrement(f64::from(increment));
         this.ivars().stepper.setValueWraps(false);
         this.ivars().stepper.setIntValue(value);
-        unsafe { this.ivars().stepper.setTarget(Some(&this)) };
-        unsafe { this.ivars().stepper.setAction(Some(sel!(stepperChanged:))) };
+        this.ivars()
+            .stepper
+            .set_target_action(&this, sel!(stepperChanged:));
         unsafe {
             this.ivars()
                 .field

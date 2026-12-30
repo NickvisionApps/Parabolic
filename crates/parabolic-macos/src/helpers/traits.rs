@@ -4,7 +4,8 @@ use objc2::{
     runtime::{AnyObject, Sel},
 };
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOff, NSControlStateValueOn, NSMenu, NSMenuItem, NSPopUpButton,
+    NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSMenu, NSMenuItem,
+    NSPopUpButton,
 };
 use objc2_foundation::{NSRect, NSString};
 use std::fmt::Display;
@@ -18,6 +19,10 @@ pub trait NSButtonExt {
         action: Sel,
         mtm: MainThreadMarker,
     ) -> Retained<NSButton>;
+}
+
+pub trait NSControlExt {
+    fn set_target_action(&self, target: &AnyObject, action: Sel);
 }
 
 pub trait NSMenuExt {
@@ -60,6 +65,13 @@ impl NSButtonExt for NSButton {
     }
 }
 
+impl NSControlExt for NSControl {
+    fn set_target_action(&self, target: &AnyObject, action: Sel) {
+        unsafe { self.setTarget(Some(target)) };
+        unsafe { self.setAction(Some(action)) };
+    }
+}
+
 impl NSMenuExt for NSMenu {
     fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu> {
         let item = NSMenuItem::new(mtm);
@@ -92,8 +104,7 @@ impl NSPopUpButtonExt for NSPopUpButton {
                 .position(|value| *value == selected)
                 .unwrap_or_default() as isize,
         );
-        unsafe { this.setTarget(Some(target)) };
-        unsafe { this.setAction(Some(action)) };
+        this.set_target_action(target, action);
         this.widthAnchor()
             .constraintEqualToConstant(250.0)
             .setActive(true);

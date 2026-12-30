@@ -23,6 +23,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - A new control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`, never a free function that returns an element.
+- `windows-reactor` elements are declarations written as builder chains, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
 - Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
 - rustfmt silently leaves a view block unformatted when a string is too long for its line, and `cargo fmt --check` still passes. After changing views, and before Clippy, format them through a script kept outside the repository:
   - for each `.rs` file, swap strings of 40 characters or more for 40-character placeholders, run `rustfmt --edition 2024` on the result and restore them;

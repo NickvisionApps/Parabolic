@@ -2,10 +2,24 @@ use adw::prelude::*;
 use std::fmt::Display;
 use strum::VariantArray;
 
+pub trait PrbButtonExt {
+    fn with_flat_icon(icon_name: &str, tooltip: &str) -> Self;
+}
+
 pub trait PrbComboRowExt {
     fn selected_variant<T: Copy + VariantArray>(&self) -> Option<T>;
     fn set_variants<T: Display + PartialEq + VariantArray>(&self, selected: T);
     fn unellipsize(&self);
+}
+
+impl PrbButtonExt for gtk::Button {
+    fn with_flat_icon(icon_name: &str, tooltip: &str) -> Self {
+        let this = gtk::Button::from_icon_name(icon_name);
+        this.set_tooltip_text(Some(tooltip));
+        this.set_valign(gtk::Align::Center);
+        this.add_css_class("flat");
+        this
+    }
 }
 
 impl PrbComboRowExt for adw::ComboRow {
