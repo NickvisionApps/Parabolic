@@ -1,13 +1,14 @@
+use crate::controls::header::DialogHeader;
 use parabolic_core::translation;
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogResult, HorizontalAlignment, IntoPayloadCallback,
-    ProgressBar, ProgressRing, StackPanel, TextAlignment, TextBlock, TextWrapping,
-    VerticalAlignment, View,
+    ProgressBar, ProgressRing, StackPanel, VerticalAlignment, View,
 };
 
 #[derive(Debug, Default)]
 pub struct LoadingDialog {
     cancellable: bool,
+    glyph: String,
     on_closed: Option<Callback<ContentDialogResult>>,
     progress: Option<u64>,
     subtitle: String,
@@ -21,6 +22,11 @@ impl LoadingDialog {
 
     pub fn cancellable(mut self, cancellable: bool) -> Self {
         self.cancellable = cancellable;
+        self
+    }
+
+    pub fn glyph(mut self, glyph: impl Into<String>) -> Self {
+        self.glyph = glyph.into();
         self
     }
 
@@ -45,39 +51,33 @@ impl LoadingDialog {
     }
 
     pub fn view(self) -> ContentDialog {
-        let mut dialog = ContentDialog::new()
-            .is_open(true)
-            .title(self.title)
-            .content(
-                StackPanel::new().spacing(12.0).children((
-                    if let Some(progress) = self.progress {
-                        View::from(
-                            ProgressBar::new()
-                                .width(300.0)
-                                .margin(12.0)
-                                .maximum(100.0)
-                                .value(progress as f64)
-                                .is_indeterminate(progress == 0),
-                        )
-                    } else {
-                        View::from(
-                            ProgressRing::new()
-                                .width(32.0)
-                                .height(32.0)
-                                .margin(12.0)
-                                .horizontal_alignment(HorizontalAlignment::Center)
-                                .vertical_alignment(VerticalAlignment::Center)
-                                .is_indeterminate(true),
-                        )
-                    },
-                    TextBlock::new()
-                        .text(self.subtitle)
-                        .text_wrapping(TextWrapping::Wrap)
-                        .text_alignment(TextAlignment::Center)
-                        .horizontal_alignment(HorizontalAlignment::Center)
-                        .opacity(0.7),
-                )),
-            );
+        let mut dialog = ContentDialog::new().is_open(true).content(
+            StackPanel::new().spacing(12.0).children((
+                DialogHeader::new()
+                    .glyph(self.glyph)
+                    .title(self.title)
+                    .description(self.subtitle),
+                if let Some(progress) = self.progress.filter(|progress| *progress > 0) {
+                    View::from(
+                        ProgressBar::new()
+                            .width(300.0)
+                            .margin(12.0)
+                            .maximum(100.0)
+                            .value(progress as f64),
+                    )
+                } else {
+                    View::from(
+                        ProgressRing::new()
+                            .width(32.0)
+                            .height(32.0)
+                            .margin(12.0)
+                            .horizontal_alignment(HorizontalAlignment::Center)
+                            .vertical_alignment(VerticalAlignment::Center)
+                            .is_indeterminate(true),
+                    )
+                },
+            )),
+        );
         if self.cancellable {
             dialog = dialog.close_button_text(translation::_g("Cancel"));
         }

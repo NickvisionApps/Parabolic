@@ -1,23 +1,119 @@
+use crate::controls::header::DialogHeader;
 use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use windows_reactor::{
-    Grid, GridLength, RichText, RichTextBlock, RichTextHyperlink, RichTextInline, RichTextRun,
-    StackPanel, TextBlock, TextWrapping, Thickness, View,
+    Callback, ContentDialog, ContentDialogButton, ContentDialogResult, Grid, GridLength,
+    IntoPayloadCallback, RichText, RichTextBlock, RichTextHyperlink, RichTextInline, RichTextRun,
+    ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextWrapping, Thickness, View,
 };
 
 #[derive(Debug, Default)]
-pub struct MarkdownLabel {
-    margin: Option<Thickness>,
+pub struct MarkdownDialog {
+    close_button_text: Option<String>,
+    default_button: Option<ContentDialogButton>,
+    description: String,
+    glyph: String,
+    on_closed: Option<Callback<ContentDialogResult>>,
+    primary_button_text: Option<String>,
     text: String,
+    title: String,
+}
+
+#[derive(Debug, Default)]
+pub struct MarkdownLabel {
+    text: String,
+}
+
+impl MarkdownDialog {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn close_button_text(mut self, close_button_text: impl Into<String>) -> Self {
+        self.close_button_text = Some(close_button_text.into());
+        self
+    }
+
+    pub fn default_button(mut self, default_button: ContentDialogButton) -> Self {
+        self.default_button = Some(default_button);
+        self
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+
+    pub fn glyph(mut self, glyph: impl Into<String>) -> Self {
+        self.glyph = glyph.into();
+        self
+    }
+
+    pub fn on_closed(mut self, callback: impl IntoPayloadCallback<ContentDialogResult>) -> Self {
+        self.on_closed = Some(callback.into_payload_callback());
+        self
+    }
+
+    pub fn primary_button_text(mut self, primary_button_text: impl Into<String>) -> Self {
+        self.primary_button_text = Some(primary_button_text.into());
+        self
+    }
+
+    pub fn text(mut self, text: impl Into<String>) -> Self {
+        self.text = text.into();
+        self
+    }
+
+    pub fn title(mut self, title: impl Into<String>) -> Self {
+        self.title = title.into();
+        self
+    }
+
+    pub fn view(self) -> ContentDialog {
+        let mut dialog = ContentDialog::new().is_open(true).content(
+            Grid::new()
+                .rows([GridLength::Auto, GridLength::STAR])
+                .row_spacing(12.0)
+                .children((
+                    DialogHeader::new()
+                        .glyph(self.glyph)
+                        .title(self.title)
+                        .description(self.description),
+                    ScrollViewer::new()
+                        .grid_row(1)
+                        .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                        .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                        .content(
+                            StackPanel::new()
+                                .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
+                                .children((MarkdownLabel::new().text(self.text),)),
+                        ),
+                )),
+        );
+        if let Some(text) = self.close_button_text {
+            dialog = dialog.close_button_text(text);
+        }
+        if let Some(button) = self.default_button {
+            dialog = dialog.default_button(button);
+        }
+        if let Some(text) = self.primary_button_text {
+            dialog = dialog.primary_button_text(text);
+        }
+        if let Some(callback) = self.on_closed {
+            dialog = dialog.on_closed(callback);
+        }
+        dialog
+    }
+}
+
+impl From<MarkdownDialog> for ContentDialog {
+    fn from(dialog: MarkdownDialog) -> Self {
+        dialog.view()
+    }
 }
 
 impl MarkdownLabel {
     pub fn new() -> Self {
         Self::default()
-    }
-
-    pub fn margin(mut self, margin: impl Into<Thickness>) -> Self {
-        self.margin = Some(margin.into());
-        self
     }
 
     pub fn text(mut self, text: impl Into<String>) -> Self {
@@ -140,11 +236,7 @@ impl MarkdownLabel {
                 _ => {}
             }
         }
-        StackPanel::new()
-            .margin(self.margin.unwrap_or_else(|| Thickness::uniform(0.0)))
-            .spacing(4.0)
-            .children(blocks)
-            .into()
+        StackPanel::new().spacing(4.0).children(blocks).into()
     }
 }
 

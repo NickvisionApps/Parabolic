@@ -405,6 +405,17 @@ impl MainWindowController {
                 info.repository(),
                 info.tag()
             );
+            let mut description = if info.owner() == app::REPO_OWNER {
+                translation::_f("Version {0}", &[info.version()])
+            } else {
+                translation::_f(
+                    "A dependency has an update available to version {0}.",
+                    &[info.version()],
+                )
+            };
+            if info.is_prerelease() {
+                description = translation::_f("Preview | {0}", &[&description]);
+            }
             let view_controller = MarkdownViewController::new(
                 ns_string!("arrow.down.circle"),
                 match info.owner() {
@@ -412,26 +423,7 @@ impl MainWindowController {
                     "yt-dlp" => "yt-dlp".to_owned(),
                     _ => translation::_p("AppName", "Parabolic"),
                 },
-                Some(
-                    match (info.is_prerelease(), info.owner() == app::REPO_OWNER) {
-                        (false, false) => translation::_f(
-                            "A dependency has an update available to version {0}.",
-                            &[info.version()],
-                        ),
-                        (false, true) => translation::_f("Version {0}", &[info.version()]),
-                        (true, false) => translation::_f(
-                            "Preview | {0}",
-                            &[&translation::_f(
-                                "A dependency has an update available to version {0}.",
-                                &[info.version()],
-                            )],
-                        ),
-                        (true, true) => translation::_f(
-                            "Preview | {0}",
-                            &[&translation::_f("Version {0}", &[info.version()])],
-                        ),
-                    },
-                ),
+                Some(description),
                 markdown,
                 translation::_g("Download"),
                 true,

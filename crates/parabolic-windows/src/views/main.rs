@@ -1,6 +1,6 @@
 use crate::{
     controls::{
-        error::ErrorDialog, loading::LoadingDialog, markdown::MarkdownLabel,
+        error::ErrorDialog, loading::LoadingDialog, markdown::MarkdownDialog,
         settings::ContentAlignment,
     },
     views::{
@@ -15,7 +15,7 @@ use parabolic_core::{
     window::{Theme, WindowGeometry},
     ytdlp,
 };
-use std::{cell::Cell, path::PathBuf, process::Command, rc::Rc};
+use std::{cell::Cell, env, path::PathBuf, process::Command, rc::Rc};
 use windows::{
     ApplicationModel::DataTransfer::{Clipboard, DataPackage},
     Foundation::Uri,
@@ -27,9 +27,9 @@ use windows_reactor::{
     ContentDialogExt, ContentDialogResult, EncodedImage, FontIcon, FontWeight, Grid, GridLength,
     HorizontalAlignment, Icon, Image, InfoBar, InfoBarSeverity, Key, Menu, MenuExt, MenuItem,
     NavigationView, NavigationViewBackButtonVisible, NavigationViewItem, Orientation, ProgressRing,
-    ScrollBarVisibility, ScrollViewer, StackPanel, Symbol, SystemBackdrop, TextAlignment,
-    TextBlock, TextWrapping, Thickness, TitleBar, TooltipExt, VerticalAlignment, View, ViewContext,
-    WindowPlacement, WindowSize, WindowTheme, WindowTitleBarHeight, WindowVisuals,
+    StackPanel, Symbol, SystemBackdrop, TextAlignment, TextBlock, TextWrapping, Thickness,
+    TitleBar, TooltipExt, VerticalAlignment, View, ViewContext, WindowPlacement, WindowSize,
+    WindowTheme, WindowTitleBarHeight, WindowVisuals,
 };
 
 #[derive(Debug)]
@@ -402,7 +402,12 @@ impl Component for MainView {
                     height: window_options.geometry().height(),
                     maximized: window_options.geometry().is_maximized(),
                 })
-                .icon(app::icon_ico_path().to_string_lossy()),
+                .icon(
+                    env::current_exe()
+                        .unwrap_or_default()
+                        .with_file_name("icon.ico")
+                        .to_string_lossy(),
+                ),
         );
         context.on_window_placement(context.callback(MainViewMessage::WindowPlacementChanged));
         context.on_window_size(
@@ -446,7 +451,7 @@ impl Component for MainView {
                                         .margin(2.0)
                                         .padding(0.0)
                                         .automation_name(translation::_g("Developer"))
-                                        .content(FontIcon::new().glyph("\u{E756}").font_size(16.0))
+                                        .content(FontIcon::new().glyph("\u{E90F}").font_size(16.0))
                                         .menu(Menu::new(
                                             [
                                                 MenuItem::item(
@@ -650,129 +655,87 @@ impl Component for MainView {
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
-                Some(Dialog::Changelog) => ContentDialog::new()
-                    .is_open(true)
-                    .title(translation::_f(
-                        "What's New? ({0})",
-                        &[&*app::VERSION],
-                    ))
-                    .content(
-                        ScrollViewer::new()
-                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                            .content(
-                                MarkdownLabel::new()
-                                    .text(app::CHANGELOG)
-                                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0)),
-                            ),
-                    )
+                Some(Dialog::Changelog) => MarkdownDialog::new()
+                    .glyph("\u{E734}")
+                    .title(translation::_g("What's New?"))
+                    .description(translation::_f("Version {0}", &[&*app::VERSION]))
+                    .text(app::CHANGELOG)
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
-                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
-                Some(Dialog::Debug(information)) => ContentDialog::new()
-                    .is_open(true)
+                    .on_closed(context.callback(MainViewMessage::DialogClosed))
+                    .into(),
+                Some(Dialog::Debug(information)) => MarkdownDialog::new()
+                    .glyph("\u{EBE8}")
                     .title(translation::_g("Debugging Information"))
-                    .content(
-                        ScrollViewer::new()
-                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                            .content(
-                                MarkdownLabel::new()
-                                    .text(information.clone())
-                                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0)),
-                            ),
-                    )
+                    .text(information.clone())
                     .primary_button_text(translation::_g("Copy"))
                     .close_button_text(translation::_g("OK"))
                     .default_button(ContentDialogButton::Close)
-                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                    .on_closed(context.callback(MainViewMessage::DialogClosed))
+                    .into(),
                 Some(Dialog::Error(error)) => ErrorDialog::new()
                     .error(Some(error.clone()))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(Dialog::Loading) => LoadingDialog::new()
+                    .glyph("\u{E756}")
                     .title(translation::_g("Loading Debugging Information"))
-.subtitle(translation::_g("Scanning your environment…"))
+                    .subtitle(translation::_g("Scanning your environment…"))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(Dialog::UpdateAvailable(info)) => ContentDialog::new()
-                    .is_open(true)
-                    .title(match info.owner() {
-                        "denoland" => "Deno".to_owned(),
-                        "yt-dlp" => "yt-dlp".to_owned(),
-                        _ => translation::_p("AppName", "Parabolic"),
-                    })
-                    .content(
-                        ScrollViewer::new()
-                            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                            .content(
-                                StackPanel::new()
-                                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
-                                    .spacing(12.0)
-                                    .children((
-                                        TextBlock::new()
-                                            .text(match (
-                                                info.is_prerelease(),
-                                                info.owner() == app::REPO_OWNER,
-                                            ) {
-                                                (false, false) => translation::_f(
-                                                    "A dependency has an update available to version {0}.",
-                                                    &[info.version()],
-                                                ),
-                                                (false, true) => {
-                                                    translation::_f("Version {0}", &[info.version()])
-                                                }
-                                                (true, false) => translation::_f(
-                                                    "Preview | {0}",
-                                                    &[&translation::_f(
-                                                        "A dependency has an update available to version {0}.",
-                                                        &[info.version()],
-                                                    )],
-                                                ),
-                                                (true, true) => translation::_f(
-                                                    "Preview | {0}",
-                                                    &[&translation::_f(
-                                                        "Version {0}",
-                                                        &[info.version()],
-                                                    )],
-                                                ),
-                                            })
-                                            .text_wrapping(TextWrapping::Wrap)
-                                            .opacity(0.7),
-                                        if info.owner() == app::REPO_OWNER {
-                                            TextBlock::new()
-                                                .text(translation::_p(
-                                                    "AppName",
-                                                    "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
-                                                ))
-                                                .text_wrapping(TextWrapping::Wrap)
-                                                .into()
-                                        } else {
-                                            View::from(Border::new())
-                                        },
-                                        MarkdownLabel::new().text(format!(
-                                            "{}\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
-                                            info.changelog(),
-                                            translation::_g("View on GitHub"),
-                                            info.owner(),
-                                            info.repository(),
-                                            info.tag()
-                                        )),
-                                    )),
-                            ),
-                    )
-                    .primary_button_text(translation::_g("Download"))
-                    .close_button_text(translation::_g("Cancel"))
-                    .default_button(ContentDialogButton::Primary)
-                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+                Some(Dialog::UpdateAvailable(info)) => {
+                    let mut description = if info.owner() == app::REPO_OWNER {
+                        translation::_f("Version {0}", &[info.version()])
+                    } else {
+                        translation::_f(
+                            "A dependency has an update available to version {0}.",
+                            &[info.version()],
+                        )
+                    };
+                    if info.is_prerelease() {
+                        description = translation::_f("Preview | {0}", &[&description]);
+                    }
+                    MarkdownDialog::new()
+                        .glyph("\u{E896}")
+                        .title(match info.owner() {
+                            "denoland" => "Deno".to_owned(),
+                            "yt-dlp" => "yt-dlp".to_owned(),
+                            _ => translation::_p("AppName", "Parabolic"),
+                        })
+                        .description(description)
+                        .text(format!(
+                            "{}{}\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
+                            if info.owner() == app::REPO_OWNER {
+                                format!(
+                                    "{}\n\n",
+                                    translation::_p(
+                                        "AppName",
+                                        "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
+                                    )
+                                )
+                            } else {
+                                String::new()
+                            },
+                            info.changelog(),
+                            translation::_g("View on GitHub"),
+                            info.owner(),
+                            info.repository(),
+                            info.tag()
+                        ))
+                        .primary_button_text(translation::_g("Download"))
+                        .close_button_text(translation::_g("Cancel"))
+                        .default_button(ContentDialogButton::Primary)
+                        .on_closed(context.callback(MainViewMessage::DialogClosed))
+                        .into()
+                }
                 Some(Dialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
+                    .glyph("\u{E896}")
                     .title(match info.owner() {
-"denoland" => translation::_f("Updating {0}", &[&"Deno"]),
-"yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
-_ => translation::_p("AppName", "Updating Parabolic"),
-})
-.subtitle(translation::_g("Downloading the new version…"))
+                        "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
+                        "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
+                        _ => translation::_p("AppName", "Updating Parabolic"),
+                    })
+                    .subtitle(translation::_g("Downloading the new version…"))
                     .progress(*progress)
                     .cancellable(true)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
