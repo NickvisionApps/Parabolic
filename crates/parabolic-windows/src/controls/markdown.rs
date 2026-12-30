@@ -1,4 +1,3 @@
-use crate::controls::header::DialogHeader;
 use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogButton, ContentDialogResult, Grid, GridLength,
@@ -11,7 +10,6 @@ pub struct MarkdownDialog {
     close_button_text: Option<String>,
     default_button: Option<ContentDialogButton>,
     description: String,
-    glyph: String,
     on_closed: Option<Callback<ContentDialogResult>>,
     primary_button_text: Option<String>,
     text: String,
@@ -44,11 +42,6 @@ impl MarkdownDialog {
         self
     }
 
-    pub fn glyph(mut self, glyph: impl Into<String>) -> Self {
-        self.glyph = glyph.into();
-        self
-    }
-
     pub fn on_closed(mut self, callback: impl IntoPayloadCallback<ContentDialogResult>) -> Self {
         self.on_closed = Some(callback.into_payload_callback());
         self
@@ -70,26 +63,34 @@ impl MarkdownDialog {
     }
 
     pub fn view(self) -> ContentDialog {
-        let mut dialog = ContentDialog::new().is_open(true).content(
-            Grid::new()
-                .rows([GridLength::Auto, GridLength::STAR])
-                .row_spacing(12.0)
-                .children((
-                    DialogHeader::new()
-                        .glyph(self.glyph)
-                        .title(self.title)
-                        .description(self.description),
-                    ScrollViewer::new()
-                        .grid_row(1)
-                        .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
-                        .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
-                        .content(
-                            MarkdownLabel::new()
-                                .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
-                                .text(self.text),
-                        ),
-                )),
-        );
+        let scroll_viewer = ScrollViewer::new()
+            .grid_row(1)
+            .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+            .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+            .content(
+                MarkdownLabel::new()
+                    .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
+                    .text(self.text),
+            );
+        let mut dialog = ContentDialog::new()
+            .is_open(true)
+            .title(self.title)
+            .content(if self.description.is_empty() {
+                View::from(scroll_viewer)
+            } else {
+                View::from(
+                    Grid::new()
+                        .rows([GridLength::Auto, GridLength::STAR])
+                        .row_spacing(12.0)
+                        .children((
+                            TextBlock::new()
+                                .text(self.description)
+                                .text_wrapping(TextWrapping::Wrap)
+                                .opacity(0.7),
+                            scroll_viewer,
+                        )),
+                )
+            });
         if let Some(text) = self.close_button_text {
             dialog = dialog.close_button_text(text);
         }

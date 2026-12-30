@@ -656,7 +656,6 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed)),
                 Some(Dialog::Changelog) => MarkdownDialog::new()
-                    .glyph("\u{E734}")
                     .title(translation::_g("What's New?"))
                     .description(translation::_f("Version {0}", &[&*app::VERSION]))
                     .text(app::CHANGELOG)
@@ -665,7 +664,6 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(Dialog::Debug(information)) => MarkdownDialog::new()
-                    .glyph("\u{EBE8}")
                     .title(translation::_g("Debugging Information"))
                     .text(information.clone())
                     .primary_button_text(translation::_g("Copy"))
@@ -678,7 +676,6 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(Dialog::Loading) => LoadingDialog::new()
-                    .glyph("\u{E756}")
                     .title(translation::_g("Loading Debugging Information"))
                     .description(translation::_g("Scanning your environment…"))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
@@ -712,7 +709,6 @@ impl Component for MainView {
                         info.tag()
                     );
                     MarkdownDialog::new()
-                        .glyph("\u{E896}")
                         .title(match info.owner() {
                             "denoland" => "Deno".to_owned(),
                             "yt-dlp" => "yt-dlp".to_owned(),
@@ -727,7 +723,6 @@ impl Component for MainView {
                         .into()
                 }
                 Some(Dialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
-                    .glyph("\u{E896}")
                     .title(match info.owner() {
                         "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
                         "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
