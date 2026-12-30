@@ -5,7 +5,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::app;
+use parabolic_core::{app, config, window::Theme};
 
 pub mod imp {
     use super::*;
@@ -37,6 +37,13 @@ pub mod imp {
 
         fn startup(&self) {
             self.parent_startup();
+            if let Ok(options) = config::window_options() {
+                adw::StyleManager::default().set_color_scheme(match options.theme() {
+                    Theme::Dark => adw::ColorScheme::ForceDark,
+                    Theme::Light => adw::ColorScheme::ForceLight,
+                    Theme::System => adw::ColorScheme::Default,
+                });
+            }
             self.obj().add_action_entries([ActionEntry::builder("quit")
                 .activate(|application: &super::PrbApplication, _, _| {
                     for window in application.windows() {

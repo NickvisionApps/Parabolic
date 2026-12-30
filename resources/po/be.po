@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 11:24-0500\n"
+"POT-Creation-Date: 2026-12-30 11:34-0500\n"
 "PO-Revision-Date: 2026-12-08 06:51+0000\n"
 "Last-Translator: Pavel Miniutka <miniduck@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Belarusian <https://hosted.weblate.org/projects/nickvision-"
@@ -139,6 +139,7 @@ msgid "Dark"
 msgstr "Цёмная"
 
 #: crates/parabolic-core/src/window.rs:41
+#: crates/parabolic-linux/src/views/preferences/general.rs:89
 #: crates/parabolic-macos/src/views/settings/translation.rs:47
 #: crates/parabolic-windows/src/views/settings/translation.rs:71
 msgid "System"
@@ -160,23 +161,24 @@ msgstr "Памылка"
 msgid "OK"
 msgstr "ОК"
 
-#: crates/parabolic-linux/src/views/main.rs:104
+#: crates/parabolic-linux/src/views/main.rs:105
 #: crates/parabolic-windows/src/views/main.rs:492
 msgid "Check for Updates"
 msgstr "Праверыць наяўнасць абнаўленняў"
 
-#: crates/parabolic-linux/src/views/main.rs:110
-#: crates/parabolic-linux/src/views/main.rs:457
+#: crates/parabolic-linux/src/views/main.rs:111
+#: crates/parabolic-linux/src/views/main.rs:458
+#: crates/parabolic-linux/src/views/preferences.rs:36
 msgid "Preferences"
 msgstr "Параметры"
 
-#: crates/parabolic-linux/src/views/main.rs:114
-#: crates/parabolic-linux/src/views/main.rs:461
+#: crates/parabolic-linux/src/views/main.rs:115
+#: crates/parabolic-linux/src/views/main.rs:462
 msgid "Keyboard Shortcuts"
 msgstr "Спалучэнні клавіш"
 
-#: crates/parabolic-linux/src/views/main.rs:118
-#: crates/parabolic-linux/src/views/main.rs:465
+#: crates/parabolic-linux/src/views/main.rs:119
+#: crates/parabolic-linux/src/views/main.rs:466
 #: crates/parabolic-macos/src/delegate.rs:126
 #: crates/parabolic-windows/src/views/main.rs:515
 #, fuzzy
@@ -184,10 +186,10 @@ msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "Пра Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:124
-#: crates/parabolic-linux/src/views/main.rs:165
-#: crates/parabolic-linux/src/views/main.rs:245
-#: crates/parabolic-linux/src/views/main.rs:415
+#: crates/parabolic-linux/src/views/main.rs:125
+#: crates/parabolic-linux/src/views/main.rs:166
+#: crates/parabolic-linux/src/views/main.rs:246
+#: crates/parabolic-linux/src/views/main.rs:416
 #: crates/parabolic-macos/src/delegate.rs:121
 #: crates/parabolic-macos/src/views/main.rs:213
 #: crates/parabolic-macos/src/views/main.rs:406
@@ -200,67 +202,67 @@ msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:132
+#: crates/parabolic-linux/src/views/main.rs:133
 msgid "Main Menu"
 msgstr "Галоўнае меню"
 
-#: crates/parabolic-linux/src/views/main.rs:139
+#: crates/parabolic-linux/src/views/main.rs:140
 #: crates/parabolic-macos/src/delegate.rs:311
 #: crates/parabolic-windows/src/views/main.rs:459
 msgid "Mark Deno as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:143
+#: crates/parabolic-linux/src/views/main.rs:144
 #: crates/parabolic-macos/src/delegate.rs:318
 #: crates/parabolic-windows/src/views/main.rs:463
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:147
+#: crates/parabolic-linux/src/views/main.rs:148
 #: crates/parabolic-macos/src/delegate.rs:325
 #: crates/parabolic-windows/src/views/main.rs:467
 msgid "Reset Tours"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:154
+#: crates/parabolic-linux/src/views/main.rs:155
 #, fuzzy
 msgid "Developer Menu"
 msgstr "Распрацоўшчыкі"
 
-#: crates/parabolic-linux/src/views/main.rs:246
+#: crates/parabolic-linux/src/views/main.rs:247
 #: crates/parabolic-macos/src/delegate.rs:457
 #: crates/parabolic-windows/src/views/main.rs:639
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "Спампоўвайце вэб-відэа і аўдыя."
 
-#: crates/parabolic-linux/src/views/main.rs:254
+#: crates/parabolic-linux/src/views/main.rs:255
 #, fuzzy
 msgid "translator-credits"
 msgstr "Pavel Miniutka <pavel.miniutka@gmail.com>"
 
-#: crates/parabolic-linux/src/views/main.rs:257
+#: crates/parabolic-linux/src/views/main.rs:258
 #: crates/parabolic-macos/src/delegate.rs:381
 #: crates/parabolic-windows/src/views/main.rs:497
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Рэпазіторый GitHub"
 
-#: crates/parabolic-linux/src/views/main.rs:258
+#: crates/parabolic-linux/src/views/main.rs:259
 #: crates/parabolic-macos/src/delegate.rs:395
 #: crates/parabolic-windows/src/views/main.rs:502
 msgid "Discussions"
 msgstr "Абмеркаванні"
 
-#: crates/parabolic-linux/src/views/main.rs:288
+#: crates/parabolic-linux/src/views/main.rs:289
 #: crates/parabolic-macos/src/views/main.rs:280
 #: crates/parabolic-windows/src/views/main.rs:599
 #, fuzzy
 msgid "No Update Available"
 msgstr "Даступна абнаўленне"
 
-#: crates/parabolic-linux/src/views/main.rs:308
 #: crates/parabolic-linux/src/views/main.rs:309
+#: crates/parabolic-linux/src/views/main.rs:310
 #: crates/parabolic-macos/src/views/main.rs:102
 #: crates/parabolic-macos/src/views/main.rs:103
 #: crates/parabolic-windows/src/views/main.rs:726
@@ -269,7 +271,7 @@ msgstr "Даступна абнаўленне"
 msgid "Updating {0}"
 msgstr "Абнаўленне"
 
-#: crates/parabolic-linux/src/views/main.rs:310
+#: crates/parabolic-linux/src/views/main.rs:311
 #: crates/parabolic-macos/src/views/main.rs:104
 #: crates/parabolic-windows/src/views/main.rs:728
 #, fuzzy
@@ -277,18 +279,18 @@ msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:312
+#: crates/parabolic-linux/src/views/main.rs:313
 #: crates/parabolic-macos/src/views/main.rs:106
 #: crates/parabolic-windows/src/views/main.rs:730
 msgid "Downloading the new version…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:372
+#: crates/parabolic-linux/src/views/main.rs:373
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}"
 msgstr "Абнавіць"
 
-#: crates/parabolic-linux/src/views/main.rs:393
+#: crates/parabolic-linux/src/views/main.rs:394
 #: crates/parabolic-macos/src/views/main.rs:391
 #: crates/parabolic-macos/src/views/main.rs:436
 #: crates/parabolic-windows/src/views/main.rs:644
@@ -298,73 +300,73 @@ msgstr "Абнавіць"
 msgid "Version {0}"
 msgstr "Версія {0}"
 
-#: crates/parabolic-linux/src/views/main.rs:396
+#: crates/parabolic-linux/src/views/main.rs:397
 #: crates/parabolic-macos/src/views/main.rs:394
 #: crates/parabolic-windows/src/views/main.rs:689
 #, fuzzy, c++-format
 msgid "A dependency has an update available to version {0}."
 msgstr "Даступна абнаўленне deno: {0}"
 
-#: crates/parabolic-linux/src/views/main.rs:401
+#: crates/parabolic-linux/src/views/main.rs:402
 #: crates/parabolic-macos/src/views/main.rs:399
 #: crates/parabolic-windows/src/views/main.rs:694
 #, fuzzy, c++-format
 msgid "Preview | {0}"
 msgstr "Перадпрагляд"
 
-#: crates/parabolic-linux/src/views/main.rs:407
+#: crates/parabolic-linux/src/views/main.rs:408
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:421
+#: crates/parabolic-linux/src/views/main.rs:422
 #: crates/parabolic-macos/src/views/main.rs:387
 #: crates/parabolic-windows/src/views/main.rs:707
 msgid "View on GitHub"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:424
+#: crates/parabolic-linux/src/views/main.rs:425
 #: crates/parabolic-macos/src/views/main.rs:410
 #: crates/parabolic-windows/src/views/main.rs:718
 msgid "Download"
 msgstr "Спампаваць"
 
-#: crates/parabolic-linux/src/views/main.rs:435
+#: crates/parabolic-linux/src/views/main.rs:436
 #: crates/parabolic-macos/src/views/main.rs:307
 #: crates/parabolic-windows/src/views/main.rs:680
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "Скапіраваць інфармацыю для адладкі"
 
-#: crates/parabolic-linux/src/views/main.rs:436
+#: crates/parabolic-linux/src/views/main.rs:437
 #: crates/parabolic-macos/src/views/main.rs:308
 #: crates/parabolic-windows/src/views/main.rs:681
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:455
+#: crates/parabolic-linux/src/views/main.rs:456
 msgctxt "Shortcut"
 msgid "Application"
 msgstr "Праграма"
 
-#: crates/parabolic-linux/src/views/main.rs:469
+#: crates/parabolic-linux/src/views/main.rs:470
 #: crates/parabolic-macos/src/delegate.rs:194
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-linux/src/views/main.rs:474
 msgid "Quit"
 msgstr "Выйсці"
 
-#: crates/parabolic-linux/src/views/main.rs:483
+#: crates/parabolic-linux/src/views/main.rs:484
 #: crates/parabolic-macos/src/views/main.rs:347
 #: crates/parabolic-windows/src/views/main.rs:567
 msgid "Legal Copyright Disclaimer"
 msgstr "Юрыдычная адмова ад адказнасці за аўтарскія правы"
 
-#: crates/parabolic-linux/src/views/main.rs:488
+#: crates/parabolic-linux/src/views/main.rs:489
 #: crates/parabolic-macos/src/views/main.rs:353
 #: crates/parabolic-windows/src/views/main.rs:572
 #, fuzzy
@@ -378,8 +380,8 @@ msgstr ""
 "не падтрымліваюць і не нясуць адказнасці за выкарыстанне гэтай праграмы "
 "спосабамі, якія парушаюць гэтыя законы."
 
-#: crates/parabolic-linux/src/views/main.rs:492
-#: crates/parabolic-linux/src/views/main.rs:496
+#: crates/parabolic-linux/src/views/main.rs:493
+#: crates/parabolic-linux/src/views/main.rs:497
 #: crates/parabolic-macos/src/views/main.rs:357
 #: crates/parabolic-macos/src/views/main.rs:360
 #: crates/parabolic-windows/src/views/main.rs:578
@@ -387,13 +389,723 @@ msgstr ""
 msgid "I understand"
 msgstr "Я разумею"
 
-#: crates/parabolic-linux/src/views/main.rs:491
+#: crates/parabolic-linux/src/views/main.rs:492
 #: crates/parabolic-macos/src/views/main.rs:356
 #: crates/parabolic-windows/src/views/main.rs:577
 #, c++-format
 msgid "Clicking '{0}' is your acceptance to this disclaimer."
 msgstr ""
 
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:28
+#: crates/parabolic-macos/src/views/settings.rs:112
+#: crates/parabolic-macos/src/views/settings.rs:116
+#: crates/parabolic-windows/src/views/settings/discovery.rs:113
+#: crates/parabolic-windows/src/views/settings.rs:122
+#, fuzzy
+msgid "Discovery"
+msgstr "Выявіць"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:31
+#, fuzzy
+msgid "Formats"
+msgstr "Фармат відэа"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:40
+#: crates/parabolic-windows/src/views/settings/discovery.rs:117
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
+#, fuzzy
+msgid "Preferred Video Codec"
+msgstr "Прыярытэтны відэакодэк"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:42
+#: crates/parabolic-macos/src/views/settings/discovery.rs:305
+#: crates/parabolic-windows/src/views/settings/discovery.rs:119
+msgid ""
+"Offer video formats only with this codec, or fall back to all codecs when "
+"none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:74
+#: crates/parabolic-windows/src/views/settings/discovery.rs:145
+#: crates/parabolic-windows/src/views/settings/discovery.rs:154
+#, fuzzy
+msgid "Preferred Frame Rate"
+msgstr "Прыярытэтная частата кадраў"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:76
+#: crates/parabolic-macos/src/views/settings/discovery.rs:315
+#: crates/parabolic-windows/src/views/settings/discovery.rs:147
+msgid ""
+"Offer video formats only with this frame rate, or fall back to all frame "
+"rates when none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:108
+#: crates/parabolic-windows/src/views/settings/discovery.rs:172
+#: crates/parabolic-windows/src/views/settings/discovery.rs:181
+#, fuzzy
+msgid "Preferred Audio Codec"
+msgstr "Прыярытэтны аўдыякодэк"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:110
+#: crates/parabolic-macos/src/views/settings/discovery.rs:325
+#: crates/parabolic-windows/src/views/settings/discovery.rs:174
+msgid ""
+"Offer audio formats only with this codec, or fall back to all codecs when "
+"none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:142
+#: crates/parabolic-windows/src/views/settings/discovery.rs:200
+#: crates/parabolic-windows/src/views/settings/discovery.rs:209
+#, fuzzy
+msgid "Preferred Subtitle Format"
+msgstr "Прыярытэтны фармат субцітраў"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:144
+#: crates/parabolic-macos/src/views/settings/discovery.rs:337
+#: crates/parabolic-windows/src/views/settings/discovery.rs:202
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:174
+#: crates/parabolic-macos/src/views/settings/discovery.rs:245
+#: crates/parabolic-windows/src/views/settings/discovery.rs:228
+#: crates/parabolic-windows/src/views/settings/discovery.rs:237
+msgid "Include Super Resolution Formats"
+msgstr "Уключыць фарматы з высокай раздзяляльнасцю"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:176
+#: crates/parabolic-macos/src/views/settings/discovery.rs:344
+#: crates/parabolic-windows/src/views/settings/discovery.rs:230
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:196
+#: crates/parabolic-macos/src/views/settings/discovery.rs:213
+#: crates/parabolic-windows/src/views/settings/discovery.rs:249
+#: crates/parabolic-windows/src/views/settings/discovery.rs:258
+msgid "Include Auto-Generated Subtitles"
+msgstr "Уключаць аўтаматычна згенерыраваныя субцітры"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:198
+#: crates/parabolic-macos/src/views/settings/discovery.rs:351
+#: crates/parabolic-windows/src/views/settings/discovery.rs:251
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:228
+msgid "Media"
+msgstr "Медыя"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:233
+#: crates/parabolic-macos/src/views/settings/discovery.rs:274
+#: crates/parabolic-windows/src/views/settings/discovery.rs:270
+#: crates/parabolic-windows/src/views/settings/discovery.rs:278
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:235
+#: crates/parabolic-macos/src/views/settings/discovery.rs:358
+#: crates/parabolic-windows/src/views/settings/discovery.rs:272
+msgid ""
+"Fetch community-written titles instead of the original titles of YouTube "
+"videos."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:255
+#: crates/parabolic-macos/src/views/settings/discovery.rs:229
+#: crates/parabolic-windows/src/views/settings/discovery.rs:289
+#: crates/parabolic-windows/src/views/settings/discovery.rs:297
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "Уключаць ідэнтыфікатар медыя ў загаловак"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:257
+#: crates/parabolic-macos/src/views/settings/discovery.rs:365
+#: crates/parabolic-windows/src/views/settings/discovery.rs:291
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "Уключаць ідэнтыфікатар медыя ў яго прадвызначаны загаловак"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:277
+#: crates/parabolic-macos/src/views/settings/discovery.rs:261
+#: crates/parabolic-windows/src/views/settings/discovery.rs:310
+#: crates/parabolic-windows/src/views/settings/discovery.rs:318
+msgid "Limit Filename Characters"
+msgstr "Абмежаваць сімвалы ў назвах файлаў"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:279
+#: crates/parabolic-macos/src/views/settings/discovery.rs:372
+#: crates/parabolic-windows/src/views/settings/discovery.rs:312
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:299
+#: crates/parabolic-macos/src/views/settings/discovery.rs:199
+#: crates/parabolic-windows/src/views/settings/discovery.rs:329
+#: crates/parabolic-windows/src/views/settings/discovery.rs:337
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:301
+#: crates/parabolic-macos/src/views/settings/discovery.rs:379
+#: crates/parabolic-windows/src/views/settings/discovery.rs:331
+msgid ""
+"Discover playlists faster by skipping each video's formats, subtitles and "
+"other details."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:331
+msgid "Advanced"
+msgstr "Пашыраныя"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:336
+#: crates/parabolic-linux/src/views/preferences/download.rs:205
+#: crates/parabolic-windows/src/views/settings/discovery.rs:348
+#: crates/parabolic-windows/src/views/settings/discovery.rs:357
+#: crates/parabolic-windows/src/views/settings/download.rs:264
+#: crates/parabolic-windows/src/views/settings/download.rs:273
+#, fuzzy
+msgid "yt-dlp Arguments"
+msgstr "Аргументы спампоўвання yt-dlp"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:338
+#: crates/parabolic-macos/src/views/settings/discovery.rs:389
+#: crates/parabolic-windows/src/views/settings/discovery.rs:350
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры выяўленні медыя"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:30
+#: crates/parabolic-linux/src/views/preferences/download.rs:33
+#: crates/parabolic-macos/src/views/settings.rs:126
+#: crates/parabolic-macos/src/views/settings.rs:130
+#: crates/parabolic-windows/src/views/settings/download.rs:98
+#: crates/parabolic-windows/src/views/settings.rs:127
+msgid "Downloads"
+msgstr "Спампоўванні"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:38
+#: crates/parabolic-windows/src/views/settings/download.rs:102
+#: crates/parabolic-windows/src/views/settings/download.rs:109
+#, fuzzy
+msgid "Max Number of Running Downloads"
+msgstr "Максімальная колькасць запушчаных спампоўванняў"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:56
+#: crates/parabolic-macos/src/views/settings/download.rs:78
+#: crates/parabolic-windows/src/views/settings/download.rs:125
+#: crates/parabolic-windows/src/views/settings/download.rs:131
+#: crates/parabolic-windows/src/views/settings/download.rs:148
+msgid "Limit Download Speed"
+msgstr "Абмежаваць хуткасць спампоўвання"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:60
+#: crates/parabolic-macos/src/views/settings/download.rs:105
+#: crates/parabolic-windows/src/views/settings/download.rs:142
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:98
+#: crates/parabolic-macos/src/views/settings/download.rs:129
+#: crates/parabolic-windows/src/views/settings/download.rs:166
+#: crates/parabolic-windows/src/views/settings/download.rs:174
+msgid "Prevent Suspend"
+msgstr "Прадухіляць рэжым сну"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:100
+#: crates/parabolic-macos/src/views/settings/download.rs:211
+#: crates/parabolic-windows/src/views/settings/download.rs:168
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "Не дазваляць камп'ютару пераходзіць у рэжым сну падчас спампоўвання"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:120
+#: crates/parabolic-macos/src/views/settings/download.rs:114
+#: crates/parabolic-windows/src/views/settings/download.rs:186
+#: crates/parabolic-windows/src/views/settings/download.rs:191
+msgid "Overwrite Existing Files"
+msgstr "Перазапісваць існуючыя файлы"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:139
+#: crates/parabolic-macos/src/views/settings/download.rs:170
+#: crates/parabolic-windows/src/views/settings/download.rs:202
+#: crates/parabolic-windows/src/views/settings/download.rs:210
+msgid "Use Part Files"
+msgstr "Выкарыстоўваць часткі файлаў"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:141
+#: crates/parabolic-macos/src/views/settings/download.rs:223
+#: crates/parabolic-windows/src/views/settings/download.rs:204
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:161
+#: crates/parabolic-macos/src/views/settings/download.rs:183
+#: crates/parabolic-windows/src/views/settings/download.rs:221
+#: crates/parabolic-windows/src/views/settings/download.rs:229
+#, fuzzy
+msgid "Use SponsorBlock"
+msgstr "Выкарыстоўваць SponsorBlock для YouTube"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:163
+#: crates/parabolic-macos/src/views/settings/download.rs:230
+#: crates/parabolic-windows/src/views/settings/download.rs:223
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:183
+#: crates/parabolic-macos/src/views/settings/download.rs:154
+#: crates/parabolic-windows/src/views/settings/download.rs:241
+#: crates/parabolic-windows/src/views/settings/download.rs:250
+msgid "Translate Metadata and Chapters"
+msgstr "Перакладаць метаданыя і раздзелы"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:185
+#: crates/parabolic-macos/src/views/settings/download.rs:237
+#: crates/parabolic-windows/src/views/settings/download.rs:243
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:207
+#: crates/parabolic-macos/src/views/settings/download.rs:247
+#: crates/parabolic-windows/src/views/settings/download.rs:266
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры спампоўванні медыя"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:237
+#: crates/parabolic-macos/src/views/settings.rs:154
+#: crates/parabolic-macos/src/views/settings.rs:158
+#: crates/parabolic-windows/src/views/settings/network.rs:88
+#: crates/parabolic-windows/src/views/settings.rs:142
+msgid "Network"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:246
+#: crates/parabolic-windows/src/views/settings/network.rs:90
+#: crates/parabolic-windows/src/views/settings/network.rs:97
+#, fuzzy
+msgid "Cookies from Browser"
+msgstr "Файлы cookie браўзера"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:248
+#: crates/parabolic-macos/src/views/settings/network.rs:183
+#: crates/parabolic-windows/src/views/settings/network.rs:91
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:276
+#: crates/parabolic-linux/src/views/preferences/download.rs:318
+#: crates/parabolic-windows/src/views/settings/network.rs:47
+#: crates/parabolic-windows/src/views/settings/network.rs:114
+#, fuzzy
+msgid "Cookies File"
+msgstr "Файл cookie"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:278
+#: crates/parabolic-macos/src/views/settings/network.rs:193
+#: crates/parabolic-windows/src/views/settings/network.rs:115
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:287
+#: crates/parabolic-linux/src/views/preferences/download.rs:369
+#: crates/parabolic-macos/src/views/settings/network.rs:160
+#: crates/parabolic-windows/src/views/settings/network.rs:129
+msgid "No file selected"
+msgstr "Файл не выбраны"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:295
+#: crates/parabolic-windows/src/views/settings/network.rs:137
+#: crates/parabolic-windows/src/views/settings/network.rs:144
+msgid "Browse"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:299
+#: crates/parabolic-macos/src/views/settings/network.rs:58
+#: crates/parabolic-windows/src/views/settings/network.rs:146
+#: crates/parabolic-windows/src/views/settings/network.rs:152
+msgid "Clear"
+msgstr "Ачысціць"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:383
+#: crates/parabolic-windows/src/views/settings/network.rs:158
+#: crates/parabolic-windows/src/views/settings/network.rs:165
+#, fuzzy
+msgid "Proxy URL"
+msgstr "URL-адрас проксі-сервера"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:385
+#: crates/parabolic-macos/src/views/settings/network.rs:203
+#: crates/parabolic-windows/src/views/settings/network.rs:159
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:413
+#: crates/parabolic-macos/src/views/settings.rs:98
+#: crates/parabolic-macos/src/views/settings.rs:102
+#: crates/parabolic-windows/src/views/settings/aria2.rs:62
+#: crates/parabolic-windows/src/views/settings.rs:147
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:418
+#: crates/parabolic-macos/src/views/settings/aria2.rs:37
+#: crates/parabolic-windows/src/views/settings/aria2.rs:66
+#: crates/parabolic-windows/src/views/settings/aria2.rs:74
+msgid "Use aria2c"
+msgstr "Выкарыстоўваць aria2c"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:420
+#: crates/parabolic-macos/src/views/settings/aria2.rs:113
+#: crates/parabolic-windows/src/views/settings/aria2.rs:68
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:426
+#: crates/parabolic-windows/src/views/settings/aria2.rs:82
+#: crates/parabolic-windows/src/views/settings/aria2.rs:92
+#, fuzzy
+msgid "Max Connections per Server"
+msgstr "Максімальная колькасць злучэнняў на сервер"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:428
+#: crates/parabolic-macos/src/views/settings/aria2.rs:120
+#: crates/parabolic-windows/src/views/settings/aria2.rs:84
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:445
+#: crates/parabolic-windows/src/views/settings/aria2.rs:109
+#: crates/parabolic-windows/src/views/settings/aria2.rs:119
+#, fuzzy
+msgid "Minimum Split Size (MiB)"
+msgstr "Мінімальны памер падзелу (MiB)"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:447
+#: crates/parabolic-macos/src/views/settings/aria2.rs:127
+#: crates/parabolic-windows/src/views/settings/aria2.rs:111
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:28
+msgid "General"
+msgstr "Агульныя"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:31
+#: crates/parabolic-macos/src/delegate.rs:333
+#: crates/parabolic-macos/src/views/settings.rs:210
+#: crates/parabolic-macos/src/views/settings.rs:214
+#: crates/parabolic-macos/src/views/settings.rs:334
+#: crates/parabolic-windows/src/views/settings/window.rs:58
+#: crates/parabolic-windows/src/views/settings.rs:112
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:40
+#: crates/parabolic-windows/src/views/settings/window.rs:61
+#: crates/parabolic-windows/src/views/settings/window.rs:67
+#, fuzzy
+msgid "Theme"
+msgstr "Тэма"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:84
+#: crates/parabolic-macos/src/views/settings.rs:182
+#: crates/parabolic-macos/src/views/settings.rs:186
+#: crates/parabolic-windows/src/views/settings/translation.rs:60
+#: crates/parabolic-windows/src/views/settings.rs:117
+#, fuzzy
+msgid "Translation"
+msgstr "Мова"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:112
+#: crates/parabolic-windows/src/views/settings/translation.rs:63
+#: crates/parabolic-windows/src/views/settings/translation.rs:70
+msgid "Language"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:113
+#: crates/parabolic-macos/src/views/settings/translation.rs:82
+#: crates/parabolic-windows/src/views/settings/translation.rs:64
+msgid "Restart the app to use the new language."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:158
+#: crates/parabolic-macos/src/views/settings.rs:140
+#: crates/parabolic-macos/src/views/settings.rs:144
+#: crates/parabolic-windows/src/views/settings/history.rs:55
+#: crates/parabolic-windows/src/views/settings.rs:137
+msgid "History"
+msgstr "Гісторыя"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:167
+#: crates/parabolic-windows/src/views/settings/history.rs:58
+#: crates/parabolic-windows/src/views/settings/history.rs:64
+#, fuzzy
+msgid "Download History Length"
+msgstr "Працягласць гісторыі спампоўванняў"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:203
+#: crates/parabolic-macos/src/views/settings.rs:196
+#: crates/parabolic-macos/src/views/settings.rs:200
+#: crates/parabolic-windows/src/views/settings/update.rs:61
+#: crates/parabolic-windows/src/views/settings.rs:152
+msgid "Updates"
+msgstr "Абнаўленні"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:208
+#: crates/parabolic-macos/src/views/settings/update.rs:48
+#: crates/parabolic-windows/src/views/settings/update.rs:65
+#: crates/parabolic-windows/src/views/settings/update.rs:70
+msgid "Automatically Check for Updates"
+msgstr "Аўтаматычна правяраць наяўнасць абнаўленняў"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:225
+#: crates/parabolic-macos/src/views/settings/update.rs:64
+#: crates/parabolic-windows/src/views/settings/update.rs:81
+#: crates/parabolic-windows/src/views/settings/update.rs:89
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "Атрымліваць перадпрагляд абнаўленняў"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:227
+#: crates/parabolic-macos/src/views/settings/update.rs:86
+#: crates/parabolic-windows/src/views/settings/update.rs:83
+msgid ""
+"Include preview versions of the app and its dependencies, such as yt-dlp "
+"nightly builds."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:77
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:259
+msgid "Name"
+msgstr "Назва"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:79
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
+#, fuzzy
+msgid "Postprocessor"
+msgstr "Постапрацоўшчык"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:86
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:273
+#, fuzzy
+msgid "Executable"
+msgstr "Выканальны файл"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:92
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
+msgid "Arguments"
+msgstr "Аргументы"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:209
+#: crates/parabolic-macos/src/views/settings.rs:168
+#: crates/parabolic-macos/src/views/settings.rs:172
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:401
+#: crates/parabolic-windows/src/views/settings.rs:132
+msgid "Postprocessing"
+msgstr "Постапрацоўка"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
+#, fuzzy
+msgid "Files"
+msgstr "Файл"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:221
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:403
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
+#, fuzzy
+msgid "FFmpeg Threads"
+msgstr "Колькасць патокаў FFmpeg"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:223
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:655
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:404
+msgid "Limit how much of your processor is used while converting files."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:242
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:577
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:426
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:432
+msgid "Embed Metadata"
+msgstr "Убудоўваць метаданыя"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:244
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
+msgid "Save details such as the title and artist inside a file."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:264
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:616
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:449
+msgid "Remove Source Data"
+msgstr "Выдаляць зыходныя даныя"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:266
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
+msgid ""
+"Delete details in a file's metadata that show where it came from, such as "
+"its web address."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:286
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:603
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
+msgid "Embed Thumbnails"
+msgstr "Убудоўваць мініяцюры"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:288
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
+msgid ""
+"Add the cover image to a file, or save it separately if the file type cannot "
+"hold it."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:294
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:551
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:483
+msgid "Crop Audio Thumbnails"
+msgstr "Абразаць мініяцюры аўдыя"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:296
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:682
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
+#, fuzzy
+msgid "Trim the cover image of audio files into a square."
+msgstr "Абразаць мініяцюры аўдыяфайлаў да квадратнай формы"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:331
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:564
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
+msgid "Embed Chapters"
+msgstr "Убудоўваць раздзелы"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:333
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:689
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
+msgid "Add chapter markers to a file so you can jump between sections."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:353
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:590
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
+msgid "Embed Subtitles"
+msgstr "Убудоўваць субцітры"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:355
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
+msgid ""
+"Subtitles are saved as separate files when this is off or the file type "
+"cannot hold them."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:385
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
+msgid "Postprocessing Arguments"
+msgstr "Аргументы постапрацоўкі"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:387
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:386
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:190
+msgid "Saved arguments can be chosen when adding a download."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:390
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:458
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
+msgid "Add"
+msgstr "Дадаць"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:432
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
+msgid "Edit Argument"
+msgstr "Рэдагаваць аргумент"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:433
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
+msgid "Save"
+msgstr "Захаваць"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:457
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
+msgid "New Argument"
+msgstr "Новы аргумент"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:485
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:836
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
+msgid "The arguments of the argument cannot be empty"
+msgstr "Аргументы аргумента не могуць быць пустымі"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:494
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:840
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
+msgid "The name of the argument cannot be empty"
+msgstr "Назва аргумента не можа быць пустой"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:497
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
+msgid "An argument with that name already exists"
+msgstr "Аргумент з такой назвай ужо існуе"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:498
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:845
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
+msgid "An argument with that name does not exist"
+msgstr "Аргумент з такой назвай не існуе"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:523
+#: crates/parabolic-macos/src/delegate.rs:201
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
+msgid "Edit"
+msgstr "Рэдагаваць"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:542
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:559
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:231
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:289
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:229
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:240
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:327
+#, fuzzy
+msgid "Remove Argument?"
+msgstr "Выдаліць аргумент?"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:554
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:227
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
+#, c++-format
+msgid "\"{0}\" will be permanently removed."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:558
 #: crates/parabolic-macos/src/controls/loading.rs:116
 #: crates/parabolic-macos/src/controls/markdown.rs:386
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
@@ -403,6 +1115,12 @@ msgstr ""
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
 msgid "Cancel"
 msgstr "Скасаваць"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:598
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:245
+#, fuzzy
+msgid "No saved arguments"
+msgstr "Няма аргументаў"
 
 #: crates/parabolic-macos/src/controls/markdown.rs:411
 #: crates/parabolic-macos/src/delegate.rs:228
@@ -448,12 +1166,6 @@ msgstr "Пра Parabolic"
 #: crates/parabolic-macos/src/delegate.rs:189
 msgid "File"
 msgstr "Файл"
-
-#: crates/parabolic-macos/src/delegate.rs:201
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
-msgid "Edit"
-msgstr "Рэдагаваць"
 
 #: crates/parabolic-macos/src/delegate.rs:206
 msgid "Undo"
@@ -511,15 +1223,6 @@ msgstr "Увядзіце URL-адрас"
 #, fuzzy
 msgid "Developer"
 msgstr "Распрацоўшчыкі"
-
-#: crates/parabolic-macos/src/delegate.rs:333
-#: crates/parabolic-macos/src/views/settings.rs:210
-#: crates/parabolic-macos/src/views/settings.rs:214
-#: crates/parabolic-macos/src/views/settings.rs:334
-#: crates/parabolic-windows/src/views/settings/window.rs:58
-#: crates/parabolic-windows/src/views/settings.rs:112
-msgid "Window"
-msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:338
 msgid "Minimize"
@@ -614,12 +1317,6 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:37
-#: crates/parabolic-windows/src/views/settings/aria2.rs:66
-#: crates/parabolic-windows/src/views/settings/aria2.rs:74
-msgid "Use aria2c"
-msgstr "Выкарыстоўваць aria2c"
-
 #: crates/parabolic-macos/src/views/settings/aria2.rs:75
 #, fuzzy
 msgid "Max Connections per Server:"
@@ -630,138 +1327,25 @@ msgstr "Максімальная колькасць злучэнняў на се
 msgid "Minimum Split Size (MiB):"
 msgstr "Мінімальны памер падзелу (MiB)"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:113
-#: crates/parabolic-windows/src/views/settings/aria2.rs:68
-msgid "Download with aria2c, which can be faster in some regions."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/aria2.rs:120
-#: crates/parabolic-windows/src/views/settings/aria2.rs:84
-msgid "The most connections opened to one server at once."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/aria2.rs:127
-#: crates/parabolic-windows/src/views/settings/aria2.rs:111
-msgid "Files smaller than twice this size are not split."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:199
-#: crates/parabolic-windows/src/views/settings/discovery.rs:329
-#: crates/parabolic-windows/src/views/settings/discovery.rs:337
-msgid "Flatten Playlists"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:213
-#: crates/parabolic-windows/src/views/settings/discovery.rs:249
-#: crates/parabolic-windows/src/views/settings/discovery.rs:258
-msgid "Include Auto-Generated Subtitles"
-msgstr "Уключаць аўтаматычна згенерыраваныя субцітры"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:229
-#: crates/parabolic-windows/src/views/settings/discovery.rs:289
-#: crates/parabolic-windows/src/views/settings/discovery.rs:297
-#, fuzzy
-msgid "Include Media ID in Title"
-msgstr "Уключаць ідэнтыфікатар медыя ў загаловак"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:245
-#: crates/parabolic-windows/src/views/settings/discovery.rs:228
-#: crates/parabolic-windows/src/views/settings/discovery.rs:237
-msgid "Include Super Resolution Formats"
-msgstr "Уключыць фарматы з высокай раздзяляльнасцю"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:261
-#: crates/parabolic-windows/src/views/settings/discovery.rs:310
-#: crates/parabolic-windows/src/views/settings/discovery.rs:318
-msgid "Limit Filename Characters"
-msgstr "Абмежаваць сімвалы ў назвах файлаў"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:274
-#: crates/parabolic-windows/src/views/settings/discovery.rs:270
-#: crates/parabolic-windows/src/views/settings/discovery.rs:278
-msgid "Use DeArrow"
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:301
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "Прыярытэтны відэакодэк"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:305
-#: crates/parabolic-windows/src/views/settings/discovery.rs:119
-msgid ""
-"Offer video formats only with this codec, or fall back to all codecs when "
-"none match."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:311
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "Прыярытэтная частата кадраў"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:315
-#: crates/parabolic-windows/src/views/settings/discovery.rs:147
-msgid ""
-"Offer video formats only with this frame rate, or fall back to all frame "
-"rates when none match."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:321
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "Прыярытэтны аўдыякодэк"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:325
-#: crates/parabolic-windows/src/views/settings/discovery.rs:174
-msgid ""
-"Offer audio formats only with this codec, or fall back to all codecs when "
-"none match."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:332
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "Прыярытэтны фармат субцітраў"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:337
-#: crates/parabolic-windows/src/views/settings/discovery.rs:202
-msgid "Save subtitles in this format. Any saves them as VTT."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:344
-#: crates/parabolic-windows/src/views/settings/discovery.rs:230
-msgid "Offer AI-upscaled video formats as well as original ones."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:351
-#: crates/parabolic-windows/src/views/settings/discovery.rs:251
-msgid "Offer automatically generated subtitles as well as uploaded ones."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:358
-#: crates/parabolic-windows/src/views/settings/discovery.rs:272
-msgid ""
-"Fetch community-written titles instead of the original titles of YouTube "
-"videos."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:365
-#: crates/parabolic-windows/src/views/settings/discovery.rs:291
-#, fuzzy
-msgid "Add the media's ID to the end of its title."
-msgstr "Уключаць ідэнтыфікатар медыя ў яго прадвызначаны загаловак"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:372
-#: crates/parabolic-windows/src/views/settings/discovery.rs:312
-msgid "Replace characters that Windows does not allow in filenames."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:379
-#: crates/parabolic-windows/src/views/settings/discovery.rs:331
-msgid ""
-"Discover playlists faster by skipping each video's formats, subtitles and "
-"other details."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:385
 #: crates/parabolic-macos/src/views/settings/download.rs:243
@@ -769,165 +1353,30 @@ msgstr ""
 msgid "yt-dlp Arguments:"
 msgstr "Аргументы спампоўвання yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:389
-#: crates/parabolic-windows/src/views/settings/discovery.rs:350
-#, fuzzy
-msgid "Extra arguments to pass to yt-dlp during discovery."
-msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры выяўленні медыя"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:78
-#: crates/parabolic-windows/src/views/settings/download.rs:125
-#: crates/parabolic-windows/src/views/settings/download.rs:131
-#: crates/parabolic-windows/src/views/settings/download.rs:148
-msgid "Limit Download Speed"
-msgstr "Абмежаваць хуткасць спампоўвання"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:105
-#: crates/parabolic-windows/src/views/settings/download.rs:142
-msgid "KiB/s"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:114
-#: crates/parabolic-windows/src/views/settings/download.rs:186
-#: crates/parabolic-windows/src/views/settings/download.rs:191
-msgid "Overwrite Existing Files"
-msgstr "Перазапісваць існуючыя файлы"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:129
-#: crates/parabolic-windows/src/views/settings/download.rs:166
-#: crates/parabolic-windows/src/views/settings/download.rs:174
-msgid "Prevent Suspend"
-msgstr "Прадухіляць рэжым сну"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:154
-#: crates/parabolic-windows/src/views/settings/download.rs:241
-#: crates/parabolic-windows/src/views/settings/download.rs:250
-msgid "Translate Metadata and Chapters"
-msgstr "Перакладаць метаданыя і раздзелы"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:170
-#: crates/parabolic-windows/src/views/settings/download.rs:202
-#: crates/parabolic-windows/src/views/settings/download.rs:210
-msgid "Use Part Files"
-msgstr "Выкарыстоўваць часткі файлаў"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:183
-#: crates/parabolic-windows/src/views/settings/download.rs:221
-#: crates/parabolic-windows/src/views/settings/download.rs:229
-#, fuzzy
-msgid "Use SponsorBlock"
-msgstr "Выкарыстоўваць SponsorBlock для YouTube"
-
 #: crates/parabolic-macos/src/views/settings/download.rs:200
 #, fuzzy
 msgid "Max Number of Running Downloads:"
 msgstr "Максімальная колькасць запушчаных спампоўванняў"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:211
-#: crates/parabolic-windows/src/views/settings/download.rs:168
-#, fuzzy
-msgid "Keep your computer awake while downloads are running."
-msgstr "Не дазваляць камп'ютару пераходзіць у рэжым сну падчас спампоўвання"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:223
-#: crates/parabolic-windows/src/views/settings/download.rs:204
-msgid "Keep unfinished downloads in separate .part files."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:230
-#: crates/parabolic-windows/src/views/settings/download.rs:223
-msgid "Cut sponsors, intros and other extras out of YouTube videos."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:237
-#: crates/parabolic-windows/src/views/settings/download.rs:243
-msgid "Request YouTube titles and chapters in the app's language."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:247
-#: crates/parabolic-windows/src/views/settings/download.rs:266
-#, fuzzy
-msgid "Extra arguments to pass to yt-dlp while downloading."
-msgstr "Дадатковыя аргументы для перадачы ў yt-dlp пры спампоўванні медыя"
 
 #: crates/parabolic-macos/src/views/settings/history.rs:63
 #, fuzzy
 msgid "Download History Length:"
 msgstr "Працягласць гісторыі спампоўванняў"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:58
-#: crates/parabolic-windows/src/views/settings/network.rs:146
-#: crates/parabolic-windows/src/views/settings/network.rs:152
-msgid "Clear"
-msgstr "Ачысціць"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:160
-#: crates/parabolic-windows/src/views/settings/network.rs:129
-msgid "No file selected"
-msgstr "Файл не выбраны"
-
 #: crates/parabolic-macos/src/views/settings/network.rs:179
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "Файлы cookie браўзера"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:183
-#: crates/parabolic-windows/src/views/settings/network.rs:91
-msgid ""
-"Use your sign-ins from this browser to reach private or age-restricted media."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/network.rs:189
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Файл cookie"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:193
-#: crates/parabolic-windows/src/views/settings/network.rs:115
-msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/network.rs:199
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "URL-адрас проксі-сервера"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:203
-#: crates/parabolic-windows/src/views/settings/network.rs:159
-msgid "Connect to sites through this proxy server."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
-msgid "New Argument"
-msgstr "Новы аргумент"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:327
-#, fuzzy
-msgid "Remove Argument?"
-msgstr "Выдаліць аргумент?"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:227
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
-#, c++-format
-msgid "\"{0}\" will be permanently removed."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:231
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:289
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:229
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:240
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
-msgid "Remove"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
-msgid "Add"
-msgstr "Дадаць"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:344
 #, fuzzy
@@ -949,52 +1398,6 @@ msgstr "Выканальны файл"
 msgid "Arguments:"
 msgstr "Аргументы"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
-msgid "Postprocessing Arguments"
-msgstr "Аргументы постапрацоўкі"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:386
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:190
-msgid "Saved arguments can be chosen when adding a download."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:551
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:483
-msgid "Crop Audio Thumbnails"
-msgstr "Абразаць мініяцюры аўдыя"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:564
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
-msgid "Embed Chapters"
-msgstr "Убудоўваць раздзелы"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:577
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:426
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:432
-msgid "Embed Metadata"
-msgstr "Убудоўваць метаданыя"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:590
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
-msgid "Embed Subtitles"
-msgstr "Убудоўваць субцітры"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:603
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
-msgid "Embed Thumbnails"
-msgstr "Убудоўваць мініяцюры"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:616
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:449
-msgid "Remove Source Data"
-msgstr "Выдаляць зыходныя даныя"
-
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:640
 #, fuzzy
 msgid "Arguments…"
@@ -1005,160 +1408,14 @@ msgstr "Аргументы"
 msgid "FFmpeg Threads:"
 msgstr "Колькасць патокаў FFmpeg"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:655
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:404
-msgid "Limit how much of your processor is used while converting files."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
-msgid "Save details such as the title and artist inside a file."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
-msgid ""
-"Delete details in a file's metadata that show where it came from, such as "
-"its web address."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
-msgid ""
-"Add the cover image to a file, or save it separately if the file type cannot "
-"hold it."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:682
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
-#, fuzzy
-msgid "Trim the cover image of audio files into a square."
-msgstr "Абразаць мініяцюры аўдыяфайлаў да квадратнай формы"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:689
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
-msgid "Add chapter markers to a file so you can jump between sections."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
-msgid ""
-"Subtitles are saved as separate files when this is off or the file type "
-"cannot hold them."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:836
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
-msgid "The arguments of the argument cannot be empty"
-msgstr "Аргументы аргумента не могуць быць пустымі"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:840
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
-msgid "The name of the argument cannot be empty"
-msgstr "Назва аргумента не можа быць пустой"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
-msgid "An argument with that name already exists"
-msgstr "Аргумент з такой назвай ужо існуе"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:845
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
-msgid "An argument with that name does not exist"
-msgstr "Аргумент з такой назвай не існуе"
-
 #: crates/parabolic-macos/src/views/settings/translation.rs:79
 msgid "Language:"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/translation.rs:82
-#: crates/parabolic-windows/src/views/settings/translation.rs:64
-msgid "Restart the app to use the new language."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/update.rs:48
-#: crates/parabolic-windows/src/views/settings/update.rs:65
-#: crates/parabolic-windows/src/views/settings/update.rs:70
-msgid "Automatically Check for Updates"
-msgstr "Аўтаматычна правяраць наяўнасць абнаўленняў"
-
-#: crates/parabolic-macos/src/views/settings/update.rs:64
-#: crates/parabolic-windows/src/views/settings/update.rs:81
-#: crates/parabolic-windows/src/views/settings/update.rs:89
-#, fuzzy
-msgid "Allow Preview Updates"
-msgstr "Атрымліваць перадпрагляд абнаўленняў"
-
-#: crates/parabolic-macos/src/views/settings/update.rs:86
-#: crates/parabolic-windows/src/views/settings/update.rs:83
-msgid ""
-"Include preview versions of the app and its dependencies, such as yt-dlp "
-"nightly builds."
 msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/window.rs:51
 #, fuzzy
 msgid "Theme:"
 msgstr "Тэма"
-
-#: crates/parabolic-macos/src/views/settings.rs:98
-#: crates/parabolic-macos/src/views/settings.rs:102
-#: crates/parabolic-windows/src/views/settings/aria2.rs:62
-#: crates/parabolic-windows/src/views/settings.rs:147
-#, fuzzy
-msgid "aria2"
-msgstr "aria2c"
-
-#: crates/parabolic-macos/src/views/settings.rs:112
-#: crates/parabolic-macos/src/views/settings.rs:116
-#: crates/parabolic-windows/src/views/settings/discovery.rs:113
-#: crates/parabolic-windows/src/views/settings.rs:122
-#, fuzzy
-msgid "Discovery"
-msgstr "Выявіць"
-
-#: crates/parabolic-macos/src/views/settings.rs:126
-#: crates/parabolic-macos/src/views/settings.rs:130
-#: crates/parabolic-windows/src/views/settings/download.rs:98
-#: crates/parabolic-windows/src/views/settings.rs:127
-msgid "Downloads"
-msgstr "Спампоўванні"
-
-#: crates/parabolic-macos/src/views/settings.rs:140
-#: crates/parabolic-macos/src/views/settings.rs:144
-#: crates/parabolic-windows/src/views/settings/history.rs:55
-#: crates/parabolic-windows/src/views/settings.rs:137
-msgid "History"
-msgstr "Гісторыя"
-
-#: crates/parabolic-macos/src/views/settings.rs:154
-#: crates/parabolic-macos/src/views/settings.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:88
-#: crates/parabolic-windows/src/views/settings.rs:142
-msgid "Network"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings.rs:168
-#: crates/parabolic-macos/src/views/settings.rs:172
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:401
-#: crates/parabolic-windows/src/views/settings.rs:132
-msgid "Postprocessing"
-msgstr "Постапрацоўка"
-
-#: crates/parabolic-macos/src/views/settings.rs:182
-#: crates/parabolic-macos/src/views/settings.rs:186
-#: crates/parabolic-windows/src/views/settings/translation.rs:60
-#: crates/parabolic-windows/src/views/settings.rs:117
-#, fuzzy
-msgid "Translation"
-msgstr "Мова"
-
-#: crates/parabolic-macos/src/views/settings.rs:196
-#: crates/parabolic-macos/src/views/settings.rs:200
-#: crates/parabolic-windows/src/views/settings/update.rs:61
-#: crates/parabolic-windows/src/views/settings.rs:152
-msgid "Updates"
-msgstr "Абнаўленні"
 
 #: crates/parabolic-windows/src/views/main.rs:541
 msgid "Home"
@@ -1227,133 +1484,6 @@ msgstr "Укл"
 #: crates/parabolic-windows/src/views/settings/update.rs:91
 msgid "Off"
 msgstr "Выкл"
-
-#: crates/parabolic-windows/src/views/settings/aria2.rs:82
-#: crates/parabolic-windows/src/views/settings/aria2.rs:92
-#, fuzzy
-msgid "Max Connections per Server"
-msgstr "Максімальная колькасць злучэнняў на сервер"
-
-#: crates/parabolic-windows/src/views/settings/aria2.rs:109
-#: crates/parabolic-windows/src/views/settings/aria2.rs:119
-#, fuzzy
-msgid "Minimum Split Size (MiB)"
-msgstr "Мінімальны памер падзелу (MiB)"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:117
-#: crates/parabolic-windows/src/views/settings/discovery.rs:126
-#, fuzzy
-msgid "Preferred Video Codec"
-msgstr "Прыярытэтны відэакодэк"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:145
-#: crates/parabolic-windows/src/views/settings/discovery.rs:154
-#, fuzzy
-msgid "Preferred Frame Rate"
-msgstr "Прыярытэтная частата кадраў"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:172
-#: crates/parabolic-windows/src/views/settings/discovery.rs:181
-#, fuzzy
-msgid "Preferred Audio Codec"
-msgstr "Прыярытэтны аўдыякодэк"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:200
-#: crates/parabolic-windows/src/views/settings/discovery.rs:209
-#, fuzzy
-msgid "Preferred Subtitle Format"
-msgstr "Прыярытэтны фармат субцітраў"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:348
-#: crates/parabolic-windows/src/views/settings/discovery.rs:357
-#: crates/parabolic-windows/src/views/settings/download.rs:264
-#: crates/parabolic-windows/src/views/settings/download.rs:273
-#, fuzzy
-msgid "yt-dlp Arguments"
-msgstr "Аргументы спампоўвання yt-dlp"
-
-#: crates/parabolic-windows/src/views/settings/download.rs:102
-#: crates/parabolic-windows/src/views/settings/download.rs:109
-#, fuzzy
-msgid "Max Number of Running Downloads"
-msgstr "Максімальная колькасць запушчаных спампоўванняў"
-
-#: crates/parabolic-windows/src/views/settings/history.rs:58
-#: crates/parabolic-windows/src/views/settings/history.rs:64
-#, fuzzy
-msgid "Download History Length"
-msgstr "Працягласць гісторыі спампоўванняў"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:47
-#: crates/parabolic-windows/src/views/settings/network.rs:114
-#, fuzzy
-msgid "Cookies File"
-msgstr "Файл cookie"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:90
-#: crates/parabolic-windows/src/views/settings/network.rs:97
-#, fuzzy
-msgid "Cookies from Browser"
-msgstr "Файлы cookie браўзера"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:137
-#: crates/parabolic-windows/src/views/settings/network.rs:144
-msgid "Browse"
-msgstr ""
-
-#: crates/parabolic-windows/src/views/settings/network.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:165
-#, fuzzy
-msgid "Proxy URL"
-msgstr "URL-адрас проксі-сервера"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:245
-#, fuzzy
-msgid "No saved arguments"
-msgstr "Няма аргументаў"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
-msgid "Edit Argument"
-msgstr "Рэдагаваць аргумент"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:259
-msgid "Name"
-msgstr "Назва"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
-#, fuzzy
-msgid "Postprocessor"
-msgstr "Постапрацоўшчык"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:273
-#, fuzzy
-msgid "Executable"
-msgstr "Выканальны файл"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
-msgid "Arguments"
-msgstr "Аргументы"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
-msgid "Save"
-msgstr "Захаваць"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:403
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
-#, fuzzy
-msgid "FFmpeg Threads"
-msgstr "Колькасць патокаў FFmpeg"
-
-#: crates/parabolic-windows/src/views/settings/translation.rs:63
-#: crates/parabolic-windows/src/views/settings/translation.rs:70
-msgid "Language"
-msgstr ""
-
-#: crates/parabolic-windows/src/views/settings/window.rs:61
-#: crates/parabolic-windows/src/views/settings/window.rs:67
-#, fuzzy
-msgid "Theme"
-msgstr "Тэма"
 
 #, fuzzy, c++-format
 #~ msgid "What's New? ({0})"
@@ -1504,9 +1634,6 @@ msgstr "Тэма"
 #~ msgid "Search Subtitles"
 #~ msgstr "Пошук субцітраў"
 
-#~ msgid "General"
-#~ msgstr "Агульныя"
-
 #~ msgid "File Name"
 #~ msgstr "Назва файла"
 
@@ -1525,9 +1652,6 @@ msgstr "Тэма"
 #~ msgid "Generic types do not support embedding thumbnails and subtitles."
 #~ msgstr "Агульныя тыпы не падтрымліваюць убудоўванне мініяцюр і субцітраў."
 
-#~ msgid "Video Format"
-#~ msgstr "Фармат відэа"
-
 #~ msgid "Audio Format"
 #~ msgstr "Фармат аўдыя"
 
@@ -1542,9 +1666,6 @@ msgstr "Тэма"
 
 #~ msgid "Deselect All"
 #~ msgstr "Зняць выбар з усіх"
-
-#~ msgid "Advanced"
-#~ msgstr "Пашыраныя"
 
 #~ msgid "Options"
 #~ msgstr "Параметры"
@@ -2561,9 +2682,6 @@ msgstr "Тэма"
 
 #~ msgid "Open Containing Folder"
 #~ msgstr "Адкрыць папку"
-
-#~ msgid "Media"
-#~ msgstr "Медыя"
 
 #~ msgid "Split Video by Chapters"
 #~ msgstr "Падзяліць відэа па раздзелах"

@@ -5,6 +5,7 @@ use crate::{
         loading::PrbLoadingDialog,
         markdown::{self, PrbMarkdownDialog},
     },
+    views::preferences::PrbPreferencesDialog,
 };
 use adw::{
     glib::{self, Object, clone},
@@ -503,7 +504,11 @@ impl PrbMainWindow {
         }
     }
 
-    fn show_preferences(&self) {}
+    fn show_preferences(&self) {
+        if self.visible_dialog().is_none() {
+            PrbPreferencesDialog::new().present(Some(self));
+        }
+    }
 
     async fn show_whats_new(&self) {
         let dialog = self.about_dialog();

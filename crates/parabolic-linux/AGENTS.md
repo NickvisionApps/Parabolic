@@ -10,6 +10,7 @@ Match what the other front ends show and do, but in this platform's own style, w
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
 - `src/views/main.rs`: `PrbMainWindow`, the window, main menu, Keyboard Shortcuts (add each new app shortcut to it), About, update flow and tours. Only an update check from the menu shows a spinner, "No Update Available" or an error.
+- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes.
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` shows the close button, which cancels (no separate Cancel button). Close it with `force_close`.
 - `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with one action button, for release notes. `appstream` keeps only the tags `adw::AboutDialog` accepts.

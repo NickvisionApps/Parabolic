@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 11:24-0500\n"
+"POT-Creation-Date: 2026-12-30 11:34-0500\n"
 "PO-Revision-Date: 2026-12-01 16:51+0000\n"
 "Last-Translator: Shlomo <109761222+DeveShlomo@users.noreply.github.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -141,6 +141,7 @@ msgid "Dark"
 msgstr "כהה"
 
 #: crates/parabolic-core/src/window.rs:41
+#: crates/parabolic-linux/src/views/preferences/general.rs:89
 #: crates/parabolic-macos/src/views/settings/translation.rs:47
 #: crates/parabolic-windows/src/views/settings/translation.rs:71
 msgid "System"
@@ -162,23 +163,24 @@ msgstr "שגיאה"
 msgid "OK"
 msgstr "אישור"
 
-#: crates/parabolic-linux/src/views/main.rs:104
+#: crates/parabolic-linux/src/views/main.rs:105
 #: crates/parabolic-windows/src/views/main.rs:492
 msgid "Check for Updates"
 msgstr "בדוק עדכונים"
 
-#: crates/parabolic-linux/src/views/main.rs:110
-#: crates/parabolic-linux/src/views/main.rs:457
+#: crates/parabolic-linux/src/views/main.rs:111
+#: crates/parabolic-linux/src/views/main.rs:458
+#: crates/parabolic-linux/src/views/preferences.rs:36
 msgid "Preferences"
 msgstr "העדפות"
 
-#: crates/parabolic-linux/src/views/main.rs:114
-#: crates/parabolic-linux/src/views/main.rs:461
+#: crates/parabolic-linux/src/views/main.rs:115
+#: crates/parabolic-linux/src/views/main.rs:462
 msgid "Keyboard Shortcuts"
 msgstr "קיצורי מקלדת"
 
-#: crates/parabolic-linux/src/views/main.rs:118
-#: crates/parabolic-linux/src/views/main.rs:465
+#: crates/parabolic-linux/src/views/main.rs:119
+#: crates/parabolic-linux/src/views/main.rs:466
 #: crates/parabolic-macos/src/delegate.rs:126
 #: crates/parabolic-windows/src/views/main.rs:515
 #, fuzzy
@@ -186,10 +188,10 @@ msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "אודות Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:124
-#: crates/parabolic-linux/src/views/main.rs:165
-#: crates/parabolic-linux/src/views/main.rs:245
-#: crates/parabolic-linux/src/views/main.rs:415
+#: crates/parabolic-linux/src/views/main.rs:125
+#: crates/parabolic-linux/src/views/main.rs:166
+#: crates/parabolic-linux/src/views/main.rs:246
+#: crates/parabolic-linux/src/views/main.rs:416
 #: crates/parabolic-macos/src/delegate.rs:121
 #: crates/parabolic-macos/src/views/main.rs:213
 #: crates/parabolic-macos/src/views/main.rs:406
@@ -202,67 +204,67 @@ msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:132
+#: crates/parabolic-linux/src/views/main.rs:133
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
-#: crates/parabolic-linux/src/views/main.rs:139
+#: crates/parabolic-linux/src/views/main.rs:140
 #: crates/parabolic-macos/src/delegate.rs:311
 #: crates/parabolic-windows/src/views/main.rs:459
 msgid "Mark Deno as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:143
+#: crates/parabolic-linux/src/views/main.rs:144
 #: crates/parabolic-macos/src/delegate.rs:318
 #: crates/parabolic-windows/src/views/main.rs:463
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:147
+#: crates/parabolic-linux/src/views/main.rs:148
 #: crates/parabolic-macos/src/delegate.rs:325
 #: crates/parabolic-windows/src/views/main.rs:467
 #, fuzzy
 msgid "Reset Tours"
 msgstr "איפוס"
 
-#: crates/parabolic-linux/src/views/main.rs:154
+#: crates/parabolic-linux/src/views/main.rs:155
 msgid "Developer Menu"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:246
+#: crates/parabolic-linux/src/views/main.rs:247
 #: crates/parabolic-macos/src/delegate.rs:457
 #: crates/parabolic-windows/src/views/main.rs:639
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "הורדת וידאו ושמע מהאינטרנט."
 
-#: crates/parabolic-linux/src/views/main.rs:254
+#: crates/parabolic-linux/src/views/main.rs:255
 #, fuzzy
 msgid "translator-credits"
 msgstr "ShlomoDev"
 
-#: crates/parabolic-linux/src/views/main.rs:257
+#: crates/parabolic-linux/src/views/main.rs:258
 #: crates/parabolic-macos/src/delegate.rs:381
 #: crates/parabolic-windows/src/views/main.rs:497
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "מאגר GitHub"
 
-#: crates/parabolic-linux/src/views/main.rs:258
+#: crates/parabolic-linux/src/views/main.rs:259
 #: crates/parabolic-macos/src/delegate.rs:395
 #: crates/parabolic-windows/src/views/main.rs:502
 msgid "Discussions"
 msgstr "פורום דיונים"
 
-#: crates/parabolic-linux/src/views/main.rs:288
+#: crates/parabolic-linux/src/views/main.rs:289
 #: crates/parabolic-macos/src/views/main.rs:280
 #: crates/parabolic-windows/src/views/main.rs:599
 #, fuzzy
 msgid "No Update Available"
 msgstr "עדכון חדש זמין"
 
-#: crates/parabolic-linux/src/views/main.rs:308
 #: crates/parabolic-linux/src/views/main.rs:309
+#: crates/parabolic-linux/src/views/main.rs:310
 #: crates/parabolic-macos/src/views/main.rs:102
 #: crates/parabolic-macos/src/views/main.rs:103
 #: crates/parabolic-windows/src/views/main.rs:726
@@ -271,7 +273,7 @@ msgstr "עדכון חדש זמין"
 msgid "Updating {0}"
 msgstr "מעדכן"
 
-#: crates/parabolic-linux/src/views/main.rs:310
+#: crates/parabolic-linux/src/views/main.rs:311
 #: crates/parabolic-macos/src/views/main.rs:104
 #: crates/parabolic-windows/src/views/main.rs:728
 #, fuzzy
@@ -279,18 +281,18 @@ msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:312
+#: crates/parabolic-linux/src/views/main.rs:313
 #: crates/parabolic-macos/src/views/main.rs:106
 #: crates/parabolic-windows/src/views/main.rs:730
 msgid "Downloading the new version…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:372
+#: crates/parabolic-linux/src/views/main.rs:373
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}"
 msgstr "עדכון"
 
-#: crates/parabolic-linux/src/views/main.rs:393
+#: crates/parabolic-linux/src/views/main.rs:394
 #: crates/parabolic-macos/src/views/main.rs:391
 #: crates/parabolic-macos/src/views/main.rs:436
 #: crates/parabolic-windows/src/views/main.rs:644
@@ -300,73 +302,73 @@ msgstr "עדכון"
 msgid "Version {0}"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:396
+#: crates/parabolic-linux/src/views/main.rs:397
 #: crates/parabolic-macos/src/views/main.rs:394
 #: crates/parabolic-windows/src/views/main.rs:689
 #, fuzzy, c++-format
 msgid "A dependency has an update available to version {0}."
 msgstr "יש עדכון חדש ל־Deno‏: {0}"
 
-#: crates/parabolic-linux/src/views/main.rs:401
+#: crates/parabolic-linux/src/views/main.rs:402
 #: crates/parabolic-macos/src/views/main.rs:399
 #: crates/parabolic-windows/src/views/main.rs:694
 #, fuzzy, c++-format
 msgid "Preview | {0}"
 msgstr "תצוגה מקדימה"
 
-#: crates/parabolic-linux/src/views/main.rs:407
+#: crates/parabolic-linux/src/views/main.rs:408
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:421
+#: crates/parabolic-linux/src/views/main.rs:422
 #: crates/parabolic-macos/src/views/main.rs:387
 #: crates/parabolic-windows/src/views/main.rs:707
 msgid "View on GitHub"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:424
+#: crates/parabolic-linux/src/views/main.rs:425
 #: crates/parabolic-macos/src/views/main.rs:410
 #: crates/parabolic-windows/src/views/main.rs:718
 msgid "Download"
 msgstr "הורדה"
 
-#: crates/parabolic-linux/src/views/main.rs:435
+#: crates/parabolic-linux/src/views/main.rs:436
 #: crates/parabolic-macos/src/views/main.rs:307
 #: crates/parabolic-windows/src/views/main.rs:680
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "העתק מידע לניפוי שגיאות"
 
-#: crates/parabolic-linux/src/views/main.rs:436
+#: crates/parabolic-linux/src/views/main.rs:437
 #: crates/parabolic-macos/src/views/main.rs:308
 #: crates/parabolic-windows/src/views/main.rs:681
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:455
+#: crates/parabolic-linux/src/views/main.rs:456
 msgctxt "Shortcut"
 msgid "Application"
 msgstr "יישום"
 
-#: crates/parabolic-linux/src/views/main.rs:469
+#: crates/parabolic-linux/src/views/main.rs:470
 #: crates/parabolic-macos/src/delegate.rs:194
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-linux/src/views/main.rs:474
 msgid "Quit"
 msgstr "יציאה"
 
-#: crates/parabolic-linux/src/views/main.rs:483
+#: crates/parabolic-linux/src/views/main.rs:484
 #: crates/parabolic-macos/src/views/main.rs:347
 #: crates/parabolic-windows/src/views/main.rs:567
 msgid "Legal Copyright Disclaimer"
 msgstr "הבהרה משפטית בנושא זכויות יוצרים"
 
-#: crates/parabolic-linux/src/views/main.rs:488
+#: crates/parabolic-linux/src/views/main.rs:489
 #: crates/parabolic-macos/src/views/main.rs:353
 #: crates/parabolic-windows/src/views/main.rs:572
 #, fuzzy
@@ -379,8 +381,8 @@ msgstr ""
 "סרטונים ב-YouTube ובאתרים אחרים עשויים להיות מוגנים בזכויות יוצרים. יוצרי "
 "Parabolic אינם מעודדים ואינם אחראים לשימוש ביישום זה לצורך הפרת חוקים אלו."
 
-#: crates/parabolic-linux/src/views/main.rs:492
-#: crates/parabolic-linux/src/views/main.rs:496
+#: crates/parabolic-linux/src/views/main.rs:493
+#: crates/parabolic-linux/src/views/main.rs:497
 #: crates/parabolic-macos/src/views/main.rs:357
 #: crates/parabolic-macos/src/views/main.rs:360
 #: crates/parabolic-windows/src/views/main.rs:578
@@ -388,13 +390,731 @@ msgstr ""
 msgid "I understand"
 msgstr "הבנתי"
 
-#: crates/parabolic-linux/src/views/main.rs:491
+#: crates/parabolic-linux/src/views/main.rs:492
 #: crates/parabolic-macos/src/views/main.rs:356
 #: crates/parabolic-windows/src/views/main.rs:577
 #, c++-format
 msgid "Clicking '{0}' is your acceptance to this disclaimer."
 msgstr ""
 
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:28
+#: crates/parabolic-macos/src/views/settings.rs:112
+#: crates/parabolic-macos/src/views/settings.rs:116
+#: crates/parabolic-windows/src/views/settings/discovery.rs:113
+#: crates/parabolic-windows/src/views/settings.rs:122
+#, fuzzy
+msgid "Discovery"
+msgstr "טעינה"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:31
+#, fuzzy
+msgid "Formats"
+msgstr "פורמט וידאו"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:40
+#: crates/parabolic-windows/src/views/settings/discovery.rs:117
+#: crates/parabolic-windows/src/views/settings/discovery.rs:126
+#, fuzzy
+msgid "Preferred Video Codec"
+msgstr "מקודד וידאו מועדף"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:42
+#: crates/parabolic-macos/src/views/settings/discovery.rs:305
+#: crates/parabolic-windows/src/views/settings/discovery.rs:119
+msgid ""
+"Offer video formats only with this codec, or fall back to all codecs when "
+"none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:74
+#: crates/parabolic-windows/src/views/settings/discovery.rs:145
+#: crates/parabolic-windows/src/views/settings/discovery.rs:154
+#, fuzzy
+msgid "Preferred Frame Rate"
+msgstr "קצב תמוניות מועדף"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:76
+#: crates/parabolic-macos/src/views/settings/discovery.rs:315
+#: crates/parabolic-windows/src/views/settings/discovery.rs:147
+msgid ""
+"Offer video formats only with this frame rate, or fall back to all frame "
+"rates when none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:108
+#: crates/parabolic-windows/src/views/settings/discovery.rs:172
+#: crates/parabolic-windows/src/views/settings/discovery.rs:181
+#, fuzzy
+msgid "Preferred Audio Codec"
+msgstr "מפענח שמע מועדף"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:110
+#: crates/parabolic-macos/src/views/settings/discovery.rs:325
+#: crates/parabolic-windows/src/views/settings/discovery.rs:174
+msgid ""
+"Offer audio formats only with this codec, or fall back to all codecs when "
+"none match."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:142
+#: crates/parabolic-windows/src/views/settings/discovery.rs:200
+#: crates/parabolic-windows/src/views/settings/discovery.rs:209
+#, fuzzy
+msgid "Preferred Subtitle Format"
+msgstr "תסדיר כתוביות מועדף"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:144
+#: crates/parabolic-macos/src/views/settings/discovery.rs:337
+#: crates/parabolic-windows/src/views/settings/discovery.rs:202
+msgid "Save subtitles in this format. Any saves them as VTT."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:174
+#: crates/parabolic-macos/src/views/settings/discovery.rs:245
+#: crates/parabolic-windows/src/views/settings/discovery.rs:228
+#: crates/parabolic-windows/src/views/settings/discovery.rs:237
+msgid "Include Super Resolution Formats"
+msgstr "לכלול תסדירי רזולוציות על"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:176
+#: crates/parabolic-macos/src/views/settings/discovery.rs:344
+#: crates/parabolic-windows/src/views/settings/discovery.rs:230
+msgid "Offer AI-upscaled video formats as well as original ones."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:196
+#: crates/parabolic-macos/src/views/settings/discovery.rs:213
+#: crates/parabolic-windows/src/views/settings/discovery.rs:249
+#: crates/parabolic-windows/src/views/settings/discovery.rs:258
+msgid "Include Auto-Generated Subtitles"
+msgstr "כלול כתוביות אוטומטיות"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:198
+#: crates/parabolic-macos/src/views/settings/discovery.rs:351
+#: crates/parabolic-windows/src/views/settings/discovery.rs:251
+msgid "Offer automatically generated subtitles as well as uploaded ones."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:228
+#, fuzzy
+msgid "Media"
+msgstr "כתובת מדיה"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:233
+#: crates/parabolic-macos/src/views/settings/discovery.rs:274
+#: crates/parabolic-windows/src/views/settings/discovery.rs:270
+#: crates/parabolic-windows/src/views/settings/discovery.rs:278
+msgid "Use DeArrow"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:235
+#: crates/parabolic-macos/src/views/settings/discovery.rs:358
+#: crates/parabolic-windows/src/views/settings/discovery.rs:272
+msgid ""
+"Fetch community-written titles instead of the original titles of YouTube "
+"videos."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:255
+#: crates/parabolic-macos/src/views/settings/discovery.rs:229
+#: crates/parabolic-windows/src/views/settings/discovery.rs:289
+#: crates/parabolic-windows/src/views/settings/discovery.rs:297
+#, fuzzy
+msgid "Include Media ID in Title"
+msgstr "הוספת מזהה וידאו לכותרת"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:257
+#: crates/parabolic-macos/src/views/settings/discovery.rs:365
+#: crates/parabolic-windows/src/views/settings/discovery.rs:291
+#, fuzzy
+msgid "Add the media's ID to the end of its title."
+msgstr "הוספת הקידוד הייחודי של הסרטון לשם הקובץ"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:277
+#: crates/parabolic-macos/src/views/settings/discovery.rs:261
+#: crates/parabolic-windows/src/views/settings/discovery.rs:310
+#: crates/parabolic-windows/src/views/settings/discovery.rs:318
+msgid "Limit Filename Characters"
+msgstr "הגבל תווים בשם קובץ"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:279
+#: crates/parabolic-macos/src/views/settings/discovery.rs:372
+#: crates/parabolic-windows/src/views/settings/discovery.rs:312
+msgid "Replace characters that Windows does not allow in filenames."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:299
+#: crates/parabolic-macos/src/views/settings/discovery.rs:199
+#: crates/parabolic-windows/src/views/settings/discovery.rs:329
+#: crates/parabolic-windows/src/views/settings/discovery.rs:337
+msgid "Flatten Playlists"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:301
+#: crates/parabolic-macos/src/views/settings/discovery.rs:379
+#: crates/parabolic-windows/src/views/settings/discovery.rs:331
+msgid ""
+"Discover playlists faster by skipping each video's formats, subtitles and "
+"other details."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:331
+msgid "Advanced"
+msgstr "מתקדם"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:336
+#: crates/parabolic-linux/src/views/preferences/download.rs:205
+#: crates/parabolic-windows/src/views/settings/discovery.rs:348
+#: crates/parabolic-windows/src/views/settings/discovery.rs:357
+#: crates/parabolic-windows/src/views/settings/download.rs:264
+#: crates/parabolic-windows/src/views/settings/download.rs:273
+#, fuzzy
+msgid "yt-dlp Arguments"
+msgstr "פרמטרים להורדה ב-yt-dlp"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:338
+#: crates/parabolic-macos/src/views/settings/discovery.rs:389
+#: crates/parabolic-windows/src/views/settings/discovery.rs:350
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp during discovery."
+msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:30
+#: crates/parabolic-linux/src/views/preferences/download.rs:33
+#: crates/parabolic-macos/src/views/settings.rs:126
+#: crates/parabolic-macos/src/views/settings.rs:130
+#: crates/parabolic-windows/src/views/settings/download.rs:98
+#: crates/parabolic-windows/src/views/settings.rs:127
+msgid "Downloads"
+msgstr "הורדות"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:38
+#: crates/parabolic-windows/src/views/settings/download.rs:102
+#: crates/parabolic-windows/src/views/settings/download.rs:109
+#, fuzzy
+msgid "Max Number of Running Downloads"
+msgstr "מספר מרבי של הורדות פעילות במקביל"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:56
+#: crates/parabolic-macos/src/views/settings/download.rs:78
+#: crates/parabolic-windows/src/views/settings/download.rs:125
+#: crates/parabolic-windows/src/views/settings/download.rs:131
+#: crates/parabolic-windows/src/views/settings/download.rs:148
+msgid "Limit Download Speed"
+msgstr "הגבלת מהירות ההורדה"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:60
+#: crates/parabolic-macos/src/views/settings/download.rs:105
+#: crates/parabolic-windows/src/views/settings/download.rs:142
+msgid "KiB/s"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:98
+#: crates/parabolic-macos/src/views/settings/download.rs:129
+#: crates/parabolic-windows/src/views/settings/download.rs:166
+#: crates/parabolic-windows/src/views/settings/download.rs:174
+msgid "Prevent Suspend"
+msgstr "מניעת מצב שינה"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:100
+#: crates/parabolic-macos/src/views/settings/download.rs:211
+#: crates/parabolic-windows/src/views/settings/download.rs:168
+#, fuzzy
+msgid "Keep your computer awake while downloads are running."
+msgstr "מניעה מהמחשב להיכנס למצב שינה כל עוד יש הורדות פועלות"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:120
+#: crates/parabolic-macos/src/views/settings/download.rs:114
+#: crates/parabolic-windows/src/views/settings/download.rs:186
+#: crates/parabolic-windows/src/views/settings/download.rs:191
+msgid "Overwrite Existing Files"
+msgstr "דרוס קבצים קיימים"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:139
+#: crates/parabolic-macos/src/views/settings/download.rs:170
+#: crates/parabolic-windows/src/views/settings/download.rs:202
+#: crates/parabolic-windows/src/views/settings/download.rs:210
+msgid "Use Part Files"
+msgstr "שימוש בקובצי חלקים (‎.part)"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:141
+#: crates/parabolic-macos/src/views/settings/download.rs:223
+#: crates/parabolic-windows/src/views/settings/download.rs:204
+msgid "Keep unfinished downloads in separate .part files."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:161
+#: crates/parabolic-macos/src/views/settings/download.rs:183
+#: crates/parabolic-windows/src/views/settings/download.rs:221
+#: crates/parabolic-windows/src/views/settings/download.rs:229
+#, fuzzy
+msgid "Use SponsorBlock"
+msgstr "להשתמש ב־SponsorBlock עבור YouTube"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:163
+#: crates/parabolic-macos/src/views/settings/download.rs:230
+#: crates/parabolic-windows/src/views/settings/download.rs:223
+msgid "Cut sponsors, intros and other extras out of YouTube videos."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:183
+#: crates/parabolic-macos/src/views/settings/download.rs:154
+#: crates/parabolic-windows/src/views/settings/download.rs:241
+#: crates/parabolic-windows/src/views/settings/download.rs:250
+msgid "Translate Metadata and Chapters"
+msgstr "תרגום נתוני על ומקטעים"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:185
+#: crates/parabolic-macos/src/views/settings/download.rs:237
+#: crates/parabolic-windows/src/views/settings/download.rs:243
+msgid "Request YouTube titles and chapters in the app's language."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:207
+#: crates/parabolic-macos/src/views/settings/download.rs:247
+#: crates/parabolic-windows/src/views/settings/download.rs:266
+#, fuzzy
+msgid "Extra arguments to pass to yt-dlp while downloading."
+msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:237
+#: crates/parabolic-macos/src/views/settings.rs:154
+#: crates/parabolic-macos/src/views/settings.rs:158
+#: crates/parabolic-windows/src/views/settings/network.rs:88
+#: crates/parabolic-windows/src/views/settings.rs:142
+msgid "Network"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:246
+#: crates/parabolic-windows/src/views/settings/network.rs:90
+#: crates/parabolic-windows/src/views/settings/network.rs:97
+#, fuzzy
+msgid "Cookies from Browser"
+msgstr "קובצי Cookie מהדפדפן"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:248
+#: crates/parabolic-macos/src/views/settings/network.rs:183
+#: crates/parabolic-windows/src/views/settings/network.rs:91
+msgid ""
+"Use your sign-ins from this browser to reach private or age-restricted media."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:276
+#: crates/parabolic-linux/src/views/preferences/download.rs:318
+#: crates/parabolic-windows/src/views/settings/network.rs:47
+#: crates/parabolic-windows/src/views/settings/network.rs:114
+#, fuzzy
+msgid "Cookies File"
+msgstr "קובץ קובצי Cookie"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:278
+#: crates/parabolic-macos/src/views/settings/network.rs:193
+#: crates/parabolic-windows/src/views/settings/network.rs:115
+msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:287
+#: crates/parabolic-linux/src/views/preferences/download.rs:369
+#: crates/parabolic-macos/src/views/settings/network.rs:160
+#: crates/parabolic-windows/src/views/settings/network.rs:129
+msgid "No file selected"
+msgstr "לא נבחר קובץ"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:295
+#: crates/parabolic-windows/src/views/settings/network.rs:137
+#: crates/parabolic-windows/src/views/settings/network.rs:144
+msgid "Browse"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:299
+#: crates/parabolic-macos/src/views/settings/network.rs:58
+#: crates/parabolic-windows/src/views/settings/network.rs:146
+#: crates/parabolic-windows/src/views/settings/network.rs:152
+msgid "Clear"
+msgstr "נקה"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:383
+#: crates/parabolic-windows/src/views/settings/network.rs:158
+#: crates/parabolic-windows/src/views/settings/network.rs:165
+#, fuzzy
+msgid "Proxy URL"
+msgstr "כתובת שרת Proxy"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:385
+#: crates/parabolic-macos/src/views/settings/network.rs:203
+#: crates/parabolic-windows/src/views/settings/network.rs:159
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:413
+#: crates/parabolic-macos/src/views/settings.rs:98
+#: crates/parabolic-macos/src/views/settings.rs:102
+#: crates/parabolic-windows/src/views/settings/aria2.rs:62
+#: crates/parabolic-windows/src/views/settings.rs:147
+#, fuzzy
+msgid "aria2"
+msgstr "aria2c"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:418
+#: crates/parabolic-macos/src/views/settings/aria2.rs:37
+#: crates/parabolic-windows/src/views/settings/aria2.rs:66
+#: crates/parabolic-windows/src/views/settings/aria2.rs:74
+msgid "Use aria2c"
+msgstr "שימוש ב־aria2c"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:420
+#: crates/parabolic-macos/src/views/settings/aria2.rs:113
+#: crates/parabolic-windows/src/views/settings/aria2.rs:68
+msgid "Download with aria2c, which can be faster in some regions."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:426
+#: crates/parabolic-windows/src/views/settings/aria2.rs:82
+#: crates/parabolic-windows/src/views/settings/aria2.rs:92
+#, fuzzy
+msgid "Max Connections per Server"
+msgstr "חיבורים מקסימליים לשרת"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:428
+#: crates/parabolic-macos/src/views/settings/aria2.rs:120
+#: crates/parabolic-windows/src/views/settings/aria2.rs:84
+msgid "The most connections opened to one server at once."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:445
+#: crates/parabolic-windows/src/views/settings/aria2.rs:109
+#: crates/parabolic-windows/src/views/settings/aria2.rs:119
+#, fuzzy
+msgid "Minimum Split Size (MiB)"
+msgstr "גודל פיצול מינימלי (ב-MiB)"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:447
+#: crates/parabolic-macos/src/views/settings/aria2.rs:127
+#: crates/parabolic-windows/src/views/settings/aria2.rs:111
+msgid "Files smaller than twice this size are not split."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:28
+msgid "General"
+msgstr "כללי"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:31
+#: crates/parabolic-macos/src/delegate.rs:333
+#: crates/parabolic-macos/src/views/settings.rs:210
+#: crates/parabolic-macos/src/views/settings.rs:214
+#: crates/parabolic-macos/src/views/settings.rs:334
+#: crates/parabolic-windows/src/views/settings/window.rs:58
+#: crates/parabolic-windows/src/views/settings.rs:112
+msgid "Window"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:40
+#: crates/parabolic-windows/src/views/settings/window.rs:61
+#: crates/parabolic-windows/src/views/settings/window.rs:67
+#, fuzzy
+msgid "Theme"
+msgstr "ערכת נושא"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:84
+#: crates/parabolic-macos/src/views/settings.rs:182
+#: crates/parabolic-macos/src/views/settings.rs:186
+#: crates/parabolic-windows/src/views/settings/translation.rs:60
+#: crates/parabolic-windows/src/views/settings.rs:117
+#, fuzzy
+msgid "Translation"
+msgstr "שפת תרגום"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:112
+#: crates/parabolic-windows/src/views/settings/translation.rs:63
+#: crates/parabolic-windows/src/views/settings/translation.rs:70
+#, fuzzy
+msgid "Language"
+msgstr "שפה"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:113
+#: crates/parabolic-macos/src/views/settings/translation.rs:82
+#: crates/parabolic-windows/src/views/settings/translation.rs:64
+#, fuzzy
+msgid "Restart the app to use the new language."
+msgstr "יש להפעיל את היישום מחדש על מנת לשחרר את קבוצת המפתחות."
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:158
+#: crates/parabolic-macos/src/views/settings.rs:140
+#: crates/parabolic-macos/src/views/settings.rs:144
+#: crates/parabolic-windows/src/views/settings/history.rs:55
+#: crates/parabolic-windows/src/views/settings.rs:137
+msgid "History"
+msgstr "היסטוריה"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:167
+#: crates/parabolic-windows/src/views/settings/history.rs:58
+#: crates/parabolic-windows/src/views/settings/history.rs:64
+#, fuzzy
+msgid "Download History Length"
+msgstr "אורך היסטוריית הורדות"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:203
+#: crates/parabolic-macos/src/views/settings.rs:196
+#: crates/parabolic-macos/src/views/settings.rs:200
+#: crates/parabolic-windows/src/views/settings/update.rs:61
+#: crates/parabolic-windows/src/views/settings.rs:152
+#, fuzzy
+msgid "Updates"
+msgstr "עדכון"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:208
+#: crates/parabolic-macos/src/views/settings/update.rs:48
+#: crates/parabolic-windows/src/views/settings/update.rs:65
+#: crates/parabolic-windows/src/views/settings/update.rs:70
+msgid "Automatically Check for Updates"
+msgstr "בדיקת עדכונים אוטומטית"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:225
+#: crates/parabolic-macos/src/views/settings/update.rs:64
+#: crates/parabolic-windows/src/views/settings/update.rs:81
+#: crates/parabolic-windows/src/views/settings/update.rs:89
+#, fuzzy
+msgid "Allow Preview Updates"
+msgstr "קבל עדכוני גרסאות beta"
+
+#: crates/parabolic-linux/src/views/preferences/general.rs:227
+#: crates/parabolic-macos/src/views/settings/update.rs:86
+#: crates/parabolic-windows/src/views/settings/update.rs:83
+msgid ""
+"Include preview versions of the app and its dependencies, such as yt-dlp "
+"nightly builds."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:77
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:259
+msgid "Name"
+msgstr "שם"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:79
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
+#, fuzzy
+msgid "Postprocessor"
+msgstr "מעבד סופי"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:86
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:273
+#, fuzzy
+msgid "Executable"
+msgstr "קובץ הרצה"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:92
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
+#, fuzzy
+msgid "Arguments"
+msgstr "פרטי זיהוי"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:209
+#: crates/parabolic-macos/src/views/settings.rs:168
+#: crates/parabolic-macos/src/views/settings.rs:172
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:401
+#: crates/parabolic-windows/src/views/settings.rs:132
+#, fuzzy
+msgid "Postprocessing"
+msgstr "בתהליך"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
+#, fuzzy
+msgid "Files"
+msgstr "קובץ"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:221
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:403
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
+#, fuzzy
+msgid "FFmpeg Threads"
+msgstr "תהליכי FFmpeg"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:223
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:655
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:404
+msgid "Limit how much of your processor is used while converting files."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:242
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:577
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:426
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:432
+msgid "Embed Metadata"
+msgstr "הטמעת מטא-דאטה"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:244
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
+msgid "Save details such as the title and artist inside a file."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:264
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:616
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:449
+msgid "Remove Source Data"
+msgstr "הסרת נתוני מקור"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:266
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
+msgid ""
+"Delete details in a file's metadata that show where it came from, such as "
+"its web address."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:286
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:603
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
+msgid "Embed Thumbnails"
+msgstr "הטמעת תמונות ממוזערות"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:288
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
+msgid ""
+"Add the cover image to a file, or save it separately if the file type cannot "
+"hold it."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:294
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:551
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:483
+msgid "Crop Audio Thumbnails"
+msgstr "חיתוך תמונות ממוזערות של שמע"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:296
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:682
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
+#, fuzzy
+msgid "Trim the cover image of audio files into a square."
+msgstr "חיתוך תמונות ממוזערות של קובצי שמע לריבוע"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:331
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:564
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
+msgid "Embed Chapters"
+msgstr "הטמעת פרקים"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:333
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:689
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
+msgid "Add chapter markers to a file so you can jump between sections."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:353
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:590
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
+msgid "Embed Subtitles"
+msgstr "הטמעת כתוביות"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:355
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
+msgid ""
+"Subtitles are saved as separate files when this is off or the file type "
+"cannot hold them."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:385
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
+msgid "Postprocessing Arguments"
+msgstr "פרמטרים לעיבוד סופי"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:387
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:386
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:190
+msgid "Saved arguments can be chosen when adding a download."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:390
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:458
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
+msgid "Add"
+msgstr "הוסף"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:432
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
+#, fuzzy
+msgid "Edit Argument"
+msgstr "פרטי זיהוי"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:433
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
+msgid "Save"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:457
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
+#, fuzzy
+msgid "New Argument"
+msgstr "פרטי זיהוי"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:485
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:836
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
+msgid "The arguments of the argument cannot be empty"
+msgstr "ערכי הפרמטר לא יכולים להיות ריקים"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:494
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:840
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
+msgid "The name of the argument cannot be empty"
+msgstr "שם הפרמטר לא יכול להיות ריק"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:497
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
+msgid "An argument with that name already exists"
+msgstr "כבר קיים פרמטר בשם זה"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:498
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:845
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
+msgid "An argument with that name does not exist"
+msgstr "לא נמצא פרמטר בשם זה"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:523
+#: crates/parabolic-macos/src/delegate.rs:201
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
+msgid "Edit"
+msgstr "עריכה"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:542
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:559
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:231
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:289
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:229
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:240
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:327
+#, fuzzy
+msgid "Remove Argument?"
+msgstr "למחוק את הפרמטר?"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:554
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:227
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
+#, c++-format
+msgid "\"{0}\" will be permanently removed."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:558
 #: crates/parabolic-macos/src/controls/loading.rs:116
 #: crates/parabolic-macos/src/controls/markdown.rs:386
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
@@ -404,6 +1124,12 @@ msgstr ""
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
 msgid "Cancel"
 msgstr "ביטול"
+
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:598
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:245
+#, fuzzy
+msgid "No saved arguments"
+msgstr "אין פרמטרים"
 
 #: crates/parabolic-macos/src/controls/markdown.rs:411
 #: crates/parabolic-macos/src/delegate.rs:228
@@ -449,12 +1175,6 @@ msgstr "אודות Parabolic"
 #: crates/parabolic-macos/src/delegate.rs:189
 msgid "File"
 msgstr "קובץ"
-
-#: crates/parabolic-macos/src/delegate.rs:201
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
-msgid "Edit"
-msgstr "עריכה"
 
 #: crates/parabolic-macos/src/delegate.rs:206
 msgid "Undo"
@@ -510,15 +1230,6 @@ msgstr "נא למלא כאן כתובת"
 #: crates/parabolic-windows/src/views/main.rs:453
 #: crates/parabolic-windows/src/views/main.rs:476
 msgid "Developer"
-msgstr ""
-
-#: crates/parabolic-macos/src/delegate.rs:333
-#: crates/parabolic-macos/src/views/settings.rs:210
-#: crates/parabolic-macos/src/views/settings.rs:214
-#: crates/parabolic-macos/src/views/settings.rs:334
-#: crates/parabolic-windows/src/views/settings/window.rs:58
-#: crates/parabolic-windows/src/views/settings.rs:112
-msgid "Window"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:338
@@ -615,12 +1326,6 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:37
-#: crates/parabolic-windows/src/views/settings/aria2.rs:66
-#: crates/parabolic-windows/src/views/settings/aria2.rs:74
-msgid "Use aria2c"
-msgstr "שימוש ב־aria2c"
-
 #: crates/parabolic-macos/src/views/settings/aria2.rs:75
 #, fuzzy
 msgid "Max Connections per Server:"
@@ -631,138 +1336,25 @@ msgstr "חיבורים מקסימליים לשרת"
 msgid "Minimum Split Size (MiB):"
 msgstr "גודל פיצול מינימלי (ב-MiB)"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:113
-#: crates/parabolic-windows/src/views/settings/aria2.rs:68
-msgid "Download with aria2c, which can be faster in some regions."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/aria2.rs:120
-#: crates/parabolic-windows/src/views/settings/aria2.rs:84
-msgid "The most connections opened to one server at once."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/aria2.rs:127
-#: crates/parabolic-windows/src/views/settings/aria2.rs:111
-msgid "Files smaller than twice this size are not split."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:199
-#: crates/parabolic-windows/src/views/settings/discovery.rs:329
-#: crates/parabolic-windows/src/views/settings/discovery.rs:337
-msgid "Flatten Playlists"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:213
-#: crates/parabolic-windows/src/views/settings/discovery.rs:249
-#: crates/parabolic-windows/src/views/settings/discovery.rs:258
-msgid "Include Auto-Generated Subtitles"
-msgstr "כלול כתוביות אוטומטיות"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:229
-#: crates/parabolic-windows/src/views/settings/discovery.rs:289
-#: crates/parabolic-windows/src/views/settings/discovery.rs:297
-#, fuzzy
-msgid "Include Media ID in Title"
-msgstr "הוספת מזהה וידאו לכותרת"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:245
-#: crates/parabolic-windows/src/views/settings/discovery.rs:228
-#: crates/parabolic-windows/src/views/settings/discovery.rs:237
-msgid "Include Super Resolution Formats"
-msgstr "לכלול תסדירי רזולוציות על"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:261
-#: crates/parabolic-windows/src/views/settings/discovery.rs:310
-#: crates/parabolic-windows/src/views/settings/discovery.rs:318
-msgid "Limit Filename Characters"
-msgstr "הגבל תווים בשם קובץ"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:274
-#: crates/parabolic-windows/src/views/settings/discovery.rs:270
-#: crates/parabolic-windows/src/views/settings/discovery.rs:278
-msgid "Use DeArrow"
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:301
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "מקודד וידאו מועדף"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:305
-#: crates/parabolic-windows/src/views/settings/discovery.rs:119
-msgid ""
-"Offer video formats only with this codec, or fall back to all codecs when "
-"none match."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:311
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "קצב תמוניות מועדף"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:315
-#: crates/parabolic-windows/src/views/settings/discovery.rs:147
-msgid ""
-"Offer video formats only with this frame rate, or fall back to all frame "
-"rates when none match."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:321
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "מפענח שמע מועדף"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:325
-#: crates/parabolic-windows/src/views/settings/discovery.rs:174
-msgid ""
-"Offer audio formats only with this codec, or fall back to all codecs when "
-"none match."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/discovery.rs:332
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "תסדיר כתוביות מועדף"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:337
-#: crates/parabolic-windows/src/views/settings/discovery.rs:202
-msgid "Save subtitles in this format. Any saves them as VTT."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:344
-#: crates/parabolic-windows/src/views/settings/discovery.rs:230
-msgid "Offer AI-upscaled video formats as well as original ones."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:351
-#: crates/parabolic-windows/src/views/settings/discovery.rs:251
-msgid "Offer automatically generated subtitles as well as uploaded ones."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:358
-#: crates/parabolic-windows/src/views/settings/discovery.rs:272
-msgid ""
-"Fetch community-written titles instead of the original titles of YouTube "
-"videos."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:365
-#: crates/parabolic-windows/src/views/settings/discovery.rs:291
-#, fuzzy
-msgid "Add the media's ID to the end of its title."
-msgstr "הוספת הקידוד הייחודי של הסרטון לשם הקובץ"
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:372
-#: crates/parabolic-windows/src/views/settings/discovery.rs:312
-msgid "Replace characters that Windows does not allow in filenames."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/discovery.rs:379
-#: crates/parabolic-windows/src/views/settings/discovery.rs:331
-msgid ""
-"Discover playlists faster by skipping each video's formats, subtitles and "
-"other details."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/discovery.rs:385
 #: crates/parabolic-macos/src/views/settings/download.rs:243
@@ -770,166 +1362,30 @@ msgstr ""
 msgid "yt-dlp Arguments:"
 msgstr "פרמטרים להורדה ב-yt-dlp"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:389
-#: crates/parabolic-windows/src/views/settings/discovery.rs:350
-#, fuzzy
-msgid "Extra arguments to pass to yt-dlp during discovery."
-msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:78
-#: crates/parabolic-windows/src/views/settings/download.rs:125
-#: crates/parabolic-windows/src/views/settings/download.rs:131
-#: crates/parabolic-windows/src/views/settings/download.rs:148
-msgid "Limit Download Speed"
-msgstr "הגבלת מהירות ההורדה"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:105
-#: crates/parabolic-windows/src/views/settings/download.rs:142
-msgid "KiB/s"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:114
-#: crates/parabolic-windows/src/views/settings/download.rs:186
-#: crates/parabolic-windows/src/views/settings/download.rs:191
-msgid "Overwrite Existing Files"
-msgstr "דרוס קבצים קיימים"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:129
-#: crates/parabolic-windows/src/views/settings/download.rs:166
-#: crates/parabolic-windows/src/views/settings/download.rs:174
-msgid "Prevent Suspend"
-msgstr "מניעת מצב שינה"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:154
-#: crates/parabolic-windows/src/views/settings/download.rs:241
-#: crates/parabolic-windows/src/views/settings/download.rs:250
-msgid "Translate Metadata and Chapters"
-msgstr "תרגום נתוני על ומקטעים"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:170
-#: crates/parabolic-windows/src/views/settings/download.rs:202
-#: crates/parabolic-windows/src/views/settings/download.rs:210
-msgid "Use Part Files"
-msgstr "שימוש בקובצי חלקים (‎.part)"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:183
-#: crates/parabolic-windows/src/views/settings/download.rs:221
-#: crates/parabolic-windows/src/views/settings/download.rs:229
-#, fuzzy
-msgid "Use SponsorBlock"
-msgstr "להשתמש ב־SponsorBlock עבור YouTube"
-
 #: crates/parabolic-macos/src/views/settings/download.rs:200
 #, fuzzy
 msgid "Max Number of Running Downloads:"
 msgstr "מספר מרבי של הורדות פעילות במקביל"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:211
-#: crates/parabolic-windows/src/views/settings/download.rs:168
-#, fuzzy
-msgid "Keep your computer awake while downloads are running."
-msgstr "מניעה מהמחשב להיכנס למצב שינה כל עוד יש הורדות פועלות"
-
-#: crates/parabolic-macos/src/views/settings/download.rs:223
-#: crates/parabolic-windows/src/views/settings/download.rs:204
-msgid "Keep unfinished downloads in separate .part files."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:230
-#: crates/parabolic-windows/src/views/settings/download.rs:223
-msgid "Cut sponsors, intros and other extras out of YouTube videos."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:237
-#: crates/parabolic-windows/src/views/settings/download.rs:243
-msgid "Request YouTube titles and chapters in the app's language."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/download.rs:247
-#: crates/parabolic-windows/src/views/settings/download.rs:266
-#, fuzzy
-msgid "Extra arguments to pass to yt-dlp while downloading."
-msgstr "פרמטרים נוספים לטעינת מדיה ב-yt-dlp"
 
 #: crates/parabolic-macos/src/views/settings/history.rs:63
 #, fuzzy
 msgid "Download History Length:"
 msgstr "אורך היסטוריית הורדות"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:58
-#: crates/parabolic-windows/src/views/settings/network.rs:146
-#: crates/parabolic-windows/src/views/settings/network.rs:152
-msgid "Clear"
-msgstr "נקה"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:160
-#: crates/parabolic-windows/src/views/settings/network.rs:129
-msgid "No file selected"
-msgstr "לא נבחר קובץ"
-
 #: crates/parabolic-macos/src/views/settings/network.rs:179
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "קובצי Cookie מהדפדפן"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:183
-#: crates/parabolic-windows/src/views/settings/network.rs:91
-msgid ""
-"Use your sign-ins from this browser to reach private or age-restricted media."
-msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/network.rs:189
 #, fuzzy
 msgid "Cookies File:"
 msgstr "קובץ קובצי Cookie"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:193
-#: crates/parabolic-windows/src/views/settings/network.rs:115
-msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/network.rs:199
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "כתובת שרת Proxy"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:203
-#: crates/parabolic-windows/src/views/settings/network.rs:159
-msgid "Connect to sites through this proxy server."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
-#, fuzzy
-msgid "New Argument"
-msgstr "פרטי זיהוי"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:327
-#, fuzzy
-msgid "Remove Argument?"
-msgstr "למחוק את הפרמטר?"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:227
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
-#, c++-format
-msgid "\"{0}\" will be permanently removed."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:231
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:289
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:229
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:240
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
-msgid "Remove"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
-msgid "Add"
-msgstr "הוסף"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:344
 #, fuzzy
@@ -951,52 +1407,6 @@ msgstr "קובץ הרצה"
 msgid "Arguments:"
 msgstr "פרטי זיהוי"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
-msgid "Postprocessing Arguments"
-msgstr "פרמטרים לעיבוד סופי"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:386
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:190
-msgid "Saved arguments can be chosen when adding a download."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:551
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:483
-msgid "Crop Audio Thumbnails"
-msgstr "חיתוך תמונות ממוזערות של שמע"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:564
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
-msgid "Embed Chapters"
-msgstr "הטמעת פרקים"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:577
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:426
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:432
-msgid "Embed Metadata"
-msgstr "הטמעת מטא-דאטה"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:590
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
-msgid "Embed Subtitles"
-msgstr "הטמעת כתוביות"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:603
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
-msgid "Embed Thumbnails"
-msgstr "הטמעת תמונות ממוזערות"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:616
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:449
-msgid "Remove Source Data"
-msgstr "הסרת נתוני מקור"
-
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:640
 #, fuzzy
 msgid "Arguments…"
@@ -1007,164 +1417,15 @@ msgstr "פרטי זיהוי"
 msgid "FFmpeg Threads:"
 msgstr "תהליכי FFmpeg"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:655
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:404
-msgid "Limit how much of your processor is used while converting files."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
-msgid "Save details such as the title and artist inside a file."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
-msgid ""
-"Delete details in a file's metadata that show where it came from, such as "
-"its web address."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
-msgid ""
-"Add the cover image to a file, or save it separately if the file type cannot "
-"hold it."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:682
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
-#, fuzzy
-msgid "Trim the cover image of audio files into a square."
-msgstr "חיתוך תמונות ממוזערות של קובצי שמע לריבוע"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:689
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
-msgid "Add chapter markers to a file so you can jump between sections."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
-msgid ""
-"Subtitles are saved as separate files when this is off or the file type "
-"cannot hold them."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:836
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
-msgid "The arguments of the argument cannot be empty"
-msgstr "ערכי הפרמטר לא יכולים להיות ריקים"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:840
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
-msgid "The name of the argument cannot be empty"
-msgstr "שם הפרמטר לא יכול להיות ריק"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
-msgid "An argument with that name already exists"
-msgstr "כבר קיים פרמטר בשם זה"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:845
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
-msgid "An argument with that name does not exist"
-msgstr "לא נמצא פרמטר בשם זה"
-
 #: crates/parabolic-macos/src/views/settings/translation.rs:79
 #, fuzzy
 msgid "Language:"
 msgstr "שפה"
 
-#: crates/parabolic-macos/src/views/settings/translation.rs:82
-#: crates/parabolic-windows/src/views/settings/translation.rs:64
-#, fuzzy
-msgid "Restart the app to use the new language."
-msgstr "יש להפעיל את היישום מחדש על מנת לשחרר את קבוצת המפתחות."
-
-#: crates/parabolic-macos/src/views/settings/update.rs:48
-#: crates/parabolic-windows/src/views/settings/update.rs:65
-#: crates/parabolic-windows/src/views/settings/update.rs:70
-msgid "Automatically Check for Updates"
-msgstr "בדיקת עדכונים אוטומטית"
-
-#: crates/parabolic-macos/src/views/settings/update.rs:64
-#: crates/parabolic-windows/src/views/settings/update.rs:81
-#: crates/parabolic-windows/src/views/settings/update.rs:89
-#, fuzzy
-msgid "Allow Preview Updates"
-msgstr "קבל עדכוני גרסאות beta"
-
-#: crates/parabolic-macos/src/views/settings/update.rs:86
-#: crates/parabolic-windows/src/views/settings/update.rs:83
-msgid ""
-"Include preview versions of the app and its dependencies, such as yt-dlp "
-"nightly builds."
-msgstr ""
-
 #: crates/parabolic-macos/src/views/settings/window.rs:51
 #, fuzzy
 msgid "Theme:"
 msgstr "ערכת נושא"
-
-#: crates/parabolic-macos/src/views/settings.rs:98
-#: crates/parabolic-macos/src/views/settings.rs:102
-#: crates/parabolic-windows/src/views/settings/aria2.rs:62
-#: crates/parabolic-windows/src/views/settings.rs:147
-#, fuzzy
-msgid "aria2"
-msgstr "aria2c"
-
-#: crates/parabolic-macos/src/views/settings.rs:112
-#: crates/parabolic-macos/src/views/settings.rs:116
-#: crates/parabolic-windows/src/views/settings/discovery.rs:113
-#: crates/parabolic-windows/src/views/settings.rs:122
-#, fuzzy
-msgid "Discovery"
-msgstr "טעינה"
-
-#: crates/parabolic-macos/src/views/settings.rs:126
-#: crates/parabolic-macos/src/views/settings.rs:130
-#: crates/parabolic-windows/src/views/settings/download.rs:98
-#: crates/parabolic-windows/src/views/settings.rs:127
-msgid "Downloads"
-msgstr "הורדות"
-
-#: crates/parabolic-macos/src/views/settings.rs:140
-#: crates/parabolic-macos/src/views/settings.rs:144
-#: crates/parabolic-windows/src/views/settings/history.rs:55
-#: crates/parabolic-windows/src/views/settings.rs:137
-msgid "History"
-msgstr "היסטוריה"
-
-#: crates/parabolic-macos/src/views/settings.rs:154
-#: crates/parabolic-macos/src/views/settings.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:88
-#: crates/parabolic-windows/src/views/settings.rs:142
-msgid "Network"
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings.rs:168
-#: crates/parabolic-macos/src/views/settings.rs:172
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:401
-#: crates/parabolic-windows/src/views/settings.rs:132
-#, fuzzy
-msgid "Postprocessing"
-msgstr "בתהליך"
-
-#: crates/parabolic-macos/src/views/settings.rs:182
-#: crates/parabolic-macos/src/views/settings.rs:186
-#: crates/parabolic-windows/src/views/settings/translation.rs:60
-#: crates/parabolic-windows/src/views/settings.rs:117
-#, fuzzy
-msgid "Translation"
-msgstr "שפת תרגום"
-
-#: crates/parabolic-macos/src/views/settings.rs:196
-#: crates/parabolic-macos/src/views/settings.rs:200
-#: crates/parabolic-windows/src/views/settings/update.rs:61
-#: crates/parabolic-windows/src/views/settings.rs:152
-#, fuzzy
-msgid "Updates"
-msgstr "עדכון"
 
 #: crates/parabolic-windows/src/views/main.rs:541
 msgid "Home"
@@ -1233,136 +1494,6 @@ msgstr "פעיל"
 #: crates/parabolic-windows/src/views/settings/update.rs:91
 msgid "Off"
 msgstr "כבוי"
-
-#: crates/parabolic-windows/src/views/settings/aria2.rs:82
-#: crates/parabolic-windows/src/views/settings/aria2.rs:92
-#, fuzzy
-msgid "Max Connections per Server"
-msgstr "חיבורים מקסימליים לשרת"
-
-#: crates/parabolic-windows/src/views/settings/aria2.rs:109
-#: crates/parabolic-windows/src/views/settings/aria2.rs:119
-#, fuzzy
-msgid "Minimum Split Size (MiB)"
-msgstr "גודל פיצול מינימלי (ב-MiB)"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:117
-#: crates/parabolic-windows/src/views/settings/discovery.rs:126
-#, fuzzy
-msgid "Preferred Video Codec"
-msgstr "מקודד וידאו מועדף"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:145
-#: crates/parabolic-windows/src/views/settings/discovery.rs:154
-#, fuzzy
-msgid "Preferred Frame Rate"
-msgstr "קצב תמוניות מועדף"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:172
-#: crates/parabolic-windows/src/views/settings/discovery.rs:181
-#, fuzzy
-msgid "Preferred Audio Codec"
-msgstr "מפענח שמע מועדף"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:200
-#: crates/parabolic-windows/src/views/settings/discovery.rs:209
-#, fuzzy
-msgid "Preferred Subtitle Format"
-msgstr "תסדיר כתוביות מועדף"
-
-#: crates/parabolic-windows/src/views/settings/discovery.rs:348
-#: crates/parabolic-windows/src/views/settings/discovery.rs:357
-#: crates/parabolic-windows/src/views/settings/download.rs:264
-#: crates/parabolic-windows/src/views/settings/download.rs:273
-#, fuzzy
-msgid "yt-dlp Arguments"
-msgstr "פרמטרים להורדה ב-yt-dlp"
-
-#: crates/parabolic-windows/src/views/settings/download.rs:102
-#: crates/parabolic-windows/src/views/settings/download.rs:109
-#, fuzzy
-msgid "Max Number of Running Downloads"
-msgstr "מספר מרבי של הורדות פעילות במקביל"
-
-#: crates/parabolic-windows/src/views/settings/history.rs:58
-#: crates/parabolic-windows/src/views/settings/history.rs:64
-#, fuzzy
-msgid "Download History Length"
-msgstr "אורך היסטוריית הורדות"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:47
-#: crates/parabolic-windows/src/views/settings/network.rs:114
-#, fuzzy
-msgid "Cookies File"
-msgstr "קובץ קובצי Cookie"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:90
-#: crates/parabolic-windows/src/views/settings/network.rs:97
-#, fuzzy
-msgid "Cookies from Browser"
-msgstr "קובצי Cookie מהדפדפן"
-
-#: crates/parabolic-windows/src/views/settings/network.rs:137
-#: crates/parabolic-windows/src/views/settings/network.rs:144
-msgid "Browse"
-msgstr ""
-
-#: crates/parabolic-windows/src/views/settings/network.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:165
-#, fuzzy
-msgid "Proxy URL"
-msgstr "כתובת שרת Proxy"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:245
-#, fuzzy
-msgid "No saved arguments"
-msgstr "אין פרמטרים"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
-#, fuzzy
-msgid "Edit Argument"
-msgstr "פרטי זיהוי"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:259
-msgid "Name"
-msgstr "שם"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:263
-#, fuzzy
-msgid "Postprocessor"
-msgstr "מעבד סופי"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:273
-#, fuzzy
-msgid "Executable"
-msgstr "קובץ הרצה"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
-#, fuzzy
-msgid "Arguments"
-msgstr "פרטי זיהוי"
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
-msgid "Save"
-msgstr ""
-
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:403
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
-#, fuzzy
-msgid "FFmpeg Threads"
-msgstr "תהליכי FFmpeg"
-
-#: crates/parabolic-windows/src/views/settings/translation.rs:63
-#: crates/parabolic-windows/src/views/settings/translation.rs:70
-#, fuzzy
-msgid "Language"
-msgstr "שפה"
-
-#: crates/parabolic-windows/src/views/settings/window.rs:61
-#: crates/parabolic-windows/src/views/settings/window.rs:67
-#, fuzzy
-msgid "Theme"
-msgstr "ערכת נושא"
 
 #~ msgid "Loading"
 #~ msgstr "בטעינה"
@@ -1499,9 +1630,6 @@ msgstr "ערכת נושא"
 #~ msgid "Search Subtitles"
 #~ msgstr "חיפוש כתוביות"
 
-#~ msgid "General"
-#~ msgstr "כללי"
-
 #~ msgid "File Name"
 #~ msgstr "שם קובץ"
 
@@ -1520,9 +1648,6 @@ msgstr "ערכת נושא"
 #~ msgid "Generic types do not support embedding thumbnails and subtitles."
 #~ msgstr "סוגים גנריים אינם תומכים בהטמעת תמונות ממוזערות וכתוביות."
 
-#~ msgid "Video Format"
-#~ msgstr "פורמט וידאו"
-
 #~ msgid "Audio Format"
 #~ msgstr "פורמט שמע"
 
@@ -1537,9 +1662,6 @@ msgstr "ערכת נושא"
 
 #~ msgid "Deselect All"
 #~ msgstr "ביטול הבחירה"
-
-#~ msgid "Advanced"
-#~ msgstr "מתקדם"
 
 #~ msgid "Options"
 #~ msgstr "אפשרויות"
@@ -2522,10 +2644,6 @@ msgstr "ערכת נושא"
 #, fuzzy
 #~ msgid "Open Containing Folder"
 #~ msgstr "פתיחת תיקייה"
-
-#, fuzzy
-#~ msgid "Media"
-#~ msgstr "כתובת מדיה"
 
 #~ msgid "Split Video by Chapters"
 #~ msgstr "פיצול סרט לפי פרקים"
