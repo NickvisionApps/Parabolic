@@ -702,11 +702,9 @@ impl Component for MainView {
                     }
                     text += info.changelog();
                     text += &format!(
-                        "\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
+                        "\n\n[{}]({})",
                         translation::_g("View on GitHub"),
-                        info.owner(),
-                        info.repository(),
-                        info.tag()
+                        info.release_url()
                     );
                     MarkdownDialog::new()
                         .title(match info.owner() {

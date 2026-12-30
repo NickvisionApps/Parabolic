@@ -418,15 +418,7 @@ impl PrbMainWindow {
             info.changelog(),
             &translation::_g("Download"),
         );
-        dialog.add_link(
-            &format!(
-                "https://github.com/{}/{}/releases/tag/{}",
-                info.owner(),
-                info.repository(),
-                info.tag()
-            ),
-            &translation::_g("View on GitHub"),
-        );
+        dialog.add_link(&info.release_url(), &translation::_g("View on GitHub"));
         if dialog.choose(self).await {
             self.download_update(info).await;
         }

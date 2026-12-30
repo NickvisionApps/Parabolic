@@ -397,11 +397,9 @@ impl MainWindowController {
             }
             markdown += info.changelog();
             markdown += &format!(
-                "\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
+                "\n\n[{}]({})",
                 translation::_g("View on GitHub"),
-                info.owner(),
-                info.repository(),
-                info.tag()
+                info.release_url()
             );
             let mut description = if info.owner() == app::REPO_OWNER {
                 translation::_f("Version {0}", &[info.version()])

@@ -116,12 +116,11 @@ impl Info {
         &self.owner
     }
 
-    pub fn repository(&self) -> &str {
-        &self.repository
-    }
-
-    pub fn tag(&self) -> &str {
-        &self.tag
+    pub fn release_url(&self) -> String {
+        format!(
+            "https://github.com/{}/{}/releases/tag/{}",
+            self.owner, self.repository, self.tag
+        )
     }
 
     pub fn version(&self) -> &Version {
