@@ -1,7 +1,8 @@
 use parabolic_core::translation;
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogResult, HorizontalAlignment, IntoPayloadCallback,
-    ProgressBar, ProgressRing, StackPanel, TextBlock, TextWrapping, VerticalAlignment, View,
+    ProgressBar, ProgressRing, StackPanel, TextBlock, TextWrapping, Thickness, VerticalAlignment,
+    View,
 };
 
 #[derive(Debug, Default)]
@@ -57,8 +58,8 @@ impl LoadingDialog {
         if self.progress > 0 {
             children.push(
                 ProgressBar::new()
-                    .width(300.0)
-                    .margin(12.0)
+                    .margin(Thickness::xy(0.0, 12.0))
+                    .horizontal_alignment(HorizontalAlignment::Stretch)
                     .maximum(100.0)
                     .value(self.progress as f64)
                     .into(),
@@ -68,7 +69,7 @@ impl LoadingDialog {
                 ProgressRing::new()
                     .width(32.0)
                     .height(32.0)
-                    .margin(12.0)
+                    .margin(Thickness::xy(0.0, 12.0))
                     .horizontal_alignment(HorizontalAlignment::Center)
                     .vertical_alignment(VerticalAlignment::Center)
                     .is_indeterminate(true)

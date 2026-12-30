@@ -10,7 +10,7 @@ Before planning or changing code in a crate, read its guide, linked below. It ad
 - `.cargo/config.toml`: static CRT for MSVC builds, and on macOS the minimum version (`MACOSX_DEPLOYMENT_TARGET`, kept equal to `LSMinimumSystemVersion` in `Info.plist`) and `resources/macos/bundle.sh` as the `cargo run` runner.
 - `crates/parabolic-core` ([guide](crates/parabolic-core/AGENTS.md): the module map and the data, persistence and process rules): the synchronous library with all app logic. Its database schema migrations live in `migrations/` and are registered in order in `src/database.rs`.
 - `crates/parabolic-app` ([guide](crates/parabolic-app/AGENTS.md): `build.rs`, runtime paths, packaging and CI): the binary crate. Its binary is named `parabolic`; `src/main.rs` calls the `run()` function of the target's front end, and the front ends are target-specific dependencies. `build.rs` handles translations, plugins, the icon and the Windows App Runtime. Also read its guide before changing `resources/`, `.github/workflows/` or the app version.
-- `crates/parabolic-linux` ([guide](crates/parabolic-linux/AGENTS.md)), `crates/parabolic-windows` ([guide](crates/parabolic-windows/AGENTS.md)), `crates/parabolic-macos` ([guide](crates/parabolic-macos/AGENTS.md)): the native front ends (see Front end GUIs). Each is a library exposing `run()`.
+- `crates/parabolic-linux` ([guide](crates/parabolic-linux/AGENTS.md)), `crates/parabolic-windows` ([guide](crates/parabolic-windows/AGENTS.md)), `crates/parabolic-macos` ([guide](crates/parabolic-macos/AGENTS.md)): the native front ends (see Front end GUIs).
 - `resources/`
   - `CHANGELOG.md`: the current release's changes, built into the app as `app::CHANGELOG` (layout in the core guide).
   - `po/`: `parabolic.pot`, one `<lang>.po` per language and `LINGUAS`. Translators work through Weblate.
@@ -19,8 +19,6 @@ Before planning or changing code in a crate, read its guide, linked below. It ad
   - `macos/`: `Info.plist` template (`@VERSION@` is filled from the workspace version) and `bundle.sh`.
   - `windows/`: the Inno Setup script `setup.iss`.
   - App icons (`.svg`, `-symbolic.svg`, `.png`, `.ico`, and `-devel` variants), banners and `default_thumbnail.jpg` (embedded by `thumbnail.rs`).
-- `extension/`: the browser extensions (see Browser extensions).
-- `.github/workflows/`: CI (see the `parabolic-app` guide).
 
 ## Front end GUIs
 
@@ -43,7 +41,7 @@ Shared by the front ends:
 
 ## yt-dlp plugins
 
-`resources/yt-dlp-plugins/` holds the yt-dlp plugins shipped with the app. Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
+Read [`resources/yt-dlp-plugins/AGENTS.md`](resources/yt-dlp-plugins/AGENTS.md) before adding, changing, updating or removing one.
 
 - Fix what yt-dlp gets wrong for a site with a plugin, not Rust: a URL its extractor does not accept, missing formats or metadata, or a file that needs postprocessing. Do not rewrite site URLs in `network::normalize_url` or match yt-dlp's error text to retry in `discovery`; a plugin covers discovery and downloads alike and is deleted once yt-dlp has the fix.
 - Change the Rust code for Parabolic's own behavior: the arguments it passes to yt-dlp, how it reads yt-dlp's output, the input it accepts (such as `parabolic://` or a URL without a scheme), its settings and its UI. Prefer an existing yt-dlp argument to a plugin.
@@ -62,6 +60,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 - Before changing, moving or inlining code, work out what it leaves behind (pass-through types, getters and parameters, single-use helpers, unused variants and imports, stale guide text). Suggest these cleanups up front with the ask question tool and complete the approved ones in the same change.
 - Plans contain the complete code for every file they create or change. Settle open questions first, then apply the code exactly as approved.
 - Never run `git commit` or `git push`; leave every change uncommitted for review.
+- In cloud sessions, finish with one patch file; never open a PR or author as an assistant.
 - Do not write code tests, such as unit tests. Run commands to check behavior, such as yt-dlp with our plugins.
 
 ### Verification
@@ -81,7 +80,9 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 
 - No comments in code, including doc comments.
 - Do not insert blank lines between statements or control-flow blocks inside functions.
-- No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Building and showing a system control, such as an alert, is also a short repeat: write it at each call site, even past 4 lines. Extract a helper only for long or intricate repeated code, or for recursion. Define reusable helpers at module scope rather than as named local closures.
+- No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Alerts and dialogs are also written at each call site, even past 4 lines, but setup shared by many system controls goes in an extension trait. Extract a helper only for long or intricate repeated code, or for recursion, never to wrap a load and save around a closure. Define reusable helpers at module scope rather than as named local closures.
+- Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
+- Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
 - Write procedural code: build a result one statement at a time, in its final order, appending to it directly. Do not nest `match` blocks inside a collection literal or a `format!` argument, or fill a `Vec` only to join it. A nested `format!` is fine.
 - Do not `match` a tuple of conditions to write out every combination, such as `(false, false)`, `(false, true)`, and so on. Choose the base value with one `if`/`else`, then apply each modifier in its own `if`, so every string appears once.
@@ -142,7 +143,6 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
 - Current shared choices: `image` 0.25 with only `png` and `webp`, `keyring` 4.2 with default features, `rust-ini` 0.21, `pulldown-cmark` 0.13 without default features, `rusqlite` 0.44 with `bundled` (plus its `chrono`, `serde_json`, `time`, `url` and `uuid` features), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`). For the system proxy, `parabolic-core` uses `gio` 0.22 on Linux, `objc2-system-configuration` and `objc2-core-foundation` 0.3 on macOS and `windows-registry` 0.101 on Windows.
-- Current front end choices: `windows-reactor` and `windows-pickers` 0.101 on Windows (with `windows-reactor-setup` 0.101 as a Windows build dependency of `parabolic-app`; keep it on the same version as `windows-reactor`); `block2` 0.6, `objc2` 0.6, `objc2-foundation`, `objc2-app-kit` and `dispatch2` 0.3 on macOS; `gtk4` 0.11, `libadwaita` 0.9 and `isolang` 2.4 on Linux.
 
 ### Resources and translations
 

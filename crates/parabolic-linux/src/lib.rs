@@ -1,5 +1,6 @@
 pub mod application;
 pub mod controls;
+pub mod helpers;
 pub mod views;
 
 use crate::application::PrbApplication;

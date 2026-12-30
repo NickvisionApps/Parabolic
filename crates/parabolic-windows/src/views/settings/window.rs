@@ -3,11 +3,10 @@ use crate::{
         error::ErrorDialog,
         settings::{SettingsCard, SettingsLayout},
     },
+    helpers::traits::ComboBoxExt,
     views::settings::SettingsPageInput,
 };
-use parabolic_core::{config, translation, window::Theme};
-use std::iter;
-use strum::VariantArray;
+use parabolic_core::{config, translation};
 use windows_reactor::{
     ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
@@ -39,9 +38,9 @@ impl Component for WindowView {
         match message {
             WindowViewMessage::DialogClosed => self.error = None,
             WindowViewMessage::ThemeSelected(index) => {
-                if let Some(theme) = index.and_then(|index| Theme::VARIANTS.get(index)) {
+                if let Some(theme) = ComboBox::selected_variant(index) {
                     match config::window_options().and_then(|mut options| {
-                        options.set_theme(*theme);
+                        options.set_theme(theme);
                         config::set_window_options(options)
                     }) {
                         Ok(()) => context.input().theme_changed().call(()),
@@ -62,19 +61,10 @@ impl Component for WindowView {
                         .content_alignment(input.alignment())
                         .content(
                             ComboBox::new()
+                                .automation_name(translation::_g("Theme"))
                                 .width(200.0)
                                 .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Theme"))
-                                .items_source(Theme::VARIANTS.iter().map(ToString::to_string))
-                                .selected_index(
-                                    Theme::VARIANTS
-                                        .iter()
-                                        .zip(iter::repeat(
-                                            config::window_options().unwrap_or_default().theme(),
-                                        ))
-                                        .position(|(value, theme)| *value == theme)
-                                        .unwrap_or_default(),
-                                )
+                                .variants(config::window_options().unwrap_or_default().theme())
                                 .on_selection_changed(
                                     context.callback(WindowViewMessage::ThemeSelected),
                                 ),

@@ -1,15 +1,17 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSPopUpButtonExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication, NSPopUpButton,
     NSTextField, NSViewController,
 };
-use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSRect, NSString};
+use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
 use parabolic_core::{config, translation, window::Theme};
-use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -24,26 +26,12 @@ define_class!(
         fn load_view(&self) {
             match config::window_options() {
                 Ok(options) => {
-                    let theme_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let theme_popup = NSPopUpButton::with_variant(
+                        options.theme(),
+                        self,
+                        sel!(themeChanged:),
+                        self.mtm(),
                     );
-                    for theme in Theme::VARIANTS {
-                        theme_popup.addItemWithTitle(&NSString::from_str(&theme.to_string()));
-                    }
-                    theme_popup.selectItemAtIndex(
-                        Theme::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.theme())
-                            .unwrap_or_default() as isize,
-                    );
-                    unsafe { theme_popup.setTarget(Some(self)) };
-                    unsafe { theme_popup.setAction(Some(sel!(themeChanged:))) };
-                    theme_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
                     self.setView(&settings_view(
                         &[SettingsDialogControllerRow::new(
                             &theme_popup,
@@ -68,10 +56,7 @@ define_class!(
         fn theme_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::window_options().and_then(|mut options| {
                 let app = NSApplication::sharedApplication(self.mtm());
-                let theme = Theme::VARIANTS
-                    .get(sender.indexOfSelectedItem() as usize)
-                    .copied()
-                    .unwrap_or(Theme::System);
+                let theme = sender.selected_variant::<Theme>().unwrap_or(Theme::System);
                 match theme {
                     Theme::Light => app.setAppearance(
                         NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }).as_deref(),

@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::{NSButtonExt, NSPopUpButtonExt},
 };
 use objc2::{
     MainThreadOnly, define_class, msg_send,
@@ -9,12 +12,11 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOff, NSControlStateValueOn, NSControlTextEditingDelegate,
-    NSPopUpButton, NSTextField, NSTextFieldDelegate, NSViewController,
+    NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSPopUpButton, NSTextField,
+    NSTextFieldDelegate, NSViewController,
 };
-use objc2_foundation::{MainThreadMarker, NSNotification, NSObjectProtocol, NSRect, NSString};
+use objc2_foundation::{MainThreadMarker, NSNotification, NSObjectProtocol, NSString};
 use parabolic_core::{audio, config, subtitle, translation, video};
-use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -99,189 +101,72 @@ define_class!(
             let target: &AnyObject = self;
             match config::discovery_options() {
                 Ok(options) => {
-                    let preferred_video_codec_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let preferred_video_codec_popup = NSPopUpButton::with_variant(
+                        options.preferred_video_codec(),
+                        target,
+                        sel!(preferredVideoCodecChanged:),
+                        self.mtm(),
                     );
-                    for value in video::Codec::VARIANTS {
-                        preferred_video_codec_popup
-                            .addItemWithTitle(&NSString::from_str(&value.to_string()));
-                    }
-                    preferred_video_codec_popup.selectItemAtIndex(
-                        video::Codec::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.preferred_video_codec())
-                            .unwrap_or_default() as isize,
+                    let preferred_audio_codec_popup = NSPopUpButton::with_variant(
+                        options.preferred_audio_codec(),
+                        target,
+                        sel!(preferredAudioCodecChanged:),
+                        self.mtm(),
                     );
-                    unsafe { preferred_video_codec_popup.setTarget(Some(target)) };
-                    unsafe {
-                        preferred_video_codec_popup
-                            .setAction(Some(sel!(preferredVideoCodecChanged:)))
-                    };
-                    preferred_video_codec_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
-                    let preferred_audio_codec_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let preferred_frame_rate_popup = NSPopUpButton::with_variant(
+                        options.preferred_frame_rate(),
+                        target,
+                        sel!(preferredFrameRateChanged:),
+                        self.mtm(),
                     );
-                    for value in audio::Codec::VARIANTS {
-                        preferred_audio_codec_popup
-                            .addItemWithTitle(&NSString::from_str(&value.to_string()));
-                    }
-                    preferred_audio_codec_popup.selectItemAtIndex(
-                        audio::Codec::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.preferred_audio_codec())
-                            .unwrap_or_default() as isize,
+                    let preferred_subtitle_format_popup = NSPopUpButton::with_variant(
+                        options.preferred_subtitle_format(),
+                        target,
+                        sel!(preferredSubtitleFormatChanged:),
+                        self.mtm(),
                     );
-                    unsafe { preferred_audio_codec_popup.setTarget(Some(target)) };
-                    unsafe {
-                        preferred_audio_codec_popup
-                            .setAction(Some(sel!(preferredAudioCodecChanged:)))
-                    };
-                    preferred_audio_codec_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
-                    let preferred_frame_rate_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let flatten_playlists_checkbox = NSButton::checkbox(
+                        &translation::_g("Flatten Playlists"),
+                        options.flatten_playlists(),
+                        target,
+                        sel!(flattenPlaylistsChanged:),
+                        self.mtm(),
                     );
-                    for value in video::FrameRate::VARIANTS {
-                        preferred_frame_rate_popup
-                            .addItemWithTitle(&NSString::from_str(&value.to_string()));
-                    }
-                    preferred_frame_rate_popup.selectItemAtIndex(
-                        video::FrameRate::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.preferred_frame_rate())
-                            .unwrap_or_default() as isize,
+                    let include_auto_generated_subtitles_checkbox = NSButton::checkbox(
+                        &translation::_g("Include Auto-Generated Subtitles"),
+                        options.include_auto_generated_subtitles(),
+                        target,
+                        sel!(includeAutoGeneratedSubtitlesChanged:),
+                        self.mtm(),
                     );
-                    unsafe { preferred_frame_rate_popup.setTarget(Some(target)) };
-                    unsafe {
-                        preferred_frame_rate_popup.setAction(Some(sel!(preferredFrameRateChanged:)))
-                    };
-                    preferred_frame_rate_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
-                    let preferred_subtitle_format_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let include_media_id_in_title_checkbox = NSButton::checkbox(
+                        &translation::_g("Include Media ID in Title"),
+                        options.include_media_id_in_title(),
+                        target,
+                        sel!(includeMediaIdInTitleChanged:),
+                        self.mtm(),
                     );
-                    for value in subtitle::Type::VARIANTS {
-                        preferred_subtitle_format_popup
-                            .addItemWithTitle(&NSString::from_str(&value.to_string()));
-                    }
-                    preferred_subtitle_format_popup.selectItemAtIndex(
-                        subtitle::Type::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.preferred_subtitle_format())
-                            .unwrap_or_default() as isize,
+                    let include_super_resolutions_checkbox = NSButton::checkbox(
+                        &translation::_g("Include Super Resolution Formats"),
+                        options.include_super_resolutions(),
+                        target,
+                        sel!(includeSuperResolutionsChanged:),
+                        self.mtm(),
                     );
-                    unsafe { preferred_subtitle_format_popup.setTarget(Some(target)) };
-                    unsafe {
-                        preferred_subtitle_format_popup
-                            .setAction(Some(sel!(preferredSubtitleFormatChanged:)))
-                    };
-                    preferred_subtitle_format_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
-                    let flatten_playlists_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Flatten Playlists")),
-                            Some(target),
-                            Some(sel!(flattenPlaylistsChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    flatten_playlists_checkbox.setState(if options.flatten_playlists() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let include_auto_generated_subtitles_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g(
-                                "Include Auto-Generated Subtitles",
-                            )),
-                            Some(target),
-                            Some(sel!(includeAutoGeneratedSubtitlesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    include_auto_generated_subtitles_checkbox.setState(
-                        if options.include_auto_generated_subtitles() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
+                    let limit_characters_checkbox = NSButton::checkbox(
+                        &translation::_g("Limit Filename Characters"),
+                        options.limit_characters(),
+                        target,
+                        sel!(limitCharactersChanged:),
+                        self.mtm(),
                     );
-                    let include_media_id_in_title_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Include Media ID in Title")),
-                            Some(target),
-                            Some(sel!(includeMediaIdInTitleChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    include_media_id_in_title_checkbox.setState(
-                        if options.include_media_id_in_title() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
+                    let use_dearrow_checkbox = NSButton::checkbox(
+                        &translation::_g("Use DeArrow"),
+                        options.use_dearrow(),
+                        target,
+                        sel!(useDearrowChanged:),
+                        self.mtm(),
                     );
-                    let include_super_resolutions_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g(
-                                "Include Super Resolution Formats",
-                            )),
-                            Some(target),
-                            Some(sel!(includeSuperResolutionsChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    include_super_resolutions_checkbox.setState(
-                        if options.include_super_resolutions() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
-                    );
-                    let limit_characters_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Limit Filename Characters")),
-                            Some(target),
-                            Some(sel!(limitCharactersChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    limit_characters_checkbox.setState(if options.limit_characters() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let use_dearrow_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Use DeArrow")),
-                            Some(target),
-                            Some(sel!(useDearrowChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    use_dearrow_checkbox.setState(if options.use_dearrow() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
                     let ytdlp_arguments_field = NSTextField::textFieldWithString(
                         &NSString::from_str(options.ytdlp_arguments()),
                         self.mtm(),
@@ -405,9 +290,8 @@ define_class!(
         fn preferred_audio_codec_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::discovery_options().and_then(|mut options| {
                 options.set_preferred_audio_codec(
-                    audio::Codec::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<audio::Codec>()
                         .unwrap_or(audio::Codec::Any),
                 );
                 config::set_discovery_options(options)
@@ -420,9 +304,8 @@ define_class!(
         fn preferred_frame_rate_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::discovery_options().and_then(|mut options| {
                 options.set_preferred_frame_rate(
-                    video::FrameRate::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<video::FrameRate>()
                         .unwrap_or(video::FrameRate::Any),
                 );
                 config::set_discovery_options(options)
@@ -435,9 +318,8 @@ define_class!(
         fn preferred_subtitle_format_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::discovery_options().and_then(|mut options| {
                 options.set_preferred_subtitle_format(
-                    subtitle::Type::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<subtitle::Type>()
                         .unwrap_or(subtitle::Type::Any),
                 );
                 config::set_discovery_options(options)
@@ -450,9 +332,8 @@ define_class!(
         fn preferred_video_codec_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::discovery_options().and_then(|mut options| {
                 options.set_preferred_video_codec(
-                    video::Codec::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<video::Codec>()
                         .unwrap_or(video::Codec::Any),
                 );
                 config::set_discovery_options(options)

@@ -1,12 +1,14 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSPopUpButtonExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
-use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSRect, NSString};
+use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
 use parabolic_core::{config, history::Length, translation};
-use strum::VariantArray;
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -21,9 +23,8 @@ define_class!(
         fn length_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::history_options().and_then(|mut options| {
                 options.set_length(
-                    Length::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<Length>()
                         .unwrap_or(Length::OneWeek),
                 );
                 config::set_history_options(options)
@@ -36,26 +37,12 @@ define_class!(
         fn load_view(&self) {
             match config::history_options() {
                 Ok(options) => {
-                    let length_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let length_popup = NSPopUpButton::with_variant(
+                        options.length(),
+                        self,
+                        sel!(lengthChanged:),
+                        self.mtm(),
                     );
-                    for length in Length::VARIANTS {
-                        length_popup.addItemWithTitle(&NSString::from_str(&length.to_string()));
-                    }
-                    length_popup.selectItemAtIndex(
-                        Length::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.length())
-                            .unwrap_or_default() as isize,
-                    );
-                    unsafe { length_popup.setTarget(Some(self)) };
-                    unsafe { length_popup.setAction(Some(sel!(lengthChanged:))) };
-                    length_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
                     self.setView(&settings_view(
                         &[SettingsDialogControllerRow::new(
                             &length_popup,

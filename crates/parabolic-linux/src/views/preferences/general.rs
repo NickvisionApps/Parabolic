@@ -1,11 +1,10 @@
-use crate::controls::error::PrbErrorDialog;
+use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
 use adw::{
     glib::{self, Object, clone},
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, history::Length, translation, window::Theme};
-use strum::VariantArray;
+use parabolic_core::{config, translation, window::Theme};
 
 pub mod imp {
     use super::*;
@@ -32,27 +31,17 @@ pub mod imp {
                 .build();
             match config::window_options() {
                 Ok(options) => {
-                    let theme_model = gtk::StringList::new(&[]);
-                    for theme in Theme::VARIANTS {
-                        theme_model.append(&theme.to_string());
-                    }
                     let theme_row = adw::ComboRow::builder()
                         .title(translation::_g("Theme"))
-                        .model(&theme_model)
                         .build();
-                    theme_row.set_selected(
-                        Theme::VARIANTS
-                            .iter()
-                            .position(|theme| *theme == options.theme())
-                            .unwrap_or_default() as u32,
-                    );
+                    theme_row.set_variants(options.theme());
                     theme_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(theme) = Theme::VARIANTS.get(row.selected() as usize) {
+                            if let Some(theme) = row.selected_variant() {
                                 match config::window_options().and_then(|mut options| {
-                                    options.set_theme(*theme);
+                                    options.set_theme(theme);
                                     config::set_window_options(options)
                                 }) {
                                     Ok(()) => {
@@ -159,28 +148,18 @@ pub mod imp {
                 .build();
             match config::history_options() {
                 Ok(options) => {
-                    let length_model = gtk::StringList::new(&[]);
-                    for length in Length::VARIANTS {
-                        length_model.append(&length.to_string());
-                    }
                     let length_row = adw::ComboRow::builder()
                         .title(translation::_g("Download History Length"))
-                        .model(&length_model)
                         .build();
-                    length_row.set_selected(
-                        Length::VARIANTS
-                            .iter()
-                            .position(|length| *length == options.length())
-                            .unwrap_or_default() as u32,
-                    );
+                    length_row.set_variants(options.length());
                     length_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(length) = Length::VARIANTS.get(row.selected() as usize)
+                            if let Some(length) = row.selected_variant()
                                 && let Err(error) =
                                     config::history_options().and_then(|mut options| {
-                                        options.set_length(*length);
+                                        options.set_length(length);
                                         config::set_history_options(options)
                                     })
                             {

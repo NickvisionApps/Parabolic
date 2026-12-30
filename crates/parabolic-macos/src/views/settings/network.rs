@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSPopUpButtonExt,
 };
 use objc2::{
     DefinedClass, MainThreadOnly, define_class, msg_send,
@@ -13,11 +16,10 @@ use objc2_app_kit::{
     NSPathStyle, NSPopUpButton, NSTextField, NSTextFieldDelegate, NSViewController,
 };
 use objc2_foundation::{
-    MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSRect, NSString, NSURL, ns_string,
+    MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString, NSURL, ns_string,
 };
 use parabolic_core::{config, cookies, network, translation};
 use std::cell::OnceCell;
-use strum::VariantArray;
 
 #[derive(Debug, Default)]
 pub struct Ivars {
@@ -81,9 +83,8 @@ define_class!(
         fn cookies_browser_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::network_options().and_then(|mut options| {
                 options.set_cookies_browser(
-                    cookies::Browser::VARIANTS
-                        .get(sender.indexOfSelectedItem() as usize)
-                        .copied()
+                    sender
+                        .selected_variant::<cookies::Browser>()
                         .unwrap_or(cookies::Browser::None),
                 );
                 config::set_network_options(options)
@@ -127,27 +128,12 @@ define_class!(
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)
                         .setActive(true);
-                    let cookies_browser_popup = NSPopUpButton::initWithFrame_pullsDown(
-                        NSPopUpButton::alloc(self.mtm()),
-                        NSRect::default(),
-                        false,
+                    let cookies_browser_popup = NSPopUpButton::with_variant(
+                        options.cookies_browser(),
+                        target,
+                        sel!(cookiesBrowserChanged:),
+                        self.mtm(),
                     );
-                    for browser in cookies::Browser::VARIANTS {
-                        cookies_browser_popup
-                            .addItemWithTitle(&NSString::from_str(&browser.to_string()));
-                    }
-                    cookies_browser_popup.selectItemAtIndex(
-                        cookies::Browser::VARIANTS
-                            .iter()
-                            .position(|value| *value == options.cookies_browser())
-                            .unwrap_or_default() as isize,
-                    );
-                    unsafe { cookies_browser_popup.setTarget(Some(target)) };
-                    unsafe { cookies_browser_popup.setAction(Some(sel!(cookiesBrowserChanged:))) };
-                    cookies_browser_popup
-                        .widthAnchor()
-                        .constraintEqualToConstant(250.0)
-                        .setActive(true);
                     let cookies_path_control = self
                         .ivars()
                         .cookies_path_control

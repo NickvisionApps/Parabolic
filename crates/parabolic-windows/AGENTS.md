@@ -2,7 +2,7 @@
 
 These rules add to the [root guide](../../AGENTS.md).
 
-WinUI 3 through `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
+WinUI 3 through `windows-reactor` and `windows-pickers` 0.101. `parabolic-app` has `windows-reactor-setup` as a build dependency: keep it on the same version as `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here use the plain `ContentDialog` title, while Linux and macOS dialogs keep an icon.
 
@@ -13,6 +13,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `src/views/main.rs`: `MainView`, the window, title bar, navigation, menus (Developer menu for prerelease versions only, items alphabetical), dialogs, info bar, update flow and tours. The legal disclaimer is attached to the `NavigationView`, apart from the other dialogs, so they cannot replace it. Only an update check from the Help menu shows a spinner, "No Update Available" or an error.
 - `src/views/home.rs`: `HomePage`.
 - `src/views/settings.rs`: `SettingsPage`, an inner `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is private to that module.
+- `src/helpers/traits.rs`: extension traits on `windows-reactor` types. `ComboBoxExt` lists an enum's `VARIANTS` with `variants(selected)`; `selected_variant(index)` reads the chosen one.
 - `src/controls/settings.rs`: `SettingsLayout` (a page's title and scrolling column of cards), `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/loading.rs`: `LoadingDialog`, a spinner, or a progress bar once `progress` is above 0.
 - `src/controls/error.rs`: `ErrorDialog`, which shows every error.
@@ -23,6 +24,9 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - A new control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`, never a free function that returns an element.
 - Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
+- rustfmt silently leaves a view block unformatted when a string is too long for its line, and `cargo fmt --check` still passes. After changing views, and before Clippy, format them through a script kept outside the repository:
+  - for each `.rs` file, swap strings of 40 characters or more for 40-character placeholders, run `rustfmt --edition 2024` on the result and restore them;
+  - run `cargo fmt --all`, then check that only whitespace, commas, braces and semicolons changed and that no line over 100 characters holds anything but a string that cannot be wrapped.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
 - Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`); alphabetize them and their `match` arms.
 - Run slow work with `context.spawn_background`, mapping its `Result` straight to a message: the success variant carries the value and the error variant `error.to_string()`.
@@ -42,6 +46,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 
 Follow Microsoft's [forms](https://learn.microsoft.com/windows/apps/design/controls/forms), [app settings](https://learn.microsoft.com/windows/apps/design/app-settings/guidelines-for-app-settings) and [toggle switch](https://learn.microsoft.com/windows/apps/design/controls/toggles) guidance, not the macOS layout.
 
+- A card's on/off switch is `toggle(is_on, callback)`, which names it after the header and disables it with the card.
 - Each setting is a `SettingsCard` with its label as the header; controls in dialogs use their own `header`. Titles have no trailing colon, and subtitles end with a period.
 - A switch with dependent settings is a `SettingsExpander` that is open while it is on.
 - Disable a setting that does not apply, rather than hiding it.

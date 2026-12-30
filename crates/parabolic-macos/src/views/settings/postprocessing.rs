@@ -1,7 +1,10 @@
-use crate::controls::{
-    error::ErrorAlert,
-    number::NumberControl,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        number::NumberControl,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::{NSButtonExt, NSPopUpButtonExt},
 };
 use block2::RcBlock;
 use objc2::{
@@ -12,13 +15,12 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAlert, NSAlertFirstButtonReturn, NSBorderType, NSBox, NSButton, NSColor,
-    NSControlStateValueOff, NSControlStateValueOn, NSControlTextEditingDelegate, NSFont,
-    NSGridCellPlacement, NSGridRow, NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute,
-    NSLayoutConstraintOrientation, NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton,
-    NSScrollView, NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView,
-    NSTableColumn, NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField,
-    NSTextFieldDelegate, NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView,
-    NSViewController,
+    NSControlStateValueOn, NSControlTextEditingDelegate, NSFont, NSGridCellPlacement, NSGridRow,
+    NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute, NSLayoutConstraintOrientation,
+    NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton, NSScrollView,
+    NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView, NSTableColumn,
+    NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField, NSTextFieldDelegate,
+    NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView, NSViewController,
 };
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSIndexSet, NSNotification, NSObjectProtocol, NSRect, NSString,
@@ -538,84 +540,48 @@ define_class!(
             let target: &AnyObject = self;
             match config::postprocessing_options() {
                 Ok(options) => {
-                    let crop_audio_thumbnails_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Crop Audio Thumbnails")),
-                            Some(target),
-                            Some(sel!(cropAudioThumbnailsChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    crop_audio_thumbnails_checkbox.setState(if options.crop_audio_thumbnails() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let embed_chapters_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Embed Chapters")),
-                            Some(target),
-                            Some(sel!(embedChaptersChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    embed_chapters_checkbox.setState(if options.embed_chapters() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let embed_metadata_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Embed Metadata")),
-                            Some(target),
-                            Some(sel!(embedMetadataChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    embed_metadata_checkbox.setState(if options.embed_metadata() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let embed_subtitles_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Embed Subtitles")),
-                            Some(target),
-                            Some(sel!(embedSubtitlesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    embed_subtitles_checkbox.setState(if options.embed_subtitles() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let embed_thumbnails_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Embed Thumbnails")),
-                            Some(target),
-                            Some(sel!(embedThumbnailsChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    embed_thumbnails_checkbox.setState(if options.embed_thumbnails() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let remove_source_data_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Remove Source Data")),
-                            Some(target),
-                            Some(sel!(removeSourceDataChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    remove_source_data_checkbox.setState(if options.remove_source_data() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let crop_audio_thumbnails_checkbox = NSButton::checkbox(
+                        &translation::_g("Crop Audio Thumbnails"),
+                        options.crop_audio_thumbnails(),
+                        target,
+                        sel!(cropAudioThumbnailsChanged:),
+                        self.mtm(),
+                    );
+                    let embed_chapters_checkbox = NSButton::checkbox(
+                        &translation::_g("Embed Chapters"),
+                        options.embed_chapters(),
+                        target,
+                        sel!(embedChaptersChanged:),
+                        self.mtm(),
+                    );
+                    let embed_metadata_checkbox = NSButton::checkbox(
+                        &translation::_g("Embed Metadata"),
+                        options.embed_metadata(),
+                        target,
+                        sel!(embedMetadataChanged:),
+                        self.mtm(),
+                    );
+                    let embed_subtitles_checkbox = NSButton::checkbox(
+                        &translation::_g("Embed Subtitles"),
+                        options.embed_subtitles(),
+                        target,
+                        sel!(embedSubtitlesChanged:),
+                        self.mtm(),
+                    );
+                    let embed_thumbnails_checkbox = NSButton::checkbox(
+                        &translation::_g("Embed Thumbnails"),
+                        options.embed_thumbnails(),
+                        target,
+                        sel!(embedThumbnailsChanged:),
+                        self.mtm(),
+                    );
+                    let remove_source_data_checkbox = NSButton::checkbox(
+                        &translation::_g("Remove Source Data"),
+                        options.remove_source_data(),
+                        target,
+                        sel!(removeSourceDataChanged:),
+                        self.mtm(),
+                    );
                     crop_audio_thumbnails_checkbox.setEnabled(options.embed_thumbnails());
                     let threads_control = NumberControl::new(
                         options.threads(),
@@ -799,13 +765,9 @@ impl ArgumentsViewController {
                     let blank = args.is_empty() && name.is_empty();
                     let argument = Argument::new(
                         name.clone(),
-                        Step::VARIANTS
-                            .get(step_popup.indexOfSelectedItem() as usize)
-                            .copied()
-                            .unwrap_or_default(),
-                        Executable::VARIANTS
-                            .get(executable_popup.indexOfSelectedItem() as usize)
-                            .copied()
+                        step_popup.selected_variant::<Step>().unwrap_or_default(),
+                        executable_popup
+                            .selected_variant::<Executable>()
                             .unwrap_or_default(),
                         args,
                     );

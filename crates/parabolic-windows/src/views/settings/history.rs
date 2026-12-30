@@ -1,10 +1,11 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsLayout},
+    },
+    helpers::traits::ComboBoxExt,
 };
-use parabolic_core::{config, history::Length, translation};
-use std::iter;
-use strum::VariantArray;
+use parabolic_core::{config, translation};
 use windows_reactor::{
     ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
@@ -36,10 +37,10 @@ impl Component for HistoryView {
         match message {
             HistoryViewMessage::DialogClosed => self.error = None,
             HistoryViewMessage::LengthSelected(index) => {
-                if let Some(length) = index.and_then(|index| Length::VARIANTS.get(index)) {
+                if let Some(length) = ComboBox::selected_variant(index) {
                     self.error = config::history_options()
                         .and_then(|mut options| {
-                            options.set_length(*length);
+                            options.set_length(length);
                             config::set_history_options(options)
                         })
                         .err()
@@ -59,19 +60,10 @@ impl Component for HistoryView {
                         .content_alignment(*alignment)
                         .content(
                             ComboBox::new()
+                                .automation_name(translation::_g("Download History Length"))
                                 .width(200.0)
                                 .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Download History Length"))
-                                .items_source(Length::VARIANTS.iter().map(ToString::to_string))
-                                .selected_index(
-                                    Length::VARIANTS
-                                        .iter()
-                                        .zip(iter::repeat(
-                                            config::history_options().unwrap_or_default().length(),
-                                        ))
-                                        .position(|(value, length)| *value == length)
-                                        .unwrap_or_default(),
-                                )
+                                .variants(config::history_options().unwrap_or_default().length())
                                 .on_selection_changed(
                                     context.callback(HistoryViewMessage::LengthSelected),
                                 ),

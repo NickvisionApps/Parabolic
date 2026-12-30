@@ -11,7 +11,7 @@ use std::{
 };
 use tempfile::NamedTempFile;
 
-pub type ProgressCallback = dyn Fn(u64, u64);
+pub type ProgressCallback = dyn Fn(u64);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -282,6 +282,7 @@ pub fn download_update(
         .error_for_status()?;
     let mut hasher = Sha256::new();
     let mut downloaded = 0;
+    let mut percent = 0;
     let mut buffer = [0; 65536];
     let total = response.content_length().unwrap_or_default();
     loop {
@@ -295,7 +296,12 @@ pub fn download_update(
         temporary.write_all(&buffer[..bytes_read])?;
         hasher.update(&buffer[..bytes_read]);
         downloaded += bytes_read as u64;
-        progress(downloaded, total);
+        if let Some(value) = (downloaded * 100).checked_div(total)
+            && value != percent
+        {
+            percent = value;
+            progress(value);
+        }
     }
     if hasher
         .finalize()

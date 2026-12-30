@@ -1,13 +1,15 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsLayout},
+    },
+    helpers::traits::ComboBoxExt,
 };
-use parabolic_core::{audio, config, subtitle, translation, video};
+use parabolic_core::{config, translation};
 use std::rc::Rc;
-use strum::VariantArray;
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, TextBox,
-    ToggleSwitch, View, ViewContext,
+    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, TextBox, View,
+    ViewContext,
 };
 
 #[derive(Debug)]
@@ -66,27 +68,26 @@ impl Component for DiscoveryView {
                                 options.set_limit_characters(value)
                             }
                             DiscoveryViewMessage::PreferredAudioCodecSelected(index) => {
-                                match index.and_then(|index| audio::Codec::VARIANTS.get(index)) {
-                                    Some(value) => options.set_preferred_audio_codec(*value),
+                                match ComboBox::selected_variant(index) {
+                                    Some(value) => options.set_preferred_audio_codec(value),
                                     None => return Ok(()),
                                 }
                             }
                             DiscoveryViewMessage::PreferredFrameRateSelected(index) => {
-                                match index.and_then(|index| video::FrameRate::VARIANTS.get(index))
-                                {
-                                    Some(value) => options.set_preferred_frame_rate(*value),
+                                match ComboBox::selected_variant(index) {
+                                    Some(value) => options.set_preferred_frame_rate(value),
                                     None => return Ok(()),
                                 }
                             }
                             DiscoveryViewMessage::PreferredSubtitleFormatSelected(index) => {
-                                match index.and_then(|index| subtitle::Type::VARIANTS.get(index)) {
-                                    Some(value) => options.set_preferred_subtitle_format(*value),
+                                match ComboBox::selected_variant(index) {
+                                    Some(value) => options.set_preferred_subtitle_format(value),
                                     None => return Ok(()),
                                 }
                             }
                             DiscoveryViewMessage::PreferredVideoCodecSelected(index) => {
-                                match index.and_then(|index| video::Codec::VARIANTS.get(index)) {
-                                    Some(value) => options.set_preferred_video_codec(*value),
+                                match ComboBox::selected_variant(index) {
+                                    Some(value) => options.set_preferred_video_codec(value),
                                     None => return Ok(()),
                                 }
                             }
@@ -112,260 +113,180 @@ impl Component for DiscoveryView {
             SettingsLayout::new()
                 .title(translation::_g("Discovery"))
                 .cards([
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Preferred Video Codec"))
-                        .description(translation::_g(
-                            "Offer video formats only with this codec, or fall back to all codecs when none match.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ComboBox::new()
-                                .width(200.0)
-                                .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Preferred Video Codec"))
-                                .items_source(
-                                    video::Codec::VARIANTS.iter().map(ToString::to_string),
-                                )
-                                .selected_index(
-                                    video::Codec::VARIANTS
-                                        .iter()
-                                        .position(|value| *value == options.preferred_video_codec())
-                                        .unwrap_or_default(),
-                                )
-                                .on_selection_changed(
-                                    context.callback(
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Preferred Video Codec"))
+                            .description(translation::_g(
+                                "Offer video formats only with this codec, or fall back to all codecs when none match.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                ComboBox::new()
+                                    .automation_name(translation::_g("Preferred Video Codec"))
+                                    .width(200.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .variants(options.preferred_video_codec())
+                                    .on_selection_changed(context.callback(
                                         DiscoveryViewMessage::PreferredVideoCodecSelected,
-                                    ),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Preferred Frame Rate"))
-                        .description(translation::_g(
-                            "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ComboBox::new()
-                                .width(200.0)
-                                .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Preferred Frame Rate"))
-                                .items_source(
-                                    video::FrameRate::VARIANTS.iter().map(ToString::to_string),
-                                )
-                                .selected_index(
-                                    video::FrameRate::VARIANTS
-                                        .iter()
-                                        .position(|value| *value == options.preferred_frame_rate())
-                                        .unwrap_or_default(),
-                                )
-                                .on_selection_changed(
-                                    context
-                                        .callback(DiscoveryViewMessage::PreferredFrameRateSelected),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Preferred Audio Codec"))
-                        .description(translation::_g(
-                            "Offer audio formats only with this codec, or fall back to all codecs when none match.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ComboBox::new()
-                                .width(200.0)
-                                .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Preferred Audio Codec"))
-                                .items_source(
-                                    audio::Codec::VARIANTS.iter().map(ToString::to_string),
-                                )
-                                .selected_index(
-                                    audio::Codec::VARIANTS
-                                        .iter()
-                                        .position(|value| *value == options.preferred_audio_codec())
-                                        .unwrap_or_default(),
-                                )
-                                .on_selection_changed(
-                                    context.callback(
+                                    )),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Preferred Frame Rate"))
+                            .description(translation::_g(
+                                "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                ComboBox::new()
+                                    .automation_name(translation::_g("Preferred Frame Rate"))
+                                    .width(200.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .variants(options.preferred_frame_rate())
+                                    .on_selection_changed(context.callback(
+                                        DiscoveryViewMessage::PreferredFrameRateSelected,
+                                    )),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Preferred Audio Codec"))
+                            .description(translation::_g(
+                                "Offer audio formats only with this codec, or fall back to all codecs when none match.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                ComboBox::new()
+                                    .automation_name(translation::_g("Preferred Audio Codec"))
+                                    .width(200.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .variants(options.preferred_audio_codec())
+                                    .on_selection_changed(context.callback(
                                         DiscoveryViewMessage::PreferredAudioCodecSelected,
-                                    ),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Preferred Subtitle Format"))
-                        .description(translation::_g(
-                            "Save subtitles in this format. Any saves them as VTT.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ComboBox::new()
-                                .width(200.0)
-                                .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("Preferred Subtitle Format"))
-                                .items_source(
-                                    subtitle::Type::VARIANTS.iter().map(ToString::to_string),
-                                )
-                                .selected_index(
-                                    subtitle::Type::VARIANTS
-                                        .iter()
-                                        .position(|value| {
-                                            *value == options.preferred_subtitle_format()
-                                        })
-                                        .unwrap_or_default(),
-                                )
-                                .on_selection_changed(context.callback(
-                                    DiscoveryViewMessage::PreferredSubtitleFormatSelected,
-                                )),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Include Super Resolution Formats"))
-                        .description(translation::_g(
-                            "Offer AI-upscaled video formats as well as original ones.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g(
-                                    "Include Super Resolution Formats",
-                                ))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.include_super_resolutions())
-                                .on_toggled(context.callback(
-                                    DiscoveryViewMessage::IncludeSuperResolutionsToggled,
-                                )),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Include Auto-Generated Subtitles"))
-                        .description(translation::_g(
-                            "Offer automatically generated subtitles as well as uploaded ones.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g(
-                                    "Include Auto-Generated Subtitles",
-                                ))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.include_auto_generated_subtitles())
-                                .on_toggled(context.callback(
+                                    )),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Preferred Subtitle Format"))
+                            .description(translation::_g(
+                                "Save subtitles in this format. Any saves them as VTT.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                ComboBox::new()
+                                    .automation_name(translation::_g("Preferred Subtitle Format"))
+                                    .width(200.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .variants(options.preferred_subtitle_format())
+                                    .on_selection_changed(context.callback(
+                                        DiscoveryViewMessage::PreferredSubtitleFormatSelected,
+                                    )),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Include Super Resolution Formats"))
+                            .description(translation::_g(
+                                "Offer AI-upscaled video formats as well as original ones.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.include_super_resolutions(),
+                                context
+                                    .callback(DiscoveryViewMessage::IncludeSuperResolutionsToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Include Auto-Generated Subtitles"))
+                            .description(translation::_g(
+                                "Offer automatically generated subtitles as well as uploaded ones.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.include_auto_generated_subtitles(),
+                                context.callback(
                                     DiscoveryViewMessage::IncludeAutoGeneratedSubtitlesToggled,
-                                )),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Use DeArrow"))
-                        .description(translation::_g(
-                            "Fetch community-written titles instead of the original titles of YouTube videos.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Use DeArrow"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.use_dearrow())
-                                .on_toggled(
-                                    context.callback(DiscoveryViewMessage::UseDearrowToggled),
                                 ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Include Media ID in Title"))
-                        .description(translation::_g(
-                            "Add the media's ID to the end of its title.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Include Media ID in Title"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.include_media_id_in_title())
-                                .on_toggled(
-                                    context.callback(
-                                        DiscoveryViewMessage::IncludeMediaIdInTitleToggled,
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Use DeArrow"))
+                            .description(translation::_g(
+                                "Fetch community-written titles instead of the original titles of YouTube videos.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.use_dearrow(),
+                                context.callback(DiscoveryViewMessage::UseDearrowToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Include Media ID in Title"))
+                            .description(translation::_g(
+                                "Add the media's ID to the end of its title.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.include_media_id_in_title(),
+                                context
+                                    .callback(DiscoveryViewMessage::IncludeMediaIdInTitleToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Limit Filename Characters"))
+                            .description(translation::_g(
+                                "Replace characters that Windows does not allow in filenames.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.limit_characters(),
+                                context.callback(DiscoveryViewMessage::LimitCharactersToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Flatten Playlists"))
+                            .description(translation::_g(
+                                "Discover playlists faster by skipping each video's formats, subtitles and other details.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.flatten_playlists(),
+                                context.callback(DiscoveryViewMessage::FlattenPlaylistsToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("yt-dlp Arguments"))
+                            .description(translation::_g(
+                                "Extra arguments to pass to yt-dlp during discovery.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                TextBox::new()
+                                    .width(200.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .automation_name(translation::_g("yt-dlp Arguments"))
+                                    .text(options.ytdlp_arguments())
+                                    .on_text_changed(
+                                        context
+                                            .callback(DiscoveryViewMessage::YtdlpArgumentsChanged),
                                     ),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Limit Filename Characters"))
-                        .description(translation::_g(
-                            "Replace characters that Windows does not allow in filenames.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Limit Filename Characters"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.limit_characters())
-                                .on_toggled(
-                                    context.callback(DiscoveryViewMessage::LimitCharactersToggled),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Flatten Playlists"))
-                        .description(translation::_g(
-                            "Discover playlists faster by skipping each video's formats, subtitles and other details.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Flatten Playlists"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.flatten_playlists())
-                                .on_toggled(
-                                    context.callback(DiscoveryViewMessage::FlattenPlaylistsToggled),
-                                ),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("yt-dlp Arguments"))
-                        .description(translation::_g(
-                            "Extra arguments to pass to yt-dlp during discovery.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            TextBox::new()
-                                .width(200.0)
-                                .horizontal_alignment(HorizontalAlignment::Left)
-                                .automation_name(translation::_g("yt-dlp Arguments"))
-                                .text(options.ytdlp_arguments())
-                                .on_text_changed(
-                                    context.callback(DiscoveryViewMessage::YtdlpArgumentsChanged),
-                                ),
-                        ),
-                ),
-            ]),
+                            ),
+                    ),
+                ]),
         )
-        .content_dialog(ErrorDialog::new()
-            .error(self.error.clone())
-            .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed))
-            .into())
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed))
+                .view(),
+        )
     }
 }

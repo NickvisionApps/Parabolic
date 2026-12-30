@@ -1,7 +1,10 @@
-use crate::controls::{
-    error::ErrorAlert,
-    number::NumberControl,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        number::NumberControl,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSButtonExt,
 };
 use objc2::{
     DefinedClass, MainThreadOnly, define_class, msg_send,
@@ -10,8 +13,8 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOff, NSControlStateValueOn, NSControlTextEditingDelegate,
-    NSStackView, NSTextField, NSTextFieldDelegate, NSView, NSViewController,
+    NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSStackView, NSTextField,
+    NSTextFieldDelegate, NSView, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString};
 use parabolic_core::{config, translation};
@@ -73,19 +76,13 @@ define_class!(
                         sel!(maxDownloadsChanged:),
                         self.mtm(),
                     );
-                    let limit_download_speed_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Limit Download Speed")),
-                            Some(target),
-                            Some(sel!(limitDownloadSpeedChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    limit_download_speed_checkbox.setState(if options.speed_limit().is_some() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let limit_download_speed_checkbox = NSButton::checkbox(
+                        &translation::_g("Limit Download Speed"),
+                        options.speed_limit().is_some(),
+                        target,
+                        sel!(limitDownloadSpeedChanged:),
+                        self.mtm(),
+                    );
                     let speed_limit_control = self.ivars().speed_limit_control.get_or_init(|| {
                         NumberControl::new(
                             options.speed_limit().unwrap_or(1024),
@@ -109,34 +106,20 @@ define_class!(
                         self.mtm(),
                     );
                     speed_limit_control.set_enabled(options.speed_limit().is_some());
-                    let overwrite_existing_files_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Overwrite Existing Files")),
-                            Some(target),
-                            Some(sel!(overwriteExistingFilesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    overwrite_existing_files_checkbox.setState(
-                        if options.overwrite_existing_files() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
+                    let overwrite_existing_files_checkbox = NSButton::checkbox(
+                        &translation::_g("Overwrite Existing Files"),
+                        options.overwrite_existing_files(),
+                        target,
+                        sel!(overwriteExistingFilesChanged:),
+                        self.mtm(),
                     );
-                    let prevent_suspend_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Prevent Suspend")),
-                            Some(target),
-                            Some(sel!(preventSuspendChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    prevent_suspend_checkbox.setState(if options.prevent_suspend() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let prevent_suspend_checkbox = NSButton::checkbox(
+                        &translation::_g("Prevent Suspend"),
+                        options.prevent_suspend(),
+                        target,
+                        sel!(preventSuspendChanged:),
+                        self.mtm(),
+                    );
                     let ytdlp_arguments_field = NSTextField::textFieldWithString(
                         &NSString::from_str(options.ytdlp_arguments()),
                         self.mtm(),
@@ -148,49 +131,27 @@ define_class!(
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)
                         .setActive(true);
-                    let translate_metadata_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g(
-                                "Translate Metadata and Chapters",
-                            )),
-                            Some(target),
-                            Some(sel!(translateMetadataChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    translate_metadata_checkbox.setState(
-                        if options.translate_metadata_and_chapters() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
+                    let translate_metadata_checkbox = NSButton::checkbox(
+                        &translation::_g("Translate Metadata and Chapters"),
+                        options.translate_metadata_and_chapters(),
+                        target,
+                        sel!(translateMetadataChanged:),
+                        self.mtm(),
                     );
-                    let use_part_files_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Use Part Files")),
-                            Some(target),
-                            Some(sel!(usePartFilesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    use_part_files_checkbox.setState(if options.use_part_files() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
-                    let use_sponsorblock_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Use SponsorBlock")),
-                            Some(target),
-                            Some(sel!(useSponsorblockChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    use_sponsorblock_checkbox.setState(if options.use_sponsorblock() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let use_part_files_checkbox = NSButton::checkbox(
+                        &translation::_g("Use Part Files"),
+                        options.use_part_files(),
+                        target,
+                        sel!(usePartFilesChanged:),
+                        self.mtm(),
+                    );
+                    let use_sponsorblock_checkbox = NSButton::checkbox(
+                        &translation::_g("Use SponsorBlock"),
+                        options.use_sponsorblock(),
+                        target,
+                        sel!(useSponsorblockChanged:),
+                        self.mtm(),
+                    );
                     self.setView(&settings_view(
                         &[
                             SettingsDialogControllerRow::new(

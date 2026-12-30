@@ -1,11 +1,10 @@
-use crate::controls::error::PrbErrorDialog;
+use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
 use adw::{
     glib::{self, Object, clone},
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{audio, config, subtitle, translation, video};
-use strum::VariantArray;
+use parabolic_core::{config, translation};
 
 pub mod imp {
     use super::*;
@@ -32,47 +31,22 @@ pub mod imp {
                 .build();
             match config::discovery_options() {
                 Ok(options) => {
-                    let video_codec_model = gtk::StringList::new(&[]);
-                    for video_codec in video::Codec::VARIANTS {
-                        video_codec_model.append(&video_codec.to_string());
-                    }
                     let video_codec_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Video Codec"))
                         .subtitle(translation::_g(
                             "Offer video formats only with this codec, or fall back to all codecs when none match.",
                         ))
                         .build();
-                    if let Some(factory) = video_codec_row
-                        .factory()
-                        .and_downcast::<gtk::SignalListItemFactory>()
-                    {
-                        factory.connect_setup(|_, item| {
-                            if let Some(label) = item
-                                .downcast_ref::<gtk::ListItem>()
-                                .and_then(|item| item.child())
-                                .and_then(|child| child.first_child())
-                                .and_downcast::<gtk::Label>()
-                            {
-                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
-                            }
-                        });
-                    }
-                    video_codec_row.set_model(Some(&video_codec_model));
-                    video_codec_row.set_selected(
-                        video::Codec::VARIANTS
-                            .iter()
-                            .position(|video_codec| *video_codec == options.preferred_video_codec())
-                            .unwrap_or_default() as u32,
-                    );
+                    video_codec_row.unellipsize();
+                    video_codec_row.set_variants(options.preferred_video_codec());
                     video_codec_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(video_codec) =
-                                video::Codec::VARIANTS.get(row.selected() as usize)
+                            if let Some(video_codec) = row.selected_variant()
                                 && let Err(error) =
                                     config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_video_codec(*video_codec);
+                                        options.set_preferred_video_codec(video_codec);
                                         config::set_discovery_options(options)
                                     })
                             {
@@ -81,47 +55,22 @@ pub mod imp {
                         }
                     ));
                     formats_group.add(&video_codec_row);
-                    let frame_rate_model = gtk::StringList::new(&[]);
-                    for frame_rate in video::FrameRate::VARIANTS {
-                        frame_rate_model.append(&frame_rate.to_string());
-                    }
                     let frame_rate_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Frame Rate"))
                         .subtitle(translation::_g(
                             "Offer video formats only with this frame rate, or fall back to all frame rates when none match.",
                         ))
                         .build();
-                    if let Some(factory) = frame_rate_row
-                        .factory()
-                        .and_downcast::<gtk::SignalListItemFactory>()
-                    {
-                        factory.connect_setup(|_, item| {
-                            if let Some(label) = item
-                                .downcast_ref::<gtk::ListItem>()
-                                .and_then(|item| item.child())
-                                .and_then(|child| child.first_child())
-                                .and_downcast::<gtk::Label>()
-                            {
-                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
-                            }
-                        });
-                    }
-                    frame_rate_row.set_model(Some(&frame_rate_model));
-                    frame_rate_row.set_selected(
-                        video::FrameRate::VARIANTS
-                            .iter()
-                            .position(|frame_rate| *frame_rate == options.preferred_frame_rate())
-                            .unwrap_or_default() as u32,
-                    );
+                    frame_rate_row.unellipsize();
+                    frame_rate_row.set_variants(options.preferred_frame_rate());
                     frame_rate_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(frame_rate) =
-                                video::FrameRate::VARIANTS.get(row.selected() as usize)
+                            if let Some(frame_rate) = row.selected_variant()
                                 && let Err(error) =
                                     config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_frame_rate(*frame_rate);
+                                        options.set_preferred_frame_rate(frame_rate);
                                         config::set_discovery_options(options)
                                     })
                             {
@@ -130,47 +79,22 @@ pub mod imp {
                         }
                     ));
                     formats_group.add(&frame_rate_row);
-                    let audio_codec_model = gtk::StringList::new(&[]);
-                    for audio_codec in audio::Codec::VARIANTS {
-                        audio_codec_model.append(&audio_codec.to_string());
-                    }
                     let audio_codec_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Audio Codec"))
                         .subtitle(translation::_g(
                             "Offer audio formats only with this codec, or fall back to all codecs when none match.",
                         ))
                         .build();
-                    if let Some(factory) = audio_codec_row
-                        .factory()
-                        .and_downcast::<gtk::SignalListItemFactory>()
-                    {
-                        factory.connect_setup(|_, item| {
-                            if let Some(label) = item
-                                .downcast_ref::<gtk::ListItem>()
-                                .and_then(|item| item.child())
-                                .and_then(|child| child.first_child())
-                                .and_downcast::<gtk::Label>()
-                            {
-                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
-                            }
-                        });
-                    }
-                    audio_codec_row.set_model(Some(&audio_codec_model));
-                    audio_codec_row.set_selected(
-                        audio::Codec::VARIANTS
-                            .iter()
-                            .position(|audio_codec| *audio_codec == options.preferred_audio_codec())
-                            .unwrap_or_default() as u32,
-                    );
+                    audio_codec_row.unellipsize();
+                    audio_codec_row.set_variants(options.preferred_audio_codec());
                     audio_codec_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(audio_codec) =
-                                audio::Codec::VARIANTS.get(row.selected() as usize)
+                            if let Some(audio_codec) = row.selected_variant()
                                 && let Err(error) =
                                     config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_audio_codec(*audio_codec);
+                                        options.set_preferred_audio_codec(audio_codec);
                                         config::set_discovery_options(options)
                                     })
                             {
@@ -179,49 +103,22 @@ pub mod imp {
                         }
                     ));
                     formats_group.add(&audio_codec_row);
-                    let subtitle_format_model = gtk::StringList::new(&[]);
-                    for subtitle_format in subtitle::Type::VARIANTS {
-                        subtitle_format_model.append(&subtitle_format.to_string());
-                    }
                     let subtitle_format_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Subtitle Format"))
                         .subtitle(translation::_g(
                             "Save subtitles in this format. Any saves them as VTT.",
                         ))
                         .build();
-                    if let Some(factory) = subtitle_format_row
-                        .factory()
-                        .and_downcast::<gtk::SignalListItemFactory>()
-                    {
-                        factory.connect_setup(|_, item| {
-                            if let Some(label) = item
-                                .downcast_ref::<gtk::ListItem>()
-                                .and_then(|item| item.child())
-                                .and_then(|child| child.first_child())
-                                .and_downcast::<gtk::Label>()
-                            {
-                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
-                            }
-                        });
-                    }
-                    subtitle_format_row.set_model(Some(&subtitle_format_model));
-                    subtitle_format_row.set_selected(
-                        subtitle::Type::VARIANTS
-                            .iter()
-                            .position(|subtitle_format| {
-                                *subtitle_format == options.preferred_subtitle_format()
-                            })
-                            .unwrap_or_default() as u32,
-                    );
+                    subtitle_format_row.unellipsize();
+                    subtitle_format_row.set_variants(options.preferred_subtitle_format());
                     subtitle_format_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(subtitle_format) =
-                                subtitle::Type::VARIANTS.get(row.selected() as usize)
+                            if let Some(subtitle_format) = row.selected_variant()
                                 && let Err(error) =
                                     config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_subtitle_format(*subtitle_format);
+                                        options.set_preferred_subtitle_format(subtitle_format);
                                         config::set_discovery_options(options)
                                     })
                             {

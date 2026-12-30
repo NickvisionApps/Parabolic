@@ -2,7 +2,7 @@
 
 These rules add to the [root guide](../../AGENTS.md).
 
-AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
+AppKit through `objc2` 0.6, `objc2-foundation`, `objc2-app-kit`, `block2` 0.6 and `dispatch2` 0.3.
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: sheets here keep a symbol, while Windows dialogs use a plain title.
 
@@ -17,6 +17,7 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
 - `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`.
 - `src/controls/markdown.rs`: `MarkdownViewController`, the sheet for Markdown. Only its titled button ends the sheet with `NSModalResponseOK`; `set_action` replaces that closing with an action.
+- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one.
 - `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once when there is a main window and is app-modal when there is none.
 
 ## Classes

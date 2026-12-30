@@ -207,7 +207,7 @@ pub fn get(name: &str) -> Result<Credential, Error> {
         .ok_or(Error::NotFound)?;
     credential.set_password(match ::keyring::Entry::new(app::ID, name)?.get_password() {
         Ok(password) => password,
-        Err(::keyring::Error::NoEntry) => String::new(),
+        Err(::keyring::Error::NoEntry) => return Err(Error::NotFound),
         Err(e) => return Err(Error::Platform(e)),
     });
     Ok(credential)

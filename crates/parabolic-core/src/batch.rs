@@ -67,13 +67,9 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
             .get(1)
             .map(|field| field.trim().trim_matches('"').trim())
         {
-            let save_folder = match save_folder.strip_prefix('~') {
-                Some(rest) => {
-                    let mut home = dirs::home_dir().unwrap_or_default().into_os_string();
-                    home.push(rest);
-                    PathBuf::from(home)
-                }
-                None => PathBuf::from(save_folder),
+            let save_folder = match Path::new(save_folder).strip_prefix("~") {
+                Ok(rest) => dirs::home_dir().unwrap_or_default().join(rest),
+                Err(_) => PathBuf::from(save_folder),
             };
             if save_folder.has_root() {
                 item.set_suggested_save_folder(save_folder);

@@ -1,10 +1,13 @@
-use crate::controls::{
-    error::ErrorAlert,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSButtonExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
-use objc2_app_kit::{NSButton, NSControlStateValueOff, NSControlStateValueOn, NSViewController};
-use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
+use objc2_app_kit::{NSButton, NSControlStateValueOn, NSViewController};
+use objc2_foundation::{MainThreadMarker, NSObjectProtocol};
 use parabolic_core::{config, translation};
 
 define_class!(
@@ -42,36 +45,20 @@ define_class!(
             let target: &AnyObject = self;
             match config::update_options() {
                 Ok(options) => {
-                    let automatically_check_for_updates_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g(
-                                "Automatically Check for Updates",
-                            )),
-                            Some(target),
-                            Some(sel!(automaticallyCheckForUpdatesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    automatically_check_for_updates_checkbox.setState(
-                        if options.automatically_check_for_updates() {
-                            NSControlStateValueOn
-                        } else {
-                            NSControlStateValueOff
-                        },
+                    let automatically_check_for_updates_checkbox = NSButton::checkbox(
+                        &translation::_g("Automatically Check for Updates"),
+                        options.automatically_check_for_updates(),
+                        target,
+                        sel!(automaticallyCheckForUpdatesChanged:),
+                        self.mtm(),
                     );
-                    let allow_preview_updates_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Allow Preview Updates")),
-                            Some(target),
-                            Some(sel!(allowPreviewUpdatesChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    allow_preview_updates_checkbox.setState(if options.allow_preview_updates() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let allow_preview_updates_checkbox = NSButton::checkbox(
+                        &translation::_g("Allow Preview Updates"),
+                        options.allow_preview_updates(),
+                        target,
+                        sel!(allowPreviewUpdatesChanged:),
+                        self.mtm(),
+                    );
                     self.setView(&settings_view(
                         &[
                             SettingsDialogControllerRow::new(

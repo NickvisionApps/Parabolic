@@ -1,12 +1,14 @@
-use crate::controls::{
-    error::ErrorAlert,
-    number::NumberControl,
-    settings::{SettingsDialogControllerRow, settings_view},
+use crate::{
+    controls::{
+        error::ErrorAlert,
+        number::NumberControl,
+        settings::{SettingsDialogControllerRow, settings_view},
+    },
+    helpers::traits::NSButtonExt,
 };
 use objc2::{DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOff, NSControlStateValueOn, NSStackView, NSTextField, NSView,
-    NSViewController,
+    NSButton, NSControlStateValueOn, NSStackView, NSTextField, NSView, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSEdgeInsets, NSObjectProtocol, NSString};
 use parabolic_core::{config, translation};
@@ -32,19 +34,13 @@ define_class!(
         fn load_view(&self) {
             match config::aria2_options() {
                 Ok(options) => {
-                    let use_aria_checkbox = unsafe {
-                        NSButton::checkboxWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Use aria2c")),
-                            Some(self),
-                            Some(sel!(useAriaChanged:)),
-                            self.mtm(),
-                        )
-                    };
-                    use_aria_checkbox.setState(if options.use_aria() {
-                        NSControlStateValueOn
-                    } else {
-                        NSControlStateValueOff
-                    });
+                    let use_aria_checkbox = NSButton::checkbox(
+                        &translation::_g("Use aria2c"),
+                        options.use_aria(),
+                        self,
+                        sel!(useAriaChanged:),
+                        self.mtm(),
+                    );
                     let max_connections_control =
                         self.ivars().max_connections_control.get_or_init(|| {
                             NumberControl::new(

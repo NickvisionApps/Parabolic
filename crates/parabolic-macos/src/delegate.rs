@@ -238,24 +238,24 @@ define_class!(
                 )
             };
             unsafe {
-                edit_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Paste and Match Style")),
-                    Some(sel!(pasteAsPlainText:)),
-                    ns_string!("V"),
-                )
-            };
-            unsafe {
                 edit_menu
                     .addItemWithTitle_action_keyEquivalent(
-                        &NSString::from_str(&translation::_g("Delete")),
-                        Some(sel!(delete:)),
-                        ns_string!(""),
+                        &NSString::from_str(&translation::_g("Paste and Match Style")),
+                        Some(sel!(pasteAsPlainText:)),
+                        ns_string!("V"),
                     )
                     .setKeyEquivalentModifierMask(
                         NSEventModifierFlags::Command
                             | NSEventModifierFlags::Option
                             | NSEventModifierFlags::Shift,
                     );
+            };
+            unsafe {
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Delete")),
+                    Some(sel!(delete:)),
+                    ns_string!(""),
+                )
             };
             unsafe {
                 edit_menu.addItemWithTitle_action_keyEquivalent(

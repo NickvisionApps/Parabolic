@@ -1,4 +1,5 @@
 pub mod controls;
+pub mod helpers;
 pub mod views;
 
 use crate::views::main::MainView;

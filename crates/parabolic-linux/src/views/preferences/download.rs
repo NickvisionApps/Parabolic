@@ -1,13 +1,12 @@
-use crate::controls::error::PrbErrorDialog;
+use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
 use adw::{
     glib::{self, Object, clone},
     gtk::gio,
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, cookies, translation};
+use parabolic_core::{config, translation};
 use std::path::PathBuf;
-use strum::VariantArray;
 
 pub mod imp {
     use super::*;
@@ -238,47 +237,22 @@ pub mod imp {
                 .build();
             match config::network_options() {
                 Ok(options) => {
-                    let browser_model = gtk::StringList::new(&[]);
-                    for browser in cookies::Browser::VARIANTS {
-                        browser_model.append(&browser.to_string());
-                    }
                     let browser_row = adw::ComboRow::builder()
                         .title(translation::_g("Cookies from Browser"))
                         .subtitle(translation::_g(
                             "Use your sign-ins from this browser to reach private or age-restricted media.",
                         ))
                         .build();
-                    if let Some(factory) = browser_row
-                        .factory()
-                        .and_downcast::<gtk::SignalListItemFactory>()
-                    {
-                        factory.connect_setup(|_, item| {
-                            if let Some(label) = item
-                                .downcast_ref::<gtk::ListItem>()
-                                .and_then(|item| item.child())
-                                .and_then(|child| child.first_child())
-                                .and_downcast::<gtk::Label>()
-                            {
-                                label.set_ellipsize(gtk::pango::EllipsizeMode::None);
-                            }
-                        });
-                    }
-                    browser_row.set_model(Some(&browser_model));
-                    browser_row.set_selected(
-                        cookies::Browser::VARIANTS
-                            .iter()
-                            .position(|browser| *browser == options.cookies_browser())
-                            .unwrap_or_default() as u32,
-                    );
+                    browser_row.unellipsize();
+                    browser_row.set_variants(options.cookies_browser());
                     browser_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
                         move |row| {
-                            if let Some(browser) =
-                                cookies::Browser::VARIANTS.get(row.selected() as usize)
+                            if let Some(browser) = row.selected_variant()
                                 && let Err(error) =
                                     config::network_options().and_then(|mut options| {
-                                        options.set_cookies_browser(*browser);
+                                        options.set_cookies_browser(browser);
                                         config::set_network_options(options)
                                     })
                             {

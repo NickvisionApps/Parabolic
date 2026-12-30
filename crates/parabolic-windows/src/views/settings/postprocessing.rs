@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+    },
+    helpers::traits::ComboBoxExt,
 };
 use parabolic_core::{
     config,
@@ -8,12 +11,11 @@ use parabolic_core::{
     translation,
 };
 use std::{rc::Rc, thread};
-use strum::VariantArray;
 use windows_reactor::{
     Button, ComboBox, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, FontIcon, HorizontalAlignment, NumberBox,
     NumberBoxSpinButtonPlacementMode, Orientation, StackPanel, TextBlock, TextBox, TextWrapping,
-    ThemeBrush, ToggleSwitch, TooltipExt, View, ViewContext,
+    ThemeBrush, TooltipExt, View, ViewContext,
 };
 
 #[derive(Debug, Clone)]
@@ -140,8 +142,8 @@ impl Component for ArgumentsView {
             },
             ArgumentsViewMessage::ErrorDialogClosed => self.error = None,
             ArgumentsViewMessage::ExecutableSelected(index) => {
-                if let Some(executable) = index.and_then(|index| Executable::VARIANTS.get(index)) {
-                    self.executable = *executable;
+                if let Some(executable) = ComboBox::selected_variant(index) {
+                    self.executable = executable;
                 }
             }
             ArgumentsViewMessage::ExpandedChanged(expanded) => self.expanded = expanded,
@@ -169,8 +171,8 @@ impl Component for ArgumentsView {
             }
             ArgumentsViewMessage::RemoveRequested(name) => self.removing = Some(name),
             ArgumentsViewMessage::StepSelected(index) => {
-                if let Some(step) = index.and_then(|index| Step::VARIANTS.get(index)) {
-                    self.step = *step;
+                if let Some(step) = ComboBox::selected_variant(index) {
+                    self.step = step;
                 }
             }
         }
@@ -258,22 +260,14 @@ impl Component for ArgumentsView {
                         ComboBox::new()
                             .header(translation::_g("Postprocessor"))
                             .width(320.0)
-                            .items_source(Step::VARIANTS.iter().map(ToString::to_string))
-                            .selected_index(
-                                Step::VARIANTS.iter().position(|step| *step == self.step),
-                            )
+                            .variants(self.step)
                             .on_selection_changed(
                                 context.callback(ArgumentsViewMessage::StepSelected),
                             ),
                         ComboBox::new()
                             .header(translation::_g("Executable"))
                             .width(320.0)
-                            .items_source(Executable::VARIANTS.iter().map(ToString::to_string))
-                            .selected_index(
-                                Executable::VARIANTS
-                                    .iter()
-                                    .position(|executable| *executable == self.executable),
-                            )
+                            .variants(self.executable)
                             .on_selection_changed(
                                 context.callback(ArgumentsViewMessage::ExecutableSelected),
                             ),
@@ -379,137 +373,120 @@ impl Component for PostprocessingView {
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         let options = config::postprocessing_options().unwrap_or_default();
-        View::from(SettingsLayout::new().title(translation::_g("Postprocessing")).cards([View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("FFmpeg Threads"))
-                                        .description(translation::_g("Limit how much of your processor is used while converting files."))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            NumberBox::new()
-                                                .width(140.0)
-                                                .horizontal_alignment(HorizontalAlignment::Left)
-                                                .automation_name(translation::_g("FFmpeg Threads"))
-                                                .spin_button_placement_mode(NumberBoxSpinButtonPlacementMode::Inline)
-                                                .minimum(1.0)
-                                                .maximum(f64::from(
-                                                    thread::available_parallelism()
-                                                        .map_or(1, |threads| threads.get() as i32),
-                                                ))
-                                                .small_change(1.0)
-                                                .value(f64::from(options.threads()))
-                                                .on_value_changed(
-                                                    context.callback(PostprocessingViewMessage::ThreadsChanged),
-                                                ),
-                                        ),
-                                ),
-                                View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Embed Metadata"))
-                                        .description(translation::_g("Save details such as the title and artist inside a file."))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ToggleSwitch::new()
-                                                .min_width(0.0)
-                                                .automation_name(translation::_g("Embed Metadata"))
-                                                .on_content(translation::_g("On"))
-                                                .off_content(translation::_g("Off"))
-                                                .is_on(options.embed_metadata())
-                                                .on_toggled(
-                                                    context.callback(PostprocessingViewMessage::EmbedMetadataToggled),
-                                                ),
-                                        ),
-                                ),
-                                View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Remove Source Data"))
-                                        .description(translation::_g("Delete details in a file's metadata that show where it came from, such as its web address."))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ToggleSwitch::new()
-                                                .min_width(0.0)
-                                                .automation_name(translation::_g("Remove Source Data"))
-                                                .on_content(translation::_g("On"))
-                                                .off_content(translation::_g("Off"))
-                                                .is_on(options.remove_source_data())
-                                                .on_toggled(
-                                                    context
-                                                        .callback(PostprocessingViewMessage::RemoveSourceDataToggled),
-                                                ),
-                                        ),
-                                ),
-                                View::from(
-                                    SettingsExpander::new()
-                                        .content_alignment(*alignment)
-                                        .header(translation::_g("Embed Thumbnails"))
-                                        .description(translation::_g("Add the cover image to a file, or save it separately if the file type cannot hold it."))
-                                        .is_expanded(options.embed_thumbnails())
-                                        .content(
-                                            ToggleSwitch::new()
-                                                .min_width(0.0)
-                                                .automation_name(translation::_g("Embed Thumbnails"))
-                                                .on_content(translation::_g("On"))
-                                                .off_content(translation::_g("Off"))
-                                                .is_on(options.embed_thumbnails())
-                                                .on_toggled(
-                                                    context.callback(PostprocessingViewMessage::EmbedThumbnailsToggled),
-                                                ),
-                                        )
-                                        .items([SettingsCard::new()
-                                            .header(translation::_g("Crop Audio Thumbnails"))
-                                            .description(translation::_g("Trim the cover image of audio files into a square."))
-                                            .content_alignment(*alignment)
-                                            .content(
-                                                ToggleSwitch::new()
-                                                    .min_width(0.0)
-                                                    .automation_name(translation::_g("Crop Audio Thumbnails"))
-                                                    .is_enabled(options.embed_thumbnails())
-                                                    .on_content(translation::_g("On"))
-                                                    .off_content(translation::_g("Off"))
-                                                    .is_on(options.crop_audio_thumbnails())
-                                                    .on_toggled(context.callback(
-                                                        PostprocessingViewMessage::CropAudioThumbnailsToggled,
-                                                    )),
-                                            )
-                                            .is_enabled(options.embed_thumbnails())]),
-                                ),
-                                View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Embed Chapters"))
-                                        .description(translation::_g("Add chapter markers to a file so you can jump between sections."))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ToggleSwitch::new()
-                                                .min_width(0.0)
-                                                .automation_name(translation::_g("Embed Chapters"))
-                                                .on_content(translation::_g("On"))
-                                                .off_content(translation::_g("Off"))
-                                                .is_on(options.embed_chapters())
-                                                .on_toggled(
-                                                    context.callback(PostprocessingViewMessage::EmbedChaptersToggled),
-                                                ),
-                                        ),
-                                ),
-                                View::from(
-                                    SettingsCard::new()
-                                        .header(translation::_g("Embed Subtitles"))
-                                        .description(translation::_g("Subtitles are saved as separate files when this is off or the file type cannot hold them."))
-                                        .content_alignment(*alignment)
-                                        .content(
-                                            ToggleSwitch::new()
-                                                .min_width(0.0)
-                                                .automation_name(translation::_g("Embed Subtitles"))
-                                                .on_content(translation::_g("On"))
-                                                .off_content(translation::_g("Off"))
-                                                .is_on(options.embed_subtitles())
-                                                .on_toggled(
-                                                    context.callback(PostprocessingViewMessage::EmbedSubtitlesToggled),
-                                                ),
-                                        ),
-                                ),
-                                View::component::<ArgumentsView>(*alignment)]))
-        .content_dialog(ErrorDialog::new()
-            .error(self.error.clone())
-            .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed))
-            .into())
+        View::from(
+            SettingsLayout::new()
+                .title(translation::_g("Postprocessing"))
+                .cards([
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("FFmpeg Threads"))
+                            .description(translation::_g(
+                                "Limit how much of your processor is used while converting files.",
+                            ))
+                            .content_alignment(*alignment)
+                            .content(
+                                NumberBox::new()
+                                    .width(140.0)
+                                    .horizontal_alignment(HorizontalAlignment::Left)
+                                    .automation_name(translation::_g("FFmpeg Threads"))
+                                    .spin_button_placement_mode(
+                                        NumberBoxSpinButtonPlacementMode::Inline,
+                                    )
+                                    .minimum(1.0)
+                                    .maximum(f64::from(
+                                        thread::available_parallelism()
+                                            .map_or(1, |threads| threads.get() as i32),
+                                    ))
+                                    .small_change(1.0)
+                                    .value(f64::from(options.threads()))
+                                    .on_value_changed(
+                                        context.callback(PostprocessingViewMessage::ThreadsChanged),
+                                    ),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Embed Metadata"))
+                            .description(translation::_g(
+                                "Save details such as the title and artist inside a file.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.embed_metadata(),
+                                context.callback(PostprocessingViewMessage::EmbedMetadataToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Remove Source Data"))
+                            .description(translation::_g(
+                                "Delete details in a file's metadata that show where it came from, such as its web address.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.remove_source_data(),
+                                context
+                                    .callback(PostprocessingViewMessage::RemoveSourceDataToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsExpander::new()
+                            .content_alignment(*alignment)
+                            .header(translation::_g("Embed Thumbnails"))
+                            .description(translation::_g(
+                                "Add the cover image to a file, or save it separately if the file type cannot hold it.",
+                            ))
+                            .is_expanded(options.embed_thumbnails())
+                            .toggle(
+                                options.embed_thumbnails(),
+                                context.callback(PostprocessingViewMessage::EmbedThumbnailsToggled),
+                            )
+                            .items([SettingsCard::new()
+                                .header(translation::_g("Crop Audio Thumbnails"))
+                                .description(translation::_g(
+                                    "Trim the cover image of audio files into a square.",
+                                ))
+                                .content_alignment(*alignment)
+                                .toggle(
+                                    options.crop_audio_thumbnails(),
+                                    context.callback(
+                                        PostprocessingViewMessage::CropAudioThumbnailsToggled,
+                                    ),
+                                )
+                                .is_enabled(options.embed_thumbnails())]),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Embed Chapters"))
+                            .description(translation::_g(
+                                "Add chapter markers to a file so you can jump between sections.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.embed_chapters(),
+                                context.callback(PostprocessingViewMessage::EmbedChaptersToggled),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Embed Subtitles"))
+                            .description(translation::_g(
+                                "Subtitles are saved as separate files when this is off or the file type cannot hold them.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.embed_subtitles(),
+                                context.callback(PostprocessingViewMessage::EmbedSubtitlesToggled),
+                            ),
+                    ),
+                    View::component::<ArgumentsView>(*alignment),
+                ]),
+        )
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }

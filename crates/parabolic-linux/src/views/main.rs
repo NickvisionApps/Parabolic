@@ -326,21 +326,15 @@ impl PrbMainWindow {
             #[strong]
             token,
             move || {
-                let percent = Cell::new(0);
                 app::download_update(
                     &info,
-                    &move |downloaded, total| {
-                        if let Some(value) = (downloaded * 100).checked_div(total)
-                            && value != percent.get()
-                        {
-                            percent.set(value);
-                            let progress = progress.clone();
-                            glib::idle_add_once(move || {
-                                if let Some(dialog) = progress.upgrade() {
-                                    dialog.set_fraction(value as f64 / 100.0);
-                                }
-                            });
-                        }
+                    &move |value| {
+                        let progress = progress.clone();
+                        glib::idle_add_once(move || {
+                            if let Some(dialog) = progress.upgrade() {
+                                dialog.set_fraction(value as f64 / 100.0);
+                            }
+                        });
                     },
                     &token,
                 )
@@ -505,9 +499,7 @@ impl PrbMainWindow {
     }
 
     fn show_preferences(&self) {
-        if self.visible_dialog().is_none() {
-            PrbPreferencesDialog::new().present(Some(self));
-        }
+        PrbPreferencesDialog::new().present(Some(self));
     }
 
     async fn show_whats_new(&self) {

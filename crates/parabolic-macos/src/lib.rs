@@ -1,5 +1,6 @@
 pub mod controls;
 pub mod delegate;
+pub mod helpers;
 pub mod views;
 
 use crate::delegate::AppDelegate;

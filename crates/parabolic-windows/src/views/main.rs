@@ -15,7 +15,7 @@ use parabolic_core::{
     window::{Theme, WindowGeometry},
     ytdlp,
 };
-use std::{cell::Cell, env, path::PathBuf, process::Command, rc::Rc};
+use std::{env, path::PathBuf, process::Command, rc::Rc};
 use windows::{
     ApplicationModel::DataTransfer::{Clipboard, DataPackage},
     Foundation::Uri,
@@ -115,22 +115,15 @@ impl MainView {
         context.spawn_background(move |_| {
             let progress = completion.clone();
             let progress_token = token.clone();
-            let percent = Cell::new(0);
             match app::download_update(
                 &info,
-                &move |downloaded, total| {
-                    if let Some(value) = (downloaded * 100).checked_div(total)
-                        && value != percent.get()
-                    {
-                        percent.set(value);
-                        let _ =
-                            progress
-                                .clone()
-                                .complete(MainViewMessage::UpdateDownloadProgressed(
-                                    value,
-                                    progress_token.clone(),
-                                ));
-                    }
+                &move |value| {
+                    let _ = progress
+                        .clone()
+                        .complete(MainViewMessage::UpdateDownloadProgressed(
+                            value,
+                            progress_token.clone(),
+                        ));
                 },
                 &token,
             ) {
@@ -146,64 +139,44 @@ impl Component for MainView {
     type Message = MainViewMessage;
 
     fn create(_input: &Self::Input, context: &ComponentContext<Self>) -> Self {
+        let mut this = Self {
+            checking_for_updates: false,
+            content_alignment: ContentAlignment::Right,
+            dialog: None,
+            download_token: process::CancellationToken::default(),
+            info_bar: None,
+            navigation_current_page: MainViewPage::Home,
+            navigation_page_history: Vec::new(),
+            navigation_pane_open: true,
+            pending_update: None,
+            show_legal_disclaimer: false,
+            update_requested: false,
+        };
         if let Err(error) = translation::use_user_language() {
-            return Self {
-                checking_for_updates: false,
-                content_alignment: ContentAlignment::Right,
-                dialog: Some(Dialog::Error(error.to_string())),
-                download_token: process::CancellationToken::default(),
-                info_bar: None,
-                navigation_current_page: MainViewPage::Home,
-                navigation_page_history: Vec::new(),
-                navigation_pane_open: true,
-                pending_update: None,
-                show_legal_disclaimer: false,
-                update_requested: false,
-            };
+            this.dialog = Some(Dialog::Error(error.to_string()));
+        }
+        match tours::is_completed(Tour::LegalDisclaimer, false) {
+            Ok(complete) => this.show_legal_disclaimer = !complete,
+            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
+        }
+        match tours::is_completed(Tour::Changelog, true) {
+            Ok(true) => {}
+            Ok(false) => {
+                if this.dialog.is_none() {
+                    this.dialog = Some(Dialog::Changelog);
+                }
+            }
+            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
         }
         match config::update_options() {
             Ok(options) => {
-                let mut this = Self {
-                    checking_for_updates: false,
-                    content_alignment: ContentAlignment::Right,
-                    dialog: None,
-                    download_token: process::CancellationToken::default(),
-                    info_bar: None,
-                    navigation_current_page: MainViewPage::Home,
-                    navigation_page_history: Vec::new(),
-                    navigation_pane_open: true,
-                    pending_update: None,
-                    show_legal_disclaimer: false,
-                    update_requested: false,
-                };
-                match tours::is_completed(Tour::LegalDisclaimer, false) {
-                    Ok(complete) => this.show_legal_disclaimer = !complete,
-                    Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
-                }
-                match tours::is_completed(Tour::Changelog, true) {
-                    Ok(true) => {}
-                    Ok(false) => this.dialog = Some(Dialog::Changelog),
-                    Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
-                }
                 if options.automatically_check_for_updates() {
                     this.check_for_updates(false, context);
                 }
-                this
             }
-            Err(error) => Self {
-                checking_for_updates: false,
-                content_alignment: ContentAlignment::Right,
-                dialog: Some(Dialog::Error(error.to_string())),
-                download_token: process::CancellationToken::default(),
-                info_bar: None,
-                navigation_current_page: MainViewPage::Home,
-                navigation_page_history: Vec::new(),
-                navigation_pane_open: true,
-                pending_update: None,
-                show_legal_disclaimer: false,
-                update_requested: false,
-            },
+            Err(error) => this.dialog = Some(Dialog::Error(error.to_string())),
         }
+        this
     }
 
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
@@ -488,6 +461,10 @@ impl Component for MainView {
                                     .menu(Menu::new(
                                         [
                                             MenuItem::item(
+                                                "changelog",
+                                                translation::_g("What's New?"),
+                                            ),
+                                            MenuItem::item(
                                                 "updates",
                                                 translation::_g("Check for Updates"),
                                             ),
@@ -502,10 +479,6 @@ impl Component for MainView {
                                                 translation::_g("Discussions"),
                                             ),
                                             MenuItem::separator("separator-2"),
-                                            MenuItem::item(
-                                                "changelog",
-                                                translation::_g("What's New?"),
-                                            ),
                                             MenuItem::item(
                                                 "debugging",
                                                 translation::_g("View Debugging Information"),
@@ -565,20 +538,22 @@ impl Component for MainView {
                         ContentDialog::new()
                             .is_open(true)
                             .title(translation::_g("Legal Copyright Disclaimer"))
-                            .content(StackPanel::new().spacing(12.0).children((
-                                TextBlock::new()
-                                    .text(translation::_p(
-                                        "AppName",
-                                        "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
-                                    ))
-                                    .text_wrapping(TextWrapping::Wrap),
-                                TextBlock::new()
-                                    .text(translation::_f(
-                                        "Clicking '{0}' is your acceptance to this disclaimer.",
-                                        &[&translation::_g("I understand")],
-                                    ))
-                                    .text_wrapping(TextWrapping::Wrap),
-                            )))
+                            .content(
+                                StackPanel::new().spacing(12.0).children((
+                                    TextBlock::new()
+                                        .text(translation::_p(
+                                            "AppName",
+                                            "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
+                                        ))
+                                        .text_wrapping(TextWrapping::Wrap),
+                                    TextBlock::new()
+                                        .text(translation::_f(
+                                            "Clicking '{0}' is your acceptance to this disclaimer.",
+                                            &[&translation::_g("I understand")],
+                                        ))
+                                        .text_wrapping(TextWrapping::Wrap),
+                                )),
+                            )
                             .primary_button_text(translation::_g("I understand"))
                             .default_button(ContentDialogButton::Primary)
                             .on_closed(context.callback(MainViewMessage::LegalDisclaimerClosed))
@@ -594,15 +569,23 @@ impl Component for MainView {
                     .title(match &self.info_bar {
                         Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
                             "{0} Updated",
-                            &[&if info.owner() == "denoland" { "Deno" } else { "yt-dlp" }],
+                            &[&if info.owner() == "denoland" {
+                                "Deno"
+                            } else {
+                                "yt-dlp"
+                            }],
                         ),
                         _ => translation::_g("No Update Available"),
                     })
                     .message(match &self.info_bar {
                         Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
-                            "{0} was updated to version {1}.",
+                            "{0} was updated to {1}.",
                             &[
-                                &if info.owner() == "denoland" { "Deno" } else { "yt-dlp" },
+                                &if info.owner() == "denoland" {
+                                    "Deno"
+                                } else {
+                                    "yt-dlp"
+                                },
                                 info.version(),
                             ],
                         ),
@@ -695,10 +678,11 @@ impl Component for MainView {
                     }
                     let mut text = String::new();
                     if info.owner() == app::REPO_OWNER {
-                        text += &translation::_p(
-                            "AppName",
-                            "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
-                        );
+                        text +=
+                            &translation::_p(
+                                "AppName",
+                                "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
+                            );
                         text += "\n\n";
                     }
                     text += info.changelog();

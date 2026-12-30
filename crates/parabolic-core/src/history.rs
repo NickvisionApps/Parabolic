@@ -228,7 +228,7 @@ fn prune_expired() -> Result<(), Error> {
     if length != Length::Forever {
         database::connect()?.execute(
             "DELETE FROM history WHERE downloaded_on <= unixepoch() - ?",
-            params![(length as i64 + 1) * 86400],
+            params![length as i64 * 86400],
         )?;
     }
     Ok(())

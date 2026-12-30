@@ -2,7 +2,7 @@
 
 These rules add to the [root guide](../../AGENTS.md).
 
-GTK 4 and libadwaita through the `gtk4` and `libadwaita` crates (imported as `gtk` and `adw`), targeting GNOME 50 (GTK 4.22, libadwaita 1.9). The interface is written in Rust only: no Blueprint or `.ui` files (`build.rs` extracts translations from `.rs` files).
+GTK 4 and libadwaita through the `gtk4` and `libadwaita` crates (imported as `gtk` and `adw`, versions 0.11 and 0.9, with `isolang` 2.4), targeting GNOME 50 (GTK 4.22, libadwaita 1.9). The interface is written in Rust only: no Blueprint or `.ui` files (`build.rs` extracts translations from `.rs` files).
 
 Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here keep an icon, while Windows dialogs use a plain title.
 
@@ -12,7 +12,8 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
 - `src/views/main.rs`: `PrbMainWindow`, the window, main menu, Keyboard Shortcuts (add each new app shortcut to it), About, update flow and tours. Only an update check from the menu shows a spinner, "No Update Available" or an error.
-- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. A combo row with a long subtitle turns off ellipsizing on the default factory's label before its model is set, or its selected value is cut off. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
+- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. An enum combo row uses `set_variants()` and `selected_variant()`. A combo row with a long subtitle calls `unellipsize()` before its model is set, or its selected value is cut off. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
+- `src/helpers/traits.rs`: extension traits for platform widgets, named `Prb<Widget>Ext` (`PrbComboRowExt`, since libadwaita has its own `ComboRowExt`).
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Close it with `force_close`.
 - `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with Cancel and one action button in the header bar, no default widget and focus on Cancel, for release notes. Its labels hold no links, only a `gtk::LinkButton` below them: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.

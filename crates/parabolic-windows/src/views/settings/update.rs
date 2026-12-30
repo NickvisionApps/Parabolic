@@ -3,9 +3,7 @@ use crate::controls::{
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
 use parabolic_core::{config, translation};
-use windows_reactor::{
-    Component, ComponentContext, ContentDialogExt, ToggleSwitch, View, ViewContext,
-};
+use windows_reactor::{Component, ComponentContext, ContentDialogExt, View, ViewContext};
 
 #[derive(Debug)]
 pub enum UpdateViewMessage {
@@ -60,46 +58,36 @@ impl Component for UpdateView {
             SettingsLayout::new()
                 .title(translation::_g("Updates"))
                 .cards([
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Automatically Check for Updates"))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Automatically Check for Updates"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.automatically_check_for_updates())
-                                .on_toggled(context.callback(
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Automatically Check for Updates"))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.automatically_check_for_updates(),
+                                context.callback(
                                     UpdateViewMessage::AutomaticallyCheckForUpdatesToggled,
-                                )),
-                        ),
-                ),
-                View::from(
-                    SettingsCard::new()
-                        .header(translation::_g("Allow Preview Updates"))
-                        .description(translation::_g(
-                            "Include preview versions of the app and its dependencies, such as yt-dlp nightly builds.",
-                        ))
-                        .content_alignment(*alignment)
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Allow Preview Updates"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.allow_preview_updates())
-                                .on_toggled(
-                                    context.callback(UpdateViewMessage::AllowPreviewUpdatesToggled),
                                 ),
-                        ),
-                ),
-            ]),
+                            ),
+                    ),
+                    View::from(
+                        SettingsCard::new()
+                            .header(translation::_g("Allow Preview Updates"))
+                            .description(translation::_g(
+                                "Include preview versions of the app and its dependencies, such as yt-dlp nightly builds.",
+                            ))
+                            .content_alignment(*alignment)
+                            .toggle(
+                                options.allow_preview_updates(),
+                                context.callback(UpdateViewMessage::AllowPreviewUpdatesToggled),
+                            ),
+                    ),
+                ]),
         )
-        .content_dialog(ErrorDialog::new()
-            .error(self.error.clone())
-            .on_closed(context.callback(|_| UpdateViewMessage::DialogClosed))
-            .into())
+        .content_dialog(
+            ErrorDialog::new()
+                .error(self.error.clone())
+                .on_closed(context.callback(|_| UpdateViewMessage::DialogClosed))
+                .into(),
+        )
     }
 }

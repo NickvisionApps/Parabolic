@@ -6,7 +6,7 @@ use parabolic_core::{config, translation};
 use std::rc::Rc;
 use windows_reactor::{
     Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
-    NumberBoxSpinButtonPlacementMode, TextBox, ToggleSwitch, View, ViewContext,
+    NumberBoxSpinButtonPlacementMode, TextBox, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -125,18 +125,9 @@ impl Component for DownloadView {
                             .header(translation::_g("Limit Download Speed"))
                             .content_alignment(*alignment)
                             .is_expanded(options.speed_limit().is_some())
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g("Limit Download Speed"))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.speed_limit().is_some())
-                                    .on_toggled(
-                                        context.callback(
-                                            DownloadViewMessage::LimitDownloadSpeedToggled,
-                                        ),
-                                    ),
+                            .toggle(
+                                options.speed_limit().is_some(),
+                                context.callback(DownloadViewMessage::LimitDownloadSpeedToggled),
                             )
                             .items([SettingsCard::new()
                                 .header(translation::_g("KiB/s"))
@@ -168,33 +159,19 @@ impl Component for DownloadView {
                                 "Keep your computer awake while downloads are running.",
                             ))
                             .content_alignment(*alignment)
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g("Prevent Suspend"))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.prevent_suspend())
-                                    .on_toggled(
-                                        context
-                                            .callback(DownloadViewMessage::PreventSuspendToggled),
-                                    ),
+                            .toggle(
+                                options.prevent_suspend(),
+                                context.callback(DownloadViewMessage::PreventSuspendToggled),
                             ),
                     ),
                     View::from(
                         SettingsCard::new()
                             .header(translation::_g("Overwrite Existing Files"))
                             .content_alignment(*alignment)
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g("Overwrite Existing Files"))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.overwrite_existing_files())
-                                    .on_toggled(context.callback(
-                                        DownloadViewMessage::OverwriteExistingFilesToggled,
-                                    )),
+                            .toggle(
+                                options.overwrite_existing_files(),
+                                context
+                                    .callback(DownloadViewMessage::OverwriteExistingFilesToggled),
                             ),
                     ),
                     View::from(
@@ -204,16 +181,9 @@ impl Component for DownloadView {
                                 "Keep unfinished downloads in separate .part files.",
                             ))
                             .content_alignment(*alignment)
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g("Use Part Files"))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.use_part_files())
-                                    .on_toggled(
-                                        context.callback(DownloadViewMessage::UsePartFilesToggled),
-                                    ),
+                            .toggle(
+                                options.use_part_files(),
+                                context.callback(DownloadViewMessage::UsePartFilesToggled),
                             ),
                     ),
                     View::from(
@@ -223,17 +193,9 @@ impl Component for DownloadView {
                                 "Cut sponsors, intros and other extras out of YouTube videos.",
                             ))
                             .content_alignment(*alignment)
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g("Use SponsorBlock"))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.use_sponsorblock())
-                                    .on_toggled(
-                                        context
-                                            .callback(DownloadViewMessage::UseSponsorblockToggled),
-                                    ),
+                            .toggle(
+                                options.use_sponsorblock(),
+                                context.callback(DownloadViewMessage::UseSponsorblockToggled),
                             ),
                     ),
                     View::from(
@@ -243,20 +205,9 @@ impl Component for DownloadView {
                                 "Request YouTube titles and chapters in the app's language.",
                             ))
                             .content_alignment(*alignment)
-                            .content(
-                                ToggleSwitch::new()
-                                    .min_width(0.0)
-                                    .automation_name(translation::_g(
-                                        "Translate Metadata and Chapters",
-                                    ))
-                                    .on_content(translation::_g("On"))
-                                    .off_content(translation::_g("Off"))
-                                    .is_on(options.translate_metadata_and_chapters())
-                                    .on_toggled(
-                                        context.callback(
-                                            DownloadViewMessage::TranslateMetadataToggled,
-                                        ),
-                                    ),
+                            .toggle(
+                                options.translate_metadata_and_chapters(),
+                                context.callback(DownloadViewMessage::TranslateMetadataToggled),
                             ),
                     ),
                     View::from(

@@ -1,8 +1,9 @@
+use parabolic_core::translation;
 use std::iter;
 use windows_reactor::{
     Border, Callback, Expander, FontWeight, Grid, GridLength, HorizontalAlignment,
     IntoPayloadCallback, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextWrapping,
-    ThemeBrush, Thickness, VerticalAlignment, View,
+    ThemeBrush, Thickness, ToggleSwitch, VerticalAlignment, View,
 };
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -27,6 +28,7 @@ pub struct SettingsCard {
     description: Option<String>,
     header: String,
     is_enabled: bool,
+    toggle: Option<(bool, Callback<bool>)>,
 }
 
 #[derive(Debug, Default)]
@@ -73,7 +75,25 @@ impl SettingsCard {
         self
     }
 
+    pub fn toggle(mut self, is_on: bool, on_toggled: impl IntoPayloadCallback<bool>) -> Self {
+        self.toggle = Some((is_on, on_toggled.into_payload_callback()));
+        self
+    }
+
     pub fn view(self, style: SettingsCardStyle) -> View {
+        let content = if let Some((is_on, on_toggled)) = self.toggle {
+            ToggleSwitch::new()
+                .min_width(0.0)
+                .automation_name(self.header.clone())
+                .is_enabled(self.is_enabled)
+                .on_content(translation::_g("On"))
+                .off_content(translation::_g("Off"))
+                .is_on(is_on)
+                .on_toggled(on_toggled)
+                .into()
+        } else {
+            self.content.unwrap_or_else(|| View::from(Border::new()))
+        };
         let text = StackPanel::new()
             .grid_column(0)
             .vertical_alignment(VerticalAlignment::Center)
@@ -94,7 +114,6 @@ impl SettingsCard {
                 }))
                 .collect::<Vec<View>>(),
             );
-        let content = self.content.unwrap_or_else(|| View::from(Border::new()));
         match style {
             SettingsCardStyle::Card => Border::new()
                 .background(ThemeBrush::CardBackground)
@@ -146,6 +165,7 @@ impl Default for SettingsCard {
             description: None,
             header: String::new(),
             is_enabled: true,
+            toggle: None,
         }
     }
 }
@@ -187,6 +207,11 @@ impl SettingsExpander {
 
     pub fn on_is_expanded_changed(mut self, callback: impl IntoPayloadCallback<bool>) -> Self {
         self.on_is_expanded_changed = Some(callback.into_payload_callback());
+        self
+    }
+
+    pub fn toggle(mut self, is_on: bool, on_toggled: impl IntoPayloadCallback<bool>) -> Self {
+        self.card = self.card.toggle(is_on, on_toggled);
         self
     }
 

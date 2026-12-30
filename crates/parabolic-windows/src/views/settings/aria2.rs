@@ -5,7 +5,7 @@ use crate::controls::{
 use parabolic_core::{config, translation};
 use windows_reactor::{
     Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
-    NumberBoxSpinButtonPlacementMode, ToggleSwitch, View, ViewContext,
+    NumberBoxSpinButtonPlacementMode, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -68,14 +68,9 @@ impl Component for Aria2View {
                             "Download with aria2c, which can be faster in some regions.",
                         ))
                         .is_expanded(options.use_aria())
-                        .content(
-                            ToggleSwitch::new()
-                                .min_width(0.0)
-                                .automation_name(translation::_g("Use aria2c"))
-                                .on_content(translation::_g("On"))
-                                .off_content(translation::_g("Off"))
-                                .is_on(options.use_aria())
-                                .on_toggled(context.callback(Aria2ViewMessage::UseAriaToggled)),
+                        .toggle(
+                            options.use_aria(),
+                            context.callback(Aria2ViewMessage::UseAriaToggled),
                         )
                         .items([
                             SettingsCard::new()

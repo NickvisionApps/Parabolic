@@ -1,4 +1,4 @@
-use crate::controls::error::PrbErrorDialog;
+use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
 use adw::{
     glib::{self, Object, clone},
     prelude::*,
@@ -10,7 +10,6 @@ use parabolic_core::{
     translation,
 };
 use std::{cell::RefCell, thread};
-use strum::VariantArray;
 
 pub mod imp {
     use super::*;
@@ -72,18 +71,10 @@ pub mod imp {
             self.name_row.set_title(&translation::_g("Name"));
             self.name_row.set_activates_default(true);
             self.step_row.set_title(&translation::_g("Postprocessor"));
-            let step_model = gtk::StringList::new(&[]);
-            for step in Step::VARIANTS {
-                step_model.append(&step.to_string());
-            }
-            self.step_row.set_model(Some(&step_model));
+            self.step_row.set_variants(Step::default());
             self.executable_row
                 .set_title(&translation::_g("Executable"));
-            let executable_model = gtk::StringList::new(&[]);
-            for executable in Executable::VARIANTS {
-                executable_model.append(&executable.to_string());
-            }
-            self.executable_row.set_model(Some(&executable_model));
+            self.executable_row.set_variants(Executable::default());
             self.args_row.set_title(&translation::_g("Arguments"));
             self.args_row.set_activates_default(true);
             self.name_row.connect_changed(clone!(
@@ -115,13 +106,15 @@ pub mod imp {
                         Ok(mut options) => {
                             let argument = Argument::new(
                                 dialog.imp().name_row().text().to_string(),
-                                Step::VARIANTS
-                                    .get(dialog.imp().step_row().selected() as usize)
-                                    .copied()
+                                dialog
+                                    .imp()
+                                    .step_row()
+                                    .selected_variant()
                                     .unwrap_or_default(),
-                                Executable::VARIANTS
-                                    .get(dialog.imp().executable_row().selected() as usize)
-                                    .copied()
+                                dialog
+                                    .imp()
+                                    .executable_row()
+                                    .selected_variant()
                                     .unwrap_or_default(),
                                 dialog.imp().args_row().text().to_string(),
                             );
@@ -440,18 +433,10 @@ impl PrbArgumentDialog {
                     .find(|argument| argument.name() == name)
             {
                 this.imp().name_row().set_text(argument.name());
-                this.imp().step_row().set_selected(
-                    Step::VARIANTS
-                        .iter()
-                        .position(|step| *step == argument.step())
-                        .unwrap_or_default() as u32,
-                );
-                this.imp().executable_row().set_selected(
-                    Executable::VARIANTS
-                        .iter()
-                        .position(|executable| *executable == argument.executable())
-                        .unwrap_or_default() as u32,
-                );
+                this.imp().step_row().set_variants(argument.step());
+                this.imp()
+                    .executable_row()
+                    .set_variants(argument.executable());
                 this.imp().args_row().set_text(argument.args());
             }
         } else {
@@ -466,13 +451,10 @@ impl PrbArgumentDialog {
         let mut options = config::postprocessing_options().unwrap_or_default();
         let argument = Argument::new(
             self.imp().name_row().text().to_string(),
-            Step::VARIANTS
-                .get(self.imp().step_row().selected() as usize)
-                .copied()
-                .unwrap_or_default(),
-            Executable::VARIANTS
-                .get(self.imp().executable_row().selected() as usize)
-                .copied()
+            self.imp().step_row().selected_variant().unwrap_or_default(),
+            self.imp()
+                .executable_row()
+                .selected_variant()
                 .unwrap_or_default(),
             self.imp().args_row().text().to_string(),
         );

@@ -115,21 +115,15 @@ define_class!(
                 let this = MainThreadBound::new(self.retain(), self.mtm());
                 thread::spawn(move || {
                     let progress = Arc::clone(&view_controller);
-                    let percent = Cell::new(0);
                     let result = app::download_update(
                         &info,
-                        &move |downloaded, total| {
-                            if let Some(value) = (downloaded * 100).checked_div(total)
-                                && value != percent.get()
-                            {
-                                percent.set(value);
-                                let progress = Arc::clone(&progress);
-                                DispatchQueue::main().exec_async(move || {
-                                    if let Some(mtm) = MainThreadMarker::new() {
-                                        progress.get(mtm).set_value(value as f64);
-                                    }
-                                });
-                            }
+                        &move |value| {
+                            let progress = Arc::clone(&progress);
+                            DispatchQueue::main().exec_async(move || {
+                                if let Some(mtm) = MainThreadMarker::new() {
+                                    progress.get(mtm).set_value(value as f64);
+                                }
+                            });
                         },
                         &token,
                     );
@@ -169,7 +163,7 @@ define_class!(
                                             ));
                                             alert.setInformativeText(&NSString::from_str(
                                                 &translation::_f(
-                                                    "{0} was updated to version {1}.",
+                                                    "{0} was updated to {1}.",
                                                     &[&name, info.version()],
                                                 ),
                                             ));
