@@ -415,10 +415,14 @@ impl PrbMainWindow {
                 _ => translation::_p("AppName", "Parabolic"),
             },
             &message,
-            info.changelog(),
+            &format!(
+                "{}\n\n[{}]({})",
+                info.changelog(),
+                translation::_g("View on GitHub"),
+                info.release_url()
+            ),
             &translation::_g("Download"),
         );
-        dialog.add_link(&info.release_url(), &translation::_g("View on GitHub"));
         if dialog.choose(self).await {
             self.download_update(info).await;
         }

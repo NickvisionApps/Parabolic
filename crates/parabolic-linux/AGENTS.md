@@ -4,10 +4,11 @@ These rules add to the [root guide](../../AGENTS.md).
 
 GTK 4 and libadwaita through the `gtk4` and `libadwaita` crates (imported as `gtk` and `adw`), targeting GNOME 50 (GTK 4.22, libadwaita 1.9). The interface is written in Rust only: no Blueprint or `.ui` files (`build.rs` extracts translations from `.rs` files).
 
+- Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here keep an icon, while Windows dialogs use a plain title.
 - `src/application.rs`: `PrbApplication`, an `adw::Application` subclass with the app-wide actions and accelerators.
 - `src/controls/error.rs`: `PrbErrorDialog`, an `adw::AlertDialog` subclass. Every error shown to the user goes through it.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, an `adw::Dialog` holding a compact `adw::StatusPage` (icon, title, description) in a toolbar view. It shows a centered `adw::Spinner` while progress is unknown and a progress bar once `set_fraction` is called; `connect_cancel` shows the close button, which cancels (no separate Cancel button). Use it for every wait, and `force_close` it.
-- `src/controls/markdown.rs`: `PrbMarkdownDialog`, a compact `adw::StatusPage` (icon, title, description, Markdown as a wrapped label) in a toolbar view with one action button, for an update's release notes.
+- `src/controls/markdown.rs`: `PrbMarkdownDialog`, a compact `adw::StatusPage` (icon, title, description, Markdown, links included, as a wrapped label) in a toolbar view with one action button, for an update's release notes.
 - `src/views/main.rs`: `PrbMainWindow`, an `adw::ApplicationWindow` subclass with the main menu, Keyboard Shortcuts (add each new app shortcut to it), About (release notes come from `markdown::appstream`, which keeps only the tags `adw::AboutDialog` accepts), the update flow and the tours: at launch the legal disclaimer until "I understand" is chosen, then What's New (the About dialog opened on its `whatsnew` page, falling back to its main page) until this version's `Changelog` tour is completed by closing it, then the automatic update check. A Parabolic update replaces the file at `$APPIMAGE` and closes the app. Only a check from the menu shows a spinner, "No Update Available" or an error.
 
 ## Verification
