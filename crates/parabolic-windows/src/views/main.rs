@@ -483,6 +483,7 @@ impl Component for MainView {
                                     .height(44.0)
                                     .margin(2.0)
                                     .padding(0.0)
+                                    .automation_name(translation::_g("Help"))
                                     .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
                                     .menu(Menu::new(
                                         [
