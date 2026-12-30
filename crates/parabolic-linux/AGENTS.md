@@ -12,10 +12,10 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
 - `src/views/main.rs`: `PrbMainWindow`, the window, main menu, Keyboard Shortcuts (add each new app shortcut to it), About, update flow and tours. Only an update check from the menu shows a spinner, "No Update Available" or an error.
-- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes.
+- `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
-- `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` shows the close button, which cancels (no separate Cancel button). Close it with `force_close`.
-- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with one action button, for release notes. `appstream` keeps only the tags `adw::AboutDialog` accepts.
+- `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Close it with `force_close`.
+- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with Cancel and one action button in the header bar, no default widget and focus on Cancel, for release notes. `appstream` keeps only the tags `adw::AboutDialog` accepts.
 
 ## Widgets and subclassing
 
@@ -38,11 +38,18 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 - An ellipsis goes on a label only when the action needs more input first, so not on Preferences or About.
 - The main menu is a primary menu at the end of the header bar, in sections. Never reorder its items unless asked.
 - Developer tools are never in the main menu: prerelease versions add their own menu button to the left of it (items alphabetical).
-- Header bar buttons show an icon and have a tooltip.
+- Window header bar buttons show an icon and have a tooltip.
 - Report finished work with an `adw::Toast`, not a dialog. A toast is one short line, because long text is cut off: say "No Update Available", not that the app is on the latest version, and "{0} was updated to {1}" with no word such as "version" before the number.
 - Offer undo or a confirmation for a destructive action.
 - Settings and short static lists are boxed lists (`adw::PreferencesGroup` rows), with at most two controls in a row. Large or changing data uses a list view.
 - Windows work down to 360 × 200.
+- A dialog that shows an action and its details before it happens is an action dialog: a header bar with Cancel first (start) and the action (end), no window buttons, and a specific imperative verb. Messages and confirmations are `adw::AlertDialog`.
+- Return never starts an action that is irreversible, destructive or inconvenient, including a download that replaces a file: set no default widget and focus Cancel, because Return activates the focused widget. Esc cancels.
+- A view has at most one suggested or destructive button.
+- Use `pill` only for a primary text button in open space.
+- Outside header bars a button has an icon or a label, not both. Buttons side by side are the same width, and a window uses at most two widths.
+- Make a button insensitive rather than showing an error after a click.
+- Open a dialog only for a user action. The launch tours and the automatic update prompt are the exceptions.
 
 ## Icons
 

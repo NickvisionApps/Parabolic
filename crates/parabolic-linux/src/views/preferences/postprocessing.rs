@@ -113,8 +113,6 @@ pub mod imp {
             ));
             self.error_label.add_css_class("error");
             self.error_label.set_wrap(true);
-            self.button.set_halign(gtk::Align::Center);
-            self.button.add_css_class("pill");
             self.button.add_css_class("suggested-action");
             self.button.connect_clicked(clone!(
                 #[weak]
@@ -163,12 +161,25 @@ pub mod imp {
             content.set_margin_top(12);
             content.append(&group);
             content.append(&self.error_label);
-            content.append(&self.button);
             let toolbar_view = adw::ToolbarView::new();
-            toolbar_view.add_top_bar(&adw::HeaderBar::new());
+            let header_bar = adw::HeaderBar::new();
+            header_bar.set_show_end_title_buttons(false);
+            header_bar.set_show_start_title_buttons(false);
+            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
+            cancel_button.connect_clicked(clone!(
+                #[weak]
+                dialog,
+                move |_| {
+                    dialog.close();
+                }
+            ));
+            header_bar.pack_start(&cancel_button);
+            header_bar.pack_end(&self.button);
+            toolbar_view.add_top_bar(&header_bar);
             toolbar_view.set_content(Some(&content));
             dialog.set_child(Some(&toolbar_view));
             dialog.set_default_widget(Some(&self.button));
+            dialog.set_focus(Some(&self.name_row));
         }
     }
 
@@ -382,7 +393,7 @@ pub mod imp {
             }
             page.add(&files_group);
             self.arguments_group
-                .set_title(&translation::_g("Postprocessing Arguments"));
+                .set_title(&translation::_g("Arguments"));
             self.arguments_group.set_description(Some(&translation::_g(
                 "Saved arguments can be chosen when adding a download.",
             )));

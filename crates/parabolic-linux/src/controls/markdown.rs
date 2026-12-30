@@ -4,6 +4,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
+use parabolic_core::translation;
 use pulldown_cmark::{Event, Parser, Tag, TagEnd, html};
 use std::{cell::Cell, rc::Rc};
 
@@ -45,23 +46,30 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             let header_bar = adw::HeaderBar::new();
+            header_bar.set_show_end_title_buttons(false);
+            header_bar.set_show_start_title_buttons(false);
             header_bar.set_show_title(false);
+            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
+            cancel_button.connect_clicked(glib::clone!(
+                #[weak(rename_to = this)]
+                self.obj(),
+                move |_| {
+                    this.close();
+                }
+            ));
+            header_bar.pack_start(&cancel_button);
             self.label.set_wrap(true);
             self.label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
             self.label.set_xalign(0.0);
             self.status_page.set_child(Some(&self.label));
             self.status_page.add_css_class("compact");
-            self.button.set_halign(gtk::Align::Center);
-            self.button.add_css_class("pill");
             self.button.add_css_class("suggested-action");
-            self.button.set_margin_bottom(12);
-            self.button.set_margin_top(12);
+            header_bar.pack_end(&self.button);
             let toolbar_view = adw::ToolbarView::new();
             toolbar_view.add_top_bar(&header_bar);
             toolbar_view.set_content(Some(&self.status_page));
-            toolbar_view.add_bottom_bar(&self.button);
             self.obj().set_child(Some(&toolbar_view));
-            self.obj().set_default_widget(Some(&self.button));
+            self.obj().set_focus(Some(&cancel_button));
         }
     }
 

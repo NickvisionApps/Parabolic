@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 11:41-0500\n"
+"POT-Creation-Date: 2026-12-30 12:02-0500\n"
 "PO-Revision-Date: 2026-12-01 16:51+0000\n"
 "Last-Translator: Shlomo <109761222+DeveShlomo@users.noreply.github.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -162,6 +162,20 @@ msgstr "שגיאה"
 #: crates/parabolic-windows/src/views/main.rs:671
 msgid "OK"
 msgstr "אישור"
+
+#: crates/parabolic-linux/src/controls/loading.rs:97
+#: crates/parabolic-linux/src/controls/markdown.rs:52
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:168
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:569
+#: crates/parabolic-macos/src/controls/loading.rs:116
+#: crates/parabolic-macos/src/controls/markdown.rs:386
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
+#: crates/parabolic-windows/src/controls/loading.rs:83
+#: crates/parabolic-windows/src/views/main.rs:719
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:321
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
+msgid "Cancel"
+msgstr "ביטול"
 
 #: crates/parabolic-linux/src/views/main.rs:105
 #: crates/parabolic-windows/src/views/main.rs:492
@@ -903,12 +917,15 @@ msgid "Executable"
 msgstr "קובץ הרצה"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:92
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:396
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
 #, fuzzy
 msgid "Arguments"
 msgstr "פרטי זיהוי"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:209
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:220
 #: crates/parabolic-macos/src/views/settings.rs:168
 #: crates/parabolic-macos/src/views/settings.rs:172
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:401
@@ -917,45 +934,45 @@ msgstr "פרטי זיהוי"
 msgid "Postprocessing"
 msgstr "בתהליך"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:223
 #, fuzzy
 msgid "Files"
 msgstr "קובץ"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:221
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:232
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:403
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:410
 #, fuzzy
 msgid "FFmpeg Threads"
 msgstr "תהליכי FFmpeg"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:223
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:234
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:655
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:404
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:242
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:253
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:577
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:426
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:432
 msgid "Embed Metadata"
 msgstr "הטמעת מטא-דאטה"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:244
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:255
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:427
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:264
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:275
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:616
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:443
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:449
 msgid "Remove Source Data"
 msgstr "הסרת נתוני מקור"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:266
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:277
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:669
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:444
 msgid ""
@@ -963,14 +980,14 @@ msgid ""
 "its web address."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:286
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:297
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:603
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
 msgid "Embed Thumbnails"
 msgstr "הטמעת תמונות ממוזערות"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:288
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:299
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
 msgid ""
@@ -978,41 +995,41 @@ msgid ""
 "hold it."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:294
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:305
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:551
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:483
 msgid "Crop Audio Thumbnails"
 msgstr "חיתוך תמונות ממוזערות של שמע"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:296
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:307
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:682
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr "חיתוך תמונות ממוזערות של קובצי שמע לריבוע"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:331
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:342
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:564
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:496
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
 msgid "Embed Chapters"
 msgstr "הטמעת פרקים"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:333
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:344
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:689
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:497
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:353
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:364
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:590
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:513
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
 msgid "Embed Subtitles"
 msgstr "הטמעת כתוביות"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:355
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:366
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:696
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:514
 msgid ""
@@ -1020,20 +1037,14 @@ msgid ""
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:385
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:378
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:188
-msgid "Postprocessing Arguments"
-msgstr "פרמטרים לעיבוד סופי"
-
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:387
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:398
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:386
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:190
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:390
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:458
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:469
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
@@ -1041,57 +1052,57 @@ msgstr ""
 msgid "Add"
 msgstr "הוסף"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:432
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:443
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
 #, fuzzy
 msgid "Edit Argument"
 msgstr "פרטי זיהוי"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:433
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:444
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
 msgid "Save"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:457
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:468
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:127
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
 #, fuzzy
 msgid "New Argument"
 msgstr "פרטי זיהוי"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:485
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:496
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:836
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
 msgid "The arguments of the argument cannot be empty"
 msgstr "ערכי הפרמטר לא יכולים להיות ריקים"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:494
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:505
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:840
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
 msgid "The name of the argument cannot be empty"
 msgstr "שם הפרמטר לא יכול להיות ריק"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:497
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:508
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:842
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
 msgid "An argument with that name already exists"
 msgstr "כבר קיים פרמטר בשם זה"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:498
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:509
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:845
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
 msgid "An argument with that name does not exist"
 msgstr "לא נמצא פרמטר בשם זה"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:523
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:534
 #: crates/parabolic-macos/src/delegate.rs:201
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
 msgid "Edit"
 msgstr "עריכה"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:542
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:559
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:553
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:570
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:231
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:289
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:229
@@ -1100,32 +1111,21 @@ msgstr "עריכה"
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:563
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:327
 #, fuzzy
 msgid "Remove Argument?"
 msgstr "למחוק את הפרמטר?"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:554
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:565
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:227
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:558
-#: crates/parabolic-macos/src/controls/loading.rs:116
-#: crates/parabolic-macos/src/controls/markdown.rs:386
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
-#: crates/parabolic-windows/src/controls/loading.rs:83
-#: crates/parabolic-windows/src/views/main.rs:719
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:321
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
-msgid "Cancel"
-msgstr "ביטול"
-
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:598
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:609
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:245
 #, fuzzy
 msgid "No saved arguments"
@@ -1494,6 +1494,9 @@ msgstr "פעיל"
 #: crates/parabolic-windows/src/views/settings/update.rs:91
 msgid "Off"
 msgstr "כבוי"
+
+#~ msgid "Postprocessing Arguments"
+#~ msgstr "פרמטרים לעיבוד סופי"
 
 #~ msgid "Loading"
 #~ msgstr "בטעינה"

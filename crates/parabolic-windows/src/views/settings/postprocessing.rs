@@ -185,7 +185,7 @@ impl Component for ArgumentsView {
         View::from(
             SettingsExpander::new()
                 .content_alignment(*alignment)
-                .header(translation::_g("Postprocessing Arguments"))
+                .header(translation::_g("Arguments"))
                 .description(translation::_g(
                     "Saved arguments can be chosen when adding a download.",
                 ))

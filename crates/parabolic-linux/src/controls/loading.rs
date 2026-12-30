@@ -3,6 +3,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
+use parabolic_core::translation;
 
 pub mod imp {
     use super::*;
@@ -93,8 +94,15 @@ impl PrbLoadingDialog {
             callback();
             dialog.force_close();
         });
-        self.imp().header_bar().set_show_end_title_buttons(true);
-        self.imp().header_bar().set_show_start_title_buttons(true);
+        let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
+        cancel_button.connect_clicked(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                this.close();
+            }
+        ));
+        self.imp().header_bar().pack_start(&cancel_button);
     }
 
     pub fn set_fraction(&self, value: f64) {

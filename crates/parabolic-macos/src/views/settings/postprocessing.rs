@@ -375,7 +375,7 @@ define_class!(
             };
             done_button.setKeyEquivalent(ns_string!("\r"));
             let heading = NSTextField::labelWithString(
-                &NSString::from_str(&translation::_g("Postprocessing Arguments")),
+                &NSString::from_str(&translation::_g("Arguments")),
                 self.mtm(),
             );
             heading.setFont(Some(
