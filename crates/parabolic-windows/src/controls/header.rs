@@ -1,6 +1,6 @@
 use windows_reactor::{
-    Border, FontIcon, FontWeight, HorizontalAlignment, StackPanel, TextAlignment, TextBlock,
-    TextWrapping, View,
+    Border, FontIcon, FontWeight, Grid, GridLength, StackPanel, TextBlock, TextWrapping,
+    VerticalAlignment, View,
 };
 
 #[derive(Debug, Default)]
@@ -32,20 +32,26 @@ impl DialogHeader {
 
     pub fn view(self) -> View {
         StackPanel::new()
-            .spacing(8.0)
+            .spacing(12.0)
             .children((
-                FontIcon::new()
-                    .glyph(self.glyph)
-                    .font_size(40.0)
-                    .horizontal_alignment(HorizontalAlignment::Center)
-                    .opacity(0.7),
-                TextBlock::new()
-                    .text(self.title)
-                    .font_size(20.0)
-                    .font_weight(FontWeight::SEMI_BOLD)
-                    .text_wrapping(TextWrapping::Wrap)
-                    .text_alignment(TextAlignment::Center)
-                    .horizontal_alignment(HorizontalAlignment::Center),
+                Grid::new()
+                    .columns([GridLength::Auto, GridLength::STAR])
+                    .column_spacing(12.0)
+                    .children((
+                        FontIcon::new()
+                            .grid_column(0)
+                            .glyph(self.glyph)
+                            .font_size(20.0)
+                            .vertical_alignment(VerticalAlignment::Center),
+                        TextBlock::new()
+                            .grid_column(1)
+                            .vertical_alignment(VerticalAlignment::Center)
+                            .text(self.title)
+                            .font_size(20.0)
+                            .font_weight(FontWeight::SEMI_BOLD)
+                            .text_wrapping(TextWrapping::Wrap)
+                            .max_lines(2),
+                    )),
                 if self.description.is_empty() {
                     View::from(Border::new())
                 } else {
@@ -53,8 +59,6 @@ impl DialogHeader {
                         TextBlock::new()
                             .text(self.description)
                             .text_wrapping(TextWrapping::Wrap)
-                            .text_alignment(TextAlignment::Center)
-                            .horizontal_alignment(HorizontalAlignment::Center)
                             .opacity(0.7),
                     )
                 },

@@ -68,7 +68,7 @@ jobs:
           chmod +x linuxdeploy linuxdeploy-plugin-gtk.sh
           sudo mkdir -p "$(pkg-config --variable=libdir gtk4)/gtk-4.0"
           APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 DEPLOY_GTK_VERSION=4 ./linuxdeploy --appdir "$APP_DIR" --plugin gtk
-          sed -i '/GTK_THEME/d' "$APP_DIR/apprun-hooks/linuxdeploy-plugin-gtk.sh"
+          sed -i '/GDK_BACKEND\|GTK_THEME/d' "$APP_DIR/apprun-hooks/linuxdeploy-plugin-gtk.sh"
           curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
           curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.tar.xz" -o ffmpeg.tar.xz
           tar -xf ffmpeg.tar.xz

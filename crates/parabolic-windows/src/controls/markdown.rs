@@ -20,6 +20,7 @@ pub struct MarkdownDialog {
 
 #[derive(Debug, Default)]
 pub struct MarkdownLabel {
+    margin: Option<Thickness>,
     text: String,
 }
 
@@ -83,9 +84,9 @@ impl MarkdownDialog {
                         .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
                         .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
                         .content(
-                            StackPanel::new()
+                            MarkdownLabel::new()
                                 .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
-                                .children((MarkdownLabel::new().text(self.text),)),
+                                .text(self.text),
                         ),
                 )),
         );
@@ -114,6 +115,11 @@ impl From<MarkdownDialog> for ContentDialog {
 impl MarkdownLabel {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    pub fn margin(mut self, margin: impl Into<Thickness>) -> Self {
+        self.margin = Some(margin.into());
+        self
     }
 
     pub fn text(mut self, text: impl Into<String>) -> Self {
@@ -236,7 +242,11 @@ impl MarkdownLabel {
                 _ => {}
             }
         }
-        StackPanel::new().spacing(4.0).children(blocks).into()
+        StackPanel::new()
+            .margin(self.margin.unwrap_or_else(|| Thickness::uniform(0.0)))
+            .spacing(4.0)
+            .children(blocks)
+            .into()
     }
 }
 

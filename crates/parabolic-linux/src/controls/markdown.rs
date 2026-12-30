@@ -102,6 +102,7 @@ impl PrbMarkdownDialog {
                 Event::Code(text) => {
                     markup += &format!("<tt>{}</tt>", glib::markup_escape_text(&text));
                 }
+                Event::End(TagEnd::CodeBlock) => markup += "\n",
                 Event::End(TagEnd::Emphasis) => markup += "</i>",
                 Event::End(TagEnd::Heading(_)) => markup += "</b>\n\n",
                 Event::End(TagEnd::Item) => markup += "\n",

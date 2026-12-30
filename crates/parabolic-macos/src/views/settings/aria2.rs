@@ -3,9 +3,7 @@ use crate::controls::{
     number::NumberControl,
     settings::{SettingsDialogControllerRow, settings_view},
 };
-use objc2::{
-    DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel,
-};
+use objc2::{DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{
     NSButton, NSControlStateValueOff, NSControlStateValueOn, NSStackView, NSTextField, NSView,
     NSViewController,
@@ -32,13 +30,12 @@ define_class!(
     impl Aria2ViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match config::aria2_options() {
                 Ok(options) => {
                     let use_aria_checkbox = unsafe {
                         NSButton::checkboxWithTitle_target_action(
                             &NSString::from_str(&translation::_g("Use aria2c")),
-                            Some(target),
+                            Some(self),
                             Some(sel!(useAriaChanged:)),
                             self.mtm(),
                         )

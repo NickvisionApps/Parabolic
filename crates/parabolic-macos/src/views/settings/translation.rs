@@ -2,7 +2,7 @@ use crate::controls::{
     error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
-use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
+use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSLocale, NSObjectProtocol, NSRect, NSString};
 use parabolic_core::{config, translation};
@@ -36,7 +36,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match config::translation_options() {
                 Ok(options) => {
                     let language_popup = NSPopUpButton::initWithFrame_pullsDown(
@@ -67,7 +66,7 @@ define_class!(
                                 .unwrap_or(0)
                         },
                     );
-                    unsafe { language_popup.setTarget(Some(target)) };
+                    unsafe { language_popup.setTarget(Some(self)) };
                     unsafe { language_popup.setAction(Some(sel!(languageChanged:))) };
                     language_popup
                         .widthAnchor()

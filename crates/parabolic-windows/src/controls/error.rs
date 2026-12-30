@@ -1,7 +1,7 @@
 use parabolic_core::translation;
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogButton, ContentDialogResult, IntoPayloadCallback,
-    ScrollBarVisibility, ScrollViewer, TextBlock, TextWrapping,
+    ScrollBarVisibility, ScrollViewer, TextBlock, TextWrapping, Thickness,
 };
 
 #[derive(Debug, Default)]
@@ -38,6 +38,7 @@ impl ErrorDialog {
                     .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
                     .content(
                         TextBlock::new()
+                            .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
                             .text(error)
                             .text_wrapping(TextWrapping::Wrap),
                     ),

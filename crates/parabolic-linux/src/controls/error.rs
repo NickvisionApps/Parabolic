@@ -23,12 +23,7 @@ pub mod imp {
 
     impl AdwDialogImpl for PrbErrorDialog {}
 
-    impl ObjectImpl for PrbErrorDialog {
-        fn constructed(&self) {
-            self.parent_constructed();
-            self.obj().set_close_response("close");
-        }
-    }
+    impl ObjectImpl for PrbErrorDialog {}
 
     impl WidgetImpl for PrbErrorDialog {}
 }

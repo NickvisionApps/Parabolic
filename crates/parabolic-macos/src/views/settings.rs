@@ -16,9 +16,7 @@ use crate::views::settings::{
     window::WindowViewController,
 };
 use objc2::{
-    DefinedClass, MainThreadOnly, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
+    DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, runtime::ProtocolObject,
     sel,
 };
 use objc2_app_kit::{
@@ -92,7 +90,6 @@ define_class!(
             identifier: &NSString,
             _will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
-            let target: &AnyObject = self;
             let item = if identifier == ns_string!("aria2") {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
@@ -223,7 +220,7 @@ define_class!(
                 None
             };
             if let Some(item) = &item {
-                unsafe { item.setTarget(Some(target)) };
+                unsafe { item.setTarget(Some(self)) };
                 unsafe { item.setAction(Some(sel!(selectTab:))) };
             }
             item

@@ -10,7 +10,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
 - `src/controls/settings.rs`: what the tabs share: `SettingsDialogControllerRow` and `settings_view`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper that sends its action when the value changes.
 - `src/controls/loading.rs`: `LoadingViewController`, a progress sheet: an SF Symbol beside a title, a bar (indeterminate until `set_value`) and a description, optionally with Cancel.
-- `src/controls/markdown.rs`: `MarkdownViewController`, a sheet with a symbol, heading, optional subtitle and Markdown (adding block breaks, list markers and fonts from the presentation intents). It has one button with the given title, which closes it, a Cancel button when `cancellable` and a Copy button when `copyable`. Only the titled button ends the sheet with `NSModalResponseOK`. `set_action` replaces its closing with an action.
+- `src/controls/markdown.rs`: `MarkdownViewController`, a sheet with a symbol, heading, optional subtitle and Markdown (adding block breaks, list markers and fonts from the presentation intents). Only the button with the given title ends the sheet with `NSModalResponseOK`. `set_action` replaces its closing with an action.
 - `src/controls/error.rs`: `ErrorAlert`, created with the error text and shown with `run`; used to report errors. It is a critical sheet on the main window, so it shows above any open sheet and `run` returns at once; with no main window, such as at launch, it is app-modal.
 - A removal confirmation is an `NSAlert` shown as a sheet on the window or sheet that holds the item, with the action button first (with `hasDestructiveAction` set), then Cancel, and neither as the default button.
 - Classes are declared with `define_class!`, and a class's instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class that shares a module).
@@ -52,6 +52,7 @@ AppKit through `objc2`, `objc2-foundation` and `objc2-app-kit`.
   - use a panel instead of a sheet when people need to give input repeatedly and watch the results.
 - Information sheets use a large symbol and extra-large buttons; progress sheets use an icon beside the bar and regular buttons.
 - A sheet that only shows information, such as What's New, is dismissed with a `"Done"` button, never `"OK"`.
+- A sheet's closing buttons sit at the bottom right, Cancel left of the default; others, such as Copy, at the bottom left.
 - `ErrorAlert` and removal confirmations are alerts, not sheets of content, and may show over an open sheet.
 - A menu item without a target sends its action along the responder chain (first responder and its superviews, window, window controller, window delegate, `NSApplication`, `AppDelegate`). Set a target and action on toolbar items and controls.
 

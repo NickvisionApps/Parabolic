@@ -40,7 +40,7 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 - The main menu is a primary menu (`open-menu-symbolic`) at the end of the header bar, in sections: Check for Updates; Preferences, Keyboard Shortcuts and About Parabolic. Never reorder them unless asked.
 - Developer tools are never in the main menu: prerelease versions add a `wrench-symbolic` menu button to the left of it (items alphabetical).
 - Header bar buttons show an icon and have a tooltip.
-- Bundle only the icons the code uses: add an icon with its first use and remove it with its last.
+- Bundle only the icons the code uses: add an icon with its first use and remove it with its last. The app's own icons, symbolic included, are always bundled.
 - Use a symbolic icon from the installed Adwaita theme. An AppImage borrows that theme from the host, which may lack it, so when GTK itself does not ship a suitable icon, take it from the [adwaita-icon-theme repository](https://gitlab.gnome.org/GNOME/adwaita-icon-theme), else from the [Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0), put it in `resources/linux/icons/` and list it (alphabetically) in `resources/linux/org.nickvision.tubeconverter.gresource.xml`, which the `parabolic-app` build script compiles, app icons included. Browse them with Icon Library; see the HIG's [UI icons](https://developer.gnome.org/hig/guidelines/ui-icons.html).
 - Report finished work with an `adw::Toast`, not a dialog. Errors use `PrbErrorDialog`.
 - A toast is one short line, because long text is cut off: say "No Update Available", not that the app is on the latest version, and "{0} was updated to {1}" with no word such as "version" before the number.

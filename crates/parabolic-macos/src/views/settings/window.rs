@@ -2,7 +2,7 @@ use crate::controls::{
     error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
-use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
+use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{
     NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication, NSPopUpButton,
     NSTextField, NSViewController,
@@ -22,7 +22,6 @@ define_class!(
     impl WindowViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match config::window_options() {
                 Ok(options) => {
                     let theme_popup = NSPopUpButton::initWithFrame_pullsDown(
@@ -39,7 +38,7 @@ define_class!(
                             .position(|value| *value == options.theme())
                             .unwrap_or_default() as isize,
                     );
-                    unsafe { theme_popup.setTarget(Some(target)) };
+                    unsafe { theme_popup.setTarget(Some(self)) };
                     unsafe { theme_popup.setAction(Some(sel!(themeChanged:))) };
                     theme_popup
                         .widthAnchor()

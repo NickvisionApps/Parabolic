@@ -2,7 +2,7 @@ use crate::controls::{
     error::ErrorAlert,
     settings::{SettingsDialogControllerRow, settings_view},
 };
-use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
+use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSRect, NSString};
 use parabolic_core::{config, history::Length, translation};
@@ -34,7 +34,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match config::history_options() {
                 Ok(options) => {
                     let length_popup = NSPopUpButton::initWithFrame_pullsDown(
@@ -51,7 +50,7 @@ define_class!(
                             .position(|value| *value == options.length())
                             .unwrap_or_default() as isize,
                     );
-                    unsafe { length_popup.setTarget(Some(target)) };
+                    unsafe { length_popup.setTarget(Some(self)) };
                     unsafe { length_popup.setAction(Some(sel!(lengthChanged:))) };
                     length_popup
                         .widthAnchor()

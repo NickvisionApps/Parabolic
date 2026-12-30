@@ -8,10 +8,10 @@ use windows_reactor::{
 #[derive(Debug, Default)]
 pub struct LoadingDialog {
     cancellable: bool,
+    description: String,
     glyph: String,
     on_closed: Option<Callback<ContentDialogResult>>,
-    progress: Option<u64>,
-    subtitle: String,
+    progress: u64,
     title: String,
 }
 
@@ -22,6 +22,11 @@ impl LoadingDialog {
 
     pub fn cancellable(mut self, cancellable: bool) -> Self {
         self.cancellable = cancellable;
+        self
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
         self
     }
 
@@ -36,12 +41,7 @@ impl LoadingDialog {
     }
 
     pub fn progress(mut self, progress: u64) -> Self {
-        self.progress = Some(progress);
-        self
-    }
-
-    pub fn subtitle(mut self, subtitle: impl Into<String>) -> Self {
-        self.subtitle = subtitle.into();
+        self.progress = progress;
         self
     }
 
@@ -56,14 +56,14 @@ impl LoadingDialog {
                 DialogHeader::new()
                     .glyph(self.glyph)
                     .title(self.title)
-                    .description(self.subtitle),
-                if let Some(progress) = self.progress.filter(|progress| *progress > 0) {
+                    .description(self.description),
+                if self.progress > 0 {
                     View::from(
                         ProgressBar::new()
                             .width(300.0)
                             .margin(12.0)
                             .maximum(100.0)
-                            .value(progress as f64),
+                            .value(self.progress as f64),
                     )
                 } else {
                     View::from(

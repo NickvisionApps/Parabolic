@@ -1,6 +1,14 @@
 use crate::process;
 use semver::Version;
-use std::{env, ffi::OsStr, path::PathBuf, process::ExitStatus, string::FromUtf8Error};
+use std::{
+    env,
+    ffi::OsStr,
+    fs, io,
+    path::{Path, PathBuf},
+    process::ExitStatus,
+    string::FromUtf8Error,
+};
+use tempfile::{Builder, NamedTempFile};
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -45,6 +53,35 @@ pub fn find(name: &str, option: SearchOption) -> Option<PathBuf> {
         candidates.push(dir.join(&name));
     }
     candidates.into_iter().find(|candidate| candidate.is_file())
+}
+
+pub fn install(file: NamedTempFile, directory: &Path, name: &str) -> Result<PathBuf, io::Error> {
+    let name = format!("{name}{}", env::consts::EXE_SUFFIX);
+    let destination = directory.join(&name);
+    if !cfg!(target_os = "windows") || !destination.is_file() {
+        file.persist(&destination).map_err(|error| error.error)?;
+        return Ok(destination);
+    }
+    let prefix = format!("{name}.");
+    for entry in fs::read_dir(directory)?.flatten() {
+        let file_name = entry.file_name();
+        if file_name.to_string_lossy().starts_with(&prefix)
+            && file_name.to_string_lossy().ends_with(".old")
+        {
+            let _ = fs::remove_file(entry.path());
+        }
+    }
+    let old = Builder::new()
+        .prefix(&prefix)
+        .suffix(".old")
+        .tempfile_in(directory)?
+        .into_temp_path();
+    fs::rename(&destination, &old)?;
+    if let Err(error) = file.persist(&destination) {
+        let _ = fs::rename(&old, &destination);
+        return Err(error.error);
+    }
+    Ok(destination)
 }
 
 pub fn parse_version(value: &str) -> Result<Version, Error> {

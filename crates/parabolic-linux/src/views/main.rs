@@ -124,9 +124,6 @@ pub mod imp {
                 &translation::_p("AppName", "Parabolic"),
                 "",
             )));
-            if !app::VERSION.pre.is_empty() {
-                self.obj().add_css_class("devel");
-            }
             header_bar.pack_end(
                 &gtk::MenuButton::builder()
                     .icon_name("open-menu-symbolic")
@@ -136,6 +133,7 @@ pub mod imp {
                     .build(),
             );
             if !app::VERSION.pre.is_empty() {
+                self.obj().add_css_class("devel");
                 let developer_menu = gio::Menu::new();
                 developer_menu.append(
                     Some(&translation::_g("Mark Deno as Outdated")),
@@ -237,43 +235,6 @@ impl PrbMainWindow {
         this
     }
 
-    pub fn check_for_updates(&self, requested: bool) {
-        if requested {
-            self.imp().set_update_requested(true);
-            self.imp().spinner().set_visible(true);
-        }
-        if self.imp().is_checking_for_updates() {
-            return;
-        }
-        self.imp().set_checking_for_updates(true);
-        glib::spawn_future_local(clone!(
-            #[weak(rename_to = this)]
-            self,
-            async move {
-                let result = gio::spawn_blocking(app::check_for_updates)
-                    .await
-                    .expect("the update check panicked");
-                let requested = this.imp().is_update_requested();
-                this.imp().set_checking_for_updates(false);
-                this.imp().set_update_requested(false);
-                this.imp().spinner().set_visible(false);
-                match result {
-                    Ok(Some(info)) => this.prompt_update(info).await,
-                    Ok(None) => {
-                        if requested {
-                            this.show_toast(&translation::_g("No Update Available"));
-                        }
-                    }
-                    Err(error) => {
-                        if requested {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
-                        }
-                    }
-                }
-            }
-        ));
-    }
-
     fn about_dialog(&self) -> adw::AboutDialog {
         let dialog = adw::AboutDialog::builder()
             .application_icon(if app::VERSION.pre.is_empty() {
@@ -298,53 +259,47 @@ impl PrbMainWindow {
         dialog
     }
 
-    pub fn show_about(&self) {
-        let dialog = self.about_dialog();
-        let loading_dialog = PrbLoadingDialog::new(
-            "utilities-terminal-symbolic",
-            &translation::_g("Loading Debugging Information"),
-            &translation::_g("Scanning your environment…"),
-        );
-        loading_dialog.present(Some(self));
+    fn check_for_updates(&self, requested: bool) {
+        if requested {
+            self.imp().set_update_requested(true);
+            self.imp().spinner().set_visible(true);
+        }
+        if self.imp().is_checking_for_updates() {
+            return;
+        }
+        self.imp().set_checking_for_updates(true);
         glib::spawn_future_local(clone!(
             #[weak(rename_to = this)]
             self,
             async move {
-                dialog.set_debug_info(
-                    &gio::spawn_blocking(app::debugging_information)
-                        .await
-                        .expect("collecting the debugging information panicked"),
-                );
-                loading_dialog.force_close();
-                dialog.present(Some(&this));
+                let result = gio::spawn_blocking(app::check_for_updates)
+                    .await
+                    .expect("the update check panicked");
+                let requested = this.imp().is_update_requested();
+                this.imp().set_checking_for_updates(false);
+                this.imp().set_update_requested(false);
+                this.imp().spinner().set_visible(false);
+                match result {
+                    Ok(Some(info)) => this.prompt_update(info).await,
+                    Ok(None) => {
+                        if requested {
+                            this.imp().toast_overlay().add_toast(
+                                adw::Toast::builder()
+                                    .title(translation::_g("No Update Available"))
+                                    .use_markup(false)
+                                    .build(),
+                            );
+                        }
+                    }
+                    Err(error) => {
+                        if requested {
+                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                        }
+                    }
+                }
             }
         ));
     }
-
-    pub fn show_keyboard_shortcuts(&self) {
-        let section = adw::ShortcutsSection::new(Some(&translation::_p("Shortcut", "Application")));
-        section.add(adw::ShortcutsItem::from_action(
-            &translation::_g("Preferences"),
-            "win.preferences",
-        ));
-        section.add(adw::ShortcutsItem::from_action(
-            &translation::_g("Keyboard Shortcuts"),
-            "win.keyboard-shortcuts",
-        ));
-        section.add(adw::ShortcutsItem::from_action(
-            &translation::_p("AppName", "About Parabolic"),
-            "win.about",
-        ));
-        section.add(adw::ShortcutsItem::from_action(
-            &translation::_g("Quit"),
-            "app.quit",
-        ));
-        let dialog = adw::ShortcutsDialog::new();
-        dialog.add(section);
-        dialog.present(Some(self));
-    }
-
-    pub fn show_preferences(&self) {}
 
     async fn download_update(&self, info: update::Info) {
         let dialog = PrbLoadingDialog::new(
@@ -396,37 +351,39 @@ impl PrbMainWindow {
         match result {
             Ok(path) => {
                 if info.owner() == app::REPO_OWNER {
-                    self.install_update(path).await;
+                    match gio::spawn_blocking(move || {
+                        let target =
+                            PathBuf::from(env::var_os("APPIMAGE").ok_or(io::ErrorKind::NotFound)?);
+                        let staged = target.with_added_extension("part");
+                        fs::copy(path, &staged)?;
+                        fs::set_permissions(&staged, fs::Permissions::from_mode(0o755))?;
+                        fs::rename(staged, target)
+                    })
+                    .await
+                    .expect("installing the update panicked")
+                    {
+                        Ok(()) => self.close(),
+                        Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+                    }
                 } else {
-                    self.show_toast(&translation::_f(
-                        "{0} was updated to {1}",
-                        &[
-                            &if info.owner() == "denoland" {
-                                "Deno"
-                            } else {
-                                "yt-dlp"
-                            },
-                            info.version(),
-                        ],
-                    ));
+                    self.imp().toast_overlay().add_toast(
+                        adw::Toast::builder()
+                            .title(translation::_f(
+                                "{0} was updated to {1}",
+                                &[
+                                    &if info.owner() == "denoland" {
+                                        "Deno"
+                                    } else {
+                                        "yt-dlp"
+                                    },
+                                    info.version(),
+                                ],
+                            ))
+                            .use_markup(false)
+                            .build(),
+                    );
                 }
             }
-            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
-        }
-    }
-
-    async fn install_update(&self, path: PathBuf) {
-        let result = gio::spawn_blocking(move || {
-            let target = PathBuf::from(env::var_os("APPIMAGE").ok_or(io::ErrorKind::NotFound)?);
-            let staged = target.with_added_extension("part");
-            fs::copy(path, &staged)?;
-            fs::set_permissions(&staged, fs::Permissions::from_mode(0o755))?;
-            fs::rename(staged, target)
-        })
-        .await
-        .expect("installing the update panicked");
-        match result {
-            Ok(()) => self.close(),
             Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
         }
     }
@@ -475,6 +432,56 @@ impl PrbMainWindow {
         }
     }
 
+    fn show_about(&self) {
+        let dialog = self.about_dialog();
+        let loading_dialog = PrbLoadingDialog::new(
+            "utilities-terminal-symbolic",
+            &translation::_g("Loading Debugging Information"),
+            &translation::_g("Scanning your environment…"),
+        );
+        loading_dialog.present(Some(self));
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = this)]
+            self,
+            async move {
+                dialog.set_debug_info(
+                    &gio::spawn_blocking(app::debugging_information)
+                        .await
+                        .expect("collecting the debugging information panicked"),
+                );
+                loading_dialog.force_close();
+                dialog.present(Some(&this));
+            }
+        ));
+    }
+
+    fn show_keyboard_shortcuts(&self) {
+        let section = adw::ShortcutsSection::new(Some(&translation::_p("Shortcut", "Application")));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_g("Preferences"),
+            "win.preferences",
+        ));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_g("Keyboard Shortcuts"),
+            "win.keyboard-shortcuts",
+        ));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_p("AppName", "About Parabolic"),
+            "win.about",
+        ));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_g("Close Window"),
+            "window.close",
+        ));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_g("Quit"),
+            "app.quit",
+        ));
+        let dialog = adw::ShortcutsDialog::new();
+        dialog.add(section);
+        dialog.present(Some(self));
+    }
+
     async fn show_legal_disclaimer(&self) {
         let dialog = adw::AlertDialog::new(
             Some(&translation::_g("Legal Copyright Disclaimer")),
@@ -500,11 +507,7 @@ impl PrbMainWindow {
         }
     }
 
-    fn show_toast(&self, title: &str) {
-        self.imp()
-            .toast_overlay()
-            .add_toast(adw::Toast::builder().title(title).use_markup(false).build());
-    }
+    fn show_preferences(&self) {}
 
     async fn show_whats_new(&self) {
         let dialog = self.about_dialog();

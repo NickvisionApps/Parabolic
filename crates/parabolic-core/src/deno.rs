@@ -83,10 +83,7 @@ pub fn download_update(
         .as_file()
         .set_permissions(std::fs::Permissions::from_mode(0o755))?;
     temporary.as_file_mut().sync_all()?;
-    let destination = directory.join(format!("deno{}", env::consts::EXE_SUFFIX));
-    temporary
-        .persist(&destination)
-        .map_err(|error| error.error)?;
+    let destination = dependencies::install(temporary, &directory, "deno")?;
     *EXECUTABLE_PATH
         .lock()
         .unwrap_or_else(PoisonError::into_inner) = None;

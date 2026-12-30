@@ -1,6 +1,5 @@
 use objc2::{
-    DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained,
-    runtime::AnyObject, sel,
+    DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained, sel,
 };
 use objc2_app_kit::{
     NSButton, NSColor, NSFont, NSFontWeightRegular, NSImage, NSImageSymbolConfiguration,
@@ -40,7 +39,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             let icon = NSImageView::imageViewWithImage(
                 &NSImage::imageWithSystemSymbolName_accessibilityDescription(
                     self.ivars().symbol,
@@ -116,7 +114,7 @@ define_class!(
                 let cancel_button = unsafe {
                     NSButton::buttonWithTitle_target_action(
                         &NSString::from_str(&translation::_g("Cancel")),
-                        Some(target),
+                        Some(self),
                         Some(sel!(cancel:)),
                         self.mtm(),
                     )

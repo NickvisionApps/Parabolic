@@ -680,7 +680,7 @@ impl Component for MainView {
                 Some(Dialog::Loading) => LoadingDialog::new()
                     .glyph("\u{E756}")
                     .title(translation::_g("Loading Debugging Information"))
-                    .subtitle(translation::_g("Scanning your environment…"))
+                    .description(translation::_g("Scanning your environment…"))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(Dialog::UpdateAvailable(info)) => {
@@ -695,6 +695,22 @@ impl Component for MainView {
                     if info.is_prerelease() {
                         description = translation::_f("Preview | {0}", &[&description]);
                     }
+                    let mut text = String::new();
+                    if info.owner() == app::REPO_OWNER {
+                        text += &translation::_p(
+                            "AppName",
+                            "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
+                        );
+                        text += "\n\n";
+                    }
+                    text += info.changelog();
+                    text += &format!(
+                        "\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
+                        translation::_g("View on GitHub"),
+                        info.owner(),
+                        info.repository(),
+                        info.tag()
+                    );
                     MarkdownDialog::new()
                         .glyph("\u{E896}")
                         .title(match info.owner() {
@@ -703,25 +719,7 @@ impl Component for MainView {
                             _ => translation::_p("AppName", "Parabolic"),
                         })
                         .description(description)
-                        .text(format!(
-                            "{}{}\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
-                            if info.owner() == app::REPO_OWNER {
-                                format!(
-                                    "{}\n\n",
-                                    translation::_p(
-                                        "AppName",
-                                        "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
-                                    )
-                                )
-                            } else {
-                                String::new()
-                            },
-                            info.changelog(),
-                            translation::_g("View on GitHub"),
-                            info.owner(),
-                            info.repository(),
-                            info.tag()
-                        ))
+                        .text(text)
                         .primary_button_text(translation::_g("Download"))
                         .close_button_text(translation::_g("Cancel"))
                         .default_button(ContentDialogButton::Primary)
@@ -735,7 +733,7 @@ impl Component for MainView {
                         "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
                         _ => translation::_p("AppName", "Updating Parabolic"),
                     })
-                    .subtitle(translation::_g("Downloading the new version…"))
+                    .description(translation::_g("Downloading the new version…"))
                     .progress(*progress)
                     .cancellable(true)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))

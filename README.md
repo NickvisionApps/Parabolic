@@ -169,7 +169,7 @@ Besides the stable [Rust](https://www.rust-lang.org/tools/install) toolchain, th
 - A platform toolchain
   - Windows: Visual Studio Build Tools with the "Desktop development with C++" workload
   - macOS: Xcode or the Command Line Tools
-  - Linux: a C compiler
+  - Linux: a C compiler and the GTK 4, libadwaita and GLib development files
 
 See [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites) for details.
 

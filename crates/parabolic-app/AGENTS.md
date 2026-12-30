@@ -20,14 +20,14 @@ Files shipped with the app are resolved from the executable's directory `<exe>` 
 |---|---|---|---|
 | `AppImage`, `Flatpak` | `<exe>/../share/locale` | `<exe>/../share/org.nickvision.tubeconverter/plugins` | `<exe>/../share/org.nickvision.tubeconverter` |
 | `Local`, `Wsl` | `<exe>/locale` | `<exe>/plugins` | `<exe>` |
-| `MacOsBundle` | `<exe>/../Resources/locale` | `<exe>/../Resources/plugins` | `<exe>/../Resources` |
+| `MacOsBundle` | `<exe>/../Resources/locale` | `<exe>/../Resources/plugins` | — |
 
 ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp and deno search the user data directory first, then next to the executable and on `PATH`.
 
 ## Packaging and CI
 
 - `format.yml`: `cargo fmt --check`, and `cargo clippy --all-targets --locked -- -D warnings` on Linux, macOS and Windows, which checks `parabolic-core`, `parabolic-app` and that platform's front end.
-- `linux.yml`: AppImages `NickvisionParabolic-{x64,arm64}.AppImage`, built on Ubuntu 26.04 (GTK 4.22, libadwaita 1.9): x64 on `ubuntu-latest`, arm64 on `ubuntu-26.04-arm`. `linuxdeploy` and its GTK plugin bundle the libraries before yt-dlp, ffmpeg, deno and a static aria2c are added, so it does not patch those binaries. The bundled glibc requirement is that of Ubuntu 26.04.
+- `linux.yml`: AppImages `NickvisionParabolic-{x64,arm64}.AppImage`, built on Ubuntu 26.04 (GTK 4.22, libadwaita 1.9): x64 on `ubuntu-latest`, arm64 on `ubuntu-26.04-arm`. `linuxdeploy` and its GTK plugin bundle the libraries before yt-dlp, ffmpeg, deno and a static aria2c are added, so it does not patch those binaries. The GTK plugin's `GTK_THEME` and `GDK_BACKEND` overrides are removed, so the app follows the system theme and runs natively on Wayland. The bundled glibc requirement is that of Ubuntu 26.04.
 - `macos.yml`: `bundle.sh` (which fills `@VERSION@` and, from `resources/po/LINGUAS`, `@LOCALIZATIONS@` in `Info.plist`) plus yt-dlp, deno, ffmpeg and aria2c (with dylibbundler), ad-hoc signed, as `NickvisionParabolic-{x64,arm64}.dmg`.
 - `windows.yml`: `iscc /DMyAppArch=<arch> setup.iss` with the downloaded tools in `resources/windows/`, as `NickvisionParabolicSetup-{x64,arm64}.exe`. The installer ships everything in `target/release` except Cargo's build directories and files, which includes the staged Windows App Runtime and `icon.ico`.
 - `flatpak.yml`: builds the manifest on the GNOME 50 runtime as `org.nickvision.tubeconverter.{x86_64,aarch64}.flatpak`. The Flatpak build is offline and installs to FHS paths under `/app`.

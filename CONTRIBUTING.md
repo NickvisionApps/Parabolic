@@ -187,7 +187,7 @@ A library containing all of the platform-independent logic of the app:
 
 ##### crates/parabolic-app
 
-The `parabolic` executable. It starts the user interface of the platform it is built for. Its `build.rs` extracts the translatable messages, compiles the translations and copies the yt-dlp plugins and icon next to the executable. On Windows it also places the Windows App Runtime there.
+The `parabolic` executable. It starts the user interface of the platform it is built for. Its `build.rs` extracts the translatable messages, compiles the translations and copies the yt-dlp plugins next to the executable. On Linux it also compiles the app's resources there, and on Windows it copies the icon and places the Windows App Runtime there.
 
 ##### crates/parabolic-windows, parabolic-macos and parabolic-linux
 
@@ -199,7 +199,7 @@ Files used to build and package the app:
 
 - `po` => The translation files (see [Providing Translations](#providing-translations)).
 - `yt-dlp-plugins` => yt-dlp plugins that are shipped with the app.
-- `linux` => The desktop entry, AppStream metadata, Flatpak manifest and its generated sources.
+- `linux` => The desktop entry, AppStream metadata, icons and their GResource list, Flatpak manifest and its generated sources.
 - `macos` => The `Info.plist` template and `bundle.sh`, which wraps the executable into `Parabolic.app`.
 - `windows` => The Inno Setup script for the Windows installer.
 - The app's icons, banners and default thumbnail.
@@ -230,17 +230,17 @@ Each platform also requires the following:
 
 ##### Linux
 
-- A C compiler, gettext and the GLib development files:
+- A C compiler, gettext and the development files of GTK 4.22, libadwaita 1.9 and GLib:
   - Debian/Ubuntu:
 
     ```bash
-    sudo apt install build-essential gettext libglib2.0-dev pkg-config
+    sudo apt install build-essential gettext libadwaita-1-dev libglib2.0-dev libgtk-4-dev pkg-config
     ```
 
   - Fedora:
 
     ```bash
-    sudo dnf install gcc gettext glib2-devel pkgconf-pkg-config
+    sudo dnf install gcc gettext glib2-devel gtk4-devel libadwaita-devel pkgconf-pkg-config
     ```
 
 #### Building and Running
@@ -259,7 +259,7 @@ To build an optimized release instead, run:
 cargo build --release
 ```
 
-The `parabolic` executable, along with its `locale` and `plugins` folders and `icon.ico`, is placed in `target/debug` or `target/release`. On Windows, the Windows App Runtime files are placed there too and must stay next to the executable.
+The `parabolic` executable, along with its `locale` and `plugins` folders, is placed in `target/debug` or `target/release`. On Linux, `org.nickvision.tubeconverter.gresource` is placed there too. On Windows, `icon.ico` and the Windows App Runtime files are placed there and must stay next to the executable.
 
 Parabolic downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [aria2](https://aria2.github.io) and [Deno](https://deno.com). The app looks for FFmpeg and aria2 next to its executable and then on your `PATH`. For yt-dlp and Deno, it searches the user data directory first, then next to its executable and on your `PATH`.
 

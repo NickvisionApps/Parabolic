@@ -4,10 +4,8 @@ use crate::controls::{
 use block2::RcBlock;
 use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
-    DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
-    sel,
+    DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send, rc::Retained,
+    runtime::ProtocolObject, sel,
 };
 use objc2_app_kit::{
     NSAlert, NSApplication, NSBackingStoreType, NSButton, NSControlSize, NSImage, NSModalResponse,
@@ -430,8 +428,7 @@ impl MainWindowController {
                 false,
                 self.mtm(),
             );
-            let target: &AnyObject = self;
-            view_controller.set_action(target, sel!(downloadUpdate:));
+            view_controller.set_action(self, sel!(downloadUpdate:));
             self.ivars().update.replace(Some(info));
             let this = self.retain();
             unsafe { self.showWindow(None) };
