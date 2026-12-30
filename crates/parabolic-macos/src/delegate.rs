@@ -1,5 +1,6 @@
 use crate::{
     controls::error::ErrorAlert,
+    helpers::traits::NSMenuExt,
     views::{main::MainWindowController, settings::SettingsDialogController},
 };
 use objc2::{
@@ -116,8 +117,7 @@ define_class!(
                 }
             };
             let main_menu = NSMenu::new(self.mtm());
-            let app_menu = add_submenu(
-                &main_menu,
+            let app_menu = main_menu.add_submenu(
                 &NSString::from_str(&translation::_p("AppName", "Parabolic")),
                 self.mtm(),
             );
@@ -144,8 +144,7 @@ define_class!(
                 )
             };
             app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
-            let services_menu = add_submenu(
-                &app_menu,
+            let services_menu = app_menu.add_submenu(
                 &NSString::from_str(&translation::_g("Services")),
                 self.mtm(),
             );
@@ -184,11 +183,8 @@ define_class!(
                     ns_string!("q"),
                 )
             };
-            let file_menu = add_submenu(
-                &main_menu,
-                &NSString::from_str(&translation::_g("File")),
-                self.mtm(),
-            );
+            let file_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("File")), self.mtm());
             unsafe {
                 file_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Close Window")),
@@ -196,11 +192,8 @@ define_class!(
                     ns_string!("w"),
                 )
             };
-            let edit_menu = add_submenu(
-                &main_menu,
-                &NSString::from_str(&translation::_g("Edit")),
-                self.mtm(),
-            );
+            let edit_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("Edit")), self.mtm());
             unsafe {
                 edit_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Undo")),
@@ -264,11 +257,8 @@ define_class!(
                     ns_string!("a"),
                 )
             };
-            let view_menu = add_submenu(
-                &main_menu,
-                &NSString::from_str(&translation::_g("View")),
-                self.mtm(),
-            );
+            let view_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("View")), self.mtm());
             unsafe {
                 view_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Show Toolbar")),
@@ -301,8 +291,7 @@ define_class!(
                     .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
             }
             if !app::VERSION.pre.is_empty() {
-                let developer_menu = add_submenu(
-                    &main_menu,
+                let developer_menu = main_menu.add_submenu(
                     &NSString::from_str(&translation::_g("Developer")),
                     self.mtm(),
                 );
@@ -328,11 +317,8 @@ define_class!(
                     )
                 };
             }
-            let window_menu = add_submenu(
-                &main_menu,
-                &NSString::from_str(&translation::_g("Window")),
-                self.mtm(),
-            );
+            let window_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("Window")), self.mtm());
             unsafe {
                 window_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Minimize")),
@@ -356,11 +342,8 @@ define_class!(
                 )
             };
             app.setWindowsMenu(Some(&window_menu));
-            let help_menu = add_submenu(
-                &main_menu,
-                &NSString::from_str(&translation::_g("Help")),
-                self.mtm(),
-            );
+            let help_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("Help")), self.mtm());
             unsafe {
                 help_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("What's New?")),
@@ -513,13 +496,4 @@ impl AppDelegate {
         });
         unsafe { msg_send![super(this), init] }
     }
-}
-
-fn add_submenu(parent: &NSMenu, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu> {
-    let item = NSMenuItem::new(mtm);
-    let menu = NSMenu::initWithTitle(NSMenu::alloc(mtm), title);
-    item.setTitle(title);
-    item.setSubmenu(Some(&menu));
-    parent.addItem(&item);
-    menu
 }

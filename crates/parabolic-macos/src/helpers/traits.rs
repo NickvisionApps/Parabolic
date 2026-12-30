@@ -3,7 +3,9 @@ use objc2::{
     rc::Retained,
     runtime::{AnyObject, Sel},
 };
-use objc2_app_kit::{NSButton, NSControlStateValueOff, NSControlStateValueOn, NSPopUpButton};
+use objc2_app_kit::{
+    NSButton, NSControlStateValueOff, NSControlStateValueOn, NSMenu, NSMenuItem, NSPopUpButton,
+};
 use objc2_foundation::{NSRect, NSString};
 use std::fmt::Display;
 use strum::VariantArray;
@@ -16,6 +18,10 @@ pub trait NSButtonExt {
         action: Sel,
         mtm: MainThreadMarker,
     ) -> Retained<NSButton>;
+}
+
+pub trait NSMenuExt {
+    fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu>;
 }
 
 pub trait NSPopUpButtonExt {
@@ -51,6 +57,17 @@ impl NSButtonExt for NSButton {
             NSControlStateValueOff
         });
         this
+    }
+}
+
+impl NSMenuExt for NSMenu {
+    fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu> {
+        let item = NSMenuItem::new(mtm);
+        let menu = NSMenu::initWithTitle(NSMenu::alloc(mtm), title);
+        item.setTitle(title);
+        item.setSubmenu(Some(&menu));
+        self.addItem(&item);
+        menu
     }
 }
 

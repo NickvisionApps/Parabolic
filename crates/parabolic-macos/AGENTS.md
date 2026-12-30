@@ -13,11 +13,11 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 - `src/delegate.rs`: `AppDelegate` builds the menu, applies the language and theme, owns the window controllers and runs the launch flow (legal disclaimer, What's New, update check). Developer menu items (prerelease only) are alphabetical. The app stays running when its last window closes. `new` loads the language first; build nothing translated before it.
 - `src/views/main.rs`: `MainWindowController`, the main window, its toolbar, the update flow and the main window's sheets. Only an update check the user asked for reports progress, "no update" or an error.
 - `src/views/settings.rs`: `SettingsDialogController`, one toolbar tab per options group. Each tab is an `NSViewController` subclass in `src/views/settings/<group>.rs`, and a sheet only that tab opens is a private class there.
-- `src/controls/settings.rs`: `SettingsDialogControllerRow` and `settings_view`, which lay out every tab.
+- `src/controls/settings.rs`: `SettingsDialogControllerRow` and `settings_view`, which lay out every tab. `settings_view` stays a function rather than an `…Ext` method although it returns an `NSView`: it is a control with its own row type, not an addition to `NSView`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
 - `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`.
 - `src/controls/markdown.rs`: `MarkdownViewController`, the sheet for Markdown. Only its titled button ends the sheet with `NSModalResponseOK`; `set_action` replaces that closing with an action.
-- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one.
+- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one.
 - `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once when there is a main window and is app-modal when there is none.
 
 ## Classes
