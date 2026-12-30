@@ -24,7 +24,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - `thumbnail`: fetches and caches thumbnails, with an embedded fallback. WebP is converted to PNG because a system may lack a WebP decoder.
 - `batch`: reads `.txt` files of URLs with optional folders and filenames, separated by `|`.
 - `m3u`: writes `.m3u` playlists.
-- `update`: update options and verified downloads of GitHub release assets, for Linux, macOS and Windows on aarch64 and x86_64 only.
+- `update`: update options and verified, cancellable downloads of GitHub release assets, for Linux, macOS and Windows on aarch64 and x86_64 only.
 - `dependencies`, `ffmpeg`, `deno`, `aria2`: find the tools and read their versions. yt-dlp and Deno use the downloaded copy unless the bundled or `PATH` one is newer. The chosen path is cached until an update or until its file is gone.
 
 ## Changelog

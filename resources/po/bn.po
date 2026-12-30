@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:46-0500\n"
+"POT-Creation-Date: 2026-12-29 19:22-0500\n"
 "PO-Revision-Date: 2026-12-10 12:52+0000\n"
 "Last-Translator: Rownok Shahariar "
 "<rownokshahriar@users.noreply.hosted.weblate.org>\n"
@@ -151,135 +151,163 @@ msgstr "সিস্টেম"
 msgid "Error"
 msgstr "ত্রুটি"
 
-#: crates/parabolic-macos/src/controls/loading.rs:27
-#: crates/parabolic-windows/src/controls/loading.rs:31
-#, fuzzy
-msgid "Please Wait"
-msgstr "অনুগ্রহ করে অপেক্ষা করুন..।"
+#: crates/parabolic-macos/src/controls/loading.rs:118
+#: crates/parabolic-macos/src/controls/markdown.rs:386
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
+#: crates/parabolic-windows/src/controls/loading.rs:82
+#: crates/parabolic-windows/src/views/main.rs:744
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:321
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
+msgid "Cancel"
+msgstr "বাতিল"
 
-#: crates/parabolic-macos/src/controls/markdown.rs:362
-#: crates/parabolic-macos/src/delegate.rs:227
-#: crates/parabolic-windows/src/views/main.rs:484
+#: crates/parabolic-macos/src/controls/markdown.rs:411
+#: crates/parabolic-macos/src/delegate.rs:228
+#: crates/parabolic-windows/src/views/main.rs:663
 msgid "Copy"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:120
-#: crates/parabolic-macos/src/views/main.rs:116
-#: crates/parabolic-windows/src/views/main.rs:268
-#: crates/parabolic-windows/src/views/main.rs:295
-#: crates/parabolic-windows/src/views/main.rs:427
+#: crates/parabolic-macos/src/delegate.rs:121
+#: crates/parabolic-macos/src/views/main.rs:204
+#: crates/parabolic-macos/src/views/main.rs:374
+#: crates/parabolic-windows/src/views/main.rs:382
+#: crates/parabolic-windows/src/views/main.rs:409
+#: crates/parabolic-windows/src/views/main.rs:606
+#: crates/parabolic-windows/src/views/main.rs:681
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "প্যারাবোলিক"
 
-#: crates/parabolic-macos/src/delegate.rs:125
-#: crates/parabolic-windows/src/views/main.rs:338
+#: crates/parabolic-macos/src/delegate.rs:126
+#: crates/parabolic-windows/src/views/main.rs:502
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "প্যারাবলিক সম্পর্কে"
 
-#: crates/parabolic-macos/src/delegate.rs:132
+#: crates/parabolic-macos/src/delegate.rs:133
 #, fuzzy
 msgid "Check for Updates…"
 msgstr "আপডেট খুঁজুন"
 
-#: crates/parabolic-macos/src/delegate.rs:140
+#: crates/parabolic-macos/src/delegate.rs:141
 #, fuzzy
 msgid "Settings…"
 msgstr "সেটিংস"
 
-#: crates/parabolic-macos/src/delegate.rs:148
+#: crates/parabolic-macos/src/delegate.rs:149
 msgid "Services"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:155
+#: crates/parabolic-macos/src/delegate.rs:156
 #, fuzzy
 msgctxt "AppName"
 msgid "Hide Parabolic"
 msgstr "প্যারাবোলিক"
 
-#: crates/parabolic-macos/src/delegate.rs:163
+#: crates/parabolic-macos/src/delegate.rs:164
 msgid "Hide Others"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:173
+#: crates/parabolic-macos/src/delegate.rs:174
 #, fuzzy
 msgid "Show All"
 msgstr "ক্রিয়াকর্ম দেখুন"
 
-#: crates/parabolic-macos/src/delegate.rs:181
+#: crates/parabolic-macos/src/delegate.rs:182
 #, fuzzy
 msgctxt "AppName"
 msgid "Quit Parabolic"
 msgstr "প্যারাবলিক সম্পর্কে"
 
-#: crates/parabolic-macos/src/delegate.rs:188
+#: crates/parabolic-macos/src/delegate.rs:189
 msgid "File"
 msgstr "ফাইল"
 
-#: crates/parabolic-macos/src/delegate.rs:193
+#: crates/parabolic-macos/src/delegate.rs:194
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:200
+#: crates/parabolic-macos/src/delegate.rs:201
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:227
 msgid "Edit"
 msgstr "এডিট করুন"
 
-#: crates/parabolic-macos/src/delegate.rs:205
+#: crates/parabolic-macos/src/delegate.rs:206
 msgid "Undo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:212
+#: crates/parabolic-macos/src/delegate.rs:213
 msgid "Redo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:220
+#: crates/parabolic-macos/src/delegate.rs:221
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:234
+#: crates/parabolic-macos/src/delegate.rs:235
 msgid "Paste"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:241
+#: crates/parabolic-macos/src/delegate.rs:242
 msgid "Paste and Match Style"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:249
+#: crates/parabolic-macos/src/delegate.rs:250
 msgid "Delete"
 msgstr "মুছে ফেলুন"
 
-#: crates/parabolic-macos/src/delegate.rs:261
+#: crates/parabolic-macos/src/delegate.rs:262
 msgid "Select All"
 msgstr "সব নির্বাচন করুন"
 
-#: crates/parabolic-macos/src/delegate.rs:268
+#: crates/parabolic-macos/src/delegate.rs:269
 msgid "View"
 msgstr "দেখুন"
 
-#: crates/parabolic-macos/src/delegate.rs:273
+#: crates/parabolic-macos/src/delegate.rs:274
 #, fuzzy
 msgid "Show Toolbar"
 msgstr "ক্রিয়াকর্ম দেখুন"
 
-#: crates/parabolic-macos/src/delegate.rs:280
+#: crates/parabolic-macos/src/delegate.rs:281
 msgid "Customize Toolbar…"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:288
+#: crates/parabolic-macos/src/delegate.rs:289
 msgid "Show Sidebar"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:296
+#: crates/parabolic-macos/src/delegate.rs:297
 #, fuzzy
 msgid "Enter Full Screen"
 msgstr "এখানে url লিখুন"
 
-#: crates/parabolic-macos/src/delegate.rs:304
+#: crates/parabolic-macos/src/delegate.rs:306
+#: crates/parabolic-windows/src/views/main.rs:441
+#: crates/parabolic-windows/src/views/main.rs:464
+msgid "Developer"
+msgstr ""
+
+#: crates/parabolic-macos/src/delegate.rs:311
+#: crates/parabolic-windows/src/views/main.rs:447
+msgid "Mark Deno as Outdated"
+msgstr ""
+
+#: crates/parabolic-macos/src/delegate.rs:318
+#: crates/parabolic-windows/src/views/main.rs:451
+msgid "Mark yt-dlp as Outdated"
+msgstr ""
+
+#: crates/parabolic-macos/src/delegate.rs:325
+#: crates/parabolic-windows/src/views/main.rs:455
+#, fuzzy
+msgid "Reset Tours"
+msgstr "রিসেট"
+
+#: crates/parabolic-macos/src/delegate.rs:333
 #: crates/parabolic-macos/src/views/settings.rs:213
 #: crates/parabolic-macos/src/views/settings.rs:217
 #: crates/parabolic-macos/src/views/settings.rs:337
@@ -288,114 +316,149 @@ msgstr "এখানে url লিখুন"
 msgid "Window"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:309
+#: crates/parabolic-macos/src/delegate.rs:338
 msgid "Minimize"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:316
+#: crates/parabolic-macos/src/delegate.rs:345
 msgid "Zoom"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:324
+#: crates/parabolic-macos/src/delegate.rs:353
 msgid "Bring All to Front"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:332
-#: crates/parabolic-windows/src/views/main.rs:347
+#: crates/parabolic-macos/src/delegate.rs:361
+#: crates/parabolic-windows/src/views/main.rs:511
 msgid "Help"
 msgstr "সাহায্য"
 
-#: crates/parabolic-macos/src/delegate.rs:337
-#: crates/parabolic-macos/src/views/main.rs:254
-#: crates/parabolic-windows/src/views/main.rs:331
+#: crates/parabolic-macos/src/delegate.rs:366
+#: crates/parabolic-macos/src/views/main.rs:423
+#: crates/parabolic-windows/src/views/main.rs:494
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:344
-#: crates/parabolic-windows/src/views/main.rs:334
+#: crates/parabolic-macos/src/delegate.rs:373
+#: crates/parabolic-windows/src/views/main.rs:498
 #, fuzzy
 msgid "View Debugging Information"
 msgstr "ডিবাগ তথ্য কপি করুন"
 
-#: crates/parabolic-macos/src/delegate.rs:352
-#: crates/parabolic-windows/src/views/main.rs:327
+#: crates/parabolic-macos/src/delegate.rs:381
+#: crates/parabolic-windows/src/views/main.rs:484
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "GitHub রিপো"
 
-#: crates/parabolic-macos/src/delegate.rs:359
-#: crates/parabolic-windows/src/views/main.rs:328
+#: crates/parabolic-macos/src/delegate.rs:388
+#: crates/parabolic-windows/src/views/main.rs:486
 msgid "Report a Bug"
 msgstr "বাগ রিপোর্ট করুন"
 
-#: crates/parabolic-macos/src/delegate.rs:366
-#: crates/parabolic-windows/src/views/main.rs:329
+#: crates/parabolic-macos/src/delegate.rs:395
+#: crates/parabolic-windows/src/views/main.rs:489
 msgid "Discussions"
 msgstr "আলোচনা"
 
-#: crates/parabolic-macos/src/delegate.rs:420
-#: crates/parabolic-windows/src/views/main.rs:432
+#: crates/parabolic-macos/src/delegate.rs:457
+#: crates/parabolic-windows/src/views/main.rs:611
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "ওয়েব ভিডিও এবং অডিও ডাউনলোড করুন।"
 
-#: crates/parabolic-macos/src/views/main.rs:67
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
-msgid "Add"
-msgstr "যোগ করুন"
+#: crates/parabolic-macos/src/views/main.rs:78
+#: crates/parabolic-macos/src/views/main.rs:79
+#: crates/parabolic-macos/src/views/main.rs:95
+#, fuzzy
+msgid "Update"
+msgstr "আপডেট করুন"
 
-#: crates/parabolic-macos/src/views/main.rs:68
-#: crates/parabolic-macos/src/views/main.rs:69
-#: crates/parabolic-macos/src/views/main.rs:73
-msgid "Add Download"
-msgstr "ডাউনলোড করুন"
+#: crates/parabolic-macos/src/views/main.rs:86
+#: crates/parabolic-windows/src/views/main.rs:425
+#, fuzzy
+msgid "Checking for updates…"
+msgstr "আপডেট খুঁজুন"
 
-#: crates/parabolic-macos/src/views/main.rs:121
-#: crates/parabolic-macos/src/views/main.rs:168
-#: crates/parabolic-windows/src/views/main.rs:297
+#: crates/parabolic-macos/src/views/main.rs:118
+#: crates/parabolic-macos/src/views/main.rs:119
+#: crates/parabolic-windows/src/views/main.rs:749
+#: crates/parabolic-windows/src/views/main.rs:750
+#, fuzzy, c++-format
+msgid "Updating {0}"
+msgstr "যাচাই করুন"
+
+#: crates/parabolic-macos/src/views/main.rs:120
+#: crates/parabolic-windows/src/views/main.rs:751
+#, fuzzy
+msgctxt "AppName"
+msgid "Updating Parabolic"
+msgstr "প্যারাবোলিক"
+
+#: crates/parabolic-macos/src/views/main.rs:122
+#: crates/parabolic-windows/src/views/main.rs:753
+msgid "Downloading the new version…"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:169
+msgid "Unable to open the disk image"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:209
+#: crates/parabolic-windows/src/views/main.rs:411
 msgid "Preview"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:149
-#: crates/parabolic-macos/src/views/main.rs:153
-#: crates/parabolic-windows/src/views/main.rs:311
-#, fuzzy
-msgid "Checking for updates..."
-msgstr "আপডেট খুঁজুন"
-
-#: crates/parabolic-macos/src/views/main.rs:152
-#, c++-format
-msgid "Preview | {0}"
+#: crates/parabolic-macos/src/views/main.rs:257
+#: crates/parabolic-windows/src/views/main.rs:581
+msgid "You're Up to Date"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:185
-#: crates/parabolic-windows/src/views/main.rs:493
+#: crates/parabolic-macos/src/views/main.rs:261
+#: crates/parabolic-windows/src/views/main.rs:584
 #, fuzzy
-msgid "Loading debugging information..."
+msgctxt "AppName"
+msgid "Parabolic and its dependencies are all up to date."
+msgstr "Parabolic এবং yt-dlp-এর মতো ডিপেন্ডেন্সিগুলো বেটা সংস্করণে আপডেট করুন"
+
+#: crates/parabolic-macos/src/views/main.rs:264
+#: crates/parabolic-windows/src/controls/error.rs:45
+#: crates/parabolic-windows/src/views/main.rs:628
+#: crates/parabolic-windows/src/views/main.rs:647
+#: crates/parabolic-windows/src/views/main.rs:664
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: crates/parabolic-macos/src/views/main.rs:284
+#: crates/parabolic-windows/src/views/main.rs:672
+#, fuzzy
+msgid "Loading Debugging Information"
 msgstr "ডিবাগ তথ্য কপি করুন"
 
-#: crates/parabolic-macos/src/views/main.rs:200
-#: crates/parabolic-windows/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:285
+#: crates/parabolic-windows/src/views/main.rs:673
+msgid "Scanning your environment…"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:301
+#: crates/parabolic-windows/src/views/main.rs:652
 #, fuzzy
 msgid "Debugging Information"
 msgstr "ডিবাগ তথ্য কপি করুন"
 
-#: crates/parabolic-macos/src/views/main.rs:203
-#: crates/parabolic-macos/src/views/main.rs:257
+#: crates/parabolic-macos/src/views/main.rs:304
+#: crates/parabolic-macos/src/views/main.rs:426
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:370
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:222
-#: crates/parabolic-windows/src/views/main.rs:389
+#: crates/parabolic-macos/src/views/main.rs:324
+#: crates/parabolic-windows/src/views/main.rs:554
 msgid "Legal Copyright Disclaimer"
 msgstr "কপিরাইট সংক্রান্ত আইনি ঘোষণা"
 
-#: crates/parabolic-macos/src/views/main.rs:228
-#: crates/parabolic-windows/src/views/main.rs:394
+#: crates/parabolic-macos/src/views/main.rs:330
+#: crates/parabolic-windows/src/views/main.rs:559
 #, fuzzy
 msgctxt "AppName"
 msgid ""
@@ -407,24 +470,62 @@ msgstr ""
 "করে এই অ্যাপ্লিকেশনটি ব্যবহার করা Parabolic-এর নির্মাতারা সমর্থন করেন না এবং এর "
 "জন্য কোনো দায়ভার গ্রহণ করেন না।"
 
-#: crates/parabolic-macos/src/views/main.rs:232
-#: crates/parabolic-macos/src/views/main.rs:235
-#: crates/parabolic-windows/src/views/main.rs:400
-#: crates/parabolic-windows/src/views/main.rs:404
+#: crates/parabolic-macos/src/views/main.rs:334
+#: crates/parabolic-macos/src/views/main.rs:337
+#: crates/parabolic-windows/src/views/main.rs:565
+#: crates/parabolic-windows/src/views/main.rs:569
 msgid "I understand"
 msgstr "আমি বুঝতে পেরেছি"
 
-#: crates/parabolic-macos/src/views/main.rs:231
-#: crates/parabolic-windows/src/views/main.rs:399
+#: crates/parabolic-macos/src/views/main.rs:333
+#: crates/parabolic-windows/src/views/main.rs:564
 #, c++-format
 msgid "Clicking '{0}' is your acceptance to this disclaimer."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:255
-#: crates/parabolic-windows/src/views/main.rs:437
+#: crates/parabolic-macos/src/views/main.rs:357
+msgctxt "AppName"
+msgid ""
+"Save your work before downloading. When the download finishes, Parabolic "
+"will open the disk image and quit. Drag Parabolic to Applications to finish "
+"updating."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:364
+#: crates/parabolic-windows/src/views/main.rs:735
+msgid "View on GitHub"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:379
+#: crates/parabolic-macos/src/views/main.rs:386
+#: crates/parabolic-windows/src/views/main.rs:698
+#: crates/parabolic-windows/src/views/main.rs:707
+#, fuzzy, c++-format
+msgid "A dependency has an update available to version {0}"
+msgstr "নতুন deno আপডেট পাওয়া যাচ্ছে: {0}"
+
+#: crates/parabolic-macos/src/views/main.rs:382
+#: crates/parabolic-macos/src/views/main.rs:392
+#: crates/parabolic-macos/src/views/main.rs:424
+#: crates/parabolic-windows/src/views/main.rs:616
+#: crates/parabolic-windows/src/views/main.rs:702
+#: crates/parabolic-windows/src/views/main.rs:714
 #, fuzzy, c++-format
 msgid "Version {0}"
 msgstr "মুক্তি সংখ্যা: {০}"
+
+#: crates/parabolic-macos/src/views/main.rs:384
+#: crates/parabolic-macos/src/views/main.rs:391
+#: crates/parabolic-windows/src/views/main.rs:705
+#: crates/parabolic-windows/src/views/main.rs:712
+#, c++-format
+msgid "Preview | {0}"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:397
+#: crates/parabolic-windows/src/views/main.rs:743
+msgid "Download"
+msgstr "ডাউনলোড"
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:40
 #: crates/parabolic-windows/src/views/settings/aria2.rs:66
@@ -735,11 +836,12 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:235
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:321
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:337
-msgid "Cancel"
-msgstr "বাতিল"
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:288
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:196
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:199
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
+msgid "Add"
+msgstr "যোগ করুন"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:344
 #, fuzzy
@@ -977,34 +1079,34 @@ msgstr "অনুবাদের ভাষা"
 msgid "Updates"
 msgstr "আপডেট করুন"
 
-#: crates/parabolic-windows/src/controls/error.rs:45
-#: crates/parabolic-windows/src/views/main.rs:449
-#: crates/parabolic-windows/src/views/main.rs:468
-#: crates/parabolic-windows/src/views/main.rs:485
-msgid "OK"
-msgstr "ঠিক আছে"
-
-#: crates/parabolic-windows/src/views/main.rs:325
+#: crates/parabolic-windows/src/views/main.rs:479
 msgid "Check for Updates"
 msgstr "আপডেট খুঁজুন"
 
-#: crates/parabolic-windows/src/views/main.rs:363
+#: crates/parabolic-windows/src/views/main.rs:528
 msgid "Home"
 msgstr "মূল পৃষ্ঠা"
 
-#: crates/parabolic-windows/src/views/main.rs:368
+#: crates/parabolic-windows/src/views/main.rs:533
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: crates/parabolic-windows/src/views/main.rs:414
+#: crates/parabolic-windows/src/views/main.rs:593
 #, fuzzy
 msgid "About"
 msgstr "{0} সম্পর্কে"
 
-#: crates/parabolic-windows/src/views/main.rs:455
+#: crates/parabolic-windows/src/views/main.rs:634
 #, fuzzy, c++-format
 msgid "What's New? ({0})"
 msgstr "মুক্তি সংখ্যা: {০}"
+
+#: crates/parabolic-windows/src/views/main.rs:725
+msgctxt "AppName"
+msgid ""
+"Save your work before downloading. When the download finishes, Parabolic "
+"will open the installer and close."
+msgstr ""
 
 #: crates/parabolic-windows/src/views/settings/aria2.rs:75
 #: crates/parabolic-windows/src/views/settings/discovery.rs:239
@@ -1185,6 +1287,34 @@ msgid "Theme"
 msgstr "থিম"
 
 #, fuzzy
+#~ msgid "Please Wait"
+#~ msgstr "অনুগ্রহ করে অপেক্ষা করুন..।"
+
+#, fuzzy
+#~ msgid "Checking for updates..."
+#~ msgstr "আপডেট খুঁজুন"
+
+#, fuzzy, c++-format
+#~ msgid "Downloading {0} update..."
+#~ msgstr "আপডেট ডাউনলোড হচ্ছে: {0}%"
+
+#, fuzzy
+#~ msgctxt "AppName"
+#~ msgid "Downloading Parabolic update..."
+#~ msgstr "আপডেট ডাউনলোড হচ্ছে: {0}%"
+
+#, fuzzy
+#~ msgid "Downloading update..."
+#~ msgstr "আপডেট ডাউনলোড হচ্ছে: {0}%"
+
+#, fuzzy
+#~ msgid "Update Available"
+#~ msgstr "শব্দের ভাষা"
+
+#~ msgid "Add Download"
+#~ msgstr "ডাউনলোড করুন"
+
+#, fuzzy
 #~ msgid "Control how downloads run."
 #~ msgstr "অধঃগ্রহণ"
 
@@ -1281,9 +1411,6 @@ msgstr "থিম"
 
 #~ msgid "Search Subtitles"
 #~ msgstr "সাবটাইটেল খুঁজুন"
-
-#~ msgid "Download"
-#~ msgstr "ডাউনলোড"
 
 #~ msgid "General"
 #~ msgstr "সাধারণ"
@@ -1690,10 +1817,6 @@ msgstr "থিম"
 #~ "exit?"
 #~ msgstr "এখনও ডাউনলোড চলছে। আপনি কি সেগুলো বন্ধ করে অ্যাপ থেকে বের হতে চান?"
 
-#, csharp-format
-#~ msgid "Downloading update: {0}%"
-#~ msgstr "আপডেট ডাউনলোড হচ্ছে: {0}%"
-
 #~ msgid "Details"
 #~ msgstr "বিস্তারিত"
 
@@ -1795,10 +1918,6 @@ msgstr "থিম"
 #, csharp-format
 #~ msgid "New yt-dlp update available: {0}"
 #~ msgstr "নতুন yt-dlp আপডেট পাওয়া যাচ্ছে: {0}"
-
-#, csharp-format
-#~ msgid "New deno update available: {0}"
-#~ msgstr "নতুন deno আপডেট পাওয়া যাচ্ছে: {0}"
 
 #~ msgid "No update available"
 #~ msgstr "কোনো আপডেট নেই"
@@ -2054,9 +2173,6 @@ msgstr "থিম"
 #~ msgid "Submit"
 #~ msgstr "জমা দিন"
 
-#~ msgid "Update Parabolic and dependencies, such as yt-dlp, to beta versions"
-#~ msgstr "Parabolic এবং yt-dlp-এর মতো ডিপেন্ডেন্সিগুলো বেটা সংস্করণে আপডেট করুন"
-
 #~ msgid "Max Number of Active Downloads"
 #~ msgstr "সর্বোচ্চ সক্রিয় ডাউনলোডের সংখ্যা"
 
@@ -2090,10 +2206,6 @@ msgstr "থিম"
 #, fuzzy
 #~ msgid "Password Required"
 #~ msgstr "পাসওয়ার্ড"
-
-#, fuzzy
-#~ msgid "Updating"
-#~ msgstr "যাচাই করুন"
 
 #, fuzzy
 #~ msgid "Download Immediately"
@@ -2162,10 +2274,6 @@ msgstr "থিম"
 #, fuzzy
 #~ msgid "Add Credential"
 #~ msgstr "গুরুত্বপূর্ণ তথ্য মুছুন?"
-
-#, fuzzy
-#~ msgid "Update Available"
-#~ msgstr "শব্দের ভাষা"
 
 #, fuzzy
 #~ msgid "Stop All Downloads"
@@ -2424,9 +2532,6 @@ msgstr "থিম"
 
 #~ msgid "Preparing..."
 #~ msgstr "প্রস্তুতি..।"
-
-#~ msgid "Reset"
-#~ msgstr "রিসেট"
 
 #~ msgid "Reset Keyring?"
 #~ msgstr "কিরিং রিসেট করুন?"

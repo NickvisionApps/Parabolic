@@ -10,22 +10,33 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSBackingStoreType, NSImage, NSModalResponse, NSTitlebarSeparatorStyle, NSToolbar,
+    NSAlert, NSApplication, NSBackingStoreType, NSButton, NSControlSize, NSImage, NSModalResponse,
+    NSProgressIndicator, NSProgressIndicatorStyle, NSTitlebarSeparatorStyle, NSToolbar,
     NSToolbarDelegate, NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
     NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
-    NSWindowStyleMask, NSWindowToolbarStyle,
+    NSWindowStyleMask, NSWindowToolbarStyle, NSWorkspace,
 };
-use objc2_foundation::{NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string};
+use objc2_foundation::{
+    NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, NSURL, ns_string,
+};
 use parabolic_core::{
     app,
+    process::CancellationToken,
     tours::{self, Tour},
-    translation,
+    translation, update,
 };
-use std::{cell::Cell, thread};
+use std::{
+    cell::{Cell, RefCell},
+    sync::Arc,
+    thread,
+};
 
 #[derive(Debug, Default)]
 pub struct Ivars {
     checking_for_updates: Cell<bool>,
+    download_token: RefCell<CancellationToken>,
+    update: RefCell<Option<update::Info>>,
+    update_requested: Cell<bool>,
 }
 
 define_class!(
@@ -41,7 +52,7 @@ define_class!(
         #[unsafe(method_id(toolbarAllowedItemIdentifiers:))]
         fn allowed_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
             NSArray::from_slice(&[
-                ns_string!("addDownload"),
+                ns_string!("update"),
                 unsafe { NSToolbarFlexibleSpaceItemIdentifier },
                 unsafe { NSToolbarSpaceItemIdentifier },
             ])
@@ -49,7 +60,7 @@ define_class!(
 
         #[unsafe(method_id(toolbarDefaultItemIdentifiers:))]
         fn default_item_identifiers(&self, _toolbar: &NSToolbar) -> Retained<NSArray<NSString>> {
-            NSArray::from_slice(&[ns_string!("addDownload")])
+            NSArray::from_slice(&[])
         }
 
         #[unsafe(method_id(toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:))]
@@ -57,28 +68,36 @@ define_class!(
             &self,
             _toolbar: &NSToolbar,
             identifier: &NSString,
-            _will_be_inserted: bool,
+            will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
-            if identifier == ns_string!("addDownload") {
+            if identifier == ns_string!("update") {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
                 );
-                item.setLabel(&NSString::from_str(&translation::_g("Add")));
-                item.setToolTip(Some(&NSString::from_str(&translation::_g("Add Download"))));
-                item.setPaletteLabel(&NSString::from_str(&translation::_g("Add Download")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("plus"),
-                        Some(&NSString::from_str(&translation::_g("Add Download"))),
-                    )
-                    .as_deref(),
-                );
-                item.setBordered(true);
-                let target: &AnyObject = self;
-                unsafe { item.setTarget(Some(target)) }
-                unsafe { item.setAction(Some(sel!(addDownload:))) }
-                Some(item)
+                item.setLabel(&NSString::from_str(&translation::_g("Update")));
+                item.setPaletteLabel(&NSString::from_str(&translation::_g("Update")));
+                if self.ivars().update_requested.get() {
+                    let spinner = NSProgressIndicator::new(self.mtm());
+                    spinner.setStyle(NSProgressIndicatorStyle::Spinning);
+                    spinner.setControlSize(NSControlSize::Small);
+                    unsafe { spinner.startAnimation(None) };
+                    item.setToolTip(Some(&NSString::from_str(&translation::_g(
+                        "Checking for updates…",
+                    ))));
+                    item.setView(Some(&spinner));
+                    item.setBordered(false);
+                    Some(item)
+                } else {
+                    item.setImage(
+                        NSImage::imageWithSystemSymbolName_accessibilityDescription(
+                            ns_string!("desktopcomputer.and.arrow.down"),
+                            Some(&NSString::from_str(&translation::_g("Update"))),
+                        )
+                        .as_deref(),
+                    );
+                    (!will_be_inserted).then_some(item)
+                }
             } else {
                 None
             }
@@ -88,9 +107,78 @@ define_class!(
     unsafe impl NSWindowDelegate for MainWindowController {}
 
     impl MainWindowController {
-        #[unsafe(method(addDownload:))]
-        fn add_download(&self, _sender: Option<&AnyObject>) {
-            //TODO
+        #[unsafe(method(downloadUpdate:))]
+        fn download_update(&self, sender: &NSButton) {
+            if let Some(sheet) = sender.window()
+                && let Some(info) = self.ivars().update.borrow().clone()
+            {
+                let view_controller = LoadingViewController::new(
+                    ns_string!("desktopcomputer.and.arrow.down"),
+                    match info.owner() {
+                        "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
+                        "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
+                        _ => translation::_p("AppName", "Updating Parabolic"),
+                    },
+                    translation::_g("Downloading the new version…"),
+                    true,
+                    self.mtm(),
+                );
+                sheet.setContentViewController(Some(&view_controller));
+                sheet.setPreventsApplicationTerminationWhenModal(false);
+                let token = CancellationToken::new();
+                self.ivars().download_token.replace(token.clone());
+                let view_controller = Arc::new(MainThreadBound::new(view_controller, self.mtm()));
+                thread::spawn(move || {
+                    let progress = Arc::clone(&view_controller);
+                    let percent = Cell::new(0);
+                    let result = app::download_update(
+                        &info,
+                        &move |downloaded, total| {
+                            if let Some(value) = (downloaded * 100).checked_div(total)
+                                && value != percent.get()
+                            {
+                                percent.set(value);
+                                let progress = Arc::clone(&progress);
+                                DispatchQueue::main().exec_async(move || {
+                                    if let Some(mtm) = MainThreadMarker::new() {
+                                        progress.get(mtm).set_value(value as f64);
+                                    }
+                                });
+                            }
+                        },
+                        &token,
+                    );
+                    DispatchQueue::main().exec_async(move || {
+                        if let Some(mtm) = MainThreadMarker::new()
+                            && !token.is_cancelled()
+                        {
+                            if let Some(sheet) = view_controller.get(mtm).view().window()
+                                && let Some(parent) = sheet.sheetParent()
+                            {
+                                parent.endSheet(&sheet);
+                            }
+                            match result {
+                                Ok(path) => {
+                                    if info.owner() == app::REPO_OWNER {
+                                        if NSURL::from_file_path(&path).is_some_and(|url| {
+                                            NSWorkspace::sharedWorkspace().openURL(&url)
+                                        }) {
+                                            NSApplication::sharedApplication(mtm).terminate(None);
+                                        } else {
+                                            ErrorAlert::new(
+                                                translation::_g("Unable to open the disk image"),
+                                                mtm,
+                                            )
+                                            .run();
+                                        }
+                                    }
+                                }
+                                Err(error) => ErrorAlert::new(error.to_string(), mtm).run(),
+                            }
+                        }
+                    });
+                });
+            }
         }
     }
 );
@@ -139,21 +227,18 @@ impl MainWindowController {
         this
     }
 
-    pub fn check_for_updates(&self) {
+    pub fn check_for_updates(&self, requested: bool) {
+        if self.ivars().update.borrow().is_some() {
+            return;
+        }
+        if requested {
+            self.ivars().update_requested.set(true);
+            self.update_spinner();
+        }
         if self.ivars().checking_for_updates.get() {
             return;
         }
         self.ivars().checking_for_updates.set(true);
-        if let Some(window) = self.window() {
-            window.setSubtitle(&NSString::from_str(&if app::VERSION.pre.is_empty() {
-                translation::_g("Checking for updates...")
-            } else {
-                translation::_f(
-                    "Preview | {0}",
-                    &[&translation::_g("Checking for updates...")],
-                )
-            }));
-        }
         let this = MainThreadBound::new(self.retain(), self.mtm());
         thread::spawn(move || {
             let update = app::check_for_updates();
@@ -161,18 +246,31 @@ impl MainWindowController {
                 if let Some(mtm) = MainThreadMarker::new() {
                     let this = this.get(mtm);
                     this.ivars().checking_for_updates.set(false);
-                    if let Some(window) = this.window() {
-                        window.setSubtitle(&NSString::from_str(&if app::VERSION.pre.is_empty() {
-                            String::new()
-                        } else {
-                            translation::_g("Preview")
-                        }));
-                    }
+                    let requested = this.ivars().update_requested.replace(false);
+                    this.update_spinner();
                     match update {
-                        Ok(_) => {
-                            //TODO
+                        Ok(Some(info)) => this.show_update(info),
+                        Ok(None) => {
+                            if requested && let Some(window) = this.window() {
+                                let alert = NSAlert::new(mtm);
+                                alert.setMessageText(&NSString::from_str(&translation::_g(
+                                    "You're Up to Date",
+                                )));
+                                alert.setInformativeText(&NSString::from_str(&translation::_p(
+                                    "AppName",
+                                    "Parabolic and its dependencies are all up to date.",
+                                )));
+                                alert.addButtonWithTitle(&NSString::from_str(&translation::_g(
+                                    "OK",
+                                )));
+                                alert.beginSheetModalForWindow_completionHandler(&window, None);
+                            }
                         }
-                        Err(error) => ErrorAlert::new(error.to_string(), mtm).run(),
+                        Err(error) => {
+                            if requested {
+                                ErrorAlert::new(error.to_string(), mtm).run();
+                            }
+                        }
                     }
                 }
             });
@@ -182,7 +280,10 @@ impl MainWindowController {
     pub fn show_debugging_information(&self) {
         if let Some(window) = self.window() {
             let loading = NSWindow::windowWithContentViewController(&LoadingViewController::new(
-                translation::_g("Loading debugging information..."),
+                ns_string!("apple.terminal"),
+                translation::_g("Loading Debugging Information"),
+                translation::_g("Scanning your environment…"),
+                false,
                 self.mtm(),
             ));
             window.beginSheet_completionHandler(&loading, None);
@@ -201,6 +302,7 @@ impl MainWindowController {
                                     None,
                                     information,
                                     translation::_g("Done"),
+                                    false,
                                     true,
                                     mtm,
                                 ),
@@ -234,12 +336,79 @@ impl MainWindowController {
                     ),
                     translation::_g("I understand"),
                     false,
+                    false,
                     self.mtm(),
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
                     if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
                         ErrorAlert::new(error.to_string(), mtm).run();
                     }
+                })),
+            );
+        }
+    }
+
+    fn show_update(&self, info: update::Info) {
+        if let Some(window) = self.window() {
+            let mut markdown = String::new();
+            if info.owner() == app::REPO_OWNER {
+                markdown += &translation::_p(
+                    "AppName",
+                    "Save your work before downloading. When the download finishes, Parabolic will open the disk image and quit. Drag Parabolic to Applications to finish updating.",
+                );
+                markdown += "\n\n";
+            }
+            markdown += info.changelog();
+            markdown += &format!(
+                "\n\n[{}](https://github.com/{}/{}/releases/tag/{})",
+                translation::_g("View on GitHub"),
+                info.owner(),
+                info.repository(),
+                info.tag()
+            );
+            let view_controller = MarkdownViewController::new(
+                ns_string!("arrow.down.circle"),
+                match info.owner() {
+                    "denoland" => "Deno".to_owned(),
+                    "yt-dlp" => "yt-dlp".to_owned(),
+                    _ => translation::_p("AppName", "Parabolic"),
+                },
+                Some(
+                    match (info.is_prerelease(), info.owner() == app::REPO_OWNER) {
+                        (false, false) => translation::_f(
+                            "A dependency has an update available to version {0}",
+                            &[info.version()],
+                        ),
+                        (false, true) => translation::_f("Version {0}", &[info.version()]),
+                        (true, false) => translation::_f(
+                            "Preview | {0}",
+                            &[&translation::_f(
+                                "A dependency has an update available to version {0}",
+                                &[info.version()],
+                            )],
+                        ),
+                        (true, true) => translation::_f(
+                            "Preview | {0}",
+                            &[&translation::_f("Version {0}", &[info.version()])],
+                        ),
+                    },
+                ),
+                markdown,
+                translation::_g("Download"),
+                true,
+                false,
+                self.mtm(),
+            );
+            let target: &AnyObject = self;
+            view_controller.set_action(target, sel!(downloadUpdate:));
+            self.ivars().update.replace(Some(info));
+            let this = self.retain();
+            unsafe { self.showWindow(None) };
+            window.beginSheet_completionHandler(
+                &NSWindow::windowWithContentViewController(&view_controller),
+                Some(&RcBlock::new(move |_: NSModalResponse| {
+                    this.ivars().download_token.borrow().cancel();
+                    this.ivars().update.replace(None);
                 })),
             );
         }
@@ -256,6 +425,7 @@ impl MainWindowController {
                     app::CHANGELOG,
                     translation::_g("Done"),
                     false,
+                    false,
                     self.mtm(),
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
@@ -264,6 +434,23 @@ impl MainWindowController {
                     }
                 })),
             );
+        }
+    }
+
+    fn update_spinner(&self) {
+        if let Some(toolbar) = self.window().and_then(|window| window.toolbar()) {
+            let mut index = 0;
+            if let Some(position) = toolbar
+                .items()
+                .iter()
+                .position(|item| *item.itemIdentifier() == *ns_string!("update"))
+            {
+                index = position as isize;
+                toolbar.removeItemAtIndex(index);
+            }
+            if self.ivars().update_requested.get() {
+                toolbar.insertItemWithItemIdentifier_atIndex(ns_string!("update"), index);
+            }
         }
     }
 }

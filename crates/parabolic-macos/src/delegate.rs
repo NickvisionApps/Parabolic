@@ -17,10 +17,11 @@ use objc2_foundation::{
     ns_string,
 };
 use parabolic_core::{
-    app, config,
+    app, config, deno,
     tours::{self, Tour},
     translation,
     window::Theme,
+    ytdlp,
 };
 use std::cell::OnceCell;
 
@@ -61,7 +62,7 @@ define_class!(
             match config::update_options() {
                 Ok(options) => {
                     if options.automatically_check_for_updates() {
-                        self.ivars().main_window.check_for_updates();
+                        self.ivars().main_window.check_for_updates(false);
                     }
                 }
                 Err(error) => {
@@ -138,7 +139,7 @@ define_class!(
             unsafe {
                 app_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Settings…")),
-                    Some(sel!(openSettings:)),
+                    Some(sel!(showSettings:)),
                     ns_string!(","),
                 )
             };
@@ -299,6 +300,34 @@ define_class!(
                     )
                     .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
             }
+            if !app::VERSION.pre.is_empty() {
+                let developer_menu = add_submenu(
+                    &main_menu,
+                    &NSString::from_str(&translation::_g("Developer")),
+                    self.mtm(),
+                );
+                unsafe {
+                    developer_menu.addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Mark Deno as Outdated")),
+                        Some(sel!(markDenoOutdated:)),
+                        ns_string!(""),
+                    )
+                };
+                unsafe {
+                    developer_menu.addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Mark yt-dlp as Outdated")),
+                        Some(sel!(markYtdlpOutdated:)),
+                        ns_string!(""),
+                    )
+                };
+                unsafe {
+                    developer_menu.addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Reset Tours")),
+                        Some(sel!(resetTours:)),
+                        ns_string!(""),
+                    )
+                };
+            }
             let window_menu = add_submenu(
                 &main_menu,
                 &NSString::from_str(&translation::_g("Window")),
@@ -377,7 +406,17 @@ define_class!(
         #[unsafe(method(checkForUpdates:))]
         fn check_for_updates(&self, _sender: Option<&AnyObject>) {
             unsafe { self.ivars().main_window.showWindow(None) };
-            self.ivars().main_window.check_for_updates();
+            self.ivars().main_window.check_for_updates(true);
+        }
+
+        #[unsafe(method(markDenoOutdated:))]
+        fn mark_deno_outdated(&self, _sender: Option<&AnyObject>) {
+            deno::mark_outdated();
+        }
+
+        #[unsafe(method(markYtdlpOutdated:))]
+        fn mark_ytdlp_outdated(&self, _sender: Option<&AnyObject>) {
+            ytdlp::mark_outdated();
         }
 
         #[unsafe(method(openDiscussions:))]
@@ -401,13 +440,11 @@ define_class!(
             }
         }
 
-        #[unsafe(method(openSettings:))]
-        fn open_settings(&self, _sender: Option<&AnyObject>) {
-            let controller = self
-                .ivars()
-                .settings_dialog
-                .get_or_init(|| SettingsDialogController::new(self.mtm()));
-            unsafe { controller.showWindow(None) };
+        #[unsafe(method(resetTours:))]
+        fn reset_tours(&self, _sender: Option<&AnyObject>) {
+            if let Err(error) = tours::clear_all() {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
         }
 
         #[unsafe(method(showAbout:))]
@@ -446,6 +483,15 @@ define_class!(
         fn show_debugging_information(&self, _sender: Option<&AnyObject>) {
             unsafe { self.ivars().main_window.showWindow(None) };
             self.ivars().main_window.show_debugging_information();
+        }
+
+        #[unsafe(method(showSettings:))]
+        fn show_settings(&self, _sender: Option<&AnyObject>) {
+            let controller = self
+                .ivars()
+                .settings_dialog
+                .get_or_init(|| SettingsDialogController::new(self.mtm()));
+            unsafe { controller.showWindow(None) };
         }
 
         #[unsafe(method(showWhatsNew:))]

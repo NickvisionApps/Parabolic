@@ -1,13 +1,17 @@
 use objc2::{
-    AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
-    rc::Retained, runtime::AnyObject, sel,
+    AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class,
+    msg_send,
+    rc::Retained,
+    runtime::{AnyObject, Sel},
+    sel,
 };
 use objc2_app_kit::{
     NSButton, NSColor, NSControlSize, NSFont, NSFontAttributeName, NSFontDescriptorSymbolicTraits,
     NSFontWeightRegular, NSForegroundColorAttributeName, NSImage, NSImageSymbolConfiguration,
-    NSImageView, NSLinkAttributeName, NSMutableParagraphStyle, NSParagraphStyleAttributeName,
-    NSPasteboard, NSPasteboardTypeString, NSStrikethroughStyleAttributeName, NSTextAlignment,
-    NSTextField, NSTextTab, NSTextView, NSView, NSViewController,
+    NSImageView, NSLinkAttributeName, NSModalResponseCancel, NSModalResponseOK,
+    NSMutableParagraphStyle, NSParagraphStyleAttributeName, NSPasteboard, NSPasteboardTypeString,
+    NSStrikethroughStyleAttributeName, NSTextAlignment, NSTextField, NSTextTab, NSTextView, NSView,
+    NSViewController,
 };
 use objc2_foundation::{
     NSArray, NSAttributedString, NSAttributedStringMarkdownInterpretedSyntax,
@@ -18,10 +22,13 @@ use objc2_foundation::{
     ns_string,
 };
 use parabolic_core::translation;
+use std::cell::OnceCell;
 
 #[derive(Debug)]
 pub struct Ivars {
+    action: OnceCell<(Retained<AnyObject>, Sel)>,
     button: String,
+    cancellable: bool,
     copyable: bool,
     heading: String,
     markdown: String,
@@ -39,6 +46,15 @@ define_class!(
     unsafe impl NSObjectProtocol for MarkdownViewController {}
 
     impl MarkdownViewController {
+        #[unsafe(method(cancel:))]
+        fn cancel(&self, _sender: &NSButton) {
+            if let Some(sheet) = self.view().window()
+                && let Some(parent) = sheet.sheetParent()
+            {
+                parent.endSheet_returnCode(&sheet, NSModalResponseCancel);
+            }
+        }
+
         #[unsafe(method(copyText:))]
         fn copy_text(&self, _sender: &NSButton) {
             let pasteboard = NSPasteboard::generalPasteboard();
@@ -53,7 +69,7 @@ define_class!(
             if let Some(sheet) = self.view().window()
                 && let Some(parent) = sheet.sheetParent()
             {
-                parent.endSheet(&sheet);
+                parent.endSheet_returnCode(&sheet, NSModalResponseOK);
             }
         }
 
@@ -293,6 +309,10 @@ define_class!(
                     self.mtm(),
                 )
             };
+            if let Some((target, action)) = self.ivars().action.get() {
+                unsafe { done_button.setTarget(Some(target)) };
+                unsafe { done_button.setAction(Some(*action)) };
+            }
             done_button.setControlSize(NSControlSize::ExtraLarge);
             done_button.setKeyEquivalent(ns_string!("\r"));
             let view = NSView::new(self.mtm());
@@ -333,7 +353,8 @@ define_class!(
                 constraint.setActive(true);
             }
             if let Some(text) = &self.ivars().subtitle {
-                let subtitle = NSTextField::labelWithString(&NSString::from_str(text), self.mtm());
+                let subtitle =
+                    NSTextField::wrappingLabelWithString(&NSString::from_str(text), self.mtm());
                 subtitle.setTextColor(Some(&NSColor::secondaryLabelColor()));
                 subtitle.setTranslatesAutoresizingMaskIntoConstraints(false);
                 view.addSubview(&subtitle);
@@ -344,6 +365,9 @@ define_class!(
                     subtitle
                         .leadingAnchor()
                         .constraintEqualToAnchor(&heading.leadingAnchor()),
+                    subtitle
+                        .trailingAnchor()
+                        .constraintEqualToAnchor_constant(&view.trailingAnchor(), -60.0),
                     scroll_view
                         .topAnchor()
                         .constraintEqualToAnchor_constant(&subtitle.bottomAnchor(), 20.0),
@@ -355,6 +379,31 @@ define_class!(
                     .topAnchor()
                     .constraintEqualToAnchor_constant(&heading.bottomAnchor(), 20.0)
                     .setActive(true);
+            }
+            if self.ivars().cancellable {
+                let cancel_button = unsafe {
+                    NSButton::buttonWithTitle_target_action(
+                        &NSString::from_str(&translation::_g("Cancel")),
+                        Some(target),
+                        Some(sel!(cancel:)),
+                        self.mtm(),
+                    )
+                };
+                cancel_button.setControlSize(NSControlSize::ExtraLarge);
+                cancel_button.setKeyEquivalent(ns_string!("\u{1b}"));
+                cancel_button.setTranslatesAutoresizingMaskIntoConstraints(false);
+                view.addSubview(&cancel_button);
+                for constraint in [
+                    cancel_button.widthAnchor().constraintEqualToConstant(128.0),
+                    cancel_button
+                        .trailingAnchor()
+                        .constraintEqualToAnchor_constant(&done_button.leadingAnchor(), -12.0),
+                    cancel_button
+                        .bottomAnchor()
+                        .constraintEqualToAnchor_constant(&view.bottomAnchor(), -20.0),
+                ] {
+                    constraint.setActive(true);
+                }
             }
             if self.ivars().copyable {
                 let copy_button = unsafe {
@@ -386,17 +435,21 @@ define_class!(
 );
 
 impl MarkdownViewController {
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         symbol: &'static NSString,
         heading: impl Into<String>,
         subtitle: Option<String>,
         markdown: impl Into<String>,
         button: impl Into<String>,
+        cancellable: bool,
         copyable: bool,
         mtm: MainThreadMarker,
     ) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(Ivars {
+            action: OnceCell::new(),
             button: button.into(),
+            cancellable,
             copyable,
             heading: heading.into(),
             markdown: markdown.into(),
@@ -404,5 +457,9 @@ impl MarkdownViewController {
             symbol,
         });
         unsafe { msg_send![super(this), init] }
+    }
+
+    pub fn set_action(&self, target: &AnyObject, action: Sel) {
+        let _ = self.ivars().action.set((target.retain(), action));
     }
 }

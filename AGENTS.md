@@ -34,6 +34,7 @@ Shared by the front ends:
 - Import core modules and call through them (`config::window_options()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
+- Write an ellipsis as the single character `…`, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
 - A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
 - Say "Remove", not "Delete", for taking something out of the app, such as a saved argument. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
 - Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off.
