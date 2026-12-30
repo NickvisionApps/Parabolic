@@ -128,6 +128,7 @@ define_class!(
                 let token = CancellationToken::new();
                 self.ivars().download_token.replace(token.clone());
                 let view_controller = Arc::new(MainThreadBound::new(view_controller, self.mtm()));
+                let this = MainThreadBound::new(self.retain(), self.mtm());
                 thread::spawn(move || {
                     let progress = Arc::clone(&view_controller);
                     let percent = Cell::new(0);
@@ -170,6 +171,30 @@ define_class!(
                                                 mtm,
                                             )
                                             .run();
+                                        }
+                                    } else {
+                                        let name = if info.owner() == "denoland" {
+                                            "Deno"
+                                        } else {
+                                            "yt-dlp"
+                                        };
+                                        if let Some(window) = this.get(mtm).window() {
+                                            let alert = NSAlert::new(mtm);
+                                            alert.setMessageText(&NSString::from_str(
+                                                &translation::_f("{0} Updated", &[&name]),
+                                            ));
+                                            alert.setInformativeText(&NSString::from_str(
+                                                &translation::_f(
+                                                    "{0} was updated to version {1}.",
+                                                    &[&name, info.version()],
+                                                ),
+                                            ));
+                                            alert.addButtonWithTitle(&NSString::from_str(
+                                                &translation::_g("OK"),
+                                            ));
+                                            alert.beginSheetModalForWindow_completionHandler(
+                                                &window, None,
+                                            );
                                         }
                                     }
                                 }
@@ -233,7 +258,14 @@ impl MainWindowController {
         }
         if requested {
             self.ivars().update_requested.set(true);
-            self.update_spinner();
+            if let Some(toolbar) = self.window().and_then(|window| window.toolbar())
+                && !toolbar
+                    .items()
+                    .iter()
+                    .any(|item| *item.itemIdentifier() == *ns_string!("update"))
+            {
+                toolbar.insertItemWithItemIdentifier_atIndex(ns_string!("update"), 0);
+            }
         }
         if self.ivars().checking_for_updates.get() {
             return;
@@ -247,18 +279,25 @@ impl MainWindowController {
                     let this = this.get(mtm);
                     this.ivars().checking_for_updates.set(false);
                     let requested = this.ivars().update_requested.replace(false);
-                    this.update_spinner();
+                    if let Some(toolbar) = this.window().and_then(|window| window.toolbar())
+                        && let Some(index) = toolbar
+                            .items()
+                            .iter()
+                            .position(|item| *item.itemIdentifier() == *ns_string!("update"))
+                    {
+                        toolbar.removeItemAtIndex(index as isize);
+                    }
                     match update {
                         Ok(Some(info)) => this.show_update(info),
                         Ok(None) => {
                             if requested && let Some(window) = this.window() {
                                 let alert = NSAlert::new(mtm);
                                 alert.setMessageText(&NSString::from_str(&translation::_g(
-                                    "You're Up to Date",
+                                    "No Update Available",
                                 )));
                                 alert.setInformativeText(&NSString::from_str(&translation::_p(
                                     "AppName",
-                                    "Parabolic and its dependencies are all up to date.",
+                                    "You are running the latest version of Parabolic and its dependencies.",
                                 )));
                                 alert.addButtonWithTitle(&NSString::from_str(&translation::_g(
                                     "OK",
@@ -376,14 +415,14 @@ impl MainWindowController {
                 Some(
                     match (info.is_prerelease(), info.owner() == app::REPO_OWNER) {
                         (false, false) => translation::_f(
-                            "A dependency has an update available to version {0}",
+                            "A dependency has an update available to version {0}.",
                             &[info.version()],
                         ),
                         (false, true) => translation::_f("Version {0}", &[info.version()]),
                         (true, false) => translation::_f(
                             "Preview | {0}",
                             &[&translation::_f(
-                                "A dependency has an update available to version {0}",
+                                "A dependency has an update available to version {0}.",
                                 &[info.version()],
                             )],
                         ),
@@ -434,23 +473,6 @@ impl MainWindowController {
                     }
                 })),
             );
-        }
-    }
-
-    fn update_spinner(&self) {
-        if let Some(toolbar) = self.window().and_then(|window| window.toolbar()) {
-            let mut index = 0;
-            if let Some(position) = toolbar
-                .items()
-                .iter()
-                .position(|item| *item.itemIdentifier() == *ns_string!("update"))
-            {
-                index = position as isize;
-                toolbar.removeItemAtIndex(index);
-            }
-            if self.ivars().update_requested.get() {
-                toolbar.insertItemWithItemIdentifier_atIndex(ns_string!("update"), index);
-            }
         }
     }
 }

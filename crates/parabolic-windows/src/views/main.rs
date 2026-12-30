@@ -43,6 +43,12 @@ pub enum Dialog {
     UpdateDownloading(Box<update::Info>, u64),
 }
 
+#[derive(Debug)]
+enum MainViewInfoBar {
+    DependencyUpdated(Box<update::Info>),
+    UpToDate,
+}
+
 #[derive(Debug, Clone)]
 pub enum MainViewMessage {
     DebuggingInformationLoaded(String),
@@ -50,17 +56,17 @@ pub enum MainViewMessage {
     DialogClosed(ContentDialogResult),
     LegalDisclaimerClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
+    InfoBarClosed,
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
     NavigationPaneTagChanged(Option<String>),
     NavigationPaneToggleRequested,
     ThemeChanged,
     UpdateChecked(Option<update::Info>),
-    UpdateDownloaded(Option<PathBuf>, process::CancellationToken),
+    UpdateDownloaded(Box<update::Info>, PathBuf, process::CancellationToken),
     UpdateDownloadFailed(String, process::CancellationToken),
     UpdateDownloadProgressed(u64, process::CancellationToken),
     UpdateError(String),
-    UpToDateClosed,
     WindowPlacementChanged(WindowPlacement),
     WindowResized(f64),
 }
@@ -77,19 +83,19 @@ pub struct MainView {
     content_alignment: ContentAlignment,
     dialog: Option<Dialog>,
     download_token: process::CancellationToken,
+    info_bar: Option<MainViewInfoBar>,
     navigation_current_page: MainViewPage,
     navigation_page_history: Vec<MainViewPage>,
     navigation_pane_open: bool,
     pending_update: Option<Box<update::Info>>,
     show_legal_disclaimer: bool,
-    show_up_to_date: bool,
     update_requested: bool,
 }
 
 impl MainView {
     fn check_for_updates(&mut self, requested: bool, context: &ComponentContext<Self>) {
         if requested {
-            self.show_up_to_date = false;
+            self.info_bar = None;
             self.update_requested = true;
         }
         if self.checking_for_updates {
@@ -128,10 +134,7 @@ impl MainView {
                 },
                 &token,
             ) {
-                Ok(path) => MainViewMessage::UpdateDownloaded(
-                    (info.owner() == app::REPO_OWNER).then_some(path),
-                    token,
-                ),
+                Ok(path) => MainViewMessage::UpdateDownloaded(Box::new(info), path, token),
                 Err(error) => MainViewMessage::UpdateDownloadFailed(error.to_string(), token),
             }
         });
@@ -149,12 +152,12 @@ impl Component for MainView {
                 content_alignment: ContentAlignment::Right,
                 dialog: Some(Dialog::Error(error.to_string())),
                 download_token: process::CancellationToken::default(),
+                info_bar: None,
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
                 pending_update: None,
                 show_legal_disclaimer: false,
-                show_up_to_date: false,
                 update_requested: false,
             };
         }
@@ -165,12 +168,12 @@ impl Component for MainView {
                     content_alignment: ContentAlignment::Right,
                     dialog: None,
                     download_token: process::CancellationToken::default(),
+                    info_bar: None,
                     navigation_current_page: MainViewPage::Home,
                     navigation_page_history: Vec::new(),
                     navigation_pane_open: true,
                     pending_update: None,
                     show_legal_disclaimer: false,
-                    show_up_to_date: false,
                     update_requested: false,
                 };
                 match tours::is_completed(Tour::LegalDisclaimer, false) {
@@ -192,12 +195,12 @@ impl Component for MainView {
                 content_alignment: ContentAlignment::Right,
                 dialog: Some(Dialog::Error(error.to_string())),
                 download_token: process::CancellationToken::default(),
+                info_bar: None,
                 navigation_current_page: MainViewPage::Home,
                 navigation_page_history: Vec::new(),
                 navigation_pane_open: true,
                 pending_update: None,
                 show_legal_disclaimer: false,
-                show_up_to_date: false,
                 update_requested: false,
             },
         }
@@ -285,6 +288,7 @@ impl Component for MainView {
                 "updates" => self.check_for_updates(true, context),
                 _ => {}
             },
+            MainViewMessage::InfoBarClosed => self.info_bar = None,
             MainViewMessage::NavigationPaneBackRequested => {
                 if let Some(previous_page) = self.navigation_page_history.pop() {
                     self.navigation_current_page = previous_page;
@@ -309,21 +313,25 @@ impl Component for MainView {
             }
             MainViewMessage::ThemeChanged => {}
             MainViewMessage::UpdateChecked(info) => {
-                self.show_up_to_date = self.update_requested && info.is_none();
+                if self.update_requested && info.is_none() {
+                    self.info_bar = Some(MainViewInfoBar::UpToDate);
+                }
                 self.pending_update = info.map(Box::new);
                 self.checking_for_updates = false;
                 self.update_requested = false;
             }
-            MainViewMessage::UpdateDownloaded(installer, token) => {
+            MainViewMessage::UpdateDownloaded(info, path, token) => {
                 if !token.is_cancelled() {
                     self.dialog = None;
-                    if let Some(installer) = installer {
-                        match Command::new(installer).spawn() {
+                    if info.owner() == app::REPO_OWNER {
+                        match Command::new(path).spawn() {
                             Ok(_) => {
                                 let _ = context.close_window();
                             }
                             Err(error) => self.dialog = Some(Dialog::Error(error.to_string())),
                         }
+                    } else {
+                        self.info_bar = Some(MainViewInfoBar::DependencyUpdated(info));
                     }
                 }
             }
@@ -346,7 +354,6 @@ impl Component for MainView {
                 self.checking_for_updates = false;
                 self.update_requested = false;
             }
-            MainViewMessage::UpToDateClosed => self.show_up_to_date = false,
             MainViewMessage::WindowPlacementChanged(placement) => match config::window_options() {
                 Ok(mut options) => {
                     options.set_geometry(WindowGeometry::with_position(
@@ -578,14 +585,29 @@ impl Component for MainView {
                     .vertical_alignment(VerticalAlignment::Bottom)
                     .margin(Thickness::new(0.0, 0.0, 0.0, 12.0))
                     .severity(InfoBarSeverity::Success)
-                    .title(translation::_g("You're Up to Date"))
-                    .message(translation::_p(
-                        "AppName",
-                        "Parabolic and its dependencies are all up to date.",
-                    ))
+                    .title(match &self.info_bar {
+                        Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
+                            "{0} Updated",
+                            &[&if info.owner() == "denoland" { "Deno" } else { "yt-dlp" }],
+                        ),
+                        _ => translation::_g("No Update Available"),
+                    })
+                    .message(match &self.info_bar {
+                        Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
+                            "{0} was updated to version {1}.",
+                            &[
+                                &if info.owner() == "denoland" { "Deno" } else { "yt-dlp" },
+                                info.version(),
+                            ],
+                        ),
+                        _ => translation::_p(
+                            "AppName",
+                            "You are running the latest version of Parabolic and its dependencies.",
+                        ),
+                    })
                     .is_closable(true)
-                    .is_open(self.show_up_to_date)
-                    .on_closed(context.message(MainViewMessage::UpToDateClosed)),
+                    .is_open(self.info_bar.is_some())
+                    .on_closed(context.message(MainViewMessage::InfoBarClosed)),
             ))
             .content_dialog(match &self.dialog {
                 Some(Dialog::About) => ContentDialog::new()
@@ -695,7 +717,7 @@ impl Component for MainView {
                                                 info.owner() == app::REPO_OWNER,
                                             ) {
                                                 (false, false) => translation::_f(
-                                                    "A dependency has an update available to version {0}",
+                                                    "A dependency has an update available to version {0}.",
                                                     &[info.version()],
                                                 ),
                                                 (false, true) => {
@@ -704,7 +726,7 @@ impl Component for MainView {
                                                 (true, false) => translation::_f(
                                                     "Preview | {0}",
                                                     &[&translation::_f(
-                                                        "A dependency has an update available to version {0}",
+                                                        "A dependency has an update available to version {0}.",
                                                         &[info.version()],
                                                     )],
                                                 ),
