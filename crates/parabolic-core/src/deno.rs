@@ -1,4 +1,4 @@
-use crate::{dependencies, update};
+use crate::{dependencies, process::CancellationToken, update};
 use semver::Version;
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
@@ -67,9 +67,10 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 pub fn download_update(
     update: &update::Info,
     progress: &update::ProgressCallback,
+    cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
-    let downloaded = update::download_update(update, &directory, progress)?;
+    let downloaded = update::download_update(update, &directory, progress, cancellation_token)?;
     let mut archive = zip::ZipArchive::new(downloaded.reopen()?)?;
     let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
     if !executable.is_file() {

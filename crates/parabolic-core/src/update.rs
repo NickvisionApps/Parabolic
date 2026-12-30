@@ -1,4 +1,4 @@
-use crate::{dependencies, network};
+use crate::{dependencies, network, process::CancellationToken};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -17,6 +17,8 @@ pub type ProgressCallback = dyn Fn(u64, u64);
 pub enum Error {
     #[error("the cache directory could not be determined")]
     CacheDirectory,
+    #[error("the operation was cancelled")]
+    Cancelled,
     #[error("the downloaded update does not match its checksum")]
     DigestMismatch,
     #[error("the repository name is invalid")]
@@ -270,6 +272,7 @@ pub fn download_update(
     update: &Info,
     directory: &Path,
     progress: &ProgressCallback,
+    cancellation_token: &CancellationToken,
 ) -> Result<NamedTempFile, Error> {
     fs::create_dir_all(directory)?;
     let mut temporary = NamedTempFile::new_in(directory)?;
@@ -283,6 +286,9 @@ pub fn download_update(
     let mut buffer = [0; 65536];
     let total = response.content_length().unwrap_or_default();
     loop {
+        if cancellation_token.is_cancelled() {
+            return Err(Error::Cancelled);
+        }
         let bytes_read = response.read(&mut buffer)?;
         if bytes_read == 0 {
             break;

@@ -1,4 +1,4 @@
-use crate::{app, config, deno, dependencies, ffmpeg, keyring, update};
+use crate::{app, config, deno, dependencies, ffmpeg, keyring, process::CancellationToken, update};
 use semver::Version;
 use serde::Deserialize;
 #[cfg(target_family = "unix")]
@@ -215,9 +215,10 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 pub fn download_update(
     update: &update::Info,
     progress: &update::ProgressCallback,
+    cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
-    let temporary = update::download_update(update, &directory, progress)?;
+    let temporary = update::download_update(update, &directory, progress, cancellation_token)?;
     #[cfg(target_family = "unix")]
     temporary
         .as_file()

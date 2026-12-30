@@ -1,4 +1,7 @@
-use crate::{aria2, config, database, deno, ffmpeg, network, translation, update, ytdlp};
+use crate::{
+    aria2, config, database, deno, ffmpeg, network, process::CancellationToken, translation,
+    update, ytdlp,
+};
 use semver::Version;
 use serde_json::Value;
 use std::{
@@ -245,10 +248,15 @@ pub fn debugging_information() -> String {
 pub fn download_update(
     update: &update::Info,
     progress: &update::ProgressCallback,
+    cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
     match update.owner() {
-        "denoland" => Ok(deno::download_update(update, progress)?),
-        "yt-dlp" => Ok(ytdlp::download_update(update, progress)?),
+        "denoland" => Ok(deno::download_update(update, progress, cancellation_token)?),
+        "yt-dlp" => Ok(ytdlp::download_update(
+            update,
+            progress,
+            cancellation_token,
+        )?),
         REPO_OWNER => {
             let directory = dirs::cache_dir()
                 .ok_or(Error::CacheDirectory)?
@@ -259,7 +267,7 @@ pub fn download_update(
                     .file_name()
                     .ok_or(Error::InvalidAsset)?,
             );
-            update::download_update(update, &directory, progress)?
+            update::download_update(update, &directory, progress, cancellation_token)?
                 .persist(&destination)
                 .map_err(|error| error.error)?;
             Ok(destination)
