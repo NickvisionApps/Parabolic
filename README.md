@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎬 Parabolic
+<img src="resources/org.nickvision.tubeconverter.svg" alt="Parabolic icon" width="128" height="128">
+
+# Parabolic
 
 ### *A powerful yt-dlp frontend*
 
