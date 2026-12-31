@@ -1,6 +1,9 @@
 use crate::{
-    aria2, config, database, deno, ffmpeg, network, process::CancellationToken, translation,
-    update, ytdlp,
+    aria2,
+    config::{self, Configure},
+    database, deno, ffmpeg, network,
+    process::CancellationToken,
+    translation, update, ytdlp,
 };
 use semver::Version;
 use serde_json::Value;
@@ -96,7 +99,7 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
                 any(target_arch = "aarch64", target_arch = "x86_64")
             )))]
             compile_error!("unsupported platform"),
-            config::update_options()?.allow_preview_updates(),
+            update::Options::load()?.allow_preview_updates(),
             false,
         )?
         .filter(|update| update.version().cmp_precedence(&VERSION).is_gt())
@@ -120,7 +123,7 @@ pub fn debugging_information() -> String {
         sys_locale::get_locale().unwrap_or_else(|| "unknown".to_owned()),
         translation::current_language()
     );
-    match config::network_options() {
+    match network::Options::load() {
         Ok(options) => {
             report += &format!(
                 "- Proxy Source: `{}`\n",
@@ -217,7 +220,7 @@ pub fn debugging_information() -> String {
         Err(error) => report += &format!("- Error: `{error}`\n"),
     }
     report += "\n## Settings\n";
-    match config::get_all_raw() {
+    match config::all_rows() {
         Ok(settings) => {
             if settings.is_empty() {
                 report += "- `[Default]`\n";

@@ -91,6 +91,15 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
     Ok(())
 }
 
+pub fn all() -> Result<Vec<Record>, Error> {
+    let connection = database::connect()?;
+    let mut statement =
+        connection.prepare("SELECT id, entry, credential_required FROM recovery ORDER BY id")?;
+    Ok(statement
+        .query_map([], Record::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
+}
+
 pub fn clear() -> Result<(), Error> {
     database::connect()?.execute("DELETE FROM recovery", [])?;
     Ok(())
@@ -121,15 +130,6 @@ pub fn get(id: u32) -> Result<Record, Error> {
         }
     }
     Ok(record)
-}
-
-pub fn get_all() -> Result<Vec<Record>, Error> {
-    let connection = database::connect()?;
-    let mut statement =
-        connection.prepare("SELECT id, entry, credential_required FROM recovery ORDER BY id")?;
-    Ok(statement
-        .query_map([], Record::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
 pub fn remove(id: u32) -> Result<(), Error> {

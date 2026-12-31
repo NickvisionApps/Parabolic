@@ -5,7 +5,7 @@ use crate::{
     },
     helpers::traits::ComboBoxExt,
 };
-use parabolic_core::{config, network, translation};
+use parabolic_core::{config::Configure, network, translation};
 use std::{path::PathBuf, rc::Rc};
 use windows_pickers::OpenFilePicker;
 use windows_reactor::{
@@ -42,34 +42,24 @@ impl NetworkView {
     }
 
     fn clear_cookies_file(&mut self) {
-        self.error = config::network_options()
-            .and_then(|mut options| {
-                options.set_cookies_path(PathBuf::new());
-                config::set_network_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            network::Options::configure(|options| options.set_cookies_path(PathBuf::new()))
+                .err()
+                .map(|error| error.to_string());
     }
 
     fn on_cookies_browser_selected(&mut self, index: Option<usize>) {
         if let Some(browser) = ComboBox::selected_variant(index) {
-            self.error = config::network_options()
-                .and_then(|mut options| {
-                    options.set_cookies_browser(browser);
-                    config::set_network_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                network::Options::configure(|options| options.set_cookies_browser(browser))
+                    .err()
+                    .map(|error| error.to_string());
         }
     }
 
     fn on_cookies_file_chosen(&mut self, path: Option<PathBuf>) {
         if let Some(path) = path {
-            self.error = config::network_options()
-                .and_then(|mut options| {
-                    options.set_cookies_path(path);
-                    config::set_network_options(options)
-                })
+            self.error = network::Options::configure(|options| options.set_cookies_path(path))
                 .err()
                 .map(|error| error.to_string());
         }
@@ -84,11 +74,7 @@ impl NetworkView {
     }
 
     fn on_proxy_url_changed(&mut self, url: Rc<str>) {
-        self.error = config::network_options()
-            .and_then(|mut options| {
-                options.set_proxy_url(url.to_string());
-                config::set_network_options(options)
-            })
+        self.error = network::Options::configure(|options| options.set_proxy_url(url.to_string()))
             .err()
             .map(|error| error.to_string());
     }
@@ -100,7 +86,7 @@ impl Component for NetworkView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::network_options()
+            error: network::Options::load()
                 .err()
                 .map(|error| error.to_string()),
         }
@@ -121,7 +107,7 @@ impl Component for NetworkView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::network_options().unwrap_or_default();
+        let options = network::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("Network"))
@@ -220,7 +206,7 @@ impl Component for NetworkView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| NetworkViewMessage::DialogClosed))
                 .view(),
         )

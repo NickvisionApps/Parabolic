@@ -145,7 +145,7 @@ define_class!(
                                             NSApplication::sharedApplication(mtm).terminate(None);
                                         } else {
                                             ErrorAlert::new(
-                                                translation::_g("Unable to open the disk image"),
+                                                &translation::_g("Unable to open the disk image"),
                                                 mtm,
                                             )
                                             .run();
@@ -176,7 +176,7 @@ define_class!(
                                         }
                                     }
                                 }
-                                Err(error) => ErrorAlert::new(error.to_string(), mtm).run(),
+                                Err(error) => ErrorAlert::new(&error, mtm).run(),
                             }
                         }
                     });
@@ -336,7 +336,7 @@ impl MainWindowController {
                         }
                         Err(error) => {
                             if requested {
-                                ErrorAlert::new(error.to_string(), mtm).run();
+                                ErrorAlert::new(&error, mtm).run();
                             }
                         }
                     }
@@ -409,7 +409,7 @@ impl MainWindowController {
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
                     if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
-                        ErrorAlert::new(error.to_string(), mtm).run();
+                        ErrorAlert::new(&error, mtm).run();
                     }
                 })),
             );
@@ -432,7 +432,7 @@ impl MainWindowController {
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
                     if let Err(error) = tours::complete(Tour::Changelog) {
-                        ErrorAlert::new(error.to_string(), mtm).run();
+                        ErrorAlert::new(&error, mtm).run();
                     }
                 })),
             );

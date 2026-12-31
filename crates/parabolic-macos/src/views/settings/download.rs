@@ -17,7 +17,7 @@ use objc2_app_kit::{
     NSTextFieldDelegate, NSView, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString};
-use parabolic_core::{config, translation};
+use parabolic_core::{config::Configure, download, translation};
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
@@ -40,12 +40,11 @@ define_class!(
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
-                && let Err(error) = config::download_options().and_then(|mut options| {
-                    options.set_ytdlp_arguments(field.stringValue().to_string());
-                    config::set_download_options(options)
+                && let Err(error) = download::Options::configure(|options| {
+                    options.set_ytdlp_arguments(field.stringValue().to_string())
                 })
             {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }
@@ -56,7 +55,7 @@ define_class!(
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
-            match config::download_options() {
+            match download::Options::load() {
                 Ok(options) => {
                     let max_downloads_control = NumberControl::new(
                         options.max_number_of_active_downloads(),
@@ -205,7 +204,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -222,31 +221,28 @@ define_class!(
 
         #[unsafe(method(maxDownloadsChanged:))]
         fn on_max_downloads_changed(&self, sender: &NumberControl) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
-                options.set_max_number_of_active_downloads(sender.value());
-                config::set_download_options(options)
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_max_number_of_active_downloads(sender.value())
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(overwriteExistingFilesChanged:))]
         fn on_overwrite_existing_files_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
-                options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
-                config::set_download_options(options)
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(preventSuspendChanged:))]
         fn on_prevent_suspend_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
-                options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
-                config::set_download_options(options)
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_prevent_suspend(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
@@ -257,32 +253,29 @@ define_class!(
 
         #[unsafe(method(translateMetadataChanged:))]
         fn on_translate_metadata_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
+            if let Err(error) = download::Options::configure(|options| {
                 options
                     .set_translate_metadata_and_chapters(sender.state() == NSControlStateValueOn);
-                config::set_download_options(options)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(usePartFilesChanged:))]
         fn on_use_part_files_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
-                options.set_use_part_files(sender.state() == NSControlStateValueOn);
-                config::set_download_options(options)
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_use_part_files(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(useSponsorblockChanged:))]
         fn on_use_sponsorblock_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::download_options().and_then(|mut options| {
-                options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
-                config::set_download_options(options)
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_use_sponsorblock(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }
@@ -295,11 +288,8 @@ impl DownloadViewController {
     }
 
     fn save_speed_limit(&self, value: Option<i32>) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_speed_limit(value);
-            config::set_download_options(options)
-        }) {
-            ErrorAlert::new(error.to_string(), self.mtm()).run();
+        if let Err(error) = download::Options::configure(|options| options.set_speed_limit(value)) {
+            ErrorAlert::new(&error, self.mtm()).run();
         }
     }
 }

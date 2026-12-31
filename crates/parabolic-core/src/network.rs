@@ -1,4 +1,7 @@
-use crate::{config, cookies};
+use crate::{
+    config::{self, Configure},
+    cookies,
+};
 #[cfg(target_os = "linux")]
 use gio::prelude::ProxyResolverExt;
 use reqwest::{Proxy, blocking::Client};
@@ -63,6 +66,10 @@ impl Options {
     pub fn set_proxy_url(&mut self, value: impl Into<String>) {
         self.proxy_url = value.into();
     }
+}
+
+impl Configure for Options {
+    const KEY: &str = "network_options";
 }
 
 impl Default for Options {
@@ -138,7 +145,7 @@ pub fn normalize_url(url: &str) -> Option<String> {
 }
 
 pub fn proxy_url() -> Result<String, Error> {
-    let options = config::network_options()?;
+    let options = Options::load()?;
     if options.proxy_url().is_empty() {
         Ok(system_proxy_url().unwrap_or_default())
     } else {

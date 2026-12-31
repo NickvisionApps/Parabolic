@@ -9,10 +9,12 @@ use crate::{
     },
 };
 use parabolic_core::{
-    app, config, deno, process,
+    app,
+    config::Configure,
+    deno, process,
     tours::{self, Tour},
     translation, update,
-    window::{Theme, WindowGeometry},
+    window::{self, Theme, WindowGeometry},
     ytdlp,
 };
 use std::{env, path::PathBuf, process::Command, rc::Rc};
@@ -255,20 +257,16 @@ impl MainView {
     }
 
     fn on_window_placement_changed(&mut self, placement: WindowPlacement) {
-        match config::window_options() {
-            Ok(mut options) => {
-                options.set_geometry(WindowGeometry::with_position(
-                    placement.width,
-                    placement.height,
-                    placement.x,
-                    placement.y,
-                    placement.maximized,
-                ));
-                if let Err(error) = config::set_window_options(options) {
-                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
-                }
-            }
-            Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
+        if let Err(error) = window::Options::configure(|options| {
+            options.set_geometry(WindowGeometry::with_position(
+                placement.width,
+                placement.height,
+                placement.x,
+                placement.y,
+                placement.maximized,
+            ))
+        }) {
+            self.dialog = Some(MainViewDialog::Error(error.to_string()));
         }
     }
 
@@ -350,7 +348,7 @@ impl Component for MainView {
             }
             Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
         }
-        match config::update_options() {
+        match update::Options::load() {
             Ok(options) => {
                 if options.automatically_check_for_updates() {
                     this.check_for_updates(false, context);
@@ -434,7 +432,7 @@ impl Component for MainView {
     }
 
     fn view(&self, _input: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let window_options = config::window_options().unwrap_or_default();
+        let window_options = window::Options::load().unwrap_or_default();
         context.window_title(translation::_p("AppName", "Parabolic"));
         context.window_visuals(
             WindowVisuals::new()
@@ -732,7 +730,7 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(MainViewDialog::Error(error)) => ErrorDialog::new()
-                    .error(Some(error.clone()))
+                    .error(Some(error))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(MainViewDialog::Loading) => LoadingDialog::new()

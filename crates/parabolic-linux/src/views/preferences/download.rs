@@ -8,7 +8,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, cookies, translation};
+use parabolic_core::{aria2, config::Configure, cookies, download, network, translation};
 use std::path::PathBuf;
 
 pub mod imp {
@@ -34,7 +34,7 @@ pub mod imp {
             let downloads_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Downloads"))
                 .build();
-            match config::download_options() {
+            match download::Options::load() {
                 Ok(options) => {
                     let running_row = adw::SpinRow::with_range(1.0, 10.0, 1.0);
                     running_row.set_title(&translation::_g("Max Number of Running Downloads"));
@@ -150,7 +150,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -158,7 +158,7 @@ pub mod imp {
             let network_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Network"))
                 .build();
-            match config::network_options() {
+            match network::Options::load() {
                 Ok(options) => {
                     let browser_row = adw::ComboRow::builder()
                         .title(translation::_g("Cookies from Browser"))
@@ -241,7 +241,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -249,7 +249,7 @@ pub mod imp {
             let aria_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("aria2"))
                 .build();
-            match config::aria2_options() {
+            match aria2::Options::load() {
                 Ok(options) => {
                     let aria_row = adw::ExpanderRow::builder()
                         .title(translation::_g("Use aria2c"))
@@ -294,7 +294,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -341,9 +341,8 @@ impl PrbDownloadPage {
                 {
                     Ok(file) => {
                         if let Some(path) = file.path() {
-                            match config::network_options().and_then(|mut options| {
-                                options.set_cookies_path(&path);
-                                config::set_network_options(options)
+                            match network::Options::configure(|options| {
+                                options.set_cookies_path(&path)
                             }) {
                                 Ok(()) => {
                                     file_label.set_label(
@@ -351,15 +350,13 @@ impl PrbDownloadPage {
                                     );
                                     clear_button.set_sensitive(true);
                                 }
-                                Err(error) => {
-                                    PrbErrorDialog::new(&error.to_string()).present(Some(&page))
-                                }
+                                Err(error) => PrbErrorDialog::new(&error).present(Some(&page)),
                             }
                         }
                     }
                     Err(error) => {
                         if !error.matches(gtk::DialogError::Dismissed) {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&page));
+                            PrbErrorDialog::new(&error).present(Some(&page));
                         }
                     }
                 }
@@ -368,143 +365,121 @@ impl PrbDownloadPage {
     }
 
     fn clear_cookies_file(&self, file_label: &gtk::Label, clear_button: &gtk::Button) {
-        match config::network_options().and_then(|mut options| {
-            options.set_cookies_path(PathBuf::new());
-            config::set_network_options(options)
-        }) {
+        match network::Options::configure(|options| options.set_cookies_path(PathBuf::new())) {
             Ok(()) => {
                 file_label.set_label(&translation::_g("No file selected"));
                 clear_button.set_sensitive(false);
             }
-            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
         }
     }
 
     fn on_cookies_browser_selected(&self, browser: Option<cookies::Browser>) {
         if let Some(browser) = browser
-            && let Err(error) = config::network_options().and_then(|mut options| {
-                options.set_cookies_browser(browser);
-                config::set_network_options(options)
-            })
+            && let Err(error) =
+                network::Options::configure(|options| options.set_cookies_browser(browser))
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_limit_download_speed_toggled(&self, value: bool, speed_limit: f64) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_speed_limit(value.then_some(speed_limit as i32));
-            config::set_download_options(options)
+        if let Err(error) = download::Options::configure(|options| {
+            options.set_speed_limit(value.then_some(speed_limit as i32))
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_max_connections_changed(&self, value: f64) {
-        if let Err(error) = config::aria2_options().and_then(|mut options| {
-            options.set_max_connections_per_server(value as i32);
-            config::set_aria2_options(options)
+        if let Err(error) = aria2::Options::configure(|options| {
+            options.set_max_connections_per_server(value as i32)
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_max_downloads_changed(&self, value: f64) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_max_number_of_active_downloads(value as i32);
-            config::set_download_options(options)
+        if let Err(error) = download::Options::configure(|options| {
+            options.set_max_number_of_active_downloads(value as i32)
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_min_split_size_changed(&self, value: f64) {
-        if let Err(error) = config::aria2_options().and_then(|mut options| {
-            options.set_min_split_size(value as i32);
-            config::set_aria2_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            aria2::Options::configure(|options| options.set_min_split_size(value as i32))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_overwrite_existing_files_toggled(&self, value: bool) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_overwrite_existing_files(value);
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_overwrite_existing_files(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_prevent_suspend_toggled(&self, value: bool) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_prevent_suspend(value);
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_prevent_suspend(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_proxy_url_changed(&self, value: &str) {
-        if let Err(error) = config::network_options().and_then(|mut options| {
-            options.set_proxy_url(value);
-            config::set_network_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) = network::Options::configure(|options| options.set_proxy_url(value)) {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_speed_limit_changed(&self, value: f64) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_speed_limit(Some(value as i32));
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_speed_limit(Some(value as i32)))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_translate_metadata_toggled(&self, value: bool) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_translate_metadata_and_chapters(value);
-            config::set_download_options(options)
+        if let Err(error) = download::Options::configure(|options| {
+            options.set_translate_metadata_and_chapters(value)
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_use_aria_toggled(&self, value: bool) {
-        if let Err(error) = config::aria2_options().and_then(|mut options| {
-            options.set_use_aria(value);
-            config::set_aria2_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) = aria2::Options::configure(|options| options.set_use_aria(value)) {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_use_part_files_toggled(&self, value: bool) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_use_part_files(value);
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_use_part_files(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_use_sponsorblock_toggled(&self, value: bool) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_use_sponsorblock(value);
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_use_sponsorblock(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_ytdlp_arguments_changed(&self, value: &str) {
-        if let Err(error) = config::download_options().and_then(|mut options| {
-            options.set_ytdlp_arguments(value);
-            config::set_download_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            download::Options::configure(|options| options.set_ytdlp_arguments(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 }

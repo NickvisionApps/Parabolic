@@ -6,8 +6,8 @@ use crate::{
     helpers::traits::ComboBoxExt,
 };
 use parabolic_core::{
-    config,
-    postprocessing::{Argument, Error, Executable, Step},
+    config::{self, Configure},
+    postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
 use std::{rc::Rc, thread};
@@ -54,7 +54,7 @@ pub enum PostprocessingViewMessage {
 #[derive(Debug, Default)]
 struct ArgumentsView {
     args: String,
-    error: Option<String>,
+    error: Option<Error>,
     executable: Executable,
     expanded: bool,
     name: String,
@@ -66,7 +66,7 @@ struct ArgumentsView {
 
 #[derive(Debug)]
 pub struct PostprocessingView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl ArgumentsView {
@@ -83,7 +83,7 @@ impl ArgumentsView {
     }
 
     fn edit_argument(&mut self, name: String) {
-        match config::postprocessing_options() {
+        match postprocessing::Options::load() {
             Ok(options) => {
                 if let Some(argument) = options
                     .arguments()
@@ -97,7 +97,7 @@ impl ArgumentsView {
                     self.name = name;
                 }
             }
-            Err(error) => self.error = Some(error.to_string()),
+            Err(error) => self.error = Some(error.into()),
         }
     }
 
@@ -113,31 +113,26 @@ impl ArgumentsView {
             self.name_taken = false;
             return;
         }
-        match config::postprocessing_options() {
-            Ok(mut options) => {
-                let argument = Argument::new(
-                    self.name.clone(),
-                    self.step,
-                    self.executable,
-                    self.args.clone(),
-                );
-                if let Err(error) = match &selection {
-                    ArgumentsViewSelection::New => options.add_argument(argument),
-                    ArgumentsViewSelection::Saved(name) => options.update_argument(name, argument),
-                } {
-                    if matches!(error, Error::NameTaken) {
-                        self.name_taken = true;
-                        self.selection = Some(selection);
-                    } else {
-                        self.error = Some(error.to_string());
-                    }
-                } else if let Err(error) = config::set_postprocessing_options(options) {
-                    self.error = Some(error.to_string());
-                } else {
-                    self.expanded = true;
-                }
+        if let Err(error) = postprocessing::Options::try_configure(|options| {
+            let argument = Argument::new(
+                self.name.clone(),
+                self.step,
+                self.executable,
+                self.args.clone(),
+            );
+            match &selection {
+                ArgumentsViewSelection::New => options.add_argument(argument),
+                ArgumentsViewSelection::Saved(name) => options.update_argument(name, argument),
             }
-            Err(error) => self.error = Some(error.to_string()),
+        }) {
+            if matches!(error, Error::NameTaken) {
+                self.name_taken = true;
+                self.selection = Some(selection);
+            } else {
+                self.error = Some(error);
+            }
+        } else {
+            self.expanded = true;
         }
     }
 
@@ -167,15 +162,10 @@ impl ArgumentsView {
         if !matches!(result, ContentDialogResult::Primary) {
             return;
         }
-        match config::postprocessing_options() {
-            Ok(mut options) => {
-                if let Err(error) = options.remove_argument(&name) {
-                    self.error = Some(error.to_string());
-                } else if let Err(error) = config::set_postprocessing_options(options) {
-                    self.error = Some(error.to_string());
-                }
-            }
-            Err(error) => self.error = Some(error.to_string()),
+        if let Err(error) =
+            postprocessing::Options::try_configure(|options| options.remove_argument(&name))
+        {
+            self.error = Some(error);
         }
     }
 
@@ -213,7 +203,7 @@ impl Component for ArgumentsView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::postprocessing_options().unwrap_or_default();
+        let options = postprocessing::Options::load().unwrap_or_default();
         View::from(
             SettingsExpander::new()
                 .content_alignment(*alignment)
@@ -348,7 +338,7 @@ impl Component for ArgumentsView {
                 .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
         } else {
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed))
                 .into()
         })
@@ -357,13 +347,9 @@ impl Component for ArgumentsView {
 
 impl PostprocessingView {
     fn on_crop_audio_thumbnails_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_crop_audio_thumbnails(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_crop_audio_thumbnails(value))
+                .err();
     }
 
     fn on_dialog_closed(&mut self) {
@@ -371,64 +357,36 @@ impl PostprocessingView {
     }
 
     fn on_embed_chapters_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_embed_chapters(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_embed_chapters(value)).err();
     }
 
     fn on_embed_metadata_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_embed_metadata(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_embed_metadata(value)).err();
     }
 
     fn on_embed_subtitles_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_embed_subtitles(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_embed_subtitles(value)).err();
     }
 
     fn on_embed_thumbnails_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_embed_thumbnails(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_embed_thumbnails(value)).err();
     }
 
     fn on_remove_source_data_toggled(&mut self, value: bool) {
-        self.error = config::postprocessing_options()
-            .and_then(|mut options| {
-                options.set_remove_source_data(value);
-                config::set_postprocessing_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            postprocessing::Options::configure(|options| options.set_remove_source_data(value))
+                .err();
     }
 
     fn on_threads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error = config::postprocessing_options()
-                .and_then(|mut options| {
-                    options.set_threads(value as i32);
-                    config::set_postprocessing_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                postprocessing::Options::configure(|options| options.set_threads(value as i32))
+                    .err();
         }
     }
 }
@@ -439,9 +397,7 @@ impl Component for PostprocessingView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::postprocessing_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: postprocessing::Options::load().err(),
         }
     }
 
@@ -471,7 +427,7 @@ impl Component for PostprocessingView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::postprocessing_options().unwrap_or_default();
+        let options = postprocessing::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("Postprocessing"))
@@ -583,7 +539,7 @@ impl Component for PostprocessingView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed))
                 .into(),
         )

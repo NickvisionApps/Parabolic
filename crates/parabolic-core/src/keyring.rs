@@ -180,8 +180,18 @@ pub fn add_or_update(credential: &Credential) -> Result<(), Error> {
     Ok(())
 }
 
+pub fn all() -> Result<Vec<Credential>, Error> {
+    let connection = database::connect()?;
+    let mut statement = connection.prepare(
+        "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
+    )?;
+    Ok(statement
+        .query_map([], Credential::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
+}
+
 pub fn clear() -> Result<(), Error> {
-    for credential in get_all()? {
+    for credential in all()? {
         match ::keyring::Entry::new(app::ID, credential.name())
             .and_then(|entry| entry.delete_credential())
         {
@@ -211,16 +221,6 @@ pub fn get(name: &str) -> Result<Credential, Error> {
         Err(e) => return Err(Error::Platform(e)),
     });
     Ok(credential)
-}
-
-pub fn get_all() -> Result<Vec<Credential>, Error> {
-    let connection = database::connect()?;
-    let mut statement = connection.prepare(
-        "SELECT name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
-    )?;
-    Ok(statement
-        .query_map([], Credential::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
 pub fn remove(name: &str) -> Result<(), Error> {

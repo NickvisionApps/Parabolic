@@ -1,4 +1,7 @@
-use crate::{app, config};
+use crate::{
+    app,
+    config::{self, Configure},
+};
 use gettext::Catalog;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -49,6 +52,14 @@ impl Options {
         } else {
             value
         };
+    }
+}
+
+impl Configure for Options {
+    const KEY: &str = "translation_options";
+
+    fn saved() -> Result<(), config::Error> {
+        use_user_language().map_err(|Error::Config(error)| error)
     }
 }
 
@@ -153,7 +164,7 @@ pub fn current_language() -> String {
 }
 
 pub fn use_user_language() -> Result<(), Error> {
-    let options = config::translation_options()?;
+    let options = Options::load()?;
     let language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
         sys_locale::get_locale().unwrap_or_default()
     } else {

@@ -4,7 +4,11 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, history, translation, window::Theme};
+use parabolic_core::{
+    config::Configure,
+    history, translation, update,
+    window::{self, Theme},
+};
 
 pub mod imp {
     use super::*;
@@ -29,7 +33,7 @@ pub mod imp {
             let window_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Window"))
                 .build();
-            match config::window_options() {
+            match window::Options::load() {
                 Ok(options) => {
                     let theme_row = adw::ComboRow::builder()
                         .title(translation::_g("Theme"))
@@ -46,7 +50,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -54,7 +58,7 @@ pub mod imp {
             let translation_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Translation"))
                 .build();
-            match config::translation_options() {
+            match translation::Options::load() {
                 Ok(options) => {
                     let language_model = gtk::StringList::new(&[]);
                     language_model.append(&translation::_g("System"));
@@ -101,7 +105,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -109,7 +113,7 @@ pub mod imp {
             let history_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("History"))
                 .build();
-            match config::history_options() {
+            match history::Options::load() {
                 Ok(options) => {
                     let length_row = adw::ComboRow::builder()
                         .title(translation::_g("Download History Length"))
@@ -126,7 +130,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -134,7 +138,7 @@ pub mod imp {
             let updates_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Updates"))
                 .build();
-            match config::update_options() {
+            match update::Options::load() {
                 Ok(options) => {
                     let check_row = adw::SwitchRow::builder()
                         .title(translation::_g("Automatically Check for Updates"))
@@ -164,7 +168,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -189,60 +193,51 @@ impl PrbGeneralPage {
     }
 
     fn on_allow_preview_updates_toggled(&self, value: bool) {
-        if let Err(error) = config::update_options().and_then(|mut options| {
-            options.set_allow_preview_updates(value);
-            config::set_update_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            update::Options::configure(|options| options.set_allow_preview_updates(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_automatically_check_for_updates_toggled(&self, value: bool) {
-        if let Err(error) = config::update_options().and_then(|mut options| {
-            options.set_automatically_check_for_updates(value);
-            config::set_update_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            update::Options::configure(|options| options.set_automatically_check_for_updates(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_language_selected(&self, index: u32) {
-        if let Err(error) = config::translation_options().and_then(|mut options| {
+        if let Err(error) = translation::Options::configure(|options| {
             options.set_language(
                 (index as usize)
                     .checked_sub(1)
                     .and_then(|index| translation::available_languages().get(index))
                     .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
-            );
-            config::set_translation_options(options)
+            )
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_length_selected(&self, length: Option<history::Length>) {
         if let Some(length) = length
-            && let Err(error) = config::history_options().and_then(|mut options| {
-                options.set_length(length);
-                config::set_history_options(options)
-            })
+            && let Err(error) = history::Options::configure(|options| options.set_length(length))
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_theme_selected(&self, theme: Option<Theme>) {
         if let Some(theme) = theme {
-            match config::window_options().and_then(|mut options| {
-                options.set_theme(theme);
-                config::set_window_options(options)
-            }) {
+            match window::Options::configure(|options| options.set_theme(theme)) {
                 Ok(()) => adw::StyleManager::default().set_color_scheme(match theme {
                     Theme::Dark => adw::ColorScheme::ForceDark,
                     Theme::Light => adw::ColorScheme::ForceLight,
                     Theme::System => adw::ColorScheme::Default,
                 }),
-                Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+                Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
             }
         }
     }

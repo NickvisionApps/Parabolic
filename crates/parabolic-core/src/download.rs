@@ -1,6 +1,8 @@
 use crate::{
-    aria2, audio, config, cookies, ffmpeg, file, keyring, network, postprocessing, process,
-    subtitle, translation, video, ytdlp,
+    aria2, audio,
+    config::{self, Configure},
+    cookies, discovery, ffmpeg, file, keyring, network, postprocessing, process, subtitle,
+    translation, video, ytdlp,
 };
 use serde::{Deserialize, Deserializer, Serialize};
 use std::{
@@ -80,7 +82,7 @@ pub struct Options {
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-pub struct PreviousDownloadOptions {
+pub struct PreviousOptions {
     audio_bitrate: f64,
     #[serde(deserialize_with = "deserialize_format_ids")]
     audio_format_ids: HashMap<file::Type, String>,
@@ -372,6 +374,10 @@ impl Options {
     }
 }
 
+impl Configure for Options {
+    const KEY: &str = "download_options";
+}
+
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -387,7 +393,7 @@ impl Default for Options {
     }
 }
 
-impl PreviousDownloadOptions {
+impl PreviousOptions {
     pub fn audio_bitrate(&self) -> f64 {
         self.audio_bitrate
     }
@@ -529,7 +535,11 @@ impl PreviousDownloadOptions {
     }
 }
 
-impl Default for PreviousDownloadOptions {
+impl Configure for PreviousOptions {
+    const KEY: &str = "previous_download_options";
+}
+
+impl Default for PreviousOptions {
     fn default() -> Self {
         Self {
             audio_bitrate: f64::MAX,
@@ -682,11 +692,11 @@ pub fn run(
     progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
 ) -> Result<PathBuf, Error> {
-    let aria2_options = config::aria2_options()?;
-    let discovery_options = config::discovery_options()?;
-    let download_options = config::download_options()?;
-    let network_options = config::network_options()?;
-    let postprocessing_options = config::postprocessing_options()?;
+    let aria2_options = aria2::Options::load()?;
+    let discovery_options = discovery::Options::load()?;
+    let download_options = Options::load()?;
+    let network_options = network::Options::load()?;
+    let postprocessing_options = postprocessing::Options::load()?;
     if entry.path().exists() && !download_options.overwrite_existing_files() {
         return Err(Error::FileExists);
     }
@@ -828,7 +838,7 @@ pub fn run(
     }
     if download_options.translate_metadata_and_chapters()
         && let Some(language) = ytdlp::normalize_youtube_language(
-            config::translation_options()?.language(),
+            translation::Options::load()?.language(),
         )
         .or_else(|| {
             sys_locale::get_locale().and_then(|locale| ytdlp::normalize_youtube_language(&locale))

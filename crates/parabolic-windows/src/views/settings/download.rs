@@ -2,7 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    download, translation,
+};
 use std::rc::Rc;
 use windows_reactor::{
     Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
@@ -25,7 +28,7 @@ pub enum DownloadViewMessage {
 
 #[derive(Debug)]
 pub struct DownloadView {
-    error: Option<String>,
+    error: Option<config::Error>,
     speed_limit: i32,
 }
 
@@ -35,98 +38,63 @@ impl DownloadView {
     }
 
     fn on_limit_download_speed_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_speed_limit(value.then_some(self.speed_limit));
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = download::Options::configure(|options| {
+            options.set_speed_limit(value.then_some(self.speed_limit))
+        })
+        .err();
     }
 
     fn on_max_downloads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error = config::download_options()
-                .and_then(|mut options| {
-                    options.set_max_number_of_active_downloads(value as i32);
-                    config::set_download_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = download::Options::configure(|options| {
+                options.set_max_number_of_active_downloads(value as i32)
+            })
+            .err();
         }
     }
 
     fn on_overwrite_existing_files_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_overwrite_existing_files(value);
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            download::Options::configure(|options| options.set_overwrite_existing_files(value))
+                .err();
     }
 
     fn on_prevent_suspend_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_prevent_suspend(value);
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            download::Options::configure(|options| options.set_prevent_suspend(value)).err();
     }
 
     fn on_speed_limit_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error = config::download_options()
-                .and_then(|mut options| {
-                    self.speed_limit = value as i32;
-                    options.set_speed_limit(Some(self.speed_limit));
-                    config::set_download_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = download::Options::configure(|options| {
+                self.speed_limit = value as i32;
+                options.set_speed_limit(Some(self.speed_limit));
+            })
+            .err();
         }
     }
 
     fn on_translate_metadata_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_translate_metadata_and_chapters(value);
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = download::Options::configure(|options| {
+            options.set_translate_metadata_and_chapters(value)
+        })
+        .err();
     }
 
     fn on_use_part_files_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_use_part_files(value);
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            download::Options::configure(|options| options.set_use_part_files(value)).err();
     }
 
     fn on_use_sponsorblock_toggled(&mut self, value: bool) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_use_sponsorblock(value);
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            download::Options::configure(|options| options.set_use_sponsorblock(value)).err();
     }
 
     fn on_ytdlp_arguments_changed(&mut self, value: Rc<str>) {
-        self.error = config::download_options()
-            .and_then(|mut options| {
-                options.set_ytdlp_arguments(value.to_string());
-                config::set_download_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            download::Options::configure(|options| options.set_ytdlp_arguments(value.to_string()))
+                .err();
     }
 }
 
@@ -135,13 +103,13 @@ impl Component for DownloadView {
     type Message = DownloadViewMessage;
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
-        match config::download_options() {
+        match download::Options::load() {
             Ok(options) => Self {
                 error: None,
                 speed_limit: options.speed_limit().unwrap_or(1024),
             },
             Err(error) => Self {
-                error: Some(error.to_string()),
+                error: Some(error),
                 speed_limit: 1024,
             },
         }
@@ -177,7 +145,7 @@ impl Component for DownloadView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::download_options().unwrap_or_default();
+        let options = download::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("Downloads"))
@@ -318,7 +286,7 @@ impl Component for DownloadView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| DownloadViewMessage::DialogClosed))
                 .into(),
         )

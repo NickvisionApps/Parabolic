@@ -4,7 +4,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{audio, config, subtitle, translation, video};
+use parabolic_core::{audio, config::Configure, discovery, subtitle, translation, video};
 
 pub mod imp {
     use super::*;
@@ -29,7 +29,7 @@ pub mod imp {
             let formats_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Formats"))
                 .build();
-            match config::discovery_options() {
+            match discovery::Options::load() {
                 Ok(options) => {
                     let video_codec_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Video Codec"))
@@ -120,7 +120,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -128,7 +128,7 @@ pub mod imp {
             let media_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Media"))
                 .build();
-            match config::discovery_options() {
+            match discovery::Options::load() {
                 Ok(options) => {
                     let dearrow_row = adw::SwitchRow::builder()
                         .title(translation::_g("Use DeArrow"))
@@ -187,7 +187,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -195,7 +195,7 @@ pub mod imp {
             let advanced_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Advanced"))
                 .build();
-            match config::discovery_options() {
+            match discovery::Options::load() {
                 Ok(options) => {
                     let arguments_row = adw::EntryRow::builder()
                         .title(translation::_g("yt-dlp Arguments"))
@@ -215,7 +215,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -240,109 +240,97 @@ impl PrbDiscoveryPage {
     }
 
     fn on_flatten_playlists_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_flatten_playlists(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            discovery::Options::configure(|options| options.set_flatten_playlists(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_include_auto_generated_subtitles_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_include_auto_generated_subtitles(value);
-            config::set_discovery_options(options)
+        if let Err(error) = discovery::Options::configure(|options| {
+            options.set_include_auto_generated_subtitles(value)
         }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_include_media_id_in_title_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_include_media_id_in_title(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            discovery::Options::configure(|options| options.set_include_media_id_in_title(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_include_super_resolutions_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_include_super_resolutions(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            discovery::Options::configure(|options| options.set_include_super_resolutions(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_limit_characters_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_limit_characters(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            discovery::Options::configure(|options| options.set_limit_characters(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_preferred_audio_codec_selected(&self, audio_codec: Option<audio::Codec>) {
         if let Some(audio_codec) = audio_codec
-            && let Err(error) = config::discovery_options().and_then(|mut options| {
-                options.set_preferred_audio_codec(audio_codec);
-                config::set_discovery_options(options)
+            && let Err(error) = discovery::Options::configure(|options| {
+                options.set_preferred_audio_codec(audio_codec)
             })
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_preferred_frame_rate_selected(&self, frame_rate: Option<video::FrameRate>) {
         if let Some(frame_rate) = frame_rate
-            && let Err(error) = config::discovery_options().and_then(|mut options| {
-                options.set_preferred_frame_rate(frame_rate);
-                config::set_discovery_options(options)
+            && let Err(error) = discovery::Options::configure(|options| {
+                options.set_preferred_frame_rate(frame_rate)
             })
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_preferred_subtitle_format_selected(&self, subtitle_format: Option<subtitle::Type>) {
         if let Some(subtitle_format) = subtitle_format
-            && let Err(error) = config::discovery_options().and_then(|mut options| {
-                options.set_preferred_subtitle_format(subtitle_format);
-                config::set_discovery_options(options)
+            && let Err(error) = discovery::Options::configure(|options| {
+                options.set_preferred_subtitle_format(subtitle_format)
             })
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_preferred_video_codec_selected(&self, video_codec: Option<video::Codec>) {
         if let Some(video_codec) = video_codec
-            && let Err(error) = config::discovery_options().and_then(|mut options| {
-                options.set_preferred_video_codec(video_codec);
-                config::set_discovery_options(options)
+            && let Err(error) = discovery::Options::configure(|options| {
+                options.set_preferred_video_codec(video_codec)
             })
         {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_use_dearrow_toggled(&self, value: bool) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_use_dearrow(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) = discovery::Options::configure(|options| options.set_use_dearrow(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_ytdlp_arguments_changed(&self, value: &str) {
-        if let Err(error) = config::discovery_options().and_then(|mut options| {
-            options.set_ytdlp_arguments(value);
-            config::set_discovery_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            discovery::Options::configure(|options| options.set_ytdlp_arguments(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 }

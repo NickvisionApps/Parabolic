@@ -29,11 +29,11 @@ Shared by the front ends:
 - Keep app logic in `parabolic-core`; front ends only present it and call it.
 - Views live in `src/views/`, with a module per window or view. A dialog that only one view opens can be a private type in that view's module.
 - Reusable pieces live in `src/controls/`. They can include dialogs, if those are generic and do not rely on the backend (the app logic and settings in `parabolic-core`). They can use `translation`.
-- Import core modules and call through them (`config::window_options()`, `translation::_g("Help")`).
+- Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
 - Write an ellipsis as the single character `…`, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
-- A setting applies as soon as it changes: read the options from `config`, change them, save them and show any error. There is no Save button.
+- A setting applies as soon as it changes: change and save its options with `configure` and show any error. There is no Save button.
 - Say "Remove", not "Delete", for taking something out of the app, such as a saved argument. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
 - Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off.
 - A confirmation dialog's title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
@@ -80,7 +80,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 
 - No comments in code, including doc comments.
 - Do not insert blank lines between statements or control-flow blocks inside functions.
-- No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Alerts and dialogs are also written at each call site, even past 4 lines, but setup shared by many system controls goes in an extension trait. Extract a helper only for long or intricate repeated code, or for recursion, never to wrap a load and save around a closure. Define reusable helpers at module scope rather than as named local closures.
+- No single-use helper functions. Inline the logic at its only call site, and duplicate 1–4 lines across methods rather than extracting a helper. A simple `match`, such as one that formats a result, counts as one line, so repeat it inline. Alerts and dialogs are also written at each call site, even past 4 lines, but setup shared by many system controls goes in an extension trait. Extract a helper only for long or intricate repeated code, or for recursion. Define reusable helpers at module scope rather than as named local closures.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
 - No single-use local variables. Keep a variable only when it is used more than once, mutated, or needed by the borrow checker.
@@ -115,7 +115,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 ### Constructors
 
 - Put default values in `impl Default` (or `#[derive(Default)]`), and have `new()` return `Self::default()` when it takes no arguments. Never write it the other way round.
-- Operations that need persisted app settings read them synchronously through the `config` module instead of maintaining independently updated option copies. Cached derived data, such as the translation catalog, reloads when settings change.
+- Operations that need persisted app settings read them synchronously with `Configure::load` instead of maintaining independently updated option copies. Cached derived data, such as the translation catalog, reloads when settings change.
 - Serialized options use `#[serde(default, rename_all = "camelCase")]` without field-level renames or legacy PascalCase aliases.
 - Serialized enums are stored as integers, never as variant-name strings: derive `Serialize_repr` and `Deserialize_repr` from `serde_repr` with the smallest integer `#[repr]` that fits, `u8` first, then `u16`. Use a signed repr only when a value is negative, as in `history::Length` (`i16`, `Forever = -1`). The stored value is the variant's discriminant, so append new variants at the end (or give them explicit values) and never reorder existing ones.
 

@@ -2,7 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    translation, update,
+};
 use windows_reactor::{Component, ComponentContext, ContentDialogExt, View, ViewContext};
 
 #[derive(Debug)]
@@ -14,28 +17,20 @@ pub enum UpdateViewMessage {
 
 #[derive(Debug)]
 pub struct UpdateView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl UpdateView {
     fn on_allow_preview_updates_toggled(&mut self, value: bool) {
-        self.error = config::update_options()
-            .and_then(|mut options| {
-                options.set_allow_preview_updates(value);
-                config::set_update_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            update::Options::configure(|options| options.set_allow_preview_updates(value)).err();
     }
 
     fn on_automatically_check_for_updates_toggled(&mut self, value: bool) {
-        self.error = config::update_options()
-            .and_then(|mut options| {
-                options.set_automatically_check_for_updates(value);
-                config::set_update_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = update::Options::configure(|options| {
+            options.set_automatically_check_for_updates(value)
+        })
+        .err();
     }
 
     fn on_dialog_closed(&mut self) {
@@ -49,9 +44,7 @@ impl Component for UpdateView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::update_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: update::Options::load().err(),
         }
     }
 
@@ -68,7 +61,7 @@ impl Component for UpdateView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::update_options().unwrap_or_default();
+        let options = update::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("Updates"))
@@ -100,7 +93,7 @@ impl Component for UpdateView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| UpdateViewMessage::DialogClosed))
                 .into(),
         )

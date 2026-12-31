@@ -4,6 +4,7 @@ use adw::{
     subclass::prelude::*,
 };
 use parabolic_core::translation;
+use std::fmt::Display;
 
 pub mod imp {
     use super::*;
@@ -35,10 +36,10 @@ glib::wrapper! {
 }
 
 impl PrbErrorDialog {
-    pub fn new(error: &str) -> Self {
+    pub fn new(error: &impl Display) -> Self {
         let this: Self = Object::builder()
             .property("heading", translation::_g("Error"))
-            .property("body", error)
+            .property("body", error.to_string())
             .build();
         this.add_response("close", &translation::_g("OK"));
         this

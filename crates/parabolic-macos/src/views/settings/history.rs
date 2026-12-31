@@ -8,7 +8,11 @@ use crate::{
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
-use parabolic_core::{config, history::Length, translation};
+use parabolic_core::{
+    config::Configure,
+    history::{self, Length},
+    translation,
+};
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -21,7 +25,7 @@ define_class!(
     impl HistoryViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            match config::history_options() {
+            match history::Options::load() {
                 Ok(options) => {
                     let length_popup = NSPopUpButton::with_variant(
                         options.length(),
@@ -43,7 +47,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -51,15 +55,14 @@ define_class!(
 
         #[unsafe(method(lengthChanged:))]
         fn on_length_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::history_options().and_then(|mut options| {
+            if let Err(error) = history::Options::configure(|options| {
                 options.set_length(
                     sender
                         .selected_variant::<Length>()
                         .unwrap_or(Length::OneWeek),
-                );
-                config::set_history_options(options)
+                )
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

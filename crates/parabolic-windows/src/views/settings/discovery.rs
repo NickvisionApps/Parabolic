@@ -5,7 +5,10 @@ use crate::{
     },
     helpers::traits::ComboBoxExt,
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    discovery, translation,
+};
 use std::rc::Rc;
 use windows_reactor::{
     ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, TextBox, View,
@@ -30,7 +33,7 @@ pub enum DiscoveryViewMessage {
 
 #[derive(Debug)]
 pub struct DiscoveryView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl DiscoveryView {
@@ -39,121 +42,75 @@ impl DiscoveryView {
     }
 
     fn on_flatten_playlists_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_flatten_playlists(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            discovery::Options::configure(|options| options.set_flatten_playlists(value)).err();
     }
 
     fn on_include_auto_generated_subtitles_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_include_auto_generated_subtitles(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = discovery::Options::configure(|options| {
+            options.set_include_auto_generated_subtitles(value)
+        })
+        .err();
     }
 
     fn on_include_media_id_in_title_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_include_media_id_in_title(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            discovery::Options::configure(|options| options.set_include_media_id_in_title(value))
+                .err();
     }
 
     fn on_include_super_resolutions_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_include_super_resolutions(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            discovery::Options::configure(|options| options.set_include_super_resolutions(value))
+                .err();
     }
 
     fn on_limit_characters_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_limit_characters(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            discovery::Options::configure(|options| options.set_limit_characters(value)).err();
     }
 
     fn on_preferred_audio_codec_selected(&mut self, index: Option<usize>) {
         if let Some(value) = ComboBox::selected_variant(index) {
-            self.error = config::discovery_options()
-                .and_then(|mut options| {
-                    options.set_preferred_audio_codec(value);
-                    config::set_discovery_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                discovery::Options::configure(|options| options.set_preferred_audio_codec(value))
+                    .err();
         }
     }
 
     fn on_preferred_frame_rate_selected(&mut self, index: Option<usize>) {
         if let Some(value) = ComboBox::selected_variant(index) {
-            self.error = config::discovery_options()
-                .and_then(|mut options| {
-                    options.set_preferred_frame_rate(value);
-                    config::set_discovery_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                discovery::Options::configure(|options| options.set_preferred_frame_rate(value))
+                    .err();
         }
     }
 
     fn on_preferred_subtitle_format_selected(&mut self, index: Option<usize>) {
         if let Some(value) = ComboBox::selected_variant(index) {
-            self.error = config::discovery_options()
-                .and_then(|mut options| {
-                    options.set_preferred_subtitle_format(value);
-                    config::set_discovery_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = discovery::Options::configure(|options| {
+                options.set_preferred_subtitle_format(value)
+            })
+            .err();
         }
     }
 
     fn on_preferred_video_codec_selected(&mut self, index: Option<usize>) {
         if let Some(value) = ComboBox::selected_variant(index) {
-            self.error = config::discovery_options()
-                .and_then(|mut options| {
-                    options.set_preferred_video_codec(value);
-                    config::set_discovery_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                discovery::Options::configure(|options| options.set_preferred_video_codec(value))
+                    .err();
         }
     }
 
     fn on_use_dearrow_toggled(&mut self, value: bool) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_use_dearrow(value);
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = discovery::Options::configure(|options| options.set_use_dearrow(value)).err();
     }
 
     fn on_ytdlp_arguments_changed(&mut self, value: Rc<str>) {
-        self.error = config::discovery_options()
-            .and_then(|mut options| {
-                options.set_ytdlp_arguments(value.to_string());
-                config::set_discovery_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error =
+            discovery::Options::configure(|options| options.set_ytdlp_arguments(value.to_string()))
+                .err();
     }
 }
 
@@ -163,9 +120,7 @@ impl Component for DiscoveryView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::discovery_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: discovery::Options::load().err(),
         }
     }
 
@@ -207,7 +162,7 @@ impl Component for DiscoveryView {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::discovery_options().unwrap_or_default();
+        let options = discovery::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("Discovery"))
@@ -383,7 +338,7 @@ impl Component for DiscoveryView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed))
                 .view(),
         )

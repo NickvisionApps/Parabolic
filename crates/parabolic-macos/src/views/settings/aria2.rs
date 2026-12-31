@@ -11,7 +11,7 @@ use objc2_app_kit::{
     NSButton, NSControlStateValueOn, NSStackView, NSTextField, NSView, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSEdgeInsets, NSObjectProtocol, NSString};
-use parabolic_core::{config, translation};
+use parabolic_core::{aria2, config::Configure, translation};
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
@@ -32,7 +32,7 @@ define_class!(
     impl Aria2ViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            match config::aria2_options() {
+            match aria2::Options::load() {
                 Ok(options) => {
                     let use_aria_checkbox = NSButton::checkbox(
                         &translation::_g("Use aria2c"),
@@ -129,7 +129,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -137,21 +137,19 @@ define_class!(
 
         #[unsafe(method(maxConnectionsChanged:))]
         fn on_max_connections_changed(&self, sender: &NumberControl) {
-            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                options.set_max_connections_per_server(sender.value());
-                config::set_aria2_options(options)
+            if let Err(error) = aria2::Options::configure(|options| {
+                options.set_max_connections_per_server(sender.value())
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(minSplitSizeChanged:))]
         fn on_min_split_size_changed(&self, sender: &NumberControl) {
-            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                options.set_min_split_size(sender.value());
-                config::set_aria2_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            if let Err(error) =
+                aria2::Options::configure(|options| options.set_min_split_size(sender.value()))
+            {
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
@@ -166,11 +164,10 @@ define_class!(
             {
                 control.set_enabled(sender.state() == NSControlStateValueOn);
             }
-            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                options.set_use_aria(sender.state() == NSControlStateValueOn);
-                config::set_aria2_options(options)
+            if let Err(error) = aria2::Options::configure(|options| {
+                options.set_use_aria(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

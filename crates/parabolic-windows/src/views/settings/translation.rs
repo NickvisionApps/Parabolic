@@ -2,7 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsLayout},
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    translation,
+};
 use std::iter;
 use windows::{Globalization::Language, core::HSTRING};
 use windows_reactor::{
@@ -17,7 +20,7 @@ pub enum TranslationViewMessage {
 
 #[derive(Debug)]
 pub struct TranslationView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl TranslationView {
@@ -27,18 +30,15 @@ impl TranslationView {
 
     fn on_language_selected(&mut self, index: Option<usize>) {
         if let Some(index) = index {
-            self.error = config::translation_options()
-                .and_then(|mut options| {
-                    options.set_language(
-                        index
-                            .checked_sub(1)
-                            .and_then(|index| translation::available_languages().get(index))
-                            .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
-                    );
-                    config::set_translation_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = translation::Options::configure(|options| {
+                options.set_language(
+                    index
+                        .checked_sub(1)
+                        .and_then(|index| translation::available_languages().get(index))
+                        .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
+                )
+            })
+            .err();
         }
     }
 }
@@ -49,9 +49,7 @@ impl Component for TranslationView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::translation_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: translation::Options::load().err(),
         }
     }
 
@@ -87,7 +85,7 @@ impl Component for TranslationView {
                                     }),
                                 ))
                                 .selected_index(
-                                    config::translation_options()
+                                    translation::Options::load()
                                         .ok()
                                         .and_then(|options| {
                                             translation::available_languages()
@@ -104,7 +102,7 @@ impl Component for TranslationView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| TranslationViewMessage::DialogClosed))
                 .into(),
         )

@@ -11,7 +11,11 @@ use objc2_app_kit::{
     NSTextField, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
-use parabolic_core::{config, translation, window::Theme};
+use parabolic_core::{
+    config::Configure,
+    translation,
+    window::{self, Theme},
+};
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -24,7 +28,7 @@ define_class!(
     impl WindowViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            match config::window_options() {
+            match window::Options::load() {
                 Ok(options) => {
                     let theme_popup = NSPopUpButton::with_variant(
                         options.theme(),
@@ -46,7 +50,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -54,7 +58,7 @@ define_class!(
 
         #[unsafe(method(themeChanged:))]
         fn on_theme_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::window_options().and_then(|mut options| {
+            if let Err(error) = window::Options::configure(|options| {
                 let app = NSApplication::sharedApplication(self.mtm());
                 let theme = sender.selected_variant::<Theme>().unwrap_or(Theme::System);
                 match theme {
@@ -68,9 +72,8 @@ define_class!(
                     Theme::System => app.setAppearance(None),
                 }
                 options.set_theme(theme);
-                config::set_window_options(options)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

@@ -1,4 +1,7 @@
-use crate::{config, database, translation};
+use crate::{
+    config::{self, Configure},
+    database, translation,
+};
 use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
@@ -83,6 +86,10 @@ impl Options {
     }
 }
 
+impl Configure for Options {
+    const KEY: &str = "history_options";
+}
+
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -164,7 +171,7 @@ pub fn add_or_update(record: &Record) -> Result<(), Error> {
 
 pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
     prune_expired()?;
-    if records.is_empty() || config::history_options()?.length() == Length::Never {
+    if records.is_empty() || Options::load()?.length() == Length::Never {
         return Ok(());
     }
     let mut connection = database::connect()?;
@@ -182,6 +189,19 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
     }
     transaction.commit()?;
     Ok(())
+}
+
+pub fn all() -> Result<Vec<Record>, Error> {
+    prune_expired()?;
+    let connection = database::connect()?;
+    let mut statement = connection.prepare(if Options::load()?.sort_newest() {
+        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
+    } else {
+        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
+    })?;
+    Ok(statement
+        .query_map([], Record::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
 pub fn clear() -> Result<(), Error> {
@@ -202,19 +222,6 @@ pub fn get(url: &str) -> Result<Record, Error> {
         .ok_or(Error::NotFound)
 }
 
-pub fn get_all() -> Result<Vec<Record>, Error> {
-    prune_expired()?;
-    let connection = database::connect()?;
-    let mut statement = connection.prepare(if config::history_options()?.sort_newest() {
-        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on DESC"
-    } else {
-        "SELECT url, title, path, downloaded_on FROM history ORDER BY downloaded_on ASC"
-    })?;
-    Ok(statement
-        .query_map([], Record::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
-}
-
 pub fn remove(url: &str) -> Result<(), Error> {
     prune_expired()?;
     if database::connect()?.execute("DELETE FROM history WHERE url = ?", params![url])? == 0 {
@@ -224,7 +231,7 @@ pub fn remove(url: &str) -> Result<(), Error> {
 }
 
 fn prune_expired() -> Result<(), Error> {
-    let length = config::history_options()?.length();
+    let length = Options::load()?.length();
     if length != Length::Forever {
         database::connect()?.execute(
             "DELETE FROM history WHERE downloaded_on <= unixepoch() - ?",

@@ -8,8 +8,8 @@ use adw::{
     subclass::prelude::*,
 };
 use parabolic_core::{
-    config,
-    postprocessing::{Argument, Error, Executable, Step},
+    config::Configure,
+    postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
 use std::{cell::RefCell, thread};
@@ -176,7 +176,7 @@ pub mod imp {
             let postprocessing_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Postprocessing"))
                 .build();
-            match config::postprocessing_options() {
+            match postprocessing::Options::load() {
                 Ok(options) => {
                     let threads_row = adw::SpinRow::with_range(
                         1.0,
@@ -278,7 +278,7 @@ pub mod imp {
                     glib::idle_add_local_once(clone!(
                         #[weak]
                         page,
-                        move || PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
                     ));
                 }
             }
@@ -326,7 +326,7 @@ impl PrbArgumentDialog {
             this.set_title(&translation::_g("Edit Argument"));
             this.imp().button().set_label(&translation::_g("Save"));
             this.imp().set_original(name);
-            if let Ok(options) = config::postprocessing_options()
+            if let Ok(options) = postprocessing::Options::load()
                 && let Some(argument) = options
                     .arguments()
                     .iter()
@@ -348,34 +348,28 @@ impl PrbArgumentDialog {
     }
 
     fn save(&self) {
-        match config::postprocessing_options() {
-            Ok(mut options) => {
-                let argument = Argument::new(
-                    self.imp().name_row().text().to_string(),
-                    self.imp().step_row().selected_variant().unwrap_or_default(),
-                    self.imp()
-                        .executable_row()
-                        .selected_variant()
-                        .unwrap_or_default(),
-                    self.imp().args_row().text().to_string(),
-                );
-                if let Err(error) = match self.imp().original() {
-                    Some(name) => options.update_argument(&name, argument),
-                    None => options.add_argument(argument),
-                } {
-                    PrbErrorDialog::new(&error.to_string()).present(Some(self));
-                } else if let Err(error) = config::set_postprocessing_options(options) {
-                    PrbErrorDialog::new(&error.to_string()).present(Some(self));
-                } else {
-                    self.close();
-                }
+        match postprocessing::Options::try_configure(|options| {
+            let argument = Argument::new(
+                self.imp().name_row().text().to_string(),
+                self.imp().step_row().selected_variant().unwrap_or_default(),
+                self.imp()
+                    .executable_row()
+                    .selected_variant()
+                    .unwrap_or_default(),
+                self.imp().args_row().text().to_string(),
+            );
+            match self.imp().original() {
+                Some(name) => options.update_argument(&name, argument),
+                None => options.add_argument(argument),
             }
-            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+        }) {
+            Ok(()) => self.close(),
+            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
         }
     }
 
     fn validate(&self) {
-        let mut options = config::postprocessing_options().unwrap_or_default();
+        let mut options = postprocessing::Options::load().unwrap_or_default();
         let argument = Argument::new(
             self.imp().name_row().text().to_string(),
             self.imp().step_row().selected_variant().unwrap_or_default(),
@@ -435,15 +429,10 @@ impl PrbPostprocessingPage {
                 dialog.set_default_response(Some("cancel"));
                 dialog.set_close_response("cancel");
                 if dialog.choose_future(Some(&page)).await == "remove" {
-                    match config::postprocessing_options() {
-                        Ok(mut options) => {
-                            if let Err(error) = options.remove_argument(&name) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            } else if let Err(error) = config::set_postprocessing_options(options) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
-                        Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&page)),
+                    if let Err(error) = postprocessing::Options::try_configure(|options| {
+                        options.remove_argument(&name)
+                    }) {
+                        PrbErrorDialog::new(&error).present(Some(&page));
                     }
                     page.reload_arguments();
                 }
@@ -462,65 +451,58 @@ impl PrbPostprocessingPage {
     }
 
     fn on_crop_audio_thumbnails_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_crop_audio_thumbnails(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_crop_audio_thumbnails(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_embed_chapters_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_embed_chapters(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_chapters(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_embed_metadata_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_embed_metadata(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_metadata(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_embed_subtitles_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_embed_subtitles(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_subtitles(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_embed_thumbnails_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_embed_thumbnails(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_thumbnails(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_remove_source_data_toggled(&self, value: bool) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_remove_source_data(value);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_remove_source_data(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_threads_changed(&self, value: f64) {
-        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-            options.set_threads(value as i32);
-            config::set_postprocessing_options(options)
-        }) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_threads(value as i32))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
@@ -528,7 +510,7 @@ impl PrbPostprocessingPage {
         for row in self.imp().take_argument_rows() {
             self.imp().arguments_group().remove(&row);
         }
-        let options = config::postprocessing_options().unwrap_or_default();
+        let options = postprocessing::Options::load().unwrap_or_default();
         for argument in options.arguments() {
             let row = adw::ActionRow::builder().use_markup(false).build();
             row.set_title(argument.name());

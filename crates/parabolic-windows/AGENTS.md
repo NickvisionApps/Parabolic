@@ -27,13 +27,14 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `windows-reactor` elements are declarations written as builder chains, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
 - Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
 - rustfmt silently leaves a view block unformatted when a string is too long for its line, and `cargo fmt --check` still passes. After changing views, and before Clippy, format them through a script kept outside the repository:
-  - for each `.rs` file, swap strings of 40 characters or more for 40-character placeholders, run `rustfmt --edition 2024` on the result and restore them;
+  - for each `.rs` file, swap strings over 60 characters for 60-character placeholders, run `rustfmt --edition 2024` on the result and restore them (shorter placeholders join calls that the real strings keep wrapped);
+  - a block nested too deeply for that stays unformatted, such as the legal disclaimer in `MainView`: after changing one, format the file with 50-character placeholders and copy only that block back;
   - run `cargo fmt --all`, then check that only whitespace, commas, braces and semicolons changed and that no line over 100 characters holds anything but a string that cannot be wrapped.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
 - Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`).
 - The root guide's Layout rules apply to every view enum, `...Message`, `...Dialog` and the rest: alphabetize the variants and the matching `match` arms, and put a new one in its place, not at the end.
 - Run slow work with `context.spawn_background`, mapping its `Result` straight to a message: the success variant carries the value and the error variant `error.to_string()`.
-- A setting view reads its options group in `view`, falling back with `unwrap_or_default()`, and reports load errors from `create` and `update`. Each setting's method chains the load and the save so both errors are handled once, and `on_dialog_closed` only clears the error, so a dialog for a load that keeps failing can be closed.
+- A setting view reads its options group in `view`, falling back with `unwrap_or_default()`, and reports load errors from `create` and `update`. Each setting's method calls `configure`, which returns load and save errors together, and `on_dialog_closed` only clears the error, so a dialog for a load that keeps failing can be closed.
 - Menu item keys and navigation tags are lowercase strings (`"about"`); separators are `"separator-1"`, `"separator-2"`.
 
 ## Dialogs and buttons

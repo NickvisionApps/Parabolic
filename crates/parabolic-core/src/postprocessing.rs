@@ -1,4 +1,7 @@
-use crate::translation;
+use crate::{
+    config::{self, Configure},
+    translation,
+};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{fmt, thread};
@@ -6,6 +9,8 @@ use strum::VariantArray;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
+    #[error(transparent)]
+    Config(#[from] config::Error),
     #[error("the arguments of the argument cannot be empty")]
     EmptyArgs,
     #[error("the name of the argument cannot be empty")]
@@ -307,6 +312,10 @@ impl Options {
         }
         Ok(())
     }
+}
+
+impl Configure for Options {
+    const KEY: &str = "postprocessing_options";
 }
 
 impl Default for Options {

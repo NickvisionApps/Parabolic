@@ -1,4 +1,4 @@
-use crate::{dependencies, network, process::CancellationToken};
+use crate::{config::Configure, dependencies, network, process::CancellationToken};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -144,6 +144,10 @@ impl Options {
     pub fn set_automatically_check_for_updates(&mut self, value: bool) {
         self.automatically_check_for_updates = value;
     }
+}
+
+impl Configure for Options {
+    const KEY: &str = "update_options";
 }
 
 impl Default for Options {

@@ -5,7 +5,11 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{app, config, window::Theme};
+use parabolic_core::{
+    app,
+    config::Configure,
+    window::{self, Theme},
+};
 
 pub mod imp {
     use super::*;
@@ -37,7 +41,7 @@ pub mod imp {
 
         fn startup(&self) {
             self.parent_startup();
-            if let Ok(options) = config::window_options() {
+            if let Ok(options) = window::Options::load() {
                 adw::StyleManager::default().set_color_scheme(match options.theme() {
                     Theme::Dark => adw::ColorScheme::ForceDark,
                     Theme::Light => adw::ColorScheme::ForceLight,

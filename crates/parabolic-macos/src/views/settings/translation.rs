@@ -8,7 +8,7 @@ use crate::{
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSLocale, NSObjectProtocol, NSRect, NSString};
-use parabolic_core::{config, translation};
+use parabolic_core::{config::Configure, translation};
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -21,7 +21,7 @@ define_class!(
     impl TranslationViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            match config::translation_options() {
+            match translation::Options::load() {
                 Ok(options) => {
                     let language_popup = NSPopUpButton::initWithFrame_pullsDown(
                         NSPopUpButton::alloc(self.mtm()),
@@ -70,7 +70,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -78,7 +78,7 @@ define_class!(
 
         #[unsafe(method(languageChanged:))]
         fn on_language_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::translation_options().and_then(|mut options| {
+            if let Err(error) = translation::Options::configure(|options| {
                 let index = sender.indexOfSelectedItem();
                 options.set_language(if index <= 0 {
                     translation::FOLLOW_SYSTEM_LANGUAGE
@@ -88,9 +88,8 @@ define_class!(
                         .map(String::as_str)
                         .unwrap_or(translation::FOLLOW_SYSTEM_LANGUAGE)
                 });
-                config::set_translation_options(options)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

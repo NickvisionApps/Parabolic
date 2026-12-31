@@ -1,4 +1,4 @@
-use crate::translation;
+use crate::{config::Configure, translation};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fmt;
@@ -70,6 +70,10 @@ impl Options {
     pub fn set_theme(&mut self, value: Theme) {
         self.theme = value;
     }
+}
+
+impl Configure for Options {
+    const KEY: &str = "window_options";
 }
 
 impl WindowGeometry {

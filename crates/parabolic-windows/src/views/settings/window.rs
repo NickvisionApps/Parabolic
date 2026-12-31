@@ -6,7 +6,10 @@ use crate::{
     helpers::traits::ComboBoxExt,
     views::settings::SettingsPageInput,
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    translation, window,
+};
 use windows_reactor::{
     ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
@@ -19,7 +22,7 @@ pub enum WindowViewMessage {
 
 #[derive(Debug)]
 pub struct WindowView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl WindowView {
@@ -29,12 +32,9 @@ impl WindowView {
 
     fn on_theme_selected(&mut self, index: Option<usize>, context: &ComponentContext<Self>) {
         if let Some(theme) = ComboBox::selected_variant(index) {
-            match config::window_options().and_then(|mut options| {
-                options.set_theme(theme);
-                config::set_window_options(options)
-            }) {
+            match window::Options::configure(|options| options.set_theme(theme)) {
                 Ok(()) => context.input().theme_changed().call(()),
-                Err(error) => self.error = Some(error.to_string()),
+                Err(error) => self.error = Some(error),
             }
         }
     }
@@ -46,9 +46,7 @@ impl Component for WindowView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::window_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: window::Options::load().err(),
         }
     }
 
@@ -72,7 +70,7 @@ impl Component for WindowView {
                                 .automation_name(translation::_g("Theme"))
                                 .width(200.0)
                                 .horizontal_alignment(HorizontalAlignment::Left)
-                                .variants(config::window_options().unwrap_or_default().theme())
+                                .variants(window::Options::load().unwrap_or_default().theme())
                                 .on_selection_changed(
                                     context.callback(WindowViewMessage::ThemeSelected),
                                 ),
@@ -81,7 +79,7 @@ impl Component for WindowView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| WindowViewMessage::DialogClosed))
                 .into(),
         )

@@ -18,10 +18,12 @@ use objc2_foundation::{
     ns_string,
 };
 use parabolic_core::{
-    app, config, deno,
+    app,
+    config::Configure,
+    deno,
     tours::{self, Tour},
-    translation,
-    window::Theme,
+    translation, update,
+    window::{self, Theme},
     ytdlp,
 };
 use std::cell::OnceCell;
@@ -50,24 +52,24 @@ define_class!(
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_legal_disclaimer(),
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                 }
             }
             match tours::is_completed(Tour::Changelog, true) {
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_whats_new(),
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                 }
             }
-            match config::update_options() {
+            match update::Options::load() {
                 Ok(options) => {
                     if options.automatically_check_for_updates() {
                         self.ivars().main_window.check_for_updates(false);
                     }
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                 }
             }
         }
@@ -75,7 +77,7 @@ define_class!(
         #[unsafe(method(applicationWillFinishLaunching:))]
         fn on_will_finish_launching(&self, _notification: &NSNotification) {
             let app = NSApplication::sharedApplication(self.mtm());
-            match config::window_options() {
+            match window::Options::load() {
                 Ok(options) => {
                     app.setAppearance(
                         match options.theme() {
@@ -91,7 +93,7 @@ define_class!(
                     );
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                 }
             };
             let main_menu = NSMenu::new(self.mtm());
@@ -428,7 +430,7 @@ define_class!(
         #[unsafe(method(resetTours:))]
         fn reset_tours(&self, _sender: Option<&AnyObject>) {
             if let Err(error) = tours::clear_all() {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
@@ -490,7 +492,7 @@ define_class!(
 impl AppDelegate {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         if let Err(error) = translation::use_user_language() {
-            ErrorAlert::new(error.to_string(), mtm).run();
+            ErrorAlert::new(&error, mtm).run();
         }
         let this = Self::alloc(mtm).set_ivars(Ivars {
             main_window: MainWindowController::new(mtm),

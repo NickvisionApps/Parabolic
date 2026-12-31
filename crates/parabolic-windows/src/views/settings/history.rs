@@ -5,7 +5,10 @@ use crate::{
     },
     helpers::traits::ComboBoxExt,
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    config::{self, Configure},
+    history, translation,
+};
 use windows_reactor::{
     ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
 };
@@ -18,7 +21,7 @@ pub enum HistoryViewMessage {
 
 #[derive(Debug)]
 pub struct HistoryView {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl HistoryView {
@@ -28,13 +31,7 @@ impl HistoryView {
 
     fn on_length_selected(&mut self, index: Option<usize>) {
         if let Some(length) = ComboBox::selected_variant(index) {
-            self.error = config::history_options()
-                .and_then(|mut options| {
-                    options.set_length(length);
-                    config::set_history_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = history::Options::configure(|options| options.set_length(length)).err();
         }
     }
 }
@@ -45,9 +42,7 @@ impl Component for HistoryView {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::history_options()
-                .err()
-                .map(|error| error.to_string()),
+            error: history::Options::load().err(),
         }
     }
 
@@ -71,7 +66,7 @@ impl Component for HistoryView {
                                 .automation_name(translation::_g("Download History Length"))
                                 .width(200.0)
                                 .horizontal_alignment(HorizontalAlignment::Left)
-                                .variants(config::history_options().unwrap_or_default().length())
+                                .variants(history::Options::load().unwrap_or_default().length())
                                 .on_selection_changed(
                                     context.callback(HistoryViewMessage::LengthSelected),
                                 ),
@@ -80,7 +75,7 @@ impl Component for HistoryView {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| HistoryViewMessage::DialogClosed))
                 .into(),
         )

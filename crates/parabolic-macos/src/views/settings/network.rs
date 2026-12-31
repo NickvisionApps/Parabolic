@@ -18,7 +18,7 @@ use objc2_app_kit::{
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString, NSURL, ns_string,
 };
-use parabolic_core::{config, cookies, network, translation};
+use parabolic_core::{config::Configure, cookies, network, translation};
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
@@ -41,12 +41,11 @@ define_class!(
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
-                && let Err(error) = config::network_options().and_then(|mut options| {
-                    options.set_proxy_url(field.stringValue().to_string());
-                    config::set_network_options(options)
+                && let Err(error) = network::Options::configure(|options| {
+                    options.set_proxy_url(field.stringValue().to_string())
                 })
             {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }
@@ -82,7 +81,7 @@ define_class!(
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
-            match config::network_options() {
+            match network::Options::load() {
                 Ok(options) => {
                     let proxy_url_field = NSTextField::textFieldWithString(
                         &NSString::from_str(options.proxy_url()),
@@ -164,7 +163,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -172,31 +171,29 @@ define_class!(
 
         #[unsafe(method(cookiesBrowserChanged:))]
         fn on_cookies_browser_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::network_options().and_then(|mut options| {
+            if let Err(error) = network::Options::configure(|options| {
                 options.set_cookies_browser(
                     sender
                         .selected_variant::<cookies::Browser>()
                         .unwrap_or(cookies::Browser::None),
-                );
-                config::set_network_options(options)
+                )
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(cookiesFileChanged:))]
         fn on_cookies_file_changed(&self, sender: &NSPathControl) {
-            if let Err(error) = config::network_options().and_then(|mut options| {
+            if let Err(error) = network::Options::configure(|options| {
                 options.set_cookies_path(
                     sender
                         .URL()
                         .and_then(|url| url.path())
                         .map(|path| path.to_string())
                         .unwrap_or_default(),
-                );
-                config::set_network_options(options)
+                )
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

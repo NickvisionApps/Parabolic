@@ -43,7 +43,7 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 - Toolbar images are SF Symbols with an accessibility description. Form labels end with a colon, and setting subtitles with a period.
 - Toolbar items and settings tabs have a deliberate on-screen order: never reorder it unless asked. The allowed, default and selectable identifier lists follow it; alphabetize only their code.
 - A tab reads its options in `loadView`; if that fails it shows an error and passes `settings_view` no rows.
-- Save a change by chaining the load and the save with `and_then`, so both errors are handled once.
+- Save a change with `configure`, so load and save errors are handled once.
 - A setting that depends on a checkbox is disabled while it is off and sits with it: on the same row when there is one, else in indented rows below it (`SettingsDialogControllerRow::new_indented` for a checkbox).
 - A tab with more than one text field of its own tells them apart by identifier.
 - Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.

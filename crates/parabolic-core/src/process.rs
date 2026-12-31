@@ -51,7 +51,7 @@ impl CancellationToken {
 pub fn run(
     program: impl AsRef<OsStr>,
     arguments: impl IntoIterator<Item = impl AsRef<OsStr>>,
-    output_callback: Option<&OutputCallback<'_>>,
+    output_callback: Option<&OutputCallback>,
     cancellation_token: &CancellationToken,
 ) -> Result<Output, Error> {
     if cancellation_token.is_cancelled() {
@@ -105,10 +105,7 @@ pub fn run(
     })
 }
 
-fn read_pipe(
-    pipe: impl io::Read,
-    callback: Option<&OutputCallback<'_>>,
-) -> Result<Vec<u8>, io::Error> {
+fn read_pipe(pipe: impl io::Read, callback: Option<&OutputCallback>) -> Result<Vec<u8>, io::Error> {
     let mut reader = io::BufReader::new(pipe);
     let mut output = Vec::new();
     loop {

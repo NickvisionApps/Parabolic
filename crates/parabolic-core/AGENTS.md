@@ -5,14 +5,14 @@ These rules add to the [root guide](../../AGENTS.md).
 ## Module map
 
 - `app`: constants, deployment mode, checking for and downloading any update (Parabolic, yt-dlp or Deno; on Linux only an AppImage checks for Parabolic itself) and the debugging report. `COPYRIGHT` matches `NSHumanReadableCopyright` in the macOS `Info.plist`. `CHANGELOG` is included from `resources/CHANGELOG.md`. `debugging_information()` is pasted into bug reports, so redact any new secret setting there. It runs the tools: call it off the UI thread.
-- `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. Saving translation options reloads the catalog. Old `config.json` files are not imported.
+- `config`: app settings, one JSON value per options struct under a snake_case key. A missing key gives the default. A type's module implements `Configure` for it. Give a new config a `KEY` no other type uses, searching for `const KEY` first: nothing checks it, and types sharing a key overwrite each other. Saving translation options reloads the catalog. Old `config.json` files are not imported.
 - `window`: theme, window geometry and sidebar state.
 - `tours`: which tours the user has completed, and the app version that completed each. Each `Tour` discriminant is its database key.
 - `translation`: the gettext catalog and `_g`-style functions. Front ends call `use_user_language()` at startup and refresh displayed strings after a language change. Codes are BCP 47 (`pt-BR`) everywhere; only `.po` file names, `LINGUAS` and locale folders use gettext's `_`.
 - `database`: the SQLite file `parabolic.db` and its migrations.
 - `keyring`: credentials, with metadata in the database and passwords in the system keyring.
 - `history`: download history. Reads and writes prune expired records; saving options does not.
-- `recovery`: unfinished downloads. `get(id)` resolves the password, `get_all()` does not.
+- `recovery`: unfinished downloads. `get(id)` resolves the password, `all()` does not.
 - `discovery`: runs yt-dlp on a URL or batch file and returns the media it offers. `use_dearrow` is a discovery option because DeArrow only changes the suggested title.
 - `download`: download entries, their options and `run`. SponsorBlock is skipped for a time frame because its segment times refer to the full video. aria2c is not used with a SOCKS proxy, which it does not support.
 - `ytdlp`: the yt-dlp executable, its updates, arguments and progress lines, and YouTube language codes. The user's argument string stays last so it can override the others. Windows passes `--encoding utf-8` so non-ASCII text survives the pipe. A nightly is offered over the stable release of the same date, which semver would sort after it. Cookies add the `web_embedded` player client, because logged-in clients can omit subtitles; other `youtube:` extractor arguments must be joined into that argument. `mark_outdated()` here and in `deno` makes checks offer the latest release until it is installed or the app restarts.
@@ -42,7 +42,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - Persistence functions open their own connection with `database::connect()`. Callers never pass one.
 - Build what a row holds, a record or an enum, with a private `from_row` constructor returning `rusqlite::Result<Self>`, shared by all of its queries. A stored value it does not know is an error. Do not implement `FromSql` or filter rows after `query_map`.
 - An enum stored in a column is its integer discriminant: give it explicit values and never change them. Do not seed rows for what an enum already lists; a missing row means the default.
-- Persistence modules expose only the operations they need: `add_or_update` / `add_or_update_all`, `clear`, `get(key)` (`NotFound`), `get_all`, `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk operations start no transaction for an empty slice. Each `Error` has `Sqlite(#[from] rusqlite::Error)` for direct rusqlite errors and `Database` for `database::connect()`.
+- Persistence modules expose only the operations they need: `add_or_update` / `add_or_update_all`, `all`, `clear`, `get(key)` (`NotFound`), `remove(key)` (`NotFound` when no row was deleted) and `remove_all(&[key])`. Bulk operations start no transaction for an empty slice. Each `Error` has `Sqlite(#[from] rusqlite::Error)` for direct rusqlite errors and `Database` for `database::connect()`.
 - For a schema change, add the next numbered file in `migrations/` and register it with `include_str!` at the end of the array in `database.rs`. Never edit an applied migration or add a migration table (`PRAGMA user_version` tracks them).
 - Secrets never reach the database or serialized JSON: passwords use `#[serde(skip_serializing)]`. Use rusqlite's `serde_json` support for JSON in `TEXT` columns.
 - Parse yt-dlp's discovery JSON with `from_ytdlp_json(&Value)` constructors, never a hand-written `Deserialize`. `Serialize`/`Deserialize` derives are for Parabolic's own storage, yt-dlp's progress JSON and cached release metadata, so the formats do not collide.
@@ -60,7 +60,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 ## Callbacks
 
-- Type every callback parameter with a `pub type XyzCallback = dyn Fn(...)` alias in the module that calls it, with only the bounds the callee needs: none when it calls on the caller's thread (`update::ProgressCallback`), `Sync` when other threads call it (`process::OutputCallback`). Take it as `&XyzCallback` or `Option<&XyzCallback>`, boxing when needed. Give the alias a lifetime (`process::OutputCallback<'a>`) when callers pass a closure that borrows. Never write `impl Fn`, `impl FnMut` or `impl FnOnce` parameters.
+- Type every callback parameter with a `pub type XyzCallback = dyn Fn(...)` alias in the module that calls it, with only the bounds the callee needs: none when it calls on the caller's thread (`update::ProgressCallback`), `Sync` when other threads call it (`process::OutputCallback`). Take it as `&XyzCallback` or `Option<&XyzCallback>`, boxing when needed. Give the alias a lifetime (`process::OutputCallback<'a>`) when callers pass a closure that borrows, and leave it out of parameter types: `&OutputCallback`, not `&OutputCallback<'_>`. Take an `impl Fn`, `impl FnMut` or `impl FnOnce` parameter instead where needed, such as `FnOnce` for a closure run once that moves or mutates what it captures (`config::Configure`).
 
 ## Upkeep
 

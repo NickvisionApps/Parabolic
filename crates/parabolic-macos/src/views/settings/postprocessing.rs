@@ -27,8 +27,8 @@ use objc2_foundation::{
     ns_string,
 };
 use parabolic_core::{
-    config,
-    postprocessing::{Argument, Error, Executable, Options, Step},
+    config::Configure,
+    postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
 use std::{
@@ -52,7 +52,7 @@ struct ArgumentsViewControllerIvars {
     executable_popup: OnceCell<Retained<NSPopUpButton>>,
     list_control: OnceCell<Retained<NSSegmentedControl>>,
     name_field: OnceCell<Retained<NSTextField>>,
-    options: RefCell<Options>,
+    options: RefCell<postprocessing::Options>,
     reloading: Cell<bool>,
     selection: RefCell<Option<ArgumentsViewControllerSelection>>,
     step_popup: OnceCell<Retained<NSPopUpButton>>,
@@ -432,7 +432,7 @@ define_class!(
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
-            match config::postprocessing_options() {
+            match postprocessing::Options::load() {
                 Ok(options) => {
                     let crop_audio_thumbnails_checkbox = NSButton::checkbox(
                         &translation::_g("Crop Audio Thumbnails"),
@@ -557,7 +557,7 @@ define_class!(
                         .get_or_init(|| crop_audio_thumbnails_checkbox);
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -565,41 +565,37 @@ define_class!(
 
         #[unsafe(method(cropAudioThumbnailsChanged:))]
         fn on_crop_audio_thumbnails_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(embedChaptersChanged:))]
         fn on_embed_chapters_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_chapters(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_embed_chapters(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(embedMetadataChanged:))]
         fn on_embed_metadata_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_metadata(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_embed_metadata(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(embedSubtitlesChanged:))]
         fn on_embed_subtitles_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_embed_subtitles(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
@@ -608,31 +604,28 @@ define_class!(
             if let Some(checkbox) = self.ivars().crop_audio_thumbnails_checkbox.get() {
                 checkbox.setEnabled(sender.state() == NSControlStateValueOn);
             }
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(removeSourceDataChanged:))]
         fn on_remove_source_data_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_remove_source_data(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
+            if let Err(error) = postprocessing::Options::configure(|options| {
+                options.set_remove_source_data(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(threadsChanged:))]
         fn on_threads_changed(&self, sender: &NumberControl) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_threads(sender.value());
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            if let Err(error) =
+                postprocessing::Options::configure(|options| options.set_threads(sender.value()))
+            {
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
@@ -687,19 +680,10 @@ impl ArgumentsViewController {
                     &window,
                     Some(&RcBlock::new(move |response| {
                         if response == NSAlertFirstButtonReturn {
-                            match config::postprocessing_options() {
-                                Ok(mut options) => {
-                                    if let Err(error) = options.remove_argument(&name) {
-                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                    } else if let Err(error) =
-                                        config::set_postprocessing_options(options)
-                                    {
-                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                    }
-                                }
-                                Err(error) => {
-                                    ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                }
+                            if let Err(error) = postprocessing::Options::try_configure(|options| {
+                                options.remove_argument(&name)
+                            }) {
+                                ErrorAlert::new(&error, this.mtm()).run();
                             }
                             this.show_row(row);
                         }
@@ -719,9 +703,9 @@ impl ArgumentsViewController {
     }
 
     fn load_options(&self) {
-        match config::postprocessing_options() {
+        match postprocessing::Options::load() {
             Ok(options) => *self.ivars().options.borrow_mut() = options,
-            Err(error) => ErrorAlert::new(error.to_string(), self.mtm()).run(),
+            Err(error) => ErrorAlert::new(&error, self.mtm()).run(),
         }
     }
 
@@ -767,56 +751,59 @@ impl ArgumentsViewController {
                 Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
                 None => return,
             };
-            match config::postprocessing_options() {
-                Ok(mut options) => {
-                    let args = args_field.stringValue().to_string();
-                    let name = name_field.stringValue().to_string();
-                    let blank = args.is_empty() && name.is_empty();
-                    let argument = Argument::new(
-                        name.clone(),
-                        step_popup.selected_variant::<Step>().unwrap_or_default(),
-                        executable_popup
-                            .selected_variant::<Executable>()
-                            .unwrap_or_default(),
-                        args,
-                    );
-                    let result = if let Some(previous_name) = &previous_name {
-                        options.update_argument(previous_name, argument)
-                    } else {
-                        options.add_argument(argument)
-                    };
-                    done_button.setEnabled(result.is_ok() || (previous_name.is_none() && blank));
-                    let message = match result {
-                        Ok(()) => {
-                            if let Err(error) = config::set_postprocessing_options(options) {
-                                ErrorAlert::new(error.to_string(), self.mtm()).run();
-                            } else {
-                                *self.ivars().selection.borrow_mut() =
-                                    Some(ArgumentsViewControllerSelection::Saved(name));
-                                self.load_options();
-                                self.reload_table();
-                                self.update_list_control();
-                            }
-                            None
-                        }
-                        Err(Error::EmptyArgs | Error::EmptyName) => None,
-                        Err(Error::NameTaken) => {
-                            Some(translation::_g("An argument with that name already exists"))
-                        }
-                        Err(Error::NotFound) => {
-                            Some(translation::_g("An argument with that name does not exist"))
-                        }
-                    };
-                    if self.is_new() {
-                        self.reload_table();
-                    }
-                    error_row.setHidden(message.is_none());
-                    error_label.setStringValue(&NSString::from_str(&message.unwrap_or_default()));
+            let args = args_field.stringValue().to_string();
+            let name = name_field.stringValue().to_string();
+            let mut loaded = false;
+            let result = postprocessing::Options::try_configure(|options| {
+                loaded = true;
+                let argument = Argument::new(
+                    name.clone(),
+                    step_popup.selected_variant::<Step>().unwrap_or_default(),
+                    executable_popup
+                        .selected_variant::<Executable>()
+                        .unwrap_or_default(),
+                    args.clone(),
+                );
+                if let Some(previous_name) = &previous_name {
+                    options.update_argument(previous_name, argument)
+                } else {
+                    options.add_argument(argument)
+                }
+            });
+            if !loaded && let Err(error) = &result {
+                ErrorAlert::new(error, self.mtm()).run();
+                return;
+            }
+            done_button.setEnabled(
+                matches!(result, Ok(()) | Err(Error::Config(_)))
+                    || (previous_name.is_none() && args.is_empty() && name.is_empty()),
+            );
+            let message = match result {
+                Ok(()) => {
+                    *self.ivars().selection.borrow_mut() =
+                        Some(ArgumentsViewControllerSelection::Saved(name));
+                    self.load_options();
+                    self.reload_table();
+                    self.update_list_control();
+                    None
+                }
+                Err(Error::EmptyArgs | Error::EmptyName) => None,
+                Err(Error::NameTaken) => {
+                    Some(translation::_g("An argument with that name already exists"))
+                }
+                Err(Error::NotFound) => {
+                    Some(translation::_g("An argument with that name does not exist"))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
+                    None
                 }
             };
+            if self.is_new() {
+                self.reload_table();
+            }
+            error_row.setHidden(message.is_none());
+            error_label.setStringValue(&NSString::from_str(&message.unwrap_or_default()));
         }
     }
 

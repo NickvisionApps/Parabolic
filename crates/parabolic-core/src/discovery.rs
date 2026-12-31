@@ -1,5 +1,7 @@
 use crate::{
-    audio, batch, config, cookies, file, keyring, network, process, subtitle, video, ytdlp,
+    audio, batch,
+    config::{self, Configure},
+    cookies, file, keyring, network, process, subtitle, video, ytdlp,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -427,6 +429,10 @@ impl Options {
     }
 }
 
+impl Configure for Options {
+    const KEY: &str = "discovery_options";
+}
+
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -675,12 +681,12 @@ fn run(
     suggested_save_folder: &Path,
     suggested_filename: &str,
     credential: Option<&keyring::Credential>,
-    output_callback: &process::OutputCallback<'_>,
+    output_callback: &process::OutputCallback,
     cancellation_token: &process::CancellationToken,
 ) -> std::result::Result<Result, Error> {
     let url: String = url.into();
-    let discovery_options = config::discovery_options()?;
-    let network_options = config::network_options()?;
+    let discovery_options = Options::load()?;
+    let network_options = network::Options::load()?;
     let mut additional: Vec<OsString> = vec![
         "--paths".into(),
         OsString::from_iter([

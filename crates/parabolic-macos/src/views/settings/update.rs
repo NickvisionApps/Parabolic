@@ -8,7 +8,7 @@ use crate::{
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
 use objc2_app_kit::{NSButton, NSControlStateValueOn, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol};
-use parabolic_core::{config, translation};
+use parabolic_core::{config::Configure, translation, update};
 
 define_class!(
     #[unsafe(super = NSViewController)]
@@ -22,7 +22,7 @@ define_class!(
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
-            match config::update_options() {
+            match update::Options::load() {
                 Ok(options) => {
                     let automatically_check_for_updates_checkbox = NSButton::checkbox(
                         &translation::_g("Automatically Check for Updates"),
@@ -58,7 +58,7 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(error.to_string(), self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -66,22 +66,20 @@ define_class!(
 
         #[unsafe(method(allowPreviewUpdatesChanged:))]
         fn on_allow_preview_updates_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::update_options().and_then(|mut options| {
-                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
-                config::set_update_options(options)
+            if let Err(error) = update::Options::configure(|options| {
+                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
 
         #[unsafe(method(automaticallyCheckForUpdatesChanged:))]
         fn on_automatically_check_for_updates_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::update_options().and_then(|mut options| {
+            if let Err(error) = update::Options::configure(|options| {
                 options
                     .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
-                config::set_update_options(options)
             }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run();
             }
         }
     }

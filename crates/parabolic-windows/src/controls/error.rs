@@ -1,4 +1,5 @@
 use parabolic_core::translation;
+use std::fmt::Display;
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogButton, ContentDialogResult, IntoPayloadCallback,
     ScrollBarVisibility, ScrollViewer, TextBlock, TextWrapping, Thickness,
@@ -15,8 +16,8 @@ impl ErrorDialog {
         Self::default()
     }
 
-    pub fn error(mut self, error: Option<String>) -> Self {
-        self.error = error;
+    pub fn error<E: Display>(mut self, error: Option<&E>) -> Self {
+        self.error = error.map(ToString::to_string);
         self
     }
 

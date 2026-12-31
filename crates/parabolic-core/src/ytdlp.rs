@@ -1,4 +1,10 @@
-use crate::{app, config, deno, dependencies, ffmpeg, keyring, process::CancellationToken, update};
+use crate::{
+    app,
+    config::{self, Configure},
+    deno, dependencies, ffmpeg, keyring,
+    process::CancellationToken,
+    update,
+};
 use semver::Version;
 use serde::Deserialize;
 #[cfg(target_family = "unix")]
@@ -134,7 +140,7 @@ pub fn arguments(
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
     let mut latest: Option<update::Info> = None;
-    if config::update_options()?.allow_preview_updates() {
+    if update::Options::load()?.allow_preview_updates() {
         latest = update::check_for_updates(
             "yt-dlp",
             "yt-dlp-nightly-builds",

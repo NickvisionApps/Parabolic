@@ -1,4 +1,4 @@
-use crate::dependencies;
+use crate::{config::Configure, dependencies};
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -56,6 +56,10 @@ impl Options {
             20
         };
     }
+}
+
+impl Configure for Options {
+    const KEY: &str = "aria2_options";
 }
 
 impl Default for Options {

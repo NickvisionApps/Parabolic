@@ -14,11 +14,13 @@ use adw::{
     subclass::prelude::*,
 };
 use parabolic_core::{
-    app, config, deno,
+    app,
+    config::Configure,
+    deno,
     process::CancellationToken,
     tours::{self, Tour},
     translation, update,
-    window::WindowGeometry,
+    window::{self, WindowGeometry},
     ytdlp,
 };
 use std::{cell::Cell, env, fs, io, os::unix::fs::PermissionsExt, path::PathBuf};
@@ -161,13 +163,13 @@ pub mod imp {
             self.obj()
                 .set_title(Some(&translation::_p("AppName", "Parabolic")));
             self.obj().set_size_request(360, 200);
-            match config::window_options() {
+            match window::Options::load() {
                 Ok(options) => {
                     self.obj()
                         .set_default_size(options.geometry().width(), options.geometry().height());
                     self.obj().set_maximized(options.geometry().is_maximized());
                 }
-                Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&*self.obj())),
+                Err(error) => PrbErrorDialog::new(&error).present(Some(&*self.obj())),
             }
         }
     }
@@ -176,13 +178,12 @@ pub mod imp {
 
     impl WindowImpl for PrbMainWindow {
         fn close_request(&self) -> glib::Propagation {
-            let _ = config::window_options().and_then(|mut options| {
+            let _ = window::Options::configure(|options| {
                 options.set_geometry(WindowGeometry::new(
                     self.obj().default_width(),
                     self.obj().default_height(),
                     self.obj().is_maximized(),
-                ));
-                config::set_window_options(options)
+                ))
             });
             self.parent_close_request()
         }
@@ -203,7 +204,7 @@ impl PrbMainWindow {
             .property("application", application)
             .build();
         if let Err(error) = language {
-            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+            PrbErrorDialog::new(&error).present(Some(&this));
         }
         glib::spawn_future_local(clone!(
             #[weak]
@@ -235,10 +236,10 @@ impl PrbMainWindow {
                         if dialog.choose_future(Some(&this)).await == "understand"
                             && let Err(error) = tours::complete(Tour::LegalDisclaimer)
                         {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                            PrbErrorDialog::new(&error).present(Some(&this));
                         }
                     }
-                    Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&this)),
+                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                 }
                 match tours::is_completed(Tour::Changelog, true) {
                     Ok(true) => {}
@@ -258,18 +259,18 @@ impl PrbMainWindow {
                         .choose(&this)
                         .await;
                         if let Err(error) = tours::complete(Tour::Changelog) {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                            PrbErrorDialog::new(&error).present(Some(&this));
                         }
                     }
-                    Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&this)),
+                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                 }
-                match config::update_options() {
+                match update::Options::load() {
                     Ok(options) => {
                         if options.automatically_check_for_updates() {
                             this.check_for_updates(false);
                         }
                     }
-                    Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&this)),
+                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                 }
             }
         ));
@@ -392,8 +393,7 @@ impl PrbMainWindow {
                                             {
                                                 Ok(()) => this.close(),
                                                 Err(error) => {
-                                                    PrbErrorDialog::new(&error.to_string())
-                                                        .present(Some(&this))
+                                                    PrbErrorDialog::new(&error).present(Some(&this))
                                                 }
                                             }
                                         } else {
@@ -415,9 +415,7 @@ impl PrbMainWindow {
                                             );
                                         }
                                     }
-                                    Err(error) => {
-                                        PrbErrorDialog::new(&error.to_string()).present(Some(&this))
-                                    }
+                                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                                 }
                             }
                         }
@@ -434,7 +432,7 @@ impl PrbMainWindow {
                     }
                     Err(error) => {
                         if requested {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                            PrbErrorDialog::new(&error).present(Some(&this));
                         }
                     }
                 }
@@ -444,7 +442,7 @@ impl PrbMainWindow {
 
     fn reset_tours(&self) {
         if let Err(error) = tours::clear_all() {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+            PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 

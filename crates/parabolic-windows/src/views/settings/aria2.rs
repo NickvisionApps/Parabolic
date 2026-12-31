@@ -2,7 +2,11 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{
+    aria2,
+    config::{self, Configure},
+    translation,
+};
 use windows_reactor::{
     Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
     NumberBoxSpinButtonPlacementMode, View, ViewContext,
@@ -18,7 +22,7 @@ pub enum Aria2ViewMessage {
 
 #[derive(Debug)]
 pub struct Aria2View {
-    error: Option<String>,
+    error: Option<config::Error>,
 }
 
 impl Aria2View {
@@ -28,36 +32,22 @@ impl Aria2View {
 
     fn on_max_connections_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error = config::aria2_options()
-                .and_then(|mut options| {
-                    options.set_max_connections_per_server(value as i32);
-                    config::set_aria2_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error = aria2::Options::configure(|options| {
+                options.set_max_connections_per_server(value as i32)
+            })
+            .err();
         }
     }
 
     fn on_min_split_size_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error = config::aria2_options()
-                .and_then(|mut options| {
-                    options.set_min_split_size(value as i32);
-                    config::set_aria2_options(options)
-                })
-                .err()
-                .map(|error| error.to_string());
+            self.error =
+                aria2::Options::configure(|options| options.set_min_split_size(value as i32)).err();
         }
     }
 
     fn on_use_aria_toggled(&mut self, value: bool) {
-        self.error = config::aria2_options()
-            .and_then(|mut options| {
-                options.set_use_aria(value);
-                config::set_aria2_options(options)
-            })
-            .err()
-            .map(|error| error.to_string());
+        self.error = aria2::Options::configure(|options| options.set_use_aria(value)).err();
     }
 }
 
@@ -67,7 +57,7 @@ impl Component for Aria2View {
 
     fn create(_input: &Self::Input, _context: &ComponentContext<Self>) -> Self {
         Self {
-            error: config::aria2_options().err().map(|error| error.to_string()),
+            error: aria2::Options::load().err(),
         }
     }
 
@@ -83,7 +73,7 @@ impl Component for Aria2View {
     }
 
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let options = config::aria2_options().unwrap_or_default();
+        let options = aria2::Options::load().unwrap_or_default();
         View::from(
             SettingsLayout::new()
                 .title(translation::_g("aria2"))
@@ -158,7 +148,7 @@ impl Component for Aria2View {
         )
         .content_dialog(
             ErrorDialog::new()
-                .error(self.error.clone())
+                .error(self.error.as_ref())
                 .on_closed(context.callback(|_| Aria2ViewMessage::DialogClosed))
                 .into(),
         )
