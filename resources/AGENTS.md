@@ -10,7 +10,7 @@ All front ends take their icon from here: Linux from the SVGs, Windows from the 
 - `-devel`: the same art with yellow and black diagonal stripes, used by prerelease builds.
 - `-symbolic`: the arrow and parabola in one colour on a 16×16 canvas, as filled paths.
 - `.ico`: 16, 24, 32, 48, 64, 128 and 256.
-- `macos/*.icon`: Icon Composer documents for macOS (`background`, `arrow` and, for prereleases, `stripes`), each with its own copy of the flat layer SVGs in `Assets/`. The layers have no rounded mask, bottom edge or shadow, because macOS adds its own.
+- `macos/*.icon`: Icon Composer documents for macOS (`background`, `arrow` and, for prereleases, `stripes`), each with its own copy of the flat layer SVGs in `Assets/`. The layers have no rounded mask, bottom edge or shadow, because macOS adds its own. The Dark appearance swaps in `arrow-dark.svg` and `background-dark.svg`: a near-black background with faint facets and an ember gradient arrow.
 
 ## Design
 

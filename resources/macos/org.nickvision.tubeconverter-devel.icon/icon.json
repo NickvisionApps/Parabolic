@@ -8,11 +8,17 @@
           "name" : "stripes"
         },
         {
-          "image-name" : "arrow.svg",
+          "image-name-specializations" : [
+            { "value" : "arrow.svg" },
+            { "appearance" : "dark", "value" : "arrow-dark.svg" }
+          ],
           "name" : "arrow"
         },
         {
-          "image-name" : "background.svg",
+          "image-name-specializations" : [
+            { "value" : "background.svg" },
+            { "appearance" : "dark", "value" : "background-dark.svg" }
+          ],
           "name" : "background"
         }
       ],
