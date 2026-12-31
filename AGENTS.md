@@ -152,7 +152,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 ### Resources and translations
 
 - Resolve files shipped with the app (locale, plugins) through `app::DEPLOYMENT_MODE`, never a bare `current_exe()` lookup. The exception is `icon.ico`, which only the Windows front end reads, from next to the executable.
-- Every string a front end shows goes through the `translation` functions.
+- Every string a front end shows, except a command example, goes through the `translation` functions.
 - Always number the placeholders in a translated string (`{0}`, `{1}`, and so on, or `{0:.2f}` with a format), never `{}`, so translators can reorder them.
 - Give a setting a subtitle only when the feature is unclear to non-technical people who do not know yt-dlp. A subtitle says what the setting does, in plain everyday words:
   - write one short sentence (two at most), starting with a verb where possible;

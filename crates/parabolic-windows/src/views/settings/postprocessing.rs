@@ -315,7 +315,7 @@ impl Component for ArgumentsView {
                                 View::from(
                                     TextBox::new()
                                         .header(format!("{0} *", translation::_g("Arguments")))
-                                        .placeholder_text(translation::_g("-c:v libx264"))
+                                        .placeholder_text("-c:v libx264")
                                         .text(&self.args)
                                         .on_text_changed(
                                             context.callback(ArgumentsViewMessage::ArgsChanged),

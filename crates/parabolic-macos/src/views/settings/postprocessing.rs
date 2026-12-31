@@ -251,8 +251,7 @@ define_class!(
             });
             name_field
                 .setPlaceholderString(Some(&NSString::from_str(&translation::_g("Required"))));
-            args_field
-                .setPlaceholderString(Some(&NSString::from_str(&translation::_g("-c:v libx264"))));
+            args_field.setPlaceholderString(Some(ns_string!("-c:v libx264")));
             let [executable_popup, step_popup] = [(); 2].map(|_| {
                 let popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
