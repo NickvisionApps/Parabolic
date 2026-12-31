@@ -6,11 +6,11 @@ These rules add to the [root guide](../AGENTS.md).
 
 All front ends take their icon from here: Linux from the SVGs, Windows from the SVGs and `.ico`, macOS from `macos/*.icon`. The browser extensions keep rendered copies in `extension/*/icons`, so redraw those with them. The SVGs are the sources; render every PNG and ICO again and copy the changed layers into `macos/*.icon` after changing one.
 
-- `org.nickvision.tubeconverter.svg`: one shape for every platform, a rounded square with parabolic facets and a download arrow dropping into the old icon's flat slotted dish. The dish stays inside the dark area between the facets.
+- `org.nickvision.tubeconverter.svg`: one shape for every platform, a rounded square filled corner to corner with a diagonal orange-to-red gradient, and a download arrow dropping into two parabolic curves, the outer one at 65% opacity. The curves stay above the `-devel` stripes.
 - `-devel`: the same art with yellow and black diagonal stripes, used by prerelease builds.
-- `-symbolic`: the arrow and dish, with one slot a side, in one colour on a 16×16 canvas, as filled paths.
+- `-symbolic`: the arrow and one curve, in one colour on a 16×16 canvas, as filled paths.
 - `.ico`: 16, 24, 32, 48, 64, 128 and 256.
-- `macos/*.icon`: Icon Composer documents for macOS (`background`, `arrow` and, for prereleases, `stripes`), each with its own copy of the flat layer SVGs in `Assets/`. The layers have no rounded mask, bottom edge or shadow, because macOS adds its own. The Dark appearance swaps in `arrow-dark.svg` and `background-dark.svg`: a near-black background with faint facets and an ember gradient arrow.
+- `macos/*.icon`: Icon Composer documents for macOS (`background`, `arrow` and, for prereleases, `stripes`), each with its own copy of the flat layer SVGs in `Assets/`. The layers have no rounded mask, bottom edge or shadow, because macOS adds its own. The Dark appearance swaps in `arrow-dark.svg` and `background-dark.svg`: a near-black background and an ember gradient arrow.
 
 ## Design
 

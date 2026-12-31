@@ -1,5 +1,5 @@
 ## 🚀 Highlights
-Parabolic has been **rewritten in Rust**, with a native interface for each platform (Windows, macOS, and Linux). The new app comes with a brand new icon, a download arrow dropping into the slotted dish of the old icon over warm reds, oranges and yellows. Unfortunately, your configuration and credentials will need to be set up again because the new version stores them in an incompatible way.
+Parabolic has been **rewritten in Rust**, with a native interface for each platform (Windows, macOS, and Linux). The new app comes with a brand new icon, a download arrow dropping into parabolic curves over a warm orange-to-red gradient. Unfortunately, your configuration and credentials will need to be set up again because the new version stores them in an incompatible way.
 
 ## ✨ New
 - Download media with yt-dlp 2026.12.12
