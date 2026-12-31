@@ -37,7 +37,7 @@ define_class!(
 
     unsafe impl NSControlTextEditingDelegate for NetworkViewController {
         #[unsafe(method(controlTextDidChange:))]
-        fn control_text_did_change(&self, notification: &NSNotification) {
+        fn on_control_text_did_change(&self, notification: &NSNotification) {
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
@@ -53,7 +53,7 @@ define_class!(
 
     unsafe impl NSPathControlDelegate for NetworkViewController {
         #[unsafe(method(pathControl:willPopUpMenu:))]
-        fn path_control_will_pop_up_menu(&self, _path_control: &NSPathControl, menu: &NSMenu) {
+        fn on_path_control_will_pop_up_menu(&self, _path_control: &NSPathControl, menu: &NSMenu) {
             let item = unsafe {
                 NSMenuItem::initWithTitle_action_keyEquivalent(
                     NSMenuItem::alloc(self.mtm()),
@@ -76,36 +76,6 @@ define_class!(
             if let Some(path_control) = self.ivars().cookies_path_control.get() {
                 path_control.setURL(None);
                 unsafe { path_control.sendAction_to(Some(sel!(cookiesFileChanged:)), Some(self)) };
-            }
-        }
-
-        #[unsafe(method(cookiesBrowserChanged:))]
-        fn cookies_browser_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::network_options().and_then(|mut options| {
-                options.set_cookies_browser(
-                    sender
-                        .selected_variant::<cookies::Browser>()
-                        .unwrap_or(cookies::Browser::None),
-                );
-                config::set_network_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(cookiesFileChanged:))]
-        fn cookies_file_changed(&self, sender: &NSPathControl) {
-            if let Err(error) = config::network_options().and_then(|mut options| {
-                options.set_cookies_path(
-                    sender
-                        .URL()
-                        .and_then(|url| url.path())
-                        .map(|path| path.to_string())
-                        .unwrap_or_default(),
-                );
-                config::set_network_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
 
@@ -197,6 +167,36 @@ define_class!(
                     ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
+            }
+        }
+
+        #[unsafe(method(cookiesBrowserChanged:))]
+        fn on_cookies_browser_changed(&self, sender: &NSPopUpButton) {
+            if let Err(error) = config::network_options().and_then(|mut options| {
+                options.set_cookies_browser(
+                    sender
+                        .selected_variant::<cookies::Browser>()
+                        .unwrap_or(cookies::Browser::None),
+                );
+                config::set_network_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(cookiesFileChanged:))]
+        fn on_cookies_file_changed(&self, sender: &NSPathControl) {
+            if let Err(error) = config::network_options().and_then(|mut options| {
+                options.set_cookies_path(
+                    sender
+                        .URL()
+                        .and_then(|url| url.path())
+                        .map(|path| path.to_string())
+                        .unwrap_or_default(),
+                );
+                config::set_network_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

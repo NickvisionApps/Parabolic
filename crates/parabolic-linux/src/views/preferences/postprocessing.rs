@@ -104,39 +104,7 @@ pub mod imp {
             self.button.connect_clicked(clone!(
                 #[weak]
                 dialog,
-                move |_| {
-                    match config::postprocessing_options() {
-                        Ok(mut options) => {
-                            let argument = Argument::new(
-                                dialog.imp().name_row().text().to_string(),
-                                dialog
-                                    .imp()
-                                    .step_row()
-                                    .selected_variant()
-                                    .unwrap_or_default(),
-                                dialog
-                                    .imp()
-                                    .executable_row()
-                                    .selected_variant()
-                                    .unwrap_or_default(),
-                                dialog.imp().args_row().text().to_string(),
-                            );
-                            if let Err(error) = match dialog.imp().original() {
-                                Some(name) => options.update_argument(&name, argument),
-                                None => options.add_argument(argument),
-                            } {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&dialog));
-                            } else if let Err(error) = config::set_postprocessing_options(options) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&dialog));
-                            } else {
-                                dialog.close();
-                            }
-                        }
-                        Err(error) => {
-                            PrbErrorDialog::new(&error.to_string()).present(Some(&dialog))
-                        }
-                    }
-                }
+                move |_| dialog.save()
             ));
             let group = adw::PreferencesGroup::new();
             group.add(&self.name_row);
@@ -223,16 +191,7 @@ pub mod imp {
                     threads_row.connect_value_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_threads(row.value() as i32);
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_threads_changed(row.value())
                     ));
                     postprocessing_group.add(&threads_row);
                     let metadata_row = adw::SwitchRow::builder()
@@ -245,16 +204,7 @@ pub mod imp {
                     metadata_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_embed_metadata(row.is_active());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_embed_metadata_toggled(row.is_active())
                     ));
                     postprocessing_group.add(&metadata_row);
                     let source_data_row = adw::SwitchRow::builder()
@@ -267,16 +217,7 @@ pub mod imp {
                     source_data_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_remove_source_data(row.is_active());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_remove_source_data_toggled(row.is_active())
                     ));
                     postprocessing_group.add(&source_data_row);
                     let thumbnails_row = adw::ExpanderRow::builder()
@@ -297,31 +238,13 @@ pub mod imp {
                     crop_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_crop_audio_thumbnails(row.is_active());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_crop_audio_thumbnails_toggled(row.is_active())
                     ));
                     thumbnails_row.add_row(&crop_row);
                     thumbnails_row.connect_enable_expansion_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_embed_thumbnails(row.enables_expansion());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_embed_thumbnails_toggled(row.enables_expansion())
                     ));
                     postprocessing_group.add(&thumbnails_row);
                     let chapters_row = adw::SwitchRow::builder()
@@ -334,16 +257,7 @@ pub mod imp {
                     chapters_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_embed_chapters(row.is_active());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_embed_chapters_toggled(row.is_active())
                     ));
                     postprocessing_group.add(&chapters_row);
                     let subtitles_row = adw::SwitchRow::builder()
@@ -356,16 +270,7 @@ pub mod imp {
                     subtitles_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::postprocessing_options().and_then(|mut options| {
-                                    options.set_embed_subtitles(row.is_active());
-                                    config::set_postprocessing_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_embed_subtitles_toggled(row.is_active())
                     ));
                     postprocessing_group.add(&subtitles_row);
                 }
@@ -389,15 +294,7 @@ pub mod imp {
             add_button.connect_clicked(clone!(
                 #[weak]
                 page,
-                move |_| {
-                    let dialog = super::PrbArgumentDialog::new(None);
-                    dialog.connect_closed(clone!(
-                        #[weak]
-                        page,
-                        move |_| page.reload_arguments()
-                    ));
-                    dialog.present(Some(&page));
-                }
+                move |_| page.add_argument()
             ));
             self.arguments_group.set_header_suffix(Some(&add_button));
             page.add(&self.arguments_group);
@@ -450,6 +347,33 @@ impl PrbArgumentDialog {
         this
     }
 
+    fn save(&self) {
+        match config::postprocessing_options() {
+            Ok(mut options) => {
+                let argument = Argument::new(
+                    self.imp().name_row().text().to_string(),
+                    self.imp().step_row().selected_variant().unwrap_or_default(),
+                    self.imp()
+                        .executable_row()
+                        .selected_variant()
+                        .unwrap_or_default(),
+                    self.imp().args_row().text().to_string(),
+                );
+                if let Err(error) = match self.imp().original() {
+                    Some(name) => options.update_argument(&name, argument),
+                    None => options.add_argument(argument),
+                } {
+                    PrbErrorDialog::new(&error.to_string()).present(Some(self));
+                } else if let Err(error) = config::set_postprocessing_options(options) {
+                    PrbErrorDialog::new(&error.to_string()).present(Some(self));
+                } else {
+                    self.close();
+                }
+            }
+            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+        }
+    }
+
     fn validate(&self) {
         let mut options = config::postprocessing_options().unwrap_or_default();
         let argument = Argument::new(
@@ -483,6 +407,123 @@ impl PrbPostprocessingPage {
         Self::default()
     }
 
+    fn add_argument(&self) {
+        let dialog = PrbArgumentDialog::new(None);
+        dialog.connect_closed(clone!(
+            #[weak(rename_to = page)]
+            self,
+            move |_| page.reload_arguments()
+        ));
+        dialog.present(Some(self));
+    }
+
+    fn confirm_argument_removal(&self, name: String) {
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = page)]
+            self,
+            async move {
+                let dialog = adw::AlertDialog::new(
+                    Some(&translation::_g("Remove Argument?")),
+                    Some(&translation::_f(
+                        "\"{0}\" will be permanently removed.",
+                        &[&name],
+                    )),
+                );
+                dialog.add_response("cancel", &translation::_g("Cancel"));
+                dialog.add_response("remove", &translation::_g("Remove"));
+                dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
+                dialog.set_default_response(Some("cancel"));
+                dialog.set_close_response("cancel");
+                if dialog.choose_future(Some(&page)).await == "remove" {
+                    match config::postprocessing_options() {
+                        Ok(mut options) => {
+                            if let Err(error) = options.remove_argument(&name) {
+                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
+                            } else if let Err(error) = config::set_postprocessing_options(options) {
+                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
+                            }
+                        }
+                        Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&page)),
+                    }
+                    page.reload_arguments();
+                }
+            }
+        ));
+    }
+
+    fn edit_argument(&self, name: &str) {
+        let dialog = PrbArgumentDialog::new(Some(name));
+        dialog.connect_closed(clone!(
+            #[weak(rename_to = page)]
+            self,
+            move |_| page.reload_arguments()
+        ));
+        dialog.present(Some(self));
+    }
+
+    fn on_crop_audio_thumbnails_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_crop_audio_thumbnails(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_embed_chapters_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_embed_chapters(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_embed_metadata_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_embed_metadata(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_embed_subtitles_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_embed_subtitles(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_embed_thumbnails_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_embed_thumbnails(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_remove_source_data_toggled(&self, value: bool) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_remove_source_data(value);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_threads_changed(&self, value: f64) {
+        if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+            options.set_threads(value as i32);
+            config::set_postprocessing_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
     fn reload_arguments(&self) {
         for row in self.imp().take_argument_rows() {
             self.imp().arguments_group().remove(&row);
@@ -499,15 +540,7 @@ impl PrbPostprocessingPage {
                 self,
                 #[strong(rename_to = name)]
                 argument.name().to_owned(),
-                move |_| {
-                    let dialog = PrbArgumentDialog::new(Some(&name));
-                    dialog.connect_closed(clone!(
-                        #[weak]
-                        this,
-                        move |_| this.reload_arguments()
-                    ));
-                    dialog.present(Some(&this));
-                }
+                move |_| this.edit_argument(&name)
             ));
             let remove_button =
                 gtk::Button::with_flat_icon("list-remove-symbolic", &translation::_g("Remove"));
@@ -516,46 +549,7 @@ impl PrbPostprocessingPage {
                 self,
                 #[strong(rename_to = name)]
                 argument.name().to_owned(),
-                move |_| {
-                    let dialog = adw::AlertDialog::new(
-                        Some(&translation::_g("Remove Argument?")),
-                        Some(&translation::_f(
-                            "\"{0}\" will be permanently removed.",
-                            &[&name],
-                        )),
-                    );
-                    dialog.add_response("cancel", &translation::_g("Cancel"));
-                    dialog.add_response("remove", &translation::_g("Remove"));
-                    dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
-                    dialog.set_default_response(Some("cancel"));
-                    dialog.set_close_response("cancel");
-                    let name = name.clone();
-                    glib::spawn_future_local(clone!(
-                        #[weak]
-                        this,
-                        async move {
-                            if dialog.choose_future(Some(&this)).await == "remove" {
-                                match config::postprocessing_options() {
-                                    Ok(mut options) => {
-                                        if let Err(error) = options.remove_argument(&name) {
-                                            PrbErrorDialog::new(&error.to_string())
-                                                .present(Some(&this));
-                                        } else if let Err(error) =
-                                            config::set_postprocessing_options(options)
-                                        {
-                                            PrbErrorDialog::new(&error.to_string())
-                                                .present(Some(&this));
-                                        }
-                                    }
-                                    Err(error) => {
-                                        PrbErrorDialog::new(&error.to_string()).present(Some(&this))
-                                    }
-                                }
-                                this.reload_arguments();
-                            }
-                        }
-                    ));
-                }
+                move |_| this.confirm_argument_removal(name.clone())
             ));
             row.add_suffix(&edit_button);
             row.add_suffix(&remove_button);

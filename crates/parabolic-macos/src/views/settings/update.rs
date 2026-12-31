@@ -19,27 +19,6 @@ define_class!(
     unsafe impl NSObjectProtocol for UpdateViewController {}
 
     impl UpdateViewController {
-        #[unsafe(method(allowPreviewUpdatesChanged:))]
-        fn allow_preview_updates_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::update_options().and_then(|mut options| {
-                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
-                config::set_update_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(automaticallyCheckForUpdatesChanged:))]
-        fn automatically_check_for_updates_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::update_options().and_then(|mut options| {
-                options
-                    .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
-                config::set_update_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -82,6 +61,27 @@ define_class!(
                     ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
+            }
+        }
+
+        #[unsafe(method(allowPreviewUpdatesChanged:))]
+        fn on_allow_preview_updates_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::update_options().and_then(|mut options| {
+                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
+                config::set_update_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(automaticallyCheckForUpdatesChanged:))]
+        fn on_automatically_check_for_updates_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::update_options().and_then(|mut options| {
+                options
+                    .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
+                config::set_update_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

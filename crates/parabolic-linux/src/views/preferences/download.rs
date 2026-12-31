@@ -8,7 +8,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{config, cookies, translation};
 use std::path::PathBuf;
 
 pub mod imp {
@@ -42,16 +42,7 @@ pub mod imp {
                     running_row.connect_value_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_max_number_of_active_downloads(row.value() as i32);
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_max_downloads_changed(row.value())
                     ));
                     downloads_group.add(&running_row);
                     let limit_row = adw::ExpanderRow::builder()
@@ -68,32 +59,15 @@ pub mod imp {
                         page,
                         #[weak]
                         speed_row,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_speed_limit(
-                                        row.enables_expansion().then_some(speed_row.value() as i32),
-                                    );
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_limit_download_speed_toggled(
+                            row.enables_expansion(),
+                            speed_row.value()
+                        )
                     ));
                     speed_row.connect_value_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_speed_limit(Some(row.value() as i32));
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_speed_limit_changed(row.value())
                     ));
                     downloads_group.add(&limit_row);
                     let suspend_row = adw::SwitchRow::builder()
@@ -106,16 +80,7 @@ pub mod imp {
                     suspend_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_prevent_suspend(row.is_active());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_prevent_suspend_toggled(row.is_active())
                     ));
                     downloads_group.add(&suspend_row);
                     let overwrite_row = adw::SwitchRow::builder()
@@ -125,16 +90,7 @@ pub mod imp {
                     overwrite_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_overwrite_existing_files(row.is_active());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_overwrite_existing_files_toggled(row.is_active())
                     ));
                     downloads_group.add(&overwrite_row);
                     let part_files_row = adw::SwitchRow::builder()
@@ -147,16 +103,7 @@ pub mod imp {
                     part_files_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_use_part_files(row.is_active());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_use_part_files_toggled(row.is_active())
                     ));
                     downloads_group.add(&part_files_row);
                     let sponsorblock_row = adw::SwitchRow::builder()
@@ -169,16 +116,7 @@ pub mod imp {
                     sponsorblock_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_use_sponsorblock(row.is_active());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_use_sponsorblock_toggled(row.is_active())
                     ));
                     downloads_group.add(&sponsorblock_row);
                     let translate_row = adw::SwitchRow::builder()
@@ -191,16 +129,7 @@ pub mod imp {
                     translate_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_translate_metadata_and_chapters(row.is_active());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_translate_metadata_toggled(row.is_active())
                     ));
                     downloads_group.add(&translate_row);
                     let arguments_row = adw::EntryRow::builder()
@@ -213,16 +142,7 @@ pub mod imp {
                     arguments_row.connect_changed(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::download_options().and_then(|mut options| {
-                                    options.set_ytdlp_arguments(row.text().to_string());
-                                    config::set_download_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_ytdlp_arguments_changed(&row.text())
                     ));
                     downloads_group.add(&arguments_row);
                 }
@@ -251,17 +171,7 @@ pub mod imp {
                     browser_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(browser) = row.selected_variant()
-                                && let Err(error) =
-                                    config::network_options().and_then(|mut options| {
-                                        options.set_cookies_browser(browser);
-                                        config::set_network_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_cookies_browser_selected(row.selected_variant())
                     ));
                     network_group.add(&browser_row);
                     let file_row = adw::ActionRow::builder()
@@ -300,73 +210,14 @@ pub mod imp {
                         file_label,
                         #[weak]
                         clear_button,
-                        move |_| {
-                            glib::spawn_future_local(async move {
-                                let filter = gtk::FileFilter::new();
-                                filter.set_name(Some("TXT"));
-                                filter.add_suffix("txt");
-                                let filters = gio::ListStore::new::<gtk::FileFilter>();
-                                filters.append(&filter);
-                                match gtk::FileDialog::builder()
-                                    .title(translation::_g("Cookies File"))
-                                    .filters(&filters)
-                                    .build()
-                                    .open_future(page.root().and_downcast_ref::<gtk::Window>())
-                                    .await
-                                {
-                                    Ok(file) => {
-                                        if let Some(path) = file.path() {
-                                            match config::network_options().and_then(
-                                                |mut options| {
-                                                    options.set_cookies_path(&path);
-                                                    config::set_network_options(options)
-                                                },
-                                            ) {
-                                                Ok(()) => {
-                                                    file_label.set_label(
-                                                        &path
-                                                            .file_name()
-                                                            .unwrap_or_default()
-                                                            .to_string_lossy(),
-                                                    );
-                                                    clear_button.set_sensitive(true);
-                                                }
-                                                Err(error) => {
-                                                    PrbErrorDialog::new(&error.to_string())
-                                                        .present(Some(&page))
-                                                }
-                                            }
-                                        }
-                                    }
-                                    Err(error) => {
-                                        if !error.matches(gtk::DialogError::Dismissed) {
-                                            PrbErrorDialog::new(&error.to_string())
-                                                .present(Some(&page));
-                                        }
-                                    }
-                                }
-                            });
-                        }
+                        move |_| page.choose_cookies_file(&file_label, &clear_button)
                     ));
                     clear_button.connect_clicked(clone!(
                         #[weak]
                         page,
                         #[weak]
                         file_label,
-                        move |button| {
-                            match config::network_options().and_then(|mut options| {
-                                options.set_cookies_path(PathBuf::new());
-                                config::set_network_options(options)
-                            }) {
-                                Ok(()) => {
-                                    file_label.set_label(&translation::_g("No file selected"));
-                                    button.set_sensitive(false);
-                                }
-                                Err(error) => {
-                                    PrbErrorDialog::new(&error.to_string()).present(Some(&page))
-                                }
-                            }
-                        }
+                        move |button| page.clear_cookies_file(&file_label, button)
                     ));
                     file_row.add_suffix(&file_label);
                     file_row.add_suffix(&browse_button);
@@ -382,14 +233,7 @@ pub mod imp {
                     proxy_row.connect_changed(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::network_options().and_then(|mut options| {
-                                options.set_proxy_url(row.text().to_string());
-                                config::set_network_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_proxy_url_changed(&row.text())
                     ));
                     network_group.add(&proxy_row);
                 }
@@ -424,14 +268,7 @@ pub mod imp {
                     connections_row.connect_value_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                                options.set_max_connections_per_server(row.value() as i32);
-                                config::set_aria2_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_max_connections_changed(row.value())
                     ));
                     aria_row.add_row(&connections_row);
                     let split_size_row = adw::SpinRow::with_range(1.0, 1024.0, 1.0);
@@ -443,27 +280,13 @@ pub mod imp {
                     split_size_row.connect_value_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                                options.set_min_split_size(row.value() as i32);
-                                config::set_aria2_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_min_split_size_changed(row.value())
                     ));
                     aria_row.add_row(&split_size_row);
                     aria_row.connect_enable_expansion_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::aria2_options().and_then(|mut options| {
-                                options.set_use_aria(row.enables_expansion());
-                                config::set_aria2_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_use_aria_toggled(row.enables_expansion())
                     ));
                     aria_group.add(&aria_row);
                 }
@@ -493,6 +316,196 @@ glib::wrapper! {
 impl PrbDownloadPage {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    fn choose_cookies_file(&self, file_label: &gtk::Label, clear_button: &gtk::Button) {
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = page)]
+            self,
+            #[weak]
+            file_label,
+            #[weak]
+            clear_button,
+            async move {
+                let filter = gtk::FileFilter::new();
+                filter.set_name(Some("TXT"));
+                filter.add_suffix("txt");
+                let filters = gio::ListStore::new::<gtk::FileFilter>();
+                filters.append(&filter);
+                match gtk::FileDialog::builder()
+                    .title(translation::_g("Cookies File"))
+                    .filters(&filters)
+                    .build()
+                    .open_future(page.root().and_downcast_ref::<gtk::Window>())
+                    .await
+                {
+                    Ok(file) => {
+                        if let Some(path) = file.path() {
+                            match config::network_options().and_then(|mut options| {
+                                options.set_cookies_path(&path);
+                                config::set_network_options(options)
+                            }) {
+                                Ok(()) => {
+                                    file_label.set_label(
+                                        &path.file_name().unwrap_or_default().to_string_lossy(),
+                                    );
+                                    clear_button.set_sensitive(true);
+                                }
+                                Err(error) => {
+                                    PrbErrorDialog::new(&error.to_string()).present(Some(&page))
+                                }
+                            }
+                        }
+                    }
+                    Err(error) => {
+                        if !error.matches(gtk::DialogError::Dismissed) {
+                            PrbErrorDialog::new(&error.to_string()).present(Some(&page));
+                        }
+                    }
+                }
+            }
+        ));
+    }
+
+    fn clear_cookies_file(&self, file_label: &gtk::Label, clear_button: &gtk::Button) {
+        match config::network_options().and_then(|mut options| {
+            options.set_cookies_path(PathBuf::new());
+            config::set_network_options(options)
+        }) {
+            Ok(()) => {
+                file_label.set_label(&translation::_g("No file selected"));
+                clear_button.set_sensitive(false);
+            }
+            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+        }
+    }
+
+    fn on_cookies_browser_selected(&self, browser: Option<cookies::Browser>) {
+        if let Some(browser) = browser
+            && let Err(error) = config::network_options().and_then(|mut options| {
+                options.set_cookies_browser(browser);
+                config::set_network_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_limit_download_speed_toggled(&self, value: bool, speed_limit: f64) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_speed_limit(value.then_some(speed_limit as i32));
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_max_connections_changed(&self, value: f64) {
+        if let Err(error) = config::aria2_options().and_then(|mut options| {
+            options.set_max_connections_per_server(value as i32);
+            config::set_aria2_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_max_downloads_changed(&self, value: f64) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_max_number_of_active_downloads(value as i32);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_min_split_size_changed(&self, value: f64) {
+        if let Err(error) = config::aria2_options().and_then(|mut options| {
+            options.set_min_split_size(value as i32);
+            config::set_aria2_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_overwrite_existing_files_toggled(&self, value: bool) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_overwrite_existing_files(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_prevent_suspend_toggled(&self, value: bool) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_prevent_suspend(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_proxy_url_changed(&self, value: &str) {
+        if let Err(error) = config::network_options().and_then(|mut options| {
+            options.set_proxy_url(value);
+            config::set_network_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_speed_limit_changed(&self, value: f64) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_speed_limit(Some(value as i32));
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_translate_metadata_toggled(&self, value: bool) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_translate_metadata_and_chapters(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_use_aria_toggled(&self, value: bool) {
+        if let Err(error) = config::aria2_options().and_then(|mut options| {
+            options.set_use_aria(value);
+            config::set_aria2_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_use_part_files_toggled(&self, value: bool) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_use_part_files(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_use_sponsorblock_toggled(&self, value: bool) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_use_sponsorblock(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_ytdlp_arguments_changed(&self, value: &str) {
+        if let Err(error) = config::download_options().and_then(|mut options| {
+            options.set_ytdlp_arguments(value);
+            config::set_download_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
     }
 }
 

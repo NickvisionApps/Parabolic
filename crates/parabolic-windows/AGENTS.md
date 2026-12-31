@@ -22,6 +22,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 ## Components
 
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
+- `update` only matches the message and calls its method, passing its values, and `context` only if needed. Name the method for a command (a `...Requested` or `...Cleared` variant from a button) after what it does (`add_argument` for `AddRequested`), and any other `on_` and the variant (`on_dialog_closed` for `DialogClosed`), including a menu's `...ItemClicked`, which picks the action from a key. Each handler gets its own method, even if it is one line, an exception to the root rule on single-use helpers. An arm with nothing to do stays `{}`.
 - A new control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`, never a free function that returns an element.
 - `windows-reactor` elements are declarations written as builder chains, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
 - Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
@@ -32,7 +33,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`).
 - The root guide's Layout rules apply to every view enum, `...Message`, `...Dialog` and the rest: alphabetize the variants and the matching `match` arms, and put a new one in its place, not at the end.
 - Run slow work with `context.spawn_background`, mapping its `Result` straight to a message: the success variant carries the value and the error variant `error.to_string()`.
-- A setting view reads its options group in `view`, falling back with `unwrap_or_default()`, and reports load errors from `create` and `update`. `update` chains the load and the save so both errors are handled once, and `DialogClosed` only clears the error, so a dialog for a load that keeps failing can be closed.
+- A setting view reads its options group in `view`, falling back with `unwrap_or_default()`, and reports load errors from `create` and `update`. Each setting's method chains the load and the save so both errors are handled once, and `on_dialog_closed` only clears the error, so a dialog for a load that keeps failing can be closed.
 - Menu item keys and navigation tags are lowercase strings (`"about"`); separators are `"separator-1"`, `"separator-2"`.
 
 ## Dialogs and buttons

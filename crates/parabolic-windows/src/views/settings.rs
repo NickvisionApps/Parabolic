@@ -52,20 +52,20 @@ pub struct SettingsPageInput {
     theme_changed: Callback<()>,
 }
 
-impl SettingsPageInput {
-    pub fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
-        Self {
-            alignment,
-            theme_changed,
-        }
-    }
-
-    pub fn alignment(&self) -> ContentAlignment {
-        self.alignment
-    }
-
-    pub fn theme_changed(&self) -> &Callback<()> {
-        &self.theme_changed
+impl SettingsPage {
+    fn on_section_selected(&mut self, tag: Option<Rc<str>>) {
+        self.section = match tag.as_deref() {
+            Some("aria2") => SettingsPageSection::Aria2,
+            Some("discovery") => SettingsPageSection::Discovery,
+            Some("download") => SettingsPageSection::Download,
+            Some("history") => SettingsPageSection::History,
+            Some("network") => SettingsPageSection::Network,
+            Some("postprocessing") => SettingsPageSection::Postprocessing,
+            Some("translation") => SettingsPageSection::Translation,
+            Some("update") => SettingsPageSection::Update,
+            Some("window") => SettingsPageSection::Window,
+            _ => return,
+        };
     }
 }
 
@@ -81,20 +81,7 @@ impl Component for SettingsPage {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            SettingsPageMessage::SectionSelected(tag) => {
-                self.section = match tag.as_deref() {
-                    Some("aria2") => SettingsPageSection::Aria2,
-                    Some("discovery") => SettingsPageSection::Discovery,
-                    Some("download") => SettingsPageSection::Download,
-                    Some("history") => SettingsPageSection::History,
-                    Some("network") => SettingsPageSection::Network,
-                    Some("postprocessing") => SettingsPageSection::Postprocessing,
-                    Some("translation") => SettingsPageSection::Translation,
-                    Some("update") => SettingsPageSection::Update,
-                    Some("window") => SettingsPageSection::Window,
-                    _ => return,
-                }
-            }
+            SettingsPageMessage::SectionSelected(tag) => self.on_section_selected(tag),
         }
     }
 
@@ -172,5 +159,22 @@ impl Component for SettingsPage {
             })
             .on_selected_tag_changed(context.callback(SettingsPageMessage::SectionSelected))
             .into()
+    }
+}
+
+impl SettingsPageInput {
+    pub fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
+        Self {
+            alignment,
+            theme_changed,
+        }
+    }
+
+    pub fn alignment(&self) -> ContentAlignment {
+        self.alignment
+    }
+
+    pub fn theme_changed(&self) -> &Callback<()> {
+        &self.theme_changed
     }
 }

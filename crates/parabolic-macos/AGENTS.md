@@ -24,7 +24,8 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 
 - Declare classes with `define_class!`. Instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class sharing a module). A class without any has no `Ivars` and calls `set_ivars(())`.
 - Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's action methods. Rust methods go in a separate `impl` after the macro.
-- Name a Rust method after its selector in snake_case (`themeChanged:` is `theme_changed`).
+- Name a Rust method after its selector in snake_case. A command's selector says what it does (`showAbout:` is `show_about`); any other names the event, and its method adds `on_` (`themeChanged:` is `on_theme_changed`).
+- Each selector is handled in its own action method, even if it is short or used once, an exception to the root rule on single-use helpers. Code that finishes work a method started stays inline in its completion block or main-queue closure, never in a method of its own.
 - A constructor takes `mtm: MainThreadMarker` and returns `Retained<Self>`.
 - Views created on demand are `OnceCell<Retained<...>>` instance variables filled with `get_or_init`.
 - Keep each `unsafe` block around a single call.

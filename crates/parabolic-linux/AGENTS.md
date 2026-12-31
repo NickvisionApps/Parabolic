@@ -16,11 +16,12 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - `src/helpers/traits.rs`: extension traits for platform widgets, named `Prb<Widget>Ext` (`PrbComboRowExt`, since libadwaita has its own `ComboRowExt`). `PrbButtonExt` builds a flat, centered icon button with a tooltip.
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Close it with `force_close`.
-- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with Cancel and one action button in the header bar, no default widget and focus on Cancel, for release notes. Its labels hold no links, only a `gtk::LinkButton` below them: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.
+- `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with one action button in the header bar, for release notes. A `cancellable` one also has Cancel, which takes the focus, and no default widget; `set_link` adds a link below the text. Its labels hold no links, only that `gtk::LinkButton`: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.
 
 ## Widgets and subclassing
 
 - For every control, use libadwaita's if it has one, else GTK's, and write a custom one only when neither does.
+- Never reach into a toolkit widget's internals, such as by walking its child tree or relying on its private page tags or template layout. When the public API cannot do something, ask with the ask question tool before working around it.
 - For appearance and state, use one of libadwaita's [style classes](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/style-classes.html) before adding widgets, text or CSS. A prerelease window has the `devel` class, never a "Preview" subtitle, and About shows the `-devel` app icon.
 - Name every subclass with the `Prb` prefix, both its Rust types and its `NAME`. File and module names have no prefix.
 - A subclass lives in one file: `glib::wrapper!` for `PrbFoo`, and an inline `pub mod imp` holding its own `PrbFoo` struct, its `ObjectSubclass` and the overridden methods, as GNOME Circle apps do. Never put `imp` in a separate file.
@@ -28,6 +29,7 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - Windows subclass `adw::ApplicationWindow`, never `gtk::ApplicationWindow`.
 - Define window actions in `class_init` with `install_action`.
 - Run slow core calls in `gio::spawn_blocking`, awaited from `glib::spawn_future_local`.
+- A signal or action closure only calls a method, passing what it needs. Name the method for a command (a click or activation) after what it does, matching the action's name where there is one (`quit`, `add_argument`), and one for a change or a finished step `on_` and the event (`on_theme_selected`, `on_closed`). A closure that is already a single call stays. Write a `glib::spawn_future_local` block's code inside it, both the waiting and what follows, never in an async method of its own. Each handler gets its own method, even if it is short or used once, an exception to the root rule on single-use helpers.
 
 For API use and app structure, look at GNOME Circle apps written in Rust, such as [Fragments](https://gitlab.gnome.org/World/Fragments) and [Shortwave](https://gitlab.gnome.org/World/Shortwave), and check what they do against the crate versions in `Cargo.toml`.
 

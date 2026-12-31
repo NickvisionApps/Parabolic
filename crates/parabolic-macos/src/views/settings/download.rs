@@ -36,7 +36,7 @@ define_class!(
 
     unsafe impl NSControlTextEditingDelegate for DownloadViewController {
         #[unsafe(method(controlTextDidChange:))]
-        fn control_text_did_change(&self, notification: &NSNotification) {
+        fn on_control_text_did_change(&self, notification: &NSNotification) {
             if let Some(field) = notification
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
@@ -53,15 +53,6 @@ define_class!(
     unsafe impl NSTextFieldDelegate for DownloadViewController {}
 
     impl DownloadViewController {
-        #[unsafe(method(limitDownloadSpeedChanged:))]
-        fn limit_download_speed_changed(&self, sender: &NSButton) {
-            if let Some(speed_limit_control) = self.ivars().speed_limit_control.get() {
-                let enabled = sender.state() == NSControlStateValueOn;
-                speed_limit_control.set_enabled(enabled);
-                self.save_speed_limit(enabled.then(|| speed_limit_control.value()));
-            }
-        }
-
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -220,8 +211,17 @@ define_class!(
             }
         }
 
+        #[unsafe(method(limitDownloadSpeedChanged:))]
+        fn on_limit_download_speed_changed(&self, sender: &NSButton) {
+            if let Some(speed_limit_control) = self.ivars().speed_limit_control.get() {
+                let enabled = sender.state() == NSControlStateValueOn;
+                speed_limit_control.set_enabled(enabled);
+                self.save_speed_limit(enabled.then(|| speed_limit_control.value()));
+            }
+        }
+
         #[unsafe(method(maxDownloadsChanged:))]
-        fn max_downloads_changed(&self, sender: &NumberControl) {
+        fn on_max_downloads_changed(&self, sender: &NumberControl) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options.set_max_number_of_active_downloads(sender.value());
                 config::set_download_options(options)
@@ -231,7 +231,7 @@ define_class!(
         }
 
         #[unsafe(method(overwriteExistingFilesChanged:))]
-        fn overwrite_existing_files_changed(&self, sender: &NSButton) {
+        fn on_overwrite_existing_files_changed(&self, sender: &NSButton) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
@@ -241,7 +241,7 @@ define_class!(
         }
 
         #[unsafe(method(preventSuspendChanged:))]
-        fn prevent_suspend_changed(&self, sender: &NSButton) {
+        fn on_prevent_suspend_changed(&self, sender: &NSButton) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
@@ -251,12 +251,12 @@ define_class!(
         }
 
         #[unsafe(method(speedLimitChanged:))]
-        fn speed_limit_changed(&self, sender: &NumberControl) {
+        fn on_speed_limit_changed(&self, sender: &NumberControl) {
             self.save_speed_limit(Some(sender.value()));
         }
 
         #[unsafe(method(translateMetadataChanged:))]
-        fn translate_metadata_changed(&self, sender: &NSButton) {
+        fn on_translate_metadata_changed(&self, sender: &NSButton) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options
                     .set_translate_metadata_and_chapters(sender.state() == NSControlStateValueOn);
@@ -267,7 +267,7 @@ define_class!(
         }
 
         #[unsafe(method(usePartFilesChanged:))]
-        fn use_part_files_changed(&self, sender: &NSButton) {
+        fn on_use_part_files_changed(&self, sender: &NSButton) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options.set_use_part_files(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)
@@ -277,7 +277,7 @@ define_class!(
         }
 
         #[unsafe(method(useSponsorblockChanged:))]
-        fn use_sponsorblock_changed(&self, sender: &NSButton) {
+        fn on_use_sponsorblock_changed(&self, sender: &NSButton) {
             if let Err(error) = config::download_options().and_then(|mut options| {
                 options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
                 config::set_download_options(options)

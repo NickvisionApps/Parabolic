@@ -33,6 +33,130 @@ pub struct DiscoveryView {
     error: Option<String>,
 }
 
+impl DiscoveryView {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_flatten_playlists_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_flatten_playlists(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_include_auto_generated_subtitles_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_include_auto_generated_subtitles(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_include_media_id_in_title_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_include_media_id_in_title(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_include_super_resolutions_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_include_super_resolutions(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_limit_characters_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_limit_characters(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_preferred_audio_codec_selected(&mut self, index: Option<usize>) {
+        if let Some(value) = ComboBox::selected_variant(index) {
+            self.error = config::discovery_options()
+                .and_then(|mut options| {
+                    options.set_preferred_audio_codec(value);
+                    config::set_discovery_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_preferred_frame_rate_selected(&mut self, index: Option<usize>) {
+        if let Some(value) = ComboBox::selected_variant(index) {
+            self.error = config::discovery_options()
+                .and_then(|mut options| {
+                    options.set_preferred_frame_rate(value);
+                    config::set_discovery_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_preferred_subtitle_format_selected(&mut self, index: Option<usize>) {
+        if let Some(value) = ComboBox::selected_variant(index) {
+            self.error = config::discovery_options()
+                .and_then(|mut options| {
+                    options.set_preferred_subtitle_format(value);
+                    config::set_discovery_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_preferred_video_codec_selected(&mut self, index: Option<usize>) {
+        if let Some(value) = ComboBox::selected_variant(index) {
+            self.error = config::discovery_options()
+                .and_then(|mut options| {
+                    options.set_preferred_video_codec(value);
+                    config::set_discovery_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_use_dearrow_toggled(&mut self, value: bool) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_use_dearrow(value);
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_ytdlp_arguments_changed(&mut self, value: Rc<str>) {
+        self.error = config::discovery_options()
+            .and_then(|mut options| {
+                options.set_ytdlp_arguments(value.to_string());
+                config::set_discovery_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+}
+
 impl Component for DiscoveryView {
     type Input = ContentAlignment;
     type Message = DiscoveryViewMessage;
@@ -47,62 +171,37 @@ impl Component for DiscoveryView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            DiscoveryViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::discovery_options()
-                    .and_then(|mut options| {
-                        match message {
-                            DiscoveryViewMessage::FlattenPlaylistsToggled(value) => {
-                                options.set_flatten_playlists(value)
-                            }
-                            DiscoveryViewMessage::IncludeAutoGeneratedSubtitlesToggled(value) => {
-                                options.set_include_auto_generated_subtitles(value)
-                            }
-                            DiscoveryViewMessage::IncludeMediaIdInTitleToggled(value) => {
-                                options.set_include_media_id_in_title(value)
-                            }
-                            DiscoveryViewMessage::IncludeSuperResolutionsToggled(value) => {
-                                options.set_include_super_resolutions(value)
-                            }
-                            DiscoveryViewMessage::LimitCharactersToggled(value) => {
-                                options.set_limit_characters(value)
-                            }
-                            DiscoveryViewMessage::PreferredAudioCodecSelected(index) => {
-                                match ComboBox::selected_variant(index) {
-                                    Some(value) => options.set_preferred_audio_codec(value),
-                                    None => return Ok(()),
-                                }
-                            }
-                            DiscoveryViewMessage::PreferredFrameRateSelected(index) => {
-                                match ComboBox::selected_variant(index) {
-                                    Some(value) => options.set_preferred_frame_rate(value),
-                                    None => return Ok(()),
-                                }
-                            }
-                            DiscoveryViewMessage::PreferredSubtitleFormatSelected(index) => {
-                                match ComboBox::selected_variant(index) {
-                                    Some(value) => options.set_preferred_subtitle_format(value),
-                                    None => return Ok(()),
-                                }
-                            }
-                            DiscoveryViewMessage::PreferredVideoCodecSelected(index) => {
-                                match ComboBox::selected_variant(index) {
-                                    Some(value) => options.set_preferred_video_codec(value),
-                                    None => return Ok(()),
-                                }
-                            }
-                            DiscoveryViewMessage::UseDearrowToggled(value) => {
-                                options.set_use_dearrow(value)
-                            }
-                            DiscoveryViewMessage::YtdlpArgumentsChanged(value) => {
-                                options.set_ytdlp_arguments(value.to_string())
-                            }
-                            _ => return Ok(()),
-                        }
-                        config::set_discovery_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
+            DiscoveryViewMessage::DialogClosed => self.on_dialog_closed(),
+            DiscoveryViewMessage::FlattenPlaylistsToggled(value) => {
+                self.on_flatten_playlists_toggled(value)
+            }
+            DiscoveryViewMessage::IncludeAutoGeneratedSubtitlesToggled(value) => {
+                self.on_include_auto_generated_subtitles_toggled(value)
+            }
+            DiscoveryViewMessage::IncludeMediaIdInTitleToggled(value) => {
+                self.on_include_media_id_in_title_toggled(value)
+            }
+            DiscoveryViewMessage::IncludeSuperResolutionsToggled(value) => {
+                self.on_include_super_resolutions_toggled(value)
+            }
+            DiscoveryViewMessage::LimitCharactersToggled(value) => {
+                self.on_limit_characters_toggled(value)
+            }
+            DiscoveryViewMessage::PreferredAudioCodecSelected(index) => {
+                self.on_preferred_audio_codec_selected(index)
+            }
+            DiscoveryViewMessage::PreferredFrameRateSelected(index) => {
+                self.on_preferred_frame_rate_selected(index)
+            }
+            DiscoveryViewMessage::PreferredSubtitleFormatSelected(index) => {
+                self.on_preferred_subtitle_format_selected(index)
+            }
+            DiscoveryViewMessage::PreferredVideoCodecSelected(index) => {
+                self.on_preferred_video_codec_selected(index)
+            }
+            DiscoveryViewMessage::UseDearrowToggled(value) => self.on_use_dearrow_toggled(value),
+            DiscoveryViewMessage::YtdlpArgumentsChanged(value) => {
+                self.on_ytdlp_arguments_changed(value)
             }
         }
     }

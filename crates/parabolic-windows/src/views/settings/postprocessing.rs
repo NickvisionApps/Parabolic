@@ -69,6 +69,123 @@ pub struct PostprocessingView {
     error: Option<String>,
 }
 
+impl ArgumentsView {
+    fn add_argument(&mut self) {
+        self.args.clear();
+        self.executable = Executable::default();
+        self.name.clear();
+        self.selection = Some(ArgumentsViewSelection::New);
+        self.step = Step::default();
+    }
+
+    fn confirm_argument_removal(&mut self, name: String) {
+        self.removing = Some(name);
+    }
+
+    fn edit_argument(&mut self, name: String) {
+        match config::postprocessing_options() {
+            Ok(options) => {
+                if let Some(argument) = options
+                    .arguments()
+                    .iter()
+                    .find(|argument| argument.name() == name)
+                {
+                    self.args = argument.args().to_owned();
+                    self.executable = argument.executable();
+                    self.selection = Some(ArgumentsViewSelection::Saved(name.clone()));
+                    self.step = argument.step();
+                    self.name = name;
+                }
+            }
+            Err(error) => self.error = Some(error.to_string()),
+        }
+    }
+
+    fn on_args_changed(&mut self, args: Rc<str>) {
+        self.args = args.to_string();
+    }
+
+    fn on_dialog_closed(&mut self, result: ContentDialogResult) {
+        let Some(selection) = self.selection.take() else {
+            return;
+        };
+        if !matches!(result, ContentDialogResult::Primary) {
+            self.name_taken = false;
+            return;
+        }
+        match config::postprocessing_options() {
+            Ok(mut options) => {
+                let argument = Argument::new(
+                    self.name.clone(),
+                    self.step,
+                    self.executable,
+                    self.args.clone(),
+                );
+                if let Err(error) = match &selection {
+                    ArgumentsViewSelection::New => options.add_argument(argument),
+                    ArgumentsViewSelection::Saved(name) => options.update_argument(name, argument),
+                } {
+                    if matches!(error, Error::NameTaken) {
+                        self.name_taken = true;
+                        self.selection = Some(selection);
+                    } else {
+                        self.error = Some(error.to_string());
+                    }
+                } else if let Err(error) = config::set_postprocessing_options(options) {
+                    self.error = Some(error.to_string());
+                } else {
+                    self.expanded = true;
+                }
+            }
+            Err(error) => self.error = Some(error.to_string()),
+        }
+    }
+
+    fn on_error_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_executable_selected(&mut self, index: Option<usize>) {
+        if let Some(executable) = ComboBox::selected_variant(index) {
+            self.executable = executable;
+        }
+    }
+
+    fn on_expanded_changed(&mut self, expanded: bool) {
+        self.expanded = expanded;
+    }
+
+    fn on_name_changed(&mut self, name: Rc<str>) {
+        self.name = name.to_string();
+        self.name_taken = false;
+    }
+
+    fn on_remove_dialog_closed(&mut self, result: ContentDialogResult) {
+        let Some(name) = self.removing.take() else {
+            return;
+        };
+        if !matches!(result, ContentDialogResult::Primary) {
+            return;
+        }
+        match config::postprocessing_options() {
+            Ok(mut options) => {
+                if let Err(error) = options.remove_argument(&name) {
+                    self.error = Some(error.to_string());
+                } else if let Err(error) = config::set_postprocessing_options(options) {
+                    self.error = Some(error.to_string());
+                }
+            }
+            Err(error) => self.error = Some(error.to_string()),
+        }
+    }
+
+    fn on_step_selected(&mut self, index: Option<usize>) {
+        if let Some(step) = ComboBox::selected_variant(index) {
+            self.step = step;
+        }
+    }
+}
+
 impl Component for ArgumentsView {
     type Input = ContentAlignment;
     type Message = ArgumentsViewMessage;
@@ -79,102 +196,19 @@ impl Component for ArgumentsView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            ArgumentsViewMessage::AddRequested => {
-                self.args.clear();
-                self.executable = Executable::default();
-                self.name.clear();
-                self.selection = Some(ArgumentsViewSelection::New);
-                self.step = Step::default();
-            }
-            ArgumentsViewMessage::ArgsChanged(args) => self.args = args.to_string(),
-            ArgumentsViewMessage::DialogClosed(result) => {
-                let Some(selection) = self.selection.take() else {
-                    return;
-                };
-                if !matches!(result, ContentDialogResult::Primary) {
-                    self.name_taken = false;
-                    return;
-                }
-                match config::postprocessing_options() {
-                    Ok(mut options) => {
-                        let argument = Argument::new(
-                            self.name.clone(),
-                            self.step,
-                            self.executable,
-                            self.args.clone(),
-                        );
-                        if let Err(error) = match &selection {
-                            ArgumentsViewSelection::New => options.add_argument(argument),
-                            ArgumentsViewSelection::Saved(name) => {
-                                options.update_argument(name, argument)
-                            }
-                        } {
-                            if matches!(error, Error::NameTaken) {
-                                self.name_taken = true;
-                                self.selection = Some(selection);
-                            } else {
-                                self.error = Some(error.to_string());
-                            }
-                        } else if let Err(error) = config::set_postprocessing_options(options) {
-                            self.error = Some(error.to_string());
-                        } else {
-                            self.expanded = true;
-                        }
-                    }
-                    Err(error) => self.error = Some(error.to_string()),
-                }
-            }
-            ArgumentsViewMessage::EditRequested(name) => match config::postprocessing_options() {
-                Ok(options) => {
-                    if let Some(argument) = options
-                        .arguments()
-                        .iter()
-                        .find(|argument| argument.name() == name)
-                    {
-                        self.args = argument.args().to_owned();
-                        self.executable = argument.executable();
-                        self.selection = Some(ArgumentsViewSelection::Saved(name.clone()));
-                        self.step = argument.step();
-                        self.name = name;
-                    }
-                }
-                Err(error) => self.error = Some(error.to_string()),
-            },
-            ArgumentsViewMessage::ErrorDialogClosed => self.error = None,
-            ArgumentsViewMessage::ExecutableSelected(index) => {
-                if let Some(executable) = ComboBox::selected_variant(index) {
-                    self.executable = executable;
-                }
-            }
-            ArgumentsViewMessage::ExpandedChanged(expanded) => self.expanded = expanded,
-            ArgumentsViewMessage::NameChanged(name) => {
-                self.name = name.to_string();
-                self.name_taken = false;
-            }
+            ArgumentsViewMessage::AddRequested => self.add_argument(),
+            ArgumentsViewMessage::ArgsChanged(args) => self.on_args_changed(args),
+            ArgumentsViewMessage::DialogClosed(result) => self.on_dialog_closed(result),
+            ArgumentsViewMessage::EditRequested(name) => self.edit_argument(name),
+            ArgumentsViewMessage::ErrorDialogClosed => self.on_error_dialog_closed(),
+            ArgumentsViewMessage::ExecutableSelected(index) => self.on_executable_selected(index),
+            ArgumentsViewMessage::ExpandedChanged(expanded) => self.on_expanded_changed(expanded),
+            ArgumentsViewMessage::NameChanged(name) => self.on_name_changed(name),
             ArgumentsViewMessage::RemoveDialogClosed(result) => {
-                let Some(name) = self.removing.take() else {
-                    return;
-                };
-                if !matches!(result, ContentDialogResult::Primary) {
-                    return;
-                }
-                match config::postprocessing_options() {
-                    Ok(mut options) => {
-                        if let Err(error) = options.remove_argument(&name) {
-                            self.error = Some(error.to_string());
-                        } else if let Err(error) = config::set_postprocessing_options(options) {
-                            self.error = Some(error.to_string());
-                        }
-                    }
-                    Err(error) => self.error = Some(error.to_string()),
-                }
+                self.on_remove_dialog_closed(result)
             }
-            ArgumentsViewMessage::RemoveRequested(name) => self.removing = Some(name),
-            ArgumentsViewMessage::StepSelected(index) => {
-                if let Some(step) = ComboBox::selected_variant(index) {
-                    self.step = step;
-                }
-            }
+            ArgumentsViewMessage::RemoveRequested(name) => self.confirm_argument_removal(name),
+            ArgumentsViewMessage::StepSelected(index) => self.on_step_selected(index),
         }
     }
 
@@ -321,6 +355,84 @@ impl Component for ArgumentsView {
     }
 }
 
+impl PostprocessingView {
+    fn on_crop_audio_thumbnails_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_crop_audio_thumbnails(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_embed_chapters_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_embed_chapters(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_embed_metadata_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_embed_metadata(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_embed_subtitles_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_embed_subtitles(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_embed_thumbnails_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_embed_thumbnails(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_remove_source_data_toggled(&mut self, value: bool) {
+        self.error = config::postprocessing_options()
+            .and_then(|mut options| {
+                options.set_remove_source_data(value);
+                config::set_postprocessing_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_threads_changed(&mut self, value: Option<f64>) {
+        if let Some(value) = value {
+            self.error = config::postprocessing_options()
+                .and_then(|mut options| {
+                    options.set_threads(value as i32);
+                    config::set_postprocessing_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+}
+
 impl Component for PostprocessingView {
     type Input = ContentAlignment;
     type Message = PostprocessingViewMessage;
@@ -335,39 +447,26 @@ impl Component for PostprocessingView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            PostprocessingViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::postprocessing_options()
-                    .and_then(|mut options| {
-                        match message {
-                            PostprocessingViewMessage::CropAudioThumbnailsToggled(value) => {
-                                options.set_crop_audio_thumbnails(value)
-                            }
-                            PostprocessingViewMessage::EmbedChaptersToggled(value) => {
-                                options.set_embed_chapters(value)
-                            }
-                            PostprocessingViewMessage::EmbedMetadataToggled(value) => {
-                                options.set_embed_metadata(value)
-                            }
-                            PostprocessingViewMessage::EmbedSubtitlesToggled(value) => {
-                                options.set_embed_subtitles(value)
-                            }
-                            PostprocessingViewMessage::EmbedThumbnailsToggled(value) => {
-                                options.set_embed_thumbnails(value)
-                            }
-                            PostprocessingViewMessage::RemoveSourceDataToggled(value) => {
-                                options.set_remove_source_data(value)
-                            }
-                            PostprocessingViewMessage::ThreadsChanged(Some(value)) => {
-                                options.set_threads(value as i32)
-                            }
-                            _ => return Ok(()),
-                        }
-                        config::set_postprocessing_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
+            PostprocessingViewMessage::CropAudioThumbnailsToggled(value) => {
+                self.on_crop_audio_thumbnails_toggled(value)
             }
+            PostprocessingViewMessage::DialogClosed => self.on_dialog_closed(),
+            PostprocessingViewMessage::EmbedChaptersToggled(value) => {
+                self.on_embed_chapters_toggled(value)
+            }
+            PostprocessingViewMessage::EmbedMetadataToggled(value) => {
+                self.on_embed_metadata_toggled(value)
+            }
+            PostprocessingViewMessage::EmbedSubtitlesToggled(value) => {
+                self.on_embed_subtitles_toggled(value)
+            }
+            PostprocessingViewMessage::EmbedThumbnailsToggled(value) => {
+                self.on_embed_thumbnails_toggled(value)
+            }
+            PostprocessingViewMessage::RemoveSourceDataToggled(value) => {
+                self.on_remove_source_data_toggled(value)
+            }
+            PostprocessingViewMessage::ThreadsChanged(value) => self.on_threads_changed(value),
         }
     }
 

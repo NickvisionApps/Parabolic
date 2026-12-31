@@ -21,6 +21,46 @@ pub struct Aria2View {
     error: Option<String>,
 }
 
+impl Aria2View {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_max_connections_changed(&mut self, value: Option<f64>) {
+        if let Some(value) = value {
+            self.error = config::aria2_options()
+                .and_then(|mut options| {
+                    options.set_max_connections_per_server(value as i32);
+                    config::set_aria2_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_min_split_size_changed(&mut self, value: Option<f64>) {
+        if let Some(value) = value {
+            self.error = config::aria2_options()
+                .and_then(|mut options| {
+                    options.set_min_split_size(value as i32);
+                    config::set_aria2_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_use_aria_toggled(&mut self, value: bool) {
+        self.error = config::aria2_options()
+            .and_then(|mut options| {
+                options.set_use_aria(value);
+                config::set_aria2_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+}
+
 impl Component for Aria2View {
     type Input = ContentAlignment;
     type Message = Aria2ViewMessage;
@@ -33,25 +73,12 @@ impl Component for Aria2View {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            Aria2ViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::aria2_options()
-                    .and_then(|mut options| {
-                        match message {
-                            Aria2ViewMessage::MaxConnectionsChanged(Some(value)) => {
-                                options.set_max_connections_per_server(value as i32)
-                            }
-                            Aria2ViewMessage::MinSplitSizeChanged(Some(value)) => {
-                                options.set_min_split_size(value as i32)
-                            }
-                            Aria2ViewMessage::UseAriaToggled(value) => options.set_use_aria(value),
-                            _ => return Ok(()),
-                        }
-                        config::set_aria2_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
+            Aria2ViewMessage::DialogClosed => self.on_dialog_closed(),
+            Aria2ViewMessage::MaxConnectionsChanged(value) => {
+                self.on_max_connections_changed(value)
             }
+            Aria2ViewMessage::MinSplitSizeChanged(value) => self.on_min_split_size_changed(value),
+            Aria2ViewMessage::UseAriaToggled(value) => self.on_use_aria_toggled(value),
         }
     }
 

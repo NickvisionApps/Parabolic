@@ -19,20 +19,6 @@ define_class!(
     unsafe impl NSObjectProtocol for HistoryViewController {}
 
     impl HistoryViewController {
-        #[unsafe(method(lengthChanged:))]
-        fn length_changed(&self, sender: &NSPopUpButton) {
-            if let Err(error) = config::history_options().and_then(|mut options| {
-                options.set_length(
-                    sender
-                        .selected_variant::<Length>()
-                        .unwrap_or(Length::OneWeek),
-                );
-                config::set_history_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             match config::history_options() {
@@ -60,6 +46,20 @@ define_class!(
                     ErrorAlert::new(error.to_string(), self.mtm()).run();
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
+            }
+        }
+
+        #[unsafe(method(lengthChanged:))]
+        fn on_length_changed(&self, sender: &NSPopUpButton) {
+            if let Err(error) = config::history_options().and_then(|mut options| {
+                options.set_length(
+                    sender
+                        .selected_variant::<Length>()
+                        .unwrap_or(Length::OneWeek),
+                );
+                config::set_history_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
             }
         }
     }

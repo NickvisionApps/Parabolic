@@ -17,6 +17,32 @@ pub struct UpdateView {
     error: Option<String>,
 }
 
+impl UpdateView {
+    fn on_allow_preview_updates_toggled(&mut self, value: bool) {
+        self.error = config::update_options()
+            .and_then(|mut options| {
+                options.set_allow_preview_updates(value);
+                config::set_update_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_automatically_check_for_updates_toggled(&mut self, value: bool) {
+        self.error = config::update_options()
+            .and_then(|mut options| {
+                options.set_automatically_check_for_updates(value);
+                config::set_update_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+}
+
 impl Component for UpdateView {
     type Input = ContentAlignment;
     type Message = UpdateViewMessage;
@@ -31,24 +57,13 @@ impl Component for UpdateView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            UpdateViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::update_options()
-                    .and_then(|mut options| {
-                        match message {
-                            UpdateViewMessage::AllowPreviewUpdatesToggled(value) => {
-                                options.set_allow_preview_updates(value)
-                            }
-                            UpdateViewMessage::AutomaticallyCheckForUpdatesToggled(value) => {
-                                options.set_automatically_check_for_updates(value)
-                            }
-                            _ => return Ok(()),
-                        }
-                        config::set_update_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
+            UpdateViewMessage::AllowPreviewUpdatesToggled(value) => {
+                self.on_allow_preview_updates_toggled(value)
             }
+            UpdateViewMessage::AutomaticallyCheckForUpdatesToggled(value) => {
+                self.on_automatically_check_for_updates_toggled(value)
+            }
+            UpdateViewMessage::DialogClosed => self.on_dialog_closed(),
         }
     }
 

@@ -53,7 +53,7 @@ define_class!(
         }
 
         #[unsafe(method(themeChanged:))]
-        fn theme_changed(&self, sender: &NSPopUpButton) {
+        fn on_theme_changed(&self, sender: &NSPopUpButton) {
             if let Err(error) = config::window_options().and_then(|mut options| {
                 let app = NSApplication::sharedApplication(self.mtm());
                 let theme = sender.selected_variant::<Theme>().unwrap_or(Theme::System);

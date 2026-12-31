@@ -89,11 +89,13 @@ impl PrbLoadingDialog {
         this
     }
 
+    fn cancel(&self, callback: &impl Fn()) {
+        callback();
+        self.force_close();
+    }
+
     pub fn connect_cancel(&self, callback: impl Fn() + 'static) {
-        self.connect_close_attempt(move |dialog| {
-            callback();
-            dialog.force_close();
-        });
+        self.connect_close_attempt(move |dialog| dialog.cancel(&callback));
         let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
         cancel_button.connect_clicked(glib::clone!(
             #[weak(rename_to = this)]

@@ -266,7 +266,60 @@ impl MainWindowController {
                         toolbar.removeItemAtIndex(index as isize);
                     }
                     match update {
-                        Ok(Some(info)) => this.show_update(info),
+                        Ok(Some(info)) => {
+                            if let Some(window) = this.window() {
+                                let mut markdown = String::new();
+                                if info.owner() == app::REPO_OWNER {
+                                    markdown += &translation::_p(
+                                        "AppName",
+                                        "Save your work before downloading. When the download finishes, Parabolic will open the disk image and quit. Drag Parabolic to Applications to finish updating.",
+                                    );
+                                    markdown += "\n\n";
+                                }
+                                markdown += info.changelog();
+                                markdown += &format!(
+                                    "\n\n[{}]({})",
+                                    translation::_g("View on GitHub"),
+                                    info.release_url()
+                                );
+                                let mut description = if info.owner() == app::REPO_OWNER {
+                                    translation::_f("Version {0}", &[info.version()])
+                                } else {
+                                    translation::_f(
+                                        "A dependency has an update available to version {0}.",
+                                        &[info.version()],
+                                    )
+                                };
+                                if info.is_prerelease() {
+                                    description = translation::_f("Preview | {0}", &[&description]);
+                                }
+                                let view_controller = MarkdownViewController::new(
+                                    ns_string!("arrow.down.circle"),
+                                    match info.owner() {
+                                        "denoland" => "Deno".to_owned(),
+                                        "yt-dlp" => "yt-dlp".to_owned(),
+                                        _ => translation::_p("AppName", "Parabolic"),
+                                    },
+                                    Some(description),
+                                    markdown,
+                                    translation::_g("Download"),
+                                    true,
+                                    false,
+                                    mtm,
+                                );
+                                view_controller.set_action(this, sel!(downloadUpdate:));
+                                this.ivars().update.replace(Some(info));
+                                let this = this.retain();
+                                unsafe { this.showWindow(None) };
+                                window.beginSheet_completionHandler(
+                                    &NSWindow::windowWithContentViewController(&view_controller),
+                                    Some(&RcBlock::new(move |_: NSModalResponse| {
+                                        this.ivars().download_token.borrow().cancel();
+                                        this.ivars().update.replace(None);
+                                    })),
+                                );
+                            }
+                        }
                         Ok(None) => {
                             if requested && let Some(window) = this.window() {
                                 let alert = NSAlert::new(mtm);
@@ -277,9 +330,7 @@ impl MainWindowController {
                                     "AppName",
                                     "You are running the latest version of Parabolic and its dependencies.",
                                 )));
-                                alert.addButtonWithTitle(&NSString::from_str(&translation::_g(
-                                    "OK",
-                                )));
+                                alert.addButtonWithTitle(&NSString::from_str(&translation::_g("OK")));
                                 alert.beginSheetModalForWindow_completionHandler(&window, None);
                             }
                         }
@@ -360,61 +411,6 @@ impl MainWindowController {
                     if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
                         ErrorAlert::new(error.to_string(), mtm).run();
                     }
-                })),
-            );
-        }
-    }
-
-    fn show_update(&self, info: update::Info) {
-        if let Some(window) = self.window() {
-            let mut markdown = String::new();
-            if info.owner() == app::REPO_OWNER {
-                markdown += &translation::_p(
-                    "AppName",
-                    "Save your work before downloading. When the download finishes, Parabolic will open the disk image and quit. Drag Parabolic to Applications to finish updating.",
-                );
-                markdown += "\n\n";
-            }
-            markdown += info.changelog();
-            markdown += &format!(
-                "\n\n[{}]({})",
-                translation::_g("View on GitHub"),
-                info.release_url()
-            );
-            let mut description = if info.owner() == app::REPO_OWNER {
-                translation::_f("Version {0}", &[info.version()])
-            } else {
-                translation::_f(
-                    "A dependency has an update available to version {0}.",
-                    &[info.version()],
-                )
-            };
-            if info.is_prerelease() {
-                description = translation::_f("Preview | {0}", &[&description]);
-            }
-            let view_controller = MarkdownViewController::new(
-                ns_string!("arrow.down.circle"),
-                match info.owner() {
-                    "denoland" => "Deno".to_owned(),
-                    "yt-dlp" => "yt-dlp".to_owned(),
-                    _ => translation::_p("AppName", "Parabolic"),
-                },
-                Some(description),
-                markdown,
-                translation::_g("Download"),
-                true,
-                false,
-                self.mtm(),
-            );
-            view_controller.set_action(self, sel!(downloadUpdate:));
-            self.ivars().update.replace(Some(info));
-            let this = self.retain();
-            unsafe { self.showWindow(None) };
-            window.beginSheet_completionHandler(
-                &NSWindow::windowWithContentViewController(&view_controller),
-                Some(&RcBlock::new(move |_: NSModalResponse| {
-                    this.ivars().download_token.borrow().cancel();
-                    this.ivars().update.replace(None);
                 })),
             );
         }

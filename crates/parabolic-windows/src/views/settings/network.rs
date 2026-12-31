@@ -30,6 +30,70 @@ pub struct NetworkView {
     error: Option<String>,
 }
 
+impl NetworkView {
+    fn choose_cookies_file(&mut self, context: &ComponentContext<Self>) {
+        let _ = OpenFilePicker::new()
+            .title(translation::_g("Cookies File"))
+            .filter_extensions("TXT", ["txt"])
+            .request(context, |result| match result {
+                Ok(path) => NetworkViewMessage::CookiesFileChosen(path),
+                Err(error) => NetworkViewMessage::CookiesFileFailed(error.to_string()),
+            });
+    }
+
+    fn clear_cookies_file(&mut self) {
+        self.error = config::network_options()
+            .and_then(|mut options| {
+                options.set_cookies_path(PathBuf::new());
+                config::set_network_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_cookies_browser_selected(&mut self, index: Option<usize>) {
+        if let Some(browser) = ComboBox::selected_variant(index) {
+            self.error = config::network_options()
+                .and_then(|mut options| {
+                    options.set_cookies_browser(browser);
+                    config::set_network_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_cookies_file_chosen(&mut self, path: Option<PathBuf>) {
+        if let Some(path) = path {
+            self.error = config::network_options()
+                .and_then(|mut options| {
+                    options.set_cookies_path(path);
+                    config::set_network_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_cookies_file_failed(&mut self, error: String) {
+        self.error = Some(error);
+    }
+
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_proxy_url_changed(&mut self, url: Rc<str>) {
+        self.error = config::network_options()
+            .and_then(|mut options| {
+                options.set_proxy_url(url.to_string());
+                config::set_network_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+}
+
 impl Component for NetworkView {
     type Input = ContentAlignment;
     type Message = NetworkViewMessage;
@@ -44,43 +108,15 @@ impl Component for NetworkView {
 
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
-            NetworkViewMessage::CookiesFileBrowseRequested => {
-                let _ = OpenFilePicker::new()
-                    .title(translation::_g("Cookies File"))
-                    .filter_extensions("TXT", ["txt"])
-                    .request(context, |result| match result {
-                        Ok(path) => NetworkViewMessage::CookiesFileChosen(path),
-                        Err(error) => NetworkViewMessage::CookiesFileFailed(error.to_string()),
-                    });
+            NetworkViewMessage::CookiesBrowserSelected(index) => {
+                self.on_cookies_browser_selected(index)
             }
-            NetworkViewMessage::CookiesFileFailed(error) => self.error = Some(error),
-            NetworkViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::network_options()
-                    .and_then(|mut options| {
-                        match message {
-                            NetworkViewMessage::CookiesBrowserSelected(index) => {
-                                match ComboBox::selected_variant(index) {
-                                    Some(browser) => options.set_cookies_browser(browser),
-                                    None => return Ok(()),
-                                }
-                            }
-                            NetworkViewMessage::CookiesFileChosen(Some(path)) => {
-                                options.set_cookies_path(path)
-                            }
-                            NetworkViewMessage::CookiesFileCleared => {
-                                options.set_cookies_path(PathBuf::new())
-                            }
-                            NetworkViewMessage::ProxyUrlChanged(url) => {
-                                options.set_proxy_url(url.to_string())
-                            }
-                            _ => return Ok(()),
-                        }
-                        config::set_network_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
-            }
+            NetworkViewMessage::CookiesFileBrowseRequested => self.choose_cookies_file(context),
+            NetworkViewMessage::CookiesFileChosen(path) => self.on_cookies_file_chosen(path),
+            NetworkViewMessage::CookiesFileCleared => self.clear_cookies_file(),
+            NetworkViewMessage::CookiesFileFailed(error) => self.on_cookies_file_failed(error),
+            NetworkViewMessage::DialogClosed => self.on_dialog_closed(),
+            NetworkViewMessage::ProxyUrlChanged(url) => self.on_proxy_url_changed(url),
         }
     }
 

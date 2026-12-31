@@ -22,6 +22,24 @@ pub struct WindowView {
     error: Option<String>,
 }
 
+impl WindowView {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_theme_selected(&mut self, index: Option<usize>, context: &ComponentContext<Self>) {
+        if let Some(theme) = ComboBox::selected_variant(index) {
+            match config::window_options().and_then(|mut options| {
+                options.set_theme(theme);
+                config::set_window_options(options)
+            }) {
+                Ok(()) => context.input().theme_changed().call(()),
+                Err(error) => self.error = Some(error.to_string()),
+            }
+        }
+    }
+}
+
 impl Component for WindowView {
     type Input = SettingsPageInput;
     type Message = WindowViewMessage;
@@ -36,18 +54,8 @@ impl Component for WindowView {
 
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
-            WindowViewMessage::DialogClosed => self.error = None,
-            WindowViewMessage::ThemeSelected(index) => {
-                if let Some(theme) = ComboBox::selected_variant(index) {
-                    match config::window_options().and_then(|mut options| {
-                        options.set_theme(theme);
-                        config::set_window_options(options)
-                    }) {
-                        Ok(()) => context.input().theme_changed().call(()),
-                        Err(error) => self.error = Some(error.to_string()),
-                    }
-                }
-            }
+            WindowViewMessage::DialogClosed => self.on_dialog_closed(),
+            WindowViewMessage::ThemeSelected(index) => self.on_theme_selected(index, context),
         }
     }
 

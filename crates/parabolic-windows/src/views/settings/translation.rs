@@ -20,6 +20,29 @@ pub struct TranslationView {
     error: Option<String>,
 }
 
+impl TranslationView {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_language_selected(&mut self, index: Option<usize>) {
+        if let Some(index) = index {
+            self.error = config::translation_options()
+                .and_then(|mut options| {
+                    options.set_language(
+                        index
+                            .checked_sub(1)
+                            .and_then(|index| translation::available_languages().get(index))
+                            .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
+                    );
+                    config::set_translation_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+}
+
 impl Component for TranslationView {
     type Input = ContentAlignment;
     type Message = TranslationViewMessage;
@@ -34,23 +57,8 @@ impl Component for TranslationView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            TranslationViewMessage::DialogClosed => self.error = None,
-            TranslationViewMessage::LanguageSelected(index) => {
-                if let Some(index) = index {
-                    self.error = config::translation_options()
-                        .and_then(|mut options| {
-                            options.set_language(
-                                index
-                                    .checked_sub(1)
-                                    .and_then(|index| translation::available_languages().get(index))
-                                    .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
-                            );
-                            config::set_translation_options(options)
-                        })
-                        .err()
-                        .map(|error| error.to_string());
-                }
-            }
+            TranslationViewMessage::DialogClosed => self.on_dialog_closed(),
+            TranslationViewMessage::LanguageSelected(index) => self.on_language_selected(index),
         }
     }
 

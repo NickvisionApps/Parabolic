@@ -136,7 +136,7 @@ define_class!(
         }
 
         #[unsafe(method(maxConnectionsChanged:))]
-        fn max_connections_changed(&self, sender: &NumberControl) {
+        fn on_max_connections_changed(&self, sender: &NumberControl) {
             if let Err(error) = config::aria2_options().and_then(|mut options| {
                 options.set_max_connections_per_server(sender.value());
                 config::set_aria2_options(options)
@@ -146,7 +146,7 @@ define_class!(
         }
 
         #[unsafe(method(minSplitSizeChanged:))]
-        fn min_split_size_changed(&self, sender: &NumberControl) {
+        fn on_min_split_size_changed(&self, sender: &NumberControl) {
             if let Err(error) = config::aria2_options().and_then(|mut options| {
                 options.set_min_split_size(sender.value());
                 config::set_aria2_options(options)
@@ -156,7 +156,7 @@ define_class!(
         }
 
         #[unsafe(method(useAriaChanged:))]
-        fn use_aria_changed(&self, sender: &NSButton) {
+        fn on_use_aria_changed(&self, sender: &NSButton) {
             for control in [
                 self.ivars().max_connections_control.get(),
                 self.ivars().min_split_size_control.get(),

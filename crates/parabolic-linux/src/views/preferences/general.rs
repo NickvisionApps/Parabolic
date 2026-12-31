@@ -4,7 +4,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, translation, window::Theme};
+use parabolic_core::{config, history, translation, window::Theme};
 
 pub mod imp {
     use super::*;
@@ -38,25 +38,7 @@ pub mod imp {
                     theme_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(theme) = row.selected_variant() {
-                                match config::window_options().and_then(|mut options| {
-                                    options.set_theme(theme);
-                                    config::set_window_options(options)
-                                }) {
-                                    Ok(()) => {
-                                        adw::StyleManager::default().set_color_scheme(match theme {
-                                            Theme::Dark => adw::ColorScheme::ForceDark,
-                                            Theme::Light => adw::ColorScheme::ForceLight,
-                                            Theme::System => adw::ColorScheme::Default,
-                                        })
-                                    }
-                                    Err(error) => {
-                                        PrbErrorDialog::new(&error.to_string()).present(Some(&page))
-                                    }
-                                }
-                            }
-                        }
+                        move |row| page.on_theme_selected(row.selected_variant())
                     ));
                     window_group.add(&theme_row);
                 }
@@ -111,26 +93,7 @@ pub mod imp {
                     language_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::translation_options().and_then(|mut options| {
-                                    options.set_language(
-                                        (row.selected() as usize)
-                                            .checked_sub(1)
-                                            .and_then(|index| {
-                                                translation::available_languages().get(index)
-                                            })
-                                            .map_or(
-                                                translation::FOLLOW_SYSTEM_LANGUAGE,
-                                                String::as_str,
-                                            ),
-                                    );
-                                    config::set_translation_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_language_selected(row.selected())
                     ));
                     translation_group.add(&language_row);
                 }
@@ -155,17 +118,7 @@ pub mod imp {
                     length_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(length) = row.selected_variant()
-                                && let Err(error) =
-                                    config::history_options().and_then(|mut options| {
-                                        options.set_length(length);
-                                        config::set_history_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_length_selected(row.selected_variant())
                     ));
                     history_group.add(&length_row);
                 }
@@ -190,14 +143,7 @@ pub mod imp {
                     check_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::update_options().and_then(|mut options| {
-                                options.set_automatically_check_for_updates(row.is_active());
-                                config::set_update_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_automatically_check_for_updates_toggled(row.is_active())
                     ));
                     updates_group.add(&check_row);
                     let preview_row = adw::SwitchRow::builder()
@@ -210,14 +156,7 @@ pub mod imp {
                     preview_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) = config::update_options().and_then(|mut options| {
-                                options.set_allow_preview_updates(row.is_active());
-                                config::set_update_options(options)
-                            }) {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_allow_preview_updates_toggled(row.is_active())
                     ));
                     updates_group.add(&preview_row);
                 }
@@ -247,6 +186,65 @@ glib::wrapper! {
 impl PrbGeneralPage {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    fn on_allow_preview_updates_toggled(&self, value: bool) {
+        if let Err(error) = config::update_options().and_then(|mut options| {
+            options.set_allow_preview_updates(value);
+            config::set_update_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_automatically_check_for_updates_toggled(&self, value: bool) {
+        if let Err(error) = config::update_options().and_then(|mut options| {
+            options.set_automatically_check_for_updates(value);
+            config::set_update_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_language_selected(&self, index: u32) {
+        if let Err(error) = config::translation_options().and_then(|mut options| {
+            options.set_language(
+                (index as usize)
+                    .checked_sub(1)
+                    .and_then(|index| translation::available_languages().get(index))
+                    .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
+            );
+            config::set_translation_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_length_selected(&self, length: Option<history::Length>) {
+        if let Some(length) = length
+            && let Err(error) = config::history_options().and_then(|mut options| {
+                options.set_length(length);
+                config::set_history_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_theme_selected(&self, theme: Option<Theme>) {
+        if let Some(theme) = theme {
+            match config::window_options().and_then(|mut options| {
+                options.set_theme(theme);
+                config::set_window_options(options)
+            }) {
+                Ok(()) => adw::StyleManager::default().set_color_scheme(match theme {
+                    Theme::Dark => adw::ColorScheme::ForceDark,
+                    Theme::Light => adw::ColorScheme::ForceLight,
+                    Theme::System => adw::ColorScheme::Default,
+                }),
+                Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
+            }
+        }
     }
 }
 

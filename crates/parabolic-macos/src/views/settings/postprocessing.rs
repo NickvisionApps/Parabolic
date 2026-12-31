@@ -75,7 +75,7 @@ define_class!(
 
     unsafe impl NSControlTextEditingDelegate for ArgumentsViewController {
         #[unsafe(method(controlTextDidChange:))]
-        fn control_text_did_change(&self, _notification: &NSNotification) {
+        fn on_control_text_did_change(&self, _notification: &NSNotification) {
             self.save();
         }
     }
@@ -89,7 +89,7 @@ define_class!(
 
     unsafe impl NSTableViewDelegate for ArgumentsViewController {
         #[unsafe(method(tableViewSelectionDidChange:))]
-        fn selection_did_change(&self, _notification: &NSNotification) {
+        fn on_selection_did_change(&self, _notification: &NSNotification) {
             if !self.ivars().reloading.get()
                 && let Some(table_view) = self.ivars().table_view.get()
             {
@@ -183,20 +183,8 @@ define_class!(
     unsafe impl NSTextFieldDelegate for ArgumentsViewController {}
 
     impl ArgumentsViewController {
-        #[unsafe(method(argumentChanged:))]
-        fn argument_changed(&self, _sender: &NSPopUpButton) {
-            self.save();
-        }
-
-        #[unsafe(method(done:))]
-        fn done(&self, _sender: &NSButton) {
-            if let Some(presenter) = unsafe { self.presentingViewController() } {
-                presenter.dismissViewController(self);
-            }
-        }
-
-        #[unsafe(method(listSegmentClicked:))]
-        fn list_segment_clicked(&self, sender: &NSSegmentedControl) {
+        #[unsafe(method(addOrRemoveArgument:))]
+        fn add_or_remove_argument(&self, sender: &NSSegmentedControl) {
             if sender.selectedSegment() == 0 {
                 self.show(Some(ArgumentsViewControllerSelection::New));
                 self.reload_table();
@@ -256,6 +244,13 @@ define_class!(
             }
         }
 
+        #[unsafe(method(done:))]
+        fn done(&self, _sender: &NSButton) {
+            if let Some(presenter) = unsafe { self.presentingViewController() } {
+                presenter.dismissViewController(self);
+            }
+        }
+
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -291,7 +286,7 @@ define_class!(
                     ),
                     NSSegmentSwitchTracking::Momentary,
                     Some(target),
-                    Some(sel!(listSegmentClicked:)),
+                    Some(sel!(addOrRemoveArgument:)),
                     self.mtm(),
                 )
             };
@@ -468,6 +463,11 @@ define_class!(
             self.show(self.saved_selection(0));
             self.reload_table();
         }
+
+        #[unsafe(method(argumentChanged:))]
+        fn on_argument_changed(&self, _sender: &NSPopUpButton) {
+            self.save();
+        }
     }
 );
 
@@ -481,59 +481,6 @@ define_class!(
     unsafe impl NSObjectProtocol for PostprocessingViewController {}
 
     impl PostprocessingViewController {
-        #[unsafe(method(cropAudioThumbnailsChanged:))]
-        fn crop_audio_thumbnails_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(embedChaptersChanged:))]
-        fn embed_chapters_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_chapters(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(embedMetadataChanged:))]
-        fn embed_metadata_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_metadata(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(embedSubtitlesChanged:))]
-        fn embed_subtitles_changed(&self, sender: &NSButton) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
-        #[unsafe(method(embedThumbnailsChanged:))]
-        fn embed_thumbnails_changed(&self, sender: &NSButton) {
-            if let Some(checkbox) = self.ivars().crop_audio_thumbnails_checkbox.get() {
-                checkbox.setEnabled(sender.state() == NSControlStateValueOn);
-            }
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
-        }
-
         #[unsafe(method(loadView))]
         fn load_view(&self) {
             let target: &AnyObject = self;
@@ -668,10 +615,73 @@ define_class!(
             }
         }
 
+        #[unsafe(method(cropAudioThumbnailsChanged:))]
+        fn on_crop_audio_thumbnails_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(embedChaptersChanged:))]
+        fn on_embed_chapters_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_chapters(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(embedMetadataChanged:))]
+        fn on_embed_metadata_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_metadata(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(embedSubtitlesChanged:))]
+        fn on_embed_subtitles_changed(&self, sender: &NSButton) {
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(embedThumbnailsChanged:))]
+        fn on_embed_thumbnails_changed(&self, sender: &NSButton) {
+            if let Some(checkbox) = self.ivars().crop_audio_thumbnails_checkbox.get() {
+                checkbox.setEnabled(sender.state() == NSControlStateValueOn);
+            }
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
         #[unsafe(method(removeSourceDataChanged:))]
-        fn remove_source_data_changed(&self, sender: &NSButton) {
+        fn on_remove_source_data_changed(&self, sender: &NSButton) {
             if let Err(error) = config::postprocessing_options().and_then(|mut options| {
                 options.set_remove_source_data(sender.state() == NSControlStateValueOn);
+                config::set_postprocessing_options(options)
+            }) {
+                ErrorAlert::new(error.to_string(), self.mtm()).run();
+            }
+        }
+
+        #[unsafe(method(threadsChanged:))]
+        fn on_threads_changed(&self, sender: &NumberControl) {
+            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
+                options.set_threads(sender.value());
                 config::set_postprocessing_options(options)
             }) {
                 ErrorAlert::new(error.to_string(), self.mtm()).run();
@@ -681,16 +691,6 @@ define_class!(
         #[unsafe(method(showArguments:))]
         fn show_arguments(&self, _sender: &NSButton) {
             self.presentViewControllerAsSheet(&ArgumentsViewController::new(self.mtm()));
-        }
-
-        #[unsafe(method(threadsChanged:))]
-        fn threads_changed(&self, sender: &NumberControl) {
-            if let Err(error) = config::postprocessing_options().and_then(|mut options| {
-                options.set_threads(sender.value());
-                config::set_postprocessing_options(options)
-            }) {
-                ErrorAlert::new(error.to_string(), self.mtm()).run();
-            }
         }
     }
 );

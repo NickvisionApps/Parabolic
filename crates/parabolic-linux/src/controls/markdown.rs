@@ -14,6 +14,7 @@ pub mod imp {
     #[derive(Debug, Default)]
     pub struct PrbMarkdownDialog {
         button: gtk::Button,
+        header_bar: adw::HeaderBar,
         label: gtk::Label,
         link_button: gtk::LinkButton,
         status_page: adw::StatusPage,
@@ -22,6 +23,10 @@ pub mod imp {
     impl PrbMarkdownDialog {
         pub fn button(&self) -> &gtk::Button {
             &self.button
+        }
+
+        pub fn header_bar(&self) -> &adw::HeaderBar {
+            &self.header_bar
         }
 
         pub fn label(&self) -> &gtk::Label {
@@ -50,35 +55,25 @@ pub mod imp {
     impl ObjectImpl for PrbMarkdownDialog {
         fn constructed(&self) {
             self.parent_constructed();
-            let header_bar = adw::HeaderBar::new();
-            header_bar.set_show_end_title_buttons(false);
-            header_bar.set_show_start_title_buttons(false);
-            header_bar.set_show_title(false);
-            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
-            cancel_button.connect_clicked(glib::clone!(
-                #[weak(rename_to = this)]
-                self.obj(),
-                move |_| {
-                    this.close();
-                }
-            ));
-            header_bar.pack_start(&cancel_button);
+            self.header_bar.set_show_end_title_buttons(false);
+            self.header_bar.set_show_start_title_buttons(false);
+            self.header_bar.set_show_title(false);
             self.label.set_wrap(true);
             self.label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
             self.label.set_xalign(0.0);
             let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
             content.append(&self.label);
             self.link_button.set_halign(gtk::Align::Start);
+            self.link_button.set_visible(false);
             content.append(&self.link_button);
             self.status_page.set_child(Some(&content));
             self.status_page.add_css_class("compact");
             self.button.add_css_class("suggested-action");
-            header_bar.pack_end(&self.button);
+            self.header_bar.pack_end(&self.button);
             let toolbar_view = adw::ToolbarView::new();
-            toolbar_view.add_top_bar(&header_bar);
+            toolbar_view.add_top_bar(&self.header_bar);
             toolbar_view.set_content(Some(&self.status_page));
             self.obj().set_child(Some(&toolbar_view));
-            self.obj().set_focus(Some(&cancel_button));
         }
     }
 
@@ -97,9 +92,8 @@ impl PrbMarkdownDialog {
         title: &str,
         description: &str,
         markdown: &str,
-        link_label: &str,
-        link_url: &str,
         button_label: &str,
+        cancellable: bool,
     ) -> Self {
         let this: Self = Object::builder()
             .property("title", title)
@@ -136,9 +130,21 @@ impl PrbMarkdownDialog {
             }
         }
         this.imp().label().set_markup(markup.trim_end());
-        this.imp().link_button().set_label(link_label);
-        this.imp().link_button().set_uri(link_url);
         this.imp().button().set_label(button_label);
+        if cancellable {
+            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
+            cancel_button.connect_clicked(glib::clone!(
+                #[weak]
+                this,
+                move |_| {
+                    this.close();
+                }
+            ));
+            this.imp().header_bar().pack_start(&cancel_button);
+            this.set_focus(Some(&cancel_button));
+        } else {
+            this.set_focus(Some(this.imp().button()));
+        }
         this
     }
 
@@ -150,21 +156,31 @@ impl PrbMarkdownDialog {
                 this,
                 #[strong]
                 result,
-                move |_| {
-                    if let Some(result) = result.take() {
-                        result.resolve(true);
-                    }
-                    this.close();
-                }
+                move |_| this.confirm(&result)
             ));
-            this.connect_closed(move |_| {
-                if let Some(result) = result.take() {
-                    result.resolve(false);
-                }
-            });
+            this.connect_closed(move |this| this.on_closed(&result));
         });
         self.present(Some(parent));
         response.await
+    }
+
+    fn confirm(&self, result: &Cell<Option<gio::GioFutureResult<bool>>>) {
+        if let Some(result) = result.take() {
+            result.resolve(true);
+        }
+        self.close();
+    }
+
+    fn on_closed(&self, result: &Cell<Option<gio::GioFutureResult<bool>>>) {
+        if let Some(result) = result.take() {
+            result.resolve(false);
+        }
+    }
+
+    pub fn set_link(&self, label: &str, url: &str) {
+        self.imp().link_button().set_label(label);
+        self.imp().link_button().set_uri(url);
+        self.imp().link_button().set_visible(true);
     }
 }
 

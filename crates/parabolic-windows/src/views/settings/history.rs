@@ -21,6 +21,24 @@ pub struct HistoryView {
     error: Option<String>,
 }
 
+impl HistoryView {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_length_selected(&mut self, index: Option<usize>) {
+        if let Some(length) = ComboBox::selected_variant(index) {
+            self.error = config::history_options()
+                .and_then(|mut options| {
+                    options.set_length(length);
+                    config::set_history_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+}
+
 impl Component for HistoryView {
     type Input = ContentAlignment;
     type Message = HistoryViewMessage;
@@ -35,18 +53,8 @@ impl Component for HistoryView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            HistoryViewMessage::DialogClosed => self.error = None,
-            HistoryViewMessage::LengthSelected(index) => {
-                if let Some(length) = ComboBox::selected_variant(index) {
-                    self.error = config::history_options()
-                        .and_then(|mut options| {
-                            options.set_length(length);
-                            config::set_history_options(options)
-                        })
-                        .err()
-                        .map(|error| error.to_string());
-                }
-            }
+            HistoryViewMessage::DialogClosed => self.on_dialog_closed(),
+            HistoryViewMessage::LengthSelected(index) => self.on_length_selected(index),
         }
     }
 

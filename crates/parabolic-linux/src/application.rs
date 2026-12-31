@@ -45,11 +45,7 @@ pub mod imp {
                 });
             }
             self.obj().add_action_entries([ActionEntry::builder("quit")
-                .activate(|application: &super::PrbApplication, _, _| {
-                    for window in application.windows() {
-                        window.close();
-                    }
-                })
+                .activate(|application: &super::PrbApplication, _, _| application.quit())
                 .build()]);
             self.obj()
                 .set_accels_for_action("app.quit", &["<Control>q"]);
@@ -77,6 +73,12 @@ glib::wrapper! {
 impl PrbApplication {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    fn quit(&self) {
+        for window in self.windows() {
+            window.close();
+        }
     }
 }
 

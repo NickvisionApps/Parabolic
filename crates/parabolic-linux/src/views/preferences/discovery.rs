@@ -4,7 +4,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::{config, translation};
+use parabolic_core::{audio, config, subtitle, translation, video};
 
 pub mod imp {
     use super::*;
@@ -42,17 +42,7 @@ pub mod imp {
                     video_codec_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(video_codec) = row.selected_variant()
-                                && let Err(error) =
-                                    config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_video_codec(video_codec);
-                                        config::set_discovery_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_preferred_video_codec_selected(row.selected_variant())
                     ));
                     formats_group.add(&video_codec_row);
                     let frame_rate_row = adw::ComboRow::builder()
@@ -66,17 +56,7 @@ pub mod imp {
                     frame_rate_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(frame_rate) = row.selected_variant()
-                                && let Err(error) =
-                                    config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_frame_rate(frame_rate);
-                                        config::set_discovery_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_preferred_frame_rate_selected(row.selected_variant())
                     ));
                     formats_group.add(&frame_rate_row);
                     let audio_codec_row = adw::ComboRow::builder()
@@ -90,17 +70,7 @@ pub mod imp {
                     audio_codec_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(audio_codec) = row.selected_variant()
-                                && let Err(error) =
-                                    config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_audio_codec(audio_codec);
-                                        config::set_discovery_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_preferred_audio_codec_selected(row.selected_variant())
                     ));
                     formats_group.add(&audio_codec_row);
                     let subtitle_format_row = adw::ComboRow::builder()
@@ -114,17 +84,8 @@ pub mod imp {
                     subtitle_format_row.connect_selected_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Some(subtitle_format) = row.selected_variant()
-                                && let Err(error) =
-                                    config::discovery_options().and_then(|mut options| {
-                                        options.set_preferred_subtitle_format(subtitle_format);
-                                        config::set_discovery_options(options)
-                                    })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page
+                            .on_preferred_subtitle_format_selected(row.selected_variant())
                     ));
                     formats_group.add(&subtitle_format_row);
                     let super_resolutions_row = adw::SwitchRow::builder()
@@ -137,16 +98,7 @@ pub mod imp {
                     super_resolutions_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_include_super_resolutions(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_include_super_resolutions_toggled(row.is_active())
                     ));
                     formats_group.add(&super_resolutions_row);
                     let auto_subtitles_row = adw::SwitchRow::builder()
@@ -159,16 +111,8 @@ pub mod imp {
                     auto_subtitles_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_include_auto_generated_subtitles(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page
+                            .on_include_auto_generated_subtitles_toggled(row.is_active())
                     ));
                     formats_group.add(&auto_subtitles_row);
                 }
@@ -196,16 +140,7 @@ pub mod imp {
                     dearrow_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_use_dearrow(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_use_dearrow_toggled(row.is_active())
                     ));
                     media_group.add(&dearrow_row);
                     let media_id_row = adw::SwitchRow::builder()
@@ -218,16 +153,7 @@ pub mod imp {
                     media_id_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_include_media_id_in_title(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_include_media_id_in_title_toggled(row.is_active())
                     ));
                     media_group.add(&media_id_row);
                     let limit_characters_row = adw::SwitchRow::builder()
@@ -240,16 +166,7 @@ pub mod imp {
                     limit_characters_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_limit_characters(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_limit_characters_toggled(row.is_active())
                     ));
                     media_group.add(&limit_characters_row);
                     let flatten_row = adw::SwitchRow::builder()
@@ -262,16 +179,7 @@ pub mod imp {
                     flatten_row.connect_active_notify(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_flatten_playlists(row.is_active());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_flatten_playlists_toggled(row.is_active())
                     ));
                     media_group.add(&flatten_row);
                 }
@@ -299,16 +207,7 @@ pub mod imp {
                     arguments_row.connect_changed(clone!(
                         #[weak]
                         page,
-                        move |row| {
-                            if let Err(error) =
-                                config::discovery_options().and_then(|mut options| {
-                                    options.set_ytdlp_arguments(row.text().to_string());
-                                    config::set_discovery_options(options)
-                                })
-                            {
-                                PrbErrorDialog::new(&error.to_string()).present(Some(&page));
-                            }
-                        }
+                        move |row| page.on_ytdlp_arguments_changed(&row.text())
                     ));
                     advanced_group.add(&arguments_row);
                 }
@@ -338,6 +237,113 @@ glib::wrapper! {
 impl PrbDiscoveryPage {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    fn on_flatten_playlists_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_flatten_playlists(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_include_auto_generated_subtitles_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_include_auto_generated_subtitles(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_include_media_id_in_title_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_include_media_id_in_title(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_include_super_resolutions_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_include_super_resolutions(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_limit_characters_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_limit_characters(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_preferred_audio_codec_selected(&self, audio_codec: Option<audio::Codec>) {
+        if let Some(audio_codec) = audio_codec
+            && let Err(error) = config::discovery_options().and_then(|mut options| {
+                options.set_preferred_audio_codec(audio_codec);
+                config::set_discovery_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_preferred_frame_rate_selected(&self, frame_rate: Option<video::FrameRate>) {
+        if let Some(frame_rate) = frame_rate
+            && let Err(error) = config::discovery_options().and_then(|mut options| {
+                options.set_preferred_frame_rate(frame_rate);
+                config::set_discovery_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_preferred_subtitle_format_selected(&self, subtitle_format: Option<subtitle::Type>) {
+        if let Some(subtitle_format) = subtitle_format
+            && let Err(error) = config::discovery_options().and_then(|mut options| {
+                options.set_preferred_subtitle_format(subtitle_format);
+                config::set_discovery_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_preferred_video_codec_selected(&self, video_codec: Option<video::Codec>) {
+        if let Some(video_codec) = video_codec
+            && let Err(error) = config::discovery_options().and_then(|mut options| {
+                options.set_preferred_video_codec(video_codec);
+                config::set_discovery_options(options)
+            })
+        {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_use_dearrow_toggled(&self, value: bool) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_use_dearrow(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
+    }
+
+    fn on_ytdlp_arguments_changed(&self, value: &str) {
+        if let Err(error) = config::discovery_options().and_then(|mut options| {
+            options.set_ytdlp_arguments(value);
+            config::set_discovery_options(options)
+        }) {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
+        }
     }
 }
 

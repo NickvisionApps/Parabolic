@@ -108,29 +108,230 @@ impl MainView {
         });
     }
 
-    fn download_update(&mut self, info: update::Info, context: &ComponentContext<Self>) {
-        self.download_token = process::CancellationToken::new();
-        let token = self.download_token.clone();
-        let completion = context.completion();
-        context.spawn_background(move |_| {
-            let progress = completion.clone();
-            let progress_token = token.clone();
-            match app::download_update(
-                &info,
-                &move |value| {
-                    let _ = progress
-                        .clone()
-                        .complete(MainViewMessage::UpdateDownloadProgressed(
-                            value,
-                            progress_token.clone(),
-                        ));
-                },
-                &token,
-            ) {
-                Ok(path) => MainViewMessage::UpdateDownloaded(Box::new(info), path, token),
-                Err(error) => MainViewMessage::UpdateDownloadFailed(error.to_string(), token),
+    fn go_back(&mut self) {
+        if let Some(previous_page) = self.navigation_page_history.pop() {
+            self.navigation_current_page = previous_page;
+        }
+    }
+
+    fn on_debugging_information_loaded(&mut self, information: String) {
+        if let Some(MainViewDialog::Loading) = self.dialog {
+            self.dialog = Some(MainViewDialog::Debug(information));
+        }
+    }
+
+    fn on_developer_menu_item_clicked(&mut self, key: String) {
+        match key.as_str() {
+            "mark-deno-outdated" => deno::mark_outdated(),
+            "mark-ytdlp-outdated" => ytdlp::mark_outdated(),
+            "reset-tours" => {
+                if let Err(error) = tours::clear_all() {
+                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
+                }
             }
-        });
+            _ => {}
+        }
+    }
+
+    fn on_dialog_closed(&mut self, result: ContentDialogResult, context: &ComponentContext<Self>) {
+        self.dialog = match self.dialog.take() {
+            Some(MainViewDialog::Changelog) => match tours::complete(Tour::Changelog) {
+                Ok(()) => None,
+                Err(error) => Some(MainViewDialog::Error(error.to_string())),
+            },
+            Some(MainViewDialog::Debug(information)) if result == ContentDialogResult::Primary => {
+                match DataPackage::new().and_then(|package| {
+                    package.SetText(&HSTRING::from(information))?;
+                    Clipboard::SetContent(&package).map(|()| {
+                        let _ = Clipboard::Flush();
+                    })
+                }) {
+                    Ok(()) => None,
+                    Err(error) => Some(MainViewDialog::Error(error.to_string())),
+                }
+            }
+            Some(MainViewDialog::UpdateAvailable(info))
+                if result == ContentDialogResult::Primary =>
+            {
+                let update = info.as_ref().clone();
+                self.download_token = process::CancellationToken::new();
+                let token = self.download_token.clone();
+                let completion = context.completion();
+                context.spawn_background(move |_| {
+                    let progress = completion.clone();
+                    let progress_token = token.clone();
+                    match app::download_update(
+                        &update,
+                        &move |value| {
+                            let _ = progress.clone().complete(
+                                MainViewMessage::UpdateDownloadProgressed(
+                                    value,
+                                    progress_token.clone(),
+                                ),
+                            );
+                        },
+                        &token,
+                    ) {
+                        Ok(path) => {
+                            MainViewMessage::UpdateDownloaded(Box::new(update), path, token)
+                        }
+                        Err(error) => {
+                            MainViewMessage::UpdateDownloadFailed(error.to_string(), token)
+                        }
+                    }
+                });
+                Some(MainViewDialog::UpdateDownloading(info, 0))
+            }
+            Some(MainViewDialog::UpdateDownloading(..)) => {
+                self.download_token.cancel();
+                None
+            }
+            _ => None,
+        }
+    }
+
+    fn on_help_menu_item_clicked(&mut self, key: String, context: &ComponentContext<Self>) {
+        match key.as_str() {
+            "about" => self.dialog = Some(MainViewDialog::About),
+            "changelog" => self.dialog = Some(MainViewDialog::Changelog),
+            "debugging" => {
+                self.dialog = Some(MainViewDialog::Loading);
+                context.spawn_background(|_| {
+                    MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
+                });
+            }
+            "github" => {
+                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
+                    let _ = Launcher::LaunchUriAsync(&uri);
+                }
+            }
+            "bug" => {
+                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
+                    let _ = Launcher::LaunchUriAsync(&uri);
+                }
+            }
+            "discussions" => {
+                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
+                    let _ = Launcher::LaunchUriAsync(&uri);
+                }
+            }
+            "updates" => self.check_for_updates(true, context),
+            _ => {}
+        }
+    }
+
+    fn on_info_bar_closed(&mut self) {
+        self.info_bar = None;
+    }
+
+    fn on_legal_disclaimer_closed(&mut self, result: ContentDialogResult) {
+        self.show_legal_disclaimer = false;
+        if result == ContentDialogResult::Primary
+            && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+        {
+            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+        }
+    }
+
+    fn on_navigation_pane_open_changed(&mut self, open: bool) {
+        self.navigation_pane_open = open;
+    }
+
+    fn on_navigation_pane_tag_changed(&mut self, tag: Option<String>) {
+        let page = match tag.as_deref() {
+            Some("home") => MainViewPage::Home,
+            Some("settings") => MainViewPage::Settings,
+            _ => return,
+        };
+        if page == self.navigation_current_page {
+            return;
+        }
+        self.navigation_page_history
+            .push(self.navigation_current_page);
+        self.navigation_current_page = page;
+    }
+
+    fn on_update_checked(&mut self, info: Option<update::Info>) {
+        if self.update_requested && info.is_none() {
+            self.info_bar = Some(MainViewInfoBar::UpToDate);
+        }
+        self.pending_update = info.map(Box::new);
+        self.checking_for_updates = false;
+        self.update_requested = false;
+    }
+
+    fn on_update_download_failed(&mut self, error: String, token: process::CancellationToken) {
+        if !token.is_cancelled() {
+            self.dialog = Some(MainViewDialog::Error(error));
+        }
+    }
+
+    fn on_update_download_progressed(&mut self, value: u64, token: process::CancellationToken) {
+        if !token.is_cancelled()
+            && let Some(MainViewDialog::UpdateDownloading(_, progress)) = &mut self.dialog
+        {
+            *progress = value;
+        }
+    }
+
+    fn on_update_downloaded(
+        &mut self,
+        info: Box<update::Info>,
+        path: PathBuf,
+        context: &ComponentContext<Self>,
+        token: process::CancellationToken,
+    ) {
+        if !token.is_cancelled() {
+            self.dialog = None;
+            if info.owner() == app::REPO_OWNER {
+                match Command::new(path).spawn() {
+                    Ok(_) => {
+                        let _ = context.close_window();
+                    }
+                    Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
+                }
+            } else {
+                self.info_bar = Some(MainViewInfoBar::DependencyUpdated(info));
+            }
+        }
+    }
+
+    fn on_update_error(&mut self, error: String) {
+        if self.update_requested {
+            self.dialog = Some(MainViewDialog::Error(error));
+        }
+        self.checking_for_updates = false;
+        self.update_requested = false;
+    }
+
+    fn on_window_placement_changed(&mut self, placement: WindowPlacement) {
+        match config::window_options() {
+            Ok(mut options) => {
+                options.set_geometry(WindowGeometry::with_position(
+                    placement.width,
+                    placement.height,
+                    placement.x,
+                    placement.y,
+                    placement.maximized,
+                ));
+                if let Err(error) = config::set_window_options(options) {
+                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
+                }
+            }
+            Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
+        }
+    }
+
+    fn on_window_resized(&mut self, width: f64) {
+        self.content_alignment = if width < 792.0 {
+            ContentAlignment::Vertical
+        } else {
+            ContentAlignment::Right
+        };
+    }
+
+    fn toggle_navigation_pane(&mut self) {
+        self.navigation_pane_open = !self.navigation_pane_open;
     }
 }
 
@@ -182,177 +383,43 @@ impl Component for MainView {
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
             MainViewMessage::DebuggingInformationLoaded(information) => {
-                if let Some(MainViewDialog::Loading) = self.dialog {
-                    self.dialog = Some(MainViewDialog::Debug(information));
-                }
+                self.on_debugging_information_loaded(information)
             }
-            MainViewMessage::DeveloperMenuItemClicked(key) => match key.as_str() {
-                "mark-deno-outdated" => deno::mark_outdated(),
-                "mark-ytdlp-outdated" => ytdlp::mark_outdated(),
-                "reset-tours" => {
-                    if let Err(error) = tours::clear_all() {
-                        self.dialog = Some(MainViewDialog::Error(error.to_string()));
-                    }
-                }
-                _ => {}
-            },
-            MainViewMessage::DialogClosed(result) => {
-                self.dialog = match self.dialog.take() {
-                    Some(MainViewDialog::Changelog) => match tours::complete(Tour::Changelog) {
-                        Ok(()) => None,
-                        Err(error) => Some(MainViewDialog::Error(error.to_string())),
-                    },
-                    Some(MainViewDialog::Debug(information))
-                        if result == ContentDialogResult::Primary =>
-                    {
-                        match DataPackage::new().and_then(|package| {
-                            package.SetText(&HSTRING::from(information))?;
-                            Clipboard::SetContent(&package).map(|()| {
-                                let _ = Clipboard::Flush();
-                            })
-                        }) {
-                            Ok(()) => None,
-                            Err(error) => Some(MainViewDialog::Error(error.to_string())),
-                        }
-                    }
-                    Some(MainViewDialog::UpdateAvailable(info))
-                        if result == ContentDialogResult::Primary =>
-                    {
-                        self.download_update(info.as_ref().clone(), context);
-                        Some(MainViewDialog::UpdateDownloading(info, 0))
-                    }
-                    Some(MainViewDialog::UpdateDownloading(..)) => {
-                        self.download_token.cancel();
-                        None
-                    }
-                    _ => None,
-                }
+            MainViewMessage::DeveloperMenuItemClicked(key) => {
+                self.on_developer_menu_item_clicked(key)
             }
-            MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
-                "about" => self.dialog = Some(MainViewDialog::About),
-                "changelog" => self.dialog = Some(MainViewDialog::Changelog),
-                "debugging" => {
-                    self.dialog = Some(MainViewDialog::Loading);
-                    context.spawn_background(|_| {
-                        MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
-                    });
-                }
-                "github" => {
-                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
-                        let _ = Launcher::LaunchUriAsync(&uri);
-                    }
-                }
-                "bug" => {
-                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
-                        let _ = Launcher::LaunchUriAsync(&uri);
-                    }
-                }
-                "discussions" => {
-                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
-                        let _ = Launcher::LaunchUriAsync(&uri);
-                    }
-                }
-                "updates" => self.check_for_updates(true, context),
-                _ => {}
-            },
-            MainViewMessage::InfoBarClosed => self.info_bar = None,
+            MainViewMessage::DialogClosed(result) => self.on_dialog_closed(result, context),
+            MainViewMessage::HelpMenuItemClicked(key) => {
+                self.on_help_menu_item_clicked(key, context)
+            }
+            MainViewMessage::InfoBarClosed => self.on_info_bar_closed(),
             MainViewMessage::LegalDisclaimerClosed(result) => {
-                self.show_legal_disclaimer = false;
-                if result == ContentDialogResult::Primary
-                    && let Err(error) = tours::complete(Tour::LegalDisclaimer)
-                {
-                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
-                }
+                self.on_legal_disclaimer_closed(result)
             }
-            MainViewMessage::NavigationPaneBackRequested => {
-                if let Some(previous_page) = self.navigation_page_history.pop() {
-                    self.navigation_current_page = previous_page;
-                }
+            MainViewMessage::NavigationPaneBackRequested => self.go_back(),
+            MainViewMessage::NavigationPaneOpenChanged(open) => {
+                self.on_navigation_pane_open_changed(open)
             }
-            MainViewMessage::NavigationPaneOpenChanged(open) => self.navigation_pane_open = open,
             MainViewMessage::NavigationPaneTagChanged(tag) => {
-                let page = match tag.as_deref() {
-                    Some("home") => MainViewPage::Home,
-                    Some("settings") => MainViewPage::Settings,
-                    _ => return,
-                };
-                if page == self.navigation_current_page {
-                    return;
-                }
-                self.navigation_page_history
-                    .push(self.navigation_current_page);
-                self.navigation_current_page = page;
+                self.on_navigation_pane_tag_changed(tag)
             }
-            MainViewMessage::NavigationPaneToggleRequested => {
-                self.navigation_pane_open = !self.navigation_pane_open
-            }
+            MainViewMessage::NavigationPaneToggleRequested => self.toggle_navigation_pane(),
             MainViewMessage::ThemeChanged => {}
-            MainViewMessage::UpdateChecked(info) => {
-                if self.update_requested && info.is_none() {
-                    self.info_bar = Some(MainViewInfoBar::UpToDate);
-                }
-                self.pending_update = info.map(Box::new);
-                self.checking_for_updates = false;
-                self.update_requested = false;
-            }
+            MainViewMessage::UpdateChecked(info) => self.on_update_checked(info),
             MainViewMessage::UpdateDownloaded(info, path, token) => {
-                if !token.is_cancelled() {
-                    self.dialog = None;
-                    if info.owner() == app::REPO_OWNER {
-                        match Command::new(path).spawn() {
-                            Ok(_) => {
-                                let _ = context.close_window();
-                            }
-                            Err(error) => {
-                                self.dialog = Some(MainViewDialog::Error(error.to_string()))
-                            }
-                        }
-                    } else {
-                        self.info_bar = Some(MainViewInfoBar::DependencyUpdated(info));
-                    }
-                }
+                self.on_update_downloaded(info, path, context, token)
             }
             MainViewMessage::UpdateDownloadFailed(error, token) => {
-                if !token.is_cancelled() {
-                    self.dialog = Some(MainViewDialog::Error(error));
-                }
+                self.on_update_download_failed(error, token)
             }
             MainViewMessage::UpdateDownloadProgressed(value, token) => {
-                if !token.is_cancelled()
-                    && let Some(MainViewDialog::UpdateDownloading(_, progress)) = &mut self.dialog
-                {
-                    *progress = value;
-                }
+                self.on_update_download_progressed(value, token)
             }
-            MainViewMessage::UpdateError(error) => {
-                if self.update_requested {
-                    self.dialog = Some(MainViewDialog::Error(error));
-                }
-                self.checking_for_updates = false;
-                self.update_requested = false;
+            MainViewMessage::UpdateError(error) => self.on_update_error(error),
+            MainViewMessage::WindowPlacementChanged(placement) => {
+                self.on_window_placement_changed(placement)
             }
-            MainViewMessage::WindowPlacementChanged(placement) => match config::window_options() {
-                Ok(mut options) => {
-                    options.set_geometry(WindowGeometry::with_position(
-                        placement.width,
-                        placement.height,
-                        placement.x,
-                        placement.y,
-                        placement.maximized,
-                    ));
-                    if let Err(error) = config::set_window_options(options) {
-                        self.dialog = Some(MainViewDialog::Error(error.to_string()));
-                    }
-                }
-                Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
-            },
-            MainViewMessage::WindowResized(width) => {
-                self.content_alignment = if width < 792.0 {
-                    ContentAlignment::Vertical
-                } else {
-                    ContentAlignment::Right
-                }
-            }
+            MainViewMessage::WindowResized(width) => self.on_window_resized(width),
         }
         if self.dialog.is_none()
             && let Some(info) = self.pending_update.take()

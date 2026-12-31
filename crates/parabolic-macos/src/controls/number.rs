@@ -31,7 +31,7 @@ define_class!(
 
     unsafe impl NSControlTextEditingDelegate for NumberControl {
         #[unsafe(method(controlTextDidChange:))]
-        fn control_text_did_change(&self, _notification: &NSNotification) {
+        fn on_control_text_did_change(&self, _notification: &NSNotification) {
             if let Ok(value) = self.ivars().field.stringValue().to_string().parse::<i32>()
                 && (self.ivars().stepper.minValue()..=self.ivars().stepper.maxValue())
                     .contains(&f64::from(value))
@@ -42,7 +42,7 @@ define_class!(
         }
 
         #[unsafe(method(controlTextDidEndEditing:))]
-        fn control_text_did_end_editing(&self, _notification: &NSNotification) {
+        fn on_control_text_did_end_editing(&self, _notification: &NSNotification) {
             self.show_value();
         }
     }
@@ -51,7 +51,7 @@ define_class!(
 
     impl NumberControl {
         #[unsafe(method(stepperChanged:))]
-        fn stepper_changed(&self, _sender: &NSStepper) {
+        fn on_stepper_changed(&self, _sender: &NSStepper) {
             self.show_value();
             self.send_action();
         }

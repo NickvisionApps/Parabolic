@@ -21,7 +21,7 @@ use parabolic_core::{
     window::WindowGeometry,
     ytdlp,
 };
-use std::{cell::Cell, env, fs, io, iter, os::unix::fs::PermissionsExt, path::PathBuf};
+use std::{cell::Cell, env, fs, io, os::unix::fs::PermissionsExt, path::PathBuf};
 
 pub mod imp {
     use super::*;
@@ -84,11 +84,7 @@ pub mod imp {
             klass.install_action("win.preferences", None, |window, _, _| {
                 window.show_preferences()
             });
-            klass.install_action("win.reset-tours", None, |window, _, _| {
-                if let Err(error) = tours::clear_all() {
-                    PrbErrorDialog::new(&error.to_string()).present(Some(window));
-                }
-            });
+            klass.install_action("win.reset-tours", None, |window, _, _| window.reset_tours());
         }
     }
 
@@ -215,12 +211,56 @@ impl PrbMainWindow {
             async move {
                 match tours::is_completed(Tour::LegalDisclaimer, false) {
                     Ok(true) => {}
-                    Ok(false) => this.show_legal_disclaimer().await,
+                    Ok(false) => {
+                        let dialog = adw::AlertDialog::new(
+                            Some(&translation::_g("Legal Copyright Disclaimer")),
+                            Some(&format!(
+                                "{}\n\n{}",
+                                translation::_p(
+                                    "AppName",
+                                    "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
+                                ),
+                                translation::_f(
+                                    "Clicking '{0}' is your acceptance to this disclaimer.",
+                                    &[&translation::_g("I understand")],
+                                ),
+                            )),
+                        );
+                        dialog.add_response("understand", &translation::_g("I understand"));
+                        dialog.set_default_response(Some("understand"));
+                        dialog.set_response_appearance(
+                            "understand",
+                            adw::ResponseAppearance::Suggested,
+                        );
+                        if dialog.choose_future(Some(&this)).await == "understand"
+                            && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+                        {
+                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                        }
+                    }
                     Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&this)),
                 }
                 match tours::is_completed(Tour::Changelog, true) {
                     Ok(true) => {}
-                    Ok(false) => this.show_whats_new().await,
+                    Ok(false) => {
+                        PrbMarkdownDialog::new(
+                            &if app::VERSION.pre.is_empty() {
+                                app::ID.to_owned()
+                            } else {
+                                format!("{}-devel", app::ID)
+                            },
+                            &translation::_g("What's New?"),
+                            &translation::_f("Version {0}", &[&*app::VERSION]),
+                            app::CHANGELOG,
+                            &translation::_g("Done"),
+                            false,
+                        )
+                        .choose(&this)
+                        .await;
+                        if let Err(error) = tours::complete(Tour::Changelog) {
+                            PrbErrorDialog::new(&error.to_string()).present(Some(&this));
+                        }
+                    }
                     Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(&this)),
                 }
                 match config::update_options() {
@@ -234,30 +274,6 @@ impl PrbMainWindow {
             }
         ));
         this
-    }
-
-    fn about_dialog(&self) -> adw::AboutDialog {
-        let dialog = adw::AboutDialog::builder()
-            .application_icon(if app::VERSION.pre.is_empty() {
-                app::ID.to_owned()
-            } else {
-                format!("{}-devel", app::ID)
-            })
-            .application_name(translation::_p("AppName", "Parabolic"))
-            .comments(translation::_g("Download web video and audio"))
-            .copyright(app::COPYRIGHT)
-            .debug_info_filename("parabolic-debugging-information.md")
-            .developer_name("Nickvision")
-            .issue_url(app::ISSUES_URL)
-            .license_type(gtk::License::MitX11)
-            .release_notes(markdown::appstream(app::CHANGELOG))
-            .release_notes_version(app::VERSION.to_string())
-            .translator_credits(translation::_g("translator-credits"))
-            .version(app::VERSION.to_string())
-            .build();
-        dialog.add_link(&translation::_g("GitHub Repository"), app::REPO_URL);
-        dialog.add_link(&translation::_g("Discussions"), app::DISCUSSIONS_URL);
-        dialog
     }
 
     fn check_for_updates(&self, requested: bool) {
@@ -281,7 +297,131 @@ impl PrbMainWindow {
                 this.imp().set_update_requested(false);
                 this.imp().spinner().set_visible(false);
                 match result {
-                    Ok(Some(info)) => this.prompt_update(info).await,
+                    Ok(Some(info)) => {
+                        let mut message = if info.owner() == app::REPO_OWNER {
+                            translation::_f("Version {0}", &[info.version()])
+                        } else {
+                            translation::_f(
+                                "A dependency has an update available to version {0}.",
+                                &[info.version()],
+                            )
+                        };
+                        if info.is_prerelease() {
+                            message = translation::_f("Preview | {0}", &[&message]);
+                        }
+                        if info.owner() == app::REPO_OWNER {
+                            message += "\n\n";
+                            message += &translation::_p(
+                                "AppName",
+                                "Save your work before downloading. When the download finishes, Parabolic will replace itself and close.",
+                            );
+                        }
+                        let dialog = PrbMarkdownDialog::new(
+                            "software-update-available-symbolic",
+                            &match info.owner() {
+                                "denoland" => "Deno".to_owned(),
+                                "yt-dlp" => "yt-dlp".to_owned(),
+                                _ => translation::_p("AppName", "Parabolic"),
+                            },
+                            &message,
+                            info.changelog(),
+                            &translation::_g("Download"),
+                            true,
+                        );
+                        dialog.set_link(&translation::_g("View on GitHub"), &info.release_url());
+                        if dialog.choose(&this).await {
+                            let dialog = PrbLoadingDialog::new(
+                                "folder-download-symbolic",
+                                &match info.owner() {
+                                    "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
+                                    "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
+                                    _ => translation::_p("AppName", "Updating Parabolic"),
+                                },
+                                &translation::_g("Downloading the new version…"),
+                            );
+                            let token = CancellationToken::new();
+                            dialog.connect_cancel(clone!(
+                                #[strong]
+                                token,
+                                move || token.cancel()
+                            ));
+                            dialog.present(Some(&this));
+                            let progress = glib::SendWeakRef::from(dialog.downgrade());
+                            let result = gio::spawn_blocking(clone!(
+                                #[strong]
+                                info,
+                                #[strong]
+                                token,
+                                move || {
+                                    app::download_update(
+                                        &info,
+                                        &move |value| {
+                                            let progress = progress.clone();
+                                            glib::idle_add_once(move || {
+                                                if let Some(dialog) = progress.upgrade() {
+                                                    dialog.set_fraction(value as f64 / 100.0);
+                                                }
+                                            });
+                                        },
+                                        &token,
+                                    )
+                                }
+                            ))
+                            .await
+                            .expect("the update download panicked");
+                            if !token.is_cancelled() {
+                                dialog.force_close();
+                                match result {
+                                    Ok(path) => {
+                                        if info.owner() == app::REPO_OWNER {
+                                            match gio::spawn_blocking(move || {
+                                                let target = PathBuf::from(
+                                                    env::var_os("APPIMAGE")
+                                                        .ok_or(io::ErrorKind::NotFound)?,
+                                                );
+                                                let staged = target.with_added_extension("part");
+                                                fs::copy(path, &staged)?;
+                                                fs::set_permissions(
+                                                    &staged,
+                                                    fs::Permissions::from_mode(0o755),
+                                                )?;
+                                                fs::rename(staged, target)
+                                            })
+                                            .await
+                                            .expect("installing the update panicked")
+                                            {
+                                                Ok(()) => this.close(),
+                                                Err(error) => {
+                                                    PrbErrorDialog::new(&error.to_string())
+                                                        .present(Some(&this))
+                                                }
+                                            }
+                                        } else {
+                                            this.imp().toast_overlay().add_toast(
+                                                adw::Toast::builder()
+                                                    .title(translation::_f(
+                                                        "{0} was updated to {1}",
+                                                        &[
+                                                            &if info.owner() == "denoland" {
+                                                                "Deno"
+                                                            } else {
+                                                                "yt-dlp"
+                                                            },
+                                                            info.version(),
+                                                        ],
+                                                    ))
+                                                    .use_markup(false)
+                                                    .build(),
+                                            );
+                                        }
+                                    }
+                                    Err(error) => {
+                                        PrbErrorDialog::new(&error.to_string()).present(Some(&this))
+                                    }
+                                }
+                            }
+                        }
+                    }
                     Ok(None) => {
                         if requested {
                             this.imp().toast_overlay().add_toast(
@@ -302,129 +442,33 @@ impl PrbMainWindow {
         ));
     }
 
-    async fn download_update(&self, info: update::Info) {
-        let dialog = PrbLoadingDialog::new(
-            "folder-download-symbolic",
-            &match info.owner() {
-                "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
-                "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
-                _ => translation::_p("AppName", "Updating Parabolic"),
-            },
-            &translation::_g("Downloading the new version…"),
-        );
-        let token = CancellationToken::new();
-        dialog.connect_cancel(clone!(
-            #[strong]
-            token,
-            move || token.cancel()
-        ));
-        dialog.present(Some(self));
-        let progress = glib::SendWeakRef::from(dialog.downgrade());
-        let result = gio::spawn_blocking(clone!(
-            #[strong]
-            info,
-            #[strong]
-            token,
-            move || {
-                app::download_update(
-                    &info,
-                    &move |value| {
-                        let progress = progress.clone();
-                        glib::idle_add_once(move || {
-                            if let Some(dialog) = progress.upgrade() {
-                                dialog.set_fraction(value as f64 / 100.0);
-                            }
-                        });
-                    },
-                    &token,
-                )
-            }
-        ))
-        .await
-        .expect("the update download panicked");
-        if token.is_cancelled() {
-            return;
-        }
-        dialog.force_close();
-        match result {
-            Ok(path) => {
-                if info.owner() == app::REPO_OWNER {
-                    match gio::spawn_blocking(move || {
-                        let target =
-                            PathBuf::from(env::var_os("APPIMAGE").ok_or(io::ErrorKind::NotFound)?);
-                        let staged = target.with_added_extension("part");
-                        fs::copy(path, &staged)?;
-                        fs::set_permissions(&staged, fs::Permissions::from_mode(0o755))?;
-                        fs::rename(staged, target)
-                    })
-                    .await
-                    .expect("installing the update panicked")
-                    {
-                        Ok(()) => self.close(),
-                        Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
-                    }
-                } else {
-                    self.imp().toast_overlay().add_toast(
-                        adw::Toast::builder()
-                            .title(translation::_f(
-                                "{0} was updated to {1}",
-                                &[
-                                    &if info.owner() == "denoland" {
-                                        "Deno"
-                                    } else {
-                                        "yt-dlp"
-                                    },
-                                    info.version(),
-                                ],
-                            ))
-                            .use_markup(false)
-                            .build(),
-                    );
-                }
-            }
-            Err(error) => PrbErrorDialog::new(&error.to_string()).present(Some(self)),
-        }
-    }
-
-    async fn prompt_update(&self, info: update::Info) {
-        let mut message = if info.owner() == app::REPO_OWNER {
-            translation::_f("Version {0}", &[info.version()])
-        } else {
-            translation::_f(
-                "A dependency has an update available to version {0}.",
-                &[info.version()],
-            )
-        };
-        if info.is_prerelease() {
-            message = translation::_f("Preview | {0}", &[&message]);
-        }
-        if info.owner() == app::REPO_OWNER {
-            message += "\n\n";
-            message += &translation::_p(
-                "AppName",
-                "Save your work before downloading. When the download finishes, Parabolic will replace itself and close.",
-            );
-        }
-        let dialog = PrbMarkdownDialog::new(
-            "software-update-available-symbolic",
-            &match info.owner() {
-                "denoland" => "Deno".to_owned(),
-                "yt-dlp" => "yt-dlp".to_owned(),
-                _ => translation::_p("AppName", "Parabolic"),
-            },
-            &message,
-            info.changelog(),
-            &translation::_g("View on GitHub"),
-            &info.release_url(),
-            &translation::_g("Download"),
-        );
-        if dialog.choose(self).await {
-            self.download_update(info).await;
+    fn reset_tours(&self) {
+        if let Err(error) = tours::clear_all() {
+            PrbErrorDialog::new(&error.to_string()).present(Some(self));
         }
     }
 
     fn show_about(&self) {
-        let dialog = self.about_dialog();
+        let dialog = adw::AboutDialog::builder()
+            .application_icon(if app::VERSION.pre.is_empty() {
+                app::ID.to_owned()
+            } else {
+                format!("{}-devel", app::ID)
+            })
+            .application_name(translation::_p("AppName", "Parabolic"))
+            .comments(translation::_g("Download web video and audio"))
+            .copyright(app::COPYRIGHT)
+            .debug_info_filename("parabolic-debugging-information.md")
+            .developer_name("Nickvision")
+            .issue_url(app::ISSUES_URL)
+            .license_type(gtk::License::MitX11)
+            .release_notes(markdown::appstream(app::CHANGELOG))
+            .release_notes_version(app::VERSION.to_string())
+            .translator_credits(translation::_g("translator-credits"))
+            .version(app::VERSION.to_string())
+            .build();
+        dialog.add_link(&translation::_g("GitHub Repository"), app::REPO_URL);
+        dialog.add_link(&translation::_g("Discussions"), app::DISCUSSIONS_URL);
         let loading_dialog = PrbLoadingDialog::new(
             "utilities-terminal-symbolic",
             &translation::_g("Loading Debugging Information"),
@@ -473,70 +517,7 @@ impl PrbMainWindow {
         dialog.present(Some(self));
     }
 
-    async fn show_legal_disclaimer(&self) {
-        let dialog = adw::AlertDialog::new(
-            Some(&translation::_g("Legal Copyright Disclaimer")),
-            Some(&format!(
-                "{}\n\n{}",
-                translation::_p(
-                    "AppName",
-                    "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
-                ),
-                translation::_f(
-                    "Clicking '{0}' is your acceptance to this disclaimer.",
-                    &[&translation::_g("I understand")],
-                ),
-            )),
-        );
-        dialog.add_response("understand", &translation::_g("I understand"));
-        dialog.set_default_response(Some("understand"));
-        dialog.set_response_appearance("understand", adw::ResponseAppearance::Suggested);
-        if dialog.choose_future(Some(self)).await == "understand"
-            && let Err(error) = tours::complete(Tour::LegalDisclaimer)
-        {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
-        }
-    }
-
     fn show_preferences(&self) {
         PrbPreferencesDialog::new().present(Some(self));
-    }
-
-    async fn show_whats_new(&self) {
-        let dialog = self.about_dialog();
-        let closed = gio::GioFuture::new(&dialog, |dialog, _, result| {
-            let result = Cell::new(Some(result));
-            dialog.connect_closed(move |_| {
-                if let Some(result) = result.take() {
-                    result.resolve(());
-                }
-            });
-        });
-        dialog.present(Some(self));
-        let mut widgets = vec![dialog.clone().upcast::<gtk::Widget>()];
-        while let Some(widget) = widgets.pop() {
-            if let Some(view) = widget.downcast_ref::<adw::NavigationView>() {
-                view.push_by_tag("whatsnew");
-                break;
-            }
-            widgets.extend(iter::successors(widget.first_child(), |child| {
-                child.next_sibling()
-            }));
-        }
-        glib::spawn_future_local(clone!(
-            #[weak]
-            dialog,
-            async move {
-                dialog.set_debug_info(
-                    &gio::spawn_blocking(app::debugging_information)
-                        .await
-                        .expect("collecting the debugging information panicked"),
-                );
-            }
-        ));
-        closed.await;
-        if let Err(error) = tours::complete(Tour::Changelog) {
-            PrbErrorDialog::new(&error.to_string()).present(Some(self));
-        }
     }
 }

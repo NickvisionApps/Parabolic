@@ -29,6 +29,107 @@ pub struct DownloadView {
     speed_limit: i32,
 }
 
+impl DownloadView {
+    fn on_dialog_closed(&mut self) {
+        self.error = None;
+    }
+
+    fn on_limit_download_speed_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_speed_limit(value.then_some(self.speed_limit));
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_max_downloads_changed(&mut self, value: Option<f64>) {
+        if let Some(value) = value {
+            self.error = config::download_options()
+                .and_then(|mut options| {
+                    options.set_max_number_of_active_downloads(value as i32);
+                    config::set_download_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_overwrite_existing_files_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_overwrite_existing_files(value);
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_prevent_suspend_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_prevent_suspend(value);
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_speed_limit_changed(&mut self, value: Option<f64>) {
+        if let Some(value) = value {
+            self.error = config::download_options()
+                .and_then(|mut options| {
+                    self.speed_limit = value as i32;
+                    options.set_speed_limit(Some(self.speed_limit));
+                    config::set_download_options(options)
+                })
+                .err()
+                .map(|error| error.to_string());
+        }
+    }
+
+    fn on_translate_metadata_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_translate_metadata_and_chapters(value);
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_use_part_files_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_use_part_files(value);
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_use_sponsorblock_toggled(&mut self, value: bool) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_use_sponsorblock(value);
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+
+    fn on_ytdlp_arguments_changed(&mut self, value: Rc<str>) {
+        self.error = config::download_options()
+            .and_then(|mut options| {
+                options.set_ytdlp_arguments(value.to_string());
+                config::set_download_options(options)
+            })
+            .err()
+            .map(|error| error.to_string());
+    }
+}
+
 impl Component for DownloadView {
     type Input = ContentAlignment;
     type Message = DownloadViewMessage;
@@ -48,45 +149,29 @@ impl Component for DownloadView {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            DownloadViewMessage::DialogClosed => self.error = None,
-            message => {
-                self.error = config::download_options()
-                    .and_then(|mut options| {
-                        match message {
-                            DownloadViewMessage::LimitDownloadSpeedToggled(value) => {
-                                options.set_speed_limit(value.then_some(self.speed_limit))
-                            }
-                            DownloadViewMessage::MaxDownloadsChanged(Some(value)) => {
-                                options.set_max_number_of_active_downloads(value as i32)
-                            }
-                            DownloadViewMessage::OverwriteExistingFilesToggled(value) => {
-                                options.set_overwrite_existing_files(value)
-                            }
-                            DownloadViewMessage::PreventSuspendToggled(value) => {
-                                options.set_prevent_suspend(value)
-                            }
-                            DownloadViewMessage::SpeedLimitChanged(Some(value)) => {
-                                self.speed_limit = value as i32;
-                                options.set_speed_limit(Some(self.speed_limit))
-                            }
-                            DownloadViewMessage::TranslateMetadataToggled(value) => {
-                                options.set_translate_metadata_and_chapters(value)
-                            }
-                            DownloadViewMessage::UsePartFilesToggled(value) => {
-                                options.set_use_part_files(value)
-                            }
-                            DownloadViewMessage::UseSponsorblockToggled(value) => {
-                                options.set_use_sponsorblock(value)
-                            }
-                            DownloadViewMessage::YtdlpArgumentsChanged(value) => {
-                                options.set_ytdlp_arguments(value.to_string())
-                            }
-                            _ => return Ok(()),
-                        }
-                        config::set_download_options(options)
-                    })
-                    .err()
-                    .map(|error| error.to_string());
+            DownloadViewMessage::DialogClosed => self.on_dialog_closed(),
+            DownloadViewMessage::LimitDownloadSpeedToggled(value) => {
+                self.on_limit_download_speed_toggled(value)
+            }
+            DownloadViewMessage::MaxDownloadsChanged(value) => self.on_max_downloads_changed(value),
+            DownloadViewMessage::OverwriteExistingFilesToggled(value) => {
+                self.on_overwrite_existing_files_toggled(value)
+            }
+            DownloadViewMessage::PreventSuspendToggled(value) => {
+                self.on_prevent_suspend_toggled(value)
+            }
+            DownloadViewMessage::SpeedLimitChanged(value) => self.on_speed_limit_changed(value),
+            DownloadViewMessage::TranslateMetadataToggled(value) => {
+                self.on_translate_metadata_toggled(value)
+            }
+            DownloadViewMessage::UsePartFilesToggled(value) => {
+                self.on_use_part_files_toggled(value)
+            }
+            DownloadViewMessage::UseSponsorblockToggled(value) => {
+                self.on_use_sponsorblock_toggled(value)
+            }
+            DownloadViewMessage::YtdlpArgumentsChanged(value) => {
+                self.on_ytdlp_arguments_changed(value)
             }
         }
     }
