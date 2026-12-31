@@ -12,8 +12,8 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSPopUpButton, NSTextField,
-    NSTextFieldDelegate, NSViewController,
+    NSApplication, NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSPopUpButton,
+    NSTextField, NSTextFieldDelegate, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSNotification, NSObjectProtocol, NSString};
 use parabolic_core::{audio, config::Configure, discovery, subtitle, translation, video};
@@ -36,7 +36,7 @@ define_class!(
                     options.set_ytdlp_arguments(field.stringValue().to_string())
                 })
             {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }
@@ -228,7 +228,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -239,7 +243,7 @@ define_class!(
             if let Err(error) = discovery::Options::configure(|options| {
                 options.set_flatten_playlists(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -249,7 +253,7 @@ define_class!(
                 options
                     .set_include_auto_generated_subtitles(sender.state() == NSControlStateValueOn);
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -258,7 +262,7 @@ define_class!(
             if let Err(error) = discovery::Options::configure(|options| {
                 options.set_include_media_id_in_title(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -267,7 +271,7 @@ define_class!(
             if let Err(error) = discovery::Options::configure(|options| {
                 options.set_include_super_resolutions(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -276,7 +280,7 @@ define_class!(
             if let Err(error) = discovery::Options::configure(|options| {
                 options.set_limit_characters(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -289,7 +293,7 @@ define_class!(
                         .unwrap_or(audio::Codec::Any),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -302,7 +306,7 @@ define_class!(
                         .unwrap_or(video::FrameRate::Any),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -315,7 +319,7 @@ define_class!(
                         .unwrap_or(subtitle::Type::Any),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -328,7 +332,7 @@ define_class!(
                         .unwrap_or(video::Codec::Any),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -337,7 +341,7 @@ define_class!(
             if let Err(error) = discovery::Options::configure(|options| {
                 options.set_use_dearrow(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }

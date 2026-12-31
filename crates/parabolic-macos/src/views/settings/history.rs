@@ -6,7 +6,7 @@ use crate::{
     helpers::traits::NSPopUpButtonExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
-use objc2_app_kit::{NSPopUpButton, NSTextField, NSViewController};
+use objc2_app_kit::{NSApplication, NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
 use parabolic_core::{
     config::Configure,
@@ -47,7 +47,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -62,7 +66,7 @@ define_class!(
                         .unwrap_or(Length::OneWeek),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }

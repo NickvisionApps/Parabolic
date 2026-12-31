@@ -13,8 +13,8 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSStackView, NSTextField,
-    NSTextFieldDelegate, NSView, NSViewController,
+    NSApplication, NSButton, NSControlStateValueOn, NSControlTextEditingDelegate, NSStackView,
+    NSTextField, NSTextFieldDelegate, NSView, NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString};
 use parabolic_core::{config::Configure, download, translation};
@@ -44,7 +44,7 @@ define_class!(
                     options.set_ytdlp_arguments(field.stringValue().to_string())
                 })
             {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }
@@ -204,7 +204,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -224,7 +228,7 @@ define_class!(
             if let Err(error) = download::Options::configure(|options| {
                 options.set_max_number_of_active_downloads(sender.value())
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -233,7 +237,7 @@ define_class!(
             if let Err(error) = download::Options::configure(|options| {
                 options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -242,7 +246,7 @@ define_class!(
             if let Err(error) = download::Options::configure(|options| {
                 options.set_prevent_suspend(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -257,7 +261,7 @@ define_class!(
                 options
                     .set_translate_metadata_and_chapters(sender.state() == NSControlStateValueOn);
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -266,7 +270,7 @@ define_class!(
             if let Err(error) = download::Options::configure(|options| {
                 options.set_use_part_files(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -275,7 +279,7 @@ define_class!(
             if let Err(error) = download::Options::configure(|options| {
                 options.set_use_sponsorblock(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }
@@ -289,7 +293,7 @@ impl DownloadViewController {
 
     fn save_speed_limit(&self, value: Option<i32>) {
         if let Err(error) = download::Options::configure(|options| options.set_speed_limit(value)) {
-            ErrorAlert::new(&error, self.mtm()).run();
+            ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
         }
     }
 }

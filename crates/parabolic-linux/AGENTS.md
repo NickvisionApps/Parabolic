@@ -15,7 +15,9 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. An enum combo row uses `set_variants()` and `selected_variant()`. A combo row with a long subtitle calls `unellipsize()` before its model is set, or its selected value is cut off. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
 - `src/helpers/traits.rs`: extension traits for platform widgets, named `Prb<Widget>Ext` (`PrbComboRowExt`, since libadwaita has its own `ComboRowExt`). `PrbButtonExt` builds a flat, centered icon button with a tooltip.
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
-- `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Close it with `force_close`.
+- `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Work that needs it runs through `run_blocking`.
+- `src/controls/icon.rs`: `PrbIconRow`, a row that picks a symbolic icon from a searchable popover.
+- `src/views/keyring.rs`: `PrbKeyringDialog`, the credential list, with `PrbCredentialPage` (`src/views/keyring/credential.rs`) beside it to edit one or add a new one.
 - `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with one action button in the header bar, for release notes. A `cancellable` one also has Cancel, which takes the focus, and no default widget; `set_link` adds a link below the text. Its labels hold no links, only that `gtk::LinkButton`: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.
 
 ## Widgets and subclassing
@@ -31,7 +33,7 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - Run slow core calls in `gio::spawn_blocking`, awaited from `glib::spawn_future_local`.
 - A signal or action closure only calls a method, passing what it needs. Name the method for a command (a click or activation) after what it does, matching the action's name where there is one (`quit`, `add_argument`), and one for a change or a finished step `on_` and the event (`on_theme_selected`, `on_closed`). A closure that is already a single call stays. Write a `glib::spawn_future_local` block's code inside it, both the waiting and what follows, never in an async method of its own. Each handler gets its own method, even if it is short or used once, an exception to the root rule on single-use helpers.
 
-For API use and app structure, look at GNOME Circle apps written in Rust, such as [Fragments](https://gitlab.gnome.org/World/Fragments) and [Shortwave](https://gitlab.gnome.org/World/Shortwave), and check what they do against the crate versions in `Cargo.toml`.
+For API use and app structure, look at Rust GNOME Circle apps such as [Fragments](https://gitlab.gnome.org/World/Fragments) and [Shortwave](https://gitlab.gnome.org/World/Shortwave), checked against the crate versions in `Cargo.toml`.
 
 ## GNOME Human Interface Guidelines
 
@@ -39,9 +41,11 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 
 - Explanations, check box, radio button and text field labels and dialog bodies use sentence capitalization.
 - An ellipsis goes on a label only when the action needs more input first, so not on Preferences or About.
-- The main menu is a primary menu at the end of the header bar, in sections. Never reorder its items unless asked.
+- The main menu is a primary menu at the end of the header bar, in sections. Its last section is only the HIG's standard items (Preferences, Keyboard Shortcuts, Help, About); others go above. Never reorder its items unless asked.
 - Developer tools are never in the main menu: prerelease versions add their own menu button to the left of it (items alphabetical).
-- Window header bar buttons show an icon and have a tooltip.
+- Window header bar buttons show a flat icon and have a tooltip, with no destructive style, Remove (`user-trash-symbolic`) included.
+- A new item drafted beside its list has Cancel and Add in the content header bar, as in GNOME Contacts: the sidebar is insensitive and Esc cancels until one is used.
+- An empty search or selection shows a status page, never a blank area: `compact` in a sidebar or popover.
 - Report finished work with an `adw::Toast`, not a dialog. A toast is one short line, because long text is cut off: say "No Update Available", not that the app is on the latest version, and "{0} was updated to {1}" with no word such as "version" before the number.
 - Offer undo or a confirmation for a destructive action.
 - Settings and short static lists are boxed lists (`adw::PreferencesGroup` rows), with at most two controls in a row. Large or changing data uses a list view.
@@ -58,7 +62,7 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 ## Icons
 
 - Bundle only the icons the code uses: add an icon with its first use and remove it with its last. The app's own icons, symbolic included, are always bundled.
-- Use a symbolic icon from the installed Adwaita theme. An AppImage borrows that theme from the host, which may lack it, so when GTK itself does not ship a suitable icon, bundle it: take it from [adwaita-icon-theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme), else the [Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0), put it in `resources/linux/icons/` and list it alphabetically in `resources/linux/org.nickvision.tubeconverter.gresource.xml`. Browse them with Icon Library; see the HIG's [UI icons](https://developer.gnome.org/hig/guidelines/ui-icons.html).
+- Use a symbolic icon from the installed Adwaita theme. An AppImage borrows that theme from the host, which may lack it, so when GTK itself does not ship a suitable icon, bundle it: take it from [adwaita-icon-theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme), else the [Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0), put it in `resources/linux/icons/` and list it alphabetically in `resources/linux/org.nickvision.tubeconverter.gresource.xml`.
 
 ## Verification
 

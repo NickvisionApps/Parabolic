@@ -4,7 +4,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 AppKit through `objc2` 0.6, `objc2-foundation`, `objc2-app-kit`, `block2` 0.6 and `dispatch2` 0.3.
 
-Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: sheets here keep a symbol, while Windows dialogs use a plain title.
+Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: information and progress sheets here keep a symbol, while Windows dialogs use a plain title.
 
 Choose what the platform provides (AppKit, Foundation and the other macOS frameworks) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
 
@@ -15,10 +15,12 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 - `src/views/settings.rs`: `SettingsDialogController`, one toolbar tab per options group. Each tab is an `NSViewController` subclass in `src/views/settings/<group>.rs`, and a sheet only that tab opens is a private class there.
 - `src/controls/settings.rs`: `SettingsDialogControllerRow` and `settings_view`, which lay out every tab. `settings_view` stays a function rather than an `…Ext` method although it returns an `NSView`: it is a control with its own row type, not an addition to `NSView`.
 - `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
-- `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`.
+- `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`. Work that needs it runs through `run_blocking`.
+- `src/controls/icon.rs`: `IconPicker`, a button that picks an SF Symbol from a searchable popover and sends `iconSelected:` up the responder chain.
+- `src/views/keyring.rs`: `KeyringViewController`, the credential list sheet, with `CredentialViewController` (`src/views/keyring/credential.rs`) as its detail pane.
 - `src/controls/markdown.rs`: `MarkdownViewController`, the sheet for Markdown. Only its titled button ends the sheet with `NSModalResponseOK`; `set_action` replaces that closing with an action.
-- `src/helpers/traits.rs`: `…Ext` traits for AppKit controls: `NSButtonExt` builds a checkbox in a given state, `NSControlExt` sets a control's target and action, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one. Constraints are not wrapped in one: write a fixed width as its `widthAnchor()` chain at each view, though it repeats. This is an exception to the root rule on shared control setup.
-- `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once when there is a main window and is app-modal when there is none.
+- `src/helpers/traits.rs`: `…Ext` traits for toolkit types (`DispatchQueueExt` runs background work): `NSButtonExt` builds a checkbox in a given state, `NSControlExt` sets a control's target and action, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one. Constraints are not wrapped in one: write a fixed width as its `widthAnchor()` chain at each view, though it repeats. This is an exception to the root rule on shared control setup.
+- `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` takes the window to attach to and returns at once; with `None` it is app-modal. In `loadView` and what it calls, fall back to the main window: the view is in no window yet.
 
 ## Classes
 
@@ -39,6 +41,7 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
 ## Menus, toolbars and settings
 
 - Build menus item by item in `applicationWillFinishLaunching:`, with the standard AppKit selectors where one exists.
+- App features such as Keyring go in the Tools menu, between View and Window, not in the app menu.
 - A menu item without a target sends its action along the responder chain up to `AppDelegate`. Set a target and action on toolbar items and controls.
 - Toolbar images are SF Symbols with an accessibility description. Form labels end with a colon, and setting subtitles with a period.
 - Toolbar items and settings tabs have a deliberate on-screen order: never reorder it unless asked. The allowed, default and selectable identifier lists follow it; alphabetize only their code.
@@ -64,7 +67,8 @@ Choose what the platform provides (AppKit, Foundation and the other macOS framew
   - use a panel instead when people need to give input repeatedly and watch the results.
 - Information sheets use a large symbol and extra-large buttons; progress sheets use an icon beside the bar and regular buttons.
 - A sheet that only shows information is dismissed with `"Done"`, never `"OK"`.
-- A missing value gets no message: disable the default button until the required fields hold more than spaces. A wrong value, such as a name already taken, shows its message as it is typed and disables that button too. The Arguments sheet saves as it changes, so its Done stays enabled for a blank draft, which it discards, and its Add segment is disabled while a draft is open.
+- A missing value gets no message: disable the default button until the required fields hold more than spaces. A wrong value, such as a name already taken, shows its message as it is typed and disables that button too. The Arguments and Keyring sheets save as they change: Done stays enabled for a blank draft, which it discards, and the Add segment is disabled while a draft is open.
+- A list-and-detail sheet looks like the Arguments sheet: a heading and description without a symbol, the list, the form in an `NSBox`, disabled while nothing is selected, and one row of buttons.
 - A sheet's closing buttons sit at the bottom right, Cancel left of the default; others, such as Copy, at the bottom left.
 - A removal confirmation is an `NSAlert` sheet on the window or sheet holding the item: the action button first (with `hasDestructiveAction`), then Cancel, neither the default. Alerts may show over an open sheet.
 

@@ -1,5 +1,8 @@
-use crate::controls::{
-    error::ErrorAlert, loading::LoadingViewController, markdown::MarkdownViewController,
+use crate::{
+    controls::{
+        error::ErrorAlert, loading::LoadingViewController, markdown::MarkdownViewController,
+    },
+    views::keyring::KeyringViewController,
 };
 use block2::RcBlock;
 use dispatch2::{DispatchQueue, MainThreadBound};
@@ -9,16 +12,16 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAlert, NSApplication, NSBackingStoreType, NSButton, NSControlSize, NSModalResponse,
-    NSProgressIndicator, NSProgressIndicatorStyle, NSTitlebarSeparatorStyle, NSToolbar,
-    NSToolbarDelegate, NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier, NSToolbarItem,
-    NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
+    NSModalResponseOK, NSProgressIndicator, NSProgressIndicatorStyle, NSTitlebarSeparatorStyle,
+    NSToolbar, NSToolbarDelegate, NSToolbarDisplayMode, NSToolbarFlexibleSpaceItemIdentifier,
+    NSToolbarItem, NSToolbarSpaceItemIdentifier, NSWindow, NSWindowController, NSWindowDelegate,
     NSWindowStyleMask, NSWindowToolbarStyle, NSWorkspace,
 };
 use objc2_foundation::{
     NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, NSURL, ns_string,
 };
 use parabolic_core::{
-    app,
+    app, keyring,
     process::CancellationToken,
     tours::{self, Tour},
     translation, update,
@@ -32,7 +35,6 @@ use std::{
 #[derive(Debug, Default)]
 pub struct Ivars {
     checking_for_updates: Cell<bool>,
-    download_token: RefCell<CancellationToken>,
     update: RefCell<Option<update::Info>>,
     update_requested: Cell<bool>,
 }
@@ -94,8 +96,11 @@ define_class!(
         #[unsafe(method(downloadUpdate:))]
         fn download_update(&self, sender: &NSButton) {
             if let Some(sheet) = sender.window()
+                && let Some(window) = sheet.sheetParent()
                 && let Some(info) = self.ivars().update.borrow().clone()
             {
+                window.endSheet_returnCode(&sheet, NSModalResponseOK);
+                let token = CancellationToken::new();
                 let view_controller = LoadingViewController::new(
                     ns_string!("desktopcomputer.and.arrow.down"),
                     match info.owner() {
@@ -104,38 +109,34 @@ define_class!(
                         _ => translation::_p("AppName", "Updating Parabolic"),
                     },
                     translation::_g("Downloading the new version…"),
-                    true,
                     self.mtm(),
+                    Some(token.clone()),
                 );
-                sheet.setContentViewController(Some(&view_controller));
-                sheet.setPreventsApplicationTerminationWhenModal(false);
-                let token = CancellationToken::new();
-                self.ivars().download_token.replace(token.clone());
-                let view_controller = Arc::new(MainThreadBound::new(view_controller, self.mtm()));
-                let this = MainThreadBound::new(self.retain(), self.mtm());
-                thread::spawn(move || {
-                    let progress = Arc::clone(&view_controller);
-                    let result = app::download_update(
-                        &info,
-                        &move |value| {
-                            let progress = Arc::clone(&progress);
-                            DispatchQueue::main().exec_async(move || {
-                                if let Some(mtm) = MainThreadMarker::new() {
-                                    progress.get(mtm).set_value(value as f64);
-                                }
-                            });
-                        },
-                        &token,
-                    );
-                    DispatchQueue::main().exec_async(move || {
-                        if let Some(mtm) = MainThreadMarker::new()
-                            && !token.is_cancelled()
-                        {
-                            if let Some(sheet) = view_controller.get(mtm).view().window()
-                                && let Some(parent) = sheet.sheetParent()
-                            {
-                                parent.endSheet(&sheet);
-                            }
+                let progress = Arc::new(MainThreadBound::new(view_controller.clone(), self.mtm()));
+                let this = self.retain();
+                let update = info.clone();
+                view_controller.run_blocking(
+                    window,
+                    {
+                        let token = token.clone();
+                        move || {
+                            app::download_update(
+                                &update,
+                                &move |value| {
+                                    let progress = Arc::clone(&progress);
+                                    DispatchQueue::main().exec_async(move || {
+                                        if let Some(mtm) = MainThreadMarker::new() {
+                                            progress.get(mtm).set_value(value as f64);
+                                        }
+                                    });
+                                },
+                                &token,
+                            )
+                        }
+                    },
+                    move |result, mtm| {
+                        this.ivars().update.replace(None);
+                        if !token.is_cancelled() {
                             match result {
                                 Ok(path) => {
                                     if info.owner() == app::REPO_OWNER {
@@ -148,7 +149,7 @@ define_class!(
                                                 &translation::_g("Unable to open the disk image"),
                                                 mtm,
                                             )
-                                            .run();
+                                            .run(this.window().as_deref());
                                         }
                                     } else {
                                         let name = if info.owner() == "denoland" {
@@ -156,7 +157,7 @@ define_class!(
                                         } else {
                                             "yt-dlp"
                                         };
-                                        if let Some(window) = this.get(mtm).window() {
+                                        if let Some(window) = this.window() {
                                             let alert = NSAlert::new(mtm);
                                             alert.setMessageText(&NSString::from_str(
                                                 &translation::_f("{0} Updated", &[&name]),
@@ -176,11 +177,13 @@ define_class!(
                                         }
                                     }
                                 }
-                                Err(error) => ErrorAlert::new(&error, mtm).run(),
+                                Err(error) => {
+                                    ErrorAlert::new(&error, mtm).run(this.window().as_deref())
+                                }
                             }
                         }
-                    });
-                });
+                    },
+                );
             }
         }
     }
@@ -313,9 +316,10 @@ impl MainWindowController {
                                 unsafe { this.showWindow(None) };
                                 window.beginSheet_completionHandler(
                                     &NSWindow::windowWithContentViewController(&view_controller),
-                                    Some(&RcBlock::new(move |_: NSModalResponse| {
-                                        this.ivars().download_token.borrow().cancel();
-                                        this.ivars().update.replace(None);
+                                    Some(&RcBlock::new(move |response: NSModalResponse| {
+                                        if response != NSModalResponseOK {
+                                            this.ivars().update.replace(None);
+                                        }
                                     })),
                                 );
                             }
@@ -336,7 +340,7 @@ impl MainWindowController {
                         }
                         Err(error) => {
                             if requested {
-                                ErrorAlert::new(&error, mtm).run();
+                                ErrorAlert::new(&error, mtm).run(this.window().as_deref());
                             }
                         }
                     }
@@ -347,45 +351,54 @@ impl MainWindowController {
 
     pub fn show_debugging_information(&self) {
         if let Some(window) = self.window() {
-            let loading = NSWindow::windowWithContentViewController(&LoadingViewController::new(
+            LoadingViewController::new(
                 ns_string!("apple.terminal"),
                 translation::_g("Loading Debugging Information"),
                 translation::_g("Scanning your environment…"),
-                false,
                 self.mtm(),
-            ));
-            window.beginSheet_completionHandler(&loading, None);
-            let this = MainThreadBound::new((window, loading), self.mtm());
-            thread::spawn(move || {
-                let information = app::debugging_information();
-                DispatchQueue::main().exec_async(move || {
-                    if let Some(mtm) = MainThreadMarker::new() {
-                        let (window, loading) = this.get(mtm);
-                        window.endSheet(loading);
-                        window.beginSheet_completionHandler(
-                            &NSWindow::windowWithContentViewController(
-                                &MarkdownViewController::new(
-                                    ns_string!("ladybug"),
-                                    translation::_g("Debugging Information"),
-                                    None,
-                                    information,
-                                    translation::_g("Done"),
-                                    false,
-                                    true,
-                                    mtm,
-                                ),
-                            ),
+                None,
+            )
+            .run_blocking(
+                window.clone(),
+                app::debugging_information,
+                move |information, mtm| {
+                    window.beginSheet_completionHandler(
+                        &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
+                            ns_string!("ladybug"),
+                            translation::_g("Debugging Information"),
                             None,
-                        );
-                    }
-                });
-            });
+                            information,
+                            translation::_g("Done"),
+                            false,
+                            true,
+                            mtm,
+                        )),
+                        None,
+                    );
+                },
+            );
+        }
+    }
+
+    pub fn show_keyring(&self) {
+        if let Some(window) = self.window() {
+            match keyring::all() {
+                Ok(credentials) => window.beginSheet_completionHandler(
+                    &NSWindow::windowWithContentViewController(&KeyringViewController::new(
+                        credentials,
+                        self.mtm(),
+                    )),
+                    None,
+                ),
+                Err(error) => ErrorAlert::new(&error, self.mtm()).run(Some(&window)),
+            }
         }
     }
 
     pub fn show_legal_disclaimer(&self) {
         if let Some(window) = self.window() {
             let mtm = self.mtm();
+            let parent = window.clone();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("hammer"),
@@ -409,7 +422,7 @@ impl MainWindowController {
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
                     if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
-                        ErrorAlert::new(&error, mtm).run();
+                        ErrorAlert::new(&error, mtm).run(Some(&parent));
                     }
                 })),
             );
@@ -419,6 +432,7 @@ impl MainWindowController {
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window() {
             let mtm = self.mtm();
+            let parent = window.clone();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("sparkles"),
@@ -432,7 +446,7 @@ impl MainWindowController {
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
                     if let Err(error) = tours::complete(Tour::Changelog) {
-                        ErrorAlert::new(&error, mtm).run();
+                        ErrorAlert::new(&error, mtm).run(Some(&parent));
                     }
                 })),
             );

@@ -115,12 +115,12 @@ pub fn get(id: u32) -> Result<Record, Error> {
         .optional()?
         .ok_or(Error::NotFound)?;
     if record.credential_required()
-        && let Some(name) = record
+        && let Some(credential_id) = record
             .entry()
             .credential()
-            .map(|credential| credential.name().to_owned())
+            .map(|credential| credential.id().to_owned())
     {
-        match keyring::get(&name) {
+        match keyring::get(&credential_id) {
             Ok(credential) => {
                 record.entry_mut().set_credential(Some(credential));
                 record.set_credential_required(false);

@@ -5,7 +5,7 @@ use crate::{
         loading::PrbLoadingDialog,
         markdown::{self, PrbMarkdownDialog},
     },
-    views::preferences::PrbPreferencesDialog,
+    views::{keyring::PrbKeyringDialog, preferences::PrbPreferencesDialog},
 };
 use adw::{
     glib::{self, Object, clone},
@@ -16,7 +16,7 @@ use adw::{
 use parabolic_core::{
     app,
     config::Configure,
-    deno,
+    deno, keyring,
     process::CancellationToken,
     tours::{self, Tour},
     translation, update,
@@ -77,6 +77,7 @@ pub mod imp {
             klass.install_action("win.keyboard-shortcuts", None, |window, _, _| {
                 window.show_keyboard_shortcuts()
             });
+            klass.install_action("win.keyring", None, |window, _, _| window.show_keyring());
             klass.install_action("win.mark-deno-outdated", None, |_, _, _| {
                 deno::mark_outdated()
             });
@@ -104,6 +105,9 @@ pub mod imp {
                 Some("win.check-for-updates"),
             );
             menu.append_section(None, &update_section);
+            let tools_section = gio::Menu::new();
+            tools_section.append(Some(&translation::_g("Keyring")), Some("win.keyring"));
+            menu.append_section(None, &tools_section);
             let application_section = gio::Menu::new();
             application_section.append(
                 Some(&translation::_g("Preferences")),
@@ -346,32 +350,34 @@ impl PrbMainWindow {
                                 token,
                                 move || token.cancel()
                             ));
-                            dialog.present(Some(&this));
                             let progress = glib::SendWeakRef::from(dialog.downgrade());
-                            let result = gio::spawn_blocking(clone!(
-                                #[strong]
-                                info,
-                                #[strong]
-                                token,
-                                move || {
-                                    app::download_update(
-                                        &info,
-                                        &move |value| {
-                                            let progress = progress.clone();
-                                            glib::idle_add_once(move || {
-                                                if let Some(dialog) = progress.upgrade() {
-                                                    dialog.set_fraction(value as f64 / 100.0);
-                                                }
-                                            });
-                                        },
-                                        &token,
-                                    )
-                                }
-                            ))
-                            .await
-                            .expect("the update download panicked");
+                            let result = dialog
+                                .run_blocking(
+                                    &this,
+                                    clone!(
+                                        #[strong]
+                                        info,
+                                        #[strong]
+                                        token,
+                                        move || {
+                                            app::download_update(
+                                                &info,
+                                                &move |value| {
+                                                    let progress = progress.clone();
+                                                    glib::idle_add_once(move || {
+                                                        if let Some(dialog) = progress.upgrade() {
+                                                            dialog
+                                                                .set_fraction(value as f64 / 100.0);
+                                                        }
+                                                    });
+                                                },
+                                                &token,
+                                            )
+                                        }
+                                    ),
+                                )
+                                .await;
                             if !token.is_cancelled() {
-                                dialog.force_close();
                                 match result {
                                     Ok(path) => {
                                         if info.owner() == app::REPO_OWNER {
@@ -472,17 +478,15 @@ impl PrbMainWindow {
             &translation::_g("Loading Debugging Information"),
             &translation::_g("Scanning your environment…"),
         );
-        loading_dialog.present(Some(self));
         glib::spawn_future_local(clone!(
             #[weak(rename_to = this)]
             self,
             async move {
                 dialog.set_debug_info(
-                    &gio::spawn_blocking(app::debugging_information)
-                        .await
-                        .expect("collecting the debugging information panicked"),
+                    &loading_dialog
+                        .run_blocking(&this, app::debugging_information)
+                        .await,
                 );
-                loading_dialog.force_close();
                 dialog.present(Some(&this));
             }
         ));
@@ -490,6 +494,10 @@ impl PrbMainWindow {
 
     fn show_keyboard_shortcuts(&self) {
         let section = adw::ShortcutsSection::new(Some(&translation::_p("Shortcut", "Application")));
+        section.add(adw::ShortcutsItem::from_action(
+            &translation::_g("Keyring"),
+            "win.keyring",
+        ));
         section.add(adw::ShortcutsItem::from_action(
             &translation::_g("Preferences"),
             "win.preferences",
@@ -513,6 +521,15 @@ impl PrbMainWindow {
         let dialog = adw::ShortcutsDialog::new();
         dialog.add(section);
         dialog.present(Some(self));
+    }
+
+    fn show_keyring(&self) {
+        match keyring::all() {
+            Ok(credentials) => PrbKeyringDialog::new(credentials).present(Some(self)),
+            Err(error) => {
+                PrbErrorDialog::new(&error).present(Some(self));
+            }
+        }
     }
 
     fn show_preferences(&self) {

@@ -8,7 +8,8 @@ use crate::{
 };
 use objc2::{DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{
-    NSButton, NSControlStateValueOn, NSStackView, NSTextField, NSView, NSViewController,
+    NSApplication, NSButton, NSControlStateValueOn, NSStackView, NSTextField, NSView,
+    NSViewController,
 };
 use objc2_foundation::{MainThreadMarker, NSArray, NSEdgeInsets, NSObjectProtocol, NSString};
 use parabolic_core::{aria2, config::Configure, translation};
@@ -129,7 +130,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -140,7 +145,7 @@ define_class!(
             if let Err(error) = aria2::Options::configure(|options| {
                 options.set_max_connections_per_server(sender.value())
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -149,7 +154,7 @@ define_class!(
             if let Err(error) =
                 aria2::Options::configure(|options| options.set_min_split_size(sender.value()))
             {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -167,7 +172,7 @@ define_class!(
             if let Err(error) = aria2::Options::configure(|options| {
                 options.set_use_aria(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }

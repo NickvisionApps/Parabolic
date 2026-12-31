@@ -1,15 +1,28 @@
+use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
     MainThreadMarker, MainThreadOnly,
     rc::Retained,
     runtime::{AnyObject, Sel},
 };
 use objc2_app_kit::{
-    NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSMenu, NSMenuItem,
-    NSPopUpButton,
+    NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSImage, NSMenu,
+    NSMenuItem, NSPopUpButton,
 };
-use objc2_foundation::{NSRect, NSString};
-use std::fmt::Display;
+use objc2_foundation::{NSDate, NSDateFormatter, NSDateFormatterStyle, NSRect, NSString};
+use std::{
+    fmt::Display,
+    thread,
+    time::{SystemTime, UNIX_EPOCH},
+};
 use strum::VariantArray;
+
+pub trait DispatchQueueExt {
+    fn run_blocking<T: Send + 'static>(
+        work: impl FnOnce() -> T + Send + 'static,
+        completion: impl FnOnce(T, MainThreadMarker) + 'static,
+        mtm: MainThreadMarker,
+    );
+}
 
 pub trait NSButtonExt {
     fn checkbox(
@@ -25,6 +38,14 @@ pub trait NSControlExt {
     fn set_target_action(&self, target: &AnyObject, action: Sel);
 }
 
+pub trait NSDateFormatterExt {
+    fn date_text(time: SystemTime) -> Retained<NSString>;
+}
+
+pub trait NSImageExt {
+    fn symbol_or(name: &str, fallback: &str, description: &str) -> Retained<NSImage>;
+}
+
 pub trait NSMenuExt {
     fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu>;
 }
@@ -38,6 +59,24 @@ pub trait NSPopUpButtonExt {
     ) -> Retained<NSPopUpButton>;
 
     fn selected_variant<T: Copy + VariantArray>(&self) -> Option<T>;
+}
+
+impl DispatchQueueExt for DispatchQueue {
+    fn run_blocking<T: Send + 'static>(
+        work: impl FnOnce() -> T + Send + 'static,
+        completion: impl FnOnce(T, MainThreadMarker) + 'static,
+        mtm: MainThreadMarker,
+    ) {
+        let completion = MainThreadBound::new(completion, mtm);
+        thread::spawn(move || {
+            let result = work();
+            DispatchQueue::main().exec_async(move || {
+                if let Some(mtm) = MainThreadMarker::new() {
+                    completion.into_inner(mtm)(result, mtm);
+                }
+            });
+        });
+    }
 }
 
 impl NSButtonExt for NSButton {
@@ -69,6 +108,37 @@ impl NSControlExt for NSControl {
     fn set_target_action(&self, target: &AnyObject, action: Sel) {
         unsafe { self.setTarget(Some(target)) };
         unsafe { self.setAction(Some(action)) };
+    }
+}
+
+impl NSDateFormatterExt for NSDateFormatter {
+    fn date_text(time: SystemTime) -> Retained<NSString> {
+        NSDateFormatter::localizedStringFromDate_dateStyle_timeStyle(
+            &NSDate::dateWithTimeIntervalSince1970(
+                time.duration_since(UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_secs_f64(),
+            ),
+            NSDateFormatterStyle::LongStyle,
+            NSDateFormatterStyle::NoStyle,
+        )
+    }
+}
+
+impl NSImageExt for NSImage {
+    fn symbol_or(name: &str, fallback: &str, description: &str) -> Retained<NSImage> {
+        let description = NSString::from_str(description);
+        NSImage::imageWithSystemSymbolName_accessibilityDescription(
+            &NSString::from_str(name),
+            Some(&description),
+        )
+        .or_else(|| {
+            NSImage::imageWithSystemSymbolName_accessibilityDescription(
+                &NSString::from_str(fallback),
+                Some(&description),
+            )
+        })
+        .unwrap_or_default()
     }
 }
 

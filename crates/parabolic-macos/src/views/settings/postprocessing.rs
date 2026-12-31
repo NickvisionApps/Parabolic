@@ -14,7 +14,7 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSAlert, NSAlertFirstButtonReturn, NSBorderType, NSBox, NSButton, NSColor,
+    NSAlert, NSAlertFirstButtonReturn, NSApplication, NSBorderType, NSBox, NSButton, NSColor,
     NSControlStateValueOn, NSControlTextEditingDelegate, NSFont, NSGridCellPlacement, NSGridRow,
     NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute, NSLayoutConstraintOrientation,
     NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton, NSScrollView,
@@ -557,7 +557,11 @@ define_class!(
                         .get_or_init(|| crop_audio_thumbnails_checkbox);
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -568,7 +572,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -577,7 +581,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_embed_chapters(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -586,7 +590,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_embed_metadata(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -595,7 +599,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_embed_subtitles(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -607,7 +611,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_embed_thumbnails(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -616,7 +620,7 @@ define_class!(
             if let Err(error) = postprocessing::Options::configure(|options| {
                 options.set_remove_source_data(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -625,7 +629,7 @@ define_class!(
             if let Err(error) =
                 postprocessing::Options::configure(|options| options.set_threads(sender.value()))
             {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -683,7 +687,8 @@ impl ArgumentsViewController {
                             if let Err(error) = postprocessing::Options::try_configure(|options| {
                                 options.remove_argument(&name)
                             }) {
-                                ErrorAlert::new(&error, this.mtm()).run();
+                                ErrorAlert::new(&error, this.mtm())
+                                    .run(this.view().window().as_deref());
                             }
                             this.show_row(row);
                         }
@@ -705,7 +710,12 @@ impl ArgumentsViewController {
     fn load_options(&self) {
         match postprocessing::Options::load() {
             Ok(options) => *self.ivars().options.borrow_mut() = options,
-            Err(error) => ErrorAlert::new(&error, self.mtm()).run(),
+            Err(error) => ErrorAlert::new(&error, self.mtm()).run(
+                self.view()
+                    .window()
+                    .or_else(|| NSApplication::sharedApplication(self.mtm()).mainWindow())
+                    .as_deref(),
+            ),
         }
     }
 
@@ -771,7 +781,7 @@ impl ArgumentsViewController {
                 }
             });
             if !loaded && let Err(error) = &result {
-                ErrorAlert::new(error, self.mtm()).run();
+                ErrorAlert::new(error, self.mtm()).run(self.view().window().as_deref());
                 return;
             }
             done_button.setEnabled(
@@ -795,7 +805,7 @@ impl ArgumentsViewController {
                     Some(translation::_g("An argument with that name does not exist"))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
                     None
                 }
             };

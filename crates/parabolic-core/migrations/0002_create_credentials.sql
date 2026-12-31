@@ -1,5 +1,6 @@
 CREATE TABLE credentials (
-    name TEXT PRIMARY KEY NOT NULL,
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
     url TEXT NOT NULL DEFAULT '',
     username TEXT NOT NULL DEFAULT '',
     icon TEXT NOT NULL DEFAULT '',

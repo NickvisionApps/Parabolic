@@ -6,7 +6,7 @@ use crate::{
     helpers::traits::NSButtonExt,
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
-use objc2_app_kit::{NSButton, NSControlStateValueOn, NSViewController};
+use objc2_app_kit::{NSApplication, NSButton, NSControlStateValueOn, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol};
 use parabolic_core::{config::Configure, translation, update};
 
@@ -58,7 +58,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -69,7 +73,7 @@ define_class!(
             if let Err(error) = update::Options::configure(|options| {
                 options.set_allow_preview_updates(sender.state() == NSControlStateValueOn)
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -79,7 +83,7 @@ define_class!(
                 options
                     .set_automatically_check_for_updates(sender.state() == NSControlStateValueOn);
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }

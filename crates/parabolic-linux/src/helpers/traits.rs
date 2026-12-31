@@ -1,5 +1,8 @@
-use adw::prelude::*;
-use std::fmt::Display;
+use adw::{glib, prelude::*};
+use std::{
+    fmt::Display,
+    time::{SystemTime, UNIX_EPOCH},
+};
 use strum::VariantArray;
 
 pub trait PrbButtonExt {
@@ -10,6 +13,14 @@ pub trait PrbComboRowExt {
     fn selected_variant<T: Copy + VariantArray>(&self) -> Option<T>;
     fn set_variants<T: Display + PartialEq + VariantArray>(&self, selected: T);
     fn unellipsize(&self);
+}
+
+pub trait PrbDateTimeExt {
+    fn date_text(time: SystemTime) -> String;
+}
+
+pub trait PrbImageExt {
+    fn set_icon_name_or(&self, icon_name: &str, fallback: &str);
 }
 
 impl PrbButtonExt for gtk::Button {
@@ -54,5 +65,30 @@ impl PrbComboRowExt for adw::ComboRow {
                 }
             });
         }
+    }
+}
+
+impl PrbDateTimeExt for glib::DateTime {
+    fn date_text(time: SystemTime) -> String {
+        glib::DateTime::from_unix_local(
+            time.duration_since(UNIX_EPOCH)
+                .map(|duration| duration.as_secs() as i64)
+                .unwrap_or_default(),
+        )
+        .and_then(|time| time.format("%x"))
+        .map(|text| text.to_string())
+        .unwrap_or_default()
+    }
+}
+
+impl PrbImageExt for gtk::Image {
+    fn set_icon_name_or(&self, icon_name: &str, fallback: &str) {
+        self.set_icon_name(Some(
+            if gtk::IconTheme::for_display(&self.display()).has_icon(icon_name) {
+                icon_name
+            } else {
+                fallback
+            },
+        ));
     }
 }

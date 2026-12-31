@@ -1,5 +1,6 @@
 use adw::{
     glib::{self, Object},
+    gtk::gio,
     prelude::*,
     subclass::prelude::*,
 };
@@ -105,6 +106,17 @@ impl PrbLoadingDialog {
             }
         ));
         self.imp().header_bar().pack_start(&cancel_button);
+    }
+
+    pub async fn run_blocking<T: Send + 'static>(
+        &self,
+        parent: &impl IsA<gtk::Widget>,
+        work: impl FnOnce() -> T + Send + 'static,
+    ) -> T {
+        self.present(Some(parent));
+        let result = gio::spawn_blocking(work).await;
+        self.force_close();
+        result.expect("the background work panicked")
     }
 
     pub fn set_fraction(&self, value: f64) {

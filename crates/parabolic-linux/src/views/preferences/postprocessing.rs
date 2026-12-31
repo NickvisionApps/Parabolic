@@ -363,7 +363,9 @@ impl PrbArgumentDialog {
                 None => options.add_argument(argument),
             }
         }) {
-            Ok(()) => self.close(),
+            Ok(()) => {
+                self.close();
+            }
             Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
         }
     }

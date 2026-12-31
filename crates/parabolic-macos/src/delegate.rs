@@ -52,14 +52,22 @@ define_class!(
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_legal_disclaimer(),
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                 }
             }
             match tours::is_completed(Tour::Changelog, true) {
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_whats_new(),
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                 }
             }
             match update::Options::load() {
@@ -69,7 +77,11 @@ define_class!(
                     }
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                 }
             }
         }
@@ -93,7 +105,11 @@ define_class!(
                     );
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                 }
             };
             let main_menu = NSMenu::new(self.mtm());
@@ -272,6 +288,15 @@ define_class!(
                     )
                     .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
             }
+            let tools_menu =
+                main_menu.add_submenu(&NSString::from_str(&translation::_g("Tools")), self.mtm());
+            unsafe {
+                tools_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Keyring…")),
+                    Some(sel!(showKeyring:)),
+                    ns_string!("K"),
+                )
+            };
             if !app::VERSION.pre.is_empty() {
                 let developer_menu = main_menu.add_submenu(
                     &NSString::from_str(&translation::_g("Developer")),
@@ -430,7 +455,11 @@ define_class!(
         #[unsafe(method(resetTours:))]
         fn reset_tours(&self, _sender: Option<&AnyObject>) {
             if let Err(error) = tours::clear_all() {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(
+                    NSApplication::sharedApplication(self.mtm())
+                        .mainWindow()
+                        .as_deref(),
+                );
             }
         }
 
@@ -472,6 +501,12 @@ define_class!(
             self.ivars().main_window.show_debugging_information();
         }
 
+        #[unsafe(method(showKeyring:))]
+        fn show_keyring(&self, _sender: Option<&AnyObject>) {
+            unsafe { self.ivars().main_window.showWindow(None) };
+            self.ivars().main_window.show_keyring();
+        }
+
         #[unsafe(method(showSettings:))]
         fn show_settings(&self, _sender: Option<&AnyObject>) {
             let controller = self
@@ -492,7 +527,11 @@ define_class!(
 impl AppDelegate {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         if let Err(error) = translation::use_user_language() {
-            ErrorAlert::new(&error, mtm).run();
+            ErrorAlert::new(&error, mtm).run(
+                NSApplication::sharedApplication(mtm)
+                    .mainWindow()
+                    .as_deref(),
+            );
         }
         let this = Self::alloc(mtm).set_ivars(Ivars {
             main_window: MainWindowController::new(mtm),

@@ -57,6 +57,8 @@ pub mod imp {
             self.obj()
                 .set_accels_for_action("win.keyboard-shortcuts", &["<Control>question"]);
             self.obj()
+                .set_accels_for_action("win.keyring", &["<Control>k"]);
+            self.obj()
                 .set_accels_for_action("win.preferences", &["<Control>comma"]);
             self.obj()
                 .set_accels_for_action("window.close", &["<Control>w"]);

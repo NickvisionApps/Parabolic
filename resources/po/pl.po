@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:27-0500\n"
+"POT-Creation-Date: 2026-12-31 16:32-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -152,106 +152,282 @@ msgid "Error"
 msgstr "Błąd"
 
 #: crates/parabolic-linux/src/controls/error.rs:44
-#: crates/parabolic-macos/src/views/main.rs:171
-#: crates/parabolic-macos/src/views/main.rs:333
+#: crates/parabolic-macos/src/views/main.rs:172
+#: crates/parabolic-macos/src/views/main.rs:337
 #: crates/parabolic-windows/src/controls/error.rs:47
-#: crates/parabolic-windows/src/views/main.rs:713
-#: crates/parabolic-windows/src/views/main.rs:720
-#: crates/parabolic-windows/src/views/main.rs:728
+#: crates/parabolic-windows/src/views/main.rs:726
+#: crates/parabolic-windows/src/views/main.rs:733
+#: crates/parabolic-windows/src/views/main.rs:741
 msgid "OK"
 msgstr "OK"
 
-#: crates/parabolic-linux/src/controls/loading.rs:99
+#: crates/parabolic-linux/src/controls/icon.rs:74
+#: crates/parabolic-macos/src/controls/icon.rs:113
+#: crates/parabolic-windows/src/controls/icon.rs:67
+#: crates/parabolic-windows/src/controls/icon.rs:68
+#, fuzzy
+msgid "Search icons…"
+msgstr "Historia wyszukiwania"
+
+#: crates/parabolic-linux/src/controls/icon.rs:142
+#: crates/parabolic-linux/src/views/keyring.rs:166
+#: crates/parabolic-macos/src/views/keyring.rs:287
+#: crates/parabolic-windows/src/controls/credential.rs:616
+#, fuzzy
+msgid "No Results Found"
+msgstr "Nie znaleziono danych logowania"
+
+#: crates/parabolic-linux/src/controls/icon.rs:161
+#: crates/parabolic-macos/src/controls/icon.rs:220
+#: crates/parabolic-windows/src/controls/icon.rs:81
+#: crates/parabolic-windows/src/controls/icon.rs:87
+msgid "Choose Icon"
+msgstr ""
+
+#: crates/parabolic-linux/src/controls/icon.rs:166
+#: crates/parabolic-macos/src/controls/icon.rs:300
+#: crates/parabolic-macos/src/views/keyring.rs:126
+msgid "Icon"
+msgstr ""
+
+#: crates/parabolic-linux/src/controls/loading.rs:100
 #: crates/parabolic-linux/src/controls/markdown.rs:135
+#: crates/parabolic-linux/src/views/keyring/credential.rs:142
+#: crates/parabolic-linux/src/views/keyring/credential.rs:526
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:122
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:426
-#: crates/parabolic-macos/src/controls/loading.rs:116
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:428
+#: crates/parabolic-macos/src/controls/loading.rs:121
 #: crates/parabolic-macos/src/controls/markdown.rs:386
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#: crates/parabolic-macos/src/views/keyring.rs:504
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:680
+#: crates/parabolic-windows/src/controls/credential.rs:457
 #: crates/parabolic-windows/src/controls/loading.rs:84
-#: crates/parabolic-windows/src/views/main.rs:777
+#: crates/parabolic-windows/src/views/keyring.rs:594
+#: crates/parabolic-windows/src/views/main.rs:790
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:320
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: crates/parabolic-linux/src/views/main.rs:103
-#: crates/parabolic-windows/src/views/main.rs:543
+#: crates/parabolic-linux/src/views/keyring/credential.rs:148
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:292
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:344
+#: crates/parabolic-macos/src/views/keyring.rs:294
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:224
+#: crates/parabolic-windows/src/controls/credential.rs:464
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:218
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:317
+msgid "Add"
+msgstr "Dodaj"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:183
+#: crates/parabolic-windows/src/controls/credential.rs:239
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:195
+#: crates/parabolic-windows/src/controls/credential.rs:247
+msgid "Password"
+msgstr "Hasło"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:212
+#: crates/parabolic-windows/src/controls/credential.rs:281
+msgid "URL"
+msgstr "Adres URL"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:225
+msgid "Apply"
+msgstr "Zastosuj"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:234
+#: crates/parabolic-linux/src/views/keyring/credential.rs:244
+#: crates/parabolic-windows/src/controls/credential.rs:288
+msgid "Note"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:259
+#: crates/parabolic-windows/src/controls/credential.rs:478
+msgid "Created"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:262
+#: crates/parabolic-windows/src/controls/credential.rs:484
+#, fuzzy
+msgid "Modified"
+msgstr "Modyfikuj"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:267
+#: crates/parabolic-linux/src/views/keyring/credential.rs:527
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:429
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:530
+#: crates/parabolic-macos/src/views/keyring.rs:295
+#: crates/parabolic-macos/src/views/keyring.rs:500
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
+#: crates/parabolic-windows/src/controls/credential.rs:356
+#: crates/parabolic-windows/src/controls/credential.rs:361
+#: crates/parabolic-windows/src/views/keyring.rs:593
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:251
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:262
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:335
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:286
+#: crates/parabolic-windows/src/views/keyring.rs:573
+#, fuzzy
+msgid "No Credential Selected"
+msgstr "Brak danych logowania"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:416
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:393
+#: crates/parabolic-windows/src/controls/credential.rs:229
+#, fuzzy
+msgid "Name (Already Exists)"
+msgstr "Nazwa (już istnieje)"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:419
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:74
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:396
+#: crates/parabolic-windows/src/controls/credential.rs:231
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
+msgid "Name"
+msgstr "Nazwa"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:520
+#: crates/parabolic-macos/src/views/keyring.rs:494
+#: crates/parabolic-windows/src/views/keyring.rs:587
+#, fuzzy
+msgid "Remove Credential?"
+msgstr "Usunąć dane logowania?"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:522
+#: crates/parabolic-macos/src/views/keyring.rs:496
+#: crates/parabolic-windows/src/views/keyring.rs:590
+#, c++-format
+msgid "“{0}” will be removed."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:638
+#: crates/parabolic-linux/src/views/keyring.rs:177
+#: crates/parabolic-linux/src/views/keyring.rs:217
+#: crates/parabolic-linux/src/views/main.rs:109
+#: crates/parabolic-linux/src/views/main.rs:498
+#: crates/parabolic-macos/src/views/keyring.rs:253
+#: crates/parabolic-windows/src/views/keyring.rs:439
+#: crates/parabolic-windows/src/views/main.rs:597
+msgid "Keyring"
+msgstr "Lista kluczy"
+
+#: crates/parabolic-linux/src/views/keyring/credential.rs:709
+#: crates/parabolic-macos/src/views/keyring.rs:133
+msgid "New Credential"
+msgstr "Nowe dane logowania"
+
+#: crates/parabolic-linux/src/views/keyring.rs:98
+#: crates/parabolic-linux/src/views/keyring.rs:196
+#: crates/parabolic-windows/src/controls/credential.rs:592
+#: crates/parabolic-windows/src/controls/credential.rs:606
+#: crates/parabolic-windows/src/views/keyring.rs:458
+msgid "Add Credential"
+msgstr "Dodaj dane logowania"
+
+#: crates/parabolic-linux/src/views/keyring.rs:107
+#, fuzzy
+msgid "Search"
+msgstr "Szukaj..."
+
+#: crates/parabolic-linux/src/views/keyring.rs:111
+#: crates/parabolic-macos/src/views/keyring.rs:267
+#: crates/parabolic-windows/src/controls/credential.rs:583
+#: crates/parabolic-windows/src/controls/credential.rs:584
+#, fuzzy
+msgid "Search credentials…"
+msgstr "Wprowadź ręcznie dane logowania"
+
+#: crates/parabolic-linux/src/views/keyring.rs:210
+#: crates/parabolic-windows/src/views/keyring.rs:452
+msgid "No Credentials"
+msgstr "Brak danych logowania"
+
+#: crates/parabolic-linux/src/views/main.rs:104
+#: crates/parabolic-windows/src/views/main.rs:546
 msgid "Check for Updates"
 msgstr "Sprawdź aktualizacje"
 
-#: crates/parabolic-linux/src/views/main.rs:109
-#: crates/parabolic-linux/src/views/main.rs:494
+#: crates/parabolic-linux/src/views/main.rs:113
+#: crates/parabolic-linux/src/views/main.rs:502
 #: crates/parabolic-linux/src/views/preferences.rs:36
 msgid "Preferences"
 msgstr "Preferencje"
 
-#: crates/parabolic-linux/src/views/main.rs:113
-#: crates/parabolic-linux/src/views/main.rs:498
+#: crates/parabolic-linux/src/views/main.rs:117
+#: crates/parabolic-linux/src/views/main.rs:506
 msgid "Keyboard Shortcuts"
 msgstr "Skróty klawiszowe"
 
-#: crates/parabolic-linux/src/views/main.rs:117
-#: crates/parabolic-linux/src/views/main.rs:502
-#: crates/parabolic-macos/src/delegate.rs:106
-#: crates/parabolic-windows/src/views/main.rs:562
+#: crates/parabolic-linux/src/views/main.rs:121
+#: crates/parabolic-linux/src/views/main.rs:510
+#: crates/parabolic-macos/src/delegate.rs:122
+#: crates/parabolic-windows/src/views/main.rs:565
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "O programie"
 
-#: crates/parabolic-linux/src/views/main.rs:123
-#: crates/parabolic-linux/src/views/main.rs:164
-#: crates/parabolic-linux/src/views/main.rs:325
-#: crates/parabolic-linux/src/views/main.rs:456
-#: crates/parabolic-macos/src/delegate.rs:101
-#: crates/parabolic-macos/src/views/main.rs:207
-#: crates/parabolic-macos/src/views/main.rs:301
-#: crates/parabolic-windows/src/views/main.rs:436
-#: crates/parabolic-windows/src/views/main.rs:468
-#: crates/parabolic-windows/src/views/main.rs:691
-#: crates/parabolic-windows/src/views/main.rs:772
+#: crates/parabolic-linux/src/views/main.rs:127
+#: crates/parabolic-linux/src/views/main.rs:168
+#: crates/parabolic-linux/src/views/main.rs:329
+#: crates/parabolic-linux/src/views/main.rs:462
+#: crates/parabolic-macos/src/delegate.rs:117
+#: crates/parabolic-macos/src/views/main.rs:210
+#: crates/parabolic-macos/src/views/main.rs:304
+#: crates/parabolic-windows/src/views/main.rs:439
+#: crates/parabolic-windows/src/views/main.rs:471
+#: crates/parabolic-windows/src/views/main.rs:704
+#: crates/parabolic-windows/src/views/main.rs:785
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:131
+#: crates/parabolic-linux/src/views/main.rs:135
 msgid "Main Menu"
 msgstr "Menu główne"
 
-#: crates/parabolic-linux/src/views/main.rs:138
-#: crates/parabolic-macos/src/delegate.rs:282
-#: crates/parabolic-windows/src/views/main.rs:506
+#: crates/parabolic-linux/src/views/main.rs:142
+#: crates/parabolic-macos/src/delegate.rs:307
+#: crates/parabolic-windows/src/views/main.rs:509
 msgid "Mark Deno as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:142
-#: crates/parabolic-macos/src/delegate.rs:289
-#: crates/parabolic-windows/src/views/main.rs:510
+#: crates/parabolic-linux/src/views/main.rs:146
+#: crates/parabolic-macos/src/delegate.rs:314
+#: crates/parabolic-windows/src/views/main.rs:513
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:146
-#: crates/parabolic-macos/src/delegate.rs:296
-#: crates/parabolic-windows/src/views/main.rs:514
+#: crates/parabolic-linux/src/views/main.rs:150
+#: crates/parabolic-macos/src/delegate.rs:321
+#: crates/parabolic-windows/src/views/main.rs:517
 #, fuzzy
 msgid "Reset Tours"
 msgstr "Reset"
 
-#: crates/parabolic-linux/src/views/main.rs:153
+#: crates/parabolic-linux/src/views/main.rs:157
 msgid "Developer Menu"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:217
-#: crates/parabolic-macos/src/views/main.rs:392
-#: crates/parabolic-windows/src/views/main.rs:614
+#: crates/parabolic-linux/src/views/main.rs:221
+#: crates/parabolic-macos/src/views/main.rs:405
+#: crates/parabolic-windows/src/views/main.rs:627
 msgid "Legal Copyright Disclaimer"
 msgstr "Zastrzeżenie dotyczące praw autorskich"
 
-#: crates/parabolic-linux/src/views/main.rs:222
-#: crates/parabolic-macos/src/views/main.rs:398
-#: crates/parabolic-windows/src/views/main.rs:620
+#: crates/parabolic-linux/src/views/main.rs:226
+#: crates/parabolic-macos/src/views/main.rs:411
+#: crates/parabolic-windows/src/views/main.rs:633
 #, fuzzy
 msgctxt "AppName"
 msgid ""
@@ -263,125 +439,126 @@ msgstr ""
 "aplikacji Parabolic nie popierają i nie ponoszą odpowiedzialności za "
 "wykorzystanie tej aplikacji w sposób naruszający te przepisy."
 
-#: crates/parabolic-linux/src/views/main.rs:226
 #: crates/parabolic-linux/src/views/main.rs:230
-#: crates/parabolic-macos/src/views/main.rs:402
-#: crates/parabolic-macos/src/views/main.rs:405
-#: crates/parabolic-windows/src/views/main.rs:626
-#: crates/parabolic-windows/src/views/main.rs:631
+#: crates/parabolic-linux/src/views/main.rs:234
+#: crates/parabolic-macos/src/views/main.rs:415
+#: crates/parabolic-macos/src/views/main.rs:418
+#: crates/parabolic-windows/src/views/main.rs:639
+#: crates/parabolic-windows/src/views/main.rs:644
 msgid "I understand"
 msgstr "Rozumiem"
 
-#: crates/parabolic-linux/src/views/main.rs:225
-#: crates/parabolic-macos/src/views/main.rs:401
-#: crates/parabolic-windows/src/views/main.rs:625
+#: crates/parabolic-linux/src/views/main.rs:229
+#: crates/parabolic-macos/src/views/main.rs:414
+#: crates/parabolic-windows/src/views/main.rs:638
 #, c++-format
 msgid "Clicking '{0}' is your acceptance to this disclaimer."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:253
-#: crates/parabolic-macos/src/delegate.rs:331
-#: crates/parabolic-macos/src/views/main.rs:425
-#: crates/parabolic-windows/src/views/main.rs:539
-#: crates/parabolic-windows/src/views/main.rs:717
+#: crates/parabolic-linux/src/views/main.rs:257
+#: crates/parabolic-macos/src/delegate.rs:356
+#: crates/parabolic-macos/src/views/main.rs:439
+#: crates/parabolic-windows/src/views/main.rs:542
+#: crates/parabolic-windows/src/views/main.rs:730
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:254
-#: crates/parabolic-linux/src/views/main.rs:303
-#: crates/parabolic-macos/src/views/main.rs:286
-#: crates/parabolic-macos/src/views/main.rs:426
-#: crates/parabolic-windows/src/views/main.rs:701
-#: crates/parabolic-windows/src/views/main.rs:718
-#: crates/parabolic-windows/src/views/main.rs:743
+#: crates/parabolic-linux/src/views/main.rs:258
+#: crates/parabolic-linux/src/views/main.rs:307
+#: crates/parabolic-macos/src/views/main.rs:289
+#: crates/parabolic-macos/src/views/main.rs:440
+#: crates/parabolic-windows/src/views/main.rs:714
+#: crates/parabolic-windows/src/views/main.rs:731
+#: crates/parabolic-windows/src/views/main.rs:756
 #, c++-format
 msgid "Version {0}"
 msgstr "Wersja {0}"
 
-#: crates/parabolic-linux/src/views/main.rs:256
-#: crates/parabolic-macos/src/views/main.rs:372
-#: crates/parabolic-macos/src/views/main.rs:428
+#: crates/parabolic-linux/src/views/main.rs:260
+#: crates/parabolic-macos/src/views/keyring.rs:308
+#: crates/parabolic-macos/src/views/main.rs:371
+#: crates/parabolic-macos/src/views/main.rs:442
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:305
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:306
-#: crates/parabolic-macos/src/views/main.rs:289
-#: crates/parabolic-windows/src/views/main.rs:746
+#: crates/parabolic-linux/src/views/main.rs:310
+#: crates/parabolic-macos/src/views/main.rs:292
+#: crates/parabolic-windows/src/views/main.rs:759
 #, fuzzy, c++-format
 msgid "A dependency has an update available to version {0}."
 msgstr "Nowa aktualizacja deno jest dostępna: {0}"
 
-#: crates/parabolic-linux/src/views/main.rs:311
-#: crates/parabolic-macos/src/views/main.rs:294
-#: crates/parabolic-windows/src/views/main.rs:751
+#: crates/parabolic-linux/src/views/main.rs:315
+#: crates/parabolic-macos/src/views/main.rs:297
+#: crates/parabolic-windows/src/views/main.rs:764
 #, fuzzy, c++-format
 msgid "Preview | {0}"
 msgstr "Podgląd"
 
-#: crates/parabolic-linux/src/views/main.rs:317
+#: crates/parabolic-linux/src/views/main.rs:321
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:329
-#: crates/parabolic-macos/src/views/main.rs:305
-#: crates/parabolic-windows/src/views/main.rs:776
+#: crates/parabolic-linux/src/views/main.rs:333
+#: crates/parabolic-macos/src/views/main.rs:308
+#: crates/parabolic-windows/src/views/main.rs:789
 msgid "Download"
 msgstr "Pobierz"
 
-#: crates/parabolic-linux/src/views/main.rs:332
-#: crates/parabolic-macos/src/views/main.rs:282
-#: crates/parabolic-windows/src/views/main.rs:765
+#: crates/parabolic-linux/src/views/main.rs:336
+#: crates/parabolic-macos/src/views/main.rs:285
+#: crates/parabolic-windows/src/views/main.rs:778
 msgid "View on GitHub"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:337
-#: crates/parabolic-linux/src/views/main.rs:338
-#: crates/parabolic-macos/src/views/main.rs:102
-#: crates/parabolic-macos/src/views/main.rs:103
-#: crates/parabolic-windows/src/views/main.rs:784
-#: crates/parabolic-windows/src/views/main.rs:785
+#: crates/parabolic-linux/src/views/main.rs:341
+#: crates/parabolic-linux/src/views/main.rs:342
+#: crates/parabolic-macos/src/views/main.rs:107
+#: crates/parabolic-macos/src/views/main.rs:108
+#: crates/parabolic-windows/src/views/main.rs:797
+#: crates/parabolic-windows/src/views/main.rs:798
 #, fuzzy, c++-format
 msgid "Updating {0}"
 msgstr "Aktualizowanie"
 
-#: crates/parabolic-linux/src/views/main.rs:339
-#: crates/parabolic-macos/src/views/main.rs:104
-#: crates/parabolic-windows/src/views/main.rs:786
+#: crates/parabolic-linux/src/views/main.rs:343
+#: crates/parabolic-macos/src/views/main.rs:109
+#: crates/parabolic-windows/src/views/main.rs:799
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:341
-#: crates/parabolic-macos/src/views/main.rs:106
-#: crates/parabolic-windows/src/views/main.rs:788
+#: crates/parabolic-linux/src/views/main.rs:345
+#: crates/parabolic-macos/src/views/main.rs:111
+#: crates/parabolic-windows/src/views/main.rs:801
 msgid "Downloading the new version…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:403
+#: crates/parabolic-linux/src/views/main.rs:409
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}"
 msgstr "Aktualizuj"
 
-#: crates/parabolic-linux/src/views/main.rs:427
-#: crates/parabolic-macos/src/views/main.rs:327
-#: crates/parabolic-windows/src/views/main.rs:652
+#: crates/parabolic-linux/src/views/main.rs:433
+#: crates/parabolic-macos/src/views/main.rs:331
+#: crates/parabolic-windows/src/views/main.rs:665
 #, fuzzy
 msgid "No Update Available"
 msgstr "Dostępna aktualizacja"
 
-#: crates/parabolic-linux/src/views/main.rs:457
-#: crates/parabolic-macos/src/delegate.rs:444
-#: crates/parabolic-windows/src/views/main.rs:696
+#: crates/parabolic-linux/src/views/main.rs:463
+#: crates/parabolic-macos/src/delegate.rs:473
+#: crates/parabolic-windows/src/views/main.rs:709
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "Pobieraj wideo i audio z Internetu."
 
-#: crates/parabolic-linux/src/views/main.rs:465
+#: crates/parabolic-linux/src/views/main.rs:471
 #, fuzzy
 msgid "translator-credits"
 msgstr ""
@@ -389,43 +566,43 @@ msgstr ""
 "Agnieszka Ziora, 2024\n"
 "Michał Dominik, 2025-2026"
 
-#: crates/parabolic-linux/src/views/main.rs:468
-#: crates/parabolic-macos/src/delegate.rs:346
-#: crates/parabolic-windows/src/views/main.rs:548
+#: crates/parabolic-linux/src/views/main.rs:474
+#: crates/parabolic-macos/src/delegate.rs:371
+#: crates/parabolic-windows/src/views/main.rs:551
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Repozytorium na Githubie"
 
-#: crates/parabolic-linux/src/views/main.rs:469
-#: crates/parabolic-macos/src/delegate.rs:360
-#: crates/parabolic-windows/src/views/main.rs:553
+#: crates/parabolic-linux/src/views/main.rs:475
+#: crates/parabolic-macos/src/delegate.rs:385
+#: crates/parabolic-windows/src/views/main.rs:556
 msgid "Discussions"
 msgstr "Dyskusje"
 
-#: crates/parabolic-linux/src/views/main.rs:472
-#: crates/parabolic-macos/src/views/main.rs:352
-#: crates/parabolic-windows/src/views/main.rs:737
+#: crates/parabolic-linux/src/views/main.rs:478
+#: crates/parabolic-macos/src/views/main.rs:356
+#: crates/parabolic-windows/src/views/main.rs:750
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "Skopiuj informacje do debugowania"
 
-#: crates/parabolic-linux/src/views/main.rs:473
-#: crates/parabolic-macos/src/views/main.rs:353
-#: crates/parabolic-windows/src/views/main.rs:738
+#: crates/parabolic-linux/src/views/main.rs:479
+#: crates/parabolic-macos/src/views/main.rs:357
+#: crates/parabolic-windows/src/views/main.rs:751
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:492
+#: crates/parabolic-linux/src/views/main.rs:496
 msgctxt "Shortcut"
 msgid "Application"
 msgstr "Aplikacja"
 
-#: crates/parabolic-linux/src/views/main.rs:506
-#: crates/parabolic-macos/src/delegate.rs:170
+#: crates/parabolic-linux/src/views/main.rs:514
+#: crates/parabolic-macos/src/delegate.rs:186
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:510
+#: crates/parabolic-linux/src/views/main.rs:518
 msgid "Quit"
 msgstr "Wyjdź"
 
@@ -714,7 +891,7 @@ msgid "Cookies from Browser"
 msgstr "Ciasteczka z przeglądarki"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:166
-#: crates/parabolic-macos/src/views/settings/network.rs:137
+#: crates/parabolic-macos/src/views/settings/network.rs:138
 #: crates/parabolic-windows/src/views/settings/network.rs:119
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
@@ -729,14 +906,14 @@ msgid "Cookies File"
 msgstr "Plik ciasteczek"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:180
-#: crates/parabolic-macos/src/views/settings/network.rs:147
+#: crates/parabolic-macos/src/views/settings/network.rs:148
 #: crates/parabolic-windows/src/views/settings/network.rs:138
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:189
 #: crates/parabolic-linux/src/views/preferences/download.rs:370
-#: crates/parabolic-macos/src/views/settings/network.rs:115
+#: crates/parabolic-macos/src/views/settings/network.rs:116
 #: crates/parabolic-windows/src/views/settings/network.rs:153
 msgid "No file selected"
 msgstr "Nie wybrano pliku"
@@ -748,7 +925,7 @@ msgid "Browse"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:203
-#: crates/parabolic-macos/src/views/settings/network.rs:59
+#: crates/parabolic-macos/src/views/settings/network.rs:60
 #: crates/parabolic-windows/src/views/settings/network.rs:170
 #: crates/parabolic-windows/src/views/settings/network.rs:180
 msgid "Clear"
@@ -762,7 +939,7 @@ msgid "Proxy URL"
 msgstr "Adres URL serwera proxy"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:229
-#: crates/parabolic-macos/src/views/settings/network.rs:157
+#: crates/parabolic-macos/src/views/settings/network.rs:158
 #: crates/parabolic-windows/src/views/settings/network.rs:188
 msgid "Connect to sites through this proxy server."
 msgstr ""
@@ -777,13 +954,13 @@ msgid "aria2"
 msgstr "aria2c"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:255
-#: crates/parabolic-macos/src/views/settings/aria2.rs:38
+#: crates/parabolic-macos/src/views/settings/aria2.rs:39
 #: crates/parabolic-windows/src/views/settings/aria2.rs:83
 msgid "Use aria2c"
 msgstr "Używaj aria2c"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:257
-#: crates/parabolic-macos/src/views/settings/aria2.rs:109
+#: crates/parabolic-macos/src/views/settings/aria2.rs:110
 #: crates/parabolic-windows/src/views/settings/aria2.rs:85
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
@@ -796,7 +973,7 @@ msgid "Max Connections per Server"
 msgstr "Maksymalna ilość połączeń na serwer"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:265
-#: crates/parabolic-macos/src/views/settings/aria2.rs:116
+#: crates/parabolic-macos/src/views/settings/aria2.rs:117
 #: crates/parabolic-windows/src/views/settings/aria2.rs:96
 #, fuzzy
 msgid "The most connections opened to one server at once."
@@ -811,7 +988,7 @@ msgid "Minimum Split Size (MiB)"
 msgstr "Minimalny rozmiar podziału (MiB)"
 
 #: crates/parabolic-linux/src/views/preferences/download.rs:277
-#: crates/parabolic-macos/src/views/settings/aria2.rs:123
+#: crates/parabolic-macos/src/views/settings/aria2.rs:124
 #: crates/parabolic-windows/src/views/settings/aria2.rs:123
 msgid "Files smaller than twice this size are not split."
 msgstr ""
@@ -821,7 +998,7 @@ msgid "General"
 msgstr "Ogólne"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:34
-#: crates/parabolic-macos/src/delegate.rs:303
+#: crates/parabolic-macos/src/delegate.rs:328
 #: crates/parabolic-macos/src/views/settings.rs:210
 #: crates/parabolic-macos/src/views/settings.rs:214
 #: crates/parabolic-macos/src/views/settings.rs:334
@@ -903,12 +1080,6 @@ msgid ""
 "Include preview versions of the app and its dependencies, such as yt-dlp "
 "nightly builds."
 msgstr ""
-
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:74
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:394
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
-msgid "Name"
-msgstr "Nazwa"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:76
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
@@ -1040,15 +1211,6 @@ msgstr ""
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:292
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:344
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:224
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:218
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:317
-msgid "Add"
-msgstr "Dodaj"
-
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:326
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:276
 msgid "Edit Argument"
@@ -1065,211 +1227,264 @@ msgstr "Zapisz"
 msgid "New Argument"
 msgstr "Nowy argument"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:391
-#, fuzzy
-msgid "Name (Already Exists)"
-msgstr "Nazwa (już istnieje)"
-
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:420
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:422
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:326
 #, fuzzy
 msgid "Remove Argument?"
 msgstr "Usunąć argument?"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:422
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:668
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:424
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:672
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:330
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:427
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:528
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:672
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:251
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:262
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:335
-msgid "Remove"
-msgstr ""
-
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:519
-#: crates/parabolic-macos/src/delegate.rs:176
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:521
+#: crates/parabolic-macos/src/delegate.rs:192
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:238
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:249
 msgid "Edit"
 msgstr "Edytuj"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:543
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:545
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:267
 #, fuzzy
 msgid "No saved arguments"
 msgstr "Brak argumentów"
 
 #: crates/parabolic-macos/src/controls/markdown.rs:411
-#: crates/parabolic-macos/src/delegate.rs:201
-#: crates/parabolic-windows/src/views/main.rs:727
+#: crates/parabolic-macos/src/delegate.rs:217
+#: crates/parabolic-windows/src/views/main.rs:740
 msgid "Copy"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:113
+#: crates/parabolic-macos/src/delegate.rs:129
 #, fuzzy
 msgid "Check for Updates…"
 msgstr "Sprawdź aktualizacje"
 
-#: crates/parabolic-macos/src/delegate.rs:121
+#: crates/parabolic-macos/src/delegate.rs:137
 #, fuzzy
 msgid "Settings…"
 msgstr "Ustawienia"
 
-#: crates/parabolic-macos/src/delegate.rs:128
+#: crates/parabolic-macos/src/delegate.rs:144
 msgid "Services"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:135
+#: crates/parabolic-macos/src/delegate.rs:151
 #, fuzzy
 msgctxt "AppName"
 msgid "Hide Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-macos/src/delegate.rs:143
+#: crates/parabolic-macos/src/delegate.rs:159
 msgid "Hide Others"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:153
+#: crates/parabolic-macos/src/delegate.rs:169
 #, fuzzy
 msgid "Show All"
 msgstr "Pokaż dziennik"
 
-#: crates/parabolic-macos/src/delegate.rs:161
+#: crates/parabolic-macos/src/delegate.rs:177
 #, fuzzy
 msgctxt "AppName"
 msgid "Quit Parabolic"
 msgstr "O programie"
 
-#: crates/parabolic-macos/src/delegate.rs:167
+#: crates/parabolic-macos/src/delegate.rs:183
 msgid "File"
 msgstr "Plik"
 
-#: crates/parabolic-macos/src/delegate.rs:179
+#: crates/parabolic-macos/src/delegate.rs:195
 msgid "Undo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:186
+#: crates/parabolic-macos/src/delegate.rs:202
 msgid "Redo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:194
+#: crates/parabolic-macos/src/delegate.rs:210
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:208
+#: crates/parabolic-macos/src/delegate.rs:224
 msgid "Paste"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:216
+#: crates/parabolic-macos/src/delegate.rs:232
 msgid "Paste and Match Style"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:229
+#: crates/parabolic-macos/src/delegate.rs:245
 msgid "Delete"
 msgstr "Usuń"
 
-#: crates/parabolic-macos/src/delegate.rs:237
+#: crates/parabolic-macos/src/delegate.rs:253
 msgid "Select All"
 msgstr "Wybierz wszystkie"
 
-#: crates/parabolic-macos/src/delegate.rs:243
+#: crates/parabolic-macos/src/delegate.rs:259
 msgid "View"
 msgstr "Widok"
 
-#: crates/parabolic-macos/src/delegate.rs:246
+#: crates/parabolic-macos/src/delegate.rs:262
 #, fuzzy
 msgid "Show Toolbar"
 msgstr "Pokaż dziennik"
 
-#: crates/parabolic-macos/src/delegate.rs:253
+#: crates/parabolic-macos/src/delegate.rs:269
 msgid "Customize Toolbar…"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:261
+#: crates/parabolic-macos/src/delegate.rs:277
 msgid "Show Sidebar"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:269
+#: crates/parabolic-macos/src/delegate.rs:285
 #, fuzzy
 msgid "Enter Full Screen"
 msgstr "Podaj tutaj adres URL"
 
-#: crates/parabolic-macos/src/delegate.rs:277
-#: crates/parabolic-windows/src/views/main.rs:500
-#: crates/parabolic-windows/src/views/main.rs:523
+#: crates/parabolic-macos/src/delegate.rs:292
+msgid "Tools"
+msgstr ""
+
+#: crates/parabolic-macos/src/delegate.rs:295
+#, fuzzy
+msgid "Keyring…"
+msgstr "Lista kluczy"
+
+#: crates/parabolic-macos/src/delegate.rs:302
+#: crates/parabolic-windows/src/views/main.rs:503
+#: crates/parabolic-windows/src/views/main.rs:526
 msgid "Developer"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:306
+#: crates/parabolic-macos/src/delegate.rs:331
 msgid "Minimize"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:313
+#: crates/parabolic-macos/src/delegate.rs:338
 msgid "Zoom"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:321
+#: crates/parabolic-macos/src/delegate.rs:346
 msgid "Bring All to Front"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:328
-#: crates/parabolic-windows/src/views/main.rs:533
-#: crates/parabolic-windows/src/views/main.rs:571
+#: crates/parabolic-macos/src/delegate.rs:353
+#: crates/parabolic-windows/src/views/main.rs:536
+#: crates/parabolic-windows/src/views/main.rs:574
 msgid "Help"
 msgstr "Pomoc"
 
-#: crates/parabolic-macos/src/delegate.rs:338
-#: crates/parabolic-windows/src/views/main.rs:558
+#: crates/parabolic-macos/src/delegate.rs:363
+#: crates/parabolic-windows/src/views/main.rs:561
 #, fuzzy
 msgid "View Debugging Information"
 msgstr "Skopiuj informacje do debugowania"
 
-#: crates/parabolic-macos/src/delegate.rs:353
-#: crates/parabolic-windows/src/views/main.rs:550
+#: crates/parabolic-macos/src/delegate.rs:378
+#: crates/parabolic-windows/src/views/main.rs:553
 msgid "Report a Bug"
 msgstr "Zgłoś błąd"
 
-#: crates/parabolic-macos/src/views/main.rs:74
+#: crates/parabolic-macos/src/views/keyring/credential.rs:218
+#: crates/parabolic-macos/src/views/keyring/credential.rs:362
+#: crates/parabolic-macos/src/views/keyring/credential.rs:705
+#: crates/parabolic-windows/src/controls/credential.rs:261
+#, fuzzy
+msgid "Show Password"
+msgstr "Nowe hasło"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:247
+msgid "A credential with that name already exists"
+msgstr "Dane logowania o tej nazwie już istnieją"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:260
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:279
+#, fuzzy
+msgid "Name:"
+msgstr "Nazwa"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:261
+msgid "Icon:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:262
+#, fuzzy
+msgid "User Name:"
+msgstr "Nazwa użytkownika"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:263
+#, fuzzy
+msgid "Password:"
+msgstr "Hasło"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:264
+msgid "URL:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:265
+msgid "Note:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:266
+msgid "Created:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:267
+#, fuzzy
+msgid "Modified:"
+msgstr "Modyfikuj"
+
+#: crates/parabolic-macos/src/views/keyring/credential.rs:356
+#: crates/parabolic-windows/src/controls/credential.rs:259
+#, fuzzy
+msgid "Hide Password"
+msgstr "Ustaw hasło"
+
+#: crates/parabolic-macos/src/views/keyring.rs:261
+msgid "Saved credentials can be chosen when adding a download."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/main.rs:76
 msgid "Update"
 msgstr "Aktualizuj"
 
-#: crates/parabolic-macos/src/views/main.rs:80
-#: crates/parabolic-windows/src/views/main.rs:484
+#: crates/parabolic-macos/src/views/main.rs:82
+#: crates/parabolic-windows/src/views/main.rs:487
 #, fuzzy
 msgid "Checking for updates…"
 msgstr "Sprawdź aktualizacje"
 
-#: crates/parabolic-macos/src/views/main.rs:148
+#: crates/parabolic-macos/src/views/main.rs:149
 #, fuzzy
 msgid "Unable to open the disk image"
 msgstr "Nie można zresetować listy kluczy."
 
-#: crates/parabolic-macos/src/views/main.rs:162
-#: crates/parabolic-windows/src/views/main.rs:645
+#: crates/parabolic-macos/src/views/main.rs:163
+#: crates/parabolic-windows/src/views/main.rs:658
 #, fuzzy, c++-format
 msgid "{0} Updated"
 msgstr "Aktualizuj"
 
-#: crates/parabolic-macos/src/views/main.rs:166
-#: crates/parabolic-windows/src/views/main.rs:656
+#: crates/parabolic-macos/src/views/main.rs:167
+#: crates/parabolic-windows/src/views/main.rs:669
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}."
 msgstr "Aktualizuj"
 
-#: crates/parabolic-macos/src/views/main.rs:212
-#: crates/parabolic-windows/src/views/main.rs:470
+#: crates/parabolic-macos/src/views/main.rs:215
+#: crates/parabolic-windows/src/views/main.rs:473
 msgid "Preview"
 msgstr "Podgląd"
 
-#: crates/parabolic-macos/src/views/main.rs:275
+#: crates/parabolic-macos/src/views/main.rs:278
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
@@ -1277,24 +1492,24 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:331
-#: crates/parabolic-windows/src/views/main.rs:668
+#: crates/parabolic-macos/src/views/main.rs:335
+#: crates/parabolic-windows/src/views/main.rs:681
 msgctxt "AppName"
 msgid "You are running the latest version of Parabolic and its dependencies."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:369
-#: crates/parabolic-windows/src/views/main.rs:725
+#: crates/parabolic-macos/src/views/main.rs:368
+#: crates/parabolic-windows/src/views/main.rs:738
 #, fuzzy
 msgid "Debugging Information"
 msgstr "Skopiuj informacje do debugowania"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:71
+#: crates/parabolic-macos/src/views/settings/aria2.rs:72
 #, fuzzy
 msgid "Max Connections per Server:"
 msgstr "Maksymalna ilość połączeń na serwer"
 
-#: crates/parabolic-macos/src/views/settings/aria2.rs:75
+#: crates/parabolic-macos/src/views/settings/aria2.rs:76
 #, fuzzy
 msgid "Minimum Split Size (MiB):"
 msgstr "Minimalny rozmiar podziału (MiB)"
@@ -1335,25 +1550,20 @@ msgstr "Maksymalna ilość aktywnych procesów pobierania"
 msgid "Download History Length:"
 msgstr "Długość historii pobierania"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:133
+#: crates/parabolic-macos/src/views/settings/network.rs:134
 #, fuzzy
 msgid "Cookies from Browser:"
 msgstr "Ciasteczka z przeglądarki"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:143
+#: crates/parabolic-macos/src/views/settings/network.rs:144
 #, fuzzy
 msgid "Cookies File:"
 msgstr "Plik ciasteczek"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:153
+#: crates/parabolic-macos/src/views/settings/network.rs:154
 #, fuzzy
 msgid "Proxy URL:"
 msgstr "Adres URL serwera proxy"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:279
-#, fuzzy
-msgid "Name:"
-msgstr "Nazwa"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:280
 #, fuzzy
@@ -1380,12 +1590,12 @@ msgstr "Argumenty"
 msgid "FFmpeg Threads:"
 msgstr "Wątki FFmpeg"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:792
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:802
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
 msgid "An argument with that name already exists"
 msgstr "Argument o tej nazwie już istnieje"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:795
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:805
 msgid "An argument with that name does not exist"
 msgstr "Argument o tej nazwie nie istnieje"
 
@@ -1399,6 +1609,11 @@ msgstr "Język"
 msgid "Theme:"
 msgstr "Motyw"
 
+#: crates/parabolic-windows/src/controls/credential.rs:314
+#: crates/parabolic-windows/src/controls/credential.rs:317
+msgid "Back"
+msgstr "Wstecz"
+
 #: crates/parabolic-windows/src/controls/settings.rs:89
 msgid "On"
 msgstr "Włączone"
@@ -1407,25 +1622,41 @@ msgstr "Włączone"
 msgid "Off"
 msgstr "Wyłączone"
 
-#: crates/parabolic-windows/src/views/main.rs:588
+#: crates/parabolic-windows/src/views/main.rs:592
 msgid "Home"
 msgstr "Strona główna"
 
-#: crates/parabolic-windows/src/views/main.rs:593
+#: crates/parabolic-windows/src/views/main.rs:603
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: crates/parabolic-windows/src/views/main.rs:678
+#: crates/parabolic-windows/src/views/main.rs:691
 #, fuzzy
 msgid "About"
 msgstr "O {0}"
 
-#: crates/parabolic-windows/src/views/main.rs:758
+#: crates/parabolic-windows/src/views/main.rs:771
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will open the installer and close."
 msgstr ""
+
+#, fuzzy
+#~ msgid "Removing Credential"
+#~ msgstr "Dane logowania"
+
+#, fuzzy
+#~ msgid "Saving Credential"
+#~ msgstr "Dane logowania"
+
+#, fuzzy
+#~ msgid "Loading Credential"
+#~ msgstr "Edytuj dane logowania"
+
+#, fuzzy
+#~ msgid "Loading Keyring"
+#~ msgstr "Przenieś listę kluczy"
 
 #, fuzzy
 #~ msgid "Files"
@@ -1564,12 +1795,6 @@ msgstr ""
 
 #~ msgid "Credential"
 #~ msgstr "Dane logowania"
-
-#~ msgid "Username"
-#~ msgstr "Nazwa użytkownika"
-
-#~ msgid "Password"
-#~ msgstr "Hasło"
 
 #~ msgid "Download Immediately as Video"
 #~ msgstr "Pobierz natychmiast jako wideo"
@@ -1724,14 +1949,8 @@ msgstr ""
 #~ msgid "Clear All"
 #~ msgstr "Wyczyść wszystko"
 
-#~ msgid "Keyring"
-#~ msgstr "Lista kluczy"
-
 #~ msgid "Credentials"
 #~ msgstr "Dane logowania"
-
-#~ msgid "URL"
-#~ msgstr "Adres URL"
 
 #~ msgid "Stop All Remaining"
 #~ msgstr "Zatrzymaj wszystkie pozostałe"
@@ -1941,12 +2160,6 @@ msgstr ""
 #~ msgid "No History"
 #~ msgstr "Brak historii"
 
-#~ msgid "No Credentials"
-#~ msgstr "Brak danych logowania"
-
-#~ msgid "Delete Credential?"
-#~ msgstr "Usunąć dane logowania?"
-
 #~ msgid ""
 #~ "Are you sure you want to delete this credential? This action is "
 #~ "irreversible"
@@ -2045,9 +2258,6 @@ msgstr ""
 
 #~ msgid "Use manual credential"
 #~ msgstr "Wprowadź ręcznie dane logowania"
-
-#~ msgid "A credential with that name already exists"
-#~ msgstr "Dane logowania o tej nazwie już istnieją"
 
 #~ msgid "The name of the credential cannot be empty"
 #~ msgstr "Nazwa danych logowania nie może być pusta"
@@ -2401,10 +2611,6 @@ msgstr ""
 #~ "odblokować bazę danych."
 
 #, fuzzy
-#~ msgid "Search"
-#~ msgstr "Szukaj..."
-
-#, fuzzy
 #~ msgid "Download Immediately"
 #~ msgstr "Pobierz natychmiast"
 
@@ -2583,12 +2789,6 @@ msgstr ""
 #~ msgid "Use"
 #~ msgstr "Użyj"
 
-#~ msgid "No Credentials Found"
-#~ msgstr "Nie znaleziono danych logowania"
-
-#~ msgid "Add Credential"
-#~ msgstr "Dodaj dane logowania"
-
 #~ msgid "Stop All Downloads"
 #~ msgstr "Zatrzymaj wszystkie procesy pobierania"
 
@@ -2622,9 +2822,6 @@ msgstr ""
 
 #~ msgid "Keyring is not saving to disk. Changes will be lost."
 #~ msgstr "Lista kluczy nie zapisuje się na dysku. Zmiany zostaną utracone."
-
-#~ msgid "Modify"
-#~ msgstr "Modyfikuj"
 
 #~ msgid "Name (Empty)"
 #~ msgstr "Nazwa (pusta)"
@@ -2665,9 +2862,6 @@ msgstr ""
 #~ msgid "Split Video by Chapters"
 #~ msgstr "Podziel wideo według rozdziałów"
 
-#~ msgid "Use manual credentials"
-#~ msgstr "Wprowadź ręcznie dane logowania"
-
 #~ msgid "Items ({})"
 #~ msgstr "Elementy ({})"
 
@@ -2682,9 +2876,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Lista kluczy nie zapisuje zmian na dysku. Wszelkie zmiany zostaną utracone"
 
-#~ msgid "New Credential"
-#~ msgstr "Nowe dane logowania"
-
 #~ msgid "The credential name cannot be empty."
 #~ msgstr "Nazwa danych logowania nie może być pusta."
 
@@ -2694,9 +2885,6 @@ msgstr ""
 #~ msgid "There was an unknown error adding the credential to the keyring."
 #~ msgstr ""
 #~ "Wystąpił nieznany błąd podczas dodawania danych logowania do listy kluczy."
-
-#~ msgid "Edit Credential"
-#~ msgstr "Edytuj dane logowania"
 
 #~ msgid "Delete Credential"
 #~ msgstr "Usuń dane logowania"
@@ -2727,9 +2915,6 @@ msgstr ""
 
 #~ msgid "Safari"
 #~ msgstr "Safari"
-
-#~ msgid "Back"
-#~ msgstr "Wstecz"
 
 #~ msgid "Copy Command to Clipboard"
 #~ msgstr "Skopiuj komendę do schowka"
@@ -2992,9 +3177,6 @@ msgstr ""
 #~ "Po włączeniu, powiadomienia o ukończeniu pobierania będą widoczne, kiedy "
 #~ "okno programu nie będzie aktywne."
 
-#~ msgid "Keyring Credential"
-#~ msgstr "Dane logowania"
-
 #~ msgid "Keyring Disabled"
 #~ msgstr "Lista kluczy wyłączona"
 
@@ -3143,9 +3325,6 @@ msgstr ""
 #~ "Użyj listy kluczy aby bezpiecznie przechowywać dane logowania do stron, "
 #~ "które wymagają logowania przez podanie nazwy użytkownika i hasła."
 
-#~ msgid "User Name"
-#~ msgstr "Nazwa użytkownika"
-
 #~ msgid "Waiting..."
 #~ msgstr "Oczekiwanie..."
 
@@ -3163,17 +3342,11 @@ msgstr ""
 #~ msgid "Manage previously downloaded media."
 #~ msgstr "Zarządzaj pobranymi multimediami."
 
-#~ msgid "Search history"
-#~ msgstr "Historia wyszukiwania"
-
 #~ msgid "Disable Keyring"
 #~ msgstr "Wyłącz listę kluczy"
 
 #~ msgid "Migrate to Secret-Secured Keyring"
 #~ msgstr "Przenieś do zabezpieczonej listy kluczy"
-
-#~ msgid "Migrate Keyring"
-#~ msgstr "Przenieś listę kluczy"
 
 #~ msgid "Skip"
 #~ msgstr "Pomiń"
@@ -3186,9 +3359,6 @@ msgstr ""
 
 #~ msgid "Add Download (Ctrl+N)"
 #~ msgstr "Dodaj (Ctrl+N)"
-
-#~ msgid "Apply"
-#~ msgstr "Zastosuj"
 
 #~ msgid "Copied debug info to clipboard."
 #~ msgstr "Skopiowano informacje debugowania do schowka."
@@ -3227,12 +3397,6 @@ msgstr ""
 
 #~ msgid "Remove data about media source"
 #~ msgstr "Usuń dane o źródle multimediów"
-
-#~ msgid "Set Password"
-#~ msgstr "Ustaw hasło"
-
-#~ msgid "New Password"
-#~ msgstr "Nowe hasło"
 
 #~ msgid "Confirm Password"
 #~ msgstr "Potwierdź hasło"

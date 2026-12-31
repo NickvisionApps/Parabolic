@@ -12,8 +12,9 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSControlTextEditingDelegate, NSMenu, NSMenuItem, NSPathControl, NSPathControlDelegate,
-    NSPathStyle, NSPopUpButton, NSTextField, NSTextFieldDelegate, NSViewController,
+    NSApplication, NSControlTextEditingDelegate, NSMenu, NSMenuItem, NSPathControl,
+    NSPathControlDelegate, NSPathStyle, NSPopUpButton, NSTextField, NSTextFieldDelegate,
+    NSViewController,
 };
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSNotification, NSObjectProtocol, NSString, NSURL, ns_string,
@@ -45,7 +46,7 @@ define_class!(
                     options.set_proxy_url(field.stringValue().to_string())
                 })
             {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }
@@ -163,7 +164,11 @@ define_class!(
                     ))
                 }
                 Err(error) => {
-                    ErrorAlert::new(&error, self.mtm()).run();
+                    ErrorAlert::new(&error, self.mtm()).run(
+                        NSApplication::sharedApplication(self.mtm())
+                            .mainWindow()
+                            .as_deref(),
+                    );
                     self.setView(&settings_view(&[], None, self.mtm()))
                 }
             }
@@ -178,7 +183,7 @@ define_class!(
                         .unwrap_or(cookies::Browser::None),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
 
@@ -193,7 +198,7 @@ define_class!(
                         .unwrap_or_default(),
                 )
             }) {
-                ErrorAlert::new(&error, self.mtm()).run();
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }
     }

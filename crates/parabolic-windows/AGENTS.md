@@ -16,6 +16,8 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `src/helpers/traits.rs`: extension traits on `windows-reactor` types. `ComboBoxExt` lists an enum's `VARIANTS` with `variants(selected)`; `selected_variant(index)` reads the chosen one.
 - `src/controls/settings.rs`: `SettingsLayout` (a page's title and scrolling column of cards), `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/loading.rs`: `LoadingDialog`, a spinner, or a progress bar once `progress` is above 0.
+- `src/views/keyring.rs`: `KeyringPage`, the credential list and the form for the selected or new one, built from `src/controls/credential.rs`.
+- `src/controls/icon.rs`: `IconPicker`, a button that picks one of the glyphs in `resources/windows/glyphs.txt` (a code and a name per line) from a searchable flyout.
 - `src/controls/error.rs`: `ErrorDialog`, which shows every error.
 - `src/controls/markdown.rs`: `MarkdownLabel`, Markdown as native text, and `MarkdownDialog`, which scrolls it under the title and description.
 

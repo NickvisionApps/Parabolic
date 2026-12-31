@@ -5,6 +5,7 @@ use crate::{
     },
     views::{
         home::HomePage,
+        keyring::KeyringPage,
         settings::{SettingsPage, SettingsPageInput},
     },
 };
@@ -82,6 +83,7 @@ pub enum MainViewMessage {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum MainViewPage {
     Home,
+    Keyring,
     Settings,
 }
 
@@ -192,6 +194,7 @@ impl MainView {
     fn on_navigation_pane_tag_changed(&mut self, tag: Option<String>) {
         let page = match tag.as_deref() {
             Some("home") => MainViewPage::Home,
+            Some("keyring") => MainViewPage::Keyring,
             Some("settings") => MainViewPage::Settings,
             _ => return,
         };
@@ -583,11 +586,18 @@ impl Component for MainView {
                     .is_back_button_visible(NavigationViewBackButtonVisible::Collapsed)
                     .is_settings_visible(false)
                     .is_pane_open(self.navigation_pane_open)
-                    .menu_items((NavigationViewItem::new()
-                        .tag("home")
-                        .content(translation::_g("Home"))
-                        .icon(Symbol::Home)
-                        .is_selected(self.navigation_current_page == MainViewPage::Home),))
+                    .menu_items((
+                        NavigationViewItem::new()
+                            .tag("home")
+                            .content(translation::_g("Home"))
+                            .icon(Symbol::Home)
+                            .is_selected(self.navigation_current_page == MainViewPage::Home),
+                        NavigationViewItem::new()
+                            .tag("keyring")
+                            .content(translation::_g("Keyring"))
+                            .icon(Symbol::Permissions)
+                            .is_selected(self.navigation_current_page == MainViewPage::Keyring),
+                    ))
                     .footer_menu_items((NavigationViewItem::new()
                         .tag("settings")
                         .content(translation::_g("Settings"))
@@ -595,6 +605,9 @@ impl Component for MainView {
                         .is_selected(self.navigation_current_page == MainViewPage::Settings),))
                     .content(match self.navigation_current_page {
                         MainViewPage::Home => View::component::<HomePage>(()),
+                        MainViewPage::Keyring => {
+                            View::component::<KeyringPage>(self.content_alignment)
+                        }
                         MainViewPage::Settings => {
                             View::component::<SettingsPage>(SettingsPageInput::new(
                                 self.content_alignment,

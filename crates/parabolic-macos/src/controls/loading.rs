@@ -1,17 +1,19 @@
+use crate::helpers::traits::DispatchQueueExt;
+use dispatch2::DispatchQueue;
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send, rc::Retained, sel,
 };
 use objc2_app_kit::{
     NSButton, NSColor, NSFont, NSFontWeightRegular, NSImage, NSImageSymbolConfiguration,
     NSImageView, NSModalResponseCancel, NSProgressIndicator, NSProgressIndicatorStyle, NSTextField,
-    NSView, NSViewController,
+    NSView, NSViewController, NSWindow,
 };
 use objc2_foundation::{NSObjectProtocol, NSString, ns_string};
-use parabolic_core::translation;
+use parabolic_core::{process::CancellationToken, translation};
 
 #[derive(Debug)]
 pub struct Ivars {
-    cancellable: bool,
+    cancellation_token: Option<CancellationToken>,
     description: String,
     indicator: Retained<NSProgressIndicator>,
     symbol: &'static NSString,
@@ -30,6 +32,9 @@ define_class!(
     impl LoadingViewController {
         #[unsafe(method(cancel:))]
         fn cancel(&self, _sender: &NSButton) {
+            if let Some(cancellation_token) = &self.ivars().cancellation_token {
+                cancellation_token.cancel();
+            }
             if let Some(sheet) = self.view().window()
                 && let Some(parent) = sheet.sheetParent()
             {
@@ -110,7 +115,7 @@ define_class!(
             ] {
                 constraint.setActive(true);
             }
-            if self.ivars().cancellable {
+            if self.ivars().cancellation_token.is_some() {
                 let cancel_button = unsafe {
                     NSButton::buttonWithTitle_target_action(
                         &NSString::from_str(&translation::_g("Cancel")),
@@ -151,20 +156,44 @@ impl LoadingViewController {
         symbol: &'static NSString,
         title: impl Into<String>,
         description: impl Into<String>,
-        cancellable: bool,
         mtm: MainThreadMarker,
+        cancellation_token: Option<CancellationToken>,
     ) -> Retained<Self> {
         let indicator = NSProgressIndicator::new(mtm);
         indicator.setStyle(NSProgressIndicatorStyle::Bar);
         indicator.setMaxValue(100.0);
         let this = Self::alloc(mtm).set_ivars(Ivars {
-            cancellable,
+            cancellation_token,
             description: description.into(),
             indicator,
             symbol,
             title: title.into(),
         });
         unsafe { msg_send![super(this), init] }
+    }
+
+    pub fn run_blocking<T: Send + 'static>(
+        &self,
+        window: Retained<NSWindow>,
+        work: impl FnOnce() -> T + Send + 'static,
+        completion: impl FnOnce(T, MainThreadMarker) + 'static,
+    ) {
+        let loading = NSWindow::windowWithContentViewController(self);
+        if self.ivars().cancellation_token.is_some() {
+            loading.setPreventsApplicationTerminationWhenModal(false);
+        }
+        window.beginSheet_completionHandler(&loading, None);
+        let cancellation_token = self.ivars().cancellation_token.clone();
+        DispatchQueue::run_blocking(
+            work,
+            move |result, mtm| {
+                if !cancellation_token.is_some_and(|token| token.is_cancelled()) {
+                    window.endSheet(&loading);
+                }
+                completion(result, mtm);
+            },
+            self.mtm(),
+        );
     }
 
     pub fn set_value(&self, value: f64) {
