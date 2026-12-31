@@ -186,61 +186,9 @@ define_class!(
         #[unsafe(method(addOrRemoveArgument:))]
         fn add_or_remove_argument(&self, sender: &NSSegmentedControl) {
             if sender.selectedSegment() == 0 {
-                self.show(Some(ArgumentsViewControllerSelection::New));
-                self.reload_table();
-                if let Some(window) = self.view().window()
-                    && let Some(name_field) = self.ivars().name_field.get()
-                {
-                    window.makeFirstResponder(Some(name_field));
-                }
-            } else if let Some(table_view) = self.ivars().table_view.get() {
-                let row = table_view.selectedRow() as usize;
-                let name = match &*self.ivars().selection.borrow() {
-                    Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
-                    _ => None,
-                };
-                if let Some(name) = name
-                    && let Some(window) = self.view().window()
-                {
-                    let alert = NSAlert::new(self.mtm());
-                    alert.setMessageText(&NSString::from_str(&translation::_g("Remove Argument?")));
-                    alert.setInformativeText(&NSString::from_str(&translation::_f(
-                        "\"{0}\" will be permanently removed.",
-                        &[&name],
-                    )));
-                    let remove_button =
-                        alert.addButtonWithTitle(&NSString::from_str(&translation::_g("Remove")));
-                    remove_button.setHasDestructiveAction(true);
-                    remove_button.setKeyEquivalent(ns_string!(""));
-                    alert
-                        .addButtonWithTitle(&NSString::from_str(&translation::_g("Cancel")))
-                        .setKeyEquivalent(ns_string!("\u{1b}"));
-                    let this = self.retain();
-                    alert.beginSheetModalForWindow_completionHandler(
-                        &window,
-                        Some(&RcBlock::new(move |response| {
-                            if response == NSAlertFirstButtonReturn {
-                                match config::postprocessing_options() {
-                                    Ok(mut options) => {
-                                        if let Err(error) = options.remove_argument(&name) {
-                                            ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                        } else if let Err(error) =
-                                            config::set_postprocessing_options(options)
-                                        {
-                                            ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                        }
-                                    }
-                                    Err(error) => {
-                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
-                                    }
-                                }
-                                this.show_row(row);
-                            }
-                        })),
-                    );
-                } else {
-                    self.show_row(row);
-                }
+                self.add_argument();
+            } else {
+                self.confirm_argument_removal();
             }
         }
 
@@ -699,6 +647,68 @@ impl ArgumentsViewController {
     fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(ArgumentsViewControllerIvars::default());
         unsafe { msg_send![super(this), init] }
+    }
+
+    fn add_argument(&self) {
+        self.show(Some(ArgumentsViewControllerSelection::New));
+        self.reload_table();
+        if let Some(window) = self.view().window()
+            && let Some(name_field) = self.ivars().name_field.get()
+        {
+            window.makeFirstResponder(Some(name_field));
+        }
+    }
+
+    fn confirm_argument_removal(&self) {
+        if let Some(table_view) = self.ivars().table_view.get() {
+            let row = table_view.selectedRow() as usize;
+            let name = match &*self.ivars().selection.borrow() {
+                Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
+                _ => None,
+            };
+            if let Some(name) = name
+                && let Some(window) = self.view().window()
+            {
+                let alert = NSAlert::new(self.mtm());
+                alert.setMessageText(&NSString::from_str(&translation::_g("Remove Argument?")));
+                alert.setInformativeText(&NSString::from_str(&translation::_f(
+                    "\"{0}\" will be permanently removed.",
+                    &[&name],
+                )));
+                let remove_button =
+                    alert.addButtonWithTitle(&NSString::from_str(&translation::_g("Remove")));
+                remove_button.setHasDestructiveAction(true);
+                remove_button.setKeyEquivalent(ns_string!(""));
+                alert
+                    .addButtonWithTitle(&NSString::from_str(&translation::_g("Cancel")))
+                    .setKeyEquivalent(ns_string!("\u{1b}"));
+                let this = self.retain();
+                alert.beginSheetModalForWindow_completionHandler(
+                    &window,
+                    Some(&RcBlock::new(move |response| {
+                        if response == NSAlertFirstButtonReturn {
+                            match config::postprocessing_options() {
+                                Ok(mut options) => {
+                                    if let Err(error) = options.remove_argument(&name) {
+                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                    } else if let Err(error) =
+                                        config::set_postprocessing_options(options)
+                                    {
+                                        ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                    }
+                                }
+                                Err(error) => {
+                                    ErrorAlert::new(error.to_string(), this.mtm()).run();
+                                }
+                            }
+                            this.show_row(row);
+                        }
+                    })),
+                );
+            } else {
+                self.show_row(row);
+            }
+        }
     }
 
     fn is_new(&self) -> bool {
