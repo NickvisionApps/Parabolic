@@ -225,7 +225,7 @@ impl Component for DiscoveryView {
                         SettingsCard::new()
                             .header(translation::_g("Preferred Subtitle Format"))
                             .description(translation::_g(
-                                "Save subtitles in this format. Any saves them as VTT.",
+                                "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off embedding and use VTT when a video has none.",
                             ))
                             .content_alignment(*alignment)
                             .content(

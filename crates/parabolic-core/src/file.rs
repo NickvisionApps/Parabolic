@@ -125,6 +125,7 @@ impl Type {
             subtitle::Type::Srt => self.is_video() && !matches!(self, Type::Webm | Type::Avi),
             subtitle::Type::Ass => *self == Type::Mkv,
             subtitle::Type::Lrc => self.is_audio(),
+            subtitle::Type::Srv3 | subtitle::Type::Ttml => false,
         }
     }
 

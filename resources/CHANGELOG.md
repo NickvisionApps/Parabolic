@@ -4,6 +4,7 @@ Parabolic has been **rewritten in Rust**, with a native interface for each platf
 ## ✨ New
 - Download media with yt-dlp 2026.12.12
 - Get community-made YouTube titles by turning on DeArrow in Settings → Discovery
+- Download styled YouTube subtitles by choosing SRV3 or TTML as the preferred subtitle format in Settings → Discovery
 - Discover playlists faster by turning on Flatten Playlists in Settings → Discovery
 - Paste links without `https://` in the Add Download dialog
 - Process files with FFmpeg 9.1

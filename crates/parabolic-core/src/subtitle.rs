@@ -12,6 +12,8 @@ pub enum Type {
     Srt,
     Ass,
     Lrc,
+    Srv3,
+    Ttml,
 }
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -29,6 +31,8 @@ impl fmt::Display for Type {
             Type::Srt => f.write_str("SRT"),
             Type::Ass => f.write_str("ASS"),
             Type::Lrc => f.write_str("LRC"),
+            Type::Srv3 => f.write_str("SRV3"),
+            Type::Ttml => f.write_str("TTML"),
         }
     }
 }

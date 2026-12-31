@@ -758,7 +758,7 @@ pub fn run(
             item.path().is_file()
                 && name.strip_prefix(&prefix).is_some_and(|suffix| {
                     suffix.contains(".part")
-                        || [".vtt", ".srt", ".ass", ".lrc"]
+                        || [".vtt", ".srt", ".ass", ".lrc", ".srv3", ".ttml"]
                             .iter()
                             .any(|extension| suffix.ends_with(extension))
                 })
@@ -1078,11 +1078,16 @@ pub fn run(
             subtitle::Type::Ass => "ass",
             subtitle::Type::Lrc => "lrc",
             subtitle::Type::Srt => "srt",
+            subtitle::Type::Srv3 => "srv3",
+            subtitle::Type::Ttml => "ttml",
         };
         additional.push("--sub-format".into());
-        additional.push(format!("{format}/best").into());
-        additional.push("--convert-subs".into());
-        additional.push(format.into());
+        additional
+            .push(format!("{format}{}/best", if format == "vtt" { "" } else { "/vtt" }).into());
+        if !matches!(subtitle_type, subtitle::Type::Srv3 | subtitle::Type::Ttml) {
+            additional.push("--convert-subs".into());
+            additional.push(format.into());
+        }
         if postprocessing_options.embed_subtitles() && file_type.supports_subtitle(&subtitle_type) {
             additional.push("--embed-subs".into());
             additional.push("--compat-options".into());

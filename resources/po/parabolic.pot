@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:40-0500\n"
+"POT-Creation-Date: 2026-12-31 17:55-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: crates/parabolic-core/src/audio.rs:28
-#: crates/parabolic-core/src/subtitle.rs:27
+#: crates/parabolic-core/src/subtitle.rs:29
 #: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
 msgid "Any"
 msgstr ""
@@ -28,7 +28,7 @@ msgid "Audio Description"
 msgstr ""
 
 #: crates/parabolic-core/src/cookies.rs:189
-#: crates/parabolic-core/src/file.rs:361
+#: crates/parabolic-core/src/file.rs:362
 #: crates/parabolic-core/src/postprocessing.rs:170
 #: crates/parabolic-core/src/postprocessing.rs:181
 msgid "None"
@@ -54,32 +54,32 @@ msgstr ""
 msgid "{0:.2f} B/s"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:349
+#: crates/parabolic-core/src/file.rs:350
 #, c++-format
 msgid "{0:.2f} GiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:351
+#: crates/parabolic-core/src/file.rs:352
 #, c++-format
 msgid "{0:.2f} MiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:353
+#: crates/parabolic-core/src/file.rs:354
 #, c++-format
 msgid "{0:.2f} KiB"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:355
+#: crates/parabolic-core/src/file.rs:356
 #, c++-format
 msgid "{0:.2f} B"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:359 crates/parabolic-core/src/video.rs:106
+#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:106
 #: crates/parabolic-core/src/video.rs:121
 msgid "Best"
 msgstr ""
 
-#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:108
+#: crates/parabolic-core/src/file.rs:361 crates/parabolic-core/src/video.rs:108
 #: crates/parabolic-core/src/video.rs:123
 msgid "Worst"
 msgstr ""
@@ -116,7 +116,7 @@ msgstr ""
 msgid "Forever"
 msgstr ""
 
-#: crates/parabolic-core/src/subtitle.rs:68
+#: crates/parabolic-core/src/subtitle.rs:72
 msgid "Auto-generated"
 msgstr ""
 
@@ -650,7 +650,9 @@ msgstr ""
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:79
 #: crates/parabolic-macos/src/views/settings/discovery.rs:170
 #: crates/parabolic-windows/src/views/settings/discovery.rs:228
-msgid "Save subtitles in this format. Any saves them as VTT."
+msgid ""
+"Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off "
+"embedding and use VTT when a video has none."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:92

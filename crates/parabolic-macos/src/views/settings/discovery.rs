@@ -167,7 +167,7 @@ define_class!(
                                     self.mtm(),
                                 )),
                                 Some(translation::_g(
-                                    "Save subtitles in this format. Any saves them as VTT.",
+                                    "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off embedding and use VTT when a video has none.",
                                 )),
                             ),
                             SettingsDialogControllerRow::new(
