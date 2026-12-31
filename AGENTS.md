@@ -39,6 +39,9 @@ Shared by the front ends:
 - Say "Remove", not "Delete", for taking something out of the app, such as a saved argument. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
 - Ask for confirmation before permanently removing something the user made or collected, such as a saved argument, when it cannot be undone. Do not confirm what can be undone or redone with one click, such as turning a setting off.
 - A confirmation dialog's title is a question naming the action (`"Remove Argument?"`), its text names the item, and its buttons are the action (`"Remove"`) and `"Cancel"`, never Yes, No or OK.
+- A validation or error message takes no space until it shows.
+- A search placeholder names what it searches.
+- A failed add keeps what was typed.
 - A constructed object that needs more setup before it is returned is named `this`.
 
 ## yt-dlp plugins
@@ -144,7 +147,7 @@ The Chrome and Firefox extensions in `extension/` send URLs to Parabolic through
 ### Dependencies
 
 - Declare shared dependencies once in the root `Cargo.toml` `[workspace.dependencies]`; entries are alphabetized and crates use `{ workspace = true }`, with per-crate features added in the crate that needs them. UI toolkit crates used by a single front end are declared in that front end's `Cargo.toml`, and front ends are path dependencies under `parabolic-app`'s target tables.
-- Current shared choices: `image` 0.25 with only `png` and `webp`, `keyring` 4.2 with default features, `rust-ini` 0.21, `pulldown-cmark` 0.13 without default features, `rusqlite` 0.44 with `bundled` (plus `chrono`, `serde_json`, `time`, `url` and `uuid`), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `uuid`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`). For the system proxy, `parabolic-core` uses `gio` 0.22 on Linux, `objc2-system-configuration` and `objc2-core-foundation` 0.3 on macOS and `windows-registry` 0.101 on Windows.
+- Current shared choices: `image` 0.25 with only `png` and `webp`, `keyring` 4.2 with default features, `rust-ini` 0.21, `pulldown-cmark` 0.13 without default features, `rusqlite` 0.44 with `bundled` (plus `chrono`, `serde_json`, `time`, `url` and `uuid`), `reqwest` 0.13 with `blocking`, `serde_json`, `semver`, `sha2`, `strum` 0.28 with `derive`, `url`, `uuid`, `zip`, `whoami`, and the `windows` crate 0.101 (not `windows-sys`).
 
 ### Resources and translations
 

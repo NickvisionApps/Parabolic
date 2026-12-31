@@ -27,6 +27,7 @@ pub struct SettingsCard {
     content_alignment: ContentAlignment,
     description: Option<String>,
     header: String,
+    icon: Option<View>,
     is_enabled: bool,
     toggle: Option<(bool, Callback<bool>)>,
 }
@@ -70,6 +71,11 @@ impl SettingsCard {
         self
     }
 
+    pub fn icon(mut self, icon: impl Into<View>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+
     pub fn is_enabled(mut self, is_enabled: bool) -> Self {
         self.is_enabled = is_enabled;
         self
@@ -94,26 +100,40 @@ impl SettingsCard {
         } else {
             self.content.unwrap_or_else(|| View::from(Border::new()))
         };
-        let text = StackPanel::new()
+        let heading = Grid::new()
             .grid_column(0)
-            .vertical_alignment(VerticalAlignment::Center)
-            .children(
-                iter::once(
-                    TextBlock::new()
-                        .text(self.header)
-                        .text_wrapping(TextWrapping::Wrap)
-                        .into(),
-                )
-                .chain(self.description.map(|description| {
-                    TextBlock::new()
-                        .text(description)
-                        .font_size(12.0)
-                        .opacity(0.7)
-                        .text_wrapping(TextWrapping::Wrap)
-                        .into()
-                }))
-                .collect::<Vec<View>>(),
-            );
+            .columns([GridLength::Auto, GridLength::STAR])
+            .column_spacing(if self.icon.is_some() { 16.0 } else { 0.0 })
+            .children((
+                Border::new()
+                    .grid_column(0)
+                    .vertical_alignment(VerticalAlignment::Center)
+                    .content(self.icon.unwrap_or_else(|| View::from(Border::new()))),
+                StackPanel::new()
+                    .grid_column(1)
+                    .vertical_alignment(VerticalAlignment::Center)
+                    .children(
+                        iter::once(
+                            TextBlock::new()
+                                .text(self.header)
+                                .text_wrapping(TextWrapping::Wrap)
+                                .into(),
+                        )
+                        .chain(
+                            self.description
+                                .filter(|description| !description.is_empty())
+                                .map(|description| {
+                                    TextBlock::new()
+                                        .text(description)
+                                        .font_size(12.0)
+                                        .opacity(0.7)
+                                        .text_wrapping(TextWrapping::Wrap)
+                                        .into()
+                                }),
+                        )
+                        .collect::<Vec<View>>(),
+                    ),
+            ));
         match style {
             SettingsCardStyle::Card => Border::new()
                 .background(ThemeBrush::CardBackground)
@@ -139,7 +159,7 @@ impl SettingsCard {
                     .column_spacing(16.0)
                     .vertical_alignment(VerticalAlignment::Center)
                     .children((
-                        text,
+                        heading,
                         Border::new()
                             .grid_column(1)
                             .vertical_alignment(VerticalAlignment::Center)
@@ -150,7 +170,7 @@ impl SettingsCard {
                 StackPanel::new()
                     .spacing(8.0)
                     .vertical_alignment(VerticalAlignment::Center)
-                    .children((text, content)),
+                    .children((heading, content)),
             ),
         })
         .into()
@@ -164,6 +184,7 @@ impl Default for SettingsCard {
             content_alignment: ContentAlignment::default(),
             description: None,
             header: String::new(),
+            icon: None,
             is_enabled: true,
             toggle: None,
         }

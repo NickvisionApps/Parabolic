@@ -10,7 +10,6 @@ use windows_reactor::{
 #[derive(Debug, Default)]
 pub struct IconPicker {
     default_icon: String,
-    enabled: bool,
     icon: String,
     on_icon_selected: Option<Callback<Rc<str>>>,
     on_search_changed: Option<Callback<Rc<str>>>,
@@ -24,11 +23,6 @@ impl IconPicker {
 
     pub fn default_icon(mut self, default_icon: impl Into<String>) -> Self {
         self.default_icon = default_icon.into();
-        self
-    }
-
-    pub fn enabled(mut self, enabled: bool) -> Self {
-        self.enabled = enabled;
         self
     }
 
@@ -74,10 +68,9 @@ impl IconPicker {
             .keyed_children([keyed(
                 self.icon.clone(),
                 Button::new()
-                    .width(40.0)
-                    .height(40.0)
+                    .width(32.0)
+                    .height(32.0)
                     .padding(0.0)
-                    .is_enabled(self.enabled)
                     .automation_name(translation::_g("Choose Icon"))
                     .content(
                         FontIcon::new()

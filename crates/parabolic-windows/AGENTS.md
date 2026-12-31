@@ -4,7 +4,7 @@ These rules add to the [root guide](../../AGENTS.md).
 
 WinUI 3 through `windows-reactor` and `windows-pickers` 0.101. `parabolic-app` has `windows-reactor-setup` as a build dependency: keep it on the same version as `windows-reactor`. The build is self-contained: the Windows App Runtime is staged next to the executable and does not need to be installed.
 
-Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here use the plain `ContentDialog` title, while Linux and macOS dialogs keep an icon.
+Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: dialogs here use the plain `ContentDialog` title, while Linux and macOS dialogs keep an icon. Credentials are saved from a dialog here, and as each field changes on Linux and macOS.
 
 Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
 
@@ -13,10 +13,11 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `src/views/main.rs`: `MainView`, the window, title bar, navigation, menus (Developer menu for prerelease versions only, items alphabetical), dialogs, info bar, update flow and tours. The legal disclaimer is attached to the `NavigationView`, apart from the other dialogs, so they cannot replace it. Only an update check from the Help menu shows a spinner, "No Update Available" or an error.
 - `src/views/home.rs`: `HomePage`.
 - `src/views/settings.rs`: `SettingsPage`, an inner `NavigationView` with one component per options group in `src/views/settings/<group>.rs`. A dialog only one group opens is private to that module.
-- `src/helpers/traits.rs`: extension traits on `windows-reactor` types. `ComboBoxExt` lists an enum's `VARIANTS` with `variants(selected)`; `selected_variant(index)` reads the chosen one.
+- `src/helpers/traits.rs`: extension traits on `windows-reactor` types.
 - `src/controls/settings.rs`: `SettingsLayout` (a page's title and scrolling column of cards), `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/loading.rs`: `LoadingDialog`, a spinner, or a progress bar once `progress` is above 0.
-- `src/views/keyring.rs`: `KeyringPage`, the credential list and the form for the selected or new one, built from `src/controls/credential.rs`.
+- `src/views/keyring.rs`: `KeyringPage`, a `CredentialCard` per credential, added and edited in `CredentialDialog`, both from `src/controls/credential.rs`.
+- `src/controls/status.rs`: `StatusPage`, a centered icon, title, subtitle and content of any width, for empty states.
 - `src/controls/icon.rs`: `IconPicker`, a button that picks one of the glyphs in `resources/windows/glyphs.txt` (a code and a name per line) from a searchable flyout.
 - `src/controls/error.rs`: `ErrorDialog`, which shows every error.
 - `src/controls/markdown.rs`: `MarkdownLabel`, Markdown as native text, and `MarkdownDialog`, which scrolls it under the title and description.
@@ -47,6 +48,14 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - A missing value gets no message: disable the primary button until the required fields hold more than spaces. Check a filled-in value, such as a name already taken, when the button is clicked: the dialog stays open with a message until the value changes. `windows-reactor` 0.101 cannot cancel a close, so the component keeps the dialog declared open and it shows again.
 - Give scrolled dialog content a 16 px right margin so the scroll bar does not cover it.
 - A button shows a 16 px `FontIcon` glyph with a translated tooltip and the same `automation_name`, not text, unless a text button is asked for. `ContentDialog` buttons use text.
+
+## Pages
+
+- A page of the user's own items, such as `KeyringPage`, is a title, a search box, an Add button and a `SettingsCard` per item with an icon, its dates, then Edit and Remove (`E738`, never a trash can), not a list beside a form. Items are added and edited in a `ContentDialog`, which a failed add reopens. The page fills the width, left-aligned, unlike settings pages.
+- A page's Add button is accent, with a plus glyph, "Add" and an "Add …" tooltip.
+- A page with nothing to list, or no search match, shows a `StatusPage`, with that Add button when nothing was added yet.
+- A password box keeps its built-in reveal button, which WinUI shows only as a password is typed into an empty box. One that starts filled in, as when editing, has an eye button instead.
+- A button for a field sits to its right, 32 px like the field.
 
 ## Settings layout
 

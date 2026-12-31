@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:32-0500\n"
+"POT-Creation-Date: 2026-12-31 17:23-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/nickvision-"
@@ -164,23 +164,23 @@ msgstr "OK"
 
 #: crates/parabolic-linux/src/controls/icon.rs:74
 #: crates/parabolic-macos/src/controls/icon.rs:113
-#: crates/parabolic-windows/src/controls/icon.rs:67
-#: crates/parabolic-windows/src/controls/icon.rs:68
+#: crates/parabolic-windows/src/controls/icon.rs:61
+#: crates/parabolic-windows/src/controls/icon.rs:62
 msgid "Search icons…"
 msgstr ""
 
 #: crates/parabolic-linux/src/controls/icon.rs:142
 #: crates/parabolic-linux/src/views/keyring.rs:166
 #: crates/parabolic-macos/src/views/keyring.rs:287
-#: crates/parabolic-windows/src/controls/credential.rs:616
+#: crates/parabolic-windows/src/views/keyring.rs:408
 #, fuzzy
 msgid "No Results Found"
 msgstr "Tidak ada kredensial"
 
 #: crates/parabolic-linux/src/controls/icon.rs:161
 #: crates/parabolic-macos/src/controls/icon.rs:220
-#: crates/parabolic-windows/src/controls/icon.rs:81
-#: crates/parabolic-windows/src/controls/icon.rs:87
+#: crates/parabolic-windows/src/controls/icon.rs:74
+#: crates/parabolic-windows/src/controls/icon.rs:80
 msgid "Choose Icon"
 msgstr ""
 
@@ -200,12 +200,12 @@ msgstr ""
 #: crates/parabolic-macos/src/controls/markdown.rs:386
 #: crates/parabolic-macos/src/views/keyring.rs:504
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:680
-#: crates/parabolic-windows/src/controls/credential.rs:457
+#: crates/parabolic-windows/src/controls/credential.rs:397
 #: crates/parabolic-windows/src/controls/loading.rs:84
-#: crates/parabolic-windows/src/views/keyring.rs:594
+#: crates/parabolic-windows/src/views/keyring.rs:516
 #: crates/parabolic-windows/src/views/main.rs:790
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:320
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:336
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:361
 msgid "Cancel"
 msgstr "Batalkan"
 
@@ -214,25 +214,27 @@ msgstr "Batalkan"
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:344
 #: crates/parabolic-macos/src/views/keyring.rs:294
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:224
-#: crates/parabolic-windows/src/controls/credential.rs:464
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:218
+#: crates/parabolic-windows/src/controls/credential.rs:393
+#: crates/parabolic-windows/src/views/keyring.rs:365
+#: crates/parabolic-windows/src/views/keyring.rs:395
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:317
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:224
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:342
 msgid "Add"
 msgstr "Tambah"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:183
-#: crates/parabolic-windows/src/controls/credential.rs:239
+#: crates/parabolic-windows/src/controls/credential.rs:274
 msgid "Username"
 msgstr "Nama pengguna"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:195
-#: crates/parabolic-windows/src/controls/credential.rs:247
+#: crates/parabolic-windows/src/controls/credential.rs:280
 msgid "Password"
 msgstr "Kata sandi"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:212
-#: crates/parabolic-windows/src/controls/credential.rs:281
+#: crates/parabolic-windows/src/controls/credential.rs:286
 msgid "URL"
 msgstr "URL"
 
@@ -242,17 +244,15 @@ msgstr "Terapkan"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:234
 #: crates/parabolic-linux/src/views/keyring/credential.rs:244
-#: crates/parabolic-windows/src/controls/credential.rs:288
+#: crates/parabolic-windows/src/controls/credential.rs:291
 msgid "Note"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:259
-#: crates/parabolic-windows/src/controls/credential.rs:478
 msgid "Created"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:262
-#: crates/parabolic-windows/src/controls/credential.rs:484
 msgid "Modified"
 msgstr ""
 
@@ -264,24 +264,22 @@ msgstr ""
 #: crates/parabolic-macos/src/views/keyring.rs:500
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:676
-#: crates/parabolic-windows/src/controls/credential.rs:356
-#: crates/parabolic-windows/src/controls/credential.rs:361
-#: crates/parabolic-windows/src/views/keyring.rs:593
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:251
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:262
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:335
+#: crates/parabolic-windows/src/controls/credential.rs:114
+#: crates/parabolic-windows/src/controls/credential.rs:137
+#: crates/parabolic-windows/src/views/keyring.rs:515
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:265
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:360
 msgid "Remove"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:286
-#: crates/parabolic-windows/src/views/keyring.rs:573
 #, fuzzy
 msgid "No Credential Selected"
 msgstr "Tidak Ada Kredensial"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:416
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:393
-#: crates/parabolic-windows/src/controls/credential.rs:229
 #, fuzzy
 msgid "Name (Already Exists)"
 msgstr "Nama (Kosong)"
@@ -289,21 +287,21 @@ msgstr "Nama (Kosong)"
 #: crates/parabolic-linux/src/views/keyring/credential.rs:419
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:74
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:396
-#: crates/parabolic-windows/src/controls/credential.rs:231
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
+#: crates/parabolic-windows/src/controls/credential.rs:268
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:289
 msgid "Name"
 msgstr "Nama"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:520
 #: crates/parabolic-macos/src/views/keyring.rs:494
-#: crates/parabolic-windows/src/views/keyring.rs:587
+#: crates/parabolic-windows/src/views/keyring.rs:502
 #, fuzzy
 msgid "Remove Credential?"
 msgstr "Hapus Kredensial?"
 
 #: crates/parabolic-linux/src/views/keyring/credential.rs:522
 #: crates/parabolic-macos/src/views/keyring.rs:496
-#: crates/parabolic-windows/src/views/keyring.rs:590
+#: crates/parabolic-windows/src/views/keyring.rs:506
 #, c++-format
 msgid "“{0}” will be removed."
 msgstr ""
@@ -314,7 +312,7 @@ msgstr ""
 #: crates/parabolic-linux/src/views/main.rs:109
 #: crates/parabolic-linux/src/views/main.rs:498
 #: crates/parabolic-macos/src/views/keyring.rs:253
-#: crates/parabolic-windows/src/views/keyring.rs:439
+#: crates/parabolic-windows/src/views/keyring.rs:332
 #: crates/parabolic-windows/src/views/main.rs:597
 msgid "Keyring"
 msgstr "Keyring"
@@ -327,9 +325,11 @@ msgstr "Tidak ada kredensial"
 
 #: crates/parabolic-linux/src/views/keyring.rs:98
 #: crates/parabolic-linux/src/views/keyring.rs:196
-#: crates/parabolic-windows/src/controls/credential.rs:592
-#: crates/parabolic-windows/src/controls/credential.rs:606
-#: crates/parabolic-windows/src/views/keyring.rs:458
+#: crates/parabolic-windows/src/controls/credential.rs:373
+#: crates/parabolic-windows/src/views/keyring.rs:358
+#: crates/parabolic-windows/src/views/keyring.rs:369
+#: crates/parabolic-windows/src/views/keyring.rs:386
+#: crates/parabolic-windows/src/views/keyring.rs:399
 msgid "Add Credential"
 msgstr "Tambah Kredensial"
 
@@ -340,14 +340,14 @@ msgstr "Mencari..."
 
 #: crates/parabolic-linux/src/views/keyring.rs:111
 #: crates/parabolic-macos/src/views/keyring.rs:267
-#: crates/parabolic-windows/src/controls/credential.rs:583
-#: crates/parabolic-windows/src/controls/credential.rs:584
+#: crates/parabolic-windows/src/views/keyring.rs:348
+#: crates/parabolic-windows/src/views/keyring.rs:349
 #, fuzzy
 msgid "Search credentials…"
 msgstr "Gunakan kredensial manual"
 
 #: crates/parabolic-linux/src/views/keyring.rs:210
-#: crates/parabolic-windows/src/views/keyring.rs:452
+#: crates/parabolic-windows/src/views/keyring.rs:378
 msgid "No Credentials"
 msgstr "Tidak Ada Kredensial"
 
@@ -1075,13 +1075,13 @@ msgid ""
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:76
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:285
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:297
 #, fuzzy
 msgid "Postprocessor"
 msgstr "Post Processor"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:79
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:292
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:306
 #, fuzzy
 msgid "Executable"
 msgstr "Executable"
@@ -1089,8 +1089,8 @@ msgstr "Executable"
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:81
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:287
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:313
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:210
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:299
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:213
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:316
 #, fuzzy
 msgid "Arguments"
 msgstr "Tidak ada kredensial"
@@ -1102,46 +1102,46 @@ msgstr "Memproses"
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:177
 #: crates/parabolic-macos/src/views/settings.rs:168
 #: crates/parabolic-macos/src/views/settings.rs:172
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:433
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:459
 #: crates/parabolic-windows/src/views/settings.rs:119
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Memproses..."
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:186
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:437
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:446
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:472
 #, fuzzy
 msgid "FFmpeg Threads"
 msgstr "Tentukan argumen tambahan untuk diteruskan kepada yt-dlp"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:188
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:507
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:439
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:465
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:198
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:452
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:464
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:490
 msgid "Embed Metadata"
 msgstr "Sematkan Metadata"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:200
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:514
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:466
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:211
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:473
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:476
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
 msgid "Remove Source Data"
 msgstr "Hapus Data Sumber"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:213
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:521
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:478
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
@@ -1149,13 +1149,13 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:224
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:466
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:490
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:516
 msgid "Embed Thumbnails"
 msgstr "Thumbnail Tersemat"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:226
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:528
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
@@ -1163,38 +1163,38 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:232
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:438
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:500
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:526
 msgid "Crop Audio Thumbnails"
 msgstr "Potong Thumbnail Audio"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:234
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:534
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr "Potong thumbnail file audio menjadi persegi"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:251
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:445
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:515
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:541
 msgid "Embed Chapters"
 msgstr "Semat Chapter"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:253
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:541
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:517
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:264
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:459
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:527
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:553
 msgid "Embed Subtitles"
 msgstr "Semat Subtitel"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:266
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:548
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:529
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
@@ -1202,51 +1202,54 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:289
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:321
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:212
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:215
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:326
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:276
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
 #, fuzzy
 msgid "Edit Argument"
 msgstr "Tidak ada kredensial"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:327
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
+#: crates/parabolic-windows/src/controls/credential.rs:395
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:343
 msgid "Save"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:343
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:130
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:275
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
 #, fuzzy
 msgid "New Argument"
 msgstr "Tidak ada kredensial"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:422
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:326
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:351
 #, fuzzy
 msgid "Remove Argument?"
 msgstr "Hapus Argumen?"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:424
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:672
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:330
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:355
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:521
 #: crates/parabolic-macos/src/delegate.rs:192
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:238
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:249
+#: crates/parabolic-windows/src/controls/credential.rs:107
+#: crates/parabolic-windows/src/controls/credential.rs:136
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:241
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:252
 msgid "Edit"
 msgstr "Ubah"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:545
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:267
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:270
 #, fuzzy
 msgid "No saved arguments"
 msgstr "Tidak Ada Argumen"
@@ -1393,12 +1396,13 @@ msgstr "Laporkan Masalah"
 #: crates/parabolic-macos/src/views/keyring/credential.rs:218
 #: crates/parabolic-macos/src/views/keyring/credential.rs:362
 #: crates/parabolic-macos/src/views/keyring/credential.rs:705
-#: crates/parabolic-windows/src/controls/credential.rs:261
+#: crates/parabolic-windows/src/controls/credential.rs:320
 #, fuzzy
 msgid "Show Password"
 msgstr "Kata Sandi Baru"
 
 #: crates/parabolic-macos/src/views/keyring/credential.rs:247
+#: crates/parabolic-windows/src/controls/credential.rs:363
 msgid "A credential with that name already exists"
 msgstr "Kredensial dengan nama tersebut sudah ada"
 
@@ -1439,7 +1443,7 @@ msgid "Modified:"
 msgstr ""
 
 #: crates/parabolic-macos/src/views/keyring/credential.rs:356
-#: crates/parabolic-windows/src/controls/credential.rs:259
+#: crates/parabolic-windows/src/controls/credential.rs:318
 #, fuzzy
 msgid "Hide Password"
 msgstr "Kata Sandi Baru"
@@ -1587,7 +1591,7 @@ msgid "FFmpeg Threads:"
 msgstr "Tentukan argumen tambahan untuk diteruskan kepada yt-dlp"
 
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:802
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:304
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:328
 msgid "An argument with that name already exists"
 msgstr "Argumen dengan nama tersebut sudah ada"
 
@@ -1604,18 +1608,32 @@ msgstr ""
 msgid "Theme:"
 msgstr "Tema"
 
-#: crates/parabolic-windows/src/controls/credential.rs:314
-#: crates/parabolic-windows/src/controls/credential.rs:317
-msgid "Back"
-msgstr "Kembali"
+#: crates/parabolic-windows/src/controls/credential.rs:123
+#, c++-format
+msgid "Created: {0}"
+msgstr ""
 
-#: crates/parabolic-windows/src/controls/settings.rs:89
+#: crates/parabolic-windows/src/controls/credential.rs:125
+#, c++-format
+msgid "Modified: {0}"
+msgstr ""
+
+#: crates/parabolic-windows/src/controls/credential.rs:375
+#, fuzzy
+msgid "Edit Credential"
+msgstr "Tambah Kredensial"
+
+#: crates/parabolic-windows/src/controls/settings.rs:95
 msgid "On"
 msgstr "Aktif"
 
-#: crates/parabolic-windows/src/controls/settings.rs:90
+#: crates/parabolic-windows/src/controls/settings.rs:96
 msgid "Off"
 msgstr "Nonaktif"
+
+#: crates/parabolic-windows/src/views/keyring.rs:380
+msgid "Save usernames and passwords for sites that require you to sign in."
+msgstr ""
 
 #: crates/parabolic-windows/src/views/main.rs:592
 msgid "Home"
@@ -1636,6 +1654,13 @@ msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will open the installer and close."
 msgstr ""
+
+#, fuzzy
+#~ msgid "Search…"
+#~ msgstr "Mencari..."
+
+#~ msgid "Back"
+#~ msgstr "Kembali"
 
 #, fuzzy
 #~ msgid "Removing Credential"

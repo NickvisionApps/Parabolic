@@ -129,6 +129,9 @@ impl ArgumentsView {
                 self.name_taken = true;
                 self.selection = Some(selection);
             } else {
+                if matches!(selection, ArgumentsViewSelection::New) {
+                    self.selection = Some(selection);
+                }
                 self.error = Some(error);
             }
         } else {
@@ -268,80 +271,103 @@ impl Component for ArgumentsView {
                         })),
                 ),
         )
-        .content_dialog(if let Some(selection) = &self.selection {
-            ContentDialog::new()
-                .is_open(true)
-                .title(match selection {
-                    ArgumentsViewSelection::New => translation::_g("New Argument"),
-                    ArgumentsViewSelection::Saved(_) => translation::_g("Edit Argument"),
-                })
-                .content(
-                    StackPanel::new().spacing(8.0).width(320.0).children((
-                        TextBox::new()
-                            .header(translation::_g("Name"))
-                            .text(&self.name)
-                            .on_text_changed(context.callback(ArgumentsViewMessage::NameChanged)),
-                        ComboBox::new()
-                            .header(translation::_g("Postprocessor"))
-                            .width(320.0)
-                            .variants(self.step)
-                            .on_selection_changed(
-                                context.callback(ArgumentsViewMessage::StepSelected),
-                            ),
-                        ComboBox::new()
-                            .header(translation::_g("Executable"))
-                            .width(320.0)
-                            .variants(self.executable)
-                            .on_selection_changed(
-                                context.callback(ArgumentsViewMessage::ExecutableSelected),
-                            ),
-                        TextBox::new()
-                            .header(translation::_g("Arguments"))
-                            .text(&self.args)
-                            .on_text_changed(context.callback(ArgumentsViewMessage::ArgsChanged)),
+        .content_dialog(
+            if self.error.is_none()
+                && let Some(selection) = &self.selection
+            {
+                ContentDialog::new()
+                    .is_open(true)
+                    .title(match selection {
+                        ArgumentsViewSelection::New => translation::_g("New Argument"),
+                        ArgumentsViewSelection::Saved(_) => translation::_g("Edit Argument"),
+                    })
+                    .content(
+                        StackPanel::new().spacing(8.0).width(320.0).children(
+                            [
+                                View::from(
+                                    TextBox::new()
+                                        .header(translation::_g("Name"))
+                                        .text(&self.name)
+                                        .on_text_changed(
+                                            context.callback(ArgumentsViewMessage::NameChanged),
+                                        ),
+                                ),
+                                View::from(
+                                    ComboBox::new()
+                                        .header(translation::_g("Postprocessor"))
+                                        .width(320.0)
+                                        .variants(self.step)
+                                        .on_selection_changed(
+                                            context.callback(ArgumentsViewMessage::StepSelected),
+                                        ),
+                                ),
+                                View::from(
+                                    ComboBox::new()
+                                        .header(translation::_g("Executable"))
+                                        .width(320.0)
+                                        .variants(self.executable)
+                                        .on_selection_changed(
+                                            context
+                                                .callback(ArgumentsViewMessage::ExecutableSelected),
+                                        ),
+                                ),
+                                View::from(
+                                    TextBox::new()
+                                        .header(translation::_g("Arguments"))
+                                        .text(&self.args)
+                                        .on_text_changed(
+                                            context.callback(ArgumentsViewMessage::ArgsChanged),
+                                        ),
+                                ),
+                            ]
+                            .into_iter()
+                            .chain(self.name_taken.then(|| {
+                                View::from(
+                                    TextBlock::new()
+                                        .text(translation::_g(
+                                            "An argument with that name already exists",
+                                        ))
+                                        .font_size(12.0)
+                                        .foreground(ThemeBrush::SystemCritical)
+                                        .text_wrapping(TextWrapping::Wrap),
+                                )
+                            }))
+                            .collect::<Vec<View>>(),
+                        ),
+                    )
+                    .is_primary_button_enabled(
+                        !self.name.trim().is_empty() && !self.args.trim().is_empty(),
+                    )
+                    .primary_button_text(match selection {
+                        ArgumentsViewSelection::New => translation::_g("Add"),
+                        ArgumentsViewSelection::Saved(_) => translation::_g("Save"),
+                    })
+                    .close_button_text(translation::_g("Cancel"))
+                    .default_button(ContentDialogButton::Primary)
+                    .on_closed(context.callback(ArgumentsViewMessage::DialogClosed))
+            } else if let Some(name) = &self.removing {
+                ContentDialog::new()
+                    .is_open(true)
+                    .title(translation::_g("Remove Argument?"))
+                    .content(
                         TextBlock::new()
-                            .text(if self.name_taken {
-                                translation::_g("An argument with that name already exists")
-                            } else {
-                                String::new()
-                            })
-                            .font_size(12.0)
-                            .foreground(ThemeBrush::SystemCritical)
+                            .text(translation::_f(
+                                "\"{0}\" will be permanently removed.",
+                                &[name],
+                            ))
                             .text_wrapping(TextWrapping::Wrap),
-                    )),
-                )
-                .is_primary_button_enabled(
-                    !self.name.trim().is_empty() && !self.args.trim().is_empty(),
-                )
-                .primary_button_text(match selection {
-                    ArgumentsViewSelection::New => translation::_g("Add"),
-                    ArgumentsViewSelection::Saved(_) => translation::_g("Save"),
-                })
-                .close_button_text(translation::_g("Cancel"))
-                .default_button(ContentDialogButton::Primary)
-                .on_closed(context.callback(ArgumentsViewMessage::DialogClosed))
-        } else if let Some(name) = &self.removing {
-            ContentDialog::new()
-                .is_open(true)
-                .title(translation::_g("Remove Argument?"))
-                .content(
-                    TextBlock::new()
-                        .text(translation::_f(
-                            "\"{0}\" will be permanently removed.",
-                            &[name],
-                        ))
-                        .text_wrapping(TextWrapping::Wrap),
-                )
-                .primary_button_text(translation::_g("Remove"))
-                .close_button_text(translation::_g("Cancel"))
-                .default_button(ContentDialogButton::Close)
-                .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
-        } else {
-            ErrorDialog::new()
-                .error(self.error.as_ref())
-                .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed))
-                .into()
-        })
+                    )
+                    .primary_button_text(translation::_g("Remove"))
+                    .close_button_text(translation::_g("Cancel"))
+                    .default_button(ContentDialogButton::Close)
+                    .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
+            } else {
+                ErrorDialog::new()
+                    .error(self.error.as_ref())
+                    .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed))
+                    .into()
+            },
+        )
     }
 }
 
