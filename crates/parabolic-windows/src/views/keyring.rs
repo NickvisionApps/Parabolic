@@ -474,8 +474,8 @@ impl Component for KeyringPage {
                 },
             ))
             .content_dialog(match &self.dialog {
-                Some(dialog @ (KeyringPageDialog::Add | KeyringPageDialog::Edit(_))) => {
-                    let is_new = matches!(dialog, KeyringPageDialog::Add);
+                Some(KeyringPageDialog::Add | KeyringPageDialog::Edit(_)) => {
+                    let is_new = matches!(self.dialog, Some(KeyringPageDialog::Add));
                     let loading = !is_new && self.stored_password.is_none();
                     ContentDialog::new()
                         .is_open(true)
