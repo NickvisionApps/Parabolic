@@ -108,6 +108,50 @@ impl MainView {
         });
     }
 
+    fn complete_changelog_tour(&mut self) {
+        if let Err(error) = tours::complete(Tour::Changelog) {
+            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+        }
+    }
+
+    fn copy_debugging_information(&mut self, information: String) {
+        if let Err(error) = DataPackage::new().and_then(|package| {
+            package.SetText(&HSTRING::from(information))?;
+            Clipboard::SetContent(&package).map(|()| {
+                let _ = Clipboard::Flush();
+            })
+        }) {
+            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+        }
+    }
+
+    fn download_update(&mut self, info: Box<update::Info>, context: &ComponentContext<Self>) {
+        let update = info.as_ref().clone();
+        self.download_token = process::CancellationToken::new();
+        let token = self.download_token.clone();
+        let completion = context.completion();
+        context.spawn_background(move |_| {
+            let progress = completion.clone();
+            let progress_token = token.clone();
+            match app::download_update(
+                &update,
+                &move |value| {
+                    let _ = progress
+                        .clone()
+                        .complete(MainViewMessage::UpdateDownloadProgressed(
+                            value,
+                            progress_token.clone(),
+                        ));
+                },
+                &token,
+            ) {
+                Ok(path) => MainViewMessage::UpdateDownloaded(Box::new(update), path, token),
+                Err(error) => MainViewMessage::UpdateDownloadFailed(error.to_string(), token),
+            }
+        });
+        self.dialog = Some(MainViewDialog::UpdateDownloading(info, 0));
+    }
+
     fn go_back(&mut self) {
         if let Some(previous_page) = self.navigation_page_history.pop() {
             self.navigation_current_page = previous_page;
@@ -117,106 +161,6 @@ impl MainView {
     fn on_debugging_information_loaded(&mut self, information: String) {
         if let Some(MainViewDialog::Loading) = self.dialog {
             self.dialog = Some(MainViewDialog::Debug(information));
-        }
-    }
-
-    fn on_developer_menu_item_clicked(&mut self, key: String) {
-        match key.as_str() {
-            "mark-deno-outdated" => deno::mark_outdated(),
-            "mark-ytdlp-outdated" => ytdlp::mark_outdated(),
-            "reset-tours" => {
-                if let Err(error) = tours::clear_all() {
-                    self.dialog = Some(MainViewDialog::Error(error.to_string()));
-                }
-            }
-            _ => {}
-        }
-    }
-
-    fn on_dialog_closed(&mut self, result: ContentDialogResult, context: &ComponentContext<Self>) {
-        self.dialog = match self.dialog.take() {
-            Some(MainViewDialog::Changelog) => match tours::complete(Tour::Changelog) {
-                Ok(()) => None,
-                Err(error) => Some(MainViewDialog::Error(error.to_string())),
-            },
-            Some(MainViewDialog::Debug(information)) if result == ContentDialogResult::Primary => {
-                match DataPackage::new().and_then(|package| {
-                    package.SetText(&HSTRING::from(information))?;
-                    Clipboard::SetContent(&package).map(|()| {
-                        let _ = Clipboard::Flush();
-                    })
-                }) {
-                    Ok(()) => None,
-                    Err(error) => Some(MainViewDialog::Error(error.to_string())),
-                }
-            }
-            Some(MainViewDialog::UpdateAvailable(info))
-                if result == ContentDialogResult::Primary =>
-            {
-                let update = info.as_ref().clone();
-                self.download_token = process::CancellationToken::new();
-                let token = self.download_token.clone();
-                let completion = context.completion();
-                context.spawn_background(move |_| {
-                    let progress = completion.clone();
-                    let progress_token = token.clone();
-                    match app::download_update(
-                        &update,
-                        &move |value| {
-                            let _ = progress.clone().complete(
-                                MainViewMessage::UpdateDownloadProgressed(
-                                    value,
-                                    progress_token.clone(),
-                                ),
-                            );
-                        },
-                        &token,
-                    ) {
-                        Ok(path) => {
-                            MainViewMessage::UpdateDownloaded(Box::new(update), path, token)
-                        }
-                        Err(error) => {
-                            MainViewMessage::UpdateDownloadFailed(error.to_string(), token)
-                        }
-                    }
-                });
-                Some(MainViewDialog::UpdateDownloading(info, 0))
-            }
-            Some(MainViewDialog::UpdateDownloading(..)) => {
-                self.download_token.cancel();
-                None
-            }
-            _ => None,
-        }
-    }
-
-    fn on_help_menu_item_clicked(&mut self, key: String, context: &ComponentContext<Self>) {
-        match key.as_str() {
-            "about" => self.dialog = Some(MainViewDialog::About),
-            "changelog" => self.dialog = Some(MainViewDialog::Changelog),
-            "debugging" => {
-                self.dialog = Some(MainViewDialog::Loading);
-                context.spawn_background(|_| {
-                    MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
-                });
-            }
-            "github" => {
-                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
-                    let _ = Launcher::LaunchUriAsync(&uri);
-                }
-            }
-            "bug" => {
-                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
-                    let _ = Launcher::LaunchUriAsync(&uri);
-                }
-            }
-            "discussions" => {
-                if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
-                    let _ = Launcher::LaunchUriAsync(&uri);
-                }
-            }
-            "updates" => self.check_for_updates(true, context),
-            _ => {}
         }
     }
 
@@ -330,6 +274,37 @@ impl MainView {
         };
     }
 
+    fn open_discussions(&mut self) {
+        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
+            let _ = Launcher::LaunchUriAsync(&uri);
+        }
+    }
+
+    fn open_issues(&mut self) {
+        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
+            let _ = Launcher::LaunchUriAsync(&uri);
+        }
+    }
+
+    fn open_repository(&mut self) {
+        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
+            let _ = Launcher::LaunchUriAsync(&uri);
+        }
+    }
+
+    fn reset_tours(&mut self) {
+        if let Err(error) = tours::clear_all() {
+            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+        }
+    }
+
+    fn show_debugging_information(&mut self, context: &ComponentContext<Self>) {
+        self.dialog = Some(MainViewDialog::Loading);
+        context.spawn_background(|_| {
+            MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
+        });
+    }
+
     fn toggle_navigation_pane(&mut self) {
         self.navigation_pane_open = !self.navigation_pane_open;
     }
@@ -385,13 +360,37 @@ impl Component for MainView {
             MainViewMessage::DebuggingInformationLoaded(information) => {
                 self.on_debugging_information_loaded(information)
             }
-            MainViewMessage::DeveloperMenuItemClicked(key) => {
-                self.on_developer_menu_item_clicked(key)
-            }
-            MainViewMessage::DialogClosed(result) => self.on_dialog_closed(result, context),
-            MainViewMessage::HelpMenuItemClicked(key) => {
-                self.on_help_menu_item_clicked(key, context)
-            }
+            MainViewMessage::DeveloperMenuItemClicked(key) => match key.as_str() {
+                "mark-deno-outdated" => deno::mark_outdated(),
+                "mark-ytdlp-outdated" => ytdlp::mark_outdated(),
+                "reset-tours" => self.reset_tours(),
+                _ => {}
+            },
+            MainViewMessage::DialogClosed(result) => match self.dialog.take() {
+                Some(MainViewDialog::Changelog) => self.complete_changelog_tour(),
+                Some(MainViewDialog::Debug(information))
+                    if result == ContentDialogResult::Primary =>
+                {
+                    self.copy_debugging_information(information)
+                }
+                Some(MainViewDialog::UpdateAvailable(info))
+                    if result == ContentDialogResult::Primary =>
+                {
+                    self.download_update(info, context)
+                }
+                Some(MainViewDialog::UpdateDownloading(..)) => self.download_token.cancel(),
+                _ => {}
+            },
+            MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
+                "about" => self.dialog = Some(MainViewDialog::About),
+                "changelog" => self.dialog = Some(MainViewDialog::Changelog),
+                "debugging" => self.show_debugging_information(context),
+                "github" => self.open_repository(),
+                "bug" => self.open_issues(),
+                "discussions" => self.open_discussions(),
+                "updates" => self.check_for_updates(true, context),
+                _ => {}
+            },
             MainViewMessage::InfoBarClosed => self.on_info_bar_closed(),
             MainViewMessage::LegalDisclaimerClosed(result) => {
                 self.on_legal_disclaimer_closed(result)
