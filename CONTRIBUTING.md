@@ -200,9 +200,9 @@ Files used to build and package the app:
 - `po` => The translation files (see [Providing Translations](#providing-translations)).
 - `yt-dlp-plugins` => yt-dlp plugins that are shipped with the app.
 - `linux` => The desktop entry, AppStream metadata, icons and their GResource list, Flatpak manifest and its generated sources.
-- `macos` => The `Info.plist` template and `bundle.sh`, which wraps the executable into `Parabolic.app`.
+- `macos` => The `Info.plist` template, the Icon Composer files and `bundle.sh`, which wraps the executable into `Parabolic.app`.
 - `windows` => The Inno Setup script for the Windows installer.
-- The app's icons, banners and default thumbnail.
+- The app's icons and default thumbnail.
 
 ##### extension
 
@@ -225,7 +225,7 @@ Each platform also requires the following:
 
 ##### macOS
 
-- [Xcode](https://developer.apple.com/xcode/) or the Command Line Tools (`xcode-select --install`)
+- [Xcode](https://developer.apple.com/xcode/) 26 or later (the Command Line Tools alone cannot compile the app icon)
 - gettext, which can be installed with [Homebrew](https://brew.sh) (`brew install gettext`)
 
 ##### Linux

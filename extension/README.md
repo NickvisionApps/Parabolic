@@ -1,5 +1,3 @@
-![](resources/banner.png)
-
 # Features
 - **One-Click Capture**: Send the URL of your active tab to Parabolic instantly by clicking the Extension/Add-on icon.
 - **Context Menu Integration**: Right-click and select: `Open link in Parabolic` on any specific link to send that exact URL without needing to open the page. Otherwise, use the current tab's URL.

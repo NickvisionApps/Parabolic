@@ -9,8 +9,8 @@ use objc2::{
 };
 use objc2_app_kit::{
     NSAboutPanelOptionCredits, NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua,
-    NSApplication, NSApplicationDelegate, NSColor, NSEventModifierFlags, NSFont,
-    NSFontAttributeName, NSForegroundColorAttributeName, NSMenu, NSMenuItem,
+    NSApplication, NSApplicationDelegate, NSBackspaceCharacter, NSColor, NSEventModifierFlags,
+    NSFont, NSFontAttributeName, NSForegroundColorAttributeName, NSMenu, NSMenuItem,
     NSMutableParagraphStyle, NSParagraphStyleAttributeName, NSTextAlignment, NSWorkspace,
 };
 use objc2_foundation::{
@@ -244,11 +244,13 @@ define_class!(
                     );
             };
             unsafe {
-                edit_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Delete")),
-                    Some(sel!(delete:)),
-                    ns_string!(""),
-                )
+                edit_menu
+                    .addItemWithTitle_action_keyEquivalent(
+                        &NSString::from_str(&translation::_g("Delete")),
+                        Some(sel!(delete:)),
+                        &NSString::from_str(&char::from(NSBackspaceCharacter as u8).to_string()),
+                    )
+                    .setKeyEquivalentModifierMask(NSEventModifierFlags::empty());
             };
             unsafe {
                 edit_menu.addItemWithTitle_action_keyEquivalent(

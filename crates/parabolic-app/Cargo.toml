@@ -15,6 +15,7 @@ parabolic-core = { workspace = true }
 
 [target.'cfg(target_os = "windows")'.build-dependencies]
 windows-reactor-setup = "0.101"
+winresource = "0.1"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 parabolic-windows = { path = "../parabolic-windows" }

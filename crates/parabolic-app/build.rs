@@ -116,9 +116,18 @@ fn main() -> Result<(), Box<dyn Error>> {
     {
         let ico = root
             .join("resources")
-            .join("org.nickvision.tubeconverter.ico");
+            .join(if env!("CARGO_PKG_VERSION_PRE").is_empty() {
+                "org.nickvision.tubeconverter.ico"
+            } else {
+                "org.nickvision.tubeconverter-devel.ico"
+            });
         println!("cargo:rerun-if-changed={}", ico.display());
-        fs::copy(ico, output.join("icon.ico"))?;
+        fs::copy(&ico, output.join("icon.ico"))?;
+        winresource::WindowsResource::new()
+            .set_icon(&ico.to_string_lossy())
+            .set("FileDescription", "Nickvision Parabolic")
+            .set("ProductName", "Nickvision Parabolic")
+            .compile()?;
         windows_reactor_setup::as_self_contained();
     }
     Ok(())

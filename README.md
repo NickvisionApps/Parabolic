@@ -1,7 +1,5 @@
 <div align="center">
 
-![](resources/banner.png)
-
 # 🎬 Parabolic
 
 ### *A powerful yt-dlp frontend*
@@ -168,7 +166,7 @@ Besides the stable [Rust](https://www.rust-lang.org/tools/install) toolchain, th
   - Can be installed on macOS using `brew install gettext`
 - A platform toolchain
   - Windows: Visual Studio Build Tools with the "Desktop development with C++" workload
-  - macOS: Xcode or the Command Line Tools
+  - macOS: Xcode 26 or later
   - Linux: a C compiler and the GTK 4, libadwaita and GLib development files
 
 See [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites) for details.

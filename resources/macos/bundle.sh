@@ -15,16 +15,13 @@ rm -rf "$APP_DIR/Contents/Resources/locale" "$APP_DIR/Contents/Resources/plugins
 cp -R "$TARGET_DIR/locale" "$APP_DIR/Contents/Resources/locale"
 cp -R "$TARGET_DIR/plugins" "$APP_DIR/Contents/Resources/plugins"
 LOCALIZATIONS="$({ echo en; cat "$ROOT_DIR/resources/po/LINGUAS"; } | sed '/^$/d; s/^zh_CN$/zh-Hans/; s/_/-/g; s|.*|<string>&</string>|' | tr -d '\n')"
-sed -e "s|@LOCALIZATIONS@|$LOCALIZATIONS|" -e "s|@VERSION@|$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT_DIR/Cargo.toml" | head -n 1)|g" "$ROOT_DIR/resources/macos/Info.plist" > "$APP_DIR/Contents/Info.plist"
-if [[ ! -f "$APP_DIR/Contents/Resources/$APP_ID.icns" ]]; then
-    ICONSET_DIR="$(mktemp -d)/$APP_ID.iconset"
-    mkdir -p "$ICONSET_DIR"
-    for SIZE in 16 32 128 256 512; do
-        sips -z "$SIZE" "$SIZE" "$ROOT_DIR/resources/$APP_ID.png" --out "$ICONSET_DIR/icon_${SIZE}x${SIZE}.png" > /dev/null
-        sips -z "$((SIZE * 2))" "$((SIZE * 2))" "$ROOT_DIR/resources/$APP_ID.png" --out "$ICONSET_DIR/icon_${SIZE}x${SIZE}@2x.png" > /dev/null
-    done
-    iconutil -c icns "$ICONSET_DIR" -o "$APP_DIR/Contents/Resources/$APP_ID.icns"
+VERSION="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT_DIR/Cargo.toml" | head -n 1)"
+ICON="$APP_ID"
+if [[ "$VERSION" == *-* ]]; then
+    ICON="$APP_ID-devel"
 fi
+sed -e "s|@ICON@|$ICON|g" -e "s|@LOCALIZATIONS@|$LOCALIZATIONS|" -e "s|@VERSION@|$VERSION|g" "$ROOT_DIR/resources/macos/Info.plist" > "$APP_DIR/Contents/Info.plist"
+xcrun actool "$ROOT_DIR/resources/macos/$ICON.icon" --compile "$APP_DIR/Contents/Resources" --app-icon "$ICON" --platform macosx --minimum-deployment-target 26.0 --output-partial-info-plist "$(mktemp -d)/Info.plist" --errors --warnings --output-format human-readable-text
 if [[ "${PARABOLIC_BUNDLE_ONLY:-}" != "1" ]]; then
     exec "$APP_DIR/Contents/MacOS/parabolic" "$@"
 fi
