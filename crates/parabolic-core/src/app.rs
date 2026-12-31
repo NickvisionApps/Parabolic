@@ -36,11 +36,6 @@ pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
 });
 pub const DESCRIPTION: &str = "Download web video and audio";
 pub const DISCUSSIONS_URL: &str = "https://github.com/NickvisionApps/Parabolic/discussions";
-pub const ICON_SVG: &[u8] = if env!("CARGO_PKG_VERSION_PRE").is_empty() {
-    include_bytes!("../../../resources/org.nickvision.tubeconverter.svg")
-} else {
-    include_bytes!("../../../resources/org.nickvision.tubeconverter-devel.svg")
-};
 pub const ID: &str = "org.nickvision.tubeconverter";
 pub const ISSUES_URL: &str = "https://github.com/NickvisionApps/Parabolic/issues";
 pub const NAME: &str = "Nickvision Parabolic";

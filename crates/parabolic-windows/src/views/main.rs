@@ -32,6 +32,12 @@ use windows_reactor::{
     WindowTheme, WindowTitleBarHeight, WindowVisuals,
 };
 
+const ICON_SVG: &[u8] = if env!("CARGO_PKG_VERSION_PRE").is_empty() {
+    include_bytes!("../../../../resources/org.nickvision.tubeconverter.svg")
+} else {
+    include_bytes!("../../../../resources/org.nickvision.tubeconverter-devel.svg")
+};
+
 #[derive(Debug)]
 enum MainViewDialog {
     About,
@@ -470,7 +476,7 @@ impl Component for MainView {
                     .is_pane_toggle_button_visible(true)
                     .is_back_button_visible(true)
                     .is_back_button_enabled(!self.navigation_page_history.is_empty())
-                    .icon(Icon::image_svg(EncodedImage::from_static(app::ICON_SVG)))
+                    .icon(Icon::image_svg(EncodedImage::from_static(ICON_SVG)))
                     .preferred_height(WindowTitleBarHeight::Tall)
                     .left_header(if self.update_requested {
                         ProgressRing::new()
@@ -678,7 +684,7 @@ impl Component for MainView {
                             .spacing(2.0)
                             .children((
                                 Image::new()
-                                    .source_svg(EncodedImage::from_static(app::ICON_SVG))
+                                    .source_svg(EncodedImage::from_static(ICON_SVG))
                                     .width(64.0)
                                     .height(64.0)
                                     .margin(Thickness::new(0.0, 0.0, 0.0, 10.0))
