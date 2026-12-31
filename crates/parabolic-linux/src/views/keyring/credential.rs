@@ -1,6 +1,6 @@
 use crate::{
     controls::{error::PrbErrorDialog, icon::PrbIconRow},
-    helpers::traits::PrbDateTimeExt,
+    helpers::traits::{PrbDateTimeExt, PrbEntryRowExt},
 };
 use adw::{
     glib::{self, Object, clone, subclass::Signal},
@@ -177,6 +177,7 @@ pub mod imp {
                 this,
                 move |_| this.on_entry_activated()
             ));
+            self.name_row.mark_required();
             name_group.add(&self.name_row);
             name_group.add(&self.icon_row);
             let account_group = adw::PreferencesGroup::new();
@@ -192,7 +193,13 @@ pub mod imp {
                 move |_| this.on_entry_activated()
             ));
             account_group.add(&self.username_row);
-            self.password_row.set_title(&translation::_g("Password"));
+            self.password_row.set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Password")],
+            ));
+            self.password_row
+                .upcast_ref::<adw::EntryRow>()
+                .mark_required();
             self.password_row.connect_changed(clone!(
                 #[weak]
                 this,
@@ -416,7 +423,10 @@ impl PrbCredentialPage {
                 .set_title(&translation::_g("Name (Already Exists)"));
             self.imp().name_row().add_css_class("error");
         } else {
-            self.imp().name_row().set_title(&translation::_g("Name"));
+            self.imp().name_row().set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Name")],
+            ));
             self.imp().name_row().remove_css_class("error");
         }
         self.imp().add_button().set_sensitive(

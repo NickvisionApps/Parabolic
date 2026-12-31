@@ -28,7 +28,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `update` only matches the message and calls its method, passing its values, and `context` only if needed. Name the method for a command (a `...Requested` or `...Cleared` variant from a button) after what it does (`add_argument` for `AddRequested`), and any other `on_` and the variant (`on_dialog_closed` for `DialogClosed`). A message that covers several actions, such as a menu's `...ItemClicked` key or the dialog that `DialogClosed` closed, is matched in `update` itself, each arm calling its own method (`open_issues`). An arm that is already a single step, such as opening a dialog, stays inline. Each handler gets its own method, even if it is one line, an exception to the root rule on single-use helpers. An arm with nothing to do stays `{}`.
 - A new control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`, never a free function that returns an element.
 - `windows-reactor` elements are declarations written as builder chains, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
-- Build the whole element tree inline in `view`, as builder chains, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
+- Build the whole element tree inline in `view`, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
 - rustfmt silently leaves a view block unformatted when a string is too long for its line, and `cargo fmt --check` still passes. After changing views, and before Clippy, format them through a script kept outside the repository:
   - for each `.rs` file, swap strings over 60 characters for 60-character placeholders, run `rustfmt --edition 2024` on the result and restore them (shorter placeholders join calls that the real strings keep wrapped);
   - a block nested too deeply for that stays unformatted, such as the legal disclaimer in `MainView`: after changing one, format the file with 50-character placeholders and copy only that block back;
@@ -45,7 +45,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - WinUI throws if a second `ContentDialog` is opened while one is open in a window. `windows-reactor` 0.101 queues the dialogs set with `content_dialog`, so two may be in the element tree; never call `ShowAsync` yourself.
 - A footer button that leads to another screen sets a new `MainViewDialog` variant, and the dialog reopens. A found update waits for any open dialog.
 - A removal confirmation has the action as the primary button, Cancel as the close button and the close button as the default.
-- A missing value gets no message: disable the primary button until the required fields hold more than spaces. Check a filled-in value, such as a name already taken, when the button is clicked: the dialog stays open with a message until the value changes. `windows-reactor` 0.101 cannot cancel a close, so the component keeps the dialog declared open and it shows again.
+- Each text field in a dialog has a placeholder: an example of its format, else "Enter a …". A required field's header ends with ` *`. A missing value gets no message: disable the primary button until the required fields hold more than spaces. Check a filled-in value, such as a name already taken, when the button is clicked: the dialog stays open with a message, ending in a period, until the value changes. `windows-reactor` 0.101 cannot cancel a close: keep the dialog declared open and it shows again.
 - Give scrolled dialog content a 16 px right margin so the scroll bar does not cover it.
 - A button shows a 16 px `FontIcon` glyph with a translated tooltip and the same `automation_name`, not text, unless a text button is asked for. `ContentDialog` buttons use text.
 
@@ -67,7 +67,7 @@ Follow Microsoft's [forms](https://learn.microsoft.com/windows/apps/design/contr
 - Disable a setting that does not apply, rather than hiding it.
 - An editable list is a `SettingsExpander` with an Add button in its header and Edit and Remove buttons on each item. Adding and editing share a `ContentDialog` with Cancel and an Add or Save button.
 - Keep the default On and Off toggle labels, translated.
-- Cards sit 4 px apart, as in Windows Settings, centered with their title at up to 1000 px. Pass `content_alignment` the value `MainView` derives from the window width, so cards stack in a narrow window.
+- Cards sit 4 px apart, centered with their title at up to 1000 px. Pass `content_alignment` the value `MainView` derives from the window width, so cards stack in a narrow window.
 - The inner navigation items have a deliberate on-screen order: never reorder them unless asked.
 
 ## Upkeep

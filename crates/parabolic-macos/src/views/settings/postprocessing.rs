@@ -14,13 +14,14 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSAlert, NSAlertFirstButtonReturn, NSApplication, NSBorderType, NSBox, NSButton, NSColor,
-    NSControlStateValueOn, NSControlTextEditingDelegate, NSFont, NSGridCellPlacement, NSGridRow,
-    NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute, NSLayoutConstraintOrientation,
-    NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton, NSScrollView,
-    NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView, NSTableColumn,
-    NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField, NSTextFieldDelegate,
-    NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView, NSViewController,
+    NSAccessibility, NSAlert, NSAlertFirstButtonReturn, NSApplication, NSBorderType, NSBox,
+    NSButton, NSColor, NSControlStateValueOn, NSControlTextEditingDelegate, NSFont,
+    NSGridCellPlacement, NSGridRow, NSGridRowAlignment, NSGridView, NSImage, NSLayoutAttribute,
+    NSLayoutConstraintOrientation, NSLayoutPriorityDefaultLow, NSLineBreakMode, NSPopUpButton,
+    NSScrollView, NSSegmentSwitchTracking, NSSegmentedControl, NSStackView, NSTableCellView,
+    NSTableColumn, NSTableView, NSTableViewDataSource, NSTableViewDelegate, NSTextField,
+    NSTextFieldDelegate, NSTitlePosition, NSUserInterfaceLayoutOrientation, NSView,
+    NSViewController,
 };
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSIndexSet, NSNotification, NSObjectProtocol, NSRect, NSString,
@@ -245,8 +246,13 @@ define_class!(
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
+                field.setAccessibilityRequired(true);
                 field
             });
+            name_field
+                .setPlaceholderString(Some(&NSString::from_str(&translation::_g("Required"))));
+            args_field
+                .setPlaceholderString(Some(&NSString::from_str(&translation::_g("-c:v libx264"))));
             let [executable_popup, step_popup] = [(); 2].map(|_| {
                 let popup = NSPopUpButton::initWithFrame_pullsDown(
                     NSPopUpButton::alloc(self.mtm()),
@@ -798,12 +804,12 @@ impl ArgumentsViewController {
                     None
                 }
                 Err(Error::EmptyArgs | Error::EmptyName) => None,
-                Err(Error::NameTaken) => {
-                    Some(translation::_g("An argument with that name already exists"))
-                }
-                Err(Error::NotFound) => {
-                    Some(translation::_g("An argument with that name does not exist"))
-                }
+                Err(Error::NameTaken) => Some(translation::_g(
+                    "An argument with that name already exists.",
+                )),
+                Err(Error::NotFound) => Some(translation::_g(
+                    "An argument with that name does not exist.",
+                )),
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
                     None

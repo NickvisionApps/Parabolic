@@ -11,10 +11,10 @@ use objc2::{
     sel,
 };
 use objc2_app_kit::{
-    NSBorderType, NSButton, NSColor, NSControlTextEditingDelegate, NSFont, NSGridCellPlacement,
-    NSGridRow, NSGridRowAlignment, NSGridView, NSImage, NSSecureTextField, NSStackView,
-    NSTextDelegate, NSTextField, NSTextFieldDelegate, NSTextView, NSTextViewDelegate, NSView,
-    NSViewController,
+    NSAccessibility, NSBorderType, NSButton, NSColor, NSControlTextEditingDelegate, NSFont,
+    NSGridCellPlacement, NSGridRow, NSGridRowAlignment, NSGridView, NSImage, NSSecureTextField,
+    NSStackView, NSTextDelegate, NSTextField, NSTextFieldDelegate, NSTextView, NSTextViewDelegate,
+    NSView, NSViewController,
 };
 use objc2_foundation::{
     NSArray, NSDateFormatter, NSNotification, NSObjectProtocol, NSString, ns_string,
@@ -211,7 +211,17 @@ define_class!(
                     .widthAnchor()
                     .constraintEqualToConstant(214.0)
                     .setActive(true);
+                field.setAccessibilityRequired(true);
+                field.setPlaceholderString(Some(&NSString::from_str(&translation::_g("Required"))));
             }
+            name_field.setAccessibilityRequired(true);
+            name_field
+                .setPlaceholderString(Some(&NSString::from_str(&translation::_g("Required"))));
+            url_field.setPlaceholderString(Some(&NSString::from_str(&translation::_g(
+                "https://example.com",
+            ))));
+            username_field
+                .setPlaceholderString(Some(&NSString::from_str(&translation::_g("Optional"))));
             plain_password_field.setHidden(true);
             let reveal_button = unsafe {
                 NSButton::buttonWithImage_target_action(
@@ -244,7 +254,7 @@ define_class!(
                 [(); 2].map(|_| NSTextField::labelWithString(ns_string!(""), self.mtm()));
             let error_label = NSTextField::wrappingLabelWithString(
                 &NSString::from_str(&translation::_g(
-                    "A credential with that name already exists",
+                    "A credential with that name already exists.",
                 )),
                 self.mtm(),
             );

@@ -1,6 +1,6 @@
 use crate::{
     controls::error::PrbErrorDialog,
-    helpers::traits::{PrbButtonExt, PrbComboRowExt},
+    helpers::traits::{PrbButtonExt, PrbComboRowExt, PrbEntryRowExt},
 };
 use adw::{
     glib::{self, Object, clone},
@@ -71,14 +71,22 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             let dialog = self.obj().clone();
-            self.name_row.set_title(&translation::_g("Name"));
+            self.name_row.set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Name")],
+            ));
+            self.name_row.mark_required();
             self.name_row.set_activates_default(true);
             self.step_row.set_title(&translation::_g("Postprocessor"));
             self.step_row.set_variants(Step::default());
             self.executable_row
                 .set_title(&translation::_g("Executable"));
             self.executable_row.set_variants(Executable::default());
-            self.args_row.set_title(&translation::_g("Arguments"));
+            self.args_row.set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Arguments")],
+            ));
+            self.args_row.mark_required();
             self.args_row.set_activates_default(true);
             self.name_row.connect_changed(clone!(
                 #[weak]
@@ -393,7 +401,10 @@ impl PrbArgumentDialog {
                 .set_title(&translation::_g("Name (Already Exists)"));
         } else {
             self.imp().name_row().remove_css_class("error");
-            self.imp().name_row().set_title(&translation::_g("Name"));
+            self.imp().name_row().set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Name")],
+            ));
         }
     }
 }

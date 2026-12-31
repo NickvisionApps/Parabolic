@@ -286,7 +286,8 @@ impl Component for ArgumentsView {
                             [
                                 View::from(
                                     TextBox::new()
-                                        .header(translation::_g("Name"))
+                                        .header(format!("{0} *", translation::_g("Name")))
+                                        .placeholder_text(translation::_g("Enter a name"))
                                         .text(&self.name)
                                         .on_text_changed(
                                             context.callback(ArgumentsViewMessage::NameChanged),
@@ -313,7 +314,8 @@ impl Component for ArgumentsView {
                                 ),
                                 View::from(
                                     TextBox::new()
-                                        .header(translation::_g("Arguments"))
+                                        .header(format!("{0} *", translation::_g("Arguments")))
+                                        .placeholder_text(translation::_g("-c:v libx264"))
                                         .text(&self.args)
                                         .on_text_changed(
                                             context.callback(ArgumentsViewMessage::ArgsChanged),
@@ -325,7 +327,7 @@ impl Component for ArgumentsView {
                                 View::from(
                                     TextBlock::new()
                                         .text(translation::_g(
-                                            "An argument with that name already exists",
+                                            "An argument with that name already exists.",
                                         ))
                                         .font_size(12.0)
                                         .foreground(ThemeBrush::SystemCritical)

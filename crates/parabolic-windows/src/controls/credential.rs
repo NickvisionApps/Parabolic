@@ -265,30 +265,37 @@ impl CredentialDialog {
         }
         let mut name_box = TextBox::new()
             .grid_column(0)
-            .header(translation::_g("Name"))
+            .header(format!("{0} *", translation::_g("Name")))
+            .placeholder_text(translation::_g("Enter a name"))
             .text(&self.name);
         if let Some(callback) = self.on_name_changed {
             name_box = name_box.on_text_changed(callback);
         }
         let mut username_box = TextBox::new()
             .header(translation::_g("Username"))
+            .placeholder_text(translation::_g("Enter a username"))
             .text(self.username);
         if let Some(callback) = self.on_username_changed {
             username_box = username_box.on_text_changed(callback);
         }
         let mut password_box = PasswordBox::new()
-            .header(translation::_g("Password"))
+            .header(format!("{0} *", translation::_g("Password")))
+            .placeholder_text(translation::_g("Enter a password"))
             .is_enabled(!self.loading)
             .password(&self.password);
         if let Some(callback) = self.on_password_changed {
             password_box = password_box.on_password_changed(callback);
         }
-        let mut url_box = TextBox::new().header(translation::_g("URL")).text(self.url);
+        let mut url_box = TextBox::new()
+            .header(translation::_g("URL"))
+            .placeholder_text(translation::_g("https://example.com"))
+            .text(self.url);
         if let Some(callback) = self.on_url_changed {
             url_box = url_box.on_text_changed(callback);
         }
         let mut note_box = TextBox::new()
             .header(translation::_g("Note"))
+            .placeholder_text(translation::_g("Enter a note"))
             .accepts_return(true)
             .text_wrapping(TextWrapping::Wrap)
             .height(96.0)
@@ -360,7 +367,7 @@ impl CredentialDialog {
             fields.push(View::from(
                 TextBlock::new()
                     .text(translation::_g(
-                        "A credential with that name already exists",
+                        "A credential with that name already exists.",
                     ))
                     .font_size(12.0)
                     .foreground(ThemeBrush::SystemCritical)

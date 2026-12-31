@@ -19,6 +19,10 @@ pub trait PrbDateTimeExt {
     fn date_text(time: SystemTime) -> String;
 }
 
+pub trait PrbEntryRowExt {
+    fn mark_required(&self);
+}
+
 pub trait PrbImageExt {
     fn set_icon_name_or(&self, icon_name: &str, fallback: &str);
 }
@@ -78,6 +82,14 @@ impl PrbDateTimeExt for glib::DateTime {
         .and_then(|time| time.format("%x"))
         .map(|text| text.to_string())
         .unwrap_or_default()
+    }
+}
+
+impl PrbEntryRowExt for adw::EntryRow {
+    fn mark_required(&self) {
+        if let Some(text) = self.delegate().and_downcast::<gtk::Text>() {
+            text.update_property(&[gtk::accessible::Property::Required(true)]);
+        }
     }
 }
 

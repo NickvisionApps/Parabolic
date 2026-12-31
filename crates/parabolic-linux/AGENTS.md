@@ -13,7 +13,7 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
 - `src/views/main.rs`: `PrbMainWindow`, the window, main menu, Keyboard Shortcuts (add each new app shortcut to it), About, update flow and tours. Only an update check from the menu shows a spinner, "No Update Available" or an error.
 - `src/views/preferences.rs`: `PrbPreferencesDialog`, one `adw::PreferencesPage` subclass per tab in `src/views/preferences/<tab>.rs`. A dialog only one tab opens lives in that module. A setting saves as it changes. An enum combo row uses `set_variants()` and `selected_variant()`. A combo row with a long subtitle calls `unellipsize()` before its model is set, or its selected value is cut off. Set no content width or height on the preferences dialog: libadwaita's defaults size it, as in most GNOME apps.
-- `src/helpers/traits.rs`: extension traits for platform widgets, named `Prb<Widget>Ext` (`PrbComboRowExt`, since libadwaita has its own `ComboRowExt`). `PrbButtonExt` builds a flat, centered icon button with a tooltip.
+- `src/helpers/traits.rs`: extension traits for platform widgets, named `Prb<Widget>Ext` (`PrbComboRowExt`, since libadwaita has its own `ComboRowExt`).
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Work that needs it runs through `run_blocking`.
 - `src/controls/icon.rs`: `PrbIconRow`, a row that picks a symbolic icon from a searchable popover.
@@ -56,7 +56,8 @@ Follow the [HIG](https://developer.gnome.org/hig/) for wording and presentation.
 - Use `pill` only for a primary text button in open space.
 - Outside header bars a button has an icon or a label, not both. Buttons side by side are the same width, and a window uses at most two widths.
 - Make a button insensitive rather than showing an error after a click.
-- Show a validation message only for an entered value that is wrong, such as a name already taken, in the title of its entry row as it is typed ("Name (Already Exists)"), with the `error` style class on the row and no separate label. A missing value gets no message: the insensitive button covers it, and a message would appear before its field is reached.
+- Show a validation message only for an entered value that is wrong, such as a name already taken, in the title of its entry row as it is typed ("Name (Already Exists)"), with the `error` style class on the row and no separate label. A required row's title ends with "(Required)", and it calls `mark_required`. A missing value gets no message: the insensitive button covers it, and a message would appear before its field is reached.
+- An entry row's title is its placeholder: add no other.
 - Open a dialog only for a user action. The launch tours and the automatic update prompt are the exceptions.
 
 ## Icons
