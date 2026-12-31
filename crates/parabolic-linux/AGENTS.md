@@ -17,7 +17,7 @@ Choose what the platform provides (GTK, libadwaita, GLib and `gio`) first. Use a
 - `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, for waits that need a dialog: a spinner, or a progress bar once `set_fraction` is called. `connect_cancel` adds a Cancel button to the header bar, which Esc also triggers; without it there is no button and Esc does nothing. Work that needs it runs through `run_blocking`.
 - `src/controls/icon.rs`: `PrbIconRow`, a row that picks a symbolic icon from a searchable popover.
-- `src/views/keyring.rs`: `PrbKeyringDialog`, the credential list, with `PrbCredentialPage` (`src/views/keyring/credential.rs`) beside it to edit one or add a new one.
+- `src/views/keyring.rs`: `PrbKeyringDialog`, the credential list, with `PrbCredentialPage` beside it to edit one or add a new one.
 - `src/controls/markdown.rs`: `PrbMarkdownDialog`, Markdown with one action button in the header bar, for release notes. A `cancellable` one also has Cancel, which takes the focus, and no default widget; `set_link` adds a link below the text. Its labels hold no links, only that `gtk::LinkButton`: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader is reading it. `appstream` keeps only the tags `adw::AboutDialog` accepts.
 
 ## Widgets and subclassing

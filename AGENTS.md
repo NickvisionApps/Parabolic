@@ -27,9 +27,9 @@ Each platform has its own front end over the same core. Core calls are synchrono
 Shared by the front ends:
 
 - Keep app logic in `parabolic-core`; front ends only present it and call it.
-- Views live in `src/views/`, with a module per window or view. A dialog that only one view opens can be a private type in that view's module.
+- Views live in `src/views/`, with a module per window or view. A dialog or pane tied to one view lives in its module, never its own file.
 - Reusable pieces live in `src/controls/`. They can include dialogs, if those are generic and do not rely on the backend (the app logic and settings in `parabolic-core`). They can use `translation`.
-- Name `.rs` files with one word, never with underscores. Group controls by subject in one module, such as `controls/icon.rs` or `controls/credential.rs`, not a file per control.
+- Name `.rs` files with one word, never with underscores. Group controls by subject in one module, such as `controls/icon.rs` or `controls/settings.rs`, not a file per control.
 - Show a loading dialog as soon as slow work starts, except keyring calls. Never time or delay a call or its dialog.
 - Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.

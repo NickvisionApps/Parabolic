@@ -16,7 +16,7 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - `src/helpers/traits.rs`: extension traits on `windows-reactor` types.
 - `src/controls/settings.rs`: `SettingsLayout` (a page's title and scrolling column of cards), `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/loading.rs`: `LoadingDialog`, a spinner, or a progress bar once `progress` is above 0.
-- `src/views/keyring.rs`: `KeyringPage`, a `CredentialCard` per credential, added and edited in `CredentialDialog`, both from `src/controls/credential.rs`.
+- `src/views/keyring.rs`: `KeyringPage`, a card per credential, added and edited in a dialog.
 - `src/controls/status.rs`: `StatusPage`, a centered icon, title, subtitle and content of any width, for empty states.
 - `src/controls/icon.rs`: `IconPicker`, a button that picks one of the glyphs in `resources/windows/glyphs.txt` (a code and a name per line) from a searchable flyout.
 - `src/controls/error.rs`: `ErrorDialog`, which shows every error.
@@ -27,12 +27,12 @@ Choose what the platform provides (WinUI, `windows-reactor` and the Windows APIs
 - Each view is a `Component` with its own `...Message` enum, handled in `update` and built in `view`.
 - `update` only matches the message and calls its method, passing its values, and `context` only if needed. Name the method for a command (a `...Requested` or `...Cleared` variant from a button) after what it does (`add_argument` for `AddRequested`), and any other `on_` and the variant (`on_dialog_closed` for `DialogClosed`). A message that covers several actions, such as a menu's `...ItemClicked` key or the dialog that `DialogClosed` closed, is matched in `update` itself, each arm calling its own method (`open_issues`). An arm that is already a single step, such as opening a dialog, stays inline. Each handler gets its own method, even if it is one line, an exception to the root rule on single-use helpers. An arm with nothing to do stays `{}`.
 - A new control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` building the element and a `From` impl that calls `view()`, never a free function that returns an element.
-- `windows-reactor` elements are declarations written as builder chains, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
-- Build the whole element tree inline in `view`, without helper functions or local variables for parts of it. Controls in `src/controls/` are the exception.
+- `windows-reactor` elements are builder-chain declarations, not objects set up step by step, so the root rule putting shared control setup in an extension trait does not apply to repeated properties, such as an icon button's glyph, name and tooltip: write them at each element. A trait is for logic, such as `ComboBoxExt` listing an enum's `VARIANTS`.
+- Build the whole element tree inline in `view`, without helper functions or local variables for parts of it. What one view builds in one place is not a control, unless it is generic.
 - rustfmt silently leaves a view block unformatted when a string is too long for its line, and `cargo fmt --check` still passes. After changing views, and before Clippy, format them through a script kept outside the repository:
   - for each `.rs` file, swap strings over 60 characters for 60-character placeholders, run `rustfmt --edition 2024` on the result and restore them (shorter placeholders join calls that the real strings keep wrapped);
-  - a block nested too deeply for that stays unformatted, such as the legal disclaimer in `MainView`: after changing one, format the file with 50-character placeholders and copy only that block back;
-  - run `cargo fmt --all`, then check that only whitespace, commas, braces and semicolons changed and that no line over 100 characters holds anything but a string that cannot be wrapped.
+  - after changing a block too deep for that, such as the legal disclaimer in `MainView`, copy back only that block, formatted with 50-character placeholders, or else only `view`, formatted with `max_width=140` and the other widths at their 100 values (the `KeyringPage` dialog);
+  - run `cargo fmt --all`, then check that only whitespace, commas, braces and semicolons changed and that lines over 100 characters are only such strings and blocks.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for events with one.
 - Name message variants for the event that happened (`DialogClosed`, `WindowPlacementChanged`).
 - The root guide's Layout rules apply to every view enum, `...Message`, `...Dialog` and the rest: alphabetize the variants and the matching `match` arms, and put a new one in its place, not at the end.

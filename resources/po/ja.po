@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:55-0500\n"
+"POT-Creation-Date: 2026-12-31 18:21-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -169,9 +169,9 @@ msgid "Search icons…"
 msgstr "履歴を検索"
 
 #: crates/parabolic-linux/src/controls/icon.rs:142
-#: crates/parabolic-linux/src/views/keyring.rs:166
-#: crates/parabolic-macos/src/views/keyring.rs:287
-#: crates/parabolic-windows/src/views/keyring.rs:408
+#: crates/parabolic-linux/src/views/keyring.rs:481
+#: crates/parabolic-macos/src/views/keyring.rs:638
+#: crates/parabolic-windows/src/views/keyring.rs:409
 #, fuzzy
 msgid "No Results Found"
 msgstr "認証情報が見つかりません"
@@ -185,55 +185,55 @@ msgstr ""
 
 #: crates/parabolic-linux/src/controls/icon.rs:166
 #: crates/parabolic-macos/src/controls/icon.rs:300
-#: crates/parabolic-macos/src/views/keyring.rs:126
+#: crates/parabolic-macos/src/views/keyring.rs:477
 msgid "Icon"
 msgstr ""
 
 #: crates/parabolic-linux/src/controls/loading.rs:100
 #: crates/parabolic-linux/src/controls/markdown.rs:135
-#: crates/parabolic-linux/src/views/keyring/credential.rs:142
-#: crates/parabolic-linux/src/views/keyring/credential.rs:536
+#: crates/parabolic-linux/src/views/keyring.rs:142
+#: crates/parabolic-linux/src/views/keyring.rs:753
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:130
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:439
 #: crates/parabolic-macos/src/controls/loading.rs:121
 #: crates/parabolic-macos/src/controls/markdown.rs:386
-#: crates/parabolic-macos/src/views/keyring.rs:504
+#: crates/parabolic-macos/src/views/keyring.rs:1229
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:685
-#: crates/parabolic-windows/src/controls/credential.rs:404
 #: crates/parabolic-windows/src/controls/loading.rs:84
-#: crates/parabolic-windows/src/views/keyring.rs:516
+#: crates/parabolic-windows/src/views/keyring.rs:644
+#: crates/parabolic-windows/src/views/keyring.rs:670
 #: crates/parabolic-windows/src/views/main.rs:790
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:347
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:148
+#: crates/parabolic-linux/src/views/keyring.rs:148
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:300
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:352
-#: crates/parabolic-macos/src/views/keyring.rs:294
+#: crates/parabolic-macos/src/views/keyring.rs:645
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/controls/credential.rs:400
-#: crates/parabolic-windows/src/views/keyring.rs:365
-#: crates/parabolic-windows/src/views/keyring.rs:395
+#: crates/parabolic-windows/src/views/keyring.rs:366
+#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-windows/src/views/keyring.rs:640
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:224
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:344
 msgid "Add"
 msgstr "追加"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:184
-#: crates/parabolic-windows/src/controls/credential.rs:275
+#: crates/parabolic-linux/src/views/keyring.rs:184
+#: crates/parabolic-windows/src/views/keyring.rs:530
 msgid "Username"
 msgstr "ユーザー名"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:198
-#: crates/parabolic-windows/src/controls/credential.rs:282
+#: crates/parabolic-linux/src/views/keyring.rs:198
+#: crates/parabolic-windows/src/views/keyring.rs:544
 msgid "Password"
 msgstr "パスワード"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:197
-#: crates/parabolic-linux/src/views/keyring/credential.rs:427
+#: crates/parabolic-linux/src/views/keyring.rs:197
+#: crates/parabolic-linux/src/views/keyring.rs:644
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:75
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:86
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:405
@@ -241,123 +241,123 @@ msgstr "パスワード"
 msgid "{0} (Required)"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:219
-#: crates/parabolic-windows/src/controls/credential.rs:290
+#: crates/parabolic-linux/src/views/keyring.rs:219
+#: crates/parabolic-windows/src/views/keyring.rs:598
 msgid "URL"
 msgstr "URL"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:232
+#: crates/parabolic-linux/src/views/keyring.rs:232
 msgid "Apply"
 msgstr "適用"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:241
-#: crates/parabolic-linux/src/views/keyring/credential.rs:251
-#: crates/parabolic-windows/src/controls/credential.rs:297
+#: crates/parabolic-linux/src/views/keyring.rs:241
+#: crates/parabolic-linux/src/views/keyring.rs:251
+#: crates/parabolic-windows/src/views/keyring.rs:609
 msgid "Note"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:266
+#: crates/parabolic-linux/src/views/keyring.rs:266
 msgid "Created"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:269
+#: crates/parabolic-linux/src/views/keyring.rs:269
 #, fuzzy
 msgid "Modified"
 msgstr "編集"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:274
-#: crates/parabolic-linux/src/views/keyring/credential.rs:537
+#: crates/parabolic-linux/src/views/keyring.rs:274
+#: crates/parabolic-linux/src/views/keyring.rs:754
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:440
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:541
-#: crates/parabolic-macos/src/views/keyring.rs:295
-#: crates/parabolic-macos/src/views/keyring.rs:500
+#: crates/parabolic-macos/src/views/keyring.rs:646
+#: crates/parabolic-macos/src/views/keyring.rs:1225
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:226
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:681
-#: crates/parabolic-windows/src/controls/credential.rs:114
-#: crates/parabolic-windows/src/controls/credential.rs:137
-#: crates/parabolic-windows/src/views/keyring.rs:515
+#: crates/parabolic-windows/src/views/keyring.rs:462
+#: crates/parabolic-windows/src/views/keyring.rs:467
+#: crates/parabolic-windows/src/views/keyring.rs:669
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:265
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:362
 msgid "Remove"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:293
+#: crates/parabolic-linux/src/views/keyring.rs:293
 #, fuzzy
 msgid "No Credential Selected"
 msgstr "資格情報なし"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:423
+#: crates/parabolic-linux/src/views/keyring.rs:413
+#: crates/parabolic-linux/src/views/keyring.rs:511
+#: crates/parabolic-windows/src/views/keyring.rs:359
+#: crates/parabolic-windows/src/views/keyring.rs:370
+#: crates/parabolic-windows/src/views/keyring.rs:387
+#: crates/parabolic-windows/src/views/keyring.rs:400
+#: crates/parabolic-windows/src/views/keyring.rs:483
+msgid "Add Credential"
+msgstr "認証情報の追加"
+
+#: crates/parabolic-linux/src/views/keyring.rs:422
+#, fuzzy
+msgid "Search"
+msgstr "検索..."
+
+#: crates/parabolic-linux/src/views/keyring.rs:426
+#: crates/parabolic-macos/src/views/keyring.rs:618
+#: crates/parabolic-windows/src/views/keyring.rs:349
+#: crates/parabolic-windows/src/views/keyring.rs:350
+#, fuzzy
+msgid "Search credentials…"
+msgstr "手動で認証情報を入力する"
+
+#: crates/parabolic-linux/src/views/keyring.rs:492
+#: crates/parabolic-linux/src/views/keyring.rs:532
+#: crates/parabolic-linux/src/views/keyring.rs:865
+#: crates/parabolic-linux/src/views/main.rs:109
+#: crates/parabolic-linux/src/views/main.rs:498
+#: crates/parabolic-macos/src/views/keyring.rs:604
+#: crates/parabolic-windows/src/views/keyring.rs:333
+#: crates/parabolic-windows/src/views/main.rs:597
+msgid "Keyring"
+msgstr "キーリング"
+
+#: crates/parabolic-linux/src/views/keyring.rs:525
+#: crates/parabolic-windows/src/views/keyring.rs:379
+msgid "No Credentials"
+msgstr "資格情報なし"
+
+#: crates/parabolic-linux/src/views/keyring.rs:640
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
 #, fuzzy
 msgid "Name (Already Exists)"
 msgstr "名前(すでに存在)"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:428
+#: crates/parabolic-linux/src/views/keyring.rs:645
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:76
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:406
-#: crates/parabolic-windows/src/controls/credential.rs:268
+#: crates/parabolic-windows/src/views/keyring.rs:505
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:289
 msgid "Name"
 msgstr "名前"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:530
-#: crates/parabolic-macos/src/views/keyring.rs:494
-#: crates/parabolic-windows/src/views/keyring.rs:502
+#: crates/parabolic-linux/src/views/keyring.rs:747
+#: crates/parabolic-macos/src/views/keyring.rs:1219
+#: crates/parabolic-windows/src/views/keyring.rs:656
 #, fuzzy
 msgid "Remove Credential?"
 msgstr "資格情報を削除しますか？"
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:532
-#: crates/parabolic-macos/src/views/keyring.rs:496
-#: crates/parabolic-windows/src/views/keyring.rs:506
+#: crates/parabolic-linux/src/views/keyring.rs:749
+#: crates/parabolic-macos/src/views/keyring.rs:1221
+#: crates/parabolic-windows/src/views/keyring.rs:660
 #, c++-format
 msgid "“{0}” will be removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring/credential.rs:648
-#: crates/parabolic-linux/src/views/keyring.rs:177
-#: crates/parabolic-linux/src/views/keyring.rs:217
-#: crates/parabolic-linux/src/views/main.rs:109
-#: crates/parabolic-linux/src/views/main.rs:498
-#: crates/parabolic-macos/src/views/keyring.rs:253
-#: crates/parabolic-windows/src/views/keyring.rs:332
-#: crates/parabolic-windows/src/views/main.rs:597
-msgid "Keyring"
-msgstr "キーリング"
-
-#: crates/parabolic-linux/src/views/keyring/credential.rs:719
-#: crates/parabolic-macos/src/views/keyring.rs:133
+#: crates/parabolic-linux/src/views/keyring.rs:936
+#: crates/parabolic-macos/src/views/keyring.rs:484
 msgid "New Credential"
 msgstr "新しい認証情報"
-
-#: crates/parabolic-linux/src/views/keyring.rs:98
-#: crates/parabolic-linux/src/views/keyring.rs:196
-#: crates/parabolic-windows/src/controls/credential.rs:380
-#: crates/parabolic-windows/src/views/keyring.rs:358
-#: crates/parabolic-windows/src/views/keyring.rs:369
-#: crates/parabolic-windows/src/views/keyring.rs:386
-#: crates/parabolic-windows/src/views/keyring.rs:399
-msgid "Add Credential"
-msgstr "認証情報の追加"
-
-#: crates/parabolic-linux/src/views/keyring.rs:107
-#, fuzzy
-msgid "Search"
-msgstr "検索..."
-
-#: crates/parabolic-linux/src/views/keyring.rs:111
-#: crates/parabolic-macos/src/views/keyring.rs:267
-#: crates/parabolic-windows/src/views/keyring.rs:348
-#: crates/parabolic-windows/src/views/keyring.rs:349
-#, fuzzy
-msgid "Search credentials…"
-msgstr "手動で認証情報を入力する"
-
-#: crates/parabolic-linux/src/views/keyring.rs:210
-#: crates/parabolic-windows/src/views/keyring.rs:378
-msgid "No Credentials"
-msgstr "資格情報なし"
 
 #: crates/parabolic-linux/src/views/main.rs:104
 #: crates/parabolic-windows/src/views/main.rs:546
@@ -483,7 +483,7 @@ msgid "Version {0}"
 msgstr "バージョン: {0}"
 
 #: crates/parabolic-linux/src/views/main.rs:260
-#: crates/parabolic-macos/src/views/keyring.rs:308
+#: crates/parabolic-macos/src/views/keyring.rs:659
 #: crates/parabolic-macos/src/views/main.rs:371
 #: crates/parabolic-macos/src/views/main.rs:442
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:310
@@ -1225,7 +1225,7 @@ msgid "Edit Argument"
 msgstr "新しい認証情報"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:335
-#: crates/parabolic-windows/src/controls/credential.rs:402
+#: crates/parabolic-windows/src/views/keyring.rs:642
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
 msgid "Save"
 msgstr "保存"
@@ -1253,8 +1253,8 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:532
 #: crates/parabolic-macos/src/delegate.rs:192
-#: crates/parabolic-windows/src/controls/credential.rs:107
-#: crates/parabolic-windows/src/controls/credential.rs:136
+#: crates/parabolic-windows/src/views/keyring.rs:454
+#: crates/parabolic-windows/src/views/keyring.rs:459
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:241
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:252
 msgid "Edit"
@@ -1405,80 +1405,80 @@ msgstr "デバッグ情報をコピー"
 msgid "Report a Bug"
 msgstr "バグを報告"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:215
-#: crates/parabolic-macos/src/views/keyring/credential.rs:219
+#: crates/parabolic-macos/src/views/keyring.rs:233
+#: crates/parabolic-macos/src/views/keyring.rs:237
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:253
 #, fuzzy
 msgid "Required"
 msgstr "パスワード"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:221
-#: crates/parabolic-windows/src/controls/credential.rs:291
+#: crates/parabolic-macos/src/views/keyring.rs:239
+#: crates/parabolic-windows/src/views/keyring.rs:599
 msgid "https://example.com"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:224
+#: crates/parabolic-macos/src/views/keyring.rs:242
 #, fuzzy
 msgid "Optional"
 msgstr "オプション"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:228
-#: crates/parabolic-macos/src/views/keyring/credential.rs:372
-#: crates/parabolic-macos/src/views/keyring/credential.rs:715
-#: crates/parabolic-windows/src/controls/credential.rs:327
+#: crates/parabolic-macos/src/views/keyring.rs:246
+#: crates/parabolic-macos/src/views/keyring.rs:390
+#: crates/parabolic-macos/src/views/keyring.rs:1120
+#: crates/parabolic-windows/src/views/keyring.rs:564
 #, fuzzy
 msgid "Show Password"
 msgstr "新しいパスワード"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:257
-#: crates/parabolic-windows/src/controls/credential.rs:370
+#: crates/parabolic-macos/src/views/keyring.rs:275
+#: crates/parabolic-windows/src/views/keyring.rs:627
 msgid "A credential with that name already exists."
 msgstr "これと同じ名前の資格情報がすでに存在します。"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:270
+#: crates/parabolic-macos/src/views/keyring.rs:288
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:284
 #, fuzzy
 msgid "Name:"
 msgstr "名前"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:271
+#: crates/parabolic-macos/src/views/keyring.rs:289
 msgid "Icon:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:272
+#: crates/parabolic-macos/src/views/keyring.rs:290
 #, fuzzy
 msgid "User Name:"
 msgstr "ユーザー名"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:273
+#: crates/parabolic-macos/src/views/keyring.rs:291
 #, fuzzy
 msgid "Password:"
 msgstr "パスワード"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:274
+#: crates/parabolic-macos/src/views/keyring.rs:292
 msgid "URL:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:275
+#: crates/parabolic-macos/src/views/keyring.rs:293
 msgid "Note:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:276
+#: crates/parabolic-macos/src/views/keyring.rs:294
 msgid "Created:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:277
+#: crates/parabolic-macos/src/views/keyring.rs:295
 #, fuzzy
 msgid "Modified:"
 msgstr "編集"
 
-#: crates/parabolic-macos/src/views/keyring/credential.rs:366
-#: crates/parabolic-windows/src/controls/credential.rs:325
+#: crates/parabolic-macos/src/views/keyring.rs:384
+#: crates/parabolic-windows/src/views/keyring.rs:562
 #, fuzzy
 msgid "Hide Password"
 msgstr "パスワードを設定"
 
-#: crates/parabolic-macos/src/views/keyring.rs:261
+#: crates/parabolic-macos/src/views/keyring.rs:612
 msgid "Saved credentials can be chosen when adding a download."
 msgstr ""
 
@@ -1639,42 +1639,6 @@ msgstr "言語"
 msgid "Theme:"
 msgstr "テーマ"
 
-#: crates/parabolic-windows/src/controls/credential.rs:123
-#, c++-format
-msgid "Created: {0}"
-msgstr ""
-
-#: crates/parabolic-windows/src/controls/credential.rs:125
-#, fuzzy, c++-format
-msgid "Modified: {0}"
-msgstr "編集"
-
-#: crates/parabolic-windows/src/controls/credential.rs:269
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
-#, fuzzy
-msgid "Enter a name"
-msgstr "名前を入力"
-
-#: crates/parabolic-windows/src/controls/credential.rs:276
-#, fuzzy
-msgid "Enter a username"
-msgstr "ユーザー名を入力"
-
-#: crates/parabolic-windows/src/controls/credential.rs:283
-#, fuzzy
-msgid "Enter a password"
-msgstr "パスワードを入力"
-
-#: crates/parabolic-windows/src/controls/credential.rs:298
-#, fuzzy
-msgid "Enter a note"
-msgstr "引数をここに入力"
-
-#: crates/parabolic-windows/src/controls/credential.rs:382
-#, fuzzy
-msgid "Edit Credential"
-msgstr "認証情報の追加"
-
 #: crates/parabolic-windows/src/controls/settings.rs:95
 msgid "On"
 msgstr "オン"
@@ -1683,9 +1647,45 @@ msgstr "オン"
 msgid "Off"
 msgstr "オフ"
 
-#: crates/parabolic-windows/src/views/keyring.rs:380
+#: crates/parabolic-windows/src/views/keyring.rs:381
 msgid "Save usernames and passwords for sites that require you to sign in."
 msgstr ""
+
+#: crates/parabolic-windows/src/views/keyring.rs:428
+#, c++-format
+msgid "Created: {0}"
+msgstr ""
+
+#: crates/parabolic-windows/src/views/keyring.rs:433
+#, fuzzy, c++-format
+msgid "Modified: {0}"
+msgstr "編集"
+
+#: crates/parabolic-windows/src/views/keyring.rs:485
+#, fuzzy
+msgid "Edit Credential"
+msgstr "認証情報の追加"
+
+#: crates/parabolic-windows/src/views/keyring.rs:506
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
+#, fuzzy
+msgid "Enter a name"
+msgstr "名前を入力"
+
+#: crates/parabolic-windows/src/views/keyring.rs:531
+#, fuzzy
+msgid "Enter a username"
+msgstr "ユーザー名を入力"
+
+#: crates/parabolic-windows/src/views/keyring.rs:545
+#, fuzzy
+msgid "Enter a password"
+msgstr "パスワードを入力"
+
+#: crates/parabolic-windows/src/views/keyring.rs:610
+#, fuzzy
+msgid "Enter a note"
+msgstr "引数をここに入力"
 
 #: crates/parabolic-windows/src/views/main.rs:592
 msgid "Home"

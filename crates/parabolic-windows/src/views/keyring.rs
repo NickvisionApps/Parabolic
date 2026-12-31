@@ -1,11 +1,11 @@
 use crate::{
     controls::{
-        credential::{CredentialCard, CredentialDialog},
         error::ErrorDialog,
-        settings::ContentAlignment,
+        icon::IconPicker,
+        settings::{ContentAlignment, SettingsCard},
         status::StatusPage,
     },
-    helpers::traits::DateTimeFormatterExt,
+    helpers::traits::{DateTimeFormatterExt, FontIconExt},
 };
 use parabolic_core::{
     keyring::{self, Credential},
@@ -16,8 +16,9 @@ use windows::Globalization::DateTimeFormatting::DateTimeFormatter;
 use windows_reactor::{
     Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, FontIcon, FontWeight, Grid, GridLength, Orientation,
-    ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock, TextBox, TextWrapping, Thickness,
-    TooltipExt, View, ViewContext, keyed,
+    PasswordBox, PasswordRevealMode, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock,
+    TextBox, TextWrapping, ThemeBrush, Thickness, TooltipExt, VerticalAlignment, View, ViewContext,
+    keyed,
 };
 
 #[derive(Debug)]
@@ -419,30 +420,53 @@ impl Component for KeyringPage {
                                     .spacing(4.0)
                                     .margin(Thickness::new(24.0, 0.0, 24.0, 24.0))
                                     .keyed_children(found.into_iter().map(|credential| {
+                                        let mut description = credential.username().to_owned();
+                                        if !description.is_empty() {
+                                            description.push('\n');
+                                        }
+                                        description.push_str(&translation::_f(
+                                            "Created: {0}",
+                                            &[&DateTimeFormatter::date_text(credential.created_on())],
+                                        ));
+                                        description.push_str(" · ");
+                                        description.push_str(&translation::_f(
+                                            "Modified: {0}",
+                                            &[&DateTimeFormatter::date_text(credential.modified_on())],
+                                        ));
                                         keyed(
                                             credential.id(),
-                                            CredentialCard::new()
+                                            SettingsCard::new()
+                                                .icon(
+                                                    FontIcon::new()
+                                                        .code_or(credential.icon(), "E8D7")
+                                                        .font_size(20.0),
+                                                )
+                                                .header(credential.name())
+                                                .description(description)
                                                 .content_alignment(*alignment)
-                                                .enabled(!self.busy)
-                                                .icon(credential.icon())
-                                                .name(credential.name())
-                                                .username(credential.username())
-                                                .created(DateTimeFormatter::date_text(
-                                                    credential.created_on(),
-                                                ))
-                                                .modified(DateTimeFormatter::date_text(
-                                                    credential.modified_on(),
-                                                ))
-                                                .on_edit(context.message(
-                                                    KeyringPageMessage::EditRequested(
-                                                        credential.id().to_owned(),
-                                                    ),
-                                                ))
-                                                .on_remove(context.message(
-                                                    KeyringPageMessage::RemoveRequested(
-                                                        credential.id().to_owned(),
-                                                    ),
-                                                )),
+                                                .content(
+                                                    StackPanel::new()
+                                                        .orientation(Orientation::Horizontal)
+                                                        .spacing(8.0)
+                                                        .children((
+                                                            Button::new()
+                                                                .is_enabled(!self.busy)
+                                                                .automation_name(translation::_g("Edit"))
+                                                                .content(FontIcon::new().glyph("\u{E70F}").font_size(16.0))
+                                                                .on_click(context.message(KeyringPageMessage::EditRequested(
+                                                                    credential.id().to_owned(),
+                                                                )))
+                                                                .tooltip(translation::_g("Edit")),
+                                                            Button::new()
+                                                                .is_enabled(!self.busy)
+                                                                .automation_name(translation::_g("Remove"))
+                                                                .content(FontIcon::new().glyph("\u{E738}").font_size(16.0))
+                                                                .on_click(context.message(KeyringPageMessage::RemoveRequested(
+                                                                    credential.id().to_owned(),
+                                                                )))
+                                                                .tooltip(translation::_g("Remove")),
+                                                        )),
+                                                ),
                                         )
                                     })),
                             ),
@@ -450,46 +474,176 @@ impl Component for KeyringPage {
                 },
             ))
             .content_dialog(match &self.dialog {
-                Some(KeyringPageDialog::Add | KeyringPageDialog::Edit(_)) => {
-                    CredentialDialog::new()
-                        .is_new(matches!(self.dialog, Some(KeyringPageDialog::Add)))
-                        .loading(
-                            matches!(self.dialog, Some(KeyringPageDialog::Edit(_)))
-                                && self.stored_password.is_none(),
+                Some(dialog @ (KeyringPageDialog::Add | KeyringPageDialog::Edit(_))) => {
+                    let is_new = matches!(dialog, KeyringPageDialog::Add);
+                    let loading = !is_new && self.stored_password.is_none();
+                    ContentDialog::new()
+                        .is_open(true)
+                        .title(if is_new {
+                            translation::_g("Add Credential")
+                        } else {
+                            translation::_g("Edit Credential")
+                        })
+                        .content(
+                            ScrollViewer::new()
+                                .horizontal_scroll_bar_visibility(ScrollBarVisibility::Disabled)
+                                .vertical_scroll_bar_visibility(ScrollBarVisibility::Auto)
+                                .content(
+                                    StackPanel::new()
+                                        .width(400.0)
+                                        .spacing(12.0)
+                                        .margin(Thickness::new(0.0, 0.0, 16.0, 0.0))
+                                        .children(
+                                            [
+                                                View::from(
+                                                    Grid::new()
+                                                        .columns([GridLength::STAR, GridLength::Auto])
+                                                        .column_spacing(8.0)
+                                                        .children((
+                                                            TextBox::new()
+                                                                .grid_column(0)
+                                                                .header(format!("{0} *", translation::_g("Name")))
+                                                                .placeholder_text(translation::_g("Enter a name"))
+                                                                .text(&self.name)
+                                                                .on_text_changed(context.callback(|value: Rc<str>| {
+                                                                    KeyringPageMessage::NameChanged(value.to_string())
+                                                                })),
+                                                            Border::new()
+                                                                .grid_column(1)
+                                                                .vertical_alignment(VerticalAlignment::Bottom)
+                                                                .content(View::from(
+                                                                    IconPicker::new()
+                                                                        .default_icon("E8D7")
+                                                                        .icon(&self.icon)
+                                                                        .search(&self.icon_search)
+                                                                        .on_search_changed(context.callback(|value: Rc<str>| {
+                                                                            KeyringPageMessage::IconSearchChanged(value.to_string())
+                                                                        }))
+                                                                        .on_icon_selected(context.callback(|value: Rc<str>| {
+                                                                            KeyringPageMessage::IconSelected(value.to_string())
+                                                                        })),
+                                                                )),
+                                                        )),
+                                                ),
+                                                View::from(
+                                                    TextBox::new()
+                                                        .header(translation::_g("Username"))
+                                                        .placeholder_text(translation::_g("Enter a username"))
+                                                        .text(&self.username)
+                                                        .on_text_changed(context.callback(|value: Rc<str>| {
+                                                            KeyringPageMessage::UsernameChanged(value.to_string())
+                                                        })),
+                                                ),
+                                                View::from(
+                                                    Grid::new()
+                                                        .columns([GridLength::STAR, GridLength::Auto])
+                                                        .column_spacing(if is_new { 0.0 } else { 8.0 })
+                                                        .children(
+                                                            [View::from(
+                                                                PasswordBox::new()
+                                                                    .header(format!("{0} *", translation::_g("Password")))
+                                                                    .placeholder_text(translation::_g("Enter a password"))
+                                                                    .is_enabled(!loading)
+                                                                    .password(&self.password)
+                                                                    .password_reveal_mode(if is_new {
+                                                                        PasswordRevealMode::Peek
+                                                                    } else if self.revealed {
+                                                                        PasswordRevealMode::Visible
+                                                                    } else {
+                                                                        PasswordRevealMode::Hidden
+                                                                    })
+                                                                    .on_password_changed(context.callback(|value: Rc<str>| {
+                                                                        KeyringPageMessage::PasswordChanged(value.to_string())
+                                                                    })),
+                                                            )]
+                                                            .into_iter()
+                                                            .chain((!is_new).then(|| {
+                                                                let label = if self.revealed {
+                                                                    translation::_g("Hide Password")
+                                                                } else {
+                                                                    translation::_g("Show Password")
+                                                                };
+                                                                View::from(
+                                                                    Border::new()
+                                                                        .grid_column(1)
+                                                                        .vertical_alignment(VerticalAlignment::Bottom)
+                                                                        .content(
+                                                                            Button::new()
+                                                                                .width(32.0)
+                                                                                .height(32.0)
+                                                                                .padding(0.0)
+                                                                                .is_enabled(!loading)
+                                                                                .automation_name(&label)
+                                                                                .content(
+                                                                                    FontIcon::new()
+                                                                                        .glyph(if self.revealed {
+                                                                                            "\u{ED1A}"
+                                                                                        } else {
+                                                                                            "\u{E7B3}"
+                                                                                        })
+                                                                                        .font_size(16.0),
+                                                                                )
+                                                                                .on_click(
+                                                                                    context.message(KeyringPageMessage::RevealRequested),
+                                                                                )
+                                                                                .tooltip(label),
+                                                                        ),
+                                                                )
+                                                            }))
+                                                            .collect::<Vec<View>>(),
+                                                        ),
+                                                ),
+                                                View::from(
+                                                    TextBox::new()
+                                                        .header(translation::_g("URL"))
+                                                        .placeholder_text(translation::_g("https://example.com"))
+                                                        .text(&self.url)
+                                                        .on_text_changed(
+                                                            context.callback(|value: Rc<str>| {
+                                                                KeyringPageMessage::UrlChanged(value.to_string())
+                                                            }),
+                                                        ),
+                                                ),
+                                                View::from(
+                                                    TextBox::new()
+                                                        .header(translation::_g("Note"))
+                                                        .placeholder_text(translation::_g("Enter a note"))
+                                                        .accepts_return(true)
+                                                        .text_wrapping(TextWrapping::Wrap)
+                                                        .height(96.0)
+                                                        .text(&self.note)
+                                                        .on_text_changed(
+                                                            context.callback(|value: Rc<str>| {
+                                                                KeyringPageMessage::NoteChanged(value.to_string())
+                                                            }),
+                                                        ),
+                                                ),
+                                            ]
+                                            .into_iter()
+                                            .chain(self.name_taken.then(|| {
+                                                View::from(
+                                                    TextBlock::new()
+                                                        .text(translation::_g(
+                                                            "A credential with that name already exists.",
+                                                        ))
+                                                        .font_size(12.0)
+                                                        .foreground(ThemeBrush::SystemCritical)
+                                                        .text_wrapping(TextWrapping::Wrap),
+                                                )
+                                            }))
+                                            .collect::<Vec<View>>(),
+                                        ),
+                                ),
                         )
-                        .icon(&self.icon)
-                        .icon_search(&self.icon_search)
-                        .name(&self.name)
-                        .name_taken(self.name_taken)
-                        .username(&self.username)
-                        .password(&self.password)
-                        .revealed(self.revealed)
-                        .on_reveal_requested(context.message(KeyringPageMessage::RevealRequested))
-                        .url(&self.url)
-                        .note(&self.note)
+                        .is_primary_button_enabled(!loading && !self.name.trim().is_empty() && !self.password.trim().is_empty())
+                        .primary_button_text(if is_new {
+                            translation::_g("Add")
+                        } else {
+                            translation::_g("Save")
+                        })
+                        .close_button_text(translation::_g("Cancel"))
+                        .default_button(ContentDialogButton::Primary)
                         .on_closed(context.callback(KeyringPageMessage::DialogClosed))
-                        .on_icon_search_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::IconSearchChanged(value.to_string())
-                        }))
-                        .on_icon_selected(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::IconSelected(value.to_string())
-                        }))
-                        .on_name_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::NameChanged(value.to_string())
-                        }))
-                        .on_username_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::UsernameChanged(value.to_string())
-                        }))
-                        .on_password_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::PasswordChanged(value.to_string())
-                        }))
-                        .on_url_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::UrlChanged(value.to_string())
-                        }))
-                        .on_note_changed(context.callback(|value: Rc<str>| {
-                            KeyringPageMessage::NoteChanged(value.to_string())
-                        }))
-                        .into()
                 }
                 Some(KeyringPageDialog::AddError(error) | KeyringPageDialog::Error(error)) => {
                     ErrorDialog::new()
