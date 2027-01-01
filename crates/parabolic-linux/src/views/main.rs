@@ -303,7 +303,7 @@ impl PrbMainWindow {
                 this.imp().spinner().set_visible(false);
                 match result {
                     Ok(Some(info)) => {
-                        let mut message = if info.owner() == app::REPO_OWNER {
+                        let mut message = if info.component() == app::Component::App {
                             translation::_f("Version {0}", &[info.version()])
                         } else {
                             translation::_f(
@@ -314,7 +314,7 @@ impl PrbMainWindow {
                         if info.is_prerelease() {
                             message = translation::_f("Preview | {0}", &[&message]);
                         }
-                        if info.owner() == app::REPO_OWNER {
+                        if info.component() == app::Component::App {
                             message += "\n\n";
                             message += &translation::_p(
                                 "AppName",
@@ -323,24 +323,30 @@ impl PrbMainWindow {
                         }
                         let dialog = PrbMarkdownDialog::new(
                             "software-update-available-symbolic",
-                            &match info.owner() {
-                                "denoland" => "Deno".to_owned(),
-                                "yt-dlp" => "yt-dlp".to_owned(),
-                                _ => translation::_p("AppName", "Parabolic"),
+                            &match info.component() {
+                                app::Component::App => translation::_p("AppName", "Parabolic"),
+                                app::Component::Deno => "Deno".to_owned(),
+                                app::Component::Ytdlp => "yt-dlp".to_owned(),
                             },
                             &message,
                             info.changelog(),
                             &translation::_g("Download"),
                             true,
                         );
-                        dialog.set_link(&translation::_g("View on GitHub"), &info.release_url());
+                        dialog.set_link(&translation::_g("View on GitHub"), info.release_url());
                         if dialog.choose(&this).await {
                             let dialog = PrbLoadingDialog::new(
                                 "folder-download-symbolic",
-                                &match info.owner() {
-                                    "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
-                                    "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
-                                    _ => translation::_p("AppName", "Updating Parabolic"),
+                                &match info.component() {
+                                    app::Component::App => {
+                                        translation::_p("AppName", "Updating Parabolic")
+                                    }
+                                    app::Component::Deno => {
+                                        translation::_f("Updating {0}", &[&"Deno"])
+                                    }
+                                    app::Component::Ytdlp => {
+                                        translation::_f("Updating {0}", &[&"yt-dlp"])
+                                    }
                                 },
                                 &translation::_g("Downloading the new version…"),
                             );
@@ -380,7 +386,7 @@ impl PrbMainWindow {
                             if !token.is_cancelled() {
                                 match result {
                                     Ok(path) => {
-                                        if info.owner() == app::REPO_OWNER {
+                                        if info.component() == app::Component::App {
                                             match gio::spawn_blocking(move || {
                                                 let target = PathBuf::from(
                                                     env::var_os("APPIMAGE")
@@ -408,7 +414,9 @@ impl PrbMainWindow {
                                                     .title(translation::_f(
                                                         "{0} was updated to {1}",
                                                         &[
-                                                            &if info.owner() == "denoland" {
+                                                            &if info.component()
+                                                                == app::Component::Deno
+                                                            {
                                                                 "Deno"
                                                             } else {
                                                                 "yt-dlp"

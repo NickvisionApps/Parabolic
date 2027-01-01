@@ -103,10 +103,10 @@ define_class!(
                 let token = CancellationToken::new();
                 let view_controller = LoadingViewController::new(
                     ns_string!("desktopcomputer.and.arrow.down"),
-                    match info.owner() {
-                        "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
-                        "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
-                        _ => translation::_p("AppName", "Updating Parabolic"),
+                    match info.component() {
+                        app::Component::App => translation::_p("AppName", "Updating Parabolic"),
+                        app::Component::Deno => translation::_f("Updating {0}", &[&"Deno"]),
+                        app::Component::Ytdlp => translation::_f("Updating {0}", &[&"yt-dlp"]),
                     },
                     translation::_g("Downloading the new version…"),
                     self.mtm(),
@@ -139,7 +139,7 @@ define_class!(
                         if !token.is_cancelled() {
                             match result {
                                 Ok(path) => {
-                                    if info.owner() == app::REPO_OWNER {
+                                    if info.component() == app::Component::App {
                                         if NSURL::from_file_path(&path).is_some_and(|url| {
                                             NSWorkspace::sharedWorkspace().openURL(&url)
                                         }) {
@@ -152,7 +152,7 @@ define_class!(
                                             .run(this.window().as_deref());
                                         }
                                     } else {
-                                        let name = if info.owner() == "denoland" {
+                                        let name = if info.component() == app::Component::Deno {
                                             "Deno"
                                         } else {
                                             "yt-dlp"
@@ -272,7 +272,7 @@ impl MainWindowController {
                         Ok(Some(info)) => {
                             if let Some(window) = this.window() {
                                 let mut markdown = String::new();
-                                if info.owner() == app::REPO_OWNER {
+                                if info.component() == app::Component::App {
                                     markdown += &translation::_p(
                                         "AppName",
                                         "Save your work before downloading. When the download finishes, Parabolic will open the disk image and quit. Drag Parabolic to Applications to finish updating.",
@@ -285,7 +285,7 @@ impl MainWindowController {
                                     translation::_g("View on GitHub"),
                                     info.release_url()
                                 );
-                                let mut description = if info.owner() == app::REPO_OWNER {
+                                let mut description = if info.component() == app::Component::App {
                                     translation::_f("Version {0}", &[info.version()])
                                 } else {
                                     translation::_f(
@@ -298,10 +298,10 @@ impl MainWindowController {
                                 }
                                 let view_controller = MarkdownViewController::new(
                                     ns_string!("arrow.down.circle"),
-                                    match info.owner() {
-                                        "denoland" => "Deno".to_owned(),
-                                        "yt-dlp" => "yt-dlp".to_owned(),
-                                        _ => translation::_p("AppName", "Parabolic"),
+                                    match info.component() {
+                                        app::Component::App => translation::_p("AppName", "Parabolic"),
+                                        app::Component::Deno => "Deno".to_owned(),
+                                        app::Component::Ytdlp => "yt-dlp".to_owned(),
                                     },
                                     Some(description),
                                     markdown,

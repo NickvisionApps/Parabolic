@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 18:21-0500\n"
+"POT-Creation-Date: 2026-12-31 20:19-0500\n"
 "PO-Revision-Date: 2026-11-27 16:51+0000\n"
 "Last-Translator: Ricardo Simões "
 "<ricardosimoes@users.noreply.hosted.weblate.org>\n"
@@ -314,7 +314,7 @@ msgstr "Usar credenciais manuais"
 #: crates/parabolic-linux/src/views/keyring.rs:532
 #: crates/parabolic-linux/src/views/keyring.rs:865
 #: crates/parabolic-linux/src/views/main.rs:109
-#: crates/parabolic-linux/src/views/main.rs:498
+#: crates/parabolic-linux/src/views/main.rs:506
 #: crates/parabolic-macos/src/views/keyring.rs:604
 #: crates/parabolic-windows/src/views/keyring.rs:333
 #: crates/parabolic-windows/src/views/main.rs:597
@@ -365,18 +365,18 @@ msgid "Check for Updates"
 msgstr "Verificar se existem atualizações"
 
 #: crates/parabolic-linux/src/views/main.rs:113
-#: crates/parabolic-linux/src/views/main.rs:502
+#: crates/parabolic-linux/src/views/main.rs:510
 #: crates/parabolic-linux/src/views/preferences.rs:36
 msgid "Preferences"
 msgstr "Preferências"
 
 #: crates/parabolic-linux/src/views/main.rs:117
-#: crates/parabolic-linux/src/views/main.rs:506
+#: crates/parabolic-linux/src/views/main.rs:514
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos do Teclado"
 
 #: crates/parabolic-linux/src/views/main.rs:121
-#: crates/parabolic-linux/src/views/main.rs:510
+#: crates/parabolic-linux/src/views/main.rs:518
 #: crates/parabolic-macos/src/delegate.rs:122
 #: crates/parabolic-windows/src/views/main.rs:565
 #, fuzzy
@@ -386,15 +386,15 @@ msgstr "Sobre o Parabolic"
 
 #: crates/parabolic-linux/src/views/main.rs:127
 #: crates/parabolic-linux/src/views/main.rs:168
-#: crates/parabolic-linux/src/views/main.rs:329
-#: crates/parabolic-linux/src/views/main.rs:462
+#: crates/parabolic-linux/src/views/main.rs:327
+#: crates/parabolic-linux/src/views/main.rs:470
 #: crates/parabolic-macos/src/delegate.rs:117
 #: crates/parabolic-macos/src/views/main.rs:210
-#: crates/parabolic-macos/src/views/main.rs:304
+#: crates/parabolic-macos/src/views/main.rs:302
 #: crates/parabolic-windows/src/views/main.rs:439
 #: crates/parabolic-windows/src/views/main.rs:471
 #: crates/parabolic-windows/src/views/main.rs:704
-#: crates/parabolic-windows/src/views/main.rs:785
+#: crates/parabolic-windows/src/views/main.rs:783
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
@@ -524,91 +524,91 @@ msgstr "Transferência"
 msgid "View on GitHub"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:341
 #: crates/parabolic-linux/src/views/main.rs:342
 #: crates/parabolic-macos/src/views/main.rs:107
-#: crates/parabolic-macos/src/views/main.rs:108
 #: crates/parabolic-windows/src/views/main.rs:797
-#: crates/parabolic-windows/src/views/main.rs:798
-#, fuzzy, c++-format
-msgid "Updating {0}"
-msgstr "Atualizar"
-
-#: crates/parabolic-linux/src/views/main.rs:343
-#: crates/parabolic-macos/src/views/main.rs:109
-#: crates/parabolic-windows/src/views/main.rs:799
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "Parabolic"
 
 #: crates/parabolic-linux/src/views/main.rs:345
+#: crates/parabolic-linux/src/views/main.rs:348
+#: crates/parabolic-macos/src/views/main.rs:108
+#: crates/parabolic-macos/src/views/main.rs:109
+#: crates/parabolic-windows/src/views/main.rs:798
+#: crates/parabolic-windows/src/views/main.rs:799
+#, fuzzy, c++-format
+msgid "Updating {0}"
+msgstr "Atualizar"
+
+#: crates/parabolic-linux/src/views/main.rs:351
 #: crates/parabolic-macos/src/views/main.rs:111
 #: crates/parabolic-windows/src/views/main.rs:801
 msgid "Downloading the new version…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:409
+#: crates/parabolic-linux/src/views/main.rs:415
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}"
 msgstr "Atualizar"
 
-#: crates/parabolic-linux/src/views/main.rs:433
+#: crates/parabolic-linux/src/views/main.rs:441
 #: crates/parabolic-macos/src/views/main.rs:331
 #: crates/parabolic-windows/src/views/main.rs:665
 #, fuzzy
 msgid "No Update Available"
 msgstr "Nova atualização disponível"
 
-#: crates/parabolic-linux/src/views/main.rs:463
+#: crates/parabolic-linux/src/views/main.rs:471
 #: crates/parabolic-macos/src/delegate.rs:473
 #: crates/parabolic-windows/src/views/main.rs:709
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "Descarregar vídeo web e áudio."
 
-#: crates/parabolic-linux/src/views/main.rs:471
+#: crates/parabolic-linux/src/views/main.rs:479
 #, fuzzy
 msgid "translator-credits"
 msgstr "Ricardo Simões https://github.com/Ricardo-Simoes"
 
-#: crates/parabolic-linux/src/views/main.rs:474
+#: crates/parabolic-linux/src/views/main.rs:482
 #: crates/parabolic-macos/src/delegate.rs:371
 #: crates/parabolic-windows/src/views/main.rs:551
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Repositório do GitHub"
 
-#: crates/parabolic-linux/src/views/main.rs:475
+#: crates/parabolic-linux/src/views/main.rs:483
 #: crates/parabolic-macos/src/delegate.rs:385
 #: crates/parabolic-windows/src/views/main.rs:556
 msgid "Discussions"
 msgstr "Discussões"
 
-#: crates/parabolic-linux/src/views/main.rs:478
+#: crates/parabolic-linux/src/views/main.rs:486
 #: crates/parabolic-macos/src/views/main.rs:356
 #: crates/parabolic-windows/src/views/main.rs:750
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "Copia Informação de Depuração"
 
-#: crates/parabolic-linux/src/views/main.rs:479
+#: crates/parabolic-linux/src/views/main.rs:487
 #: crates/parabolic-macos/src/views/main.rs:357
 #: crates/parabolic-windows/src/views/main.rs:751
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:496
+#: crates/parabolic-linux/src/views/main.rs:504
 msgctxt "Shortcut"
 msgid "Application"
 msgstr "Aplicação"
 
-#: crates/parabolic-linux/src/views/main.rs:514
+#: crates/parabolic-linux/src/views/main.rs:522
 #: crates/parabolic-macos/src/delegate.rs:186
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:518
+#: crates/parabolic-linux/src/views/main.rs:526
 msgid "Quit"
 msgstr "Desistir"
 

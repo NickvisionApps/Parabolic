@@ -705,6 +705,18 @@ pub fn run(
     let subtitle_type = discovery_options.preferred_subtitle_format();
     let is_youtube = Url::parse(entry.url())
         .is_ok_and(|url| url.host_str().is_some_and(|host| host.contains("youtube")));
+    let output_name = entry
+        .save_filename()
+        .replace('%', "%%")
+        .replace('$', "$%(p|)s%(p|)s");
+    let output_folder = PathBuf::from(
+        entry
+            .save_folder()
+            .to_str()
+            .unwrap_or_default()
+            .replace('%', "%%")
+            .replace('$', "$%(p|)s%(p|)s"),
+    );
     let mut additional: Vec<OsString> = vec![
         "--verbose".into(),
         "--progress".into(),
@@ -720,13 +732,14 @@ pub fn run(
         "--paths".into(),
         OsString::from_iter([OsStr::new("temp:"), entry.save_folder().as_os_str()]),
         "--output".into(),
-        format!("{}.%(ext)s", entry.save_filename()).into(),
+        output_folder.join(format!("{output_name}.%(ext)s")).into(),
         "--output".into(),
-        format!(
-            "chapter:%(section_number)03d - {}.%(ext)s",
-            entry.save_filename()
-        )
-        .into(),
+        OsString::from_iter([
+            OsStr::new("chapter:"),
+            output_folder
+                .join(format!("%(section_number)03d - {output_name}.%(ext)s"))
+                .as_os_str(),
+        ]),
         "--print".into(),
         "after_move:filepath".into(),
     ];

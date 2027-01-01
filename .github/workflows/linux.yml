@@ -71,13 +71,13 @@ jobs:
           sudo mkdir -p "$(pkg-config --variable=libdir gtk4)/gtk-4.0"
           APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 DEPLOY_GTK_VERSION=4 ./linuxdeploy --appdir "$APP_DIR" --plugin gtk
           sed -i '/GDK_BACKEND\|GTK_THEME/d' "$APP_DIR/apprun-hooks/linuxdeploy-plugin-gtk.sh"
-          curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
-          curl -L "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.tar.xz" -o ffmpeg.tar.xz
+          curl -fL "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
+          curl -fL "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.tar.xz" -o ffmpeg.tar.xz
           tar -xf ffmpeg.tar.xz
           cp ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1/bin/* "$APP_DIR/usr/bin/"
-          curl -L "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.arch }}-unknown-linux-gnu.zip" -o deno.zip
+          curl -fL "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.arch }}-unknown-linux-gnu.zip" -o deno.zip
           unzip -o deno.zip -d "$APP_DIR/usr/bin"
-          curl -L "https://github.com/abcfy2/aria2-static-build/releases/download/1.37.0/aria2-${{ matrix.variant.arch }}-linux-musl_static.zip" -o aria2.zip
+          curl -fL "https://github.com/abcfy2/aria2-static-build/releases/download/1.37.0/aria2-${{ matrix.variant.arch }}-linux-musl_static.zip" -o aria2.zip
           unzip -o -j aria2.zip -d aria2
           cp aria2/aria2c "$APP_DIR/usr/bin/aria2c"
           chmod +x "$APP_DIR"/usr/bin/*
@@ -86,7 +86,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
           ARCH: ${{ matrix.variant.arch }}
         run: |
-          curl -L "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${{ matrix.variant.arch }}.AppImage" -o appimagetool
+          curl -fL "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${{ matrix.variant.arch }}.AppImage" -o appimagetool
           chmod +x appimagetool
           ./appimagetool "${{ env.APP_ID }}.AppDir" "${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage"
       - uses: actions/upload-artifact@v7

@@ -32,7 +32,8 @@ VersionInfoProductName={#MyAppName}
 VersionInfoVersion={#MyAppVersion}
 
 UninstallDisplayName={#MyAppName}
-UninstallDisplayIcon={app}\{#MyAppExeName}
+UninstallDisplayIcon={app}\Release\{#MyAppExeName}
+UninstallLogMode=overwrite
 AppPublisher={#MyAppPublisher}
 
 ShowLanguageDialog=yes
@@ -83,36 +84,34 @@ Name: "tamil";                MessagesFile: "compiler:Languages\Tamil.isl"
 italian.LaunchProgram=Esegui %1
 italian.AdditionalIcons=Processi aggiuntivi:
 italian.CreateDesktopIcon=Crea collegamento programma sul &desktop
-italian.CreateQuickLaunchIcon=Crea collegamento programma nella &barra 'Avvio veloce'
 
 [InstallDelete]
-Type: filesandordirs; Name: "{app}\*"
+Type: filesandordirs; Name: "{app}\Release"
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{app}"
+Type: filesandordirs; Name: "{app}\Release"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "yt-dlp.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "aria2c.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "ffmpeg.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "ffplay.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "ffprobe.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "deno.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#MyAppBuildDir}\*"; DestDir: "{app}"; Excludes: "\build,\deps,\examples,\incremental,\.*,*.d,*.exp,*.lib,*.pdb,*.rlib"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "yt-dlp.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "aria2c.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "ffmpeg.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "ffplay.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "ffprobe.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "deno.exe"; DestDir: "{app}\Release"; Flags: ignoreversion
+Source: "{#MyAppBuildDir}\*"; DestDir: "{app}\Release"; Excludes: "\build,\deps,\examples,\incremental,\.*,*.d,*.exp,*.lib,*.pdb,*.rlib"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\icon.ico"; Tasks: quicklaunchicon
-Name: "{commondesktop}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\icon.ico"; Tasks: desktopicon
+Name: "{autoprograms}\{#MyAppShortName}"; Filename: "{app}\Release\{#MyAppExeName}"; IconFilename: "{app}\Release\icon.ico"
+Name: "{commondesktop}\{#MyAppShortName}"; Filename: "{app}\Release\{#MyAppExeName}"; IconFilename: "{app}\Release\icon.ico"; Tasks: desktopicon
 
 [Registry]
 Root: HKCR; Subkey: {#MyAppShortNameLower}; ValueType: "string"; ValueData: "URL:Custom Protocol"; Flags: uninsdeletekey
 Root: HKCR; Subkey: {#MyAppShortNameLower}; ValueType: "string"; ValueName: "URL Protocol"; ValueData: ""
-Root: HKCR; Subkey: "{#MyAppShortNameLower}\DefaultIcon"; ValueType: "string"; ValueData: "{app}\{#MyAppExeName},0"
-Root: HKCR; Subkey: "{#MyAppShortNameLower}\shell\open\command"; ValueType: "string"; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+Root: HKCR; Subkey: "{#MyAppShortNameLower}\DefaultIcon"; ValueType: "string"; ValueData: "{app}\Release\{#MyAppExeName},0"
+Root: HKCR; Subkey: "{#MyAppShortNameLower}\shell\open\command"; ValueType: "string"; ValueData: """{app}\Release\{#MyAppExeName}"" ""%1"""
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent unchecked
+Filename: "{app}\Release\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent unchecked

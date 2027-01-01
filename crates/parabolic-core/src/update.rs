@@ -1,4 +1,4 @@
-use crate::{config::Configure, dependencies, network, process::CancellationToken};
+use crate::{app, config::Configure, dependencies, network, process::CancellationToken};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -33,6 +33,8 @@ pub enum Error {
     Network(#[from] network::Error),
     #[error(transparent)]
     Request(#[from] reqwest::Error),
+    #[error("the repository owner is not a known component")]
+    UnknownComponent,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -49,10 +51,9 @@ pub struct Info {
     asset_name: String,
     asset_url: String,
     changelog: String,
+    component: app::Component,
     is_prerelease: bool,
-    owner: String,
-    repository: String,
-    tag: String,
+    release_url: String,
     version: Version,
 }
 
@@ -108,19 +109,16 @@ impl Info {
         self.changelog = value.into();
     }
 
+    pub fn component(&self) -> app::Component {
+        self.component
+    }
+
     pub fn is_prerelease(&self) -> bool {
         self.is_prerelease
     }
 
-    pub fn owner(&self) -> &str {
-        &self.owner
-    }
-
-    pub fn release_url(&self) -> String {
-        format!(
-            "https://github.com/{}/{}/releases/tag/{}",
-            self.owner, self.repository, self.tag
-        )
+    pub fn release_url(&self) -> &str {
+        &self.release_url
     }
 
     pub fn version(&self) -> &Version {
@@ -196,6 +194,12 @@ pub fn check_for_updates(
     }) {
         return Err(Error::InvalidRepository);
     }
+    let component = match owner {
+        app::REPO_OWNER => app::Component::App,
+        "denoland" => app::Component::Deno,
+        "yt-dlp" => app::Component::Ytdlp,
+        _ => return Err(Error::UnknownComponent),
+    };
     let directory = dirs::cache_dir()
         .ok_or(Error::CacheDirectory)?
         .join(owner)
@@ -260,10 +264,12 @@ pub fn check_for_updates(
             asset_name: asset.name().to_owned(),
             asset_url: asset.browser_download_url().to_owned(),
             changelog: release.body().unwrap_or_default().to_owned(),
+            component,
             is_prerelease: release.prerelease() || preview_channel,
-            owner: owner.to_owned(),
-            repository: repository.to_owned(),
-            tag: release.tag_name().to_owned(),
+            release_url: format!(
+                "https://github.com/{owner}/{repository}/releases/tag/{}",
+                release.tag_name()
+            ),
             version,
         }))
     } else {

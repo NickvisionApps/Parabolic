@@ -238,7 +238,7 @@ impl MainView {
     ) {
         if !token.is_cancelled() {
             self.dialog = None;
-            if info.owner() == app::REPO_OWNER {
+            if info.component() == app::Component::App {
                 match Command::new(path).spawn() {
                     Ok(_) => {
                         let _ = context.close_window();
@@ -656,7 +656,7 @@ impl Component for MainView {
                     .title(match &self.info_bar {
                         Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
                             "{0} Updated",
-                            &[&if info.owner() == "denoland" {
+                            &[&if info.component() == app::Component::Deno {
                                 "Deno"
                             } else {
                                 "yt-dlp"
@@ -668,7 +668,7 @@ impl Component for MainView {
                         Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
                             "{0} was updated to {1}.",
                             &[
-                                &if info.owner() == "denoland" {
+                                &if info.component() == app::Component::Deno {
                                     "Deno"
                                 } else {
                                     "yt-dlp"
@@ -752,7 +752,7 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(MainViewDialog::UpdateAvailable(info)) => {
-                    let mut description = if info.owner() == app::REPO_OWNER {
+                    let mut description = if info.component() == app::Component::App {
                         translation::_f("Version {0}", &[info.version()])
                     } else {
                         translation::_f(
@@ -764,7 +764,7 @@ impl Component for MainView {
                         description = translation::_f("Preview | {0}", &[&description]);
                     }
                     let mut text = String::new();
-                    if info.owner() == app::REPO_OWNER {
+                    if info.component() == app::Component::App {
                         text +=
                             &translation::_p(
                                 "AppName",
@@ -779,10 +779,10 @@ impl Component for MainView {
                         info.release_url()
                     );
                     MarkdownDialog::new()
-                        .title(match info.owner() {
-                            "denoland" => "Deno".to_owned(),
-                            "yt-dlp" => "yt-dlp".to_owned(),
-                            _ => translation::_p("AppName", "Parabolic"),
+                        .title(match info.component() {
+                            app::Component::App => translation::_p("AppName", "Parabolic"),
+                            app::Component::Deno => "Deno".to_owned(),
+                            app::Component::Ytdlp => "yt-dlp".to_owned(),
                         })
                         .description(description)
                         .text(text)
@@ -793,10 +793,10 @@ impl Component for MainView {
                         .into()
                 }
                 Some(MainViewDialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
-                    .title(match info.owner() {
-                        "denoland" => translation::_f("Updating {0}", &[&"Deno"]),
-                        "yt-dlp" => translation::_f("Updating {0}", &[&"yt-dlp"]),
-                        _ => translation::_p("AppName", "Updating Parabolic"),
+                    .title(match info.component() {
+                        app::Component::App => translation::_p("AppName", "Updating Parabolic"),
+                        app::Component::Deno => translation::_f("Updating {0}", &[&"Deno"]),
+                        app::Component::Ytdlp => translation::_f("Updating {0}", &[&"yt-dlp"]),
                     })
                     .description(translation::_g("Downloading the new version…"))
                     .progress(*progress)

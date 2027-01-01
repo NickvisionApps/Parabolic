@@ -55,11 +55,11 @@ jobs:
       - name: "Dependencies"
         run: |
           APP_DIR="target/release/Parabolic.app"
-          curl -L "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos" -o "$APP_DIR/Contents/MacOS/yt-dlp"
-          curl -L "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.deno }}-apple-darwin.zip" -o deno.zip
+          curl -fL "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos" -o "$APP_DIR/Contents/MacOS/yt-dlp"
+          curl -fL "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.deno }}-apple-darwin.zip" -o deno.zip
           unzip -o deno.zip -d "$APP_DIR/Contents/MacOS"
           for TOOL in ffmpeg ffprobe ffplay; do
-            curl -L "https://ffmpeg.martin-riedl.de/redirect/latest/macos/${{ matrix.variant.ffmpeg }}/release/$TOOL.zip" -o "$TOOL.zip"
+            curl -fL "https://ffmpeg.martin-riedl.de/redirect/latest/macos/${{ matrix.variant.ffmpeg }}/release/$TOOL.zip" -o "$TOOL.zip"
             unzip -o "$TOOL.zip" -d "$APP_DIR/Contents/MacOS"
           done
           cp "$(brew --prefix aria2)/bin/aria2c" "$APP_DIR/Contents/MacOS/aria2c"

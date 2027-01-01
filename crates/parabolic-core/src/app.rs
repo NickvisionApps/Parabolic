@@ -51,6 +51,13 @@ pub static VERSION: LazyLock<Version> = LazyLock::new(|| {
 });
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Component {
+    App,
+    Deno,
+    Ytdlp,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DeploymentMode {
     AppImage,
     Flatpak,
@@ -78,8 +85,9 @@ pub enum Error {
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
-    if (!cfg!(target_os = "linux") || *DEPLOYMENT_MODE == DeploymentMode::AppImage)
-        && let Some(info) = update::check_for_updates(
+    let mut failure = None;
+    if !cfg!(target_os = "linux") || *DEPLOYMENT_MODE == DeploymentMode::AppImage {
+        match update::check_for_updates(
             REPO_OWNER,
             REPO_NAME,
             #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
@@ -101,15 +109,29 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
             compile_error!("unsupported platform"),
             update::Options::load()?.allow_preview_updates(),
             false,
-        )?
-        .filter(|update| update.version().cmp_precedence(&VERSION).is_gt())
-    {
-        return Ok(Some(info));
+        ) {
+            Ok(Some(info)) if info.version().cmp_precedence(&VERSION).is_gt() => {
+                return Ok(Some(info));
+            }
+            Ok(_) => {}
+            Err(error) => failure = Some(Error::from(error)),
+        }
     }
-    if let Some(info) = ytdlp::check_for_updates()? {
-        return Ok(Some(info));
+    match ytdlp::check_for_updates() {
+        Ok(Some(info)) => return Ok(Some(info)),
+        Ok(None) => {}
+        Err(error) => {
+            failure.get_or_insert(Error::from(error));
+        }
     }
-    Ok(deno::check_for_updates()?)
+    match deno::check_for_updates() {
+        Ok(Some(info)) => return Ok(Some(info)),
+        Ok(None) => {}
+        Err(error) => {
+            failure.get_or_insert(Error::from(error));
+        }
+    }
+    failure.map_or(Ok(None), Err)
 }
 
 pub fn debugging_information() -> String {
@@ -253,14 +275,8 @@ pub fn download_update(
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
-    match update.owner() {
-        "denoland" => Ok(deno::download_update(update, progress, cancellation_token)?),
-        "yt-dlp" => Ok(ytdlp::download_update(
-            update,
-            progress,
-            cancellation_token,
-        )?),
-        REPO_OWNER => {
+    match update.component() {
+        Component::App => {
             let directory = dirs::cache_dir()
                 .ok_or(Error::CacheDirectory)?
                 .join(REPO_OWNER)
@@ -275,7 +291,12 @@ pub fn download_update(
                 .map_err(|error| error.error)?;
             Ok(destination)
         }
-        _ => Err(Error::InvalidAsset),
+        Component::Deno => Ok(deno::download_update(update, progress, cancellation_token)?),
+        Component::Ytdlp => Ok(ytdlp::download_update(
+            update,
+            progress,
+            cancellation_token,
+        )?),
     }
 }
 
