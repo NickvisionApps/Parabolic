@@ -99,7 +99,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Declare named types at module scope, never inside functions or blocks.
 - Name a private type that only serves one other type after it (`FooState` for `Foo`), so it sorts next to its owner.
 - Declare a module's items in this order: consts, type aliases, enums, structs, `impl` blocks, then functions. Alphabetize within each group, with no exceptions, including `Error` enums.
-- Declare consts at the top of their module, never in an `impl` block, except those a trait requires, such as `Configure::KEY`.
+- Declare consts at the top of their module, never in an `impl` block, except those a trait requires, such as `Configure::KEY`. A private value only one function uses goes in that function, not in a const.
 - `impl` blocks follow the order of their types. An inherent `impl` comes before that type's trait impls.
 - Public functions come before private ones, each group alphabetized.
 - Alphabetize struct fields, enum variants and the matching `match` arms.

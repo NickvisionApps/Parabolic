@@ -312,7 +312,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
-- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires.
+- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires. A private value only one function uses goes in that function, not in a const.
 - Order declarations within each group, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
 - Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
 - Make every string shown to the user translatable with the functions in `translation.rs`.

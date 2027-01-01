@@ -13,7 +13,7 @@ The extensions that send URLs to Parabolic, for Chromium browsers and Firefox.
 
 ## Links
 
-- A link is the page or media URL with `https://` or `http://` replaced by `parabolic://`. `parabolic-core`'s `url::normalize` reads it back as `https://`. A bare `parabolic://` only opens the app.
+- A link is the page or media URL with `https://` or `http://` replaced by `parabolic://`. `parabolic-core`'s `network::normalize_url` reads it back as `https://`. A bare `parabolic://` only opens the app.
 - Chromium limits links to 2048 characters.
 - Any website can open a `parabolic://` link, so never put cookies, credentials or options that change files into one.
 
@@ -21,4 +21,8 @@ The extensions that send URLs to Parabolic, for Chromium browsers and Firefox.
 
 - Keep the two manifests on the same version and raise it for every release, with a matching entry at the top of the changelog in `README.md`.
 - A new host permission makes browsers ask users to approve the update, so request only what a feature needs.
-- Keep this file current: update or remove affected guidance in the same change that affects it.
+
+## Upkeep
+
+- Always keep this file current: update or remove affected guidance in the same change that affects it.
+- Keep this file under 10,000 characters. The root guide's Upkeep says what belongs in a guide.

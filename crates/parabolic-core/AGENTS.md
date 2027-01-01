@@ -37,7 +37,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - Each persistence `Error` has `Sqlite(#[from] rusqlite::Error)` for rusqlite errors and `Database` for `database::connect()`.
 - For a schema change, add the next numbered file in `migrations/` and register it with `include_str!` at the end of the array in `database.rs`. Never edit an applied migration or add a migration table (`PRAGMA user_version` tracks them).
 - Secrets never reach the database or serialized JSON: passwords use `#[serde(skip_serializing)]`. Use rusqlite's `serde_json` support for JSON in `TEXT` columns.
-- `ytdlp::Media`, `Format` and `Thumbnail` describe yt-dlp's media JSON. Fields use `lenient`, or `objects` for lists, so one odd value cannot fail a discovery.
+- `ytdlp::Media`, `Format` and `Thumbnail` describe yt-dlp's media JSON. Every field uses `serde_with`'s `DefaultOnError`, with `VecSkipError` inside it for lists, so one odd value cannot fail a discovery.
 - Order results where they're produced (`ORDER BY`, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
 - Shared caches and HTTP clients are a `static LazyLock` inside the function that uses them, except the translation catalog, which several share.
 - An enum's `Display` lists every variant, with no `_` arm or `Debug` output, so renaming a variant cannot change what users see.

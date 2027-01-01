@@ -1,4 +1,3 @@
-// Follow the light or dark theme of the system
 const darkTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
 function applyTheme() {

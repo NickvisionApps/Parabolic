@@ -6,10 +6,10 @@ use crate::{
     update,
 };
 use semver::Version;
-use serde::Deserialize;
-#[cfg(target_family = "unix")]
-use std::os::unix::fs::PermissionsExt;
+use serde::{Deserialize, de::IgnoredAny};
+use serde_with::{DefaultOnError, VecSkipError, serde_as};
 use std::{
+    collections::HashMap,
     env,
     ffi::{OsStr, OsString},
     io, mem,
@@ -22,8 +22,8 @@ use std::{
 
 pub const PROGRESS_PREFIX: &str = "[Parabolic] Progress;";
 pub const YOUTUBE_COOKIES_PLAYER_CLIENTS: &str = "youtube:player_client=default,web_embedded";
-static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
+static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -39,6 +39,71 @@ pub enum Error {
     Update(#[from] update::Error),
 }
 
+#[serde_as]
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Format {
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    acodec: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    ext: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    filesize: Option<u64>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    format_id: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    format_note: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    fps: Option<f64>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    language: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    protocol: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    resolution: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    tbr: Option<f64>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    vcodec: Option<String>,
+}
+
+#[serde_as]
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Media {
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    automatic_captions: Option<HashMap<String, IgnoredAny>>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    display_id: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    duration: Option<f64>,
+    #[serde_as(deserialize_as = "DefaultOnError<Option<VecSkipError<_>>>")]
+    entries: Option<Vec<Media>>,
+    #[serde_as(deserialize_as = "DefaultOnError<Option<VecSkipError<_>>>")]
+    formats: Option<Vec<Format>>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    id: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    ie_key: Option<String>,
+    #[serde(rename = "_type")]
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    kind: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    playlist_index: Option<u64>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    subtitles: Option<HashMap<String, IgnoredAny>>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    thumbnail: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError<Option<VecSkipError<_>>>")]
+    thumbnails: Option<Vec<Thumbnail>>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    title: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    url: Option<String>,
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    webpage_url: Option<String>,
+}
+
 #[derive(Debug, Default, Deserialize)]
 #[serde(default)]
 pub struct Progress {
@@ -48,6 +113,128 @@ pub struct Progress {
     status: Option<String>,
     total_bytes: Option<f64>,
     total_bytes_estimate: Option<f64>,
+}
+
+#[serde_as]
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Thumbnail {
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    url: Option<String>,
+}
+
+impl Format {
+    pub fn acodec(&self) -> Option<&str> {
+        self.acodec.as_deref()
+    }
+
+    pub fn ext(&self) -> Option<&str> {
+        self.ext.as_deref()
+    }
+
+    pub fn filesize(&self) -> Option<u64> {
+        self.filesize
+    }
+
+    pub fn format_id(&self) -> Option<&str> {
+        self.format_id.as_deref()
+    }
+
+    pub fn format_note(&self) -> Option<&str> {
+        self.format_note.as_deref()
+    }
+
+    pub fn fps(&self) -> Option<f64> {
+        self.fps
+    }
+
+    pub fn language(&self) -> Option<&str> {
+        self.language.as_deref()
+    }
+
+    pub fn protocol(&self) -> Option<&str> {
+        self.protocol.as_deref()
+    }
+
+    pub fn resolution(&self) -> Option<&str> {
+        self.resolution.as_deref()
+    }
+
+    pub fn tbr(&self) -> Option<f64> {
+        self.tbr
+    }
+
+    pub fn vcodec(&self) -> Option<&str> {
+        self.vcodec.as_deref()
+    }
+}
+
+impl Media {
+    pub fn automatic_captions(&self) -> impl Iterator<Item = &str> {
+        self.automatic_captions
+            .iter()
+            .flat_map(HashMap::keys)
+            .map(String::as_str)
+    }
+
+    pub fn display_id(&self) -> Option<&str> {
+        self.display_id.as_deref()
+    }
+
+    pub fn duration(&self) -> Option<f64> {
+        self.duration
+    }
+
+    pub fn entries(&self) -> Option<&[Media]> {
+        self.entries.as_deref()
+    }
+
+    pub fn formats(&self) -> Option<&[Format]> {
+        self.formats.as_deref()
+    }
+
+    pub fn id(&self) -> Option<&str> {
+        self.id.as_deref()
+    }
+
+    pub fn ie_key(&self) -> Option<&str> {
+        self.ie_key.as_deref()
+    }
+
+    pub fn kind(&self) -> Option<&str> {
+        self.kind.as_deref()
+    }
+
+    pub fn playlist_index(&self) -> Option<u64> {
+        self.playlist_index
+    }
+
+    pub fn subtitles(&self) -> impl Iterator<Item = &str> {
+        self.subtitles
+            .iter()
+            .flat_map(HashMap::keys)
+            .map(String::as_str)
+    }
+
+    pub fn thumbnail(&self) -> Option<&str> {
+        self.thumbnail.as_deref()
+    }
+
+    pub fn thumbnails(&self) -> Option<&[Thumbnail]> {
+        self.thumbnails.as_deref()
+    }
+
+    pub fn title(&self) -> Option<&str> {
+        self.title.as_deref()
+    }
+
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+
+    pub fn webpage_url(&self) -> Option<&str> {
+        self.webpage_url.as_deref()
+    }
 }
 
 impl Progress {
@@ -76,6 +263,12 @@ impl Progress {
 
     pub fn total_bytes(&self) -> Option<f64> {
         self.total_bytes.or(self.total_bytes_estimate)
+    }
+}
+
+impl Thumbnail {
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
     }
 }
 
@@ -139,58 +332,31 @@ pub fn arguments(
 }
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+    let asset_name = "yt-dlp_linux_aarch64";
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    let asset_name = "yt-dlp_linux";
+    #[cfg(all(
+        target_os = "macos",
+        any(target_arch = "aarch64", target_arch = "x86_64")
+    ))]
+    let asset_name = "yt-dlp_macos";
+    #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+    let asset_name = "yt-dlp_arm64.exe";
+    #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+    let asset_name = "yt-dlp.exe";
+    #[cfg(not(all(
+        any(target_os = "linux", target_os = "macos", target_os = "windows"),
+        any(target_arch = "aarch64", target_arch = "x86_64")
+    )))]
+    compile_error!("unsupported platform");
     let mut latest: Option<update::Info> = None;
     if update::Options::load()?.allow_preview_updates() {
-        latest = update::check_for_updates(
-            "yt-dlp",
-            "yt-dlp-nightly-builds",
-            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-            "yt-dlp_linux_aarch64",
-            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-            "yt-dlp_linux",
-            #[cfg(all(
-                target_os = "macos",
-                any(target_arch = "aarch64", target_arch = "x86_64")
-            ))]
-            "yt-dlp_macos",
-            #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
-            "yt-dlp_arm64.exe",
-            #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-            "yt-dlp.exe",
-            #[cfg(not(all(
-                any(target_os = "linux", target_os = "macos", target_os = "windows"),
-                any(target_arch = "aarch64", target_arch = "x86_64")
-            )))]
-            compile_error!("unsupported platform"),
-            false,
-            true,
-        )?;
+        latest =
+            update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", asset_name, false, true)?;
     }
     if latest.is_none() {
-        latest = update::check_for_updates(
-            "yt-dlp",
-            "yt-dlp",
-            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-            "yt-dlp_linux_aarch64",
-            #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-            "yt-dlp_linux",
-            #[cfg(all(
-                target_os = "macos",
-                any(target_arch = "aarch64", target_arch = "x86_64")
-            ))]
-            "yt-dlp_macos",
-            #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
-            "yt-dlp_arm64.exe",
-            #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-            "yt-dlp.exe",
-            #[cfg(not(all(
-                any(target_os = "linux", target_os = "macos", target_os = "windows"),
-                any(target_arch = "aarch64", target_arch = "x86_64")
-            )))]
-            compile_error!("unsupported platform"),
-            false,
-            false,
-        )?;
+        latest = update::check_for_updates("yt-dlp", "yt-dlp", asset_name, false, false)?;
     }
     Ok(latest
         .filter(|update| {
@@ -225,11 +391,6 @@ pub fn download_update(
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
     let temporary = update::download_update(update, &directory, progress, cancellation_token)?;
-    #[cfg(target_family = "unix")]
-    temporary
-        .as_file()
-        .set_permissions(std::fs::Permissions::from_mode(0o755))?;
-    temporary.as_file().sync_all()?;
     let destination = dependencies::install(temporary, &directory, "yt-dlp")?;
     *EXECUTABLE_PATH
         .lock()
@@ -244,27 +405,28 @@ pub fn executable_path() -> PathBuf {
         .unwrap_or_else(PoisonError::into_inner);
     path.take_if(|path| !path.is_file());
     path.get_or_insert_with(|| {
-        let global = dependencies::find("yt-dlp", dependencies::SearchOption::Global);
-        match dependencies::find("yt-dlp", dependencies::SearchOption::Local) {
-            Some(local)
-                if global.as_ref().is_none_or(|global| {
-                    dependencies::version(global, "--version", 0)
-                        .ok()
-                        .map(|version| (version.major, version.minor, version.patch))
-                        <= dependencies::version(&local, "--version", 0)
-                            .ok()
-                            .map(|version| (version.major, version.minor, version.patch))
-                }) =>
-            {
-                local
-            }
-            _ => global.unwrap_or_else(|| PathBuf::from("yt-dlp")),
-        }
+        dependencies::find_newest("yt-dlp", |path| {
+            dependencies::version(path, "--version", 0)
+                .ok()
+                .map(|version| Version::new(version.major, version.minor, version.patch))
+        })
     })
     .clone()
 }
 
+pub fn mark_outdated() {
+    MARKED_OUTDATED.store(true, Ordering::Relaxed);
+}
+
 pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
+    let supported_languages = [
+        "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en",
+        "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr", "fr-CA",
+        "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk", "km", "kn",
+        "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "ne", "nl", "no", "or",
+        "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr-Latn", "sv", "sw",
+        "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "zh-CN", "zh-HK", "zh-TW", "zu",
+    ];
     [language, language.split('-').next().unwrap_or_default()]
         .into_iter()
         .map(|code| match code {
@@ -305,22 +467,10 @@ pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
             code => code,
         })
         .find_map(|code| {
-            [
-                "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el",
-                "en", "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil",
-                "fr", "fr-CA", "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja",
-                "ka", "kk", "km", "kn", "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms",
-                "my", "ne", "nl", "no", "or", "pa", "pl", "pt", "pt-PT", "ro", "ru", "si", "sk",
-                "sl", "sq", "sr", "sr-Latn", "sv", "sw", "ta", "te", "th", "tr", "uk", "ur", "uz",
-                "vi", "zh-CN", "zh-HK", "zh-TW", "zu",
-            ]
-            .into_iter()
-            .find(|supported| *supported == code)
+            supported_languages
+                .into_iter()
+                .find(|supported| *supported == code)
         })
-}
-
-pub fn mark_outdated() {
-    MARKED_OUTDATED.store(true, Ordering::Relaxed);
 }
 
 pub fn plugins_path() -> Option<PathBuf> {
