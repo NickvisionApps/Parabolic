@@ -4,21 +4,22 @@ use crate::{
     cookies, discovery, ffmpeg, file, keyring, network, postprocessing, process, subtitle,
     translation, video, ytdlp,
 };
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
     ffi::{OsStr, OsString},
     fs, io,
+    ops::RangeInclusive,
     path::{Path, PathBuf},
     sync::atomic::{AtomicI32, Ordering},
     thread,
     time::Duration,
 };
+use strum::VariantArray;
 use url::Url;
 
-const MAX_DOT_EXTENSION_LENGTH: usize = 15;
-const MAX_FILENAME_BYTES: usize = 200;
-const MAX_PATH_LENGTH: usize = if cfg!(windows) { 259 } else { 4095 };
+pub const MAX_ACTIVE_DOWNLOADS_RANGE: RangeInclusive<i32> = 1..=10;
+pub const SPEED_LIMIT_RANGE: RangeInclusive<i32> = 512..=10240;
 
 pub type ProgressCallback = dyn Fn(&Progress) + Sync;
 
@@ -84,7 +85,6 @@ pub struct Options {
 #[serde(default, rename_all = "camelCase")]
 pub struct PreviousOptions {
     audio_bitrate: f64,
-    #[serde(deserialize_with = "deserialize_format_ids")]
     audio_format_ids: HashMap<file::Type, String>,
     audio_only_file_type: file::Type,
     download_immediately_as_audio: bool,
@@ -98,7 +98,6 @@ pub struct PreviousOptions {
     save_folder: PathBuf,
     split_chapters: bool,
     subtitle_languages: Vec<subtitle::Language>,
-    #[serde(deserialize_with = "deserialize_format_ids")]
     video_format_ids: HashMap<file::Type, String>,
     video_only_file_type: file::Type,
     video_resolution: video::Resolution,
@@ -146,6 +145,8 @@ impl Entry {
     }
 
     fn ensure_path_size(&mut self) {
+        const MAX_DOT_EXTENSION_LENGTH: usize = 15;
+        const MAX_PATH_LENGTH: usize = if cfg!(windows) { 259 } else { 4095 };
         if self.save_folder.as_os_str().is_empty() || self.save_filename.is_empty() {
             return;
         }
@@ -182,6 +183,27 @@ impl Entry {
 
     pub fn set_file_type(&mut self, value: file::Type) {
         self.file_type = value;
+    }
+
+    fn has_leftover_files(&self) -> Result<bool, io::Error> {
+        let prefix = if cfg!(windows) {
+            self.save_filename.to_lowercase()
+        } else {
+            self.save_filename.clone()
+        };
+        Ok(fs::read_dir(&self.save_folder)?.flatten().any(|item| {
+            let mut name = item.file_name().to_string_lossy().into_owned();
+            if cfg!(windows) {
+                name = name.to_lowercase();
+            }
+            item.path().is_file()
+                && name.strip_prefix(&prefix).is_some_and(|suffix| {
+                    suffix.contains(".part")
+                        || [".vtt", ".srt", ".ass", ".lrc", ".srv3", ".ttml"]
+                            .iter()
+                            .any(|extension| suffix.ends_with(extension))
+                })
+        }))
     }
 
     pub fn path(&self) -> PathBuf {
@@ -221,6 +243,7 @@ impl Entry {
     }
 
     pub fn set_save_filename(&mut self, value: impl Into<String>) {
+        const MAX_FILENAME_BYTES: usize = 200;
         self.save_filename = value.into();
         self.save_filename
             .truncate(self.save_filename.floor_char_boundary(MAX_FILENAME_BYTES));
@@ -314,7 +337,11 @@ impl Options {
     }
 
     pub fn set_max_number_of_active_downloads(&mut self, value: i32) {
-        self.max_number_of_active_downloads = if (1..=10).contains(&value) { value } else { 5 };
+        self.max_number_of_active_downloads = if MAX_ACTIVE_DOWNLOADS_RANGE.contains(&value) {
+            value
+        } else {
+            5
+        };
     }
 
     pub fn overwrite_existing_files(&self) -> bool {
@@ -338,7 +365,7 @@ impl Options {
     }
 
     pub fn set_speed_limit(&mut self, value: Option<i32>) {
-        self.speed_limit = value.filter(|value| (512..=10240).contains(value));
+        self.speed_limit = value.filter(|value| SPEED_LIMIT_RANGE.contains(value));
     }
 
     pub fn translate_metadata_and_chapters(&self) -> bool {
@@ -543,24 +570,10 @@ impl Default for PreviousOptions {
     fn default() -> Self {
         Self {
             audio_bitrate: f64::MAX,
-            audio_format_ids: [
-                file::Type::VideoGeneric,
-                file::Type::Mp4,
-                file::Type::Mkv,
-                file::Type::Webm,
-                file::Type::Mov,
-                file::Type::Avi,
-                file::Type::AudioGeneric,
-                file::Type::Mp3,
-                file::Type::M4a,
-                file::Type::Opus,
-                file::Type::Flac,
-                file::Type::Wav,
-                file::Type::Ogg,
-            ]
-            .into_iter()
-            .map(|file_type| (file_type, file::BEST_AUDIO_ID.to_string()))
-            .collect(),
+            audio_format_ids: file::Type::VARIANTS
+                .iter()
+                .map(|file_type| (*file_type, file::BEST_AUDIO_ID.to_owned()))
+                .collect(),
             audio_only_file_type: file::Type::Mp3,
             download_immediately_as_audio: false,
             download_immediately_as_video: false,
@@ -573,30 +586,17 @@ impl Default for PreviousOptions {
             save_folder: dirs::download_dir().unwrap_or_default(),
             split_chapters: false,
             subtitle_languages: Vec::new(),
-            video_format_ids: [
-                file::Type::VideoGeneric,
-                file::Type::Mp4,
-                file::Type::Mkv,
-                file::Type::Webm,
-                file::Type::Mov,
-                file::Type::Avi,
-            ]
-            .into_iter()
-            .map(|file_type| (file_type, file::BEST_VIDEO_ID.to_string()))
-            .chain(
-                [
-                    file::Type::AudioGeneric,
-                    file::Type::Mp3,
-                    file::Type::M4a,
-                    file::Type::Opus,
-                    file::Type::Flac,
-                    file::Type::Wav,
-                    file::Type::Ogg,
-                ]
-                .into_iter()
-                .map(|file_type| (file_type, file::NONE_VIDEO_ID.to_string())),
-            )
-            .collect(),
+            video_format_ids: file::Type::VARIANTS
+                .iter()
+                .map(|file_type| {
+                    let id = if file_type.is_audio() {
+                        file::NONE_VIDEO_ID
+                    } else {
+                        file::BEST_VIDEO_ID
+                    };
+                    (*file_type, id.to_owned())
+                })
+                .collect(),
             video_only_file_type: file::Type::Mp4,
             video_resolution: video::Resolution::default(),
         }
@@ -613,34 +613,14 @@ impl Progress {
         Self {
             eta: eta
                 .filter(|eta| *eta >= 0.0)
-                .map(|eta| {
-                    let seconds = eta.round() as u64;
-                    if seconds >= 3600 {
-                        format!(
-                            "{}:{:02}:{:02}",
-                            seconds / 3600,
-                            seconds / 60 % 60,
-                            seconds % 60
-                        )
-                    } else {
-                        format!("{}:{:02}", seconds / 60, seconds % 60)
-                    }
-                })
+                .map(format_eta)
                 .unwrap_or_default(),
             log: String::new(),
             percentage: total_bytes
                 .filter(|total| *total > 0.0)
                 .map(|total| (downloaded_bytes / total * 100.0).min(100.0)),
             sleep_countdown: None,
-            speed: if speed >= 1024.0 * 1024.0 * 1024.0 {
-                translation::_f("{0:.2f} GB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
-            } else if speed >= 1024.0 * 1024.0 {
-                translation::_f("{0:.2f} MB/s", &[&(speed / (1024.0 * 1024.0))])
-            } else if speed >= 1024.0 {
-                translation::_f("{0:.2f} KB/s", &[&(speed / 1024.0)])
-            } else {
-                translation::_f("{0:.2f} B/s", &[&speed])
-            },
+            speed: format_speed(speed),
         }
     }
 
@@ -703,12 +683,22 @@ pub fn run(
     fs::create_dir_all(entry.save_folder())?;
     let file_type = entry.file_type();
     let subtitle_type = discovery_options.preferred_subtitle_format();
-    let is_youtube = Url::parse(entry.url())
-        .is_ok_and(|url| url.host_str().is_some_and(|host| host.contains("youtube")));
-    let output_name = escape_template(entry.save_filename());
-    let output_folder = PathBuf::from(escape_template(
-        entry.save_folder().to_str().unwrap_or_default(),
-    ));
+    let is_youtube = Url::parse(entry.url()).is_ok_and(|url| {
+        url.host_str()
+            .is_some_and(|host| host.contains("youtube") || host == "youtu.be")
+    });
+    let output_name = entry
+        .save_filename()
+        .replace('%', "%%")
+        .replace('$', "$%(p|)s%(p|)s");
+    let output_folder = PathBuf::from(
+        entry
+            .save_folder()
+            .to_str()
+            .unwrap_or_default()
+            .replace('%', "%%")
+            .replace('$', "$%(p|)s%(p|)s"),
+    );
     let mut additional: Vec<OsString> = vec![
         "--verbose".into(),
         "--progress".into(),
@@ -749,26 +739,7 @@ pub fn run(
         additional.push("--use-postprocessor".into());
         additional.push("srt_fix".into());
     }
-    let prefix = if cfg!(windows) {
-        entry.save_filename().to_lowercase()
-    } else {
-        entry.save_filename().to_owned()
-    };
-    if download_options.overwrite_existing_files()
-        && !fs::read_dir(entry.save_folder())?.flatten().any(|item| {
-            let mut name = item.file_name().to_string_lossy().into_owned();
-            if cfg!(windows) {
-                name = name.to_lowercase();
-            }
-            item.path().is_file()
-                && name.strip_prefix(&prefix).is_some_and(|suffix| {
-                    suffix.contains(".part")
-                        || [".vtt", ".srt", ".ass", ".lrc", ".srv3", ".ttml"]
-                            .iter()
-                            .any(|extension| suffix.ends_with(extension))
-                })
-        })
-    {
+    if download_options.overwrite_existing_files() && !entry.has_leftover_files()? {
         additional.push("--force-overwrites".into());
     } else {
         additional.push("--no-force-overwrites".into());
@@ -776,32 +747,28 @@ pub fn run(
     if discovery_options.limit_characters() {
         additional.push("--windows-filenames".into());
     }
-    let mut format_sort: Vec<&str> = [
-        match discovery_options.preferred_video_codec() {
-            video::Codec::Any => None,
-            video::Codec::Av01 => Some("+vcodec:av01,res"),
-            video::Codec::H264 => Some("+vcodec:h264,res"),
-            video::Codec::H265 => Some("+vcodec:h265,res"),
-            video::Codec::Vp9 => Some("+vcodec:vp9,res"),
-        },
-        match discovery_options.preferred_audio_codec() {
-            audio::Codec::Aac => Some("+acodec:aac,quality"),
-            audio::Codec::Any => None,
-            audio::Codec::Flac => Some("+acodec:flac,quality"),
-            audio::Codec::Mp3 => Some("+acodec:mp3,quality"),
-            audio::Codec::Opus => Some("+acodec:opus,quality"),
-            audio::Codec::Wav => Some("+acodec:wav,quality"),
-        },
-        match discovery_options.preferred_frame_rate() {
-            video::FrameRate::Any => None,
-            video::FrameRate::Fps24 => Some("+fps:24"),
-            video::FrameRate::Fps30 => Some("+fps:30"),
-            video::FrameRate::Fps60 => Some("+fps:60"),
-        },
-    ]
-    .into_iter()
-    .flatten()
-    .collect();
+    let mut format_sort = Vec::new();
+    match discovery_options.preferred_video_codec() {
+        video::Codec::Any => {}
+        video::Codec::Av01 => format_sort.push("+vcodec:av01,res"),
+        video::Codec::H264 => format_sort.push("+vcodec:h264,res"),
+        video::Codec::H265 => format_sort.push("+vcodec:h265,res"),
+        video::Codec::Vp9 => format_sort.push("+vcodec:vp9,res"),
+    }
+    match discovery_options.preferred_audio_codec() {
+        audio::Codec::Aac => format_sort.push("+acodec:aac,quality"),
+        audio::Codec::Any => {}
+        audio::Codec::Flac => format_sort.push("+acodec:flac,quality"),
+        audio::Codec::Mp3 => format_sort.push("+acodec:mp3,quality"),
+        audio::Codec::Opus => format_sort.push("+acodec:opus,quality"),
+        audio::Codec::Wav => format_sort.push("+acodec:wav,quality"),
+    }
+    match discovery_options.preferred_frame_rate() {
+        video::FrameRate::Any => {}
+        video::FrameRate::Fps24 => format_sort.push("+fps:24"),
+        video::FrameRate::Fps30 => format_sort.push("+fps:30"),
+        video::FrameRate::Fps60 => format_sort.push("+fps:60"),
+    }
     if file_type.should_recode() && discovery_options.preferred_video_codec() == video::Codec::Any {
         if file_type == file::Type::Webm {
             format_sort.push("+vcodec:vp9");
@@ -1049,17 +1016,14 @@ pub fn run(
         additional.push(format_string.into());
     }
     if !entry.subtitle_languages().is_empty() {
+        let mut languages = String::new();
+        for language in entry.subtitle_languages() {
+            languages.push_str(language.language());
+            languages.push(',');
+        }
+        languages.push_str("-live_chat");
         additional.push("--sub-langs".into());
-        additional.push(
-            entry
-                .subtitle_languages()
-                .iter()
-                .map(subtitle::Language::language)
-                .chain(["-live_chat"])
-                .collect::<Vec<_>>()
-                .join(",")
-                .into(),
-        );
+        additional.push(languages.into());
         if is_youtube {
             if discovery_options.include_auto_generated_subtitles()
                 && entry
@@ -1131,17 +1095,7 @@ pub fn run(
         additional.push(format!("ffmpeg:-threads {}", postprocessing_options.threads()).into());
     }
     if let Some(time_frame) = entry.time_frame() {
-        let start = time_frame.start().as_secs();
-        let duration = (time_frame.end() - time_frame.start()).as_secs();
-        let range = format!(
-            "-ss {:02}:{:02}:{:02} -t {:02}:{:02}:{:02}",
-            start / 3600,
-            start / 60 % 60,
-            start % 60,
-            duration / 3600,
-            duration / 60 % 60,
-            duration % 60
-        );
+        let range = time_frame.to_argument_string();
         additional.push("--use-postprocessor".into());
         additional.push("FFmpegCopyStream:when=post_process".into());
         additional.push("--postprocessor-args".into());
@@ -1166,58 +1120,7 @@ pub fn run(
             additional,
             download_options.ytdlp_arguments(),
         ),
-        Some(&|line| {
-            if skipped_lines.load(Ordering::Relaxed) > 0 {
-                skipped_lines.fetch_sub(1, Ordering::Relaxed);
-                return;
-            }
-            if line.trim().is_empty() {
-                return;
-            }
-            if line.starts_with(" ***") {
-                skipped_lines.store(4, Ordering::Relaxed);
-                return;
-            }
-            if let Some(transfer) = ytdlp::Progress::from_line(line) {
-                progress(&Progress {
-                    log: line.to_owned(),
-                    ..Progress::from(transfer)
-                });
-            } else if let Some(transfer) = aria2::Progress::from_line(line) {
-                progress(&Progress {
-                    log: line.to_owned(),
-                    ..Progress::from(transfer)
-                });
-            } else if let Some(seconds) = line
-                .strip_prefix("[download] Sleeping ")
-                .and_then(|rest| rest.split_once(" second"))
-                .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
-            {
-                progress(&Progress {
-                    log: line.to_owned(),
-                    sleep_countdown: Some(seconds as u64),
-                    ..Progress::default()
-                });
-                for tick in 1..=(seconds as u64) * 10 {
-                    if cancellation_token.is_cancelled() {
-                        return;
-                    }
-                    thread::sleep(Duration::from_millis(100));
-                    if tick % 10 == 0 {
-                        progress(&Progress {
-                            sleep_countdown: Some(seconds as u64 - tick / 10)
-                                .filter(|remaining| *remaining > 0),
-                            ..Progress::default()
-                        });
-                    }
-                }
-            } else {
-                progress(&Progress {
-                    log: line.to_owned(),
-                    ..Progress::default()
-                });
-            }
-        }),
+        Some(&|line| on_output(line, &skipped_lines, progress, cancellation_token)),
         cancellation_token,
     )?;
     if !output.status.success() {
@@ -1235,19 +1138,84 @@ pub fn run(
         .unwrap_or_else(|| entry.path()))
 }
 
-fn escape_template(value: &str) -> String {
-    value.replace('%', "%%").replace('$', "$%(p|)s%(p|)s")
+fn format_eta(eta: f64) -> String {
+    let seconds = eta.round() as u64;
+    if seconds >= 3600 {
+        format!(
+            "{}:{:02}:{:02}",
+            seconds / 3600,
+            seconds / 60 % 60,
+            seconds % 60
+        )
+    } else {
+        format!("{}:{:02}", seconds / 60, seconds % 60)
+    }
 }
 
-fn deserialize_format_ids<'de, D: Deserializer<'de>>(
-    deserializer: D,
-) -> Result<HashMap<file::Type, String>, D::Error> {
-    HashMap::<String, String>::deserialize(deserializer)?
-        .into_iter()
-        .map(|(key, value)| {
-            serde_json::from_str(&key)
-                .map(|file_type| (file_type, value))
-                .map_err(serde::de::Error::custom)
-        })
-        .collect()
+fn format_speed(speed: f64) -> String {
+    if speed >= 1024.0 * 1024.0 * 1024.0 {
+        translation::_f("{0:.2f} GiB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
+    } else if speed >= 1024.0 * 1024.0 {
+        translation::_f("{0:.2f} MiB/s", &[&(speed / (1024.0 * 1024.0))])
+    } else if speed >= 1024.0 {
+        translation::_f("{0:.2f} KiB/s", &[&(speed / 1024.0)])
+    } else {
+        translation::_f("{0:.2f} B/s", &[&speed])
+    }
+}
+
+fn on_output(
+    line: &str,
+    skipped_lines: &AtomicI32,
+    progress: &ProgressCallback,
+    cancellation_token: &process::CancellationToken,
+) {
+    if skipped_lines.load(Ordering::Relaxed) > 0 {
+        skipped_lines.fetch_sub(1, Ordering::Relaxed);
+        return;
+    }
+    if line.trim().is_empty() {
+        return;
+    }
+    if line.starts_with(" ***") {
+        skipped_lines.store(4, Ordering::Relaxed);
+        return;
+    }
+    if let Some(transfer) = ytdlp::Progress::from_line(line)
+        .map(Progress::from)
+        .or_else(|| aria2::Progress::from_line(line).map(Progress::from))
+    {
+        progress(&Progress {
+            log: line.to_owned(),
+            ..transfer
+        });
+    } else if let Some(seconds) = line
+        .strip_prefix("[download] Sleeping ")
+        .and_then(|rest| rest.split_once(" second"))
+        .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
+    {
+        progress(&Progress {
+            log: line.to_owned(),
+            sleep_countdown: Some(seconds as u64),
+            ..Progress::default()
+        });
+        for tick in 1..=(seconds as u64) * 10 {
+            if cancellation_token.is_cancelled() {
+                return;
+            }
+            thread::sleep(Duration::from_millis(100));
+            if tick % 10 == 0 {
+                progress(&Progress {
+                    sleep_countdown: Some(seconds as u64 - tick / 10)
+                        .filter(|remaining| *remaining > 0),
+                    ..Progress::default()
+                });
+            }
+        }
+    } else {
+        progress(&Progress {
+            log: line.to_owned(),
+            ..Progress::default()
+        });
+    }
 }

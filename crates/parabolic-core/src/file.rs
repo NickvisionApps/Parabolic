@@ -418,6 +418,12 @@ impl TimeFrame {
     pub fn start(&self) -> Duration {
         self.start
     }
+
+    pub fn to_argument_string(&self) -> String {
+        let start = format_time(self.start);
+        let duration = format_time(self.end - self.start);
+        format!("-ss {start} -t {duration}")
+    }
 }
 
 impl fmt::Display for TimeFrame {
@@ -438,7 +444,7 @@ impl PartialOrd for TimeFrame {
     }
 }
 
-pub fn format_time(time: Duration) -> String {
+fn format_time(time: Duration) -> String {
     let seconds = time.as_secs();
     format!(
         "{:02}:{:02}:{:02}",
