@@ -74,7 +74,7 @@ pub enum Error {
     Ytdlp(#[from] ytdlp::Error),
 }
 
-pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
     let mut failure = None;
     if !cfg!(target_os = "linux") || *DEPLOYMENT_MODE == DeploymentMode::AppImage {
         match update::check_for_updates(
@@ -100,22 +100,22 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
             update::Options::load()?.allow_preview_updates(),
             false,
         ) {
-            Ok(Some(info)) if info.version().cmp_precedence(&VERSION).is_gt() => {
-                return Ok(Some(info));
+            Ok(Some(release)) if release.version().cmp_precedence(&VERSION).is_gt() => {
+                return Ok(Some(release));
             }
             Ok(_) => {}
             Err(error) => failure = Some(Error::from(error)),
         }
     }
     match ytdlp::check_for_updates() {
-        Ok(Some(info)) => return Ok(Some(info)),
+        Ok(Some(release)) => return Ok(Some(release)),
         Ok(None) => {}
         Err(error) => {
             failure.get_or_insert(Error::from(error));
         }
     }
     match deno::check_for_updates() {
-        Ok(Some(info)) => return Ok(Some(info)),
+        Ok(Some(release)) => return Ok(Some(release)),
         Ok(None) => {}
         Err(error) => {
             failure.get_or_insert(Error::from(error));
@@ -129,7 +129,7 @@ pub fn description() -> String {
 }
 
 pub fn download_update(
-    update: &update::Info,
+    update: &update::Release,
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {

@@ -604,7 +604,7 @@ impl Default for PreviousOptions {
 }
 
 impl Progress {
-    fn from_transfer(
+    pub fn from_transfer(
         downloaded_bytes: f64,
         total_bytes: Option<f64>,
         speed: f64,

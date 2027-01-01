@@ -331,7 +331,7 @@ pub fn arguments(
     arguments
 }
 
-pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
     #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
     const ASSET_NAME: &str = "yt-dlp_linux_aarch64";
     #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
@@ -350,7 +350,7 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
         any(target_arch = "aarch64", target_arch = "x86_64")
     )))]
     compile_error!("unsupported platform");
-    let mut latest: Option<update::Info> = None;
+    let mut latest: Option<update::Release> = None;
     if update::Options::load()?.allow_preview_updates() {
         latest =
             update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", ASSET_NAME, false, true)?;
@@ -385,7 +385,7 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 }
 
 pub fn download_update(
-    update: &update::Info,
+    update: &update::Release,
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {

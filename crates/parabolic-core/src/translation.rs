@@ -138,7 +138,7 @@ impl Placeholder {
         })
     }
 
-    fn position(&self) -> Option<usize> {
+    pub fn position(&self) -> Option<usize> {
         self.position
     }
 

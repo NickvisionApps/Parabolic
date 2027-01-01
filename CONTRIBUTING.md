@@ -343,7 +343,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
 - Wrap direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant, separately from errors returned by `database::connect()`.
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
-- Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
+- Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`), which are always `pub`, as are `from_*` constructors.
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
 - Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires. A private value only one function uses is a `const` inside that function, not at module level.
 - Order declarations within each group, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.

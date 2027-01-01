@@ -88,7 +88,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Follow the structure, formatting and naming of the code around the change.
 - When a branch decides which object a statement acts on, call it inside each branch of an `if`/`else`, not on an `if` expression such as `(if cond { a } else { b }).call()`. An `if` expression is fine for choosing a value.
 - Give a `match` pattern one arm with its condition in an `if` inside, never a guarded arm plus a second arm for the same pattern. A guard is fine when what it rejects falls through to a catch-all that also covers other patterns.
-- Only a type's own `impl` blocks read or write its fields directly. Everything else, including module functions in the same file, uses getters and setters; add a private one if missing.
+- Only a type's own `impl` blocks read or write its fields directly. Everything else, including module functions in the same file, uses getters and setters, adding one if missing. `from_*` constructors, getters and setters are always `pub`.
 - A `CancellationToken` parameter is always last. Create one with `CancellationToken::new()` when kept in a `let`, and with `CancellationToken::default()` when passed straight to a call.
 
 ### Modules

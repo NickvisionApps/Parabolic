@@ -46,14 +46,31 @@ pub enum Error {
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
-struct Asset {
+struct GithubAsset {
     browser_download_url: String,
     digest: Option<String>,
     name: String,
 }
 
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+struct GithubRelease {
+    assets: Vec<GithubAsset>,
+    body: Option<String>,
+    draft: bool,
+    prerelease: bool,
+    tag_name: String,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Options {
+    allow_preview_updates: bool,
+    automatically_check_for_updates: bool,
+}
+
 #[derive(Debug, Clone)]
-pub struct Info {
+pub struct Release {
     asset_digest: String,
     asset_name: String,
     asset_url: String,
@@ -64,38 +81,74 @@ pub struct Info {
     version: Version,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
-pub struct Options {
-    allow_preview_updates: bool,
-    automatically_check_for_updates: bool,
-}
-
-#[derive(Debug, Default, Deserialize)]
-#[serde(default)]
-struct Release {
-    assets: Vec<Asset>,
-    body: Option<String>,
-    draft: bool,
-    prerelease: bool,
-    tag_name: String,
-}
-
-impl Asset {
-    fn browser_download_url(&self) -> &str {
+impl GithubAsset {
+    pub fn browser_download_url(&self) -> &str {
         &self.browser_download_url
     }
 
-    fn digest(&self) -> Option<&str> {
+    pub fn digest(&self) -> Option<&str> {
         self.digest.as_deref()
     }
 
-    fn name(&self) -> &str {
+    pub fn name(&self) -> &str {
         &self.name
     }
 }
 
-impl Info {
+impl GithubRelease {
+    pub fn assets(&self) -> &[GithubAsset] {
+        &self.assets
+    }
+
+    pub fn body(&self) -> Option<&str> {
+        self.body.as_deref()
+    }
+
+    pub fn draft(&self) -> bool {
+        self.draft
+    }
+
+    pub fn prerelease(&self) -> bool {
+        self.prerelease
+    }
+
+    pub fn tag_name(&self) -> &str {
+        &self.tag_name
+    }
+}
+
+impl Options {
+    pub fn allow_preview_updates(&self) -> bool {
+        self.allow_preview_updates
+    }
+
+    pub fn set_allow_preview_updates(&mut self, value: bool) {
+        self.allow_preview_updates = value;
+    }
+
+    pub fn automatically_check_for_updates(&self) -> bool {
+        self.automatically_check_for_updates
+    }
+
+    pub fn set_automatically_check_for_updates(&mut self, value: bool) {
+        self.automatically_check_for_updates = value;
+    }
+}
+
+impl Configure for Options {
+    const KEY: &str = "update_options";
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            allow_preview_updates: false,
+            automatically_check_for_updates: true,
+        }
+    }
+}
+
+impl Release {
     pub fn asset_digest(&self) -> &str {
         &self.asset_digest
     }
@@ -133,66 +186,13 @@ impl Info {
     }
 }
 
-impl Options {
-    pub fn allow_preview_updates(&self) -> bool {
-        self.allow_preview_updates
-    }
-
-    pub fn set_allow_preview_updates(&mut self, value: bool) {
-        self.allow_preview_updates = value;
-    }
-
-    pub fn automatically_check_for_updates(&self) -> bool {
-        self.automatically_check_for_updates
-    }
-
-    pub fn set_automatically_check_for_updates(&mut self, value: bool) {
-        self.automatically_check_for_updates = value;
-    }
-}
-
-impl Configure for Options {
-    const KEY: &str = "update_options";
-}
-
-impl Default for Options {
-    fn default() -> Self {
-        Self {
-            allow_preview_updates: false,
-            automatically_check_for_updates: true,
-        }
-    }
-}
-
-impl Release {
-    fn assets(&self) -> &[Asset] {
-        &self.assets
-    }
-
-    fn body(&self) -> Option<&str> {
-        self.body.as_deref()
-    }
-
-    fn draft(&self) -> bool {
-        self.draft
-    }
-
-    fn prerelease(&self) -> bool {
-        self.prerelease
-    }
-
-    fn tag_name(&self) -> &str {
-        &self.tag_name
-    }
-}
-
 pub fn check_for_updates(
     owner: &str,
     repository: &str,
     asset_name: &str,
     allow_previews: bool,
     preview_channel: bool,
-) -> Result<Option<Info>, Error> {
+) -> Result<Option<Release>, Error> {
     if ![owner, repository].into_iter().all(|name| {
         !matches!(name, "" | "." | "..")
             && name
@@ -227,7 +227,7 @@ pub fn check_for_updates(
             }
         });
     if let Some((version, release, asset)) = latest {
-        Ok(Some(Info {
+        Ok(Some(Release {
             asset_digest: asset
                 .digest()
                 .and_then(|digest| digest.strip_prefix("sha256:"))
@@ -251,7 +251,7 @@ pub fn check_for_updates(
 }
 
 pub fn download_update(
-    update: &Info,
+    update: &Release,
     directory: &Path,
     progress: &ProgressCallback,
     cancellation_token: &CancellationToken,
@@ -297,7 +297,7 @@ pub fn download_update(
     Ok(temporary)
 }
 
-fn releases(owner: &str, repository: &str) -> Result<Vec<Release>, Error> {
+fn releases(owner: &str, repository: &str) -> Result<Vec<GithubRelease>, Error> {
     let directory = dirs::cache_dir()
         .ok_or(Error::CacheDirectory)?
         .join(owner)
@@ -321,7 +321,7 @@ fn releases(owner: &str, repository: &str) -> Result<Vec<Release>, Error> {
         .send()?
         .error_for_status()?
         .bytes()?;
-    let releases: Vec<Release> = serde_json::from_slice(&bytes)?;
+    let releases: Vec<GithubRelease> = serde_json::from_slice(&bytes)?;
     fs::create_dir_all(&directory)?;
     let mut temporary = NamedTempFile::new_in(&directory)?;
     temporary.write_all(&bytes)?;

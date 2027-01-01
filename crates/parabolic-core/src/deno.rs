@@ -29,7 +29,7 @@ pub enum Error {
     Zip(#[from] zip::result::ZipError),
 }
 
-pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
     let latest = update::check_for_updates(
         "denoland",
         "deno",
@@ -63,7 +63,7 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 }
 
 pub fn download_update(
-    update: &update::Info,
+    update: &update::Release,
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {

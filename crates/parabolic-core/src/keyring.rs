@@ -53,7 +53,7 @@ impl Credential {
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             created_on: row.get(6)?,
             icon: row.get(4)?,

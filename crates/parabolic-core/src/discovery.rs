@@ -287,7 +287,7 @@ impl Entry {
         self.requires_playlist_items_option
     }
 
-    fn set_requires_playlist_items_option(&mut self, value: bool) {
+    pub fn set_requires_playlist_items_option(&mut self, value: bool) {
         self.requires_playlist_items_option = value;
     }
 

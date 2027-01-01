@@ -32,7 +32,7 @@ These rules add to the [root guide](../../AGENTS.md).
 ## Data and ordering
 
 - Persistence functions open their own connection with `database::connect()`; callers never pass one.
-- Build what a row holds with a private `from_row` returning `rusqlite::Result<Self>`, shared by all its queries. An unknown stored value is an error. Do not implement `FromSql` or filter rows after `query_map`.
+- Build what a row holds with a `pub fn from_row` returning `rusqlite::Result<Self>`, shared by all its queries. An unknown stored value is an error. Do not implement `FromSql` or filter rows after `query_map`.
 - An enum column stores its discriminant: give explicit values and never change them. Do not seed rows for what an enum lists; a missing row means the default.
 - Persistence modules expose only what they need of `save` / `save_all`, `all`, `clear`, `get(key)` and `remove(key)` (both `NotFound` when there is no row) and `remove_all(&[key])`. Bulk operations start no transaction for an empty slice. `keyring`'s `save` also rejects a taken name.
 - Each persistence `Error` has `Sqlite(#[from] rusqlite::Error)` for rusqlite errors and `Database` for `database::connect()`.

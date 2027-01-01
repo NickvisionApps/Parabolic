@@ -32,7 +32,7 @@ impl Record {
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             credential_required: row.get(2)?,
             entry: serde_json::from_value(row.get(1)?).or_else(|error| {
@@ -50,7 +50,7 @@ impl Record {
         self.credential_required
     }
 
-    fn set_credential_required(&mut self, value: bool) {
+    pub fn set_credential_required(&mut self, value: bool) {
         self.credential_required = value;
     }
 
@@ -58,7 +58,7 @@ impl Record {
         &self.entry
     }
 
-    fn entry_mut(&mut self) -> &mut download::Entry {
+    pub fn entry_mut(&mut self) -> &mut download::Entry {
         &mut self.entry
     }
 

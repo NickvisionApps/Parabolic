@@ -112,7 +112,7 @@ impl Record {
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             downloaded_on: row.get(3)?,
             path: PathBuf::from(row.get::<_, String>(2)?),
