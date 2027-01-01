@@ -24,7 +24,7 @@ pub struct Record {
 }
 
 impl Record {
-    pub fn new(id: u32, entry: download::Entry) -> Self {
+    pub const fn new(id: u32, entry: download::Entry) -> Self {
         Self {
             credential_required: entry.credential().is_some(),
             entry,
@@ -46,23 +46,23 @@ impl Record {
         })
     }
 
-    pub fn credential_required(&self) -> bool {
+    pub const fn credential_required(&self) -> bool {
         self.credential_required
     }
 
-    pub fn set_credential_required(&mut self, value: bool) {
+    pub const fn set_credential_required(&mut self, value: bool) {
         self.credential_required = value;
     }
 
-    pub fn entry(&self) -> &download::Entry {
+    pub const fn entry(&self) -> &download::Entry {
         &self.entry
     }
 
-    pub fn entry_mut(&mut self) -> &mut download::Entry {
+    pub const fn entry_mut(&mut self) -> &mut download::Entry {
         &mut self.entry
     }
 
-    pub fn id(&self) -> u32 {
+    pub const fn id(&self) -> u32 {
         self.id
     }
 }

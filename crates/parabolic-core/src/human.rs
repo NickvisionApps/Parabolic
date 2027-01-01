@@ -6,7 +6,9 @@ pub fn bitrate(kilobits_per_second: f64) -> String {
 }
 
 pub fn eta(seconds: f64) -> String {
-    let seconds = seconds.round() as u64;
+    let seconds = Duration::try_from_secs_f64(seconds.round())
+        .unwrap_or_default()
+        .as_secs();
     if seconds >= 3600 {
         format!(
             "{}:{:02}:{:02}",
@@ -20,7 +22,7 @@ pub fn eta(seconds: f64) -> String {
 }
 
 pub fn size(bytes: u64) -> String {
-    let bytes = bytes as f64;
+    let bytes = Duration::from_secs(bytes).as_secs_f64();
     if bytes >= 1024.0 * 1024.0 * 1024.0 {
         translation::_f("{0:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
     } else if bytes >= 1024.0 * 1024.0 {

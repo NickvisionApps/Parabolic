@@ -2,13 +2,14 @@ use crate::{dependencies, process::CancellationToken, update};
 use semver::Version;
 use std::{
     env, io,
-    path::{Path, PathBuf},
+    path::PathBuf,
     sync::{
         Mutex, PoisonError,
         atomic::{AtomicBool, Ordering},
     },
 };
 use tempfile::NamedTempFile;
+use zip::{ZipArchive, result::ZipError};
 
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
@@ -26,7 +27,7 @@ pub enum Error {
     #[error(transparent)]
     Update(#[from] update::Error),
     #[error(transparent)]
-    Zip(#[from] zip::result::ZipError),
+    Zip(#[from] ZipError),
 }
 
 pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
@@ -69,7 +70,13 @@ pub fn download_update(
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
     let downloaded = update::download_update(update, &directory, progress, cancellation_token)?;
-    let temporary = extract_from_zip(&downloaded, &directory)?;
+    let mut archive = ZipArchive::new(downloaded.reopen()?)?;
+    let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
+    if !executable.is_file() {
+        return Err(Error::InvalidArchive);
+    }
+    let mut temporary = NamedTempFile::new_in(&directory)?;
+    io::copy(&mut executable, temporary.as_file_mut())?;
     let destination = dependencies::install(temporary, &directory, "deno")?;
     *EXECUTABLE_PATH
         .lock()
@@ -97,15 +104,4 @@ pub fn mark_outdated() {
 
 pub fn version() -> Result<Version, Error> {
     dependencies::version(executable_path(), "--version", 1).map_err(Error::from)
-}
-
-fn extract_from_zip(downloaded: &NamedTempFile, directory: &Path) -> Result<NamedTempFile, Error> {
-    let mut archive = zip::ZipArchive::new(downloaded.reopen()?)?;
-    let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
-    if !executable.is_file() {
-        return Err(Error::InvalidArchive);
-    }
-    let mut temporary = NamedTempFile::new_in(directory)?;
-    io::copy(&mut executable, temporary.as_file_mut())?;
-    Ok(temporary)
 }

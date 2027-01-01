@@ -33,7 +33,7 @@ pub struct Progress {
 }
 
 impl Options {
-    pub fn max_connections_per_server(&self) -> i32 {
+    pub const fn max_connections_per_server(&self) -> i32 {
         self.max_connections_per_server
     }
 
@@ -45,7 +45,7 @@ impl Options {
         };
     }
 
-    pub fn min_split_size(&self) -> i32 {
+    pub const fn min_split_size(&self) -> i32 {
         self.min_split_size
     }
 
@@ -57,11 +57,11 @@ impl Options {
         };
     }
 
-    pub fn use_aria(&self) -> bool {
+    pub const fn use_aria(&self) -> bool {
         self.use_aria
     }
 
-    pub fn set_use_aria(&mut self, value: bool) {
+    pub const fn set_use_aria(&mut self, value: bool) {
         self.use_aria = value;
     }
 }
@@ -93,30 +93,43 @@ impl Progress {
         if downloaded.is_empty() || total.is_empty() {
             return None;
         }
+        let mut eta = 0.0;
+        let mut number = 0.0;
+        for c in fields[4].strip_prefix("ETA:").unwrap_or_default().chars() {
+            if let Some(digit) = c.to_digit(10) {
+                number = number * 10.0 + f64::from(digit);
+            } else {
+                eta += number
+                    * match c {
+                        'h' => 3600.0,
+                        'm' => 60.0,
+                        's' => 1.0,
+                        _ => 0.0,
+                    };
+                number = 0.0;
+            }
+        }
         Some(Self {
             downloaded_bytes: parse_size(downloaded),
-            eta: parse_eta(fields[4]),
-            speed: fields[3]
-                .strip_prefix("DL:")
-                .map(parse_size)
-                .unwrap_or_default(),
+            eta,
+            speed: fields[3].strip_prefix("DL:").map_or_default(parse_size),
             total_bytes: parse_size(total),
         })
     }
 
-    pub fn downloaded_bytes(&self) -> f64 {
+    pub const fn downloaded_bytes(&self) -> f64 {
         self.downloaded_bytes
     }
 
-    pub fn eta(&self) -> f64 {
+    pub const fn eta(&self) -> f64 {
         self.eta
     }
 
-    pub fn speed(&self) -> f64 {
+    pub const fn speed(&self) -> f64 {
         self.speed
     }
 
-    pub fn total_bytes(&self) -> f64 {
+    pub const fn total_bytes(&self) -> f64 {
         self.total_bytes
     }
 }
@@ -131,26 +144,6 @@ pub fn executable_path() -> &'static Path {
 
 pub fn version() -> Result<Version, Error> {
     dependencies::version(executable_path(), "--version", 2).map_err(Error::from)
-}
-
-fn parse_eta(value: &str) -> f64 {
-    let mut eta = 0;
-    let mut number = 0;
-    for c in value.strip_prefix("ETA:").unwrap_or_default().chars() {
-        if let Some(digit) = c.to_digit(10) {
-            number = number * 10 + u64::from(digit);
-        } else {
-            eta += number
-                * match c {
-                    'h' => 3600,
-                    'm' => 60,
-                    's' => 1,
-                    _ => 0,
-                };
-            number = 0;
-        }
-    }
-    eta as f64
 }
 
 fn parse_size(value: &str) -> f64 {

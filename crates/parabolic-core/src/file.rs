@@ -71,73 +71,72 @@ pub struct TimeFrame {
 }
 
 impl Type {
-    pub fn dot_extension(&self) -> &'static str {
-        match self {
-            Type::VideoGeneric => "",
-            Type::Mp4 => ".mp4",
-            Type::Webm => ".webm",
-            Type::Mkv => ".mkv",
-            Type::Mov => ".mov",
-            Type::Avi => ".avi",
-            Type::AudioGeneric => "",
-            Type::Mp3 => ".mp3",
-            Type::M4a => ".m4a",
-            Type::Opus => ".opus",
-            Type::Flac => ".flac",
-            Type::Wav => ".wav",
-            Type::Ogg => ".ogg",
+    pub const fn dot_extension(&self) -> &'static str {
+        match *self {
+            Self::AudioGeneric | Self::VideoGeneric => "",
+            Self::Mp4 => ".mp4",
+            Self::Webm => ".webm",
+            Self::Mkv => ".mkv",
+            Self::Mov => ".mov",
+            Self::Avi => ".avi",
+            Self::Mp3 => ".mp3",
+            Self::M4a => ".m4a",
+            Self::Opus => ".opus",
+            Self::Flac => ".flac",
+            Self::Wav => ".wav",
+            Self::Ogg => ".ogg",
         }
     }
 
-    pub fn is_audio(&self) -> bool {
+    pub const fn is_audio(&self) -> bool {
         matches!(
             self,
-            Type::AudioGeneric
-                | Type::Mp3
-                | Type::M4a
-                | Type::Opus
-                | Type::Flac
-                | Type::Wav
-                | Type::Ogg
+            Self::AudioGeneric
+                | Self::Mp3
+                | Self::M4a
+                | Self::Opus
+                | Self::Flac
+                | Self::Wav
+                | Self::Ogg
         )
     }
 
-    pub fn is_generic(&self) -> bool {
-        matches!(self, Type::VideoGeneric | Type::AudioGeneric)
+    pub const fn is_generic(&self) -> bool {
+        matches!(self, Self::VideoGeneric | Self::AudioGeneric)
     }
 
-    pub fn is_video(&self) -> bool {
+    pub const fn is_video(&self) -> bool {
         matches!(
             self,
-            Type::VideoGeneric | Type::Mp4 | Type::Webm | Type::Mkv | Type::Mov | Type::Avi
+            Self::VideoGeneric | Self::Mp4 | Self::Webm | Self::Mkv | Self::Mov | Self::Avi
         )
     }
 
-    pub fn should_recode(&self) -> bool {
-        matches!(self, Type::Webm | Type::Mov | Type::Avi)
+    pub const fn should_recode(&self) -> bool {
+        matches!(self, Self::Webm | Self::Mov | Self::Avi)
     }
 
     pub fn supports_subtitle(&self, subtitle_type: &subtitle::Type) -> bool {
-        match subtitle_type {
-            subtitle::Type::Any | subtitle::Type::Vtt => self.is_video() && *self != Type::Avi,
-            subtitle::Type::Srt => self.is_video() && !matches!(self, Type::Webm | Type::Avi),
-            subtitle::Type::Ass => *self == Type::Mkv,
+        match *subtitle_type {
+            subtitle::Type::Any | subtitle::Type::Vtt => self.is_video() && *self != Self::Avi,
+            subtitle::Type::Srt => self.is_video() && !matches!(self, Self::Webm | Self::Avi),
+            subtitle::Type::Ass => *self == Self::Mkv,
             subtitle::Type::Lrc => self.is_audio(),
             subtitle::Type::Srv3 | subtitle::Type::Ttml => false,
         }
     }
 
-    pub fn supports_thumbnails(&self) -> bool {
+    pub const fn supports_thumbnails(&self) -> bool {
         matches!(
             self,
-            Type::Mp4
-                | Type::Mkv
-                | Type::Mov
-                | Type::Mp3
-                | Type::M4a
-                | Type::Opus
-                | Type::Flac
-                | Type::Ogg
+            Self::Mp4
+                | Self::Mkv
+                | Self::Mov
+                | Self::Mp3
+                | Self::M4a
+                | Self::Opus
+                | Self::Flac
+                | Self::Ogg
         )
     }
 }
@@ -153,11 +152,11 @@ impl Format {
     }
 
     pub fn from_ytdlp(format: &ytdlp::Format) -> Self {
-        let id = format.format_id().unwrap_or_default().to_owned();
+        let id = format.id().unwrap_or_default().to_owned();
         let resolution = format.resolution().unwrap_or_default();
         let (kind, video_resolution) = if resolution == "audio only" {
             (Kind::Audio, None)
-        } else if format.format_note() == Some("storyboard") {
+        } else if format.note() == Some("storyboard") {
             (Kind::Image, resolution.parse().ok())
         } else {
             (Kind::Video, resolution.parse().ok())
@@ -249,19 +248,19 @@ impl Format {
         Self::new(WORST_VIDEO_ID, "WORST", Kind::Video)
     }
 
-    pub fn audio_codec(&self) -> Option<audio::Codec> {
+    pub const fn audio_codec(&self) -> Option<audio::Codec> {
         self.audio_codec
     }
 
-    pub fn audio_language(&self) -> Option<&audio::Language> {
+    pub const fn audio_language(&self) -> Option<&audio::Language> {
         self.audio_language.as_ref()
     }
 
-    pub fn bitrate(&self) -> Option<f64> {
+    pub const fn bitrate(&self) -> Option<f64> {
         self.bitrate
     }
 
-    pub fn bytes(&self) -> u64 {
+    pub const fn bytes(&self) -> u64 {
         self.bytes
     }
 
@@ -269,7 +268,7 @@ impl Format {
         &self.extension
     }
 
-    pub fn frame_rate(&self) -> Option<video::FrameRate> {
+    pub const fn frame_rate(&self) -> Option<video::FrameRate> {
         self.frame_rate
     }
 
@@ -292,7 +291,7 @@ impl Format {
         &self.id
     }
 
-    pub fn kind(&self) -> Kind {
+    pub const fn kind(&self) -> Kind {
         self.kind
     }
 
@@ -300,11 +299,11 @@ impl Format {
         &self.protocol
     }
 
-    pub fn video_codec(&self) -> Option<video::Codec> {
+    pub const fn video_codec(&self) -> Option<video::Codec> {
         self.video_codec
     }
 
-    pub fn video_resolution(&self) -> Option<&video::Resolution> {
+    pub const fn video_resolution(&self) -> Option<&video::Resolution> {
         self.video_resolution.as_ref()
     }
 }
@@ -367,14 +366,12 @@ impl Ord for Format {
         let language = self
             .audio_language
             .as_ref()
-            .map(|language| language.language().to_lowercase())
-            .unwrap_or_default()
+            .map_or_default(|language| language.language().to_lowercase())
             .cmp(
                 &other
                     .audio_language
                     .as_ref()
-                    .map(|language| language.language().to_lowercase())
-                    .unwrap_or_default(),
+                    .map_or_default(|language| language.language().to_lowercase()),
             );
         self.video_resolution
             .cmp(&other.video_resolution)
@@ -411,11 +408,11 @@ impl TimeFrame {
         }
     }
 
-    pub fn end(&self) -> Duration {
+    pub const fn end(&self) -> Duration {
         self.end
     }
 
-    pub fn start(&self) -> Duration {
+    pub const fn start(&self) -> Duration {
         self.start
     }
 

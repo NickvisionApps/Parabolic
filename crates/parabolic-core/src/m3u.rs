@@ -10,7 +10,7 @@ pub enum Error {
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error("multiple playlist entries could not be added: {0:?}")]
-    Multiple(Vec<Error>),
+    Multiple(Vec<Self>),
 }
 
 #[derive(Debug)]
@@ -42,7 +42,7 @@ impl M3uFile {
         let path = entry.path();
         let path = if self.use_relative_paths {
             path.strip_prefix(entry.save_folder())
-                .map_err(|_| Error::InvalidPath(path.clone()))?
+                .map_err(|_error| Error::InvalidPath(path.clone()))?
         } else {
             &path
         };
@@ -76,7 +76,7 @@ impl M3uFile {
         &self.title
     }
 
-    pub fn use_relative_paths(&self) -> bool {
+    pub const fn use_relative_paths(&self) -> bool {
         self.use_relative_paths
     }
 

@@ -79,7 +79,7 @@ impl Credential {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.created_on).unwrap_or_default())
     }
 
-    fn created_on_seconds(&self) -> i64 {
+    pub const fn created_on_seconds(&self) -> i64 {
         self.created_on
     }
 
@@ -99,7 +99,7 @@ impl Credential {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.modified_on).unwrap_or_default())
     }
 
-    fn modified_on_seconds(&self) -> i64 {
+    pub const fn modified_on_seconds(&self) -> i64 {
         self.modified_on
     }
 
@@ -148,8 +148,7 @@ impl Default for Credential {
     fn default() -> Self {
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .map(|duration| duration.as_secs() as i64)
-            .unwrap_or_default();
+            .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default());
         Self {
             created_on: now,
             icon: String::new(),
@@ -222,15 +221,10 @@ pub fn save(credential: &Credential) -> Result<(), Error> {
     }
     let previous = secret(credential.id())?;
     set_secret(credential.id(), Some(credential.password()))?;
-    if let Err(error) = save_metadata(credential) {
-        let _ = set_secret(credential.id(), previous.as_deref());
-        return Err(error);
-    }
-    Ok(())
-}
-
-fn save_metadata(credential: &Credential) -> Result<(), Error> {
-    database::connect()?.execute(
+    if let Err(error) = database::connect()
+        .map_err(Error::from)
+        .and_then(|connection| {
+    connection.execute(
         "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         params![
             credential.id(),
@@ -243,6 +237,12 @@ fn save_metadata(credential: &Credential) -> Result<(), Error> {
             credential.modified_on_seconds()
         ],
     )?;
+            Ok(())
+        })
+    {
+        set_secret(credential.id(), previous.as_deref()).ok();
+        return Err(error);
+    }
     Ok(())
 }
 

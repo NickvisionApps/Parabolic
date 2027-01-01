@@ -120,15 +120,15 @@ impl Entry {
         }
     }
 
-    pub fn audio_bitrate(&self) -> Option<f64> {
+    pub const fn audio_bitrate(&self) -> Option<f64> {
         self.audio_bitrate
     }
 
-    pub fn set_audio_bitrate(&mut self, value: Option<f64>) {
+    pub const fn set_audio_bitrate(&mut self, value: Option<f64>) {
         self.audio_bitrate = value;
     }
 
-    pub fn audio_format(&self) -> Option<&file::Format> {
+    pub const fn audio_format(&self) -> Option<&file::Format> {
         self.audio_format.as_ref()
     }
 
@@ -136,7 +136,7 @@ impl Entry {
         self.audio_format = value;
     }
 
-    pub fn credential(&self) -> Option<&keyring::Credential> {
+    pub const fn credential(&self) -> Option<&keyring::Credential> {
         self.credential.as_ref()
     }
 
@@ -164,24 +164,26 @@ impl Entry {
         let length = self.save_filename.chars().count();
         if length > excess {
             self.truncate_save_filename(length - excess, |_| 1);
-        } else if self.save_folder.to_string_lossy().chars().count() > excess {
+            return;
+        }
+        if self.save_folder.to_string_lossy().chars().count() > excess {
             self.save_folder = dirs::download_dir().unwrap_or_default();
         }
     }
 
-    pub fn export_description(&self) -> bool {
+    pub const fn export_description(&self) -> bool {
         self.export_description
     }
 
-    pub fn set_export_description(&mut self, value: bool) {
+    pub const fn set_export_description(&mut self, value: bool) {
         self.export_description = value;
     }
 
-    pub fn file_type(&self) -> file::Type {
+    pub const fn file_type(&self) -> file::Type {
         self.file_type
     }
 
-    pub fn set_file_type(&mut self, value: file::Type) {
+    pub const fn set_file_type(&mut self, value: file::Type) {
         self.file_type = value;
     }
 
@@ -212,11 +214,11 @@ impl Entry {
                 .any(|extension| suffix.ends_with(extension))
             {
                 has_subtitle_file = true;
-            } else if file::Type::VARIANTS.iter().any(|file_type| {
-                (self.file_type.is_generic() || *file_type == self.file_type)
-                    && suffix == file_type.dot_extension()
-            }) {
-                has_media_file = true;
+            } else {
+                has_media_file |= file::Type::VARIANTS.iter().any(|file_type| {
+                    (self.file_type.is_generic() || *file_type == self.file_type)
+                        && suffix == file_type.dot_extension()
+                });
             }
         }
         Ok(has_subtitle_file && !has_media_file)
@@ -230,15 +232,15 @@ impl Entry {
         ))
     }
 
-    pub fn playlist_position(&self) -> Option<u64> {
+    pub const fn playlist_position(&self) -> Option<u64> {
         self.playlist_position
     }
 
-    pub fn set_playlist_position(&mut self, value: Option<u64>) {
+    pub const fn set_playlist_position(&mut self, value: Option<u64>) {
         self.playlist_position = value;
     }
 
-    pub fn postprocessing_argument(&self) -> Option<&postprocessing::Argument> {
+    pub const fn postprocessing_argument(&self) -> Option<&postprocessing::Argument> {
         self.postprocessing_argument.as_ref()
     }
 
@@ -246,11 +248,11 @@ impl Entry {
         self.postprocessing_argument = value;
     }
 
-    pub fn requires_playlist_items(&self) -> bool {
+    pub const fn requires_playlist_items(&self) -> bool {
         self.requires_playlist_items
     }
 
-    pub fn set_requires_playlist_items(&mut self, value: bool) {
+    pub const fn set_requires_playlist_items(&mut self, value: bool) {
         self.requires_playlist_items = value;
     }
 
@@ -274,11 +276,11 @@ impl Entry {
         self.ensure_path_size();
     }
 
-    pub fn split_chapters(&self) -> bool {
+    pub const fn split_chapters(&self) -> bool {
         self.split_chapters
     }
 
-    pub fn set_split_chapters(&mut self, value: bool) {
+    pub const fn set_split_chapters(&mut self, value: bool) {
         self.split_chapters = value;
     }
 
@@ -290,22 +292,26 @@ impl Entry {
         self.subtitle_languages = value;
     }
 
-    pub fn time_frame(&self) -> Option<&file::TimeFrame> {
+    pub const fn time_frame(&self) -> Option<&file::TimeFrame> {
         self.time_frame.as_ref()
     }
 
-    pub fn set_time_frame(&mut self, value: Option<file::TimeFrame>) {
+    pub const fn set_time_frame(&mut self, value: Option<file::TimeFrame>) {
         self.time_frame = value;
     }
 
     fn truncate_save_filename(&mut self, max_length: usize, char_length: fn(char) -> usize) {
-        let mut suffix_start = self.save_filename.len();
-        if self.save_filename.ends_with(']')
+        let mut suffix_start = if self.save_filename.ends_with(']')
             && let Some(start) = self.save_filename.rfind(" [")
         {
-            suffix_start = start;
-        }
-        let mut length: usize = self.save_filename[suffix_start..]
+            start
+        } else {
+            self.save_filename.len()
+        };
+        let mut length: usize = self
+            .save_filename
+            .split_at(suffix_start)
+            .1
             .chars()
             .map(char_length)
             .sum();
@@ -313,7 +319,7 @@ impl Entry {
             suffix_start = self.save_filename.len();
             length = 0;
         }
-        for (index, c) in self.save_filename[..suffix_start].char_indices() {
+        for (index, c) in self.save_filename.split_at(suffix_start).0.char_indices() {
             length += char_length(c);
             if length > max_length {
                 self.save_filename.replace_range(index..suffix_start, "");
@@ -330,7 +336,7 @@ impl Entry {
         self.url = value.into();
     }
 
-    pub fn video_format(&self) -> Option<&file::Format> {
+    pub const fn video_format(&self) -> Option<&file::Format> {
         self.video_format.as_ref()
     }
 
@@ -338,11 +344,11 @@ impl Entry {
         self.video_format = value;
     }
 
-    pub fn video_resolution(&self) -> Option<&video::Resolution> {
+    pub const fn video_resolution(&self) -> Option<&video::Resolution> {
         self.video_resolution.as_ref()
     }
 
-    pub fn set_video_resolution(&mut self, value: Option<video::Resolution>) {
+    pub const fn set_video_resolution(&mut self, value: Option<video::Resolution>) {
         self.video_resolution = value;
     }
 }
@@ -371,7 +377,7 @@ impl Default for Entry {
 }
 
 impl Options {
-    pub fn max_number_of_active_downloads(&self) -> i32 {
+    pub const fn max_number_of_active_downloads(&self) -> i32 {
         self.max_number_of_active_downloads
     }
 
@@ -383,23 +389,23 @@ impl Options {
         };
     }
 
-    pub fn overwrite_existing_files(&self) -> bool {
+    pub const fn overwrite_existing_files(&self) -> bool {
         self.overwrite_existing_files
     }
 
-    pub fn set_overwrite_existing_files(&mut self, value: bool) {
+    pub const fn set_overwrite_existing_files(&mut self, value: bool) {
         self.overwrite_existing_files = value;
     }
 
-    pub fn prevent_suspend(&self) -> bool {
+    pub const fn prevent_suspend(&self) -> bool {
         self.prevent_suspend
     }
 
-    pub fn set_prevent_suspend(&mut self, value: bool) {
+    pub const fn set_prevent_suspend(&mut self, value: bool) {
         self.prevent_suspend = value;
     }
 
-    pub fn speed_limit(&self) -> Option<i32> {
+    pub const fn speed_limit(&self) -> Option<i32> {
         self.speed_limit
     }
 
@@ -407,27 +413,27 @@ impl Options {
         self.speed_limit = value.filter(|value| SPEED_LIMIT_RANGE.contains(value));
     }
 
-    pub fn translate_metadata_and_chapters(&self) -> bool {
+    pub const fn translate_metadata_and_chapters(&self) -> bool {
         self.translate_metadata_and_chapters
     }
 
-    pub fn set_translate_metadata_and_chapters(&mut self, value: bool) {
+    pub const fn set_translate_metadata_and_chapters(&mut self, value: bool) {
         self.translate_metadata_and_chapters = value;
     }
 
-    pub fn use_part_files(&self) -> bool {
+    pub const fn use_part_files(&self) -> bool {
         self.use_part_files
     }
 
-    pub fn set_use_part_files(&mut self, value: bool) {
+    pub const fn set_use_part_files(&mut self, value: bool) {
         self.use_part_files = value;
     }
 
-    pub fn use_sponsorblock(&self) -> bool {
+    pub const fn use_sponsorblock(&self) -> bool {
         self.use_sponsorblock
     }
 
-    pub fn set_use_sponsorblock(&mut self, value: bool) {
+    pub const fn set_use_sponsorblock(&mut self, value: bool) {
         self.use_sponsorblock = value;
     }
 
@@ -460,15 +466,15 @@ impl Default for Options {
 }
 
 impl PreviousOptions {
-    pub fn audio_bitrate(&self) -> f64 {
+    pub const fn audio_bitrate(&self) -> f64 {
         self.audio_bitrate
     }
 
-    pub fn set_audio_bitrate(&mut self, value: f64) {
+    pub const fn set_audio_bitrate(&mut self, value: f64) {
         self.audio_bitrate = value;
     }
 
-    pub fn audio_format_ids(&self) -> &HashMap<file::Type, String> {
+    pub const fn audio_format_ids(&self) -> &HashMap<file::Type, String> {
         &self.audio_format_ids
     }
 
@@ -476,59 +482,59 @@ impl PreviousOptions {
         self.audio_format_ids = value;
     }
 
-    pub fn audio_only_file_type(&self) -> file::Type {
+    pub const fn audio_only_file_type(&self) -> file::Type {
         self.audio_only_file_type
     }
 
-    pub fn set_audio_only_file_type(&mut self, value: file::Type) {
+    pub const fn set_audio_only_file_type(&mut self, value: file::Type) {
         self.audio_only_file_type = value;
     }
 
-    pub fn download_immediately_as_audio(&self) -> bool {
+    pub const fn download_immediately_as_audio(&self) -> bool {
         self.download_immediately_as_audio
     }
 
-    pub fn set_download_immediately_as_audio(&mut self, value: bool) {
+    pub const fn set_download_immediately_as_audio(&mut self, value: bool) {
         self.download_immediately_as_audio = value;
     }
 
-    pub fn download_immediately_as_video(&self) -> bool {
+    pub const fn download_immediately_as_video(&self) -> bool {
         self.download_immediately_as_video
     }
 
-    pub fn set_download_immediately_as_video(&mut self, value: bool) {
+    pub const fn set_download_immediately_as_video(&mut self, value: bool) {
         self.download_immediately_as_video = value;
     }
 
-    pub fn export_description(&self) -> bool {
+    pub const fn export_description(&self) -> bool {
         self.export_description
     }
 
-    pub fn set_export_description(&mut self, value: bool) {
+    pub const fn set_export_description(&mut self, value: bool) {
         self.export_description = value;
     }
 
-    pub fn export_m3u(&self) -> bool {
+    pub const fn export_m3u(&self) -> bool {
         self.export_m3u
     }
 
-    pub fn set_export_m3u(&mut self, value: bool) {
+    pub const fn set_export_m3u(&mut self, value: bool) {
         self.export_m3u = value;
     }
 
-    pub fn full_file_type(&self) -> file::Type {
+    pub const fn full_file_type(&self) -> file::Type {
         self.full_file_type
     }
 
-    pub fn set_full_file_type(&mut self, value: file::Type) {
+    pub const fn set_full_file_type(&mut self, value: file::Type) {
         self.full_file_type = value;
     }
 
-    pub fn number_titles(&self) -> bool {
+    pub const fn number_titles(&self) -> bool {
         self.number_titles
     }
 
-    pub fn set_number_titles(&mut self, value: bool) {
+    pub const fn set_number_titles(&mut self, value: bool) {
         self.number_titles = value;
     }
 
@@ -540,11 +546,11 @@ impl PreviousOptions {
         self.postprocessing_argument_names = value;
     }
 
-    pub fn reverse_download_order(&self) -> bool {
+    pub const fn reverse_download_order(&self) -> bool {
         self.reverse_download_order
     }
 
-    pub fn set_reverse_download_order(&mut self, value: bool) {
+    pub const fn set_reverse_download_order(&mut self, value: bool) {
         self.reverse_download_order = value;
     }
 
@@ -560,11 +566,11 @@ impl PreviousOptions {
         self.save_folder = value.into();
     }
 
-    pub fn split_chapters(&self) -> bool {
+    pub const fn split_chapters(&self) -> bool {
         self.split_chapters
     }
 
-    pub fn set_split_chapters(&mut self, value: bool) {
+    pub const fn set_split_chapters(&mut self, value: bool) {
         self.split_chapters = value;
     }
 
@@ -576,7 +582,7 @@ impl PreviousOptions {
         self.subtitle_languages = value;
     }
 
-    pub fn video_format_ids(&self) -> &HashMap<file::Type, String> {
+    pub const fn video_format_ids(&self) -> &HashMap<file::Type, String> {
         &self.video_format_ids
     }
 
@@ -584,19 +590,19 @@ impl PreviousOptions {
         self.video_format_ids = value;
     }
 
-    pub fn video_only_file_type(&self) -> file::Type {
+    pub const fn video_only_file_type(&self) -> file::Type {
         self.video_only_file_type
     }
 
-    pub fn set_video_only_file_type(&mut self, value: file::Type) {
+    pub const fn set_video_only_file_type(&mut self, value: file::Type) {
         self.video_only_file_type = value;
     }
 
-    pub fn video_resolution(&self) -> &video::Resolution {
+    pub const fn video_resolution(&self) -> &video::Resolution {
         &self.video_resolution
     }
 
-    pub fn set_video_resolution(&mut self, value: video::Resolution) {
+    pub const fn set_video_resolution(&mut self, value: video::Resolution) {
         self.video_resolution = value;
     }
 }
@@ -650,10 +656,7 @@ impl Progress {
         eta: Option<f64>,
     ) -> Self {
         Self {
-            eta: eta
-                .filter(|eta| *eta >= 0.0)
-                .map(human::eta)
-                .unwrap_or_default(),
+            eta: eta.filter(|eta| *eta >= 0.0).map_or_default(human::eta),
             log: String::new(),
             percentage: total_bytes
                 .filter(|total| *total > 0.0)
@@ -675,15 +678,15 @@ impl Progress {
         self.log = value.into();
     }
 
-    pub fn percentage(&self) -> Option<f64> {
+    pub const fn percentage(&self) -> Option<f64> {
         self.percentage
     }
 
-    pub fn sleep_countdown(&self) -> Option<u64> {
+    pub const fn sleep_countdown(&self) -> Option<u64> {
         self.sleep_countdown
     }
 
-    pub fn set_sleep_countdown(&mut self, value: Option<u64>) {
+    pub const fn set_sleep_countdown(&mut self, value: Option<u64>) {
         self.sleep_countdown = value;
     }
 
@@ -851,28 +854,38 @@ pub fn run(
                 .to_argument_string()
                 .into(),
         );
-    } else if network_options.cookies_path().is_file() {
+    }
+    if network_options.cookies_browser() == cookies::Browser::None
+        && network_options.cookies_path().is_file()
+    {
         additional.push("--cookies".into());
         additional.push(network_options.cookies_path().into());
     }
+    let mut extractor_arguments = if network_options.has_cookies() {
+        ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.to_owned()
+    } else {
+        String::new()
+    };
     if download_options.translate_metadata_and_chapters()
         && let Some(language) = ytdlp::normalize_youtube_language(
             translation::Options::load()?.language(),
         )
         .or_else(|| {
-            sys_locale::get_locale().and_then(|locale| ytdlp::normalize_youtube_language(&locale))
+            let locale = sys_locale::get_locale()?;
+            ytdlp::normalize_youtube_language(&locale)
         })
     {
-        additional.push("--extractor-args".into());
-        if network_options.has_cookies() {
-            additional
-                .push(format!("{};lang={language}", ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS).into());
+        if extractor_arguments.is_empty() {
+            extractor_arguments.push_str("youtube:");
         } else {
-            additional.push(format!("youtube:lang={language}").into());
+            extractor_arguments.push(';');
         }
-    } else if network_options.has_cookies() {
+        extractor_arguments.push_str("lang=");
+        extractor_arguments.push_str(language);
+    }
+    if !extractor_arguments.is_empty() {
         additional.push("--extractor-args".into());
-        additional.push(ytdlp::YOUTUBE_COOKIES_PLAYER_CLIENTS.into());
+        additional.push(extractor_arguments.into());
     }
     if postprocessing_options.embed_metadata() {
         additional.push("--embed-metadata".into());
@@ -951,7 +964,8 @@ pub fn run(
                 additional.push(file_type.dot_extension().trim_start_matches('.').into());
             }
         }
-    } else if file_type.is_video() && !file_type.is_generic() {
+    }
+    if file_type.is_video() && !file_type.is_generic() {
         additional.push("--remux-video".into());
         additional.push(file_type.dot_extension().trim_start_matches('.').into());
         if file_type.should_recode() {
@@ -970,38 +984,42 @@ pub fn run(
     } else {
         "bestaudio"
     };
-    let mut audio_selector = audio_format
-        .map(|format| match format.id() {
-            file::BEST_AUDIO_ID => best_audio.to_owned(),
-            file::WORST_AUDIO_ID => "worstaudio".to_owned(),
-            id => id.to_owned(),
-        })
-        .unwrap_or_default();
-    if let Some(bitrate) = entry.audio_bitrate() {
-        audio_selector = if bitrate == f64::MAX {
-            best_audio.to_owned()
-        } else if bitrate == -1.0 {
-            "worstaudio".to_owned()
-        } else {
-            let no_opus = if avoid_opus { "[acodec!=opus]" } else { "" };
-            format!(
-                "(bestaudio[abr={bitrate}]{no_opus}/bestaudio[abr<={bitrate}]{no_opus}/bestaudio)"
-            )
-        };
-    }
+    let audio_selector = entry.audio_bitrate().map_or_else(
+        || {
+            audio_format.map_or_default(|format| match format.id() {
+                file::BEST_AUDIO_ID => best_audio.to_owned(),
+                file::WORST_AUDIO_ID => "worstaudio".to_owned(),
+                id => id.to_owned(),
+            })
+        },
+        |bitrate| {
+            if bitrate == f64::MAX {
+                best_audio.to_owned()
+            } else if bitrate == -1.0 {
+                "worstaudio".to_owned()
+            } else {
+                let no_opus = if avoid_opus { "[acodec!=opus]" } else { "" };
+                format!(
+                    "(bestaudio[abr={bitrate}]{no_opus}/bestaudio[abr<={bitrate}]{no_opus}/bestaudio)"
+                )
+            }
+        },
+    );
     let mut format_string = String::new();
     let mut audio_handled = false;
-    if let Some(format) = entry
+    let video_format = entry
         .video_format()
-        .filter(|format| format.id() != file::NONE_VIDEO_ID)
-    {
+        .filter(|format| format.id() != file::NONE_VIDEO_ID);
+    if let Some(format) = video_format {
         if !file_type.is_audio() {
             format_string = match format.id() {
                 file::BEST_VIDEO_ID => "bestvideo*".to_owned(),
                 file::WORST_VIDEO_ID => "worstvideo*".to_owned(),
                 id => id.to_owned(),
             };
-        } else if audio_format.is_none()
+        }
+        if file_type.is_audio()
+            && audio_format.is_none()
             && (format.kind() == file::Kind::Audio
                 || format.bitrate().is_some()
                 || format.audio_language().is_some()
@@ -1009,7 +1027,9 @@ pub fn run(
         {
             format_string = format.id().to_owned();
         }
-    } else if let Some(resolution) = entry.video_resolution()
+    }
+    if video_format.is_none()
+        && let Some(resolution) = entry.video_resolution()
         && !file_type.is_audio()
     {
         let audio = if audio_selector.is_empty() {
@@ -1031,7 +1051,8 @@ pub fn run(
     }
     if !audio_handled && !audio_selector.is_empty() {
         if !format_string.is_empty() {
-            format_string += &format!("+{audio_selector}");
+            format_string.push('+');
+            format_string.push_str(&audio_selector);
         } else if file_type.is_video()
             && let Some(format) = audio_format
         {
@@ -1072,17 +1093,21 @@ pub fn run(
         additional.push("--sub-langs".into());
         additional.push(languages.into());
         if is_youtube {
-            if discovery_options.include_auto_generated_subtitles()
+            let delay = if discovery_options.include_auto_generated_subtitles()
                 && entry
                     .subtitle_languages()
                     .iter()
                     .any(subtitle::Language::is_auto_generated)
             {
-                additional.push("--sleep-subtitles".into());
-                additional.push("60".into());
+                Some("60")
             } else if entry.subtitle_languages().len() >= 3 {
+                Some("30")
+            } else {
+                None
+            };
+            if let Some(delay) = delay {
                 additional.push("--sleep-subtitles".into());
-                additional.push("30".into());
+                additional.push(delay.into());
             }
         }
         additional.push("--write-subs".into());
@@ -1167,7 +1192,55 @@ pub fn run(
             additional,
             download_options.ytdlp_arguments(),
         ),
-        Some(&|line| on_output(line, &skipped_lines, progress, cancellation_token)),
+        Some(&|line| {
+            if skipped_lines.load(Ordering::Relaxed) > 0 {
+                skipped_lines.fetch_sub(1, Ordering::Relaxed);
+                return;
+            }
+            if line.trim().is_empty() {
+                return;
+            }
+            if line.starts_with(" ***") {
+                skipped_lines.store(4, Ordering::Relaxed);
+                return;
+            }
+            if let Some(mut transfer) = ytdlp::Progress::from_line(line)
+                .map(Progress::from)
+                .or_else(|| aria2::Progress::from_line(line).map(Progress::from))
+            {
+                transfer.set_log(line);
+                progress(&transfer);
+            } else if let Some(seconds) = line
+                .strip_prefix("[download] Sleeping ")
+                .and_then(|rest| rest.split_once(" second"))
+                .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
+            {
+                let seconds = Duration::try_from_secs_f64(seconds)
+                    .unwrap_or_default()
+                    .as_secs();
+                let mut sleeping = Progress::default();
+                sleeping.set_log(line);
+                sleeping.set_sleep_countdown(Some(seconds));
+                progress(&sleeping);
+                for tick in 1..=seconds * 10 {
+                    if cancellation_token.is_cancelled() {
+                        return;
+                    }
+                    thread::sleep(Duration::from_millis(100));
+                    if tick % 10 == 0 {
+                        let mut countdown = Progress::default();
+                        countdown.set_sleep_countdown(
+                            Some(seconds - tick / 10).filter(|remaining| *remaining > 0),
+                        );
+                        progress(&countdown);
+                    }
+                }
+            } else {
+                let mut message = Progress::default();
+                message.set_log(line);
+                progress(&message);
+            }
+        }),
         cancellation_token,
     )?;
     if !output.status.success() {
@@ -1183,56 +1256,4 @@ pub fn run(
         .map(PathBuf::from)
         .filter(|path| path.is_file())
         .unwrap_or_else(|| entry.path()))
-}
-
-fn on_output(
-    line: &str,
-    skipped_lines: &AtomicI32,
-    progress: &ProgressCallback,
-    cancellation_token: &process::CancellationToken,
-) {
-    if skipped_lines.load(Ordering::Relaxed) > 0 {
-        skipped_lines.fetch_sub(1, Ordering::Relaxed);
-        return;
-    }
-    if line.trim().is_empty() {
-        return;
-    }
-    if line.starts_with(" ***") {
-        skipped_lines.store(4, Ordering::Relaxed);
-        return;
-    }
-    if let Some(mut transfer) = ytdlp::Progress::from_line(line)
-        .map(Progress::from)
-        .or_else(|| aria2::Progress::from_line(line).map(Progress::from))
-    {
-        transfer.set_log(line);
-        progress(&transfer);
-    } else if let Some(seconds) = line
-        .strip_prefix("[download] Sleeping ")
-        .and_then(|rest| rest.split_once(" second"))
-        .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
-    {
-        let mut sleeping = Progress::default();
-        sleeping.set_log(line);
-        sleeping.set_sleep_countdown(Some(seconds as u64));
-        progress(&sleeping);
-        for tick in 1..=(seconds as u64) * 10 {
-            if cancellation_token.is_cancelled() {
-                return;
-            }
-            thread::sleep(Duration::from_millis(100));
-            if tick % 10 == 0 {
-                let mut countdown = Progress::default();
-                countdown.set_sleep_countdown(
-                    Some(seconds as u64 - tick / 10).filter(|remaining| *remaining > 0),
-                );
-                progress(&countdown);
-            }
-        }
-    } else {
-        let mut message = Progress::default();
-        message.set_log(line);
-        progress(&message);
-    }
 }

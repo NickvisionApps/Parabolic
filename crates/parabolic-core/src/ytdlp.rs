@@ -50,13 +50,15 @@ pub struct Format {
     #[serde_as(deserialize_as = "DefaultOnError")]
     filesize: Option<u64>,
     #[serde_as(deserialize_as = "DefaultOnError")]
-    format_id: Option<String>,
-    #[serde_as(deserialize_as = "DefaultOnError")]
-    format_note: Option<String>,
-    #[serde_as(deserialize_as = "DefaultOnError")]
     fps: Option<f64>,
+    #[serde(rename = "format_id")]
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    id: Option<String>,
     #[serde_as(deserialize_as = "DefaultOnError")]
     language: Option<String>,
+    #[serde(rename = "format_note")]
+    #[serde_as(deserialize_as = "DefaultOnError")]
+    note: Option<String>,
     #[serde_as(deserialize_as = "DefaultOnError")]
     protocol: Option<String>,
     #[serde_as(deserialize_as = "DefaultOnError")]
@@ -78,7 +80,7 @@ pub struct Media {
     #[serde_as(deserialize_as = "DefaultOnError")]
     duration: Option<f64>,
     #[serde_as(deserialize_as = "DefaultOnError<Option<VecSkipError<_>>>")]
-    entries: Option<Vec<Media>>,
+    entries: Option<Vec<Self>>,
     #[serde_as(deserialize_as = "DefaultOnError<Option<VecSkipError<_>>>")]
     formats: Option<Vec<Format>>,
     #[serde_as(deserialize_as = "DefaultOnError")]
@@ -132,24 +134,24 @@ impl Format {
         self.ext.as_deref()
     }
 
-    pub fn filesize(&self) -> Option<u64> {
+    pub const fn filesize(&self) -> Option<u64> {
         self.filesize
     }
 
-    pub fn format_id(&self) -> Option<&str> {
-        self.format_id.as_deref()
-    }
-
-    pub fn format_note(&self) -> Option<&str> {
-        self.format_note.as_deref()
-    }
-
-    pub fn fps(&self) -> Option<f64> {
+    pub const fn fps(&self) -> Option<f64> {
         self.fps
+    }
+
+    pub fn id(&self) -> Option<&str> {
+        self.id.as_deref()
     }
 
     pub fn language(&self) -> Option<&str> {
         self.language.as_deref()
+    }
+
+    pub fn note(&self) -> Option<&str> {
+        self.note.as_deref()
     }
 
     pub fn protocol(&self) -> Option<&str> {
@@ -160,7 +162,7 @@ impl Format {
         self.resolution.as_deref()
     }
 
-    pub fn tbr(&self) -> Option<f64> {
+    pub const fn tbr(&self) -> Option<f64> {
         self.tbr
     }
 
@@ -181,11 +183,11 @@ impl Media {
         self.display_id.as_deref()
     }
 
-    pub fn duration(&self) -> Option<f64> {
+    pub const fn duration(&self) -> Option<f64> {
         self.duration
     }
 
-    pub fn entries(&self) -> Option<&[Media]> {
+    pub fn entries(&self) -> Option<&[Self]> {
         self.entries.as_deref()
     }
 
@@ -205,7 +207,7 @@ impl Media {
         self.kind.as_deref()
     }
 
-    pub fn playlist_index(&self) -> Option<u64> {
+    pub const fn playlist_index(&self) -> Option<u64> {
         self.playlist_index
     }
 
@@ -253,7 +255,7 @@ impl Progress {
         self.downloaded_bytes.unwrap_or_default()
     }
 
-    pub fn eta(&self) -> Option<f64> {
+    pub const fn eta(&self) -> Option<f64> {
         self.eta
     }
 
@@ -300,13 +302,12 @@ pub fn arguments(
     {
         if credential.username().is_empty() {
             arguments.push("--video-password".into());
-            arguments.push(credential.password().into());
         } else {
             arguments.push("--username".into());
             arguments.push(credential.username().into());
             arguments.push("--password".into());
-            arguments.push(credential.password().into());
         }
+        arguments.push(credential.password().into());
     }
     let mut current = String::new();
     let mut in_quotes = false;
@@ -350,11 +351,11 @@ pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
         any(target_arch = "aarch64", target_arch = "x86_64")
     )))]
     compile_error!("unsupported platform");
-    let mut latest: Option<update::Release> = None;
-    if update::Options::load()?.allow_preview_updates() {
-        latest =
-            update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", ASSET_NAME, false, true)?;
-    }
+    let mut latest = if update::Options::load()?.allow_preview_updates() {
+        update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", ASSET_NAME, false, true)?
+    } else {
+        None
+    };
     if latest.is_none() {
         latest = update::check_for_updates("yt-dlp", "yt-dlp", ASSET_NAME, false, false)?;
     }

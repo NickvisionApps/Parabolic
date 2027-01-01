@@ -55,33 +55,33 @@ pub struct Record {
 
 impl fmt::Display for Length {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Length::Never => f.write_str(&translation::_g("Never")),
-            Length::OneDay => f.write_str(&translation::_g("1 Day")),
-            Length::OneWeek => f.write_str(&translation::_g("1 Week")),
-            Length::OneMonth => f.write_str(&translation::_g("1 Month")),
-            Length::ThreeMonths => f.write_str(&translation::_g("3 Months")),
-            Length::SixMonths => f.write_str(&translation::_g("6 Months")),
-            Length::OneYear => f.write_str(&translation::_g("1 Year")),
-            Length::Forever => f.write_str(&translation::_g("Forever")),
+        match *self {
+            Self::Never => f.write_str(&translation::_g("Never")),
+            Self::OneDay => f.write_str(&translation::_g("1 Day")),
+            Self::OneWeek => f.write_str(&translation::_g("1 Week")),
+            Self::OneMonth => f.write_str(&translation::_g("1 Month")),
+            Self::ThreeMonths => f.write_str(&translation::_g("3 Months")),
+            Self::SixMonths => f.write_str(&translation::_g("6 Months")),
+            Self::OneYear => f.write_str(&translation::_g("1 Year")),
+            Self::Forever => f.write_str(&translation::_g("Forever")),
         }
     }
 }
 
 impl Options {
-    pub fn length(&self) -> Length {
+    pub const fn length(&self) -> Length {
         self.length
     }
 
-    pub fn set_length(&mut self, value: Length) {
+    pub const fn set_length(&mut self, value: Length) {
         self.length = value;
     }
 
-    pub fn sort_newest(&self) -> bool {
+    pub const fn sort_newest(&self) -> bool {
         self.sort_newest
     }
 
-    pub fn set_sort_newest(&mut self, value: bool) {
+    pub const fn set_sort_newest(&mut self, value: bool) {
         self.sort_newest = value;
     }
 }
@@ -104,8 +104,7 @@ impl Record {
         Self {
             downloaded_on: SystemTime::now()
                 .duration_since(UNIX_EPOCH)
-                .map(|duration| duration.as_secs() as i64)
-                .unwrap_or_default(),
+                .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default()),
             path: PathBuf::new(),
             title: String::new(),
             url: url.into(),
@@ -128,11 +127,10 @@ impl Record {
     pub fn set_downloaded_on(&mut self, value: SystemTime) {
         self.downloaded_on = value
             .duration_since(UNIX_EPOCH)
-            .map(|duration| duration.as_secs() as i64)
-            .unwrap_or_default();
+            .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default());
     }
 
-    fn downloaded_on_seconds(&self) -> i64 {
+    pub const fn downloaded_on_seconds(&self) -> i64 {
         self.downloaded_on
     }
 

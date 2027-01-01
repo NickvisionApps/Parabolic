@@ -87,7 +87,7 @@ pub fn install(file: NamedTempFile, directory: &Path, name: &str) -> Result<Path
             if file_name.to_string_lossy().starts_with(&prefix)
                 && file_name.to_string_lossy().ends_with(".old")
             {
-                let _ = fs::remove_file(entry.path());
+                fs::remove_file(entry.path()).ok();
             }
         }
         let old = Builder::new()
@@ -97,7 +97,7 @@ pub fn install(file: NamedTempFile, directory: &Path, name: &str) -> Result<Path
             .into_temp_path();
         fs::rename(&destination, &old)?;
         if let Err(error) = file.persist(&destination) {
-            let _ = fs::rename(&old, &destination);
+            fs::rename(&old, &destination).ok();
             return Err(error.error);
         }
     }
@@ -114,7 +114,7 @@ pub fn parse_version(value: &str) -> Result<Version, Error> {
         .split('.')
         .map(str::parse::<u64>)
         .collect::<Result<Vec<_>, _>>()
-        .map_err(|_| Error::InvalidVersion(value.to_owned()))?;
+        .map_err(|_error| Error::InvalidVersion(value.to_owned()))?;
     if numbers.len() > 4 {
         return Err(Error::InvalidVersion(value.to_owned()));
     }
@@ -129,7 +129,7 @@ pub fn parse_version(value: &str) -> Result<Version, Error> {
         "{}.{}.{}{rest}",
         numbers[0], numbers[1], numbers[2]
     ))
-    .map_err(|_| Error::InvalidVersion(value.to_owned()))
+    .map_err(|_error| Error::InvalidVersion(value.to_owned()))
 }
 
 pub fn version(path: impl AsRef<OsStr>, argument: &str, word: usize) -> Result<Version, Error> {

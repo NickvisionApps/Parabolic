@@ -111,14 +111,14 @@ pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
         Ok(Some(release)) => return Ok(Some(release)),
         Ok(None) => {}
         Err(error) => {
-            failure.get_or_insert(Error::from(error));
+            failure.get_or_insert_with(|| Error::from(error));
         }
     }
     match deno::check_for_updates() {
         Ok(Some(release)) => return Ok(Some(release)),
         Ok(None) => {}
         Err(error) => {
-            failure.get_or_insert(Error::from(error));
+            failure.get_or_insert_with(|| Error::from(error));
         }
     }
     failure.map_or(Ok(None), Err)

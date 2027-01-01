@@ -1,6 +1,6 @@
 # Parabolic guide for agents
 
-Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library, one native front end per platform and a binary crate that starts the one for the target. Crates, resources, browser extensions and yt-dlp plugins add rules in their own `AGENTS.md`. When a rule here conflicts with what the surrounding code does, follow the code and point out the conflict.
+Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that downloads web video and audio on Windows, macOS and Linux. It is a Rust Cargo workspace: a platform-independent library, one native front end per platform and a binary crate that starts the one for the target. Crates, resources, browser extensions and yt-dlp plugins add rules in their own `AGENTS.md`. A Clippy lint always wins over a rule in this file or another guide: satisfy the lint, then update the rule in the same change. When a rule here conflicts with what the surrounding code does, follow the code and point out the conflict.
 
 ## Repository
 
@@ -28,7 +28,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
-- Write an ellipsis as `\u{2026}` in Rust and `…` elsewhere, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
+- Write an ellipsis as `…`, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
 - A setting applies as soon as it changes: change and save its options with `configure` and show any error. There is no Save button.
 - Say "Remove", not "Delete", for taking something out of the app. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
 - Ask for confirmation before permanently removing something the user made or collected, when it cannot be undone. Do not confirm what one click undoes, such as turning a setting off.
@@ -69,13 +69,13 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 - No comments in code, including doc comments. The yt-dlp plugins keep their upstream comments.
 - No blank lines between statements or control-flow blocks inside functions.
-- Clippy's `single_call_fn` rejects a private free function with one caller, even for a separate job: write its body at the caller. Do not make it a method or `pub` only to pass.
-- Extract a function to share real logic, never to wrap a line or two. Define helpers at module scope, not as named local closures.
+- Before writing code, read `[workspace.lints.clippy]` in `Cargo.toml` and write to pass those lints; their rules are not repeated here. Fix what a lint reports rather than working around it. For `single_call_fn`, inline the function; do not make it a method or `pub` to silence the lint. Where lints leave one way to write something, use it: append formatted text with `write!` or `writeln!` (`format_push_string`), discard a `Result` with `.ok()` (`let_underscore_must_use`) and name an ignored `map_err` error `_error` (`map_err_ignore`).
+- Define helpers at module scope, not as named local closures.
+- When a struct's bools together describe a state, such as only one being true at a time or some combinations being invalid, replace them with an enum. Independent on/off options stay bools.
 - Do not write a private function that only reads a module's const or static, even with many callers: read it where it is used.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Inline a private helper that is a single expression, at every caller. Getters, setters and trait impls are exempt.
-- Clippy skips methods and `pub` functions, so check them by hand. Inline a private method with one caller when it does the work the caller is named for; keep it for a separate job, such as `add_snap_roots`. Inline one that only calls another that nothing else calls, except front-end event handlers, trait impls, per-platform `cfg` versions and the getters and setters the field rule requires.
-- Inline a helper its caller uses several times with different conditions, such as a filter that takes a closure, even if that repeats a short fallback.
+- Clippy skips methods that take `self` and `pub` functions, so check them by hand: inline a private method that has one caller, even for a separate job, or whose one caller uses it with different conditions.
 - Write alerts and dialogs at each call site (a failed setting save goes through the traits' `configure`), but put setup shared by many system controls in an extension trait.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
@@ -114,16 +114,11 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 - Put defaults in `impl Default` or `#[derive(Default)]`, and have an argumentless `new()` return `Self::default()`, never the reverse.
 - Read persisted settings when needed with `Configure::load` instead of keeping updated copies. Cached derived data reloads when settings change, except the translation catalog, which loads on first use, so a new language applies after a restart.
-- Serialized options use `#[serde(default, rename_all = "camelCase")]`, without field renames or legacy PascalCase aliases.
-- Serialized enums are integers, never variant names: derive `serde_repr`'s `Serialize_repr` and `Deserialize_repr` with the smallest `#[repr]` that fits (`u8`, then `u16`; signed only for negative values, as in `history::Length`). The value is the discriminant, so append variants or give explicit values, and never reorder.
 - Every struct and enum derives `Debug`. Value enums (no or only `Copy` payloads) derive `Debug, Clone, Copy, PartialEq, Eq`. Add other derives only when needed, and remove them with their last use.
 - Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, VariantArray`.
 
 ### Errors
 
-- Give each core module that can fail its own `thiserror` `Error` enum. Never use `String` errors or `.map_err(|e| e.to_string())`.
-- Wrap other modules' and crates' errors with `#[error(transparent)]` and `#[from]`.
-- Error messages are lowercase with no trailing punctuation.
 - Write `Result<T, io::Error>`, not `io::Result<T>`.
 - Front ends convert errors to text only to show them.
 

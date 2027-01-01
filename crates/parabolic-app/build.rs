@@ -6,57 +6,36 @@ use std::{
     process::Command,
 };
 
-#[cfg(target_os = "windows")]
-fn bundle_windows_resources(root: &Path, output: &Path) -> Result<(), Box<dyn Error>> {
-    let ico = root
-        .join("resources")
-        .join(if env!("CARGO_PKG_VERSION_PRE").is_empty() {
-            "org.nickvision.tubeconverter.ico"
+fn files(directory: &Path) -> Result<Vec<PathBuf>, io::Error> {
+    let mut files = Vec::new();
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            files.extend(self::files(&path)?);
         } else {
-            "org.nickvision.tubeconverter-devel.ico"
-        });
-    println!("cargo:rerun-if-changed={}", ico.display());
-    fs::copy(&ico, output.join("icon.ico"))?;
-    winresource::WindowsResource::new()
-        .set_icon(&ico.to_string_lossy())
-        .set("FileDescription", "Nickvision Parabolic")
-        .set("ProductName", "Nickvision Parabolic")
-        .compile()?;
-    windows_reactor_setup::as_self_contained();
-    Ok(())
+            files.push(path);
+        }
+    }
+    Ok(files)
 }
 
-#[cfg(target_os = "linux")]
-fn compile_gresource(root: &Path, output: &Path) -> Result<(), Box<dyn Error>> {
-    let resources = root.join("resources");
-    let linux = resources.join("linux");
-    for path in [
-        &linux.join("icons"),
-        &linux.join("org.nickvision.tubeconverter.gresource.xml"),
-        &resources.join("org.nickvision.tubeconverter.svg"),
-        &resources.join("org.nickvision.tubeconverter-devel.svg"),
-        &resources.join("org.nickvision.tubeconverter-symbolic.svg"),
-    ] {
+fn main() -> Result<(), Box<dyn Error>> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
+    let po = root.join("resources").join("po");
+    let plugins = root.join("resources").join("yt-dlp-plugins");
+    let out = PathBuf::from(env::var("OUT_DIR")?);
+    let output = out
+        .ancestors()
+        .find(|directory| directory.ends_with("build"))
+        .and_then(Path::parent)
+        .ok_or("the cargo profile directory could not be found")?;
+    for path in [&root.join("crates"), &po, &plugins] {
         println!("cargo:rerun-if-changed={}", path.display());
     }
-    run(Command::new("glib-compile-resources")
-        .arg("--sourcedir")
-        .arg(linux.join("icons"))
-        .arg("--target")
-        .arg(output.join("org.nickvision.tubeconverter.gresource"))
-        .arg(linux.join("org.nickvision.tubeconverter.gresource.xml")))
-}
-
-fn compile_translations(
-    root: &Path,
-    po: &Path,
-    out: &Path,
-    output: &Path,
-) -> Result<(), Box<dyn Error>> {
     let new_template = out.join("parabolic.pot");
     let mut sources: Vec<_> = files(&root.join("crates"))?
         .into_iter()
-        .filter_map(|path| path.strip_prefix(root).ok().map(Path::to_owned))
+        .filter_map(|path| path.strip_prefix(&root).ok().map(Path::to_owned))
         .filter(|path| {
             path.extension().is_some_and(|extension| extension == "rs")
                 && path.iter().any(|part| part == "src")
@@ -126,12 +105,8 @@ fn compile_translations(
     if changed {
         fs::copy(new_template, template)?;
     }
-    Ok(())
-}
-
-fn copy_plugins(plugins: &Path, output: &Path) -> Result<(), Box<dyn Error>> {
-    for source in files(plugins)? {
-        let path = source.strip_prefix(plugins)?;
+    for source in files(&plugins)? {
+        let path = source.strip_prefix(&plugins)?;
         if path != Path::new("AGENTS.md") && path != Path::new("README.md") {
             let destination = output.join("plugins").join(path);
             if let Some(parent) = destination.parent() {
@@ -140,41 +115,44 @@ fn copy_plugins(plugins: &Path, output: &Path) -> Result<(), Box<dyn Error>> {
             fs::copy(&source, destination)?;
         }
     }
-    Ok(())
-}
-
-fn files(directory: &Path) -> Result<Vec<PathBuf>, io::Error> {
-    let mut files = Vec::new();
-    for entry in fs::read_dir(directory)? {
-        let path = entry?.path();
-        if path.is_dir() {
-            files.extend(self::files(&path)?);
-        } else {
-            files.push(path);
-        }
-    }
-    Ok(files)
-}
-
-fn main() -> Result<(), Box<dyn Error>> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let po = root.join("resources").join("po");
-    let plugins = root.join("resources").join("yt-dlp-plugins");
-    let out = PathBuf::from(env::var("OUT_DIR")?);
-    let output = out
-        .ancestors()
-        .find(|directory| directory.ends_with("build"))
-        .and_then(Path::parent)
-        .ok_or("the cargo profile directory could not be found")?;
-    for path in [&root.join("crates"), &po, &plugins] {
-        println!("cargo:rerun-if-changed={}", path.display());
-    }
-    compile_translations(&root, &po, &out, output)?;
-    copy_plugins(&plugins, output)?;
     #[cfg(target_os = "linux")]
-    compile_gresource(&root, output)?;
+    {
+        let resources = root.join("resources");
+        let linux = resources.join("linux");
+        for path in [
+            &linux.join("icons"),
+            &linux.join("org.nickvision.tubeconverter.gresource.xml"),
+            &resources.join("org.nickvision.tubeconverter.svg"),
+            &resources.join("org.nickvision.tubeconverter-devel.svg"),
+            &resources.join("org.nickvision.tubeconverter-symbolic.svg"),
+        ] {
+            println!("cargo:rerun-if-changed={}", path.display());
+        }
+        run(Command::new("glib-compile-resources")
+            .arg("--sourcedir")
+            .arg(linux.join("icons"))
+            .arg("--target")
+            .arg(output.join("org.nickvision.tubeconverter.gresource"))
+            .arg(linux.join("org.nickvision.tubeconverter.gresource.xml")))?;
+    }
     #[cfg(target_os = "windows")]
-    bundle_windows_resources(&root, output)?;
+    {
+        let ico = root
+            .join("resources")
+            .join(if env!("CARGO_PKG_VERSION_PRE").is_empty() {
+                "org.nickvision.tubeconverter.ico"
+            } else {
+                "org.nickvision.tubeconverter-devel.ico"
+            });
+        println!("cargo:rerun-if-changed={}", ico.display());
+        fs::copy(&ico, output.join("icon.ico"))?;
+        winresource::WindowsResource::new()
+            .set_icon(&ico.to_string_lossy())
+            .set("FileDescription", "Nickvision Parabolic")
+            .set("ProductName", "Nickvision Parabolic")
+            .compile()?;
+        windows_reactor_setup::as_self_contained();
+    }
     Ok(())
 }
 

@@ -332,7 +332,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Don't add comments, including doc comments. Prefer clear names instead.
 - Don't insert blank lines between statements or control-flow blocks inside functions.
 - Extract a function to share real logic, not to shorten another. Clippy rejects a private function with one caller, so write it at the caller. Don't add a variable that only renames a simple value.
-- Inline a private method that only wraps another, or whose only caller exists to do its work, and a helper that one function calls several times with different conditions. Separate per-platform `cfg` versions of a function are fine.
+- Inline a private method that has one caller. Separate per-platform `cfg` versions of a function are fine.
 - When several results come from the same items, build them all in one loop instead of going over the items once for each.
 - Don't write a private function that only reads a module's const or static. Read it where you use it, however many places that is.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.

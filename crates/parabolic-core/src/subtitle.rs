@@ -25,14 +25,14 @@ pub struct Language {
 
 impl fmt::Display for Type {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Type::Any => f.write_str(&translation::_g("Any")),
-            Type::Vtt => f.write_str("VTT"),
-            Type::Srt => f.write_str("SRT"),
-            Type::Ass => f.write_str("ASS"),
-            Type::Lrc => f.write_str("LRC"),
-            Type::Srv3 => f.write_str("SRV3"),
-            Type::Ttml => f.write_str("TTML"),
+        match *self {
+            Self::Any => f.write_str(&translation::_g("Any")),
+            Self::Vtt => f.write_str("VTT"),
+            Self::Srt => f.write_str("SRT"),
+            Self::Ass => f.write_str("ASS"),
+            Self::Lrc => f.write_str("LRC"),
+            Self::Srv3 => f.write_str("SRV3"),
+            Self::Ttml => f.write_str("TTML"),
         }
     }
 }
@@ -45,11 +45,11 @@ impl Language {
         }
     }
 
-    pub fn is_auto_generated(&self) -> bool {
+    pub const fn is_auto_generated(&self) -> bool {
         self.is_auto_generated
     }
 
-    pub fn set_is_auto_generated(&mut self, value: bool) {
+    pub const fn set_is_auto_generated(&mut self, value: bool) {
         self.is_auto_generated = value;
     }
 

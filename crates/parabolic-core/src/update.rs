@@ -4,6 +4,7 @@ use semver::Version;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
+    fmt::Write as _,
     fs,
     io::{self, Read, Write},
     path::Path,
@@ -77,7 +78,7 @@ pub struct Release {
     changelog: String,
     component: Component,
     is_prerelease: bool,
-    release_url: String,
+    url: String,
     version: Version,
 }
 
@@ -104,11 +105,11 @@ impl GithubRelease {
         self.body.as_deref()
     }
 
-    pub fn draft(&self) -> bool {
+    pub const fn draft(&self) -> bool {
         self.draft
     }
 
-    pub fn prerelease(&self) -> bool {
+    pub const fn prerelease(&self) -> bool {
         self.prerelease
     }
 
@@ -118,19 +119,19 @@ impl GithubRelease {
 }
 
 impl Options {
-    pub fn allow_preview_updates(&self) -> bool {
+    pub const fn allow_preview_updates(&self) -> bool {
         self.allow_preview_updates
     }
 
-    pub fn set_allow_preview_updates(&mut self, value: bool) {
+    pub const fn set_allow_preview_updates(&mut self, value: bool) {
         self.allow_preview_updates = value;
     }
 
-    pub fn automatically_check_for_updates(&self) -> bool {
+    pub const fn automatically_check_for_updates(&self) -> bool {
         self.automatically_check_for_updates
     }
 
-    pub fn set_automatically_check_for_updates(&mut self, value: bool) {
+    pub const fn set_automatically_check_for_updates(&mut self, value: bool) {
         self.automatically_check_for_updates = value;
     }
 }
@@ -169,19 +170,19 @@ impl Release {
         self.changelog = value.into();
     }
 
-    pub fn component(&self) -> Component {
+    pub const fn component(&self) -> Component {
         self.component
     }
 
-    pub fn is_prerelease(&self) -> bool {
+    pub const fn is_prerelease(&self) -> bool {
         self.is_prerelease
     }
 
     pub fn release_url(&self) -> &str {
-        &self.release_url
+        &self.url
     }
 
-    pub fn version(&self) -> &Version {
+    pub const fn version(&self) -> &Version {
         &self.version
     }
 }
@@ -207,7 +208,38 @@ pub fn check_for_updates(
         "yt-dlp" => Component::Ytdlp,
         _ => return Err(Error::UnknownComponent),
     };
-    let latest = releases(owner, repository)?
+    let directory = dirs::cache_dir()
+        .ok_or(Error::CacheDirectory)?
+        .join(owner)
+        .join(repository);
+    let cache = directory.join("releases-v2.json");
+    let releases: Vec<GithubRelease> = if let Ok(modified) =
+        fs::metadata(&cache).and_then(|metadata| metadata.modified())
+        && modified
+            .elapsed()
+            .is_ok_and(|age| age < Duration::from_hours(12))
+        && let Ok(bytes) = fs::read(&cache)
+        && let Ok(releases) = serde_json::from_slice(&bytes)
+    {
+        releases
+    } else {
+        let bytes = network::blocking_http_client()?
+            .get(format!(
+                "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
+            ))
+            .header(header::ACCEPT, "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", "2026-03-10")
+            .send()?
+            .error_for_status()?
+            .bytes()?;
+        let releases = serde_json::from_slice(&bytes)?;
+        fs::create_dir_all(&directory)?;
+        let mut temporary = NamedTempFile::new_in(&directory)?;
+        temporary.write_all(&bytes)?;
+        temporary.persist(&cache).map_err(|error| error.error)?;
+        releases
+    };
+    let latest = releases
         .into_iter()
         .filter(|release| !release.draft() && (allow_previews || !release.prerelease()))
         .filter_map(|release| {
@@ -239,7 +271,7 @@ pub fn check_for_updates(
             changelog: release.body().unwrap_or_default().to_owned(),
             component,
             is_prerelease: release.prerelease() || preview_channel,
-            release_url: format!(
+            url: format!(
                 "https://github.com/{owner}/{repository}/releases/tag/{}",
                 release.tag_name()
             ),
@@ -286,45 +318,12 @@ pub fn download_update(
             progress(value);
         }
     }
-    let digest: String = hasher
-        .finalize()
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect();
+    let mut digest = String::new();
+    for byte in &hasher.finalize() {
+        write!(digest, "{byte:02x}").ok();
+    }
     if digest != update.asset_digest() {
         return Err(Error::DigestMismatch);
     }
     Ok(temporary)
-}
-
-fn releases(owner: &str, repository: &str) -> Result<Vec<GithubRelease>, Error> {
-    let directory = dirs::cache_dir()
-        .ok_or(Error::CacheDirectory)?
-        .join(owner)
-        .join(repository);
-    let cache = directory.join("releases-v2.json");
-    if let Ok(modified) = fs::metadata(&cache).and_then(|metadata| metadata.modified())
-        && modified
-            .elapsed()
-            .is_ok_and(|age| age < Duration::from_hours(12))
-        && let Ok(bytes) = fs::read(&cache)
-        && let Ok(releases) = serde_json::from_slice(&bytes)
-    {
-        return Ok(releases);
-    }
-    let bytes = network::blocking_http_client()?
-        .get(format!(
-            "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
-        ))
-        .header(header::ACCEPT, "application/vnd.github+json")
-        .header("X-GitHub-Api-Version", "2026-03-10")
-        .send()?
-        .error_for_status()?
-        .bytes()?;
-    let releases: Vec<GithubRelease> = serde_json::from_slice(&bytes)?;
-    fs::create_dir_all(&directory)?;
-    let mut temporary = NamedTempFile::new_in(&directory)?;
-    temporary.write_all(&bytes)?;
-    temporary.persist(&cache).map_err(|error| error.error)?;
-    Ok(releases)
 }

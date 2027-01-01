@@ -18,7 +18,36 @@ static CATALOG: LazyLock<(Catalog, String)> = LazyLock::new(|| {
         }
         _ => sys_locale::get_locale().unwrap_or_default(),
     };
-    let language = supported_language(&requested);
+    let base = requested.split('-').next().unwrap_or_default();
+    let alias = match base {
+        "iw" => "he",
+        "nb" | "no" => "nb-NO",
+        "pt" => {
+            if requested == "pt" {
+                "pt-BR"
+            } else {
+                "pt-PT"
+            }
+        }
+        "tl" => "fil",
+        "zh" => {
+            if !requested.split('-').any(|subtag| subtag == "Hans")
+                && requested
+                    .split('-')
+                    .any(|subtag| matches!(subtag, "Hant" | "HK" | "MO" | "TW"))
+            {
+                "zh-Hant"
+            } else {
+                "zh-CN"
+            }
+        }
+        base => base,
+    };
+    let language = [requested.as_str(), alias]
+        .into_iter()
+        .find(|code| available_languages().iter().any(|l| l == code))
+        .unwrap_or("en-US")
+        .to_owned();
     let catalog = if language == "en-US" {
         Catalog::empty()
     } else {
@@ -39,17 +68,6 @@ static CATALOG: LazyLock<(Catalog, String)> = LazyLock::new(|| {
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
     language: String,
-}
-
-#[derive(Debug)]
-struct Placeholder {
-    align: Option<char>,
-    fill: char,
-    position: Option<usize>,
-    precision: Option<usize>,
-    sign: bool,
-    width: usize,
-    zero: bool,
 }
 
 impl Options {
@@ -81,92 +99,6 @@ impl Default for Options {
     fn default() -> Self {
         Self {
             language: FOLLOW_SYSTEM_LANGUAGE.to_owned(),
-        }
-    }
-}
-
-impl Placeholder {
-    fn parse(placeholder: &str) -> Option<Self> {
-        let (index, spec) = placeholder.split_once(':').unwrap_or((placeholder, ""));
-        let mut chars = spec.chars();
-        let (fill, align, spec) = match (chars.next(), chars.next()) {
-            (Some(fill), Some(align @ ('<' | '^' | '>'))) => (fill, Some(align), chars.as_str()),
-            (Some(align @ ('<' | '^' | '>')), _) => (' ', Some(align), &spec[1..]),
-            _ => (' ', None, spec),
-        };
-        let (sign, spec) = spec
-            .strip_prefix('+')
-            .map_or((false, spec), |spec| (true, spec));
-        let (zero, spec) = spec
-            .strip_prefix('0')
-            .map_or((false, spec), |spec| (true, spec));
-        let (width, spec) = spec.split_at(
-            spec.find(|c: char| !c.is_ascii_digit())
-                .unwrap_or(spec.len()),
-        );
-        let (precision, spec) = match spec.strip_prefix('.') {
-            Some(spec) => {
-                let (precision, spec) = spec.split_at(
-                    spec.find(|c: char| !c.is_ascii_digit())
-                        .unwrap_or(spec.len()),
-                );
-                (Some(precision), spec)
-            }
-            None => (None, spec),
-        };
-        if !spec.strip_prefix('f').unwrap_or(spec).is_empty() {
-            return None;
-        }
-        let position = if index.is_empty() {
-            None
-        } else {
-            Some(index.parse().ok()?)
-        };
-        let width = if width.is_empty() {
-            0
-        } else {
-            width.parse().ok()?
-        };
-        Some(Self {
-            align,
-            fill,
-            position,
-            precision: precision.map(str::parse).transpose().ok()?,
-            sign,
-            width,
-            zero,
-        })
-    }
-
-    pub fn position(&self) -> Option<usize> {
-        self.position
-    }
-
-    fn write(&self, arg: &dyn Display, result: &mut String) {
-        let mut value = match self.precision {
-            Some(precision) => format!("{:.*}", precision, arg),
-            None => arg.to_string(),
-        };
-        let numeric = value.parse::<f64>().is_ok();
-        if self.sign && numeric && !value.starts_with('-') {
-            value.insert(0, '+');
-        }
-        let padding = self.width.saturating_sub(value.chars().count());
-        if self.zero && numeric {
-            value.insert_str(
-                usize::from(value.starts_with(['+', '-'])),
-                &"0".repeat(padding),
-            );
-            result.push_str(&value);
-        } else {
-            let left = match self.align.unwrap_or(if numeric { '>' } else { '<' }) {
-                '>' => padding,
-                '^' => padding / 2,
-                _ => 0,
-            };
-            result.extend(iter::repeat_n(self.fill, left));
-            result.push_str(&value);
-            result.extend(iter::repeat_n(self.fill, padding - left));
         }
     }
 }
@@ -247,41 +179,96 @@ fn format(s: &str, args: &[&dyn Display]) -> String {
     let mut rest = s;
     let mut next = 0;
     while let Some(start) = rest.find(['{', '}']) {
-        result.push_str(&rest[..start]);
-        rest = &rest[start..];
-        if rest.starts_with("{{") || rest.starts_with("}}") {
-            result.push_str(&rest[..1]);
-            rest = &rest[2..];
+        let (text, found) = rest.split_at(start);
+        result.push_str(text);
+        let (brace, tail) = found.split_at(1);
+        if tail.starts_with(brace) {
+            result.push_str(brace);
+            rest = tail.split_at(1).1;
             continue;
         }
-        let Some((placeholder, after)) = rest
-            .strip_prefix('{')
-            .and_then(|placeholder| placeholder.split_once('}'))
-        else {
-            result.push_str(&rest[..1]);
-            rest = &rest[1..];
+        rest = tail;
+        let Some((placeholder, after)) = tail.split_once('}').filter(|_| brace == "{") else {
+            result.push_str(brace);
             continue;
         };
-        let Some(parsed) = Placeholder::parse(placeholder) else {
-            result.push('{');
-            rest = &rest[1..];
-            continue;
+        let (index, spec) = placeholder.split_once(':').unwrap_or((placeholder, ""));
+        let mut chars = spec.chars();
+        let (fill, align, spec) = match (chars.next(), chars.next()) {
+            (Some(fill), Some(align @ ('<' | '^' | '>'))) => (fill, Some(align), chars.as_str()),
+            (Some(align @ ('<' | '^' | '>')), _) => (' ', Some(align), spec.split_at(1).1),
+            _ => (' ', None, spec),
         };
-        let position = match parsed.position() {
-            Some(position) => position,
-            None => {
-                next += 1;
-                next - 1
-            }
+        let (sign, spec) = spec
+            .strip_prefix('+')
+            .map_or((false, spec), |spec| (true, spec));
+        let (zero, spec) = spec
+            .strip_prefix('0')
+            .map_or((false, spec), |spec| (true, spec));
+        let (width, spec) = spec.split_at(
+            spec.find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(spec.len()),
+        );
+        let (precision, spec) = spec.strip_prefix('.').map_or((None, spec), |spec| {
+            let (precision, spec) = spec.split_at(
+                spec.find(|c: char| !c.is_ascii_digit())
+                    .unwrap_or(spec.len()),
+            );
+            (Some(precision), spec)
+        });
+        let position = if index.is_empty() {
+            Ok(None)
+        } else {
+            index.parse::<usize>().map(Some)
+        };
+        let width = if width.is_empty() {
+            Ok(0)
+        } else {
+            width.parse::<usize>()
+        };
+        let (true, Ok(position), Ok(width), Ok(precision)) = (
+            spec.strip_prefix('f').unwrap_or(spec).is_empty(),
+            position,
+            width,
+            precision.map(str::parse::<usize>).transpose(),
+        ) else {
+            result.push_str(brace);
+            continue;
         };
         rest = after;
-        let Some(arg) = args.get(position) else {
+        let index = position.unwrap_or(next);
+        if position.is_none() {
+            next += 1;
+        }
+        let Some(arg) = args.get(index) else {
             result.push('{');
             result.push_str(placeholder);
             result.push('}');
             continue;
         };
-        parsed.write(*arg, &mut result);
+        let mut value =
+            precision.map_or_else(|| arg.to_string(), |precision| format!("{arg:.precision$}"));
+        let numeric = value.parse::<f64>().is_ok();
+        if sign && numeric && !value.starts_with('-') {
+            value.insert(0, '+');
+        }
+        let padding = width.saturating_sub(value.chars().count());
+        if zero && numeric {
+            value.insert_str(
+                usize::from(value.starts_with(['+', '-'])),
+                &"0".repeat(padding),
+            );
+            result.push_str(&value);
+        } else {
+            let left = match align.unwrap_or(if numeric { '>' } else { '<' }) {
+                '>' => padding,
+                '^' => padding / 2,
+                _ => 0,
+            };
+            result.extend(iter::repeat_n(fill, left));
+            result.push_str(&value);
+            result.extend(iter::repeat_n(fill, padding - left));
+        }
     }
     result.push_str(rest);
     result
@@ -302,37 +289,4 @@ fn locale_dir() -> PathBuf {
             })
         })
         .unwrap_or_default()
-}
-
-fn supported_language(language: &str) -> String {
-    let base = language.split('-').next().unwrap_or_default();
-    let alias = match base {
-        "iw" => "he",
-        "nb" | "no" => "nb-NO",
-        "pt" => {
-            if language == "pt" {
-                "pt-BR"
-            } else {
-                "pt-PT"
-            }
-        }
-        "tl" => "fil",
-        "zh" => {
-            if !language.split('-').any(|subtag| subtag == "Hans")
-                && language
-                    .split('-')
-                    .any(|subtag| matches!(subtag, "Hant" | "HK" | "MO" | "TW"))
-            {
-                "zh-Hant"
-            } else {
-                "zh-CN"
-            }
-        }
-        base => base,
-    };
-    [language, alias]
-        .into_iter()
-        .find(|code| available_languages().iter().any(|l| l == code))
-        .unwrap_or("en-US")
-        .to_owned()
 }

@@ -9,7 +9,7 @@ use std::{
     ffi::{OsStr, OsString},
     ops,
     path::{Path, PathBuf},
-    slice,
+    result, slice,
     sync::atomic::{self, AtomicU32, AtomicUsize},
     time::Duration,
 };
@@ -97,13 +97,11 @@ impl Entry {
                 .title()
                 .map(str::to_owned)
                 .or_else(|| {
-                    Url::parse(url).ok().and_then(|parsed| {
-                        parsed.path_segments().and_then(|mut segments| {
-                            segments
-                                .rfind(|segment| !segment.is_empty())
-                                .map(str::to_owned)
-                        })
-                    })
+                    let parsed = Url::parse(url).ok()?;
+                    let mut segments = parsed.path_segments()?;
+                    segments
+                        .rfind(|segment| !segment.is_empty())
+                        .map(str::to_owned)
                 })
                 .unwrap_or_default();
         }
@@ -117,7 +115,9 @@ impl Entry {
                 })
                 .filter(|id| !id.is_empty())
         {
-            title += &format!(" [{id}]");
+            title.push_str(" [");
+            title.push_str(id);
+            title.push(']');
         }
         let mut has_audio_formats = false;
         let mut has_video_formats = false;
@@ -138,7 +138,7 @@ impl Entry {
             match format.kind() {
                 file::Kind::Audio => has_audio_formats = true,
                 file::Kind::Video => has_video_formats = true,
-                _ => {}
+                file::Kind::Image | file::Kind::Unknown => {}
             }
             if format.has_preferred_video_codec(options.preferred_video_codec())
                 && format.has_preferred_audio_codec(options.preferred_audio_codec())
@@ -149,31 +149,21 @@ impl Entry {
                 skipped_formats.push(format);
             }
         }
-        if formats.is_empty() {
-            formats = skipped_formats
-                .iter()
-                .filter(|format| {
-                    format.has_preferred_video_codec(options.preferred_video_codec())
-                        && format.has_preferred_audio_codec(options.preferred_audio_codec())
+        if !formats.is_empty()
+            && let Some(kind) = [file::Kind::Video, file::Kind::Audio]
+                .into_iter()
+                .find(|kind| {
+                    !formats.iter().any(|format| {
+                        format.kind() == *kind
+                            && *format != file::Format::none_video()
+                            && *format != file::Format::none_audio()
+                    }) && skipped_formats.iter().any(|format| format.kind() == *kind)
                 })
-                .cloned()
-                .collect();
-            if formats.is_empty() {
-                formats = skipped_formats;
-            }
-        } else if let Some(kind) = [file::Kind::Video, file::Kind::Audio]
-            .into_iter()
-            .find(|kind| {
-                !formats.iter().any(|format| {
-                    format.kind() == *kind
-                        && *format != file::Format::none_video()
-                        && *format != file::Format::none_audio()
-                }) && skipped_formats.iter().any(|format| format.kind() == *kind)
-            })
         {
             let skipped_of_kind: Vec<file::Format> = skipped_formats
-                .into_iter()
+                .iter()
                 .filter(|format| format.kind() == kind)
+                .cloned()
                 .collect();
             let preferred: Vec<file::Format> = skipped_of_kind
                 .iter()
@@ -190,6 +180,19 @@ impl Entry {
                 formats.extend(skipped_of_kind);
             } else {
                 formats.extend(preferred);
+            }
+        }
+        if formats.is_empty() {
+            formats = skipped_formats
+                .iter()
+                .filter(|format| {
+                    format.has_preferred_video_codec(options.preferred_video_codec())
+                        && format.has_preferred_audio_codec(options.preferred_audio_codec())
+                })
+                .cloned()
+                .collect();
+            if formats.is_empty() {
+                formats = skipped_formats;
             }
         }
         formats.sort();
@@ -247,12 +250,12 @@ impl Entry {
                 .filter(|thumbnail| Url::parse(thumbnail).is_ok())
                 .unwrap_or_default()
                 .to_owned(),
-            time_frame: media
-                .duration()
-                .map(|duration| {
-                    file::TimeFrame::new(Duration::ZERO, Duration::from_secs(duration as u64))
-                })
-                .unwrap_or_default(),
+            time_frame: media.duration().map_or_default(|duration| {
+                let seconds = Duration::try_from_secs_f64(duration)
+                    .unwrap_or_default()
+                    .as_secs();
+                file::TimeFrame::new(Duration::ZERO, Duration::from_secs(seconds))
+            }),
             title: title
                 .chars()
                 .map(|c| {
@@ -275,19 +278,19 @@ impl Entry {
         &self.formats
     }
 
-    pub fn kind(&self) -> file::Kind {
+    pub const fn kind(&self) -> file::Kind {
         self.kind
     }
 
-    pub fn playlist_index(&self) -> Option<u64> {
+    pub const fn playlist_index(&self) -> Option<u64> {
         self.playlist_index
     }
 
-    pub fn requires_playlist_items_option(&self) -> bool {
+    pub const fn requires_playlist_items_option(&self) -> bool {
         self.requires_playlist_items_option
     }
 
-    pub fn set_requires_playlist_items_option(&mut self, value: bool) {
+    pub const fn set_requires_playlist_items_option(&mut self, value: bool) {
         self.requires_playlist_items_option = value;
     }
 
@@ -303,7 +306,7 @@ impl Entry {
         &self.thumbnail_url
     }
 
-    pub fn time_frame(&self) -> &file::TimeFrame {
+    pub const fn time_frame(&self) -> &file::TimeFrame {
         &self.time_frame
     }
 
@@ -325,83 +328,83 @@ impl PartialEq for Entry {
 }
 
 impl Options {
-    pub fn flatten_playlists(&self) -> bool {
+    pub const fn flatten_playlists(&self) -> bool {
         self.flatten_playlists
     }
 
-    pub fn set_flatten_playlists(&mut self, value: bool) {
+    pub const fn set_flatten_playlists(&mut self, value: bool) {
         self.flatten_playlists = value;
     }
 
-    pub fn include_auto_generated_subtitles(&self) -> bool {
+    pub const fn include_auto_generated_subtitles(&self) -> bool {
         self.include_auto_generated_subtitles
     }
 
-    pub fn set_include_auto_generated_subtitles(&mut self, value: bool) {
+    pub const fn set_include_auto_generated_subtitles(&mut self, value: bool) {
         self.include_auto_generated_subtitles = value;
     }
 
-    pub fn include_media_id_in_title(&self) -> bool {
+    pub const fn include_media_id_in_title(&self) -> bool {
         self.include_media_id_in_title
     }
 
-    pub fn set_include_media_id_in_title(&mut self, value: bool) {
+    pub const fn set_include_media_id_in_title(&mut self, value: bool) {
         self.include_media_id_in_title = value;
     }
 
-    pub fn include_super_resolutions(&self) -> bool {
+    pub const fn include_super_resolutions(&self) -> bool {
         self.include_super_resolutions
     }
 
-    pub fn set_include_super_resolutions(&mut self, value: bool) {
+    pub const fn set_include_super_resolutions(&mut self, value: bool) {
         self.include_super_resolutions = value;
     }
 
-    pub fn limit_characters(&self) -> bool {
+    pub const fn limit_characters(&self) -> bool {
         self.limit_characters
     }
 
-    pub fn set_limit_characters(&mut self, value: bool) {
+    pub const fn set_limit_characters(&mut self, value: bool) {
         self.limit_characters = value;
     }
 
-    pub fn preferred_audio_codec(&self) -> audio::Codec {
+    pub const fn preferred_audio_codec(&self) -> audio::Codec {
         self.preferred_audio_codec
     }
 
-    pub fn set_preferred_audio_codec(&mut self, value: audio::Codec) {
+    pub const fn set_preferred_audio_codec(&mut self, value: audio::Codec) {
         self.preferred_audio_codec = value;
     }
 
-    pub fn preferred_frame_rate(&self) -> video::FrameRate {
+    pub const fn preferred_frame_rate(&self) -> video::FrameRate {
         self.preferred_frame_rate
     }
 
-    pub fn set_preferred_frame_rate(&mut self, value: video::FrameRate) {
+    pub const fn set_preferred_frame_rate(&mut self, value: video::FrameRate) {
         self.preferred_frame_rate = value;
     }
 
-    pub fn preferred_subtitle_format(&self) -> subtitle::Type {
+    pub const fn preferred_subtitle_format(&self) -> subtitle::Type {
         self.preferred_subtitle_format
     }
 
-    pub fn set_preferred_subtitle_format(&mut self, value: subtitle::Type) {
+    pub const fn set_preferred_subtitle_format(&mut self, value: subtitle::Type) {
         self.preferred_subtitle_format = value;
     }
 
-    pub fn preferred_video_codec(&self) -> video::Codec {
+    pub const fn preferred_video_codec(&self) -> video::Codec {
         self.preferred_video_codec
     }
 
-    pub fn set_preferred_video_codec(&mut self, value: video::Codec) {
+    pub const fn set_preferred_video_codec(&mut self, value: video::Codec) {
         self.preferred_video_codec = value;
     }
 
-    pub fn use_dearrow(&self) -> bool {
+    pub const fn use_dearrow(&self) -> bool {
         self.use_dearrow
     }
 
-    pub fn set_use_dearrow(&mut self, value: bool) {
+    pub const fn set_use_dearrow(&mut self, value: bool) {
         self.use_dearrow = value;
     }
 
@@ -445,7 +448,7 @@ impl Progress {
         }
     }
 
-    pub fn completed(&self) -> usize {
+    pub const fn completed(&self) -> usize {
         self.completed
     }
 
@@ -453,7 +456,7 @@ impl Progress {
         &self.log
     }
 
-    pub fn total(&self) -> usize {
+    pub const fn total(&self) -> usize {
         self.total
     }
 }
@@ -473,7 +476,7 @@ impl Result {
     pub fn from_results(
         url: impl Into<String>,
         title: impl Into<String>,
-        results: Vec<Result>,
+        results: Vec<Self>,
     ) -> Self {
         let mut result = Self::new(url, title);
         for other in results {
@@ -534,23 +537,27 @@ impl Result {
         &self.entries
     }
 
-    pub fn has_suggested_save_folder(&self) -> bool {
+    pub const fn has_suggested_save_folder(&self) -> bool {
         self.has_suggested_save_folder
     }
 
-    pub fn id(&self) -> u32 {
+    pub const fn id(&self) -> u32 {
         self.id
     }
 
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.entries.is_empty()
     }
 
-    pub fn is_playlist(&self) -> bool {
+    pub const fn is_playlist(&self) -> bool {
         self.entries.len() > 1
     }
 
-    pub fn len(&self) -> usize {
+    pub fn iter(&self) -> slice::Iter<'_, Entry> {
+        self.entries.iter()
+    }
+
+    pub const fn len(&self) -> usize {
         self.entries.len()
     }
 
@@ -580,7 +587,7 @@ impl<'a> IntoIterator for &'a Result {
     type IntoIter = slice::Iter<'a, Entry>;
 
     fn into_iter(self) -> Self::IntoIter {
-        self.entries.iter()
+        self.iter()
     }
 }
 
@@ -589,7 +596,7 @@ pub fn run_for_file(
     credential: Option<&keyring::Credential>,
     progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let mut error = Error::NoUrls;
     let mut results = Vec::new();
     let items = batch::read_file(path);
@@ -627,7 +634,7 @@ pub fn run_for_url(
     credential: Option<&keyring::Credential>,
     progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let url: String = url.into();
     let completed = AtomicUsize::new(0);
     let total = AtomicUsize::new(1);
@@ -669,7 +676,7 @@ fn run(
     credential: Option<&keyring::Credential>,
     output_callback: &process::OutputCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let url: String = url.into();
     let discovery_options = Options::load()?;
     let network_options = network::Options::load()?;
@@ -707,7 +714,10 @@ fn run(
                 .to_argument_string()
                 .into(),
         );
-    } else if network_options.cookies_path().is_file() {
+    }
+    if network_options.cookies_browser() == cookies::Browser::None
+        && network_options.cookies_path().is_file()
+    {
         additional.push("--cookies".into());
         additional.push(network_options.cookies_path().into());
     }
