@@ -1,7 +1,4 @@
-use crate::{
-    app,
-    config::{self, Configure},
-};
+use crate::{app, config::Configure};
 use gettext::Catalog;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -10,18 +7,33 @@ use std::{
     fs::{File, read_dir},
     iter,
     path::PathBuf,
-    sync::{LazyLock, RwLock},
+    sync::LazyLock,
 };
 
-static CATALOG: LazyLock<RwLock<(Catalog, String)>> =
-    LazyLock::new(|| RwLock::new((Catalog::empty(), "en-US".to_owned())));
 pub const FOLLOW_SYSTEM_LANGUAGE: &str = "C";
-
-#[derive(Debug, thiserror::Error)]
-pub enum Error {
-    #[error(transparent)]
-    Config(#[from] config::Error),
-}
+static CATALOG: LazyLock<(Catalog, String)> = LazyLock::new(|| {
+    let requested = match Options::load() {
+        Ok(options) if options.language() != FOLLOW_SYSTEM_LANGUAGE => {
+            options.language().to_owned()
+        }
+        _ => sys_locale::get_locale().unwrap_or_default(),
+    };
+    let language = supported_language(&requested);
+    let catalog = if language == "en-US" {
+        Catalog::empty()
+    } else {
+        File::open(
+            locale_dir()
+                .join(language.replace('-', "_"))
+                .join("LC_MESSAGES")
+                .join(format!("{}.mo", app::SHORT_NAME.to_lowercase())),
+        )
+        .ok()
+        .and_then(|file| Catalog::parse(file).ok())
+        .unwrap_or_else(Catalog::empty)
+    };
+    (catalog, language)
+});
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -29,16 +41,22 @@ pub struct Options {
     language: String,
 }
 
+#[derive(Debug)]
+struct Placeholder {
+    align: Option<char>,
+    fill: char,
+    position: Option<usize>,
+    precision: Option<usize>,
+    sign: bool,
+    width: usize,
+    zero: bool,
+}
+
 impl Options {
     pub fn new(language: impl Into<String>) -> Self {
-        let language = language.into();
-        Self {
-            language: if language.is_empty() {
-                FOLLOW_SYSTEM_LANGUAGE.to_owned()
-            } else {
-                language
-            },
-        }
+        let mut this = Self::default();
+        this.set_language(language);
+        this
     }
 
     pub fn language(&self) -> &str {
@@ -57,16 +75,98 @@ impl Options {
 
 impl Configure for Options {
     const KEY: &str = "translation_options";
-
-    fn saved() -> Result<(), config::Error> {
-        use_user_language().map_err(|Error::Config(error)| error)
-    }
 }
 
 impl Default for Options {
     fn default() -> Self {
         Self {
             language: FOLLOW_SYSTEM_LANGUAGE.to_owned(),
+        }
+    }
+}
+
+impl Placeholder {
+    fn parse(placeholder: &str) -> Option<Self> {
+        let (index, spec) = placeholder.split_once(':').unwrap_or((placeholder, ""));
+        let mut chars = spec.chars();
+        let (fill, align, spec) = match (chars.next(), chars.next()) {
+            (Some(fill), Some(align @ ('<' | '^' | '>'))) => (fill, Some(align), chars.as_str()),
+            (Some(align @ ('<' | '^' | '>')), _) => (' ', Some(align), &spec[1..]),
+            _ => (' ', None, spec),
+        };
+        let (sign, spec) = spec
+            .strip_prefix('+')
+            .map_or((false, spec), |spec| (true, spec));
+        let (zero, spec) = spec
+            .strip_prefix('0')
+            .map_or((false, spec), |spec| (true, spec));
+        let (width, spec) = spec.split_at(
+            spec.find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(spec.len()),
+        );
+        let (precision, spec) = match spec.strip_prefix('.') {
+            Some(spec) => {
+                let (precision, spec) = spec.split_at(
+                    spec.find(|c: char| !c.is_ascii_digit())
+                        .unwrap_or(spec.len()),
+                );
+                (Some(precision), spec)
+            }
+            None => (None, spec),
+        };
+        if !spec.strip_prefix('f').unwrap_or(spec).is_empty() {
+            return None;
+        }
+        let position = if index.is_empty() {
+            None
+        } else {
+            Some(index.parse().ok()?)
+        };
+        let width = if width.is_empty() {
+            0
+        } else {
+            width.parse().ok()?
+        };
+        Some(Self {
+            align,
+            fill,
+            position,
+            precision: precision.map(str::parse).transpose().ok()?,
+            sign,
+            width,
+            zero,
+        })
+    }
+
+    fn position(&self) -> Option<usize> {
+        self.position
+    }
+
+    fn write(&self, arg: &dyn Display, result: &mut String) {
+        let mut value = match self.precision {
+            Some(precision) => format!("{:.*}", precision, arg),
+            None => arg.to_string(),
+        };
+        let numeric = value.parse::<f64>().is_ok();
+        if self.sign && numeric && !value.starts_with('-') {
+            value.insert(0, '+');
+        }
+        let padding = self.width.saturating_sub(value.chars().count());
+        if self.zero && numeric {
+            value.insert_str(
+                usize::from(value.starts_with(['+', '-'])),
+                &"0".repeat(padding),
+            );
+            result.push_str(&value);
+        } else {
+            let left = match self.align.unwrap_or(if numeric { '>' } else { '<' }) {
+                '>' => padding,
+                '^' => padding / 2,
+                _ => 0,
+            };
+            result.extend(iter::repeat_n(self.fill, left));
+            result.push_str(&value);
+            result.extend(iter::repeat_n(self.fill, padding - left));
         }
     }
 }
@@ -94,36 +194,19 @@ pub fn _fpn(
 }
 
 pub fn _g(msgid: &str) -> String {
-    CATALOG
-        .read()
-        .expect("the catalog lock is poisoned")
-        .0
-        .gettext(msgid)
-        .to_owned()
+    CATALOG.0.gettext(msgid).to_owned()
 }
 
 pub fn _n(msgid: &str, msgid_plural: &str, n: impl Into<u64>) -> String {
-    CATALOG
-        .read()
-        .expect("the catalog lock is poisoned")
-        .0
-        .ngettext(msgid, msgid_plural, n.into())
-        .to_owned()
+    CATALOG.0.ngettext(msgid, msgid_plural, n.into()).to_owned()
 }
 
 pub fn _p(msgctxt: &str, msgid: &str) -> String {
-    CATALOG
-        .read()
-        .expect("the catalog lock is poisoned")
-        .0
-        .pgettext(msgctxt, msgid)
-        .to_owned()
+    CATALOG.0.pgettext(msgctxt, msgid).to_owned()
 }
 
 pub fn _pn(msgctxt: &str, msgid: &str, msgid_plural: &str, n: impl Into<u64>) -> String {
     CATALOG
-        .read()
-        .expect("the catalog lock is poisoned")
         .0
         .npgettext(msgctxt, msgid, msgid_plural, n.into())
         .to_owned()
@@ -156,71 +239,7 @@ pub fn available_languages() -> &'static [String] {
 }
 
 pub fn current_language() -> String {
-    CATALOG
-        .read()
-        .expect("the catalog lock is poisoned")
-        .1
-        .clone()
-}
-
-pub fn use_user_language() -> Result<(), Error> {
-    let options = Options::load()?;
-    let language = if options.language() == FOLLOW_SYSTEM_LANGUAGE {
-        sys_locale::get_locale().unwrap_or_default()
-    } else {
-        options.language().to_owned()
-    };
-    let available_languages = available_languages();
-    let base = language.split('-').next().unwrap_or_default();
-    let language = [
-        language.as_str(),
-        match base {
-            "iw" => "he",
-            "nb" | "no" => "nb-NO",
-            "pt" => {
-                if language == "pt" {
-                    "pt-BR"
-                } else {
-                    "pt-PT"
-                }
-            }
-            "tl" => "fil",
-            "zh" => {
-                if !language.split('-').any(|subtag| subtag == "Hans")
-                    && language
-                        .split('-')
-                        .any(|subtag| matches!(subtag, "Hant" | "HK" | "MO" | "TW"))
-                {
-                    "zh-Hant"
-                } else {
-                    "zh-CN"
-                }
-            }
-            base => base,
-        },
-    ]
-    .into_iter()
-    .find(|code| available_languages.iter().any(|l| l == code))
-    .unwrap_or("en-US")
-    .to_owned();
-    let mut catalog = CATALOG.write().expect("the catalog lock is poisoned");
-    if language != catalog.1 {
-        catalog.0 = if language == "en-US" {
-            Catalog::empty()
-        } else {
-            File::open(
-                locale_dir()
-                    .join(language.replace('-', "_"))
-                    .join("LC_MESSAGES")
-                    .join(format!("{}.mo", app::SHORT_NAME.to_lowercase())),
-            )
-            .ok()
-            .and_then(|file| Catalog::parse(file).ok())
-            .unwrap_or_else(Catalog::empty)
-        };
-    }
-    catalog.1 = language;
-    Ok(())
+    CATALOG.1.clone()
 }
 
 fn format(s: &str, args: &[&dyn Display]) -> String {
@@ -243,54 +262,18 @@ fn format(s: &str, args: &[&dyn Display]) -> String {
             rest = &rest[1..];
             continue;
         };
-        let (index, spec) = placeholder.split_once(':').unwrap_or((placeholder, ""));
-        let mut chars = spec.chars();
-        let (fill, align, spec) = match (chars.next(), chars.next()) {
-            (Some(fill), Some(align @ ('<' | '^' | '>'))) => (fill, Some(align), chars.as_str()),
-            (Some(align @ ('<' | '^' | '>')), _) => (' ', Some(align), &spec[1..]),
-            _ => (' ', None, spec),
-        };
-        let (sign, spec) = spec
-            .strip_prefix('+')
-            .map_or((false, spec), |spec| (true, spec));
-        let (zero, spec) = spec
-            .strip_prefix('0')
-            .map_or((false, spec), |spec| (true, spec));
-        let (width, spec) = spec.split_at(
-            spec.find(|c: char| !c.is_ascii_digit())
-                .unwrap_or(spec.len()),
-        );
-        let (precision, spec) = match spec.strip_prefix('.') {
-            Some(spec) => {
-                let (precision, spec) = spec.split_at(
-                    spec.find(|c: char| !c.is_ascii_digit())
-                        .unwrap_or(spec.len()),
-                );
-                (Some(precision), spec)
-            }
-            None => (None, spec),
-        };
-        let (Ok(position), "", Ok(width), Ok(precision)) = (
-            if index.is_empty() {
-                Ok(next)
-            } else {
-                index.parse::<usize>()
-            },
-            spec.strip_prefix('f').unwrap_or(spec),
-            if width.is_empty() {
-                Ok(0)
-            } else {
-                width.parse::<usize>()
-            },
-            precision.map(str::parse).transpose(),
-        ) else {
+        let Some(parsed) = Placeholder::parse(placeholder) else {
             result.push('{');
             rest = &rest[1..];
             continue;
         };
-        if index.is_empty() {
-            next += 1;
-        }
+        let position = match parsed.position() {
+            Some(position) => position,
+            None => {
+                next += 1;
+                next - 1
+            }
+        };
         rest = after;
         let Some(arg) = args.get(position) else {
             result.push('{');
@@ -298,31 +281,7 @@ fn format(s: &str, args: &[&dyn Display]) -> String {
             result.push('}');
             continue;
         };
-        let mut value = match precision {
-            Some(precision) => format!("{:.*}", precision, arg),
-            None => arg.to_string(),
-        };
-        let numeric = value.parse::<f64>().is_ok();
-        if sign && numeric && !value.starts_with('-') {
-            value.insert(0, '+');
-        }
-        let padding = width.saturating_sub(value.chars().count());
-        if zero && numeric {
-            value.insert_str(
-                usize::from(value.starts_with(['+', '-'])),
-                &"0".repeat(padding),
-            );
-            result.push_str(&value);
-        } else {
-            let left = match align.unwrap_or(if numeric { '>' } else { '<' }) {
-                '>' => padding,
-                '^' => padding / 2,
-                _ => 0,
-            };
-            result.extend(iter::repeat_n(fill, left));
-            result.push_str(&value);
-            result.extend(iter::repeat_n(fill, padding - left));
-        }
+        parsed.write(*arg, &mut result);
     }
     result.push_str(rest);
     result
@@ -343,4 +302,37 @@ fn locale_dir() -> PathBuf {
             })
         })
         .unwrap_or_default()
+}
+
+fn supported_language(language: &str) -> String {
+    let base = language.split('-').next().unwrap_or_default();
+    let alias = match base {
+        "iw" => "he",
+        "nb" | "no" => "nb-NO",
+        "pt" => {
+            if language == "pt" {
+                "pt-BR"
+            } else {
+                "pt-PT"
+            }
+        }
+        "tl" => "fil",
+        "zh" => {
+            if !language.split('-').any(|subtag| subtag == "Hans")
+                && language
+                    .split('-')
+                    .any(|subtag| matches!(subtag, "Hant" | "HK" | "MO" | "TW"))
+            {
+                "zh-Hant"
+            } else {
+                "zh-CN"
+            }
+        }
+        base => base,
+    };
+    [language, alias]
+        .into_iter()
+        .find(|code| available_languages().iter().any(|l| l == code))
+        .unwrap_or("en-US")
+        .to_owned()
 }

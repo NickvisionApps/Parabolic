@@ -2,9 +2,13 @@ use crate::{config::Configure, dependencies};
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::{
+    ops::RangeInclusive,
     path::{Path, PathBuf},
     sync::LazyLock,
 };
+
+pub const MAX_CONNECTIONS_RANGE: RangeInclusive<i32> = 1..=16;
+pub const MIN_SPLIT_SIZE_RANGE: RangeInclusive<i32> = 1..=1024;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -15,9 +19,9 @@ pub enum Error {
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
-    use_aria: bool,
     max_connections_per_server: i32,
     min_split_size: i32,
+    use_aria: bool,
 }
 
 #[derive(Debug)]
@@ -29,20 +33,16 @@ pub struct Progress {
 }
 
 impl Options {
-    pub fn use_aria(&self) -> bool {
-        self.use_aria
-    }
-
-    pub fn set_use_aria(&mut self, value: bool) {
-        self.use_aria = value;
-    }
-
     pub fn max_connections_per_server(&self) -> i32 {
         self.max_connections_per_server
     }
 
     pub fn set_max_connections_per_server(&mut self, value: i32) {
-        self.max_connections_per_server = if (1..=16).contains(&value) { value } else { 16 };
+        self.max_connections_per_server = if MAX_CONNECTIONS_RANGE.contains(&value) {
+            value
+        } else {
+            16
+        };
     }
 
     pub fn min_split_size(&self) -> i32 {
@@ -50,11 +50,19 @@ impl Options {
     }
 
     pub fn set_min_split_size(&mut self, value: i32) {
-        self.min_split_size = if (1..=1024).contains(&value) {
+        self.min_split_size = if MIN_SPLIT_SIZE_RANGE.contains(&value) {
             value
         } else {
             20
         };
+    }
+
+    pub fn use_aria(&self) -> bool {
+        self.use_aria
+    }
+
+    pub fn set_use_aria(&mut self, value: bool) {
+        self.use_aria = value;
     }
 }
 
@@ -65,9 +73,9 @@ impl Configure for Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
-            use_aria: false,
             max_connections_per_server: 16,
             min_split_size: 20,
+            use_aria: false,
         }
     }
 }
@@ -86,25 +94,9 @@ impl Progress {
             if downloaded.is_empty() || total.is_empty() {
                 return None;
             }
-            let mut eta = 0;
-            let mut number = 0;
-            for c in fields[4].strip_prefix("ETA:").unwrap_or_default().chars() {
-                if let Some(digit) = c.to_digit(10) {
-                    number = number * 10 + u64::from(digit);
-                } else {
-                    eta += number
-                        * match c {
-                            'h' => 3600,
-                            'm' => 60,
-                            's' => 1,
-                            _ => 0,
-                        };
-                    number = 0;
-                }
-            }
             Some(Self {
                 downloaded_bytes: parse_size(downloaded),
-                eta: eta as f64,
+                eta: parse_eta(fields[4]),
                 speed: fields[3]
                     .strip_prefix("DL:")
                     .map(parse_size)
@@ -141,6 +133,26 @@ pub fn executable_path() -> &'static Path {
 
 pub fn version() -> Result<Version, Error> {
     dependencies::version(executable_path(), "--version", 2).map_err(Error::from)
+}
+
+fn parse_eta(value: &str) -> f64 {
+    let mut eta = 0;
+    let mut number = 0;
+    for c in value.strip_prefix("ETA:").unwrap_or_default().chars() {
+        if let Some(digit) = c.to_digit(10) {
+            number = number * 10 + u64::from(digit);
+        } else {
+            eta += number
+                * match c {
+                    'h' => 3600,
+                    'm' => 60,
+                    's' => 1,
+                    _ => 0,
+                };
+            number = 0;
+        }
+    }
+    eta as f64
 }
 
 fn parse_size(value: &str) -> f64 {

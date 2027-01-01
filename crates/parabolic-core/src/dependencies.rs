@@ -1,5 +1,7 @@
 use crate::process;
 use semver::Version;
+#[cfg(target_family = "unix")]
+use std::os::unix::fs::PermissionsExt;
 use std::{
     env,
     ffi::OsStr,
@@ -26,10 +28,10 @@ pub enum Error {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SearchOption {
-    Global,
     App,
-    System,
+    Global,
     Local,
+    System,
 }
 
 pub fn find(name: &str, option: SearchOption) -> Option<PathBuf> {
@@ -55,31 +57,49 @@ pub fn find(name: &str, option: SearchOption) -> Option<PathBuf> {
     candidates.into_iter().find(|candidate| candidate.is_file())
 }
 
+pub fn find_newest<V: PartialOrd>(name: &str, version: impl Fn(&Path) -> V) -> PathBuf {
+    let global = find(name, SearchOption::Global);
+    match find(name, SearchOption::Local) {
+        Some(local)
+            if global
+                .as_ref()
+                .is_none_or(|global| version(global) <= version(&local)) =>
+        {
+            local
+        }
+        _ => global.unwrap_or_else(|| PathBuf::from(name)),
+    }
+}
+
 pub fn install(file: NamedTempFile, directory: &Path, name: &str) -> Result<PathBuf, io::Error> {
+    #[cfg(target_family = "unix")]
+    file.as_file()
+        .set_permissions(fs::Permissions::from_mode(0o755))?;
+    file.as_file().sync_all()?;
     let name = format!("{name}{}", env::consts::EXE_SUFFIX);
     let destination = directory.join(&name);
     if !cfg!(target_os = "windows") || !destination.is_file() {
         file.persist(&destination).map_err(|error| error.error)?;
-        return Ok(destination);
-    }
-    let prefix = format!("{name}.");
-    for entry in fs::read_dir(directory)?.flatten() {
-        let file_name = entry.file_name();
-        if file_name.to_string_lossy().starts_with(&prefix)
-            && file_name.to_string_lossy().ends_with(".old")
-        {
-            let _ = fs::remove_file(entry.path());
+    } else {
+        let prefix = format!("{name}.");
+        for entry in fs::read_dir(directory)?.flatten() {
+            let file_name = entry.file_name();
+            if file_name.to_string_lossy().starts_with(&prefix)
+                && file_name.to_string_lossy().ends_with(".old")
+            {
+                let _ = fs::remove_file(entry.path());
+            }
         }
-    }
-    let old = Builder::new()
-        .prefix(&prefix)
-        .suffix(".old")
-        .tempfile_in(directory)?
-        .into_temp_path();
-    fs::rename(&destination, &old)?;
-    if let Err(error) = file.persist(&destination) {
-        let _ = fs::rename(&old, &destination);
-        return Err(error.error);
+        let old = Builder::new()
+            .prefix(&prefix)
+            .suffix(".old")
+            .tempfile_in(directory)?
+            .into_temp_path();
+        fs::rename(&destination, &old)?;
+        if let Err(error) = file.persist(&destination) {
+            let _ = fs::rename(&old, &destination);
+            return Err(error.error);
+        }
     }
     Ok(destination)
 }

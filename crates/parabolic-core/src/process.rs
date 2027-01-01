@@ -2,13 +2,13 @@
 use process_wrap::std::ProcessGroup;
 #[cfg(target_os = "linux")]
 use process_wrap::std::PropagateThreadDeath;
-use process_wrap::std::{CommandWrap, KillOnDrop};
+use process_wrap::std::{ChildWrapper, CommandWrap, KillOnDrop};
 #[cfg(target_os = "windows")]
 use process_wrap::std::{CreationFlags, JobObject};
 use std::{
     ffi::OsStr,
     io::{self, BufRead},
-    process::{Output, Stdio},
+    process::{ExitStatus, Output, Stdio},
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -57,39 +57,14 @@ pub fn run(
     if cancellation_token.is_cancelled() {
         return Err(Error::Cancelled);
     }
-    let mut command = CommandWrap::with_new(program, |command| {
-        command
-            .args(arguments)
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-    });
-    #[cfg(target_family = "unix")]
-    command.wrap(ProcessGroup::leader());
-    #[cfg(target_os = "linux")]
-    command.wrap(PropagateThreadDeath::default());
-    #[cfg(target_os = "windows")]
-    command
-        .wrap(CreationFlags(CREATE_NO_WINDOW.0))
-        .wrap(JobObject);
-    command.wrap(KillOnDrop);
-    let mut child = command.spawn()?;
+    let mut child = spawn(program, arguments)?;
     let (Some(stdout), Some(stderr)) = (child.stdout().take(), child.stderr().take()) else {
         return Err(io::Error::other("failed to read process output").into());
     };
     thread::scope(|scope| -> Result<Output, Error> {
         let stdout = scope.spawn(|| read_pipe(stdout, output_callback));
         let stderr = scope.spawn(|| read_pipe(stderr, output_callback));
-        let status = loop {
-            if cancellation_token.is_cancelled() {
-                break Err(Error::Cancelled);
-            }
-            match child.try_wait() {
-                Ok(Some(status)) => break Ok(status),
-                Ok(None) => thread::sleep(Duration::from_millis(50)),
-                Err(error) => break Err(error.into()),
-            }
-        };
+        let status = wait(&mut *child, cancellation_token);
         let _ = child.kill();
         let stdout = stdout
             .join()
@@ -116,5 +91,43 @@ fn read_pipe(pipe: impl io::Read, callback: Option<&OutputCallback>) -> Result<V
         if let Some(callback) = callback {
             callback(String::from_utf8_lossy(&output[start..]).trim_end_matches(['\n', '\r']));
         }
+    }
+}
+
+fn spawn(
+    program: impl AsRef<OsStr>,
+    arguments: impl IntoIterator<Item = impl AsRef<OsStr>>,
+) -> Result<Box<dyn ChildWrapper>, io::Error> {
+    let mut command = CommandWrap::with_new(program, |command| {
+        command
+            .args(arguments)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+    });
+    #[cfg(target_family = "unix")]
+    command.wrap(ProcessGroup::leader());
+    #[cfg(target_os = "linux")]
+    command.wrap(PropagateThreadDeath::default());
+    #[cfg(target_os = "windows")]
+    command
+        .wrap(CreationFlags(CREATE_NO_WINDOW.0))
+        .wrap(JobObject);
+    command.wrap(KillOnDrop);
+    command.spawn()
+}
+
+fn wait(
+    child: &mut dyn ChildWrapper,
+    cancellation_token: &CancellationToken,
+) -> Result<ExitStatus, Error> {
+    loop {
+        if cancellation_token.is_cancelled() {
+            return Err(Error::Cancelled);
+        }
+        if let Some(status) = child.try_wait()? {
+            return Ok(status);
+        }
+        thread::sleep(Duration::from_millis(50));
     }
 }

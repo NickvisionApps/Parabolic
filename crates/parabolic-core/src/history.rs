@@ -102,10 +102,7 @@ impl Default for Options {
 impl Record {
     pub fn new(url: impl Into<String>) -> Self {
         Self {
-            downloaded_on: SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .map(|duration| duration.as_secs() as i64)
-                .unwrap_or_default(),
+            downloaded_on: unix_seconds(SystemTime::now()),
             path: PathBuf::new(),
             title: String::new(),
             url: url.into(),
@@ -126,10 +123,7 @@ impl Record {
     }
 
     pub fn set_downloaded_on(&mut self, value: SystemTime) {
-        self.downloaded_on = value
-            .duration_since(UNIX_EPOCH)
-            .map(|duration| duration.as_secs() as i64)
-            .unwrap_or_default();
+        self.downloaded_on = unix_seconds(value);
     }
 
     fn downloaded_on_seconds(&self) -> i64 {
@@ -182,7 +176,7 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
             params![
                 record.url(),
                 record.title(),
-                record.path().to_string_lossy().into_owned(),
+                record.path().to_string_lossy(),
                 record.downloaded_on_seconds()
             ],
         )?;
@@ -239,4 +233,11 @@ fn prune_expired() -> Result<(), Error> {
         )?;
     }
     Ok(())
+}
+
+fn unix_seconds(value: SystemTime) -> i64 {
+    value
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs() as i64)
+        .unwrap_or_default()
 }

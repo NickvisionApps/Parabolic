@@ -26,10 +26,22 @@ pub fn connect() -> Result<Connection, Error> {
         fs::create_dir_all(directory)?;
     }
     let mut connection = Connection::open(path)?;
+    migrate(&mut connection)?;
+    Ok(connection)
+}
+
+pub fn path() -> PathBuf {
+    dirs::config_dir()
+        .unwrap_or_default()
+        .join(app::NAME)
+        .join("parabolic.db")
+}
+
+fn migrate(connection: &mut Connection) -> Result<(), Error> {
     if connection.pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))?
         == MIGRATIONS.len() as u32
     {
-        return Ok(connection);
+        return Ok(());
     }
     let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let version: u32 = transaction.pragma_query_value(None, "user_version", |row| row.get(0))?;
@@ -45,12 +57,5 @@ pub fn connect() -> Result<Connection, Error> {
         )?;
     }
     transaction.commit()?;
-    Ok(connection)
-}
-
-pub fn path() -> PathBuf {
-    dirs::config_dir()
-        .unwrap_or_default()
-        .join(app::NAME)
-        .join("parabolic.db")
+    Ok(())
 }

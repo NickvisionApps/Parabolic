@@ -102,7 +102,7 @@ pub fn blocking_http_client() -> Result<Client, Error> {
             } else if let Some(address) = proxy_url.strip_prefix("socks://") {
                 format!("socks4://{address}")
             } else {
-                proxy_url.clone()
+                proxy_url.to_owned()
             },
         )?);
     }
@@ -111,37 +111,24 @@ pub fn blocking_http_client() -> Result<Client, Error> {
     Ok(client)
 }
 
-pub fn has_proxy_environment_variable() -> bool {
-    [
-        "ALL_PROXY",
-        "all_proxy",
-        "HTTPS_PROXY",
-        "https_proxy",
-        "HTTP_PROXY",
-        "http_proxy",
-    ]
-    .iter()
-    .any(|name| env::var_os(name).is_some_and(|value| !value.is_empty()))
-}
-
 pub fn normalize_url(url: &str) -> Option<String> {
     let url = url.trim().trim_matches('"').trim();
     let url = match url.strip_prefix("parabolic://") {
         Some(rest) => format!("https://{rest}"),
         None => url.to_owned(),
     };
-    match Url::parse(&url) {
-        Ok(_) => Some(url),
-        Err(ParseError::RelativeUrlWithoutBase) if !url.starts_with(['/', '\\']) => {
-            let url = format!("https://{url}");
-            Url::parse(&url)
-                .ok()?
-                .domain()?
-                .contains('.')
-                .then_some(url)
+    let has_port = starts_with_host_and_port(&url);
+    if !has_port {
+        match Url::parse(&url) {
+            Ok(_) => return Some(url),
+            Err(ParseError::RelativeUrlWithoutBase) if !url.starts_with(['/', '\\']) => {}
+            Err(_) => return None,
         }
-        Err(_) => None,
     }
+    let url = format!("https://{url}");
+    let parsed = Url::parse(&url).ok()?;
+    let domain = parsed.domain()?;
+    (domain.contains('.') || has_port && domain == "localhost").then_some(url)
 }
 
 pub fn proxy_url() -> Result<String, Error> {
@@ -154,72 +141,98 @@ pub fn proxy_url() -> Result<String, Error> {
 }
 
 pub fn system_proxy_url() -> Option<String> {
-    if has_proxy_environment_variable() {
+    if [
+        "ALL_PROXY",
+        "all_proxy",
+        "HTTPS_PROXY",
+        "https_proxy",
+        "HTTP_PROXY",
+        "http_proxy",
+    ]
+    .iter()
+    .any(|name| env::var_os(name).is_some_and(|value| !value.is_empty()))
+    {
+        None
+    } else {
+        platform_proxy_url()
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn platform_proxy_url() -> Option<String> {
+    gio::ProxyResolver::default()
+        .lookup("https://www.youtube.com", gio::Cancellable::NONE)
+        .ok()?
+        .first()
+        .filter(|url| url.as_str() != "direct://")
+        .map(|url| {
+            if let Some(address) = url.strip_prefix("socks://") {
+                format!("socks5://{address}")
+            } else {
+                url.to_string()
+            }
+        })
+}
+
+#[cfg(target_os = "macos")]
+fn platform_proxy_url() -> Option<String> {
+    let proxies = SCDynamicStore::proxies(None)?;
+    let proxies = unsafe { proxies.cast_unchecked::<CFString, CFType>() };
+    if unsafe { [kSCPropNetProxiesHTTPEnable, kSCPropNetProxiesHTTPSEnable] }
+        .into_iter()
+        .any(|key| {
+            proxies
+                .get(key)
+                .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
+                == Some(1)
+        })
+        || proxies
+            .get(unsafe { kSCPropNetProxiesSOCKSEnable })
+            .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
+            != Some(1)
+    {
         return None;
     }
-    #[cfg(target_os = "linux")]
-    {
-        gio::ProxyResolver::default()
-            .lookup("https://www.youtube.com", gio::Cancellable::NONE)
-            .ok()?
-            .first()
-            .filter(|url| url.as_str() != "direct://")
-            .map(|url| {
-                if let Some(address) = url.strip_prefix("socks://") {
-                    format!("socks5://{address}")
-                } else {
-                    url.to_string()
-                }
-            })
+    Some(format!(
+        "socks5://{}:{}",
+        proxies
+            .get(unsafe { kSCPropNetProxiesSOCKSProxy })?
+            .downcast_ref::<CFString>()?,
+        proxies
+            .get(unsafe { kSCPropNetProxiesSOCKSPort })
+            .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
+            .unwrap_or(1080)
+    ))
+}
+
+#[cfg(windows)]
+fn platform_proxy_url() -> Option<String> {
+    let settings = windows_registry::CURRENT_USER
+        .open(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings")
+        .ok()?;
+    if settings.get_u32("ProxyEnable").ok()? == 0 {
+        return None;
     }
-    #[cfg(target_os = "macos")]
+    let server = settings.get_string("ProxyServer").ok()?;
+    if server
+        .split(';')
+        .any(|entry| entry.trim().starts_with("https="))
     {
-        let proxies = SCDynamicStore::proxies(None)?;
-        let proxies = unsafe { proxies.cast_unchecked::<CFString, CFType>() };
-        if unsafe { [kSCPropNetProxiesHTTPEnable, kSCPropNetProxiesHTTPSEnable] }
-            .into_iter()
-            .any(|key| {
-                proxies
-                    .get(key)
-                    .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
-                    == Some(1)
-            })
-            || proxies
-                .get(unsafe { kSCPropNetProxiesSOCKSEnable })
-                .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
-                != Some(1)
-        {
-            return None;
-        }
-        Some(format!(
-            "socks5://{}:{}",
-            proxies
-                .get(unsafe { kSCPropNetProxiesSOCKSProxy })?
-                .downcast_ref::<CFString>()?,
-            proxies
-                .get(unsafe { kSCPropNetProxiesSOCKSPort })
-                .and_then(|value| value.downcast_ref::<CFNumber>()?.as_i32())
-                .unwrap_or(1080)
-        ))
+        return None;
     }
-    #[cfg(windows)]
-    {
-        let settings = windows_registry::CURRENT_USER
-            .open(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings")
-            .ok()?;
-        if settings.get_u32("ProxyEnable").ok()? == 0 {
-            return None;
-        }
-        let server = settings.get_string("ProxyServer").ok()?;
-        if server
-            .split(';')
-            .any(|entry| entry.trim().starts_with("https="))
-        {
-            return None;
-        }
-        server
-            .split(';')
-            .find_map(|entry| entry.trim().strip_prefix("socks="))
-            .map(|address| format!("socks4://{}", address.trim_start_matches("socks://")))
-    }
+    server
+        .split(';')
+        .find_map(|entry| entry.trim().strip_prefix("socks="))
+        .map(|address| format!("socks4://{}", address.trim_start_matches("socks://")))
+}
+
+fn starts_with_host_and_port(url: &str) -> bool {
+    url.split(['/', '?', '#'])
+        .next()
+        .and_then(|authority| authority.rsplit_once(':'))
+        .is_some_and(|(host, port)| {
+            (host.contains('.') || host.eq_ignore_ascii_case("localhost"))
+                && !host.contains(':')
+                && port.parse::<u16>().is_ok()
+        })
 }

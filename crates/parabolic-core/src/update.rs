@@ -13,6 +13,13 @@ use tempfile::NamedTempFile;
 
 pub type ProgressCallback = dyn Fn(u64);
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Component {
+    App,
+    Deno,
+    Ytdlp,
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     #[error("the cache directory could not be determined")]
@@ -51,7 +58,7 @@ pub struct Info {
     asset_name: String,
     asset_url: String,
     changelog: String,
-    component: app::Component,
+    component: Component,
     is_prerelease: bool,
     release_url: String,
     version: Version,
@@ -109,7 +116,7 @@ impl Info {
         self.changelog = value.into();
     }
 
-    pub fn component(&self) -> app::Component {
+    pub fn component(&self) -> Component {
         self.component
     }
 
@@ -186,55 +193,21 @@ pub fn check_for_updates(
     allow_previews: bool,
     preview_channel: bool,
 ) -> Result<Option<Info>, Error> {
-    if [owner, repository].into_iter().any(|name| {
-        matches!(name, "" | "." | "..")
-            || !name
+    if ![owner, repository].into_iter().all(|name| {
+        !matches!(name, "" | "." | "..")
+            && name
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))
     }) {
         return Err(Error::InvalidRepository);
     }
     let component = match owner {
-        app::REPO_OWNER => app::Component::App,
-        "denoland" => app::Component::Deno,
-        "yt-dlp" => app::Component::Ytdlp,
+        app::REPO_OWNER => Component::App,
+        "denoland" => Component::Deno,
+        "yt-dlp" => Component::Ytdlp,
         _ => return Err(Error::UnknownComponent),
     };
-    let directory = dirs::cache_dir()
-        .ok_or(Error::CacheDirectory)?
-        .join(owner)
-        .join(repository);
-    let cache = directory.join("releases-v2.json");
-    let releases = match fs::metadata(&cache)
-        .and_then(|metadata| metadata.modified())
-        .is_ok_and(|time| {
-            time.elapsed()
-                .is_ok_and(|age| age < Duration::from_hours(12))
-        })
-        .then(|| fs::read(&cache).ok())
-        .flatten()
-        .and_then(|bytes| serde_json::from_slice::<Vec<Release>>(&bytes).ok())
-    {
-        Some(releases) => releases,
-        None => {
-            let bytes = network::blocking_http_client()?
-                .get(format!(
-                    "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
-                ))
-                .header(header::ACCEPT, "application/vnd.github+json")
-                .header("X-GitHub-Api-Version", "2026-03-10")
-                .send()?
-                .error_for_status()?
-                .bytes()?;
-            let releases: Vec<Release> = serde_json::from_slice(&bytes)?;
-            fs::create_dir_all(&directory)?;
-            let mut temporary = NamedTempFile::new_in(&directory)?;
-            temporary.write_all(&bytes)?;
-            temporary.persist(&cache).map_err(|error| error.error)?;
-            releases
-        }
-    };
-    let latest = releases
+    let latest = releases(owner, repository)?
         .into_iter()
         .filter(|release| !release.draft() && (allow_previews || !release.prerelease()))
         .filter_map(|release| {
@@ -313,14 +286,45 @@ pub fn download_update(
             progress(value);
         }
     }
-    if hasher
+    let digest: String = hasher
         .finalize()
         .iter()
         .map(|byte| format!("{byte:02x}"))
-        .collect::<String>()
-        != update.asset_digest()
-    {
+        .collect();
+    if digest != update.asset_digest() {
         return Err(Error::DigestMismatch);
     }
     Ok(temporary)
+}
+
+fn releases(owner: &str, repository: &str) -> Result<Vec<Release>, Error> {
+    let directory = dirs::cache_dir()
+        .ok_or(Error::CacheDirectory)?
+        .join(owner)
+        .join(repository);
+    let cache = directory.join("releases-v2.json");
+    if let Ok(modified) = fs::metadata(&cache).and_then(|metadata| metadata.modified())
+        && modified
+            .elapsed()
+            .is_ok_and(|age| age < Duration::from_hours(12))
+        && let Ok(bytes) = fs::read(&cache)
+        && let Ok(releases) = serde_json::from_slice(&bytes)
+    {
+        return Ok(releases);
+    }
+    let bytes = network::blocking_http_client()?
+        .get(format!(
+            "https://api.github.com/repos/{owner}/{repository}/releases?per_page=50"
+        ))
+        .header(header::ACCEPT, "application/vnd.github+json")
+        .header("X-GitHub-Api-Version", "2026-03-10")
+        .send()?
+        .error_for_status()?
+        .bytes()?;
+    let releases: Vec<Release> = serde_json::from_slice(&bytes)?;
+    fs::create_dir_all(&directory)?;
+    let mut temporary = NamedTempFile::new_in(&directory)?;
+    temporary.write_all(&bytes)?;
+    temporary.persist(&cache).map_err(|error| error.error)?;
+    Ok(releases)
 }

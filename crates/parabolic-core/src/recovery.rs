@@ -83,7 +83,7 @@ pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
             params![
                 record.id(),
                 serde_json::to_value(record.entry())?,
-                record.credential_required()
+                record.entry().credential().is_some()
             ],
         )?;
     }

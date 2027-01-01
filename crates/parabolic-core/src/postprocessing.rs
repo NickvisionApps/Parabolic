@@ -82,6 +82,41 @@ pub struct Options {
     threads: i32,
 }
 
+impl fmt::Display for Executable {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Executable::None => f.write_str(&translation::_g("None")),
+            Executable::AtomicParsley => f.write_str("AtomicParsley"),
+            Executable::FFmpeg => f.write_str("FFmpeg"),
+            Executable::FFprobe => f.write_str("FFprobe"),
+        }
+    }
+}
+
+impl fmt::Display for Step {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Step::None => f.write_str(&translation::_g("None")),
+            Step::Merger => f.write_str("Merger"),
+            Step::ModifyChapters => f.write_str("ModifyChapters"),
+            Step::SplitChapters => f.write_str("SplitChapters"),
+            Step::ExtractAudio => f.write_str("ExtractAudio"),
+            Step::VideoRemuxer => f.write_str("VideoRemuxer"),
+            Step::VideoConverter => f.write_str("VideoConverter"),
+            Step::Metadata => f.write_str("Metadata"),
+            Step::EmbedSubtitle => f.write_str("EmbedSubtitle"),
+            Step::EmbedThumbnail => f.write_str("EmbedThumbnail"),
+            Step::SubtitlesConverter => f.write_str("SubtitlesConverter"),
+            Step::ThumbnailsConverter => f.write_str("ThumbnailsConverter"),
+            Step::FixupStretched => f.write_str("FixupStretched"),
+            Step::FixupM4a => f.write_str("FixupM4a"),
+            Step::FixupM3u8 => f.write_str("FixupM3u8"),
+            Step::FixupTimestamp => f.write_str("FixupTimestamp"),
+            Step::FixupDuration => f.write_str("FixupDuration"),
+        }
+    }
+}
+
 impl Argument {
     pub fn new(
         name: impl Into<String>,
@@ -155,51 +190,24 @@ impl Argument {
             Step::FixupTimestamp => "FixupTimestamp",
             Step::FixupDuration => "FixupDuration",
         };
-        match (self.step, self.executable) {
-            (Step::None, Executable::None) => self.args.clone(),
-            (Step::None, _) => format!("{}:{}", executable, self.args),
-            (_, Executable::None) => format!("{}:{}", step, self.args),
-            _ => format!("{}+{}:{}", step, executable, self.args),
+        let mut argument = String::from(step);
+        if !step.is_empty() && !executable.is_empty() {
+            argument.push('+');
         }
-    }
-}
-
-impl fmt::Display for Executable {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Executable::None => f.write_str(&translation::_g("None")),
-            Executable::AtomicParsley => f.write_str("AtomicParsley"),
-            Executable::FFmpeg => f.write_str("FFmpeg"),
-            Executable::FFprobe => f.write_str("FFprobe"),
+        argument.push_str(executable);
+        if !argument.is_empty() {
+            argument.push(':');
         }
-    }
-}
-
-impl fmt::Display for Step {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Step::None => f.write_str(&translation::_g("None")),
-            Step::Merger => f.write_str("Merger"),
-            Step::ModifyChapters => f.write_str("ModifyChapters"),
-            Step::SplitChapters => f.write_str("SplitChapters"),
-            Step::ExtractAudio => f.write_str("ExtractAudio"),
-            Step::VideoRemuxer => f.write_str("VideoRemuxer"),
-            Step::VideoConverter => f.write_str("VideoConverter"),
-            Step::Metadata => f.write_str("Metadata"),
-            Step::EmbedSubtitle => f.write_str("EmbedSubtitle"),
-            Step::EmbedThumbnail => f.write_str("EmbedThumbnail"),
-            Step::SubtitlesConverter => f.write_str("SubtitlesConverter"),
-            Step::ThumbnailsConverter => f.write_str("ThumbnailsConverter"),
-            Step::FixupStretched => f.write_str("FixupStretched"),
-            Step::FixupM4a => f.write_str("FixupM4a"),
-            Step::FixupM3u8 => f.write_str("FixupM3u8"),
-            Step::FixupTimestamp => f.write_str("FixupTimestamp"),
-            Step::FixupDuration => f.write_str("FixupDuration"),
-        }
+        argument.push_str(&self.args);
+        argument
     }
 }
 
 impl Options {
+    pub fn max_threads() -> i32 {
+        thread::available_parallelism().map_or(1, |threads| threads.get() as i32)
+    }
+
     pub fn add_argument(&mut self, argument: Argument) -> Result<(), Error> {
         self.validate_argument(&argument, None)?;
         self.arguments.push(argument);
@@ -274,16 +282,15 @@ impl Options {
     }
 
     pub fn set_threads(&mut self, value: i32) {
-        let max = thread::available_parallelism().map_or(1, |threads| threads.get() as i32);
-        self.threads = if (1..=max).contains(&value) {
+        self.threads = if (1..=Self::max_threads()).contains(&value) {
             value
         } else {
-            max
+            Self::max_threads()
         };
     }
 
     pub fn update_argument(&mut self, name: &str, argument: Argument) -> Result<(), Error> {
-        let index: usize = self
+        let index = self
             .arguments
             .iter()
             .position(|a| a.name() == name)
@@ -328,7 +335,7 @@ impl Default for Options {
             embed_subtitles: true,
             embed_thumbnails: true,
             remove_source_data: false,
-            threads: thread::available_parallelism().map_or(1, |threads| threads.get() as i32),
+            threads: Options::max_threads(),
         }
     }
 }

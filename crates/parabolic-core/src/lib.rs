@@ -5,6 +5,7 @@ pub mod batch;
 pub mod config;
 pub mod cookies;
 pub mod database;
+pub mod debug;
 pub mod deno;
 pub mod dependencies;
 pub mod discovery;

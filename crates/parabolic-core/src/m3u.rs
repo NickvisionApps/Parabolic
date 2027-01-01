@@ -23,12 +23,13 @@ pub struct M3uFile {
 impl M3uFile {
     pub fn new(title: impl Into<String>, use_relative_paths: bool) -> Self {
         let title = title.into();
+        let content = if title.is_empty() {
+            "#EXTM3U\n".to_owned()
+        } else {
+            format!("#EXTM3U\n#PLAYLIST:{}\n", title.replace(['\r', '\n'], " "))
+        };
         Self {
-            content: if title.is_empty() {
-                "#EXTM3U\n".to_owned()
-            } else {
-                format!("#EXTM3U\n#PLAYLIST:{title}\n")
-            },
+            content,
             title,
             use_relative_paths,
         }
@@ -45,10 +46,14 @@ impl M3uFile {
         } else {
             &path
         };
-        self.content.push_str(
-            path.to_str()
-                .ok_or_else(|| Error::InvalidPath(path.to_path_buf()))?,
-        );
+        let line = path
+            .to_str()
+            .filter(|line| !line.contains(['\r', '\n']))
+            .ok_or_else(|| Error::InvalidPath(path.to_path_buf()))?;
+        if line.starts_with(['#', ' ', '\t']) {
+            self.content.push_str("./");
+        }
+        self.content.push_str(line);
         self.content.push('\n');
         Ok(())
     }

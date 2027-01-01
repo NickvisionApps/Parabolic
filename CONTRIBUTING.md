@@ -184,6 +184,7 @@ A library containing all of the platform-independent logic of the app:
 - `src/config.rs`, `history.rs`, `keyring.rs`, `recovery.rs`, `database.rs` => Persisting the app's configuration, download history, credentials and recoverable downloads.
 - `src/translation.rs` => Loading translations and formatting translated messages.
 - `src/app.rs` => Information about the app (id, name, version, repository, etc...), app updates and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
+- `src/debug.rs` => The debugging report that users paste into bug reports.
 
 ##### crates/parabolic-app
 
@@ -299,7 +300,11 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 
 - Don't add comments, including doc comments. Prefer clear names instead.
 - Don't insert blank lines between statements or control-flow blocks inside functions.
-- Don't extract a function or local variable that is only used once. Inline it at its only use instead.
+- Extract a function for a separate job or to share real logic, not only to shorten another. Don't add a variable that only renames a simple value.
+- Don't wrap a function that has one caller in a function that does little else. Inline it. Separate per-platform `cfg` versions of a function are fine.
+- Inline a private helper that is a single expression, and one whose only caller exists to do that work. Keep a helper for a separate job or for logic that callers share.
+- Don't write a private function that only reads a module's const or static. Read it where you use it, however many places that is.
+- Add unit tests for logic in `parabolic-core`, run with `cargo test`.
 - Declare every module as `pub mod`, without `pub use` re-exports or `mod.rs` files.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).
 - Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
@@ -307,7 +312,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
-- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order.
+- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires.
 - Order declarations within each group, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
 - Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
 - Make every string shown to the user translatable with the functions in `translation.rs`.

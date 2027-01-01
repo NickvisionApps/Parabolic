@@ -49,40 +49,39 @@ pub fn read_file(path: impl AsRef<Path>) -> Vec<Item> {
     {
         return Vec::new();
     }
-    let mut items = Vec::new();
-    for line in fs::read_to_string(path)
+    fs::read_to_string(path)
         .unwrap_or_default()
         .trim_start_matches('\u{feff}')
         .lines()
-    {
-        let fields: Vec<&str> = line.split('|').collect();
-        if fields.len() > 3 {
-            continue;
-        }
-        let Some(url) = network::normalize_url(fields[0]) else {
-            continue;
-        };
-        let mut item = Item::new(url);
-        if let Some(save_folder) = fields
-            .get(1)
-            .map(|field| field.trim().trim_matches('"').trim())
-        {
-            let save_folder = match Path::new(save_folder).strip_prefix("~") {
-                Ok(rest) => dirs::home_dir().unwrap_or_default().join(rest),
-                Err(_) => PathBuf::from(save_folder),
-            };
-            if save_folder.has_root() {
-                item.set_suggested_save_folder(save_folder);
-            }
-        }
-        if let Some(filename) = fields
-            .get(2)
-            .map(|field| field.trim().trim_matches('"').trim())
-            && !filename.is_empty()
-        {
-            item.set_suggested_filename(filename);
-        }
-        items.push(item);
+        .filter_map(parse_line)
+        .collect()
+}
+
+fn parse_line(line: &str) -> Option<Item> {
+    let fields: Vec<&str> = line.split('|').collect();
+    if fields.len() > 3 {
+        return None;
     }
-    items
+    let mut item = Item::new(network::normalize_url(fields[0])?);
+    if let Some(save_folder) = unquoted_field(&fields, 1) {
+        let save_folder = match Path::new(save_folder).strip_prefix("~") {
+            Ok(rest) => dirs::home_dir().unwrap_or_default().join(rest),
+            Err(_) => PathBuf::from(save_folder),
+        };
+        if save_folder.has_root() {
+            item.set_suggested_save_folder(save_folder);
+        }
+    }
+    if let Some(filename) = unquoted_field(&fields, 2)
+        && !filename.is_empty()
+    {
+        item.set_suggested_filename(filename);
+    }
+    Some(item)
+}
+
+fn unquoted_field<'a>(fields: &[&'a str], index: usize) -> Option<&'a str> {
+    fields
+        .get(index)
+        .map(|field| field.trim().trim_matches('"').trim())
 }
