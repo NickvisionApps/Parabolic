@@ -1,10 +1,12 @@
-use crate::{app, config::Configure, dependencies, network, process::CancellationToken};
+use crate::{
+    app, config::Configure, dependencies, network, process::CancellationToken, translation,
+};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
-    fmt::Write as _,
+    fmt::{self, Write as _},
     fs,
     io::{self, Read, Write},
     path::Path,
@@ -80,6 +82,16 @@ pub struct Release {
     is_prerelease: bool,
     url: String,
     version: Version,
+}
+
+impl fmt::Display for Component {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match *self {
+            Self::App => f.write_str(&translation::_p("AppName", "Parabolic")),
+            Self::Deno => f.write_str("Deno"),
+            Self::Ytdlp => f.write_str("yt-dlp"),
+        }
+    }
 }
 
 impl GithubAsset {

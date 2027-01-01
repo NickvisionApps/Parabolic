@@ -2,6 +2,7 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
+use crate::helpers::traits::F64Ext;
 use parabolic_core::{
     config::{self, Configure},
     download, translation,
@@ -39,7 +40,7 @@ impl DownloadView {
 
     fn on_limit_download_speed_toggled(&mut self, value: bool) {
         self.error = download::Options::configure(|options| {
-            options.set_speed_limit(value.then_some(self.speed_limit))
+            options.set_speed_limit(value.then_some(self.speed_limit));
         })
         .err();
     }
@@ -47,7 +48,7 @@ impl DownloadView {
     fn on_max_downloads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = download::Options::configure(|options| {
-                options.set_max_number_of_active_downloads(value as i32)
+                options.set_max_number_of_active_downloads(value.rounded());
             })
             .err();
         }
@@ -67,7 +68,7 @@ impl DownloadView {
     fn on_speed_limit_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = download::Options::configure(|options| {
-                self.speed_limit = value as i32;
+                self.speed_limit = value.rounded();
                 options.set_speed_limit(Some(self.speed_limit));
             })
             .err();
@@ -76,7 +77,7 @@ impl DownloadView {
 
     fn on_translate_metadata_toggled(&mut self, value: bool) {
         self.error = download::Options::configure(|options| {
-            options.set_translate_metadata_and_chapters(value)
+            options.set_translate_metadata_and_chapters(value);
         })
         .err();
     }
@@ -91,10 +92,9 @@ impl DownloadView {
             download::Options::configure(|options| options.set_use_sponsorblock(value)).err();
     }
 
-    fn on_ytdlp_arguments_changed(&mut self, value: Rc<str>) {
+    fn on_ytdlp_arguments_changed(&mut self, value: &str) {
         self.error =
-            download::Options::configure(|options| options.set_ytdlp_arguments(value.to_string()))
-                .err();
+            download::Options::configure(|options| options.set_ytdlp_arguments(value)).err();
     }
 }
 
@@ -119,27 +119,27 @@ impl Component for DownloadView {
         match message {
             DownloadViewMessage::DialogClosed => self.on_dialog_closed(),
             DownloadViewMessage::LimitDownloadSpeedToggled(value) => {
-                self.on_limit_download_speed_toggled(value)
+                self.on_limit_download_speed_toggled(value);
             }
             DownloadViewMessage::MaxDownloadsChanged(value) => self.on_max_downloads_changed(value),
             DownloadViewMessage::OverwriteExistingFilesToggled(value) => {
-                self.on_overwrite_existing_files_toggled(value)
+                self.on_overwrite_existing_files_toggled(value);
             }
             DownloadViewMessage::PreventSuspendToggled(value) => {
-                self.on_prevent_suspend_toggled(value)
+                self.on_prevent_suspend_toggled(value);
             }
             DownloadViewMessage::SpeedLimitChanged(value) => self.on_speed_limit_changed(value),
             DownloadViewMessage::TranslateMetadataToggled(value) => {
-                self.on_translate_metadata_toggled(value)
+                self.on_translate_metadata_toggled(value);
             }
             DownloadViewMessage::UsePartFilesToggled(value) => {
-                self.on_use_part_files_toggled(value)
+                self.on_use_part_files_toggled(value);
             }
             DownloadViewMessage::UseSponsorblockToggled(value) => {
-                self.on_use_sponsorblock_toggled(value)
+                self.on_use_sponsorblock_toggled(value);
             }
             DownloadViewMessage::YtdlpArgumentsChanged(value) => {
-                self.on_ytdlp_arguments_changed(value)
+                self.on_ytdlp_arguments_changed(&value);
             }
         }
     }
@@ -164,8 +164,10 @@ impl Component for DownloadView {
                                     .spin_button_placement_mode(
                                         NumberBoxSpinButtonPlacementMode::Inline,
                                     )
-                                    .minimum(1.0)
-                                    .maximum(10.0)
+                                    .minimum(f64::from(
+                                        *download::MAX_ACTIVE_DOWNLOADS_RANGE.start(),
+                                    ))
+                                    .maximum(f64::from(*download::MAX_ACTIVE_DOWNLOADS_RANGE.end()))
                                     .small_change(1.0)
                                     .value(f64::from(options.max_number_of_active_downloads()))
                                     .on_value_changed(
@@ -194,8 +196,8 @@ impl Component for DownloadView {
                                         .spin_button_placement_mode(
                                             NumberBoxSpinButtonPlacementMode::Inline,
                                         )
-                                        .minimum(512.0)
-                                        .maximum(10240.0)
+                                        .minimum(f64::from(*download::SPEED_LIMIT_RANGE.start()))
+                                        .maximum(f64::from(*download::SPEED_LIMIT_RANGE.end()))
                                         .small_change(512.0)
                                         .value(f64::from(self.speed_limit))
                                         .on_value_changed(

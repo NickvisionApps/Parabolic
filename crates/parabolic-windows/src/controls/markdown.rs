@@ -1,4 +1,6 @@
-use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
+use pulldown_cmark::{CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag, TagEnd};
+use std::mem;
+use windows::{Foundation::Uri, core::HSTRING};
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogButton, ContentDialogResult, Grid, GridLength,
     IntoPayloadCallback, RichText, RichTextBlock, RichTextHyperlink, RichTextInline, RichTextRun,
@@ -22,6 +24,18 @@ pub struct MarkdownLabel {
     text: String,
 }
 
+#[derive(Debug, Default)]
+struct MarkdownLabelState {
+    blocks: Vec<View>,
+    bold: usize,
+    heading: Option<HeadingLevel>,
+    inlines: Vec<RichTextInline>,
+    italic: usize,
+    link: Option<String>,
+    lists: Vec<Option<u64>>,
+    marker: Option<String>,
+}
+
 impl MarkdownDialog {
     pub fn new() -> Self {
         Self::default()
@@ -32,7 +46,7 @@ impl MarkdownDialog {
         self
     }
 
-    pub fn default_button(mut self, default_button: ContentDialogButton) -> Self {
+    pub const fn default_button(mut self, default_button: ContentDialogButton) -> Self {
         self.default_button = Some(default_button);
         self
     }
@@ -129,124 +143,14 @@ impl MarkdownLabel {
     }
 
     pub fn view(self) -> View {
-        let mut blocks = Vec::<View>::new();
-        let mut bold = 0;
-        let mut font_size = 14.0;
-        let mut inlines = Vec::new();
-        let mut italic = 0;
-        let mut link = None;
-        let mut lists = Vec::new();
-        let mut marker = None;
+        let mut state = MarkdownLabelState::default();
         for event in Parser::new_ext(&self.text, Options::ENABLE_STRIKETHROUGH) {
-            if matches!(
-                event,
-                Event::Start(
-                    Tag::CodeBlock(_)
-                        | Tag::Heading { .. }
-                        | Tag::Item
-                        | Tag::List(_)
-                        | Tag::Paragraph
-                ) | Event::End(
-                    TagEnd::CodeBlock
-                        | TagEnd::Heading(_)
-                        | TagEnd::Item
-                        | TagEnd::List(_)
-                        | TagEnd::Paragraph
-                )
-            ) && !inlines.is_empty()
-            {
-                let indent = 20.0 * lists.len() as f64;
-                blocks.push(
-                    Grid::new()
-                        .columns([GridLength::Pixel(indent), GridLength::STAR])
-                        .margin(Thickness::new(
-                            0.0,
-                            if font_size > 14.0 && !blocks.is_empty() {
-                                12.0
-                            } else {
-                                0.0
-                            },
-                            0.0,
-                            0.0,
-                        ))
-                        .children((
-                            TextBlock::new()
-                                .grid_column(0)
-                                .margin(Thickness::new((indent - 20.0).max(0.0), 0.0, 0.0, 0.0))
-                                .text(marker.take().unwrap_or_default()),
-                            RichTextBlock::new()
-                                .grid_column(1)
-                                .font_size(font_size)
-                                .text_wrapping(TextWrapping::Wrap)
-                                .paragraphs(RichText::single_paragraph(std::mem::take(
-                                    &mut inlines,
-                                ))),
-                        ))
-                        .into(),
-                );
-            }
-            match event {
-                Event::Code(text) | Event::Html(text) | Event::InlineHtml(text) => {
-                    inlines.push(RichTextInline::Run(RichTextRun {
-                        text: text.into_string(),
-                        is_bold: bold > 0,
-                        is_italic: italic > 0,
-                    }))
-                }
-                Event::End(TagEnd::Emphasis) => italic -= 1,
-                Event::End(TagEnd::Heading(_)) => {
-                    bold -= 1;
-                    font_size = 14.0;
-                }
-                Event::End(TagEnd::Link) => link = None,
-                Event::End(TagEnd::List(_)) => {
-                    lists.pop();
-                }
-                Event::End(TagEnd::Strong) => bold -= 1,
-                Event::HardBreak => inlines.push(RichTextInline::LineBreak),
-                Event::SoftBreak => inlines.push(RichTextInline::Run(RichTextRun::plain(" "))),
-                Event::Start(Tag::Emphasis) => italic += 1,
-                Event::Start(Tag::Heading { level, .. }) => {
-                    bold += 1;
-                    font_size = match level as u8 {
-                        1 => 20.0,
-                        2 => 17.0,
-                        _ => 15.0,
-                    };
-                }
-                Event::Start(Tag::Item) => {
-                    if let Some(number) = lists.last_mut() {
-                        marker = Some(match number {
-                            Some(number) => {
-                                *number += 1;
-                                format!("{}.", *number - 1)
-                            }
-                            None => "•".to_owned(),
-                        });
-                    }
-                }
-                Event::Start(Tag::Link { dest_url, .. }) => link = Some(dest_url.into_string()),
-                Event::Start(Tag::List(start)) => lists.push(start),
-                Event::Start(Tag::Strong) => bold += 1,
-                Event::Text(text) => inlines.push(if let Some(uri) = &link {
-                    RichTextInline::Hyperlink(RichTextHyperlink {
-                        text: text.into_string(),
-                        uri: uri.clone(),
-                    })
-                } else {
-                    RichTextInline::Run(RichTextRun {
-                        text: text.into_string(),
-                        is_bold: bold > 0,
-                        is_italic: italic > 0,
-                    })
-                }),
-                _ => {}
-            }
+            state.read(event);
         }
         StackPanel::new()
             .margin(self.margin.unwrap_or_else(|| Thickness::uniform(0.0)))
             .spacing(4.0)
-            .children(blocks)
+            .children(state.into_blocks())
             .into()
     }
 }
@@ -254,5 +158,147 @@ impl MarkdownLabel {
 impl From<MarkdownLabel> for View {
     fn from(label: MarkdownLabel) -> Self {
         label.view()
+    }
+}
+
+impl MarkdownLabelState {
+    fn flush(&mut self) {
+        if let Some(&mut RichTextInline::Run(ref mut run)) = self.inlines.last_mut()
+            && run.text.ends_with('\n')
+        {
+            run.text.pop();
+        }
+        let font_size = match self.heading {
+            Some(HeadingLevel::H1) => 20.0,
+            Some(HeadingLevel::H2) => 17.0,
+            Some(_) => 15.0,
+            None => 14.0,
+        };
+        let indent = 20.0 * f64::from(u32::try_from(self.lists.len()).unwrap_or(u32::MAX));
+        let top = if self.heading.is_some() && !self.blocks.is_empty() {
+            12.0
+        } else {
+            0.0
+        };
+        self.blocks.push(
+            Grid::new()
+                .columns([GridLength::Pixel(indent), GridLength::STAR])
+                .margin(Thickness::new(0.0, top, 0.0, 0.0))
+                .children((
+                    TextBlock::new()
+                        .grid_column(0)
+                        .margin(Thickness::new((indent - 20.0).max(0.0), 0.0, 0.0, 0.0))
+                        .text(self.marker.take().unwrap_or_default()),
+                    RichTextBlock::new()
+                        .grid_column(1)
+                        .font_size(font_size)
+                        .text_wrapping(TextWrapping::Wrap)
+                        .paragraphs(RichText::single_paragraph(mem::take(&mut self.inlines))),
+                ))
+                .into(),
+        );
+    }
+
+    fn into_blocks(self) -> Vec<View> {
+        self.blocks
+    }
+
+    fn push_text(&mut self, text: CowStr) {
+        self.inlines.push(if let Some(ref uri) = self.link {
+            RichTextInline::Hyperlink(RichTextHyperlink {
+                text: text.into_string(),
+                uri: uri.clone(),
+            })
+        } else {
+            RichTextInline::Run(RichTextRun {
+                text: text.into_string(),
+                is_bold: self.bold > 0 || self.heading.is_some(),
+                is_italic: self.italic > 0,
+            })
+        });
+    }
+
+    fn read(&mut self, event: Event) {
+        let is_block_boundary = matches!(
+            event,
+            Event::Rule
+                | Event::Start(
+                    Tag::CodeBlock(_)
+                        | Tag::Heading { .. }
+                        | Tag::HtmlBlock
+                        | Tag::Item
+                        | Tag::List(_)
+                        | Tag::Paragraph
+                )
+                | Event::End(
+                    TagEnd::CodeBlock
+                        | TagEnd::Heading(_)
+                        | TagEnd::HtmlBlock
+                        | TagEnd::Item
+                        | TagEnd::List(_)
+                        | TagEnd::Paragraph
+                )
+        );
+        let ends_marker_row = self.marker.is_some()
+            && matches!(event, Event::Start(Tag::List(_)) | Event::End(TagEnd::Item));
+        if is_block_boundary && (!self.inlines.is_empty() || ends_marker_row) {
+            self.flush();
+        }
+        match event {
+            Event::Code(text) | Event::Html(text) | Event::InlineHtml(text) | Event::Text(text) => {
+                self.push_text(text);
+            }
+            Event::End(TagEnd::Emphasis) => self.italic -= 1,
+            Event::End(TagEnd::Heading(_)) => self.heading = None,
+            Event::End(TagEnd::Link) => self.link = None,
+            Event::End(TagEnd::List(_)) => {
+                self.lists.pop();
+            }
+            Event::End(TagEnd::Strong) => self.bold -= 1,
+            Event::HardBreak => self.inlines.push(RichTextInline::LineBreak),
+            Event::SoftBreak => self
+                .inlines
+                .push(RichTextInline::Run(RichTextRun::plain(" "))),
+            Event::Start(Tag::Emphasis) => self.italic += 1,
+            Event::Start(Tag::Heading { level, .. }) => self.heading = Some(level),
+            Event::Start(Tag::Item) => self.start_item(),
+            Event::Start(Tag::Link {
+                dest_url,
+                link_type,
+                ..
+            }) => self.start_link(link_type, dest_url),
+            Event::Start(Tag::List(start)) => self.lists.push(start),
+            Event::Start(Tag::Strong) => self.bold += 1,
+            Event::DisplayMath(_)
+            | Event::End(_)
+            | Event::FootnoteReference(_)
+            | Event::InlineMath(_)
+            | Event::Rule
+            | Event::Start(_)
+            | Event::TaskListMarker(_) => {}
+        }
+    }
+
+    fn start_item(&mut self) {
+        if let Some(number) = self.lists.last_mut() {
+            self.marker = Some(number.as_mut().map_or_else(
+                || "\u{2022}".to_owned(),
+                |number| {
+                    *number += 1;
+                    format!("{}.", *number - 1)
+                },
+            ));
+        }
+    }
+
+    fn start_link(&mut self, link_type: LinkType, dest_url: CowStr) {
+        let url = if link_type == LinkType::Email {
+            format!("mailto:{dest_url}")
+        } else {
+            dest_url.into_string()
+        };
+        self.link = Uri::CreateUri(&HSTRING::from(url.as_str()))
+            .is_ok()
+            .then_some(url);
     }
 }

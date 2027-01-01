@@ -19,7 +19,7 @@ impl LoadingDialog {
         Self::default()
     }
 
-    pub fn cancellable(mut self, cancellable: bool) -> Self {
+    pub const fn cancellable(mut self, cancellable: bool) -> Self {
         self.cancellable = cancellable;
         self
     }
@@ -34,7 +34,7 @@ impl LoadingDialog {
         self
     }
 
-    pub fn progress(mut self, progress: u64) -> Self {
+    pub const fn progress(mut self, progress: u64) -> Self {
         self.progress = progress;
         self
     }
@@ -61,7 +61,7 @@ impl LoadingDialog {
                     .margin(Thickness::xy(0.0, 12.0))
                     .horizontal_alignment(HorizontalAlignment::Stretch)
                     .maximum(100.0)
-                    .value(self.progress as f64)
+                    .value(f64::from(u32::try_from(self.progress).unwrap_or(100)))
                     .into(),
             );
         } else {

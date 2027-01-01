@@ -16,6 +16,10 @@ pub trait DateTimeFormatterExt {
     fn date_text(time: SystemTime) -> String;
 }
 
+pub trait F64Ext {
+    fn rounded(self) -> i32;
+}
+
 pub trait FontIconExt {
     fn code_or(self, code: &str, fallback: &str) -> Self;
 }
@@ -33,19 +37,22 @@ impl ComboBoxExt for ComboBox {
 
 impl DateTimeFormatterExt for DateTimeFormatter {
     fn date_text(time: SystemTime) -> String {
-        DateTimeFormatter::CreateDateTimeFormatter(&HSTRING::from("shortdate"))
+        Self::CreateDateTimeFormatter(&HSTRING::from("shortdate"))
             .and_then(|formatter| {
                 formatter.Format(DateTime {
-                    universal_time: (time
-                        .duration_since(UNIX_EPOCH)
-                        .map(|duration| duration.as_secs() as i64)
-                        .unwrap_or_default()
-                        + 11_644_473_600)
+                    universal_time: (time.duration_since(UNIX_EPOCH).map_or_default(|duration| {
+                        i64::try_from(duration.as_secs()).unwrap_or_default()
+                    }) + 11_644_473_600)
                         * 10_000_000,
                 })
             })
-            .map(|text| text.to_string_lossy())
-            .unwrap_or_default()
+            .map_or_default(|text| text.to_string_lossy())
+    }
+}
+
+impl F64Ext for f64 {
+    fn rounded(self) -> i32 {
+        self.round().to_string().parse().unwrap_or_default()
     }
 }
 

@@ -53,8 +53,8 @@ pub struct SettingsPageInput {
 }
 
 impl SettingsPage {
-    fn on_section_selected(&mut self, tag: Option<Rc<str>>) {
-        self.section = match tag.as_deref() {
+    fn on_section_selected(&mut self, tag: Option<&str>) {
+        self.section = match tag {
             Some("aria2") => SettingsPageSection::Aria2,
             Some("discovery") => SettingsPageSection::Discovery,
             Some("download") => SettingsPageSection::Download,
@@ -81,7 +81,7 @@ impl Component for SettingsPage {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            SettingsPageMessage::SectionSelected(tag) => self.on_section_selected(tag),
+            SettingsPageMessage::SectionSelected(tag) => self.on_section_selected(tag.as_deref()),
         }
     }
 
@@ -163,18 +163,18 @@ impl Component for SettingsPage {
 }
 
 impl SettingsPageInput {
-    pub fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
+    pub const fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
         Self {
             alignment,
             theme_changed,
         }
     }
 
-    pub fn alignment(&self) -> ContentAlignment {
+    pub const fn alignment(&self) -> ContentAlignment {
         self.alignment
     }
 
-    pub fn theme_changed(&self) -> &Callback<()> {
+    pub const fn theme_changed(&self) -> &Callback<()> {
         &self.theme_changed
     }
 }

@@ -69,13 +69,12 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 - No comments in code, including doc comments. The yt-dlp plugins keep their upstream comments.
 - No blank lines between statements or control-flow blocks inside functions.
-- Before writing code, read `[workspace.lints.clippy]` in `Cargo.toml` and write to pass those lints; their rules are not repeated here. Fix what a lint reports rather than working around it. For `single_call_fn`, inline the function; do not make it a method or `pub` to silence the lint. Where lints leave one way to write something, use it: append formatted text with `write!` or `writeln!` (`format_push_string`), discard a `Result` with `.ok()` (`let_underscore_must_use`) and name an ignored `map_err` error `_error` (`map_err_ignore`).
+- Before writing code, read `[workspace.lints.clippy]` in `Cargo.toml` and write to pass those lints; their rules are not repeated here. Fix what a lint reports rather than working around it. For `single_call_fn`, inline the function; do not make it a method or `pub` to silence the lint. Where lints leave one way to write something, use it: append formatted text with `write!` or `writeln!` (`format_push_string`), discard a `Result` with `.ok()` and a `bool` or other must-use value with `_ =` (`let_underscore_must_use`) and name an ignored `map_err` error `_error` (`map_err_ignore`).
 - Define helpers at module scope, not as named local closures.
 - When a struct's bools together describe a state, such as only one being true at a time or some combinations being invalid, replace them with an enum. Independent on/off options stay bools.
 - Do not write a private function that only reads a module's const or static, even with many callers: read it where it is used.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Inline a private helper that is a single expression, at every caller. Getters, setters and trait impls are exempt.
-- Clippy skips methods that take `self` and `pub` functions, so check them by hand: inline a private method that has one caller, even for a separate job, or whose one caller uses it with different conditions.
 - Write alerts and dialogs at each call site (a failed setting save goes through the traits' `configure`), but put setup shared by many system controls in an extension trait.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
