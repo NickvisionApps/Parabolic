@@ -9,7 +9,7 @@ use std::{
 };
 use strum::VariantArray;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr, VariantArray)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
 pub enum Browser {
     None,
@@ -21,6 +21,7 @@ pub enum Browser {
     Opera,
     Vivaldi,
     Whale,
+    Safari,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -82,6 +83,7 @@ impl Browser {
             Browser::Opera => roots.push(config.join("opera")),
             Browser::Vivaldi => roots.push(config.join("vivaldi")),
             Browser::Whale => roots.push(config.join("naver-whale")),
+            Browser::Safari => {}
         }
     }
 
@@ -133,6 +135,7 @@ impl Browser {
             Browser::Opera => "opera",
             Browser::Vivaldi => "vivaldi",
             Browser::Whale => "whale",
+            Browser::Safari => "safari",
         };
         for root in self.cookie_roots() {
             if *self == Browser::Firefox {
@@ -167,8 +170,25 @@ impl fmt::Display for Browser {
             Browser::Opera => f.write_str("Opera"),
             Browser::Vivaldi => f.write_str("Vivaldi"),
             Browser::Whale => f.write_str("Whale"),
+            Browser::Safari => f.write_str("Safari"),
         }
     }
+}
+
+impl VariantArray for Browser {
+    const VARIANTS: &'static [Self] = &[
+        Browser::None,
+        Browser::Brave,
+        Browser::Chrome,
+        Browser::Chromium,
+        Browser::Edge,
+        Browser::Firefox,
+        Browser::Opera,
+        Browser::Vivaldi,
+        Browser::Whale,
+        #[cfg(target_os = "macos")]
+        Browser::Safari,
+    ];
 }
 
 fn firefox_profile_path(root: &Path) -> Option<PathBuf> {

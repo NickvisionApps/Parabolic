@@ -41,7 +41,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - Order results where they're produced (`ORDER BY`, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
 - Shared caches and HTTP clients are a `static LazyLock` inside the function that uses them, except the translation catalog, which several share.
 - An enum's `Display` lists every variant, with no `_` arm or `Debug` output, so renaming a variant cannot change what users see.
-- An enum offered as choices derives strum's `VariantArray`, and front ends use its `VARIANTS`. Declare it in the order shown, not alphabetically.
+- An enum offered as choices derives strum's `VariantArray`, or implements it when a choice is for one platform, and front ends use its `VARIANTS`. Declare it in the order shown, not alphabetically.
 
 ## Processes and callbacks
 
