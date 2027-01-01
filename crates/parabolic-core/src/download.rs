@@ -705,18 +705,10 @@ pub fn run(
     let subtitle_type = discovery_options.preferred_subtitle_format();
     let is_youtube = Url::parse(entry.url())
         .is_ok_and(|url| url.host_str().is_some_and(|host| host.contains("youtube")));
-    let output_name = entry
-        .save_filename()
-        .replace('%', "%%")
-        .replace('$', "$%(p|)s%(p|)s");
-    let output_folder = PathBuf::from(
-        entry
-            .save_folder()
-            .to_str()
-            .unwrap_or_default()
-            .replace('%', "%%")
-            .replace('$', "$%(p|)s%(p|)s"),
-    );
+    let output_name = escape_template(entry.save_filename());
+    let output_folder = PathBuf::from(escape_template(
+        entry.save_folder().to_str().unwrap_or_default(),
+    ));
     let mut additional: Vec<OsString> = vec![
         "--verbose".into(),
         "--progress".into(),
@@ -1241,6 +1233,10 @@ pub fn run(
         .map(PathBuf::from)
         .filter(|path| path.is_file())
         .unwrap_or_else(|| entry.path()))
+}
+
+fn escape_template(value: &str) -> String {
+    value.replace('%', "%%").replace('$', "$%(p|)s%(p|)s")
 }
 
 fn deserialize_format_ids<'de, D: Deserializer<'de>>(

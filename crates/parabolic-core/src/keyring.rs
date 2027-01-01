@@ -179,35 +179,7 @@ pub fn add(credential: &Credential) -> Result<(), Error> {
     if credential.password().is_empty() {
         return Err(Error::EmptyPassword);
     }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    if transaction
-        .query_row(
-            "SELECT 1 FROM credentials WHERE name = ? COLLATE NOCASE",
-            params![credential.name()],
-            |_| Ok(()),
-        )
-        .optional()?
-        .is_some()
-    {
-        return Err(Error::NameTaken);
-    }
-    transaction.execute(
-        "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        params![
-            credential.id(),
-            credential.name(),
-            credential.url(),
-            credential.username(),
-            credential.icon(),
-            credential.note(),
-            credential.created_on_seconds(),
-            credential.modified_on_seconds()
-        ],
-    )?;
-    ::keyring::Entry::new(app::ID, credential.id())?.set_password(credential.password())?;
-    transaction.commit()?;
-    Ok(())
+    save_credential(credential)
 }
 
 pub fn all() -> Result<Vec<Credential>, Error> {
@@ -222,12 +194,7 @@ pub fn all() -> Result<Vec<Credential>, Error> {
 
 pub fn clear() -> Result<(), Error> {
     for credential in all()? {
-        match ::keyring::Entry::new(app::ID, credential.id())
-            .and_then(|entry| entry.delete_credential())
-        {
-            Ok(()) | Err(::keyring::Error::NoEntry) => {}
-            Err(e) => return Err(Error::Platform(e)),
-        }
+        set_secret(credential.id(), None)?;
     }
     database::connect()?.execute("DELETE FROM credentials", [])?;
     Ok(())
@@ -242,28 +209,39 @@ pub fn get(id: &str) -> Result<Credential, Error> {
         )
         .optional()?
         .ok_or(Error::NotFound)?;
-    credential.set_password(match ::keyring::Entry::new(app::ID, id)?.get_password() {
-        Ok(password) => password,
-        Err(::keyring::Error::NoEntry) => return Err(Error::NotFound),
-        Err(e) => return Err(Error::Platform(e)),
-    });
+    credential.set_password(secret(id)?.ok_or(Error::NotFound)?);
     Ok(credential)
 }
 
 pub fn remove(id: &str) -> Result<(), Error> {
+    set_secret(id, None)?;
     if database::connect()?.execute("DELETE FROM credentials WHERE id = ?", params![id])? == 0 {
         return Err(Error::NotFound);
     }
-    match ::keyring::Entry::new(app::ID, id).and_then(|entry| entry.delete_credential()) {
-        Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
-        Err(e) => Err(Error::Platform(e)),
-    }
+    Ok(())
 }
 
 pub fn update(credential: &Credential) -> Result<(), Error> {
     if credential.name().is_empty() {
         return Err(Error::EmptyName);
     }
+    save_credential(credential)
+}
+
+fn save_credential(credential: &Credential) -> Result<(), Error> {
+    if credential.password().is_empty() {
+        return save_metadata(credential);
+    }
+    let previous = secret(credential.id())?;
+    set_secret(credential.id(), Some(credential.password()))?;
+    if let Err(error) = save_metadata(credential) {
+        let _ = set_secret(credential.id(), previous.as_deref());
+        return Err(error);
+    }
+    Ok(())
+}
+
+fn save_metadata(credential: &Credential) -> Result<(), Error> {
     let mut connection = database::connect()?;
     let transaction = connection.transaction()?;
     if transaction
@@ -277,23 +255,38 @@ pub fn update(credential: &Credential) -> Result<(), Error> {
     {
         return Err(Error::NameTaken);
     }
-    if transaction.execute(
-        "UPDATE credentials SET name = ?, url = ?, username = ?, icon = ?, note = ?, modified_on = unixepoch() WHERE id = ?",
+    transaction.execute(
+        "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         params![
+            credential.id(),
             credential.name(),
             credential.url(),
             credential.username(),
             credential.icon(),
             credential.note(),
-            credential.id()
+            credential.created_on_seconds(),
+            credential.modified_on_seconds()
         ],
-    )? == 0
-    {
-        return Err(Error::NotFound);
-    }
-    if !credential.password().is_empty() {
-        ::keyring::Entry::new(app::ID, credential.id())?.set_password(credential.password())?;
-    }
+    )?;
     transaction.commit()?;
     Ok(())
+}
+
+fn secret(id: &str) -> Result<Option<String>, Error> {
+    match ::keyring::Entry::new(app::ID, id)?.get_password() {
+        Ok(password) => Ok(Some(password)),
+        Err(::keyring::Error::BadEncoding(_) | ::keyring::Error::NoEntry) => Ok(None),
+        Err(error) => Err(Error::Platform(error)),
+    }
+}
+
+fn set_secret(id: &str, password: Option<&str>) -> Result<(), Error> {
+    let entry = ::keyring::Entry::new(app::ID, id)?;
+    match password {
+        Some(password) => Ok(entry.set_password(password)?),
+        None => match entry.delete_credential() {
+            Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
+            Err(error) => Err(Error::Platform(error)),
+        },
+    }
 }
