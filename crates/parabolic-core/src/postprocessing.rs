@@ -64,7 +64,6 @@ pub struct Argument {
     args: String,
     executable: Executable,
     name: String,
-    #[serde(alias = "postProcessor")]
     step: Step,
 }
 

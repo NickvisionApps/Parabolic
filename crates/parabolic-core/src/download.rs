@@ -163,7 +163,7 @@ impl Entry {
         }
         let length = self.save_filename.chars().count();
         if length > excess {
-            self.save_filename = self.save_filename.chars().take(length - excess).collect();
+            self.truncate_save_filename(length - excess, |_| 1);
         } else if self.save_folder.to_string_lossy().chars().count() > excess {
             self.save_folder = dirs::download_dir().unwrap_or_default();
         }
@@ -191,19 +191,35 @@ impl Entry {
         } else {
             self.save_filename.clone()
         };
-        Ok(fs::read_dir(&self.save_folder)?.flatten().any(|item| {
+        let mut has_media_file = false;
+        let mut has_subtitle_file = false;
+        for item in fs::read_dir(&self.save_folder)?.flatten() {
             let mut name = item.file_name().to_string_lossy().into_owned();
             if cfg!(windows) {
                 name = name.to_lowercase();
             }
-            item.path().is_file()
-                && name.strip_prefix(&prefix).is_some_and(|suffix| {
-                    suffix.contains(".part")
-                        || [".vtt", ".srt", ".ass", ".lrc", ".srv3", ".ttml"]
-                            .iter()
-                            .any(|extension| suffix.ends_with(extension))
-                })
-        }))
+            let Some(suffix) = name
+                .strip_prefix(&prefix)
+                .filter(|suffix| suffix.starts_with('.') && item.path().is_file())
+            else {
+                continue;
+            };
+            if suffix.contains(".part") {
+                return Ok(true);
+            }
+            if [".vtt", ".srt", ".ass", ".lrc", ".srv3", ".ttml"]
+                .iter()
+                .any(|extension| suffix.ends_with(extension))
+            {
+                has_subtitle_file = true;
+            } else if file::Type::VARIANTS.iter().any(|file_type| {
+                (self.file_type.is_generic() || *file_type == self.file_type)
+                    && suffix == file_type.dot_extension()
+            }) {
+                has_media_file = true;
+            }
+        }
+        Ok(has_subtitle_file && !has_media_file)
     }
 
     pub fn path(&self) -> PathBuf {
@@ -245,8 +261,7 @@ impl Entry {
     pub fn set_save_filename(&mut self, value: impl Into<String>) {
         const MAX_FILENAME_BYTES: usize = 200;
         self.save_filename = value.into();
-        self.save_filename
-            .truncate(self.save_filename.floor_char_boundary(MAX_FILENAME_BYTES));
+        self.truncate_save_filename(MAX_FILENAME_BYTES, char::len_utf8);
         self.ensure_path_size();
     }
 
@@ -281,6 +296,30 @@ impl Entry {
 
     pub fn set_time_frame(&mut self, value: Option<file::TimeFrame>) {
         self.time_frame = value;
+    }
+
+    fn truncate_save_filename(&mut self, max_length: usize, char_length: fn(char) -> usize) {
+        let mut suffix_start = self.save_filename.len();
+        if self.save_filename.ends_with(']')
+            && let Some(start) = self.save_filename.rfind(" [")
+        {
+            suffix_start = start;
+        }
+        let mut length: usize = self.save_filename[suffix_start..]
+            .chars()
+            .map(char_length)
+            .sum();
+        if length > max_length {
+            suffix_start = self.save_filename.len();
+            length = 0;
+        }
+        for (index, c) in self.save_filename[..suffix_start].char_indices() {
+            length += char_length(c);
+            if length > max_length {
+                self.save_filename.replace_range(index..suffix_start, "");
+                break;
+            }
+        }
     }
 
     pub fn url(&self) -> &str {
@@ -632,12 +671,20 @@ impl Progress {
         &self.log
     }
 
+    pub fn set_log(&mut self, value: impl Into<String>) {
+        self.log = value.into();
+    }
+
     pub fn percentage(&self) -> Option<f64> {
         self.percentage
     }
 
     pub fn sleep_countdown(&self) -> Option<u64> {
         self.sleep_countdown
+    }
+
+    pub fn set_sleep_countdown(&mut self, value: Option<u64>) {
+        self.sleep_countdown = value;
     }
 
     pub fn speed(&self) -> &str {
@@ -1155,41 +1202,37 @@ fn on_output(
         skipped_lines.store(4, Ordering::Relaxed);
         return;
     }
-    if let Some(transfer) = ytdlp::Progress::from_line(line)
+    if let Some(mut transfer) = ytdlp::Progress::from_line(line)
         .map(Progress::from)
         .or_else(|| aria2::Progress::from_line(line).map(Progress::from))
     {
-        progress(&Progress {
-            log: line.to_owned(),
-            ..transfer
-        });
+        transfer.set_log(line);
+        progress(&transfer);
     } else if let Some(seconds) = line
         .strip_prefix("[download] Sleeping ")
         .and_then(|rest| rest.split_once(" second"))
         .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
     {
-        progress(&Progress {
-            log: line.to_owned(),
-            sleep_countdown: Some(seconds as u64),
-            ..Progress::default()
-        });
+        let mut sleeping = Progress::default();
+        sleeping.set_log(line);
+        sleeping.set_sleep_countdown(Some(seconds as u64));
+        progress(&sleeping);
         for tick in 1..=(seconds as u64) * 10 {
             if cancellation_token.is_cancelled() {
                 return;
             }
             thread::sleep(Duration::from_millis(100));
             if tick % 10 == 0 {
-                progress(&Progress {
-                    sleep_countdown: Some(seconds as u64 - tick / 10)
-                        .filter(|remaining| *remaining > 0),
-                    ..Progress::default()
-                });
+                let mut countdown = Progress::default();
+                countdown.set_sleep_countdown(
+                    Some(seconds as u64 - tick / 10).filter(|remaining| *remaining > 0),
+                );
+                progress(&countdown);
             }
         }
     } else {
-        progress(&Progress {
-            log: line.to_owned(),
-            ..Progress::default()
-        });
+        let mut message = Progress::default();
+        message.set_log(line);
+        progress(&message);
     }
 }

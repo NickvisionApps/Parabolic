@@ -85,24 +85,22 @@ impl Progress {
         if !line.starts_with("[#") {
             return None;
         }
-        line.rsplit('\r').find_map(|candidate| {
-            let fields: Vec<&str> = candidate.split_whitespace().collect();
-            if fields.len() != 5 {
-                return None;
-            }
-            let (downloaded, total) = fields[1].split_once('/')?;
-            if downloaded.is_empty() || total.is_empty() {
-                return None;
-            }
-            Some(Self {
-                downloaded_bytes: parse_size(downloaded),
-                eta: parse_eta(fields[4]),
-                speed: fields[3]
-                    .strip_prefix("DL:")
-                    .map(parse_size)
-                    .unwrap_or_default(),
-                total_bytes: parse_size(total),
-            })
+        let fields: Vec<&str> = line.split_whitespace().collect();
+        if fields.len() != 5 {
+            return None;
+        }
+        let (downloaded, total) = fields[1].split_once('/')?;
+        if downloaded.is_empty() || total.is_empty() {
+            return None;
+        }
+        Some(Self {
+            downloaded_bytes: parse_size(downloaded),
+            eta: parse_eta(fields[4]),
+            speed: fields[3]
+                .strip_prefix("DL:")
+                .map(parse_size)
+                .unwrap_or_default(),
+            total_bytes: parse_size(total),
         })
     }
 

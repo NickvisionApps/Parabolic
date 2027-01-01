@@ -83,13 +83,30 @@ pub fn run(
 fn read_pipe(pipe: impl io::Read, callback: Option<&OutputCallback>) -> Result<Vec<u8>, io::Error> {
     let mut reader = io::BufReader::new(pipe);
     let mut output = Vec::new();
+    let mut start = 0;
     loop {
-        let start = output.len();
-        if reader.read_until(b'\n', &mut output)? == 0 {
+        let buffer = reader.fill_buf()?;
+        if buffer.is_empty() {
+            if let Some(callback) = callback
+                && start < output.len()
+            {
+                callback(&String::from_utf8_lossy(&output[start..]));
+            }
             return Ok(output);
         }
+        let read = output.len();
+        output.extend_from_slice(buffer);
+        let length = buffer.len();
+        reader.consume(length);
         if let Some(callback) = callback {
-            callback(String::from_utf8_lossy(&output[start..]).trim_end_matches(['\n', '\r']));
+            for index in read..output.len() {
+                if matches!(output[index], b'\n' | b'\r') {
+                    if output[index] == b'\r' || index == 0 || output[index - 1] != b'\r' {
+                        callback(&String::from_utf8_lossy(&output[start..index]));
+                    }
+                    start = index + 1;
+                }
+            }
         }
     }
 }
