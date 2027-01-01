@@ -6,7 +6,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 
 Before planning or changing code in a folder, read its guide.
 
-- `Cargo.toml`: the workspace root. `[workspace.package]` holds the app version, the single source of truth for `app::VERSION`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` builds only the current platform's front end. Clippy lint levels go in `[workspace.lints.clippy]`, which every crate inherits with `[lints]` `workspace = true`.
+- `Cargo.toml`: the workspace root. `[workspace.package]` holds the app version, the single source of truth for `app::VERSION`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` builds only the current platform's front end. Clippy lints go in `[workspace.lints.clippy]` at `deny`, which every crate inherits with `[lints]` `workspace = true`.
 - `.cargo/config.toml`: static CRT for MSVC and, on macOS, the `cargo run` runner `resources/macos/bundle.sh` and `MACOSX_DEPLOYMENT_TARGET`, kept equal to `LSMinimumSystemVersion` in `Info.plist` and `--minimum-deployment-target` in `bundle.sh`.
 - [`crates/parabolic-core`](crates/parabolic-core/AGENTS.md): the synchronous library with all app logic.
 - [`crates/parabolic-app`](crates/parabolic-app/AGENTS.md): the binary crate, `build.rs`, runtime paths, packaging and CI. Also read its guide before changing `resources/`, `.github/workflows/` or the app version.
@@ -28,7 +28,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`).
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
-- Write an ellipsis as `…`, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
+- Write an ellipsis as `\u{2026}` in Rust and `…` elsewhere, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
 - A setting applies as soon as it changes: change and save its options with `configure` and show any error. There is no Save button.
 - Say "Remove", not "Delete", for taking something out of the app. The exceptions are a system's standard Delete command (the macOS Edit menu) and a subtitle that explains a "Remove" setting without repeating its title.
 - Ask for confirmation before permanently removing something the user made or collected, when it cannot be undone. Do not confirm what one click undoes, such as turning a setting off.
@@ -69,12 +69,13 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 - No comments in code, including doc comments. The yt-dlp plugins keep their upstream comments.
 - No blank lines between statements or control-flow blocks inside functions.
-- Extract a function for a separate job or to share real logic, never to wrap a line or two or only to shorten its caller. Define helpers at module scope, not as named local closures.
+- Clippy's `single_call_fn` rejects a private free function with one caller, even for a separate job: write its body at the caller. Do not make it a method or `pub` only to pass.
+- Extract a function to share real logic, never to wrap a line or two. Define helpers at module scope, not as named local closures.
 - Do not write a private function that only reads a module's const or static, even with many callers: read it where it is used.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Inline a private helper that is a single expression, at every caller. Getters, setters and trait impls are exempt.
-- Inline a private function with one caller when it does the work the caller is named for, such as the filtering and comparing in a check for updates or the copying in a download, however long the caller gets. Keep it when it does a separate job, even as one part of the caller's: writing a credential's database row apart from its keyring secret, or adding the folders of one kind of install (`add_snap_roots`). A helper its caller uses several times with different conditions, such as a filter that takes a closure, is not shared logic or a separate job: inline it at each call, as a function whose behavior changes per call does no one job, and writing a short fallback twice is clearer than passing the difference in.
-- Do not separate twice: when a function does little more than call another that nothing else calls, inline the second into it. Front-end event handlers, trait impls and the getters and setters the field rule requires are exempt. A helper for a distinct job, such as building a value that the caller caches, is no exception. Per-platform `cfg` versions of a function are.
+- Clippy skips methods and `pub` functions, so check them by hand. Inline a private method with one caller when it does the work the caller is named for; keep it for a separate job, such as `add_snap_roots`. Inline one that only calls another that nothing else calls, except front-end event handlers, trait impls, per-platform `cfg` versions and the getters and setters the field rule requires.
+- Inline a helper its caller uses several times with different conditions, such as a filter that takes a closure, even if that repeats a short fallback.
 - Write alerts and dialogs at each call site (a failed setting save goes through the traits' `configure`), but put setup shared by many system controls in an extension trait.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
@@ -93,7 +94,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 ### Modules
 
-- Declare every module as `pub mod`, in `lib.rs` or the parent module's file (`views.rs`, not `views/mod.rs`). No `pub use` or `pub(crate)`.
+- Declare every module as `pub mod`, in `lib.rs` or the parent module's file. No `pub(crate)`.
 - Write one `use` per crate, grouping its paths: `use rusqlite::{Connection, params};`.
 - Never pass the app id, name, version or repository as parameters, except to the generic repository updater. Use the constants in `app` (`app::ID`, `app::VERSION`, ...).
 

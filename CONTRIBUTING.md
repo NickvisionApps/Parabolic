@@ -331,14 +331,13 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 
 - Don't add comments, including doc comments. Prefer clear names instead.
 - Don't insert blank lines between statements or control-flow blocks inside functions.
-- Extract a function for a separate job or to share real logic, not only to shorten another. Don't add a variable that only renames a simple value.
-- Don't wrap a function that has one caller in a function that does little else. Inline it. Separate per-platform `cfg` versions of a function are fine.
-- Inline a private helper that is a single expression, and one whose only caller exists to do that work. Keep a helper for a separate job, even as one part of the caller's (such as the folders for one kind of browser install), or for logic that callers share. Also inline a helper that one function calls several times with different conditions, even if that repeats a short fallback: it does no one job of its own.
+- Extract a function to share real logic, not to shorten another. Clippy rejects a private function with one caller, so write it at the caller. Don't add a variable that only renames a simple value.
+- Inline a private method that only wraps another, or whose only caller exists to do its work, and a helper that one function calls several times with different conditions. Separate per-platform `cfg` versions of a function are fine.
 - When several results come from the same items, build them all in one loop instead of going over the items once for each.
 - Don't write a private function that only reads a module's const or static. Read it where you use it, however many places that is.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Add unit tests for logic in `parabolic-core`, run with `cargo test`.
-- Declare every module as `pub mod`, without `pub use` re-exports or `mod.rs` files.
+- Declare every module as `pub mod`.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).
 - Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
 - Wrap direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant, separately from errors returned by `database::connect()`.

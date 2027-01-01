@@ -63,8 +63,23 @@ fn compile_translations(
         })
         .collect();
     sources.sort();
+    let copies = out.join("sources");
+    for path in &sources {
+        let copy = copies.join(path);
+        if let Some(parent) = copy.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::write(
+            copy,
+            fs::read_to_string(root.join(path))?
+                .replace(r"\u{201C}", "\u{201C}")
+                .replace(r"\u{201D}", "\u{201D}")
+                .replace(r"\u{2022}", "\u{2022}")
+                .replace(r"\u{2026}", "\u{2026}"),
+        )?;
+    }
     run(Command::new("xgettext")
-        .current_dir(root)
+        .current_dir(&copies)
         .args([
             "--from-code=utf-8",
             "--language=C++",
