@@ -33,7 +33,7 @@ jobs:
       - name: "Install generator"
         run: |
           pip3 install requirements-parser packaging
-          curl -fsSL -o /tmp/flatpak-pip-generator.py https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/pip/flatpak-pip-generator.py
+          curl -fsSL -o /tmp/flatpak-pip-generator.py https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/9d86d336a39b9af38b86f114b6ce5820fe260f91/pip/flatpak-pip-generator.py
       - name: "Generate python3-modules.json"
         env:
           PYTHONHASHSEED: "0"
