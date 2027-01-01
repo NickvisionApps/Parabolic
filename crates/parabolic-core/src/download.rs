@@ -1,7 +1,7 @@
 use crate::{
     aria2, audio,
     config::{self, Configure},
-    cookies, discovery, ffmpeg, file, keyring, network, postprocessing, process, subtitle,
+    cookies, discovery, ffmpeg, file, human, keyring, network, postprocessing, process, subtitle,
     translation, video, ytdlp,
 };
 use serde::{Deserialize, Serialize};
@@ -613,14 +613,14 @@ impl Progress {
         Self {
             eta: eta
                 .filter(|eta| *eta >= 0.0)
-                .map(format_eta)
+                .map(human::eta)
                 .unwrap_or_default(),
             log: String::new(),
             percentage: total_bytes
                 .filter(|total| *total > 0.0)
                 .map(|total| (downloaded_bytes / total * 100.0).min(100.0)),
             sleep_countdown: None,
-            speed: format_speed(speed),
+            speed: human::speed(speed),
         }
     }
 
@@ -1136,32 +1136,6 @@ pub fn run(
         .map(PathBuf::from)
         .filter(|path| path.is_file())
         .unwrap_or_else(|| entry.path()))
-}
-
-fn format_eta(eta: f64) -> String {
-    let seconds = eta.round() as u64;
-    if seconds >= 3600 {
-        format!(
-            "{}:{:02}:{:02}",
-            seconds / 3600,
-            seconds / 60 % 60,
-            seconds % 60
-        )
-    } else {
-        format!("{}:{:02}", seconds / 60, seconds % 60)
-    }
-}
-
-fn format_speed(speed: f64) -> String {
-    if speed >= 1024.0 * 1024.0 * 1024.0 {
-        translation::_f("{0:.2f} GiB/s", &[&(speed / (1024.0 * 1024.0 * 1024.0))])
-    } else if speed >= 1024.0 * 1024.0 {
-        translation::_f("{0:.2f} MiB/s", &[&(speed / (1024.0 * 1024.0))])
-    } else if speed >= 1024.0 {
-        translation::_f("{0:.2f} KiB/s", &[&(speed / 1024.0)])
-    } else {
-        translation::_f("{0:.2f} B/s", &[&speed])
-    }
 }
 
 fn on_output(

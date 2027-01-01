@@ -336,6 +336,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Inline a private helper that is a single expression, and one whose only caller exists to do that work. Keep a helper for a separate job, even as one part of the caller's (such as the folders for one kind of browser install), or for logic that callers share. Also inline a helper that one function calls several times with different conditions, even if that repeats a short fallback: it does no one job of its own.
 - When several results come from the same items, build them all in one loop instead of going over the items once for each.
 - Don't write a private function that only reads a module's const or static. Read it where you use it, however many places that is.
+- A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Add unit tests for logic in `parabolic-core`, run with `cargo test`.
 - Declare every module as `pub mod`, without `pub use` re-exports or `mod.rs` files.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).

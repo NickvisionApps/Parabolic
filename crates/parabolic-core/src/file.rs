@@ -1,4 +1,4 @@
-use crate::{audio, subtitle, translation, video, ytdlp};
+use crate::{audio, human, subtitle, translation, video, ytdlp};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use serde_with::{DurationSeconds, serde_as};
@@ -324,10 +324,10 @@ impl fmt::Display for Format {
                 self.audio_codec
                     .filter(|codec| *codec != audio::Codec::Any)
                     .map(|codec| codec.to_string()),
-                self.bitrate.map(|bitrate| format!("{bitrate}k")),
+                self.bitrate.map(human::bitrate),
             ],
             Kind::Audio => vec![
-                self.bitrate.map(|bitrate| format!("{bitrate}k")),
+                self.bitrate.map(human::bitrate),
                 self.audio_language.as_ref().map(ToString::to_string),
                 self.audio_codec
                     .filter(|codec| *codec != audio::Codec::Any)
@@ -340,7 +340,7 @@ impl fmt::Display for Format {
         .flatten()
         .collect();
         if self.bytes > 0 {
-            sections.push(format_size(self.bytes));
+            sections.push(human::size(self.bytes));
         }
         let id = match self.id.as_str() {
             BEST_VIDEO_ID | BEST_AUDIO_ID => translation::_g("Best"),
@@ -420,15 +420,15 @@ impl TimeFrame {
     }
 
     pub fn to_argument_string(&self) -> String {
-        let start = format_time(self.start);
-        let duration = format_time(self.end - self.start);
+        let start = human::time(self.start);
+        let duration = human::time(self.end - self.start);
         format!("-ss {start} -t {duration}")
     }
 }
 
 impl fmt::Display for TimeFrame {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{} - {}", format_time(self.start), format_time(self.end))
+        write!(f, "{} - {}", human::time(self.start), human::time(self.end))
     }
 }
 
@@ -441,28 +441,5 @@ impl Ord for TimeFrame {
 impl PartialOrd for TimeFrame {
     fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
         Some(self.cmp(other))
-    }
-}
-
-fn format_time(time: Duration) -> String {
-    let seconds = time.as_secs();
-    format!(
-        "{:02}:{:02}:{:02}",
-        seconds / 3600,
-        seconds / 60 % 60,
-        seconds % 60
-    )
-}
-
-fn format_size(bytes: u64) -> String {
-    let bytes = bytes as f64;
-    if bytes >= 1024.0 * 1024.0 * 1024.0 {
-        translation::_f("{0:.2f} GiB", &[&(bytes / (1024.0 * 1024.0 * 1024.0))])
-    } else if bytes >= 1024.0 * 1024.0 {
-        translation::_f("{0:.2f} MiB", &[&(bytes / (1024.0 * 1024.0))])
-    } else if bytes >= 1024.0 {
-        translation::_f("{0:.2f} KiB", &[&(bytes / 1024.0)])
-    } else {
-        translation::_f("{0:.2f} B", &[&bytes])
     }
 }

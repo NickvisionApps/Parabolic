@@ -13,6 +13,7 @@ pub mod download;
 pub mod ffmpeg;
 pub mod file;
 pub mod history;
+pub mod human;
 pub mod keyring;
 pub mod m3u;
 pub mod network;
