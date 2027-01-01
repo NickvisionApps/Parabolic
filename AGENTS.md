@@ -78,6 +78,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
 - No variable that only renames a simple value. One used once must name a step, fix the order or flatten a long expression.
 - Write procedural code: build a result one statement at a time, in its final order, appending to it directly. Do not nest `match` blocks or `else if` chains inside a collection literal, a struct literal or a `format!` argument (bind the value first; one `if`/`else` between two fixed values is fine), or fill a `Vec` only to join it. A nested `format!` is fine.
+- Go over a collection once: when several results come from the same items, such as filtering, setting flags and splitting them into groups, do it all in one loop instead of a chain of separate `filter`, `any` and `partition` passes with temporary lists.
 - Write fixed items out explicitly, such as a report's lines and their queries; plain lines may share a `format!`. Do not loop over a hardcoded array of labels and values.
 - Do not construct and destructure tuples of collections to combine them; build one collection in the desired order.
 - Do not `match` a tuple of conditions to write out every combination. Choose the base value with one `if`/`else`, then apply each modifier in its own `if`, so every string appears once.
