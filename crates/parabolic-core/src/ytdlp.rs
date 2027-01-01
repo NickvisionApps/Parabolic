@@ -333,18 +333,18 @@ pub fn arguments(
 
 pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
     #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-    let asset_name = "yt-dlp_linux_aarch64";
+    const ASSET_NAME: &str = "yt-dlp_linux_aarch64";
     #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-    let asset_name = "yt-dlp_linux";
+    const ASSET_NAME: &str = "yt-dlp_linux";
     #[cfg(all(
         target_os = "macos",
         any(target_arch = "aarch64", target_arch = "x86_64")
     ))]
-    let asset_name = "yt-dlp_macos";
+    const ASSET_NAME: &str = "yt-dlp_macos";
     #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
-    let asset_name = "yt-dlp_arm64.exe";
+    const ASSET_NAME: &str = "yt-dlp_arm64.exe";
     #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-    let asset_name = "yt-dlp.exe";
+    const ASSET_NAME: &str = "yt-dlp.exe";
     #[cfg(not(all(
         any(target_os = "linux", target_os = "macos", target_os = "windows"),
         any(target_arch = "aarch64", target_arch = "x86_64")
@@ -353,10 +353,10 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
     let mut latest: Option<update::Info> = None;
     if update::Options::load()?.allow_preview_updates() {
         latest =
-            update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", asset_name, false, true)?;
+            update::check_for_updates("yt-dlp", "yt-dlp-nightly-builds", ASSET_NAME, false, true)?;
     }
     if latest.is_none() {
-        latest = update::check_for_updates("yt-dlp", "yt-dlp", asset_name, false, false)?;
+        latest = update::check_for_updates("yt-dlp", "yt-dlp", ASSET_NAME, false, false)?;
     }
     Ok(latest
         .filter(|update| {
@@ -419,7 +419,7 @@ pub fn mark_outdated() {
 }
 
 pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
-    let supported_languages = &[
+    const SUPPORTED_LANGUAGES: &[&str] = &[
         "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en",
         "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr", "fr-CA",
         "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk", "km", "kn",
@@ -467,7 +467,7 @@ pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
             code => code,
         })
         .find_map(|code| {
-            supported_languages
+            SUPPORTED_LANGUAGES
                 .iter()
                 .copied()
                 .find(|supported| *supported == code)

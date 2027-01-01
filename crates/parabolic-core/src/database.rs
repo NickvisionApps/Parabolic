@@ -30,7 +30,7 @@ pub fn path() -> PathBuf {
 }
 
 fn migrate(connection: &mut Connection) -> Result<(), Error> {
-    let migrations = [
+    const MIGRATIONS: [&str; 5] = [
         include_str!("../migrations/0001_create_config.sql"),
         include_str!("../migrations/0002_create_credentials.sql"),
         include_str!("../migrations/0003_create_history.sql"),
@@ -38,16 +38,16 @@ fn migrate(connection: &mut Connection) -> Result<(), Error> {
         include_str!("../migrations/0005_create_tours.sql"),
     ];
     if connection.pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))?
-        == migrations.len() as u32
+        == MIGRATIONS.len() as u32
     {
         return Ok(());
     }
     let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let version: u32 = transaction.pragma_query_value(None, "user_version", |row| row.get(0))?;
-    if version > migrations.len() as u32 {
+    if version > MIGRATIONS.len() as u32 {
         return Err(Error::MigrationVersion);
     }
-    for (index, migration) in migrations.iter().enumerate().skip(version as usize) {
+    for (index, migration) in MIGRATIONS.iter().enumerate().skip(version as usize) {
         transaction.execute_batch(migration)?;
         transaction.pragma_update(
             None,

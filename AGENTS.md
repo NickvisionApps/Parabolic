@@ -48,7 +48,8 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Before changing, moving or inlining code, work out what it leaves behind (pass-through types, getters and parameters, needless helpers, unused variants and imports, stale guide text). Suggest these cleanups up front with the ask question tool and complete the approved ones in the same change.
 - Plans contain the complete code for every file they create or change. Settle open questions first, then apply the code exactly as approved.
 - Never run `git commit` or `git push`; leave every change uncommitted for review.
-- In cloud sessions, finish with one patch file; never open a PR or author as an assistant.
+- In cloud sessions, finish with one patch file; never open a PR.
+- Follow the [AI/LLM policy](CONTRIBUTING.md#aillm-policy): never write issues, PRs, commit messages, review replies or security reports, and never add an AI as author or co-author. Documentation is fine.
 - Write unit tests only in `parabolic-core`, and run them with `cargo test`. Run commands to check behavior, such as yt-dlp with our plugins.
 
 ### Verification
@@ -100,7 +101,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Declare named types at module scope, never inside functions or blocks.
 - Name a private type that only serves one other type after it (`FooState` for `Foo`), so it sorts next to its owner.
 - Declare a module's items in this order: consts, type aliases, enums, structs, `impl` blocks, then functions. Alphabetize within each group, with no exceptions, including `Error` enums.
-- Declare consts at the top of their module, never in an `impl` block, except those a trait requires, such as `Configure::KEY`. A private value only one function uses goes in that function, not in a const.
+- Declare consts at the top of their module, never in an `impl` block, except those a trait requires, such as `Configure::KEY`. A private value only one function uses is a `const` inside that function, not at module level.
 - `impl` blocks follow the order of their types. An inherent `impl` comes before that type's trait impls.
 - Public functions come before private ones, each group alphabetized.
 - Alphabetize struct fields, enum variants and the matching `match` arms.

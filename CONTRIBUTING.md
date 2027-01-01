@@ -13,7 +13,7 @@ All types of contributions are encouraged and valued. See the [Table of Contents
 ## Table of Contents
 
 - [I Have a Question](#i-have-a-question)
-- [AI Usage](#ai-usage)
+- [AI/LLM Policy](#aillm-policy)
 - [I Want To Contribute](#i-want-to-contribute)
   - [Reporting Bugs](#reporting-bugs)
   - [Suggesting Enhancements/New Features](#suggesting-enhancements)
@@ -44,16 +44,47 @@ If you then still feel the need to ask a question and need clarification, we rec
 
 We will then take care of the question as soon as possible and convert it to a proper issue, if needed.
 
-## AI Usage
+## AI/LLM Policy
+
+AI/LLM tools can be used with this project, but restrictions apply for contributing to this project.
 
 The Nickvision community can and does develop this project with the help of [Claude](https://claude.com/product/claude-code) AI. Development is directed and tested by humans, and the human author of the code, pull request or issue takes full responsibility for the published and committed code and for releases.
 
-The [AGENTS.md](AGENTS.md) file, the `AGENTS.md` files in the crate folders and this guide define the code architecture and code style. They must be strictly followed, whether or not you use AI. Contributions are checked against them, and pull requests that do not follow them will be rejected. Straight "vibe coded slop" is not allowed.
+Summary:
+
+* All communication must be human-written. Documentation may be AI-written.
+* The human is responsible for what the AI does and must be able to explain it.
+* Private AI use is permitted when the output is not shared.
+* The `AGENTS.md` files and style guides must be followed.
+
+Detailed:
+
+* **The `AGENTS.md` files and style guides must be followed.**
+    [AGENTS.md](AGENTS.md), the `AGENTS.md` files in the crate and other folders, and [CONTRIBUTING.md](CONTRIBUTING.md#styleguides) define the code architecture and code style.
+    They must be strictly followed, whether or not you use AI.
+    Contributions are checked against them, and pull requests that do not follow them will be rejected.
+    Straight "vibe coded slop" is not allowed.
+
+* **Any communication must be written by a human.**
+    This includes anything that is intended for human consumption.
+    Some examples are issues and PRs, commit messages, or security reports.
+    Documentation is the exception and may be written with AI.
+* **You are responsible for anything the AI agent is doing.**
+    Ensure AI-generated code, contributions, and actions comply with applicable laws and rules, such as intellectual property rights.
+
+    You must be able to explain both the code and the reasoning behind its design choices.
+* **The AI is not an author.**
+    Do not include the AI as author or co-author.
+* **"Private usage" is permitted.**
+    If the AI output is used solely by the contributor, then usage is generally allowed.
+    This includes any local usage, like asking the AI questions about the codebase, summarizing content, or using AIs to perform a code review of your code before opening a PR.
+
+A failure to comply with the AI/LLM policy may result in closure of any issue or PR without comment.
 
 ## I Want To Contribute
 
 ### Legal Notice
-When contributing to this project, you must agree that you have the necessary rights to the content you contribute, that you take full responsibility for it, including any part created with the help of AI tools (see [AI Usage](#ai-usage)), and that it may be provided under the project [license](LICENSE).
+When contributing to this project, you must agree that you have the necessary rights to the content you contribute, that you take full responsibility for it, including any part created with the help of AI tools (see [AI/LLM Policy](#aillm-policy)), and that it may be provided under the project [license](LICENSE).
 
 ### Reporting Bugs
 
@@ -313,7 +344,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`).
 - Put default values in `impl Default` and have `new()` return `Self::default()`.
-- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires. A private value only one function uses goes in that function, not in a const.
+- Declare consts, type aliases, enums, structs, `impl` blocks and functions in that order. Consts never go in an `impl` block, except those a trait requires. A private value only one function uses is a `const` inside that function, not at module level.
 - Order declarations within each group, struct fields, enum variants, `match` arms and methods alphabetically, with `new()` first and each setter directly after its getter.
 - Use the constants in `app.rs` instead of hard-coding the app's id, name or version, and `app::DEPLOYMENT_MODE` to find files shipped with the app.
 - Make every string shown to the user translatable with the functions in `translation.rs`.
