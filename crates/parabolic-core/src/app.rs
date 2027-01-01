@@ -2,7 +2,7 @@ use crate::{
     config::{self, Configure},
     deno,
     process::CancellationToken,
-    update, ytdlp,
+    translation, update, ytdlp,
 };
 use semver::Version;
 use std::{
@@ -35,7 +35,6 @@ pub static DEPLOYMENT_MODE: LazyLock<DeploymentMode> = LazyLock::new(|| {
         DeploymentMode::Local
     }
 });
-pub const DESCRIPTION: &str = "Download web video and audio";
 pub const DISCUSSIONS_URL: &str = "https://github.com/NickvisionApps/Parabolic/discussions";
 pub const ID: &str = "org.nickvision.tubeconverter";
 pub const ISSUES_URL: &str = "https://github.com/NickvisionApps/Parabolic/issues";
@@ -123,6 +122,10 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
         }
     }
     failure.map_or(Ok(None), Err)
+}
+
+pub fn description() -> String {
+    translation::_g("Download web video and audio")
 }
 
 pub fn download_update(

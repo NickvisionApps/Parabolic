@@ -35,7 +35,7 @@ These rules add to the [root guide](../../AGENTS.md).
 - An enum column stores its discriminant: give explicit values and never change them. Do not seed rows for what an enum lists; a missing row means the default.
 - Persistence modules expose only what they need of `save` / `save_all`, `all`, `clear`, `get(key)` and `remove(key)` (both `NotFound` when there is no row) and `remove_all(&[key])`. Bulk operations start no transaction for an empty slice. `keyring`'s `save` also rejects a taken name.
 - Each persistence `Error` has `Sqlite(#[from] rusqlite::Error)` for rusqlite errors and `Database` for `database::connect()`.
-- For a schema change, add the next numbered file in `migrations/` and register it with `include_str!` at the end of the array in `database.rs`. Never edit an applied migration or add a migration table (`PRAGMA user_version` tracks them).
+- For a schema change, add the next numbered file in `migrations/` and register it with `include_str!` at the end of the array in `migrate` (`database.rs`). Never edit an applied migration or add a migration table (`PRAGMA user_version` tracks them).
 - Secrets never reach the database or serialized JSON: passwords use `#[serde(skip_serializing)]`. Use rusqlite's `serde_json` support for JSON in `TEXT` columns.
 - `ytdlp::Media`, `Format` and `Thumbnail` describe yt-dlp's media JSON. Every field uses `serde_with`'s `DefaultOnError`, with `VecSkipError` inside it for lists, so one odd value cannot fail a discovery.
 - Order results where they're produced (`ORDER BY`, or `sort_by` when setting or loading a list). Don't add `impl Ord` unless something sorts with it.
