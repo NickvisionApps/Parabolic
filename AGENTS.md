@@ -6,7 +6,7 @@ Parabolic (`org.nickvision.tubeconverter`) is a desktop frontend for yt-dlp that
 
 Before planning or changing code in a folder, read its guide.
 
-- `Cargo.toml`: the workspace root. `[workspace.package]` holds the app version, the single source of truth for `app::VERSION`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` builds only the current platform's front end.
+- `Cargo.toml`: the workspace root. `[workspace.package]` holds the app version, the single source of truth for `app::VERSION`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` builds only the current platform's front end. Clippy lint levels go in `[workspace.lints.clippy]`, which every crate inherits with `[lints]` `workspace = true`.
 - `.cargo/config.toml`: static CRT for MSVC and, on macOS, the `cargo run` runner `resources/macos/bundle.sh` and `MACOSX_DEPLOYMENT_TARGET`, kept equal to `LSMinimumSystemVersion` in `Info.plist` and `--minimum-deployment-target` in `bundle.sh`.
 - [`crates/parabolic-core`](crates/parabolic-core/AGENTS.md): the synchronous library with all app logic.
 - [`crates/parabolic-app`](crates/parabolic-app/AGENTS.md): the binary crate, `build.rs`, runtime paths, packaging and CI. Also read its guide before changing `resources/`, `.github/workflows/` or the app version.
@@ -71,7 +71,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Extract a function for a separate job or to share real logic, never to wrap a line or two or only to shorten its caller. Define helpers at module scope, not as named local closures.
 - Do not write a private function that only reads a module's const or static, even with many callers: read it where it is used.
 - Inline a private helper that is a single expression, at every caller. Getters, setters and trait impls are exempt.
-- Inline a private function with one caller when it does the work the caller is named for, such as the filtering and comparing in a check for updates or the copying in a download, however long the caller gets. Keep it when it does a separate job, even as one part of the caller's: writing a credential's database row apart from its keyring secret, or adding the folders of one kind of install (`add_snap_roots`).
+- Inline a private function with one caller when it does the work the caller is named for, such as the filtering and comparing in a check for updates or the copying in a download, however long the caller gets. Keep it when it does a separate job, even as one part of the caller's: writing a credential's database row apart from its keyring secret, or adding the folders of one kind of install (`add_snap_roots`). A helper its caller uses several times with different conditions, such as a filter that takes a closure, is not shared logic or a separate job: inline it at each call, as a function whose behavior changes per call does no one job, and writing a short fallback twice is clearer than passing the difference in.
 - Do not separate twice: when a function does little more than call another that nothing else calls, inline the second into it. Front-end event handlers, trait impls and the getters and setters the field rule requires are exempt. A helper for a distinct job, such as building a value that the caller caches, is no exception. Per-platform `cfg` versions of a function are.
 - Write alerts and dialogs at each call site (a failed setting save goes through the traits' `configure`), but put setup shared by many system controls in an extension trait.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
@@ -90,7 +90,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 ### Modules
 
-- Declare every module as `pub mod`, in `lib.rs` or the parent module's file (`views.rs`, not `views/mod.rs`). No `pub use` or `pub(crate)`, except that `parabolic-app/src/main.rs` uses `pub use` to select the target's `run()`.
+- Declare every module as `pub mod`, in `lib.rs` or the parent module's file (`views.rs`, not `views/mod.rs`). No `pub use` or `pub(crate)`.
 - Write one `use` per crate, grouping its paths: `use rusqlite::{Connection, params};`.
 - Never pass the app id, name, version or repository as parameters, except to the generic repository updater. Use the constants in `app` (`app::ID`, `app::VERSION`, ...).
 

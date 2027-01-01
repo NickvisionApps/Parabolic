@@ -6,6 +6,9 @@ publish = false
 repository.workspace = true
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 adw = { package = "libadwaita", version = "0.9", features = ["v1_9"] }
 gtk = { package = "gtk4", version = "0.11", features = ["gnome_50"] }

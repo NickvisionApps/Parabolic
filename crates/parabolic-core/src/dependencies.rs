@@ -40,7 +40,7 @@ pub fn find(name: &str, option: SearchOption) -> Option<PathBuf> {
     if matches!(option, SearchOption::Global | SearchOption::App)
         && let Some(dir) = env::current_exe()
             .ok()
-            .and_then(|path| path.parent().map(|dir| dir.to_path_buf()))
+            .and_then(|path| path.parent().map(Path::to_path_buf))
     {
         candidates.push(dir.join(&name));
     }

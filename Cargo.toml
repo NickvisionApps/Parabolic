@@ -40,3 +40,13 @@ whoami = "2.1"
 windows = { version = "0.101", features = ["Win32_System_Threading"] }
 windows-registry = "0.101"
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[workspace.lints.clippy]
+items_after_statements = "warn"
+large_stack_arrays = "warn"
+mod_module_files = "warn"
+partial_pub_fields = "warn"
+pub_use = "warn"
+redundant_clone = "warn"
+redundant_closure_for_method_calls = "warn"
+str_to_string = "warn"

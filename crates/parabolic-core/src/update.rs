@@ -266,7 +266,7 @@ pub fn download_update(
     let mut hasher = Sha256::new();
     let mut downloaded = 0;
     let mut percent = 0;
-    let mut buffer = [0; 65536];
+    let mut buffer = vec![0; 65536];
     let total = response.content_length().unwrap_or_default();
     loop {
         if cancellation_token.is_cancelled() {

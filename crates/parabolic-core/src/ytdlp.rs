@@ -419,7 +419,7 @@ pub fn mark_outdated() {
 }
 
 pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
-    let supported_languages = [
+    let supported_languages = &[
         "af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en",
         "en-GB", "en-IN", "es", "es-419", "es-US", "et", "eu", "fa", "fi", "fil", "fr", "fr-CA",
         "gl", "gu", "hi", "hr", "hu", "hy", "id", "is", "it", "iw", "ja", "ka", "kk", "km", "kn",
@@ -468,7 +468,8 @@ pub fn normalize_youtube_language(language: &str) -> Option<&'static str> {
         })
         .find_map(|code| {
             supported_languages
-                .into_iter()
+                .iter()
+                .copied()
                 .find(|supported| *supported == code)
         })
 }
