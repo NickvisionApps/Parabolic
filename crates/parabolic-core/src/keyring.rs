@@ -172,16 +172,6 @@ impl PartialEq for Credential {
     }
 }
 
-pub fn add(credential: &Credential) -> Result<(), Error> {
-    if credential.name().is_empty() {
-        return Err(Error::EmptyName);
-    }
-    if credential.password().is_empty() {
-        return Err(Error::EmptyPassword);
-    }
-    save_credential(credential)
-}
-
 pub fn all() -> Result<Vec<Credential>, Error> {
     let connection = database::connect()?;
     let mut statement = connection.prepare(
@@ -190,14 +180,6 @@ pub fn all() -> Result<Vec<Credential>, Error> {
     Ok(statement
         .query_map([], Credential::from_row)?
         .collect::<rusqlite::Result<Vec<_>>>()?)
-}
-
-pub fn clear() -> Result<(), Error> {
-    for credential in all()? {
-        set_secret(credential.id(), None)?;
-    }
-    database::connect()?.execute("DELETE FROM credentials", [])?;
-    Ok(())
 }
 
 pub fn get(id: &str) -> Result<Credential, Error> {
@@ -213,6 +195,10 @@ pub fn get(id: &str) -> Result<Credential, Error> {
     Ok(credential)
 }
 
+pub fn names_match(first: &str, second: &str) -> bool {
+    first.trim().to_lowercase() == second.trim().to_lowercase()
+}
+
 pub fn remove(id: &str) -> Result<(), Error> {
     set_secret(id, None)?;
     if database::connect()?.execute("DELETE FROM credentials WHERE id = ?", params![id])? == 0 {
@@ -221,16 +207,18 @@ pub fn remove(id: &str) -> Result<(), Error> {
     Ok(())
 }
 
-pub fn update(credential: &Credential) -> Result<(), Error> {
-    if credential.name().is_empty() {
+pub fn save(credential: &Credential) -> Result<(), Error> {
+    if credential.name().trim().is_empty() {
         return Err(Error::EmptyName);
     }
-    save_credential(credential)
-}
-
-fn save_credential(credential: &Credential) -> Result<(), Error> {
-    if credential.password().is_empty() {
-        return save_metadata(credential);
+    if all()?
+        .iter()
+        .any(|other| other.id() != credential.id() && names_match(other.name(), credential.name()))
+    {
+        return Err(Error::NameTaken);
+    }
+    if credential.password().trim().is_empty() {
+        return Err(Error::EmptyPassword);
     }
     let previous = secret(credential.id())?;
     set_secret(credential.id(), Some(credential.password()))?;
@@ -242,20 +230,7 @@ fn save_credential(credential: &Credential) -> Result<(), Error> {
 }
 
 fn save_metadata(credential: &Credential) -> Result<(), Error> {
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    if transaction
-        .query_row(
-            "SELECT 1 FROM credentials WHERE name = ? COLLATE NOCASE AND id <> ?",
-            params![credential.name(), credential.id()],
-            |_| Ok(()),
-        )
-        .optional()?
-        .is_some()
-    {
-        return Err(Error::NameTaken);
-    }
-    transaction.execute(
+    database::connect()?.execute(
         "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         params![
             credential.id(),
@@ -268,7 +243,6 @@ fn save_metadata(credential: &Credential) -> Result<(), Error> {
             credential.modified_on_seconds()
         ],
     )?;
-    transaction.commit()?;
     Ok(())
 }
 

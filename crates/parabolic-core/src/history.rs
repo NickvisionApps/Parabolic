@@ -102,7 +102,10 @@ impl Default for Options {
 impl Record {
     pub fn new(url: impl Into<String>) -> Self {
         Self {
-            downloaded_on: unix_seconds(SystemTime::now()),
+            downloaded_on: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|duration| duration.as_secs() as i64)
+                .unwrap_or_default(),
             path: PathBuf::new(),
             title: String::new(),
             url: url.into(),
@@ -123,7 +126,10 @@ impl Record {
     }
 
     pub fn set_downloaded_on(&mut self, value: SystemTime) {
-        self.downloaded_on = unix_seconds(value);
+        self.downloaded_on = value
+            .duration_since(UNIX_EPOCH)
+            .map(|duration| duration.as_secs() as i64)
+            .unwrap_or_default();
     }
 
     fn downloaded_on_seconds(&self) -> i64 {
@@ -157,32 +163,6 @@ impl PartialEq for Record {
     fn eq(&self, other: &Self) -> bool {
         self.url == other.url
     }
-}
-
-pub fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record))
-}
-
-pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
-    prune_expired()?;
-    if records.is_empty() || Options::load()?.length() == Length::Never {
-        return Ok(());
-    }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    for record in records {
-        transaction.execute(
-            "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
-            params![
-                record.url(),
-                record.title(),
-                record.path().to_string_lossy(),
-                record.downloaded_on_seconds()
-            ],
-        )?;
-    }
-    transaction.commit()?;
-    Ok(())
 }
 
 pub fn all() -> Result<Vec<Record>, Error> {
@@ -224,6 +204,32 @@ pub fn remove(url: &str) -> Result<(), Error> {
     Ok(())
 }
 
+pub fn save(record: &Record) -> Result<(), Error> {
+    save_all(slice::from_ref(record))
+}
+
+pub fn save_all(records: &[Record]) -> Result<(), Error> {
+    prune_expired()?;
+    if records.is_empty() || Options::load()?.length() == Length::Never {
+        return Ok(());
+    }
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
+    for record in records {
+        transaction.execute(
+            "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
+            params![
+                record.url(),
+                record.title(),
+                record.path().to_string_lossy(),
+                record.downloaded_on_seconds()
+            ],
+        )?;
+    }
+    transaction.commit()?;
+    Ok(())
+}
+
 fn prune_expired() -> Result<(), Error> {
     let length = Options::load()?.length();
     if length != Length::Forever {
@@ -233,11 +239,4 @@ fn prune_expired() -> Result<(), Error> {
         )?;
     }
     Ok(())
-}
-
-fn unix_seconds(value: SystemTime) -> i64 {
-    value
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_secs() as i64)
-        .unwrap_or_default()
 }

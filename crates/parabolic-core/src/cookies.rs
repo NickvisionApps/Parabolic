@@ -1,7 +1,7 @@
 #[cfg(target_os = "linux")]
 use crate::app;
 use crate::translation;
-use ini::{Ini, ParseOption, Properties};
+use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{
     fmt, fs,
@@ -139,9 +139,14 @@ impl Browser {
                 if let Some(path) = firefox_profile_path(&root) {
                     return format!("{}:{}", browser, path.display());
                 }
-            } else if has_cookies(&root)
-                || fs::read_dir(&root)
-                    .is_ok_and(|entries| entries.flatten().any(|entry| has_cookies(&entry.path())))
+            } else if root.join("Cookies").is_file()
+                || root.join("Network/Cookies").is_file()
+                || fs::read_dir(&root).is_ok_and(|entries| {
+                    entries.flatten().any(|entry| {
+                        let path = entry.path();
+                        path.join("Cookies").is_file() || path.join("Network/Cookies").is_file()
+                    })
+                })
             {
                 return format!("{}:{}", browser, root.display());
             }
@@ -166,34 +171,6 @@ impl fmt::Display for Browser {
     }
 }
 
-impl FirefoxProfilePriority {
-    fn profile_path<'a>(&self, section: &str, properties: &'a Properties) -> Option<&'a str> {
-        let is_profile = section
-            .get(..7)
-            .is_some_and(|s| s.eq_ignore_ascii_case("profile"));
-        match self {
-            FirefoxProfilePriority::DefaultProfile
-                if is_profile && properties.get_all("Default").next_back() == Some("1") =>
-            {
-                properties.get_all("Path").next_back()
-            }
-            FirefoxProfilePriority::Install
-                if section
-                    .get(..7)
-                    .is_some_and(|s| s.eq_ignore_ascii_case("install")) =>
-            {
-                properties.get_all("Default").next_back()
-            }
-            FirefoxProfilePriority::OtherProfile
-                if is_profile && properties.get_all("Default").next_back() != Some("1") =>
-            {
-                properties.get_all("Path").next_back()
-            }
-            _ => None,
-        }
-    }
-}
-
 fn firefox_profile_path(root: &Path) -> Option<PathBuf> {
     let ini = Ini::load_from_file_opt(
         root.join("profiles.ini"),
@@ -213,7 +190,29 @@ fn firefox_profile_path(root: &Path) -> Option<PathBuf> {
             let Some(name) = section else {
                 continue;
             };
-            let candidate = priority.profile_path(name, properties);
+            let is_profile = name
+                .get(..7)
+                .is_some_and(|s| s.eq_ignore_ascii_case("profile"));
+            let candidate = match priority {
+                FirefoxProfilePriority::DefaultProfile
+                    if is_profile && properties.get_all("Default").next_back() == Some("1") =>
+                {
+                    properties.get_all("Path").next_back()
+                }
+                FirefoxProfilePriority::Install
+                    if name
+                        .get(..7)
+                        .is_some_and(|s| s.eq_ignore_ascii_case("install")) =>
+                {
+                    properties.get_all("Default").next_back()
+                }
+                FirefoxProfilePriority::OtherProfile
+                    if is_profile && properties.get_all("Default").next_back() != Some("1") =>
+                {
+                    properties.get_all("Path").next_back()
+                }
+                _ => None,
+            };
             if let Some(candidate) = candidate.filter(|path| !path.is_empty()) {
                 let path = root.join(candidate);
                 if path.join("cookies.sqlite").is_file() {
@@ -223,8 +222,4 @@ fn firefox_profile_path(root: &Path) -> Option<PathBuf> {
         }
     }
     None
-}
-
-fn has_cookies(directory: &Path) -> bool {
-    directory.join("Cookies").is_file() || directory.join("Network/Cookies").is_file()
 }

@@ -67,30 +67,6 @@ impl Record {
     }
 }
 
-pub fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record))
-}
-
-pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
-    if records.is_empty() {
-        return Ok(());
-    }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    for record in records {
-        transaction.execute(
-            "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
-            params![
-                record.id(),
-                serde_json::to_value(record.entry())?,
-                record.entry().credential().is_some()
-            ],
-        )?;
-    }
-    transaction.commit()?;
-    Ok(())
-}
-
 pub fn all() -> Result<Vec<Record>, Error> {
     let connection = database::connect()?;
     let mut statement =
@@ -147,6 +123,30 @@ pub fn remove_all(ids: &[u32]) -> Result<(), Error> {
     let transaction = connection.transaction()?;
     for id in ids {
         transaction.execute("DELETE FROM recovery WHERE id = ?", params![id])?;
+    }
+    transaction.commit()?;
+    Ok(())
+}
+
+pub fn save(record: &Record) -> Result<(), Error> {
+    save_all(slice::from_ref(record))
+}
+
+pub fn save_all(records: &[Record]) -> Result<(), Error> {
+    if records.is_empty() {
+        return Ok(());
+    }
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
+    for record in records {
+        transaction.execute(
+            "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
+            params![
+                record.id(),
+                serde_json::to_value(record.entry())?,
+                record.entry().credential().is_some()
+            ],
+        )?;
     }
     transaction.commit()?;
     Ok(())
