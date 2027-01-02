@@ -5,7 +5,7 @@ use crate::{
     },
     views::{
         home::HomePage,
-        keyring::KeyringPage,
+        keyring::{KeyringPage, KeyringPageInput},
         settings::{SettingsPage, SettingsPageInput},
     },
 };
@@ -65,6 +65,7 @@ pub enum MainViewMessage {
     DialogClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     InfoBarClosed,
+    KeyringLoadFailed(String),
     LegalDisclaimerClosed(ContentDialogResult),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
@@ -176,6 +177,11 @@ impl MainView {
 
     fn on_info_bar_closed(&mut self) {
         self.info_bar = None;
+    }
+
+    fn on_keyring_load_failed(&mut self, error: String) {
+        self.go_back();
+        self.show_error(error);
     }
 
     fn on_legal_disclaimer_closed(&mut self, result: ContentDialogResult) {
@@ -404,6 +410,7 @@ impl Component for MainView {
                 _ => {}
             },
             MainViewMessage::InfoBarClosed => self.on_info_bar_closed(),
+            MainViewMessage::KeyringLoadFailed(error) => self.on_keyring_load_failed(error),
             MainViewMessage::LegalDisclaimerClosed(result) => {
                 self.on_legal_disclaimer_closed(result);
             }
@@ -624,7 +631,10 @@ impl Component for MainView {
                     .content(match self.navigation_current_page {
                         MainViewPage::Home => View::component::<HomePage>(()),
                         MainViewPage::Keyring => {
-                            View::component::<KeyringPage>(self.content_alignment)
+                            View::component::<KeyringPage>(KeyringPageInput::new(
+                                self.content_alignment,
+                                context.callback(MainViewMessage::KeyringLoadFailed),
+                            ))
                         }
                         MainViewPage::Settings => {
                             View::component::<SettingsPage>(SettingsPageInput::new(

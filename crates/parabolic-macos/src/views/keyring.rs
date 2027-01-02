@@ -97,6 +97,16 @@ define_class!(
                 {
                     keyring_view_controller.reload_table();
                 }
+                if *field != ***password_field
+                    && *field != **plain_password_field
+                    && self
+                        .ivars()
+                        .name_field
+                        .get()
+                        .is_some_and(|name_field| **name_field != *field)
+                {
+                    self.save_edited_details();
+                }
             }
             self.validate();
         }
@@ -114,10 +124,18 @@ define_class!(
                 if let Some(mut credential) = current {
                     let value = field.stringValue().to_string();
                     if *field == **name_field {
-                        if value.trim().is_empty() {
+                        let name = value.trim();
+                        if name.is_empty() {
                             name_field.setStringValue(&NSString::from_str(credential.name()));
+                        } else if name != credential.name() {
+                            credential.set_name(name);
+                            if !matches!(
+                                keyring::validate(&credential),
+                                Err(keyring::Error::NameTaken)
+                            ) {
+                                self.update(credential);
+                            }
                         }
-                        self.save_edited_details();
                     } else if *field == ***password_field || *field == **plain_password_field {
                         let blank = value.trim().is_empty();
                         if blank {
@@ -130,8 +148,6 @@ define_class!(
                             credential.set_password(value);
                             self.save(credential);
                         }
-                    } else {
-                        self.save_edited_details();
                     }
                 } else {
                     self.save_draft();
@@ -154,6 +170,7 @@ define_class!(
 
         #[unsafe(method(textDidChange:))]
         fn on_text_did_change(&self, _notification: &NSNotification) {
+            self.save_edited_details();
             self.validate();
         }
     }
@@ -166,7 +183,7 @@ define_class!(
             let current = self.ivars().credential.borrow().clone();
             if let Some(mut credential) = current {
                 credential.set_icon(sender.icon_name());
-                self.save(credential);
+                self.update(credential);
             } else {
                 if let Some(keyring_view_controller) = self
                     .parentViewController()
@@ -810,6 +827,7 @@ impl CredentialViewController {
     fn save(&self, credential: Credential) {
         if !self.is_saving() {
             let added = self.is_draft();
+            let previous = self.ivars().credential.borrow().clone();
             if !added {
                 *self.ivars().credential.borrow_mut() = Some(credential.clone());
             }
@@ -840,7 +858,14 @@ impl CredentialViewController {
                     .find(|field| field.currentEditor().is_some());
                     this.set_enabled(false);
                     DispatchQueue::run_blocking(
-                        move || (keyring::save(&credential), keyring::all(), credential),
+                        move || {
+                            let mut credential = credential;
+                            let result = match previous {
+                                Some(previous) => keyring::update(&mut credential, &previous),
+                                None => keyring::add(&credential),
+                            };
+                            (result, keyring::all(), credential)
+                        },
                         move |(result, credentials, credential), mtm| {
                             this.set_enabled(true);
                             this.ivars().saving.set(false);
@@ -925,28 +950,19 @@ impl CredentialViewController {
     fn save_edited_details(&self) {
         let current = self.ivars().credential.borrow().clone();
         if let Some(current) = current
-            && let Some(name_field) = self.ivars().name_field.get()
             && let Some(note_view) = self.ivars().note_view.get()
             && let Some(url_field) = self.ivars().url_field.get()
             && let Some(username_field) = self.ivars().username_field.get()
         {
             let mut credential = current.clone();
-            credential.set_name(name_field.stringValue().to_string().trim());
-            if matches!(
-                keyring::validate(&credential),
-                Err(keyring::Error::EmptyName | keyring::Error::NameTaken)
-            ) {
-                credential.set_name(current.name());
-            }
             credential.set_note(note_view.string().to_string());
             credential.set_url(url_field.stringValue().to_string().trim());
             credential.set_username(username_field.stringValue().to_string());
-            if credential.name() != current.name()
-                || credential.note() != current.note()
+            if credential.note() != current.note()
                 || credential.url() != current.url()
                 || credential.username() != current.username()
             {
-                self.save(credential);
+                self.update(credential);
             }
         }
     }
@@ -1025,6 +1041,30 @@ impl CredentialViewController {
             url_field.setStringValue(&NSString::from_str(credential.url()));
             username_field.setStringValue(&NSString::from_str(credential.username()));
             self.validate();
+        }
+    }
+
+    fn update(&self, mut credential: Credential) {
+        let previous = self.ivars().credential.borrow().clone();
+        if let Some(previous) = previous {
+            match keyring::update(&mut credential, &previous) {
+                Ok(()) => {
+                    if let Some(modified_label) = self.ivars().modified_label.get() {
+                        modified_label
+                            .setStringValue(&NSDateFormatter::date_text(credential.modified_on()));
+                    }
+                    *self.ivars().credential.borrow_mut() = Some(credential.clone());
+                    if let Some(keyring_view_controller) = self
+                        .parentViewController()
+                        .and_then(|parent| parent.downcast::<KeyringViewController>().ok())
+                    {
+                        keyring_view_controller.show_updated(credential);
+                    }
+                }
+                Err(error) => {
+                    ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
+                }
+            }
         }
     }
 
@@ -1270,5 +1310,20 @@ impl KeyringViewController {
         }
         *self.ivars().selected.borrow_mut() = Some(name);
         self.reload(credentials);
+    }
+
+    fn show_updated(&self, credential: Credential) {
+        *self.ivars().selected.borrow_mut() = Some(credential.name().to_owned());
+        {
+            let mut credentials = self.ivars().credentials.borrow_mut();
+            if let Some(current) = credentials
+                .iter_mut()
+                .find(|current| **current == credential)
+            {
+                *current = credential;
+            }
+            credentials.sort_by_key(|credential| credential.name().to_ascii_lowercase());
+        }
+        self.reload_table();
     }
 }

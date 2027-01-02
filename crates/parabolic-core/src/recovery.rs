@@ -1,5 +1,5 @@
 use crate::{database, download, keyring};
-use rusqlite::{OptionalExtension, params};
+use rusqlite::params;
 use std::slice;
 
 #[derive(Debug, thiserror::Error)]
@@ -71,38 +71,34 @@ pub fn all() -> Result<Vec<Record>, Error> {
     let connection = database::connect()?;
     let mut statement =
         connection.prepare("SELECT id, entry, credential_required FROM recovery ORDER BY id")?;
-    Ok(statement
+    let mut records = statement
         .query_map([], Record::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let mut credentials = None;
+    for record in &mut records {
+        if record.credential_required()
+            && let Some(credential_id) = record
+                .entry()
+                .credential()
+                .map(|credential| credential.id().to_owned())
+        {
+            if credentials.is_none() {
+                credentials = Some(keyring::all()?);
+            }
+            if let Some(credential) = credentials.iter().flatten().find(|credential| {
+                credential.id() == credential_id && !credential.password().is_empty()
+            }) {
+                record.entry_mut().set_credential(Some(credential.clone()));
+                record.set_credential_required(false);
+            }
+        }
+    }
+    Ok(records)
 }
 
 pub fn clear() -> Result<(), Error> {
     database::connect()?.execute("DELETE FROM recovery", [])?;
     Ok(())
-}
-
-pub fn get(id: u32) -> Result<Record, Error> {
-    let mut record = database::connect()?
-        .query_row(
-            "SELECT id, entry, credential_required FROM recovery WHERE id = ?",
-            params![id],
-            Record::from_row,
-        )
-        .optional()?
-        .ok_or(Error::NotFound)?;
-    if record.credential_required()
-        && let Some(credential_id) = record
-            .entry()
-            .credential()
-            .map(|credential| credential.id().to_owned())
-        && let Some(credential) = keyring::all()?.into_iter().find(|credential| {
-            credential.id() == credential_id && !credential.password().is_empty()
-        })
-    {
-        record.entry_mut().set_credential(Some(credential));
-        record.set_credential_required(false);
-    }
-    Ok(record)
 }
 
 pub fn remove(id: u32) -> Result<(), Error> {

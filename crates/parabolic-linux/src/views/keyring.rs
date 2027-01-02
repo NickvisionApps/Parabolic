@@ -44,7 +44,6 @@ pub mod imp {
         loaded: RefCell<Option<Vec<Credential>>>,
         modified_row: adw::ActionRow,
         name_row: adw::EntryRow,
-        note_button: gtk::Button,
         note_view: gtk::TextView,
         password_row: adw::PasswordEntryRow,
         remove_button: gtk::Button,
@@ -100,10 +99,6 @@ pub mod imp {
 
         pub const fn name_row(&self) -> &adw::EntryRow {
             &self.name_row
-        }
-
-        pub const fn note_button(&self) -> &gtk::Button {
-            &self.note_button
         }
 
         pub const fn note_view(&self) -> &gtk::TextView {
@@ -187,11 +182,13 @@ pub mod imp {
                 this,
                 move |_| this.on_fields_changed()
             ));
-            self.name_row.connect_apply(clone!(
+            let name_focus = gtk::EventControllerFocus::new();
+            name_focus.connect_leave(clone!(
                 #[weak]
                 this,
-                move |_| this.on_name_applied()
+                move |_| this.save_name()
             ));
+            self.name_row.add_controller(name_focus);
             self.name_row.connect_entry_activated(clone!(
                 #[weak]
                 this,
@@ -203,10 +200,10 @@ pub mod imp {
             self.form.append(&name_group);
             let account_group = adw::PreferencesGroup::new();
             self.username_row.set_title(&translation::_g("Username"));
-            self.username_row.connect_apply(clone!(
+            self.username_row.connect_changed(clone!(
                 #[weak]
                 this,
-                move |_| this.on_username_applied()
+                move |_| this.on_username_changed()
             ));
             self.username_row.connect_entry_activated(clone!(
                 #[weak]
@@ -239,10 +236,10 @@ pub mod imp {
             account_group.add(&self.password_row);
             self.url_row.set_title(&translation::_g("URL"));
             self.url_row.set_input_purpose(gtk::InputPurpose::Url);
-            self.url_row.connect_apply(clone!(
+            self.url_row.connect_changed(clone!(
                 #[weak]
                 this,
-                move |_| this.on_url_applied()
+                move |_| this.on_url_changed()
             ));
             self.url_row.connect_entry_activated(clone!(
                 #[weak]
@@ -251,17 +248,8 @@ pub mod imp {
             ));
             account_group.add(&self.url_row);
             self.form.append(&account_group);
-            self.note_button.set_label(&translation::_g("Apply"));
-            self.note_button.set_valign(gtk::Align::Center);
-            self.note_button.add_css_class("flat");
-            self.note_button.connect_clicked(clone!(
-                #[weak]
-                this,
-                move |_| this.on_note_applied()
-            ));
             let note_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Note"))
-                .header_suffix(&self.note_button)
                 .build();
             self.note_view.set_accepts_tab(false);
             self.note_view.set_bottom_margin(12);
@@ -554,6 +542,7 @@ pub mod imp {
             self.stack.add_named(&empty_view, Some("empty"));
             self.stack.add_named(&self.split_view, Some("credentials"));
             this.set_child(Some(&self.stack));
+            this.connect_closed(|this| this.imp().credential_page().save_name());
             this.set_title(&translation::_g("Keyring"));
             this.set_content_width(760);
             this.set_content_height(640);
@@ -638,7 +627,9 @@ impl PrbCredentialPage {
     }
 
     fn on_entry_activated(&self) {
-        if self.imp().is_draft() && self.imp().add_button().is_sensitive() {
+        if !self.imp().is_draft() {
+            self.save_name();
+        } else if self.imp().add_button().is_sensitive() {
             self.add();
         }
     }
@@ -676,44 +667,19 @@ impl PrbCredentialPage {
             return;
         };
         credential.set_icon(self.imp().icon_row().icon());
-        self.save(credential);
-    }
-
-    fn on_name_applied(&self) {
-        let name = self.imp().name_row().text().trim().to_owned();
-        if name.is_empty() {
-            self.restore_text(self.imp().name_row(), &self.name().unwrap_or_default());
-            return;
-        }
-        let Some(mut credential) = self.imp().credential().borrow().clone() else {
-            return;
-        };
-        credential.set_name(name);
-        if matches!(
-            keyring::validate(&credential),
-            Err(keyring::Error::NameTaken)
-        ) {
-            return;
-        }
-        self.save(credential);
-    }
-
-    fn on_note_applied(&self) {
-        let Some(mut credential) = self.imp().credential().borrow().clone() else {
-            return;
-        };
-        credential.set_note(self.note());
-        self.save(credential);
+        self.update(credential);
     }
 
     fn on_note_changed(&self) {
-        let changed = self
-            .imp()
-            .credential()
-            .borrow()
-            .as_ref()
-            .is_some_and(|credential| credential.note() != self.note());
-        self.imp().note_button().set_visible(changed);
+        let Some(mut credential) = self.imp().credential().borrow().clone() else {
+            return;
+        };
+        let note = self.note();
+        if credential.note() == note {
+            return;
+        }
+        credential.set_note(note);
+        self.update(credential);
     }
 
     fn on_password_applied(&self) {
@@ -724,7 +690,9 @@ impl PrbCredentialPage {
                 .borrow()
                 .as_ref()
                 .map_or_default(|credential| credential.password().to_owned());
-            self.restore_text(self.imp().password_row().upcast_ref(), &stored);
+            self.imp().password_row().set_show_apply_button(false);
+            self.imp().password_row().set_text(&stored);
+            self.imp().password_row().set_show_apply_button(true);
             return;
         }
         let Some(mut credential) = self.imp().credential().borrow().clone() else {
@@ -734,26 +702,28 @@ impl PrbCredentialPage {
         self.save(credential);
     }
 
-    fn on_saved(&self, credential: Credential) {
-        self.imp().credential().replace(Some(credential));
-        self.on_note_changed();
-        self.emit_by_name::<()>("changed", &[]);
-    }
-
-    fn on_url_applied(&self) {
+    fn on_url_changed(&self) {
         let Some(mut credential) = self.imp().credential().borrow().clone() else {
             return;
         };
-        credential.set_url(self.imp().url_row().text().trim());
-        self.save(credential);
+        let url = self.imp().url_row().text().trim().to_owned();
+        if credential.url() == url {
+            return;
+        }
+        credential.set_url(url);
+        self.update(credential);
     }
 
-    fn on_username_applied(&self) {
+    fn on_username_changed(&self) {
         let Some(mut credential) = self.imp().credential().borrow().clone() else {
             return;
         };
-        credential.set_username(self.imp().username_row().text());
-        self.save(credential);
+        let username = self.imp().username_row().text();
+        if credential.username() == username.as_str() {
+            return;
+        }
+        credential.set_username(username);
+        self.update(credential);
     }
 
     fn remove(&self) {
@@ -800,21 +770,20 @@ impl PrbCredentialPage {
         ));
     }
 
-    fn restore_text(&self, row: &adw::EntryRow, text: &str) {
-        self.show_apply_buttons(false);
-        row.set_text(text);
-        self.show_apply_buttons(true);
-    }
-
-    fn save(&self, credential: Credential) {
-        let added = self.imp().is_draft();
+    fn save(&self, mut credential: Credential) {
+        let previous = self.imp().credential().borrow().clone();
+        let added = previous.is_none();
         self.set_busy(true);
         glib::spawn_future_local(clone!(
             #[weak(rename_to = this)]
             self,
             async move {
                 let (result, credentials, credential) = gio::spawn_blocking(move || {
-                    (keyring::save(&credential), keyring::all(), credential)
+                    let result = match previous {
+                        Some(previous) => keyring::update(&mut credential, &previous),
+                        None => keyring::add(&credential),
+                    };
+                    (result, keyring::all(), credential)
                 })
                 .await
                 .expect("the credential save panicked");
@@ -831,16 +800,40 @@ impl PrbCredentialPage {
                             this.imp().set_draft(false);
                             this.set_can_pop(true);
                             this.imp().credential().replace(Some(credential));
-                            this.show_apply_buttons(true);
+                            this.imp().password_row().set_show_apply_button(true);
                             this.emit_by_name::<()>("added", &[]);
                         } else {
-                            this.on_saved(credential);
+                            this.imp().credential().replace(Some(credential));
+                            this.emit_by_name::<()>("changed", &[]);
                         }
                     }
                     Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                 }
             }
         ));
+    }
+
+    fn save_name(&self) {
+        let Some(mut credential) = self.imp().credential().borrow().clone() else {
+            return;
+        };
+        let text = self.imp().name_row().text();
+        let name = text.trim();
+        if name.is_empty() {
+            self.imp().name_row().set_text(credential.name());
+            return;
+        }
+        if credential.name() == name {
+            return;
+        }
+        credential.set_name(name);
+        if matches!(
+            keyring::validate(&credential),
+            Err(keyring::Error::NameTaken)
+        ) {
+            return;
+        }
+        self.update(credential);
     }
 
     fn set_busy(&self, busy: bool) {
@@ -863,17 +856,6 @@ impl PrbCredentialPage {
         self.imp().header_bar().set_show_end_title_buttons(!draft);
     }
 
-    fn show_apply_buttons(&self, show: bool) {
-        for row in [
-            self.imp().name_row(),
-            self.imp().username_row(),
-            self.imp().password_row().upcast_ref(),
-            self.imp().url_row(),
-        ] {
-            row.set_show_apply_button(show);
-        }
-    }
-
     fn show_credential(&self, credential: Option<&Credential>) {
         let is_current =
             !self.imp().is_draft() && credential.map(Credential::name) == self.name().as_deref();
@@ -886,7 +868,11 @@ impl PrbCredentialPage {
             self.set_title(&translation::_g("Keyring"));
             return;
         };
-        self.imp().credential().replace(Some(credential.clone()));
+        if is_current {
+            self.imp().credential().replace(Some(credential.clone()));
+        } else {
+            self.imp().credential().replace(None);
+        }
         self.imp().header_bar().set_show_title(true);
         self.set_title(credential.name());
         self.imp().stack().set_visible_child_name("form");
@@ -902,6 +888,8 @@ impl PrbCredentialPage {
             return;
         }
         self.show_fields(credential);
+        self.imp().credential().replace(Some(credential.clone()));
+        self.on_fields_changed();
     }
 
     fn show_draft(&self) {
@@ -917,17 +905,32 @@ impl PrbCredentialPage {
     }
 
     fn show_fields(&self, credential: &Credential) {
-        self.show_apply_buttons(false);
+        self.imp().password_row().set_show_apply_button(false);
         self.imp().icon_row().set_icon(credential.icon());
         self.imp().name_row().set_text(credential.name());
         self.imp().username_row().set_text(credential.username());
         self.imp().password_row().set_text(credential.password());
         self.imp().url_row().set_text(credential.url());
         self.imp().note_view().buffer().set_text(credential.note());
-        self.on_note_changed();
         self.on_fields_changed();
         if !self.imp().is_draft() {
-            self.show_apply_buttons(true);
+            self.imp().password_row().set_show_apply_button(true);
+        }
+    }
+
+    fn update(&self, mut credential: Credential) {
+        let Some(previous) = self.imp().credential().borrow().clone() else {
+            return;
+        };
+        match keyring::update(&mut credential, &previous) {
+            Ok(()) => {
+                self.imp()
+                    .modified_row()
+                    .set_subtitle(&glib::DateTime::date_text(credential.modified_on()));
+                self.imp().credential().replace(Some(credential));
+                self.emit_by_name::<()>("changed", &[]);
+            }
+            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
         }
     }
 }
@@ -966,6 +969,23 @@ impl PrbKeyringDialog {
     }
 
     fn on_credential_changed(&self) {
+        if let Some(changed) = self
+            .imp()
+            .credential_page()
+            .imp()
+            .credential()
+            .borrow()
+            .clone()
+        {
+            let mut credentials = self.imp().credentials().borrow_mut();
+            if let Some(credential) = credentials
+                .iter_mut()
+                .find(|credential| **credential == changed)
+            {
+                *credential = changed;
+            }
+            credentials.sort_by_key(|credential| credential.name().to_ascii_lowercase());
+        }
         self.reload(self.imp().credential_page().name().as_deref());
     }
 

@@ -15,11 +15,11 @@ use parabolic_core::{
 use std::{iter, rc::Rc};
 use windows::Globalization::DateTimeFormatting::DateTimeFormatter;
 use windows_reactor::{
-    Border, Button, ButtonStyle, Component, ComponentContext, ContentDialog, ContentDialogButton,
-    ContentDialogExt, ContentDialogResult, FontIcon, FontWeight, Grid, GridLength, Orientation,
-    PasswordBox, PasswordRevealMode, ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock,
-    TextBox, TextWrapping, ThemeBrush, Thickness, TooltipExt, VerticalAlignment, View, ViewContext,
-    keyed,
+    Border, Button, ButtonStyle, Callback, Component, ComponentContext, ContentDialog,
+    ContentDialogButton, ContentDialogExt, ContentDialogResult, FontIcon, FontWeight, Grid,
+    GridLength, Orientation, PasswordBox, PasswordRevealMode, ScrollBarVisibility, ScrollViewer,
+    StackPanel, TextBlock, TextBox, TextWrapping, ThemeBrush, Thickness, TooltipExt,
+    VerticalAlignment, View, ViewContext, keyed,
 };
 
 #[derive(Debug)]
@@ -69,6 +69,12 @@ pub struct KeyringPage {
     username: String,
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyringPageInput {
+    alignment: ContentAlignment,
+    load_failed: Callback<String>,
+}
+
 impl KeyringPage {
     fn add_credential(&mut self) {
         self.show_fields(&Credential::default());
@@ -103,7 +109,7 @@ impl KeyringPage {
         self.search.clear();
         context.spawn_background(move |_| {
             KeyringPageMessage::Added(
-                keyring::save(&credential).map_err(|error| error.to_string()),
+                keyring::add(&credential).map_err(|error| error.to_string()),
                 keyring::all().map_err(|error| error.to_string()),
             )
         });
@@ -154,12 +160,19 @@ impl KeyringPage {
         self.icon_search.clear();
     }
 
-    fn on_loaded(&mut self, credentials: Result<Vec<Credential>, String>) {
+    fn on_loaded(
+        &mut self,
+        credentials: Result<Vec<Credential>, String>,
+        context: &ComponentContext<Self>,
+    ) {
         self.busy = false;
         if matches!(self.dialog, Some(KeyringPageDialog::Loading)) {
             self.dialog = None;
         }
-        self.show_credentials(credentials);
+        match credentials {
+            Ok(credentials) => self.credentials = credentials,
+            Err(error) => context.input().load_failed().call(error),
+        }
     }
 
     fn on_name_changed(&mut self, value: String) {
@@ -243,9 +256,11 @@ impl KeyringPage {
                 || credential.username() != current.username()
             {
                 self.busy = true;
+                let previous = current.clone();
                 context.spawn_background(move |_| {
                     KeyringPageMessage::Changed(
-                        keyring::save(&credential).map_err(|error| error.to_string()),
+                        keyring::update(&mut credential, &previous)
+                            .map_err(|error| error.to_string()),
                         keyring::all().map_err(|error| error.to_string()),
                     )
                 });
@@ -277,8 +292,25 @@ impl KeyringPage {
     }
 }
 
+impl KeyringPageInput {
+    pub const fn new(alignment: ContentAlignment, load_failed: Callback<String>) -> Self {
+        Self {
+            alignment,
+            load_failed,
+        }
+    }
+
+    pub const fn alignment(&self) -> ContentAlignment {
+        self.alignment
+    }
+
+    pub const fn load_failed(&self) -> &Callback<String> {
+        &self.load_failed
+    }
+}
+
 impl Component for KeyringPage {
-    type Input = ContentAlignment;
+    type Input = KeyringPageInput;
     type Message = KeyringPageMessage;
 
     fn create(_input: &Self::Input, context: &ComponentContext<Self>) -> Self {
@@ -309,7 +341,7 @@ impl Component for KeyringPage {
             KeyringPageMessage::EditRequested(id) => self.edit_credential(id),
             KeyringPageMessage::IconSearchChanged(value) => self.on_icon_search_changed(value),
             KeyringPageMessage::IconSelected(value) => self.on_icon_selected(value),
-            KeyringPageMessage::Loaded(credentials) => self.on_loaded(credentials),
+            KeyringPageMessage::Loaded(credentials) => self.on_loaded(credentials, context),
             KeyringPageMessage::NameChanged(value) => self.on_name_changed(value),
             KeyringPageMessage::NoteChanged(value) => self.on_note_changed(value),
             KeyringPageMessage::PasswordChanged(value) => self.on_password_changed(value),
@@ -321,7 +353,7 @@ impl Component for KeyringPage {
         }
     }
 
-    fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
+    fn view(&self, input: &Self::Input, context: &mut ViewContext<Self>) -> View {
         Grid::new()
             .rows([GridLength::Auto, GridLength::Auto, GridLength::STAR])
             .children((
@@ -445,7 +477,7 @@ impl Component for KeyringPage {
                                                     )
                                                     .header(credential.name())
                                                     .description(description)
-                                                    .content_alignment(*alignment)
+                                                    .content_alignment(input.alignment())
                                                     .content(
                                                         StackPanel::new()
                                                             .orientation(Orientation::Horizontal)
