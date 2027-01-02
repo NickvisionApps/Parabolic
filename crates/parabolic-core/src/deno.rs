@@ -1,4 +1,5 @@
 use crate::{dependencies, process::CancellationToken, update};
+use parabolic_macros::HumanError;
 use semver::Version;
 use std::{
     env, io,
@@ -14,13 +15,11 @@ use zip::{ZipArchive, result::ZipError};
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "DENO")]
 pub enum Error {
-    #[error("the data directory could not be determined")]
-    DataDirectory,
-    #[error(transparent)]
-    Dependencies(#[from] dependencies::Error),
     #[error("the archive entry is not a regular file")]
+    #[human(code = 1, description = translation::_g("The Deno download's zip archive is damaged."))]
     InvalidArchive,
     #[error(transparent)]
     Io(#[from] io::Error),
@@ -30,7 +29,7 @@ pub enum Error {
     Zip(#[from] ZipError),
 }
 
-pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
+pub fn check_for_updates() -> Result<Option<update::Release>, update::Error> {
     let latest = update::check_for_updates(
         "denoland",
         "deno",
@@ -68,7 +67,7 @@ pub fn download_update(
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
-    let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
+    let directory = dirs::data_dir().ok_or(update::Error::DataDirectory)?;
     let downloaded = update::download_update(update, &directory, progress, cancellation_token)?;
     let mut archive = ZipArchive::new(downloaded.reopen()?)?;
     let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
@@ -102,6 +101,6 @@ pub fn mark_outdated() {
     MARKED_OUTDATED.store(true, Ordering::Relaxed);
 }
 
-pub fn version() -> Result<Version, Error> {
-    dependencies::version(executable_path(), "--version", 1).map_err(Error::from)
+pub fn version() -> Result<Version, dependencies::Error> {
+    dependencies::version(executable_path(), "--version", 1)
 }

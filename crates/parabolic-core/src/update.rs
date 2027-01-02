@@ -1,6 +1,9 @@
 use crate::{
-    app, config::Configure, dependencies, network, process::CancellationToken, translation,
+    app, dependencies, network,
+    process::{self, CancellationToken},
+    translation,
 };
+use parabolic_macros::{Configure, HumanError};
 use reqwest::header;
 use semver::Version;
 use serde::{Deserialize, Serialize};
@@ -23,28 +26,34 @@ pub enum Component {
     Ytdlp,
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "UPD")]
 pub enum Error {
     #[error("the cache directory could not be determined")]
+    #[human(code = 1, description = translation::_g("The folder for temporary files could not be found."))]
     CacheDirectory,
-    #[error("the operation was cancelled")]
-    Cancelled,
+    #[error("the data directory could not be determined")]
+    #[human(code = 2, description = translation::_g("The folder for app data could not be found."))]
+    DataDirectory,
     #[error("the downloaded update does not match its checksum")]
+    #[human(code = 3, description = translation::_g("The downloaded update is damaged. Try again."))]
     DigestMismatch,
     #[error("the repository name is invalid")]
+    #[human(code = 4, description = translation::_g("Updates could not be looked up."))]
     InvalidRepository,
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     #[error("the release asset has no sha256 digest")]
+    #[human(code = 5, description = translation::_g("The update cannot be checked for damage, so it was not used."))]
     MissingDigest,
     #[error(transparent)]
     Network(#[from] network::Error),
     #[error(transparent)]
+    Process(#[from] process::Error),
+    #[error(transparent)]
     Request(#[from] reqwest::Error),
-    #[error("the repository owner is not a known component")]
-    UnknownComponent,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -65,8 +74,9 @@ struct GithubRelease {
     tag_name: String,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "update_options")]
 pub struct Options {
     allow_preview_updates: bool,
     automatically_check_for_updates: bool,
@@ -148,10 +158,6 @@ impl Options {
     }
 }
 
-impl Configure for Options {
-    const KEY: &str = "update_options";
-}
-
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -225,7 +231,7 @@ pub fn check_for_updates(
         app::REPO_OWNER => Component::App,
         "denoland" => Component::Deno,
         "yt-dlp" => Component::Ytdlp,
-        _ => return Err(Error::UnknownComponent),
+        _ => return Err(Error::InvalidRepository),
     };
     let directory = dirs::cache_dir()
         .ok_or(Error::CacheDirectory)?
@@ -321,7 +327,7 @@ pub fn download_update(
     let total = response.content_length().unwrap_or_default();
     loop {
         if cancellation_token.is_cancelled() {
-            return Err(Error::Cancelled);
+            return Err(process::Error::Cancelled.into());
         }
         let bytes_read = response.read(&mut buffer)?;
         if bytes_read == 0 {

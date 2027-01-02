@@ -3,14 +3,14 @@ use crate::{
         error::ErrorDialog,
         settings::{ContentAlignment, SettingsCard, SettingsLayout},
     },
-    helpers::traits::ComboBoxExt,
+    helpers::traits::{ComboBoxExt, ViewExt},
 };
 use parabolic_core::{
     config::{self, Configure},
     history, translation,
 };
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
+    ComboBox, Component, ComponentContext, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -73,11 +73,10 @@ impl Component for HistoryView {
                         ),
                 )]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| HistoryViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| HistoryViewMessage::DialogClosed)),
         )
     }
 }

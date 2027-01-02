@@ -54,7 +54,8 @@ fn main() -> Result<(), Box<dyn Error>> {
                 .replace(r"\u{201C}", "\u{201C}")
                 .replace(r"\u{201D}", "\u{201D}")
                 .replace(r"\u{2022}", "\u{2022}")
-                .replace(r"\u{2026}", "\u{2026}"),
+                .replace(r"\u{2026}", "\u{2026}")
+                .replace("#[", "["),
         )?;
     }
     run(Command::new("xgettext")

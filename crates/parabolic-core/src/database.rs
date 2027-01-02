@@ -1,12 +1,15 @@
 use crate::app;
+use parabolic_macros::HumanError;
 use rusqlite::{Connection, TransactionBehavior};
 use std::{fs, io, path::PathBuf};
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "DB")]
 pub enum Error {
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error("the database migration version is invalid")]
+    #[human(code = 1, description = translation::_g("The app's database version is incompatible with this release."))]
     MigrationVersion,
     #[error(transparent)]
     Sqlite(#[from] rusqlite::Error),

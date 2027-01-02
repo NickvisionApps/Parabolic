@@ -3,15 +3,14 @@ use crate::{
         error::ErrorDialog,
         settings::{ContentAlignment, SettingsCard, SettingsLayout},
     },
-    helpers::traits::ComboBoxExt,
+    helpers::traits::{ComboBoxExt, ViewExt},
 };
-use parabolic_core::{config::Configure, network, translation};
+use parabolic_core::{config::Configure, error::Report, network, translation};
 use std::{path::PathBuf, rc::Rc};
 use windows_pickers::OpenFilePicker;
 use windows_reactor::{
-    Button, ComboBox, Component, ComponentContext, ContentDialogExt, FontIcon, HorizontalAlignment,
-    Orientation, StackPanel, TextBlock, TextBox, TextTrimming, TooltipExt, VerticalAlignment, View,
-    ViewContext,
+    Button, ComboBox, Component, ComponentContext, FontIcon, HorizontalAlignment, Orientation,
+    StackPanel, TextBlock, TextBox, TextTrimming, TooltipExt, VerticalAlignment, View, ViewContext,
 };
 
 #[derive(Debug, Clone)]
@@ -20,14 +19,14 @@ pub enum NetworkViewMessage {
     CookiesFileBrowseRequested,
     CookiesFileChosen(Option<PathBuf>),
     CookiesFileCleared,
-    CookiesFileFailed(String),
+    CookiesFileFailed(Report),
     DialogClosed,
     ProxyUrlChanged(Rc<str>),
 }
 
 #[derive(Debug)]
 pub struct NetworkView {
-    error: Option<String>,
+    error: Option<Report>,
 }
 
 impl NetworkView {
@@ -38,7 +37,7 @@ impl NetworkView {
     fn configure(&mut self, change: impl FnOnce(&mut network::Options)) {
         self.error = network::Options::configure(change)
             .err()
-            .map(|error| error.to_string());
+            .map(|error| Report::from(&error));
     }
 
     fn on_cookies_browser_selected(&mut self, index: Option<usize>) {
@@ -53,7 +52,7 @@ impl NetworkView {
         }
     }
 
-    fn on_cookies_file_failed(&mut self, error: String) {
+    fn on_cookies_file_failed(&mut self, error: Report) {
         self.error = Some(error);
     }
 
@@ -74,7 +73,7 @@ impl Component for NetworkView {
         Self {
             error: network::Options::load()
                 .err()
-                .map(|error| error.to_string()),
+                .map(|error| Report::from(&error)),
         }
     }
 
@@ -89,7 +88,9 @@ impl Component for NetworkView {
                     .filter_extensions("TXT", ["txt"])
                     .request(context, |result| match result {
                         Ok(path) => NetworkViewMessage::CookiesFileChosen(path),
-                        Err(error) => NetworkViewMessage::CookiesFileFailed(error.to_string()),
+                        Err(error) => {
+                            NetworkViewMessage::CookiesFileFailed(Report::from_platform(&error))
+                        }
                     });
             }
             NetworkViewMessage::CookiesFileChosen(path) => self.on_cookies_file_chosen(path),
@@ -198,11 +199,10 @@ impl Component for NetworkView {
                     ),
                 ]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| NetworkViewMessage::DialogClosed))
-                .view(),
+                .on_closed(context.callback(|_| NetworkViewMessage::DialogClosed)),
         )
     }
 }

@@ -1,15 +1,18 @@
 use crate::download;
+use parabolic_macros::HumanError;
 use std::{fs, io, path::PathBuf};
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "M3U")]
 pub enum Error {
     #[error("generic file types do not have a known extension before download")]
+    #[human(code = 1, description = translation::_g("A playlist file cannot be made for this file type."))]
     InvalidFileType,
     #[error("invalid playlist entry path: {}", .0.display())]
+    #[human(code = 2, description = translation::_g("A file could not be added to the playlist file."))]
     InvalidPath(PathBuf),
-    #[error(transparent)]
-    Io(#[from] io::Error),
     #[error("multiple playlist entries could not be added: {0:?}")]
+    #[human(code = 3, description = translation::_g("Some files could not be added to the playlist file."))]
     Multiple(Vec<Self>),
 }
 
@@ -80,7 +83,7 @@ impl M3uFile {
         self.use_relative_paths
     }
 
-    pub fn write(&self, path: impl Into<PathBuf>) -> Result<(), Error> {
+    pub fn write(&self, path: impl Into<PathBuf>) -> Result<(), io::Error> {
         let mut path = path.into();
         if !path
             .extension()

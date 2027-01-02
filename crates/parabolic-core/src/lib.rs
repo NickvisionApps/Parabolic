@@ -10,6 +10,7 @@ pub mod deno;
 pub mod dependencies;
 pub mod discovery;
 pub mod download;
+pub mod error;
 pub mod ffmpeg;
 pub mod file;
 pub mod history;

@@ -1,23 +1,26 @@
-use crate::{
-    config::{self, Configure},
-    translation,
-};
+use crate::{config, translation};
+use parabolic_macros::{Configure, HumanError};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{fmt, thread};
 use strum::VariantArray;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "ARG")]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error("the arguments of the argument cannot be empty")]
+    #[human(code = 1, description = translation::_g("Enter the arguments."), expected)]
     EmptyArgs,
     #[error("the name of the argument cannot be empty")]
+    #[human(code = 2, description = translation::_g("Enter a name for the argument."), expected)]
     EmptyName,
     #[error("an argument with that name already exists")]
+    #[human(code = 3, description = translation::_g("An argument with that name already exists."), expected)]
     NameTaken,
     #[error("an argument with that name does not exist")]
+    #[human(code = 4, description = translation::_g("An argument with that name does not exist."))]
     NotFound,
 }
 
@@ -67,8 +70,9 @@ pub struct Argument {
     step: Step,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "postprocessing_options")]
 pub struct Options {
     #[serde(deserialize_with = "deserialize_arguments")]
     arguments: Vec<Argument>,
@@ -320,10 +324,6 @@ impl Options {
         }
         Ok(())
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "postprocessing_options";
 }
 
 impl Default for Options {

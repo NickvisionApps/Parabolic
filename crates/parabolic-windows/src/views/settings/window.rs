@@ -3,7 +3,7 @@ use crate::{
         error::ErrorDialog,
         settings::{SettingsCard, SettingsLayout},
     },
-    helpers::traits::ComboBoxExt,
+    helpers::traits::{ComboBoxExt, ViewExt},
     views::settings::SettingsPageInput,
 };
 use parabolic_core::{
@@ -11,7 +11,7 @@ use parabolic_core::{
     translation, window,
 };
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
+    ComboBox, Component, ComponentContext, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -77,11 +77,10 @@ impl Component for WindowView {
                         ),
                 )]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| WindowViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| WindowViewMessage::DialogClosed)),
         )
     }
 }

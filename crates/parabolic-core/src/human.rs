@@ -2,6 +2,29 @@ use crate::translation;
 use num_traits::ToPrimitive;
 use std::time::Duration;
 
+pub trait Privacy {
+    fn redact_home(&mut self);
+}
+
+impl Privacy for String {
+    fn redact_home(&mut self) {
+        if let Some(home) = dirs::home_dir().filter(|home| home.parent().is_some()) {
+            let home = home.to_string_lossy();
+            if cfg!(windows) {
+                for home in [home.replace('\\', "\\\\"), home.into_owned()] {
+                    let home = home.replace('/', "\\").to_ascii_lowercase();
+                    while let Some(index) = self.replace('/', "\\").to_ascii_lowercase().find(&home)
+                    {
+                        self.replace_range(index..index + home.len(), "~");
+                    }
+                }
+            } else {
+                *self = self.replace(home.as_ref(), "~");
+            }
+        }
+    }
+}
+
 pub fn bitrate(kilobits_per_second: f64) -> String {
     format!("{kilobits_per_second}k")
 }

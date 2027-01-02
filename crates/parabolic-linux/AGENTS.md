@@ -7,7 +7,7 @@ GTK 4 and libadwaita through `gtk4` and `libadwaita` (imported as `gtk` and `adw
 ## Module map
 
 - `src/application.rs`: `PrbApplication`, the app-wide actions and accelerators.
-- `src/controls/error.rs`: `PrbErrorDialog`, which shows every error.
+- `src/controls/error.rs`: `PrbErrorDialog`, which shows every error and handles Report a Bug.
 - `src/controls/icon.rs`: `PrbIconRow`, a row that picks a symbolic icon from a searchable popover.
 - `src/controls/loading.rs`: `PrbLoadingDialog`, a spinner, or a progress bar once `set_fraction` is called. Only `connect_cancel` adds a Cancel button and lets Esc cancel. A caller presents it, awaits `gio::spawn_blocking` and then calls `force_close`.
 - `src/controls/markdown.rs`: `PrbMarkdownDialog`, for release notes, with one header bar action. A `cancellable` one also has Cancel, focused, and no default widget. Its labels hold no links, only the `set_link` `gtk::LinkButton`: GTK 4.22 crashes when a dialog with a link in a label closes while a screen reader reads it. `choose` presents it and returns a task to await, as `future_not_send` rejects an `async fn` that holds widgets. `appstream` keeps only the tags `adw::AboutDialog` accepts.

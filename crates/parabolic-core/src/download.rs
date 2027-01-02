@@ -5,6 +5,7 @@ use crate::{
     translation, video, ytdlp,
 };
 use num_traits::ToPrimitive;
+use parabolic_macros::{Configure, HumanError};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
@@ -24,18 +25,19 @@ pub const SPEED_LIMIT_RANGE: RangeInclusive<i32> = 512..=10240;
 
 pub type ProgressCallback = dyn Fn(&Progress) + Sync;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "DL")]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error("{0}")]
+    #[human(code = 1, description = translation::_g("yt-dlp could not download the media."))]
     Failed(String),
     #[error("the file already exists and overwriting is disabled")]
+    #[human(code = 2, description = translation::_g("A file with this name already exists and replacing files is turned off."), expected)]
     FileExists,
     #[error(transparent)]
     Io(#[from] io::Error),
-    #[error(transparent)]
-    Network(#[from] network::Error),
     #[error(transparent)]
     Process(#[from] process::Error),
 }
@@ -69,8 +71,9 @@ pub struct Entry {
     video_resolution: Option<video::Resolution>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "download_options")]
 pub struct Options {
     max_number_of_active_downloads: i32,
     overwrite_existing_files: bool,
@@ -82,8 +85,9 @@ pub struct Options {
     ytdlp_arguments: String,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "previous_download_options")]
 pub struct PreviousOptions {
     audio_bitrate: f64,
     audio_format_ids: HashMap<file::Type, String>,
@@ -447,10 +451,6 @@ impl Options {
     }
 }
 
-impl Configure for Options {
-    const KEY: &str = "download_options";
-}
-
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -606,10 +606,6 @@ impl PreviousOptions {
     pub const fn set_video_resolution(&mut self, value: video::Resolution) {
         self.video_resolution = value;
     }
-}
-
-impl Configure for PreviousOptions {
-    const KEY: &str = "previous_download_options";
 }
 
 impl Default for PreviousOptions {

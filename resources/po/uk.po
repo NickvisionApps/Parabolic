@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:30-0500\n"
+"POT-Creation-Date: 2027-01-02 11:55-0500\n"
 "PO-Revision-Date: 2026-12-26 07:50+0000\n"
 "Last-Translator: demazq <demazq@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/nickvision-"
@@ -20,12 +20,12 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: crates/parabolic-core/src/app.rs:128
+#: crates/parabolic-core/src/app.rs:125
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "Завантажити веб відео та аудіо"
 
-#: crates/parabolic-core/src/app.rs:134
+#: crates/parabolic-core/src/app.rs:131
 #, fuzzy
 msgctxt "AppName"
 msgid ""
@@ -39,7 +39,7 @@ msgstr ""
 
 #: crates/parabolic-core/src/audio.rs:28
 #: crates/parabolic-core/src/subtitle.rs:29
-#: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
+#: crates/parabolic-core/src/video.rs:51 crates/parabolic-core/src/video.rs:63
 msgid "Any"
 msgstr "Будь-який"
 
@@ -49,158 +49,395 @@ msgstr "Аудіоопис"
 
 #: crates/parabolic-core/src/cookies.rs:220
 #: crates/parabolic-core/src/file.rs:347
-#: crates/parabolic-core/src/postprocessing.rs:87
-#: crates/parabolic-core/src/postprocessing.rs:98
+#: crates/parabolic-core/src/postprocessing.rs:91
+#: crates/parabolic-core/src/postprocessing.rs:102
 msgid "None"
 msgstr "Немає"
 
-#: crates/parabolic-core/src/file.rs:345 crates/parabolic-core/src/video.rs:106
-#: crates/parabolic-core/src/video.rs:121
+#: crates/parabolic-core/src/database.rs:12
+msgid "The app's database version is incompatible with this release."
+msgstr ""
+
+#: crates/parabolic-core/src/deno.rs:22
+#, fuzzy
+msgid "The Deno download's zip archive is damaged."
+msgstr "Коли всі завантаження завершаться"
+
+#: crates/parabolic-core/src/dependencies.rs:20
+#, fuzzy
+msgid "A tool the app needs stopped with an error."
+msgstr "{} завершено з помилкою"
+
+#: crates/parabolic-core/src/dependencies.rs:23
+msgid "A tool the app needs reported an unreadable version."
+msgstr ""
+
+#: crates/parabolic-core/src/dependencies.rs:26
+msgid "A tool the app needs did not report its version."
+msgstr ""
+
+#: crates/parabolic-core/src/discovery.rs:28
+msgid "yt-dlp could not discover media at this address."
+msgstr ""
+
+#: crates/parabolic-core/src/discovery.rs:31
+msgid "yt-dlp could not parse media at this address."
+msgstr ""
+
+#: crates/parabolic-core/src/discovery.rs:36
+msgid "The batch file has no links."
+msgstr ""
+
+#: crates/parabolic-core/src/download.rs:34
+msgid "yt-dlp could not download the media."
+msgstr ""
+
+#: crates/parabolic-core/src/download.rs:37
+#, fuzzy
+msgid "A file with this name already exists and replacing files is turned off."
+msgstr "ПОМИЛКА: Файл вже існує, і переписування вимкнене."
+
+#: crates/parabolic-core/src/error.rs:46
+msgid "Your system could not complete this action."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:103
+msgid ""
+"The report was copied to your clipboard. Replace this line by pasting it."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:139
+msgid "Your system's password storage could not be used."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:153
+msgid "Some text could not be read."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:174
+msgid "The app does not have permission to use a file or folder."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:176
+msgid "There is not enough free disk space."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:178
+msgid "A file or folder could not be read or saved."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:201
+msgid "Could not connect. Check your internet connection and proxy."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:203
+msgid "A request to a website failed."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:218
+msgid "The app's saved data could not be read or changed."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:232
+msgid "A version number could not be read."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:246
+msgid "Some data was not in the expected format."
+msgstr ""
+
+#: crates/parabolic-core/src/error.rs:260
+msgid "A downloaded archive could not be opened."
+msgstr ""
+
+#: crates/parabolic-core/src/file.rs:345 crates/parabolic-core/src/video.rs:111
+#: crates/parabolic-core/src/video.rs:126
 msgid "Best"
 msgstr "Найкраще"
 
-#: crates/parabolic-core/src/file.rs:346 crates/parabolic-core/src/video.rs:108
-#: crates/parabolic-core/src/video.rs:123
+#: crates/parabolic-core/src/file.rs:346 crates/parabolic-core/src/video.rs:113
+#: crates/parabolic-core/src/video.rs:128
 msgid "Worst"
 msgstr "Найгірше"
 
-#: crates/parabolic-core/src/history.rs:59
+#: crates/parabolic-core/src/history.rs:25
+msgid "This item is no longer in the history."
+msgstr ""
+
+#: crates/parabolic-core/src/history.rs:63
 msgid "Never"
 msgstr "Ніколи"
 
-#: crates/parabolic-core/src/history.rs:60
+#: crates/parabolic-core/src/history.rs:64
 #, fuzzy
 msgid "1 Day"
 msgstr "Один день"
 
-#: crates/parabolic-core/src/history.rs:61
+#: crates/parabolic-core/src/history.rs:65
 #, fuzzy
 msgid "1 Week"
 msgstr "Один тиждень"
 
-#: crates/parabolic-core/src/history.rs:62
+#: crates/parabolic-core/src/history.rs:66
 #, fuzzy
 msgid "1 Month"
 msgstr "Один місяць"
 
-#: crates/parabolic-core/src/history.rs:63
+#: crates/parabolic-core/src/history.rs:67
 #, fuzzy
 msgid "3 Months"
 msgstr "Один місяць"
 
-#: crates/parabolic-core/src/history.rs:64
+#: crates/parabolic-core/src/history.rs:68
 #, fuzzy
 msgid "6 Months"
 msgstr "Один місяць"
 
-#: crates/parabolic-core/src/history.rs:65
+#: crates/parabolic-core/src/history.rs:69
 msgid "1 Year"
 msgstr ""
 
-#: crates/parabolic-core/src/history.rs:66
+#: crates/parabolic-core/src/history.rs:70
 msgid "Forever"
 msgstr "Назавжди"
 
-#: crates/parabolic-core/src/human.rs:26
+#: crates/parabolic-core/src/human.rs:49
 #, fuzzy, c++-format
 msgid "{0:.2f} GiB"
-msgstr "{0:.2f} ГіБ/с"
+msgstr "{:.2f} ГіБ/с"
 
-#: crates/parabolic-core/src/human.rs:28
+#: crates/parabolic-core/src/human.rs:51
 #, fuzzy, c++-format
 msgid "{0:.2f} MiB"
-msgstr "{0:.2f} МіБ/с"
+msgstr "{:.2f} МіБ/с"
 
-#: crates/parabolic-core/src/human.rs:30
+#: crates/parabolic-core/src/human.rs:53
 #, fuzzy, c++-format
 msgid "{0:.2f} KiB"
-msgstr "{0:.2f} КіБ/с"
+msgstr "{:.2f} КіБ/с"
 
-#: crates/parabolic-core/src/human.rs:32
+#: crates/parabolic-core/src/human.rs:55
 #, fuzzy, c++-format
 msgid "{0:.2f} B"
-msgstr "{0:.2f} Б/с"
+msgstr "{:.2f} Б/с"
 
-#: crates/parabolic-core/src/human.rs:39
+#: crates/parabolic-core/src/human.rs:62
 #, fuzzy, c++-format
 msgid "{0:.2f} GiB/s"
-msgstr "{0:.2f} Б/с"
+msgstr "{:.2f} ГіБ/с"
 
-#: crates/parabolic-core/src/human.rs:43
+#: crates/parabolic-core/src/human.rs:66
 #, fuzzy, c++-format
 msgid "{0:.2f} MiB/s"
-msgstr "{0:.2f} Б/с"
+msgstr "{:.2f} МіБ/с"
 
-#: crates/parabolic-core/src/human.rs:45
+#: crates/parabolic-core/src/human.rs:68
 #, fuzzy, c++-format
 msgid "{0:.2f} KiB/s"
-msgstr "{0:.2f} Б/с"
+msgstr "{:.2f} КіБ/с"
 
-#: crates/parabolic-core/src/human.rs:47
-#, c++-format
+#: crates/parabolic-core/src/human.rs:70
+#, fuzzy, c++-format
 msgid "{0:.2f} B/s"
-msgstr "{0:.2f} Б/с"
+msgstr "{:.2f} Б/с"
+
+#: crates/parabolic-core/src/keyring.rs:14
+#, fuzzy
+msgid "Enter a name for the credential."
+msgstr "Ім'я облікових даних не може бути порожнім."
+
+#: crates/parabolic-core/src/keyring.rs:17
+#, fuzzy
+msgid "Enter a password for the credential."
+msgstr "Введіть пароль тут"
+
+#: crates/parabolic-core/src/keyring.rs:20
+#, fuzzy
+msgid "A credential with that name already exists."
+msgstr "Облікові дані з таким ім'ям вже існують."
+
+#: crates/parabolic-core/src/keyring.rs:23
+#, fuzzy
+msgid "This credential no longer exists."
+msgstr "Ім'я облікових даних не може бути порожнім."
+
+#: crates/parabolic-core/src/m3u.rs:9
+msgid "A playlist file cannot be made for this file type."
+msgstr ""
+
+#: crates/parabolic-core/src/m3u.rs:12
+msgid "A file could not be added to the playlist file."
+msgstr ""
+
+#: crates/parabolic-core/src/m3u.rs:15
+msgid "Some files could not be added to the playlist file."
+msgstr ""
+
+#: crates/parabolic-core/src/postprocessing.rs:14
+#, fuzzy
+msgid "Enter the arguments."
+msgstr "Немає аргументів"
+
+#: crates/parabolic-core/src/postprocessing.rs:17
+#, fuzzy
+msgid "Enter a name for the argument."
+msgstr "Введіть назву тут"
+
+#: crates/parabolic-core/src/postprocessing.rs:20
+#, fuzzy
+msgid "An argument with that name already exists."
+msgstr "Облікові дані з таким ім'ям вже існують."
+
+#: crates/parabolic-core/src/postprocessing.rs:23
+#, fuzzy
+msgid "An argument with that name does not exist."
+msgstr "Облікові дані з таким ім'ям вже існують."
+
+#: crates/parabolic-core/src/process.rs:29
+msgid "The action was cancelled."
+msgstr ""
+
+#: crates/parabolic-core/src/recovery.rs:16
+msgid "This download to recover could not be found."
+msgstr ""
 
 #: crates/parabolic-core/src/subtitle.rs:72
 #, fuzzy
 msgid "Auto-generated"
 msgstr "Автоматично згенеровано"
 
-#: crates/parabolic-core/src/update.rs:90
+#: crates/parabolic-core/src/update.rs:33
+msgid "The folder for temporary files could not be found."
+msgstr ""
+
+#: crates/parabolic-core/src/update.rs:36
+msgid "The folder for app data could not be found."
+msgstr ""
+
+#: crates/parabolic-core/src/update.rs:39
+msgid "The downloaded update is damaged. Try again."
+msgstr ""
+
+#: crates/parabolic-core/src/update.rs:42
+msgid "Updates could not be looked up."
+msgstr ""
+
+#: crates/parabolic-core/src/update.rs:49
+msgid "The update cannot be checked for damage, so it was not used."
+msgstr ""
+
+#: crates/parabolic-core/src/update.rs:100
 #: crates/parabolic-linux/src/views/main.rs:135
 #: crates/parabolic-linux/src/views/main.rs:176
 #: crates/parabolic-linux/src/views/main.rs:458
 #: crates/parabolic-macos/src/delegate.rs:104
-#: crates/parabolic-macos/src/views/main.rs:207
-#: crates/parabolic-windows/src/views/main.rs:456
-#: crates/parabolic-windows/src/views/main.rs:490
-#: crates/parabolic-windows/src/views/main.rs:721
+#: crates/parabolic-macos/src/views/main.rs:210
+#: crates/parabolic-windows/src/views/main.rs:460
+#: crates/parabolic-windows/src/views/main.rs:494
+#: crates/parabolic-windows/src/views/main.rs:725
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-core/src/update.rs:199
+#: crates/parabolic-core/src/update.rs:205
 #, fuzzy, c++-format
 msgid "{0} (Preview)"
 msgstr "Parabolic (Попередній перегляд)"
 
-#: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
-#: crates/parabolic-core/src/video.rs:61
+#: crates/parabolic-core/src/video.rs:22
+#, fuzzy
+msgid "A video height is not valid."
+msgstr "Наданий URL є недійсним."
+
+#: crates/parabolic-core/src/video.rs:25
+#, fuzzy
+msgid "A video resolution is not valid."
+msgstr "Наданий URL є недійсним."
+
+#: crates/parabolic-core/src/video.rs:28
+#, fuzzy
+msgid "A video width is not valid."
+msgstr "Наданий URL є недійсним."
+
+#: crates/parabolic-core/src/video.rs:64 crates/parabolic-core/src/video.rs:65
+#: crates/parabolic-core/src/video.rs:66
 #, c++-format
 msgid "{0} FPS"
 msgstr ""
 
-#: crates/parabolic-core/src/window.rs:38
+#: crates/parabolic-core/src/window.rs:40
 msgid "Light"
 msgstr "Світла"
 
-#: crates/parabolic-core/src/window.rs:39
+#: crates/parabolic-core/src/window.rs:41
 msgid "Dark"
 msgstr "Темна"
 
-#: crates/parabolic-core/src/window.rs:40
+#: crates/parabolic-core/src/window.rs:42
 #: crates/parabolic-linux/src/views/preferences/general.rs:64
 #: crates/parabolic-macos/src/views/settings/language.rs:32
-#: crates/parabolic-windows/src/views/settings/language.rs:77
+#: crates/parabolic-windows/src/views/settings/language.rs:80
 msgid "System"
 msgstr "Системна"
 
-#: crates/parabolic-linux/src/controls/error.rs:40
-#: crates/parabolic-macos/src/controls/error.rs:19
-#: crates/parabolic-windows/src/controls/error.rs:35
+#: crates/parabolic-linux/src/controls/error.rs:42
+#: crates/parabolic-macos/src/controls/error.rs:95
+#: crates/parabolic-windows/src/controls/error.rs:136
 msgid "Error"
 msgstr "Помилка"
 
-#: crates/parabolic-linux/src/controls/error.rs:43
-#: crates/parabolic-macos/src/views/main.rs:170
-#: crates/parabolic-macos/src/views/main.rs:331
-#: crates/parabolic-windows/src/controls/error.rs:47
-#: crates/parabolic-windows/src/views/main.rs:751
-#: crates/parabolic-windows/src/views/main.rs:758
-#: crates/parabolic-windows/src/views/main.rs:766
+#: crates/parabolic-linux/src/controls/error.rs:45
+#: crates/parabolic-macos/src/controls/error.rs:97
+#: crates/parabolic-windows/src/controls/error.rs:148
+#, c++-format
+msgid "{0} (Code: {1})"
+msgstr ""
+
+#: crates/parabolic-linux/src/controls/error.rs:57
+#: crates/parabolic-macos/src/controls/error.rs:141
+#: crates/parabolic-windows/src/controls/error.rs:159
+#, fuzzy
+msgid "View Details"
+msgstr "Деталі"
+
+#: crates/parabolic-linux/src/controls/error.rs:61
+#: crates/parabolic-macos/src/controls/error.rs:100
+#: crates/parabolic-macos/src/views/main.rs:173
+#: crates/parabolic-macos/src/views/main.rs:334
+#: crates/parabolic-windows/src/controls/error.rs:170
+#: crates/parabolic-windows/src/views/main.rs:755
+#: crates/parabolic-windows/src/views/main.rs:762
+#: crates/parabolic-windows/src/views/main.rs:770
 msgid "OK"
 msgstr "ОК"
+
+#: crates/parabolic-linux/src/controls/error.rs:64
+#: crates/parabolic-macos/src/controls/error.rs:102
+#: crates/parabolic-macos/src/delegate.rs:364
+#: crates/parabolic-windows/src/controls/error.rs:174
+#: crates/parabolic-windows/src/views/main.rs:580
+msgid "Report a Bug"
+msgstr "Повідомити про помилку"
+
+#: crates/parabolic-linux/src/controls/error.rs:81
+#: crates/parabolic-linux/src/views/main.rs:480
+#: crates/parabolic-macos/src/controls/error.rs:54
+#: crates/parabolic-macos/src/views/main.rs:354
+#: crates/parabolic-windows/src/controls/error.rs:129
+#: crates/parabolic-windows/src/views/main.rs:775
+#, fuzzy
+msgid "Loading Debugging Information"
+msgstr "Копіювати інформацію для налагодження"
+
+#: crates/parabolic-linux/src/controls/error.rs:82
+#: crates/parabolic-linux/src/views/main.rs:481
+#: crates/parabolic-macos/src/controls/error.rs:55
+#: crates/parabolic-macos/src/views/main.rs:355
+#: crates/parabolic-windows/src/controls/error.rs:130
+#: crates/parabolic-windows/src/views/main.rs:776
+msgid "Scanning your environment…"
+msgstr ""
 
 #: crates/parabolic-linux/src/controls/icon.rs:67
 #: crates/parabolic-macos/src/controls/icon.rs:109
@@ -212,8 +449,8 @@ msgstr "Пошук в історії"
 
 #: crates/parabolic-linux/src/controls/icon.rs:156
 #: crates/parabolic-linux/src/views/keyring.rs:464
-#: crates/parabolic-macos/src/views/keyring.rs:623
-#: crates/parabolic-windows/src/views/keyring.rs:443
+#: crates/parabolic-macos/src/views/keyring.rs:622
+#: crates/parabolic-windows/src/views/keyring.rs:444
 #, fuzzy
 msgid "No Results Found"
 msgstr "Облікові дані не знайдено"
@@ -227,7 +464,7 @@ msgstr ""
 
 #: crates/parabolic-linux/src/controls/icon.rs:181
 #: crates/parabolic-macos/src/controls/icon.rs:239
-#: crates/parabolic-macos/src/views/keyring.rs:471
+#: crates/parabolic-macos/src/views/keyring.rs:470
 msgid "Icon"
 msgstr ""
 
@@ -237,28 +474,28 @@ msgstr ""
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:435
 #: crates/parabolic-macos/src/controls/loading.rs:121
 #: crates/parabolic-macos/src/controls/markdown.rs:250
-#: crates/parabolic-macos/src/views/keyring.rs:1191
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
+#: crates/parabolic-macos/src/views/keyring.rs:1190
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:671
 #: crates/parabolic-windows/src/controls/loading.rs:85
-#: crates/parabolic-windows/src/views/keyring.rs:679
-#: crates/parabolic-windows/src/views/keyring.rs:704
+#: crates/parabolic-windows/src/views/keyring.rs:674
+#: crates/parabolic-windows/src/views/keyring.rs:699
 #: crates/parabolic-windows/src/views/main.rs:809
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:348
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:364
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:347
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
 msgid "Cancel"
 msgstr "Скасувати"
 
 #: crates/parabolic-linux/src/views/keyring.rs:149
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:306
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:358
-#: crates/parabolic-macos/src/views/keyring.rs:630
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:220
-#: crates/parabolic-windows/src/views/keyring.rs:395
-#: crates/parabolic-windows/src/views/keyring.rs:430
-#: crates/parabolic-windows/src/views/keyring.rs:675
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:222
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
+#: crates/parabolic-macos/src/views/keyring.rs:629
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:221
+#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-windows/src/views/keyring.rs:431
+#: crates/parabolic-windows/src/views/keyring.rs:670
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:223
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:226
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:344
 msgid "Add"
 msgstr "Додати"
 
@@ -266,26 +503,26 @@ msgstr "Додати"
 #: crates/parabolic-linux/src/views/keyring.rs:743
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:436
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:537
-#: crates/parabolic-macos/src/views/keyring.rs:631
-#: crates/parabolic-macos/src/views/keyring.rs:1187
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:221
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
-#: crates/parabolic-windows/src/views/keyring.rs:496
-#: crates/parabolic-windows/src/views/keyring.rs:501
-#: crates/parabolic-windows/src/views/keyring.rs:703
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:255
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:266
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
+#: crates/parabolic-macos/src/views/keyring.rs:630
+#: crates/parabolic-macos/src/views/keyring.rs:1186
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:222
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:667
+#: crates/parabolic-windows/src/views/keyring.rs:497
+#: crates/parabolic-windows/src/views/keyring.rs:502
+#: crates/parabolic-windows/src/views/keyring.rs:698
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:256
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:267
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:362
 msgid "Remove"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring.rs:202
-#: crates/parabolic-windows/src/views/keyring.rs:568
+#: crates/parabolic-windows/src/views/keyring.rs:565
 msgid "Username"
 msgstr "Ім'я користувача"
 
 #: crates/parabolic-linux/src/views/keyring.rs:216
-#: crates/parabolic-windows/src/views/keyring.rs:582
+#: crates/parabolic-windows/src/views/keyring.rs:579
 msgid "Password"
 msgstr "Пароль"
 
@@ -299,13 +536,13 @@ msgid "{0} (Required)"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring.rs:237
-#: crates/parabolic-windows/src/views/keyring.rs:633
+#: crates/parabolic-windows/src/views/keyring.rs:630
 msgid "URL"
 msgstr "URL"
 
 #: crates/parabolic-linux/src/views/keyring.rs:252
 #: crates/parabolic-linux/src/views/keyring.rs:261
-#: crates/parabolic-windows/src/views/keyring.rs:644
+#: crates/parabolic-windows/src/views/keyring.rs:641
 msgid "Note"
 msgstr ""
 
@@ -325,11 +562,11 @@ msgstr "Облікові дані"
 
 #: crates/parabolic-linux/src/views/keyring.rs:470
 #: crates/parabolic-linux/src/views/keyring.rs:524
-#: crates/parabolic-windows/src/views/keyring.rs:388
-#: crates/parabolic-windows/src/views/keyring.rs:400
-#: crates/parabolic-windows/src/views/keyring.rs:423
-#: crates/parabolic-windows/src/views/keyring.rs:434
-#: crates/parabolic-windows/src/views/keyring.rs:521
+#: crates/parabolic-windows/src/views/keyring.rs:389
+#: crates/parabolic-windows/src/views/keyring.rs:401
+#: crates/parabolic-windows/src/views/keyring.rs:424
+#: crates/parabolic-windows/src/views/keyring.rs:435
+#: crates/parabolic-windows/src/views/keyring.rs:518
 msgid "Add Credential"
 msgstr "Додати облікові дані"
 
@@ -339,9 +576,9 @@ msgid "Search"
 msgstr "Пошук..."
 
 #: crates/parabolic-linux/src/views/keyring.rs:483
-#: crates/parabolic-macos/src/views/keyring.rs:603
-#: crates/parabolic-windows/src/views/keyring.rs:379
+#: crates/parabolic-macos/src/views/keyring.rs:602
 #: crates/parabolic-windows/src/views/keyring.rs:380
+#: crates/parabolic-windows/src/views/keyring.rs:381
 #, fuzzy
 msgid "Search credentials…"
 msgstr "Використання облікових даних вручну"
@@ -351,14 +588,14 @@ msgstr "Використання облікових даних вручну"
 #: crates/parabolic-linux/src/views/keyring.rs:870
 #: crates/parabolic-linux/src/views/main.rs:117
 #: crates/parabolic-linux/src/views/main.rs:501
-#: crates/parabolic-macos/src/views/keyring.rs:589
-#: crates/parabolic-windows/src/views/keyring.rs:363
-#: crates/parabolic-windows/src/views/main.rs:622
+#: crates/parabolic-macos/src/views/keyring.rs:588
+#: crates/parabolic-windows/src/views/keyring.rs:364
+#: crates/parabolic-windows/src/views/main.rs:626
 msgid "Keyring"
 msgstr "Зв'язка ключів"
 
 #: crates/parabolic-linux/src/views/keyring.rs:538
-#: crates/parabolic-windows/src/views/keyring.rs:415
+#: crates/parabolic-windows/src/views/keyring.rs:416
 #, fuzzy
 msgid "No Credentials"
 msgstr "Облікові дані"
@@ -372,32 +609,32 @@ msgstr "Назва (існує)"
 #: crates/parabolic-linux/src/views/keyring.rs:660
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:90
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:402
-#: crates/parabolic-windows/src/views/keyring.rs:543
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
+#: crates/parabolic-windows/src/views/keyring.rs:540
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
 msgid "Name"
 msgstr "Ім'я"
 
 #: crates/parabolic-linux/src/views/keyring.rs:736
-#: crates/parabolic-macos/src/views/keyring.rs:1181
-#: crates/parabolic-windows/src/views/keyring.rs:690
+#: crates/parabolic-macos/src/views/keyring.rs:1180
+#: crates/parabolic-windows/src/views/keyring.rs:685
 #, fuzzy
 msgid "Remove Credential?"
 msgstr "Видалити облікові дані?"
 
 #: crates/parabolic-linux/src/views/keyring.rs:738
-#: crates/parabolic-macos/src/views/keyring.rs:1183
-#: crates/parabolic-windows/src/views/keyring.rs:694
+#: crates/parabolic-macos/src/views/keyring.rs:1182
+#: crates/parabolic-windows/src/views/keyring.rs:689
 #, c++-format
 msgid "“{0}” will be removed."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/keyring.rs:901
-#: crates/parabolic-macos/src/views/keyring.rs:466
+#: crates/parabolic-macos/src/views/keyring.rs:465
 msgid "New Credential"
 msgstr "Нові облікові дані"
 
 #: crates/parabolic-linux/src/views/main.rs:112
-#: crates/parabolic-windows/src/views/main.rs:567
+#: crates/parabolic-windows/src/views/main.rs:571
 msgid "Check for Updates"
 msgstr "Перевірити наявність оновлень"
 
@@ -415,7 +652,7 @@ msgstr "Клавіатурні скорочення"
 #: crates/parabolic-linux/src/views/main.rs:129
 #: crates/parabolic-linux/src/views/main.rs:513
 #: crates/parabolic-macos/src/delegate.rs:109
-#: crates/parabolic-windows/src/views/main.rs:589
+#: crates/parabolic-windows/src/views/main.rs:593
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
@@ -427,19 +664,19 @@ msgstr "Головне меню"
 
 #: crates/parabolic-linux/src/views/main.rs:150
 #: crates/parabolic-macos/src/delegate.rs:293
-#: crates/parabolic-windows/src/views/main.rs:532
+#: crates/parabolic-windows/src/views/main.rs:536
 msgid "Mark Deno as Outdated"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:154
 #: crates/parabolic-macos/src/delegate.rs:300
-#: crates/parabolic-windows/src/views/main.rs:536
+#: crates/parabolic-windows/src/views/main.rs:540
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:158
 #: crates/parabolic-macos/src/delegate.rs:307
-#: crates/parabolic-windows/src/views/main.rs:540
+#: crates/parabolic-windows/src/views/main.rs:544
 #, fuzzy
 msgid "Reset Tours"
 msgstr "Скинути"
@@ -450,51 +687,51 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:226
 #: crates/parabolic-linux/src/views/main.rs:473
-#: crates/parabolic-macos/src/views/main.rs:405
-#: crates/parabolic-windows/src/views/main.rs:655
+#: crates/parabolic-macos/src/views/main.rs:408
+#: crates/parabolic-windows/src/views/main.rs:659
 msgid "Legal Copyright Disclaimer"
 msgstr "Юридичне застереження щодо авторських прав"
 
 #: crates/parabolic-linux/src/views/main.rs:232
 #: crates/parabolic-linux/src/views/main.rs:236
-#: crates/parabolic-macos/src/views/main.rs:412
 #: crates/parabolic-macos/src/views/main.rs:415
-#: crates/parabolic-windows/src/views/main.rs:664
-#: crates/parabolic-windows/src/views/main.rs:669
+#: crates/parabolic-macos/src/views/main.rs:418
+#: crates/parabolic-windows/src/views/main.rs:668
+#: crates/parabolic-windows/src/views/main.rs:673
 msgid "I understand"
 msgstr "Я розумію"
 
 #: crates/parabolic-linux/src/views/main.rs:231
-#: crates/parabolic-macos/src/views/main.rs:411
-#: crates/parabolic-windows/src/views/main.rs:663
+#: crates/parabolic-macos/src/views/main.rs:414
+#: crates/parabolic-windows/src/views/main.rs:667
 #, c++-format
 msgid "Clicking “{0}” is your acceptance to this disclaimer."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:259
 #: crates/parabolic-macos/src/delegate.rs:342
-#: crates/parabolic-macos/src/views/main.rs:436
-#: crates/parabolic-windows/src/views/main.rs:563
-#: crates/parabolic-windows/src/views/main.rs:755
+#: crates/parabolic-macos/src/views/main.rs:439
+#: crates/parabolic-windows/src/views/main.rs:567
+#: crates/parabolic-windows/src/views/main.rs:759
 msgid "What's New?"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:260
 #: crates/parabolic-linux/src/views/main.rs:312
-#: crates/parabolic-macos/src/views/main.rs:289
-#: crates/parabolic-macos/src/views/main.rs:437
-#: crates/parabolic-windows/src/views/main.rs:731
-#: crates/parabolic-windows/src/views/main.rs:756
+#: crates/parabolic-macos/src/views/main.rs:292
+#: crates/parabolic-macos/src/views/main.rs:440
+#: crates/parabolic-windows/src/views/main.rs:735
+#: crates/parabolic-windows/src/views/main.rs:760
 #: crates/parabolic-windows/src/views/main.rs:781
 #, fuzzy, c++-format
 msgid "Version {0}"
 msgstr "Версія: {0}"
 
 #: crates/parabolic-linux/src/views/main.rs:262
-#: crates/parabolic-macos/src/views/keyring.rs:647
-#: crates/parabolic-macos/src/views/main.rs:363
-#: crates/parabolic-macos/src/views/main.rs:439
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:296
+#: crates/parabolic-macos/src/views/keyring.rs:646
+#: crates/parabolic-macos/src/views/main.rs:366
+#: crates/parabolic-macos/src/views/main.rs:442
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:297
 msgid "Done"
 msgstr ""
 
@@ -506,53 +743,54 @@ msgid ""
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:320
-#: crates/parabolic-macos/src/views/main.rs:292
+#: crates/parabolic-macos/src/views/main.rs:295
 #: crates/parabolic-windows/src/views/main.rs:784
 #, fuzzy, c++-format
 msgid "A dependency has an update available to version {0}."
 msgstr "Доступне нове оновлення"
 
 #: crates/parabolic-linux/src/views/main.rs:329
-#: crates/parabolic-macos/src/views/main.rs:301
+#: crates/parabolic-macos/src/views/main.rs:304
 #: crates/parabolic-windows/src/views/main.rs:808
 msgid "Download"
 msgstr "Завантаження"
 
 #: crates/parabolic-linux/src/views/main.rs:332
-#: crates/parabolic-macos/src/views/main.rs:283
+#: crates/parabolic-macos/src/views/main.rs:286
 #: crates/parabolic-windows/src/views/main.rs:800
 msgid "View on GitHub"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:337
-#: crates/parabolic-macos/src/views/main.rs:104
+#: crates/parabolic-macos/src/views/main.rs:105
 #: crates/parabolic-windows/src/views/main.rs:818
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
-msgstr "Parabolic"
+msgstr "Про Parabolic"
 
 #: crates/parabolic-linux/src/views/main.rs:340
-#: crates/parabolic-macos/src/views/main.rs:106
+#: crates/parabolic-macos/src/views/main.rs:107
 #: crates/parabolic-windows/src/views/main.rs:821
 #, fuzzy, c++-format
 msgid "Updating {0}"
 msgstr "Оновити"
 
 #: crates/parabolic-linux/src/views/main.rs:344
-#: crates/parabolic-macos/src/views/main.rs:108
+#: crates/parabolic-macos/src/views/main.rs:109
 #: crates/parabolic-windows/src/views/main.rs:824
+#, fuzzy
 msgid "Downloading the new version…"
-msgstr ""
+msgstr "Завантаження"
 
 #: crates/parabolic-linux/src/views/main.rs:409
-#, fuzzy, c++-format
+#, c++-format
 msgid "{0} was updated to {1}"
-msgstr "Оновити"
+msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:429
-#: crates/parabolic-macos/src/views/main.rs:324
-#: crates/parabolic-windows/src/views/main.rs:686
+#: crates/parabolic-macos/src/views/main.rs:327
+#: crates/parabolic-windows/src/views/main.rs:690
 #, fuzzy
 msgid "No Update Available"
 msgstr "Доступне нове оновлення"
@@ -567,29 +805,16 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:470
 #: crates/parabolic-macos/src/delegate.rs:357
-#: crates/parabolic-windows/src/views/main.rs:572
+#: crates/parabolic-windows/src/views/main.rs:576
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Репозиторій GitHub"
 
 #: crates/parabolic-linux/src/views/main.rs:471
 #: crates/parabolic-macos/src/delegate.rs:371
-#: crates/parabolic-windows/src/views/main.rs:580
+#: crates/parabolic-windows/src/views/main.rs:584
 msgid "Discussions"
 msgstr "Обговорення"
-
-#: crates/parabolic-linux/src/views/main.rs:480
-#: crates/parabolic-macos/src/views/main.rs:351
-#: crates/parabolic-windows/src/views/main.rs:775
-#, fuzzy
-msgid "Loading Debugging Information"
-msgstr "Копіювати інформацію для налагодження"
-
-#: crates/parabolic-linux/src/views/main.rs:481
-#: crates/parabolic-macos/src/views/main.rs:352
-#: crates/parabolic-windows/src/views/main.rs:776
-msgid "Scanning your environment…"
-msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:499
 msgctxt "Shortcut"
@@ -606,21 +831,21 @@ msgid "Quit"
 msgstr "Вийти"
 
 #: crates/parabolic-linux/src/views/main.rs:532
-#: crates/parabolic-macos/src/views/main.rs:378
-#: crates/parabolic-windows/src/views/keyring.rs:684
+#: crates/parabolic-macos/src/views/main.rs:381
+#: crates/parabolic-windows/src/views/keyring.rs:679
 #, fuzzy
 msgid "Loading Keyring"
 msgstr "Перейти Keyring"
 
 #: crates/parabolic-linux/src/views/main.rs:533
-#: crates/parabolic-macos/src/views/main.rs:379
-#: crates/parabolic-windows/src/views/keyring.rs:685
+#: crates/parabolic-macos/src/views/main.rs:382
+#: crates/parabolic-windows/src/views/keyring.rs:680
 msgid "Reading your saved passwords…"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:32
 #: crates/parabolic-macos/src/views/settings.rs:99
-#: crates/parabolic-windows/src/views/settings/discovery.rs:167
+#: crates/parabolic-windows/src/views/settings/discovery.rs:166
 #: crates/parabolic-windows/src/views/settings.rs:109
 #, fuzzy
 msgid "Discovery"
@@ -641,98 +866,95 @@ msgid "Advanced"
 msgstr "Розширені налаштування"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:46
-#: crates/parabolic-windows/src/views/settings/discovery.rs:171
-#: crates/parabolic-windows/src/views/settings/discovery.rs:178
-#, fuzzy
+#: crates/parabolic-windows/src/views/settings/discovery.rs:170
+#: crates/parabolic-windows/src/views/settings/discovery.rs:177
 msgid "Preferred Video Codec"
 msgstr "Переважний відеокодек"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:48
 #: crates/parabolic-macos/src/views/settings/discovery.rs:132
-#: crates/parabolic-windows/src/views/settings/discovery.rs:173
+#: crates/parabolic-windows/src/views/settings/discovery.rs:172
 msgid ""
 "Offer video formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:60
-#: crates/parabolic-windows/src/views/settings/discovery.rs:189
-#: crates/parabolic-windows/src/views/settings/discovery.rs:196
-#, fuzzy
+#: crates/parabolic-windows/src/views/settings/discovery.rs:188
+#: crates/parabolic-windows/src/views/settings/discovery.rs:195
 msgid "Preferred Frame Rate"
 msgstr "Бажана частота кадрів"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:62
 #: crates/parabolic-macos/src/views/settings/discovery.rs:142
-#: crates/parabolic-windows/src/views/settings/discovery.rs:191
+#: crates/parabolic-windows/src/views/settings/discovery.rs:190
 msgid ""
 "Offer video formats only with this frame rate, or fall back to all frame "
 "rates when none match."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:74
-#: crates/parabolic-windows/src/views/settings/discovery.rs:207
-#: crates/parabolic-windows/src/views/settings/discovery.rs:214
+#: crates/parabolic-windows/src/views/settings/discovery.rs:206
+#: crates/parabolic-windows/src/views/settings/discovery.rs:213
 #, fuzzy
 msgid "Preferred Audio Codec"
 msgstr "Переважний відеокодек"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:76
 #: crates/parabolic-macos/src/views/settings/discovery.rs:152
-#: crates/parabolic-windows/src/views/settings/discovery.rs:209
+#: crates/parabolic-windows/src/views/settings/discovery.rs:208
 msgid ""
 "Offer audio formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:88
-#: crates/parabolic-windows/src/views/settings/discovery.rs:225
-#: crates/parabolic-windows/src/views/settings/discovery.rs:232
-#, fuzzy
+#: crates/parabolic-windows/src/views/settings/discovery.rs:224
+#: crates/parabolic-windows/src/views/settings/discovery.rs:231
 msgid "Preferred Subtitle Format"
 msgstr "Бажаний формат субтитрів"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:90
 #: crates/parabolic-macos/src/views/settings/discovery.rs:164
-#: crates/parabolic-windows/src/views/settings/discovery.rs:227
+#: crates/parabolic-windows/src/views/settings/discovery.rs:226
 msgid ""
-"Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off "
-"embedding and use VTT when a video has none."
+"Save subtitles in this format (VTT for Any). SRV3 and TTML turn off "
+"embedding, and VTT is saved when a video lacks the chosen one."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:103
 #: crates/parabolic-macos/src/views/settings/discovery.rs:92
-#: crates/parabolic-windows/src/views/settings/discovery.rs:243
+#: crates/parabolic-windows/src/views/settings/discovery.rs:242
 msgid "Include Super Resolution Formats"
 msgstr "Включити формати з надвисокою роздільною здатністю"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:105
 #: crates/parabolic-macos/src/views/settings/discovery.rs:171
-#: crates/parabolic-windows/src/views/settings/discovery.rs:245
+#: crates/parabolic-windows/src/views/settings/discovery.rs:244
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:116
 #: crates/parabolic-macos/src/views/settings/discovery.rs:78
-#: crates/parabolic-windows/src/views/settings/discovery.rs:256
+#: crates/parabolic-windows/src/views/settings/discovery.rs:255
 msgid "Include Auto-Generated Subtitles"
 msgstr "Включати автоматично сгенеровані субтитри"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:118
 #: crates/parabolic-macos/src/views/settings/discovery.rs:178
-#: crates/parabolic-windows/src/views/settings/discovery.rs:258
+#: crates/parabolic-windows/src/views/settings/discovery.rs:257
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:130
 #: crates/parabolic-macos/src/views/settings/discovery.rs:106
-#: crates/parabolic-windows/src/views/settings/discovery.rs:270
+#: crates/parabolic-windows/src/views/settings/discovery.rs:269
 msgid "Use DeArrow"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:132
 #: crates/parabolic-macos/src/views/settings/discovery.rs:185
-#: crates/parabolic-windows/src/views/settings/discovery.rs:272
+#: crates/parabolic-windows/src/views/settings/discovery.rs:271
 msgid ""
 "Fetch community-written titles instead of the original titles of YouTube "
 "videos."
@@ -740,269 +962,267 @@ msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:143
 #: crates/parabolic-macos/src/views/settings/discovery.rs:85
-#: crates/parabolic-windows/src/views/settings/discovery.rs:282
+#: crates/parabolic-windows/src/views/settings/discovery.rs:281
 #, fuzzy
 msgid "Include Media ID in Title"
 msgstr "Включити Media ID у заголовок після перевірки"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:145
 #: crates/parabolic-macos/src/views/settings/discovery.rs:192
-#: crates/parabolic-windows/src/views/settings/discovery.rs:284
+#: crates/parabolic-windows/src/views/settings/discovery.rs:283
 #, fuzzy
 msgid "Add the media's ID to the end of its title."
 msgstr "Додати ідентифікатор медіа до його назви за замовчуванням"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:156
 #: crates/parabolic-macos/src/views/settings/discovery.rs:99
-#: crates/parabolic-windows/src/views/settings/discovery.rs:295
+#: crates/parabolic-windows/src/views/settings/discovery.rs:294
 msgid "Limit Filename Characters"
 msgstr "Обмежити символи у іменах файлів"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:158
 #: crates/parabolic-macos/src/views/settings/discovery.rs:199
-#: crates/parabolic-windows/src/views/settings/discovery.rs:297
+#: crates/parabolic-windows/src/views/settings/discovery.rs:296
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:169
 #: crates/parabolic-macos/src/views/settings/discovery.rs:71
-#: crates/parabolic-windows/src/views/settings/discovery.rs:307
+#: crates/parabolic-windows/src/views/settings/discovery.rs:306
 msgid "Flatten Playlists"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:171
 #: crates/parabolic-macos/src/views/settings/discovery.rs:206
-#: crates/parabolic-windows/src/views/settings/discovery.rs:309
+#: crates/parabolic-windows/src/views/settings/discovery.rs:308
 msgid ""
 "Discover playlists faster by skipping each video's formats, subtitles and "
 "other details."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:182
-#: crates/parabolic-linux/src/views/preferences/download.rs:153
-#: crates/parabolic-windows/src/views/settings/discovery.rs:319
-#: crates/parabolic-windows/src/views/settings/discovery.rs:328
-#: crates/parabolic-windows/src/views/settings/download.rs:271
-#: crates/parabolic-windows/src/views/settings/download.rs:280
+#: crates/parabolic-linux/src/views/preferences/download.rs:155
+#: crates/parabolic-windows/src/views/settings/discovery.rs:318
+#: crates/parabolic-windows/src/views/settings/discovery.rs:327
+#: crates/parabolic-windows/src/views/settings/download.rs:274
+#: crates/parabolic-windows/src/views/settings/download.rs:283
 #, fuzzy
 msgid "yt-dlp Arguments"
 msgstr "Завантажити знову"
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:184
 #: crates/parabolic-macos/src/views/settings/discovery.rs:216
-#: crates/parabolic-windows/src/views/settings/discovery.rs:321
+#: crates/parabolic-windows/src/views/settings/discovery.rs:320
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr "Вказати додаткові аргументи для передачі yt-dlp"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:40
-#: crates/parabolic-linux/src/views/preferences/download.rs:44
+#: crates/parabolic-linux/src/views/preferences/download.rs:42
+#: crates/parabolic-linux/src/views/preferences/download.rs:46
 #: crates/parabolic-macos/src/views/settings.rs:102
-#: crates/parabolic-windows/src/views/settings/download.rs:152
+#: crates/parabolic-windows/src/views/settings/download.rs:155
 #: crates/parabolic-windows/src/views/settings.rs:114
 msgid "Downloads"
 msgstr "Завантаження"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:53
-#: crates/parabolic-windows/src/views/settings/download.rs:156
-#: crates/parabolic-windows/src/views/settings/download.rs:163
+#: crates/parabolic-linux/src/views/preferences/download.rs:55
+#: crates/parabolic-windows/src/views/settings/download.rs:159
+#: crates/parabolic-windows/src/views/settings/download.rs:166
 #, fuzzy
 msgid "Max Number of Running Downloads"
 msgstr "Максимальна кількість активних завантажень"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:62
+#: crates/parabolic-linux/src/views/preferences/download.rs:64
 #: crates/parabolic-macos/src/views/settings/download.rs:67
-#: crates/parabolic-windows/src/views/settings/download.rs:181
-#: crates/parabolic-windows/src/views/settings/download.rs:195
+#: crates/parabolic-windows/src/views/settings/download.rs:184
+#: crates/parabolic-windows/src/views/settings/download.rs:198
 msgid "Limit Download Speed"
 msgstr "Обмежити швидкість завантаження"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:70
+#: crates/parabolic-linux/src/views/preferences/download.rs:72
 #: crates/parabolic-macos/src/views/settings/download.rs:89
-#: crates/parabolic-windows/src/views/settings/download.rs:189
+#: crates/parabolic-windows/src/views/settings/download.rs:192
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:91
+#: crates/parabolic-linux/src/views/preferences/download.rs:93
 #: crates/parabolic-macos/src/views/settings/download.rs:104
-#: crates/parabolic-windows/src/views/settings/download.rs:213
+#: crates/parabolic-windows/src/views/settings/download.rs:216
 #, fuzzy
 msgid "Prevent Suspend"
 msgstr "Запобігти призупиненню системи"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:93
+#: crates/parabolic-linux/src/views/preferences/download.rs:95
 #: crates/parabolic-macos/src/views/settings/download.rs:159
-#: crates/parabolic-windows/src/views/settings/download.rs:215
+#: crates/parabolic-windows/src/views/settings/download.rs:218
 #, fuzzy
 msgid "Keep your computer awake while downloads are running."
 msgstr "Запобігати переходу комп'ютера в режим сну під час виконання завантаж"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:104
+#: crates/parabolic-linux/src/views/preferences/download.rs:106
 #: crates/parabolic-macos/src/views/settings/download.rs:97
-#: crates/parabolic-windows/src/views/settings/download.rs:225
+#: crates/parabolic-windows/src/views/settings/download.rs:228
 msgid "Overwrite Existing Files"
 msgstr "Перезаписати наявні файли"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:114
+#: crates/parabolic-linux/src/views/preferences/download.rs:116
 #: crates/parabolic-macos/src/views/settings/download.rs:129
-#: crates/parabolic-windows/src/views/settings/download.rs:235
+#: crates/parabolic-windows/src/views/settings/download.rs:238
 #, fuzzy
 msgid "Use Part Files"
 msgstr "Використовувати пакетний файл"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:116
+#: crates/parabolic-linux/src/views/preferences/download.rs:118
 #: crates/parabolic-macos/src/views/settings/download.rs:171
-#: crates/parabolic-windows/src/views/settings/download.rs:237
+#: crates/parabolic-windows/src/views/settings/download.rs:240
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:127
+#: crates/parabolic-linux/src/views/preferences/download.rs:129
 #: crates/parabolic-macos/src/views/settings/download.rs:136
-#: crates/parabolic-windows/src/views/settings/download.rs:247
+#: crates/parabolic-windows/src/views/settings/download.rs:250
 #, fuzzy
 msgid "Use SponsorBlock"
 msgstr "Використовувати SponsorBlock для YouTube"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:129
+#: crates/parabolic-linux/src/views/preferences/download.rs:131
 #: crates/parabolic-macos/src/views/settings/download.rs:178
-#: crates/parabolic-windows/src/views/settings/download.rs:249
+#: crates/parabolic-windows/src/views/settings/download.rs:252
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:140
+#: crates/parabolic-linux/src/views/preferences/download.rs:142
 #: crates/parabolic-macos/src/views/settings/download.rs:122
-#: crates/parabolic-windows/src/views/settings/download.rs:259
+#: crates/parabolic-windows/src/views/settings/download.rs:262
 msgid "Translate Metadata and Chapters"
 msgstr "Перекласти метадані та розділи"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:142
+#: crates/parabolic-linux/src/views/preferences/download.rs:144
 #: crates/parabolic-macos/src/views/settings/download.rs:185
-#: crates/parabolic-windows/src/views/settings/download.rs:261
+#: crates/parabolic-windows/src/views/settings/download.rs:264
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:155
+#: crates/parabolic-linux/src/views/preferences/download.rs:157
 #: crates/parabolic-macos/src/views/settings/download.rs:195
-#: crates/parabolic-windows/src/views/settings/download.rs:273
+#: crates/parabolic-windows/src/views/settings/download.rs:276
 #, fuzzy
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr "Вказати додаткові аргументи для передачі yt-dlp"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:170
+#: crates/parabolic-linux/src/views/preferences/download.rs:172
 #: crates/parabolic-macos/src/views/settings.rs:108
-#: crates/parabolic-windows/src/views/settings/network.rs:107
+#: crates/parabolic-windows/src/views/settings/network.rs:108
 #: crates/parabolic-windows/src/views/settings.rs:129
 msgid "Network"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:175
-#: crates/parabolic-windows/src/views/settings/network.rs:111
-#: crates/parabolic-windows/src/views/settings/network.rs:118
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:177
+#: crates/parabolic-windows/src/views/settings/network.rs:112
+#: crates/parabolic-windows/src/views/settings/network.rs:119
 msgid "Cookies from Browser"
 msgstr "Файли cookie з браузера"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:177
+#: crates/parabolic-linux/src/views/preferences/download.rs:179
 #: crates/parabolic-macos/src/views/settings/network.rs:135
-#: crates/parabolic-windows/src/views/settings/network.rs:113
+#: crates/parabolic-windows/src/views/settings/network.rs:114
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:189
-#: crates/parabolic-linux/src/views/preferences/download.rs:367
-#: crates/parabolic-windows/src/views/settings/network.rs:88
-#: crates/parabolic-windows/src/views/settings/network.rs:130
+#: crates/parabolic-linux/src/views/preferences/download.rs:191
+#: crates/parabolic-linux/src/views/preferences/download.rs:369
+#: crates/parabolic-windows/src/views/settings/network.rs:87
+#: crates/parabolic-windows/src/views/settings/network.rs:131
 #, fuzzy
 msgid "Cookies File"
 msgstr "Файл cookie"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:191
+#: crates/parabolic-linux/src/views/preferences/download.rs:193
 #: crates/parabolic-macos/src/views/settings/network.rs:145
-#: crates/parabolic-windows/src/views/settings/network.rs:132
+#: crates/parabolic-windows/src/views/settings/network.rs:133
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:200
-#: crates/parabolic-linux/src/views/preferences/download.rs:401
+#: crates/parabolic-linux/src/views/preferences/download.rs:202
+#: crates/parabolic-linux/src/views/preferences/download.rs:403
 #: crates/parabolic-macos/src/views/settings/network.rs:113
-#: crates/parabolic-windows/src/views/settings/network.rs:147
+#: crates/parabolic-windows/src/views/settings/network.rs:148
 msgid "No file selected"
 msgstr "Файл не вибрано"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:210
-#: crates/parabolic-windows/src/views/settings/network.rs:155
-#: crates/parabolic-windows/src/views/settings/network.rs:162
+#: crates/parabolic-linux/src/views/preferences/download.rs:212
+#: crates/parabolic-windows/src/views/settings/network.rs:156
+#: crates/parabolic-windows/src/views/settings/network.rs:163
 msgid "Browse"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:214
+#: crates/parabolic-linux/src/views/preferences/download.rs:216
 #: crates/parabolic-macos/src/views/settings/network.rs:58
-#: crates/parabolic-windows/src/views/settings/network.rs:164
-#: crates/parabolic-windows/src/views/settings/network.rs:174
+#: crates/parabolic-windows/src/views/settings/network.rs:165
+#: crates/parabolic-windows/src/views/settings/network.rs:175
 #, fuzzy
 msgid "Clear"
 msgstr "Чисто"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:241
+#: crates/parabolic-linux/src/views/preferences/download.rs:243
 #: crates/parabolic-macos/src/views/settings/network.rs:155
-#: crates/parabolic-windows/src/views/settings/network.rs:182
+#: crates/parabolic-windows/src/views/settings/network.rs:183
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:245
-#: crates/parabolic-linux/src/views/preferences/download.rs:257
-#: crates/parabolic-windows/src/views/settings/network.rs:180
-#: crates/parabolic-windows/src/views/settings/network.rs:189
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:247
+#: crates/parabolic-linux/src/views/preferences/download.rs:259
+#: crates/parabolic-windows/src/views/settings/network.rs:181
+#: crates/parabolic-windows/src/views/settings/network.rs:190
 msgid "Proxy URL"
 msgstr "Проксі URL"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:272
+#: crates/parabolic-linux/src/views/preferences/download.rs:274
 #: crates/parabolic-macos/src/views/settings.rs:95
-#: crates/parabolic-windows/src/views/settings/aria2.rs:82
+#: crates/parabolic-windows/src/views/settings/aria2.rs:85
 #: crates/parabolic-windows/src/views/settings.rs:134
 #, fuzzy
 msgid "aria2"
 msgstr "aria2c"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:277
+#: crates/parabolic-linux/src/views/preferences/download.rs:279
 #: crates/parabolic-macos/src/views/settings/aria2.rs:39
-#: crates/parabolic-windows/src/views/settings/aria2.rs:86
+#: crates/parabolic-windows/src/views/settings/aria2.rs:89
 msgid "Use aria2c"
 msgstr "Використовувати aria2c"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:279
+#: crates/parabolic-linux/src/views/preferences/download.rs:281
 #: crates/parabolic-macos/src/views/settings/aria2.rs:123
-#: crates/parabolic-windows/src/views/settings/aria2.rs:88
+#: crates/parabolic-windows/src/views/settings/aria2.rs:91
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:289
-#: crates/parabolic-windows/src/views/settings/aria2.rs:97
-#: crates/parabolic-windows/src/views/settings/aria2.rs:107
+#: crates/parabolic-linux/src/views/preferences/download.rs:291
+#: crates/parabolic-windows/src/views/settings/aria2.rs:100
+#: crates/parabolic-windows/src/views/settings/aria2.rs:110
 #, fuzzy
 msgid "Max Connections per Server"
 msgstr "Максимальна кількість з'єднань на сервер (-x)"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:291
+#: crates/parabolic-linux/src/views/preferences/download.rs:293
 #: crates/parabolic-macos/src/views/settings/aria2.rs:130
-#: crates/parabolic-windows/src/views/settings/aria2.rs:99
+#: crates/parabolic-windows/src/views/settings/aria2.rs:102
 #, fuzzy
 msgid "The most connections opened to one server at once."
 msgstr ""
 "Максимальна кількість з'єднань з одним сервером для кожного завантаження."
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:305
-#: crates/parabolic-windows/src/views/settings/aria2.rs:124
-#: crates/parabolic-windows/src/views/settings/aria2.rs:134
+#: crates/parabolic-linux/src/views/preferences/download.rs:307
+#: crates/parabolic-windows/src/views/settings/aria2.rs:127
+#: crates/parabolic-windows/src/views/settings/aria2.rs:137
 #, fuzzy
 msgid "Minimum Split Size (MiB)"
 msgstr "Мінімальний розмір розділення (-k)"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:307
+#: crates/parabolic-linux/src/views/preferences/download.rs:309
 #: crates/parabolic-macos/src/views/settings/aria2.rs:137
-#: crates/parabolic-windows/src/views/settings/aria2.rs:126
+#: crates/parabolic-windows/src/views/settings/aria2.rs:129
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
@@ -1022,24 +1242,22 @@ msgstr ""
 #: crates/parabolic-linux/src/views/preferences/general.rs:45
 #: crates/parabolic-windows/src/views/settings/window.rs:66
 #: crates/parabolic-windows/src/views/settings/window.rs:70
-#, fuzzy
 msgid "Theme"
 msgstr "Стиль"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:59
 #: crates/parabolic-linux/src/views/preferences/general.rs:89
 #: crates/parabolic-macos/src/views/settings.rs:115
-#: crates/parabolic-windows/src/views/settings/language.rs:66
 #: crates/parabolic-windows/src/views/settings/language.rs:69
-#: crates/parabolic-windows/src/views/settings/language.rs:76
+#: crates/parabolic-windows/src/views/settings/language.rs:72
+#: crates/parabolic-windows/src/views/settings/language.rs:79
 #: crates/parabolic-windows/src/views/settings.rs:104
-#, fuzzy
 msgid "Language"
 msgstr "Мова"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:90
 #: crates/parabolic-macos/src/views/settings/language.rs:66
-#: crates/parabolic-windows/src/views/settings/language.rs:70
+#: crates/parabolic-windows/src/views/settings/language.rs:73
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "Перезапустіть застосунок, щоб розблокувати keyring."
@@ -1054,13 +1272,12 @@ msgstr "Історія"
 #: crates/parabolic-linux/src/views/preferences/general.rs:116
 #: crates/parabolic-windows/src/views/settings/history.rs:62
 #: crates/parabolic-windows/src/views/settings/history.rs:66
-#, fuzzy
 msgid "Download History Length"
 msgstr "Довжина історії завантажень"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:130
 #: crates/parabolic-macos/src/views/settings.rs:118
-#: crates/parabolic-windows/src/views/settings/update.rs:67
+#: crates/parabolic-windows/src/views/settings/update.rs:70
 #: crates/parabolic-windows/src/views/settings.rs:139
 #, fuzzy
 msgid "Updates"
@@ -1068,42 +1285,42 @@ msgstr "Оновити"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:135
 #: crates/parabolic-macos/src/views/settings/update.rs:27
-#: crates/parabolic-windows/src/views/settings/update.rs:71
+#: crates/parabolic-windows/src/views/settings/update.rs:74
 msgid "Automatically Check for Updates"
 msgstr "Автоматично перевіряти оновлення"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:145
 #: crates/parabolic-macos/src/views/settings/update.rs:34
-#: crates/parabolic-windows/src/views/settings/update.rs:82
+#: crates/parabolic-windows/src/views/settings/update.rs:85
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "Перевірити наявність оновлень"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:147
 #: crates/parabolic-macos/src/views/settings/update.rs:51
-#: crates/parabolic-windows/src/views/settings/update.rs:84
+#: crates/parabolic-windows/src/views/settings/update.rs:87
 msgid ""
 "Include preview versions of the app and its dependencies, such as yt-dlp "
 "nightly builds."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:94
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:299
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:300
 #, fuzzy
 msgid "Postprocessor"
 msgstr "Обробка"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:97
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:308
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:309
 #, fuzzy
 msgid "Executable"
 msgstr "Ввімкнути"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:101
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:301
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:306
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:214
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:307
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:215
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:319
 #, fuzzy
 msgid "Arguments"
 msgstr "Нові облікові дані"
@@ -1114,162 +1331,162 @@ msgstr "Обробка"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:191
 #: crates/parabolic-macos/src/views/settings.rs:111
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:463
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:464
 #: crates/parabolic-windows/src/views/settings.rs:119
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Обробка"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:200
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:467
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:476
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:477
 #, fuzzy
 msgid "FFmpeg Threads"
 msgstr "Аргументи FFmpeg"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:202
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:498
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:469
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:499
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:470
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:444
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:491
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:445
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
 msgid "Embed Metadata"
 msgstr "Вставити метадані"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:214
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:505
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:493
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:506
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:494
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:225
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:465
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:503
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:466
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
 msgid "Remove Source Data"
 msgstr "Вилучити вихідні дані"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:227
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:512
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:505
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:513
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:506
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:238
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:458
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:517
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:459
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
 msgid "Embed Thumbnails"
 msgstr "Вбудовані ескізи"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:240
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:519
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:519
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:520
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:520
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:246
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:430
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:527
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:431
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
 msgid "Crop Audio Thumbnails"
 msgstr "Обрізати мініатюри аудіо"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:248
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:525
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:529
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:526
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:530
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr ""
 "Якщо увімкнено, Parabolic обрізає ескізи аудіофайлів до квадратної форми."
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:265
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:437
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:542
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:438
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
 msgid "Embed Chapters"
 msgstr "Вставити розділи"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:267
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:532
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:544
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:533
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:545
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:278
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:451
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:554
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:452
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
 msgid "Embed Subtitles"
 msgstr "Вбудовані субтитри"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:280
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:539
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:556
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:540
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:557
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:303
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:314
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:315
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:217
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:340
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:283
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:284
 #, fuzzy
 msgid "Edit Argument"
 msgstr "Нові облікові дані"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:341
-#: crates/parabolic-windows/src/views/keyring.rs:677
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:346
+#: crates/parabolic-windows/src/views/keyring.rs:672
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
 msgid "Save"
 msgstr "Зберегти"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:357
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:128
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:129
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:283
 #, fuzzy
 msgid "New Argument"
 msgstr "Нові облікові дані"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:429
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:660
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:354
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:661
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:353
 #, fuzzy
 msgid "Remove Argument?"
 msgstr "Видалити аргумент?"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:431
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:358
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:663
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:357
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:528
 #: crates/parabolic-macos/src/delegate.rs:178
-#: crates/parabolic-windows/src/views/keyring.rs:488
-#: crates/parabolic-windows/src/views/keyring.rs:493
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:242
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
+#: crates/parabolic-windows/src/views/keyring.rs:489
+#: crates/parabolic-windows/src/views/keyring.rs:494
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:243
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
 msgid "Edit"
 msgstr "Редагувати"
 
 #: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:271
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:272
 #, fuzzy
 msgid "No saved arguments"
 msgstr "Немає аргументів"
 
 #: crates/parabolic-macos/src/controls/markdown.rs:276
 #: crates/parabolic-macos/src/delegate.rs:203
-#: crates/parabolic-windows/src/views/main.rs:765
+#: crates/parabolic-windows/src/views/main.rs:769
 msgid "Copy"
 msgstr ""
 
@@ -1372,8 +1589,8 @@ msgid "Keyring…"
 msgstr "Зв'язка ключів"
 
 #: crates/parabolic-macos/src/delegate.rs:288
-#: crates/parabolic-windows/src/views/main.rs:524
-#: crates/parabolic-windows/src/views/main.rs:549
+#: crates/parabolic-windows/src/views/main.rs:528
+#: crates/parabolic-windows/src/views/main.rs:553
 msgid "Developer"
 msgstr ""
 
@@ -1390,132 +1607,122 @@ msgid "Bring All to Front"
 msgstr ""
 
 #: crates/parabolic-macos/src/delegate.rs:339
-#: crates/parabolic-windows/src/views/main.rs:557
-#: crates/parabolic-windows/src/views/main.rs:598
+#: crates/parabolic-windows/src/views/main.rs:561
+#: crates/parabolic-windows/src/views/main.rs:602
 msgid "Help"
 msgstr "Допомога"
 
 #: crates/parabolic-macos/src/delegate.rs:349
-#: crates/parabolic-windows/src/views/main.rs:585
+#: crates/parabolic-windows/src/views/main.rs:589
 #, fuzzy
 msgid "View Debugging Information"
 msgstr "Копіювати інформацію для налагодження"
 
-#: crates/parabolic-macos/src/delegate.rs:364
-#: crates/parabolic-windows/src/views/main.rs:576
-msgid "Report a Bug"
-msgstr "Повідомити про помилку"
-
-#: crates/parabolic-macos/src/views/keyring.rs:224
-#: crates/parabolic-macos/src/views/keyring.rs:228
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:248
+#: crates/parabolic-macos/src/views/keyring.rs:225
+#: crates/parabolic-macos/src/views/keyring.rs:229
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:249
 #, fuzzy
 msgid "Required"
 msgstr "Пароль"
 
-#: crates/parabolic-macos/src/views/keyring.rs:230
-#: crates/parabolic-windows/src/views/keyring.rs:634
+#: crates/parabolic-macos/src/views/keyring.rs:231
+#: crates/parabolic-windows/src/views/keyring.rs:631
 msgid "https://example.com"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:233
+#: crates/parabolic-macos/src/views/keyring.rs:234
 #, fuzzy
 msgid "Optional"
 msgstr "Опції"
 
-#: crates/parabolic-macos/src/views/keyring.rs:237
-#: crates/parabolic-macos/src/views/keyring.rs:379
-#: crates/parabolic-macos/src/views/keyring.rs:1043
-#: crates/parabolic-windows/src/views/keyring.rs:600
+#: crates/parabolic-macos/src/views/keyring.rs:238
+#: crates/parabolic-macos/src/views/keyring.rs:378
+#: crates/parabolic-macos/src/views/keyring.rs:1042
+#: crates/parabolic-windows/src/views/keyring.rs:597
 #, fuzzy
 msgid "Show Password"
 msgstr "Новий пароль"
 
-#: crates/parabolic-macos/src/views/keyring.rs:266
-#: crates/parabolic-windows/src/views/keyring.rs:662
-msgid "A credential with that name already exists."
-msgstr "Облікові дані з таким ім'ям вже існують."
-
-#: crates/parabolic-macos/src/views/keyring.rs:277
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:272
+#: crates/parabolic-macos/src/views/keyring.rs:276
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:273
 #, fuzzy
 msgid "Name:"
 msgstr "Ім'я"
 
-#: crates/parabolic-macos/src/views/keyring.rs:278
+#: crates/parabolic-macos/src/views/keyring.rs:277
 msgid "Icon:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:279
+#: crates/parabolic-macos/src/views/keyring.rs:278
 #, fuzzy
 msgid "User Name:"
 msgstr "Ім'я користувача"
 
-#: crates/parabolic-macos/src/views/keyring.rs:280
+#: crates/parabolic-macos/src/views/keyring.rs:279
 #, fuzzy
 msgid "Password:"
 msgstr "Пароль"
 
-#: crates/parabolic-macos/src/views/keyring.rs:281
+#: crates/parabolic-macos/src/views/keyring.rs:280
 msgid "URL:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:282
+#: crates/parabolic-macos/src/views/keyring.rs:281
 msgid "Note:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:283
+#: crates/parabolic-macos/src/views/keyring.rs:282
 msgid "Created:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:284
+#: crates/parabolic-macos/src/views/keyring.rs:283
 #, fuzzy
 msgid "Modified:"
 msgstr "Змінити"
 
-#: crates/parabolic-macos/src/views/keyring.rs:373
-#: crates/parabolic-windows/src/views/keyring.rs:598
+#: crates/parabolic-macos/src/views/keyring.rs:372
+#: crates/parabolic-windows/src/views/keyring.rs:595
 #, fuzzy
 msgid "Hide Password"
 msgstr "Встановити пароль"
 
-#: crates/parabolic-macos/src/views/keyring.rs:597
+#: crates/parabolic-macos/src/views/keyring.rs:596
 msgid "Saved credentials can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:75
+#: crates/parabolic-macos/src/views/main.rs:76
 msgid "Update"
 msgstr "Оновити"
 
-#: crates/parabolic-macos/src/views/main.rs:81
-#: crates/parabolic-windows/src/views/main.rs:506
+#: crates/parabolic-macos/src/views/main.rs:82
+#: crates/parabolic-windows/src/views/main.rs:510
 #, fuzzy
 msgid "Checking for updates…"
 msgstr "Перевірити наявність оновлень"
 
-#: crates/parabolic-macos/src/views/main.rs:148
+#: crates/parabolic-macos/src/views/main.rs:150
 #, fuzzy
 msgid "Unable to open the disk image"
 msgstr "Не вдалося скинути keyring."
 
-#: crates/parabolic-macos/src/views/main.rs:159
-#: crates/parabolic-windows/src/views/main.rs:684
+#: crates/parabolic-macos/src/views/main.rs:162
+#: crates/parabolic-windows/src/views/main.rs:688
 #, fuzzy, c++-format
 msgid "{0} Updated"
 msgstr "Оновити"
 
-#: crates/parabolic-macos/src/views/main.rs:165
-#: crates/parabolic-windows/src/views/main.rs:691
-#, fuzzy, c++-format
+#: crates/parabolic-macos/src/views/main.rs:168
+#: crates/parabolic-windows/src/views/main.rs:695
+#, c++-format
 msgid "{0} was updated to {1}."
-msgstr "Оновити"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:212
-#: crates/parabolic-windows/src/views/main.rs:494
+#: crates/parabolic-macos/src/views/main.rs:215
+#: crates/parabolic-windows/src/views/main.rs:498
 msgid "Preview"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:275
+#: crates/parabolic-macos/src/views/main.rs:278
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
@@ -1523,14 +1730,14 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:328
-#: crates/parabolic-windows/src/views/main.rs:697
+#: crates/parabolic-macos/src/views/main.rs:331
+#: crates/parabolic-windows/src/views/main.rs:701
 msgctxt "AppName"
 msgid "You are running the latest version of Parabolic and its dependencies."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:360
-#: crates/parabolic-windows/src/views/main.rs:763
+#: crates/parabolic-macos/src/views/main.rs:363
+#: crates/parabolic-windows/src/views/main.rs:767
 #, fuzzy
 msgid "Debugging Information"
 msgstr "Копіювати інформацію для налагодження"
@@ -1601,41 +1808,30 @@ msgstr "Файл cookie"
 msgid "Proxy URL:"
 msgstr "Проксі URL"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:273
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:274
 #, fuzzy
 msgid "Postprocessor:"
 msgstr "Обробка"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:274
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:275
 #, fuzzy
 msgid "Executable:"
 msgstr "Ввімкнути"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:275
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:276
 #, fuzzy
 msgid "Arguments:"
 msgstr "Нові облікові дані"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:483
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:484
 #, fuzzy
 msgid "Arguments…"
 msgstr "Нові облікові дані"
 
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:494
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:495
 #, fuzzy
 msgid "FFmpeg Threads:"
 msgstr "Аргументи FFmpeg"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:792
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
-#, fuzzy
-msgid "An argument with that name already exists."
-msgstr "Облікові дані з таким ім'ям вже існують."
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:795
-#, fuzzy
-msgid "An argument with that name does not exist."
-msgstr "Облікові дані з таким ім'ям вже існують."
 
 #: crates/parabolic-macos/src/views/settings/window.rs:40
 #, fuzzy
@@ -1650,55 +1846,54 @@ msgstr "Увімкнено"
 msgid "Off"
 msgstr "Вимкнено"
 
-#: crates/parabolic-windows/src/views/keyring.rs:417
+#: crates/parabolic-windows/src/views/keyring.rs:418
 msgid "Save usernames and passwords for sites that require you to sign in."
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:462
+#: crates/parabolic-windows/src/views/keyring.rs:463
 #, c++-format
 msgid "Created: {0}"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:467
-#, fuzzy, c++-format
+#: crates/parabolic-windows/src/views/keyring.rs:468
+#, c++-format
 msgid "Modified: {0}"
-msgstr "Змінити"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:523
-#, fuzzy
+#: crates/parabolic-windows/src/views/keyring.rs:520
 msgid "Edit Credential"
-msgstr "Додати облікові дані"
+msgstr "Редагувати облікові дані"
 
-#: crates/parabolic-windows/src/views/keyring.rs:544
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
+#: crates/parabolic-windows/src/views/keyring.rs:541
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:292
 #, fuzzy
 msgid "Enter a name"
 msgstr "Введіть ім'я користувача тут"
 
-#: crates/parabolic-windows/src/views/keyring.rs:569
+#: crates/parabolic-windows/src/views/keyring.rs:566
 #, fuzzy
 msgid "Enter a username"
 msgstr "Введіть ім'я користувача тут"
 
-#: crates/parabolic-windows/src/views/keyring.rs:583
+#: crates/parabolic-windows/src/views/keyring.rs:580
 #, fuzzy
 msgid "Enter a password"
 msgstr "Введіть пароль тут"
 
-#: crates/parabolic-windows/src/views/keyring.rs:645
+#: crates/parabolic-windows/src/views/keyring.rs:642
 #, fuzzy
 msgid "Enter a note"
 msgstr "Введіть URL-адресу медіа"
 
-#: crates/parabolic-windows/src/views/main.rs:617
+#: crates/parabolic-windows/src/views/main.rs:621
 msgid "Home"
 msgstr "Головна"
 
-#: crates/parabolic-windows/src/views/main.rs:628
+#: crates/parabolic-windows/src/views/main.rs:632
 msgid "Settings"
 msgstr "Налаштування"
 
-#: crates/parabolic-windows/src/views/main.rs:708
+#: crates/parabolic-windows/src/views/main.rs:712
 #, fuzzy
 msgid "About"
 msgstr "Про додаток"
@@ -1711,149 +1906,15 @@ msgid ""
 msgstr ""
 
 #, fuzzy
-#~ msgid "An argument with that name already exists"
-#~ msgstr "Облікові дані з таким ім'ям вже існують."
-
-#~ msgid "Apply"
-#~ msgstr "Застосувати"
+#~ msgid "The download failed."
+#~ msgstr "Завантаження завершено"
 
 #, fuzzy
-#~ msgid "Translation"
-#~ msgstr "Мова перекладу"
-
-#, fuzzy
-#~ msgid "Search…"
-#~ msgstr "Пошук..."
-
-#~ msgid "Back"
-#~ msgstr "Назад"
-
-#, fuzzy
-#~ msgid "Removing Credential"
-#~ msgstr "Облікові дані Keyring"
-
-#, fuzzy
-#~ msgid "Saving Credential"
-#~ msgstr "Облікові дані Keyring"
-
-#, fuzzy
-#~ msgid "Loading Credential"
-#~ msgstr "Редагувати облікові дані"
-
-#, fuzzy
-#~ msgid "Files"
-#~ msgstr "Файл"
-
-#, fuzzy
-#~ msgid "The arguments of the argument cannot be empty"
-#~ msgstr "Ім'я облікових даних не може бути порожнім."
-
-#, fuzzy
-#~ msgid "The name of the argument cannot be empty"
-#~ msgstr "Ім'я облікових даних не може бути порожнім."
-
-#, fuzzy
-#~ msgid "Postprocessing Arguments"
-#~ msgstr "Потоки постобробки"
-
-#, fuzzy, c++-format
-#~ msgid "What's New? ({0})"
-#~ msgstr "Версія: {0}"
-
-#, fuzzy
-#~ msgid "Loading"
-#~ msgstr "Завантаження"
-
-#, fuzzy
-#~ msgid "Update Downloaded"
-#~ msgstr "Минулі завантаження"
-
-#~ msgid "Close"
-#~ msgstr "Закрити"
-
-#, fuzzy
-#~ msgid "Please Wait"
-#~ msgstr "Будь ласка, зачекайте..."
-
-#, fuzzy
-#~ msgid "Checking for updates..."
-#~ msgstr "Перевірити наявність оновлень"
-
-#, fuzzy, c++-format
-#~ msgid "Downloading {0} update..."
-#~ msgstr "Завантаження"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "Downloading Parabolic update..."
-#~ msgstr "Завантаження"
-
-#, fuzzy
-#~ msgid "Downloading update..."
-#~ msgstr "Завантаження"
+#~ msgid "This unfinished download no longer exists."
+#~ msgstr "{} завершено завантаження"
 
 #~ msgid "Add Download"
 #~ msgstr "Додати завантаження"
-
-#, fuzzy
-#~ msgid "Control how downloads run."
-#~ msgstr "Для кожного завантаження"
-
-#, fuzzy
-#~ msgid "Edit…"
-#~ msgstr "Редагувати"
-
-#, fuzzy
-#~ msgid "Speed Limit (KiB/s):"
-#~ msgstr "Обмеження швидкості (КіБ/с)"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing video formats to show available to download"
-#~ msgstr ""
-#~ "Надавати перевагу цьому кодеку при розборі відеоформатів для відображення "
-#~ "доступних для завантаження"
-
-#~ msgid ""
-#~ "Prefer this codec when parsing audio formats to show available to download"
-#~ msgstr ""
-#~ "Надавати перевагу цьому кодеку при розборі аудіоформатів для відображення "
-#~ "доступних для завантаження"
-
-#~ msgid ""
-#~ "Prefer this frame rate when parsing video formats to show available to "
-#~ "download"
-#~ msgstr ""
-#~ "Віддавати перевагу цій частоті кадрів під час аналізу відеоформатів для "
-#~ "відображення доступних для завантаження"
-
-#~ msgid "Prefer this subtitle file format when downloading"
-#~ msgstr "Надавати перевагу цьому формату файлу субтитрів під час завантаж"
-
-#~ msgid ""
-#~ "Show auto-generated subtitles to download in addition to available "
-#~ "subtitles"
-#~ msgstr ""
-#~ "Показувати автоматично згенеровані субтитри для завантаження на додаток "
-#~ "до доступних"
-
-#~ msgid ""
-#~ "Show super (AI-scaled) resolution formats to download in addition to "
-#~ "regular formats"
-#~ msgstr ""
-#~ "Показувати формати суперроздільної здатності (з масштабуванням ШІ) для "
-#~ "завантаження на додаток до звичайних форматів"
-
-#, fuzzy
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr ""
-#~ "Обмежує символи в іменах файлів лише тими, що підтримуються Windows."
-
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "Треба перезавантажити додаток, щоб застосувати зміни"
-
-#, c++-format
-#~ msgid "{} items"
-#~ msgstr "{} елементів"
 
 #~ msgid "Media URL"
 #~ msgstr "URL-адреса медіа"
@@ -2025,6 +2086,10 @@ msgstr ""
 #~ msgstr "Облікові дані"
 
 #, fuzzy
+#~ msgid "Loading"
+#~ msgstr "Завантаження"
+
+#, fuzzy
 #~ msgid "Stop All Remaining"
 #~ msgstr "Зупинити все"
 
@@ -2080,6 +2145,12 @@ msgstr ""
 #~ msgid "User Interface"
 #~ msgstr "Інтерфейс користувача"
 
+#~ msgid "Translation Language"
+#~ msgstr "Мова перекладу"
+
+#~ msgid "An application restart is required for a change to take effect"
+#~ msgstr "Треба перезавантажити додаток, щоб застосувати зміни"
+
 #~ msgid "Update dependencies, such as yt-dlp, to beta versions"
 #~ msgstr "Оновити залежності, наприклад yt-dlp, до бета-верс"
 
@@ -2087,6 +2158,47 @@ msgstr ""
 #~ msgstr ""
 #~ "Час, протягом якого попередні завантаження зберігатимуться в історії "
 #~ "програми"
+
+#, fuzzy
+#~ msgid "Restrict characters in filenames to those supported only by Windows"
+#~ msgstr ""
+#~ "Обмежує символи в іменах файлів лише тими, що підтримуються Windows."
+
+#~ msgid ""
+#~ "Show auto-generated subtitles to download in addition to available "
+#~ "subtitles"
+#~ msgstr ""
+#~ "Показувати автоматично згенеровані субтитри для завантаження на додаток "
+#~ "до доступних"
+
+#~ msgid ""
+#~ "Show super (AI-scaled) resolution formats to download in addition to "
+#~ "regular formats"
+#~ msgstr ""
+#~ "Показувати формати суперроздільної здатності (з масштабуванням ШІ) для "
+#~ "завантаження на додаток до звичайних форматів"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing video formats to show available to download"
+#~ msgstr ""
+#~ "Надавати перевагу цьому кодеку при розборі відеоформатів для відображення "
+#~ "доступних для завантаження"
+
+#~ msgid ""
+#~ "Prefer this codec when parsing audio formats to show available to download"
+#~ msgstr ""
+#~ "Надавати перевагу цьому кодеку при розборі аудіоформатів для відображення "
+#~ "доступних для завантаження"
+
+#~ msgid "Prefer this subtitle file format when downloading"
+#~ msgstr "Надавати перевагу цьому формату файлу субтитрів під час завантаж"
+
+#~ msgid ""
+#~ "Prefer this frame rate when parsing video formats to show available to "
+#~ "download"
+#~ msgstr ""
+#~ "Віддавати перевагу цій частоті кадрів під час аналізу відеоформатів для "
+#~ "відображення доступних для завантаження"
 
 #~ msgid "Downloader"
 #~ msgstr "Завантажувач"
@@ -2100,6 +2212,9 @@ msgstr ""
 
 #~ msgid "Try to remove sponsored segments from videos"
 #~ msgstr "По можливості вирізати спонсорські сегменти з відео"
+
+#~ msgid "Speed Limit (KiB/s)"
+#~ msgstr "Обмеження швидкості (КіБ/с)"
 
 #~ msgid "Select Cookies File"
 #~ msgstr "Виберіть файл cookies"
@@ -2163,6 +2278,10 @@ msgstr ""
 
 #~ msgid "Limit the number of threads used by ffmpeg"
 #~ msgstr "Limit the number of threads used by ffmpeg"
+
+#, fuzzy
+#~ msgid "Postprocessing Arguments"
+#~ msgstr "Потоки постобробки"
 
 #~ msgid "Arguments will be shown for selection in the add download dialog"
 #~ msgstr ""
@@ -2289,8 +2408,8 @@ msgstr ""
 #~ msgid "Downloading update: {0}%"
 #~ msgstr "Завантаження"
 
-#~ msgid "Details"
-#~ msgstr "Деталі"
+#~ msgid "Close"
+#~ msgstr "Закрити"
 
 #, fuzzy
 #~ msgid ""
@@ -2351,9 +2470,6 @@ msgstr ""
 
 #~ msgid "Use manual credential"
 #~ msgstr "Використання облікових даних вручну"
-
-#~ msgid "The name of the credential cannot be empty"
-#~ msgstr "Ім'я облікових даних не може бути порожнім."
 
 #, fuzzy
 #~ msgid "Either the credential username or password must be set"
@@ -2489,8 +2605,12 @@ msgstr ""
 #~ msgstr "Системна"
 
 #, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "ПОМИЛКА: Файл вже існує, і переписування вимкнене."
+#~ msgid "The name of the argument cannot be empty"
+#~ msgstr "Ім'я облікових даних не може бути порожнім."
+
+#, fuzzy
+#~ msgid "The arguments of the argument cannot be empty"
+#~ msgstr "Ім'я облікових даних не може бути порожнім."
 
 #~ msgid "Starting download..."
 #~ msgstr "Розпочато завантаження..."
@@ -2584,6 +2704,9 @@ msgstr ""
 #~ msgid "Search..."
 #~ msgstr "Пошук..."
 
+#~ msgid "Please wait..."
+#~ msgstr "Будь ласка, зачекайте..."
+
 #, fuzzy
 #~ msgid "There are no downloads in your history"
 #~ msgstr "Коли всі завантаження завершаться"
@@ -2653,10 +2776,6 @@ msgstr ""
 #~ msgstr "Три місяці"
 
 #, fuzzy
-#~ msgid "There are no downloads added"
-#~ msgstr "Коли всі завантаження завершаться"
-
-#, fuzzy
 #~ msgid "Add a download to get started"
 #~ msgstr "Додайте облікові дані, щоб почати."
 
@@ -2674,16 +2793,6 @@ msgstr ""
 
 #~ msgid "Download Finished"
 #~ msgstr "Завантаження завершено"
-
-#~ msgid "{} has finished downloading"
-#~ msgstr "{} завершено завантаження"
-
-#, fuzzy
-#~ msgid "Download Failed"
-#~ msgstr "Завантаження завершено"
-
-#~ msgid "{} has finished with an error"
-#~ msgstr "{} завершено з помилкою"
 
 #, fuzzy
 #~ msgid "Unable to download yt-dlp update"
@@ -2760,6 +2869,9 @@ msgstr ""
 #~ msgid "Log copied to clipboard"
 #~ msgstr "Журнал завантажень скопійовано до буфера обміну."
 
+#~ msgid "{} items"
+#~ msgstr "{} елементів"
+
 #~ msgid ""
 #~ "{} needs a credential to download.\n"
 #~ "Please select or enter one to use."
@@ -2823,12 +2935,6 @@ msgstr ""
 #~ "Зміни до зберігання ключів не зберігаються на диску. Будь-які зміни "
 #~ "будуть втрачені, коли програма закриється."
 
-#~ msgid "The credential name cannot be empty."
-#~ msgstr "Ім'я облікових даних не може бути порожнім."
-
-#~ msgid "The provided url is invalid."
-#~ msgstr "Наданий URL є недійсним."
-
 #~ msgid "There was an unknown error adding the credential to the keyring."
 #~ msgstr "Сталася невідома помилка при додаванні облікових даних до Keyring."
 
@@ -2862,6 +2968,9 @@ msgstr ""
 
 #~ msgid "Safari"
 #~ msgstr "Safari"
+
+#~ msgid "Back"
+#~ msgstr "Назад"
 
 #~ msgid ""
 #~ "The update is downloading in the background and will start once it "
@@ -2907,9 +3016,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "No save folder selected"
 #~ msgstr "Файл не вибрано"
-
-#~ msgid "Enter file name here"
-#~ msgstr "Введіть назву тут"
 
 #, fuzzy
 #~ msgid "Enter start time here"
@@ -2967,6 +3073,9 @@ msgstr ""
 #~ msgid "Download Immediately After Validation"
 #~ msgstr "Завантажити одразу після перевірки"
 
+#~ msgid "Past Downloads"
+#~ msgstr "Минулі завантаження"
+
 #, fuzzy
 #~ msgid "No Download History"
 #~ msgstr "Довжина історії завантажень"
@@ -2979,6 +3088,9 @@ msgstr ""
 
 #~ msgid "Completed Notification Trigger"
 #~ msgstr "Показувати сповіщення про завершення"
+
+#~ msgid "For each download"
+#~ msgstr "Для кожного завантаження"
 
 #~ msgid "Verbose Logging"
 #~ msgstr "Детальне журналювання"
@@ -3161,6 +3273,9 @@ msgstr ""
 #~ "У поєднанні з показом сповіщень про завершення будуть показані, тільки "
 #~ "якщо вікно знаходиться у фоновому режимі."
 
+#~ msgid "Keyring Credential"
+#~ msgstr "Облікові дані Keyring"
+
 #~ msgid "Keyring Disabled"
 #~ msgstr "Keyring вимкнено"
 
@@ -3339,6 +3454,9 @@ msgstr ""
 
 #~ msgid "Hide the window instead of quitting if there are downloads running."
 #~ msgstr "Приховати вікно замість того, щоб вийти, якщо триває завантаження."
+
+#~ msgid "Apply"
+#~ msgstr "Застосувати"
 
 #~ msgid "Copied debug info to clipboard."
 #~ msgstr "Діагностичні дані скопійовано в буфер обміну."

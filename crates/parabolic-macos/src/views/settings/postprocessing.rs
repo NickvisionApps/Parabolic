@@ -26,6 +26,7 @@ use objc2_foundation::{
 };
 use parabolic_core::{
     config::Configure,
+    error::HumanError,
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
@@ -788,12 +789,7 @@ impl ArgumentsViewController {
                     None
                 }
                 Err(Error::EmptyArgs | Error::EmptyName) => None,
-                Err(Error::NameTaken) => Some(translation::_g(
-                    "An argument with that name already exists.",
-                )),
-                Err(Error::NotFound) => Some(translation::_g(
-                    "An argument with that name does not exist.",
-                )),
+                Err(error @ (Error::NameTaken | Error::NotFound)) => Some(error.description()),
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
                     None

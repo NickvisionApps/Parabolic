@@ -4,6 +4,7 @@ use crate::{
     process::CancellationToken,
     translation, update, ytdlp,
 };
+use parabolic_macros::HumanError;
 use semver::Version;
 use std::{
     env, fs, io,
@@ -56,16 +57,12 @@ pub enum DeploymentMode {
     Wsl,
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
 pub enum Error {
-    #[error("the cache directory could not be determined")]
-    CacheDirectory,
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error(transparent)]
     Deno(#[from] deno::Error),
-    #[error("the asset name is invalid")]
-    InvalidAsset,
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
@@ -143,14 +140,10 @@ pub fn download_update(
     match update.component() {
         update::Component::App => {
             let directory = dirs::cache_dir()
-                .ok_or(Error::CacheDirectory)?
+                .ok_or(update::Error::CacheDirectory)?
                 .join(REPO_OWNER)
                 .join(REPO_NAME);
-            let destination = directory.join(
-                Path::new(update.asset_name())
-                    .file_name()
-                    .ok_or(Error::InvalidAsset)?,
-            );
+            let destination = directory.join(update.asset_name());
             update::download_update(update, &directory, progress, cancellation_token)?
                 .persist(&destination)
                 .map_err(|error| error.error)?;

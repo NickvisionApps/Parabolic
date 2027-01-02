@@ -22,6 +22,7 @@ use objc2_foundation::{
     NSArray, NSDateFormatter, NSIndexSet, NSNotification, NSObjectProtocol, NSString, ns_string,
 };
 use parabolic_core::{
+    error::HumanError,
     keyring::{self, Credential},
     translation,
 };
@@ -262,9 +263,7 @@ define_class!(
             let [created_label, modified_label] =
                 [(); 2].map(|_| NSTextField::labelWithString(ns_string!(""), self.mtm()));
             let error_label = NSTextField::wrappingLabelWithString(
-                &NSString::from_str(&translation::_g(
-                    "A credential with that name already exists.",
-                )),
+                &NSString::from_str(&keyring::Error::NameTaken.description()),
                 self.mtm(),
             );
             error_label.setFont(Some(&NSFont::systemFontOfSize(

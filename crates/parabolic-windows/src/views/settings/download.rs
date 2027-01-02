@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+    },
+    helpers::traits::ViewExt,
 };
 use num_traits::ToPrimitive;
 use parabolic_core::{
@@ -9,8 +12,8 @@ use parabolic_core::{
 };
 use std::rc::Rc;
 use windows_reactor::{
-    Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
-    NumberBoxSpinButtonPlacementMode, TextBox, View, ViewContext,
+    Component, ComponentContext, HorizontalAlignment, NumberBox, NumberBoxSpinButtonPlacementMode,
+    TextBox, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -287,11 +290,10 @@ impl Component for DownloadView {
                     ),
                 ]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| DownloadViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| DownloadViewMessage::DialogClosed)),
         )
     }
 }

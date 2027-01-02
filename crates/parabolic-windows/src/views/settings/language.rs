@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsLayout},
+    },
+    helpers::traits::ViewExt,
 };
 use parabolic_core::{
     config::{self, Configure},
@@ -9,7 +12,7 @@ use parabolic_core::{
 use std::iter;
 use windows::{Globalization::Language, core::HSTRING};
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, View, ViewContext,
+    ComboBox, Component, ComponentContext, HorizontalAlignment, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -100,11 +103,10 @@ impl Component for TranslationView {
                         ),
                 )]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| TranslationViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| TranslationViewMessage::DialogClosed)),
         )
     }
 }

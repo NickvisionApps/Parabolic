@@ -3,6 +3,7 @@ use crate::{
         error::ErrorDialog, loading::LoadingDialog, markdown::MarkdownDialog,
         settings::ContentAlignment,
     },
+    helpers::traits::ViewExt,
     views::{
         home::HomePage,
         keyring::{KeyringPage, KeyringPageInput},
@@ -12,7 +13,9 @@ use crate::{
 use parabolic_core::{
     app,
     config::Configure,
-    debug, deno, process,
+    debug, deno,
+    error::Report,
+    process,
     tours::{self, Tour},
     translation, update,
     window::{self, Theme, WindowGeometry},
@@ -46,7 +49,7 @@ enum MainViewDialog {
     About,
     Changelog,
     Debug(String),
-    Error(String),
+    Error(Report),
     Loading,
     UpdateAvailable(Box<update::Release>),
     UpdateDownloading(Box<update::Release>, u64),
@@ -65,7 +68,7 @@ pub enum MainViewMessage {
     DialogClosed(ContentDialogResult),
     HelpMenuItemClicked(String),
     InfoBarClosed,
-    KeyringLoadFailed(String),
+    KeyringLoadFailed(Report),
     LegalDisclaimerClosed(ContentDialogResult),
     NavigationPaneBackRequested,
     NavigationPaneOpenChanged(bool),
@@ -74,9 +77,9 @@ pub enum MainViewMessage {
     ThemeChanged,
     UpdateChecked(Option<update::Release>),
     UpdateDownloaded(Box<update::Release>, PathBuf, process::CancellationToken),
-    UpdateDownloadFailed(String, process::CancellationToken),
+    UpdateDownloadFailed(Report, process::CancellationToken),
     UpdateDownloadProgressed(u64, process::CancellationToken),
-    UpdateError(String),
+    UpdateError(Report),
     WindowPlacementChanged(WindowPlacement),
     WindowResized(f64),
 }
@@ -98,7 +101,7 @@ pub struct MainView {
     navigation_current_page: MainViewPage,
     navigation_page_history: Vec<MainViewPage>,
     navigation_pane_open: bool,
-    pending_errors: VecDeque<String>,
+    pending_errors: VecDeque<Report>,
     pending_update: Option<Box<update::Release>>,
     show_legal_disclaimer: bool,
     update_requested: bool,
@@ -116,13 +119,13 @@ impl MainView {
         self.checking_for_updates = true;
         context.spawn_background(|_| match app::check_for_updates() {
             Ok(release) => MainViewMessage::UpdateChecked(release),
-            Err(error) => MainViewMessage::UpdateError(error.to_string()),
+            Err(error) => MainViewMessage::UpdateError(Report::from(&error)),
         });
     }
 
     fn complete_changelog_tour(&mut self) {
         if let Err(error) = Tour::Changelog.complete() {
-            self.show_error(error.to_string());
+            self.show_error(&error);
         }
     }
 
@@ -133,7 +136,7 @@ impl MainView {
                 Clipboard::Flush().ok();
             })
         }) {
-            self.show_error(error.to_string());
+            self.show_error(Report::from_platform(&error));
         }
     }
 
@@ -157,7 +160,7 @@ impl MainView {
                 &token,
             ) {
                 Ok(path) => MainViewMessage::UpdateDownloaded(Box::new(update), path, token),
-                Err(error) => MainViewMessage::UpdateDownloadFailed(error.to_string(), token),
+                Err(error) => MainViewMessage::UpdateDownloadFailed(Report::from(&error), token),
             }
         });
         self.dialog = Some(MainViewDialog::UpdateDownloading(release, 0));
@@ -179,7 +182,7 @@ impl MainView {
         self.info_bar = None;
     }
 
-    fn on_keyring_load_failed(&mut self, error: String) {
+    fn on_keyring_load_failed(&mut self, error: Report) {
         self.go_back();
         self.show_error(error);
     }
@@ -189,7 +192,7 @@ impl MainView {
         if result == ContentDialogResult::Primary
             && let Err(error) = Tour::LegalDisclaimer.complete()
         {
-            self.show_error(error.to_string());
+            self.show_error(&error);
         }
     }
 
@@ -221,7 +224,7 @@ impl MainView {
         self.update_requested = false;
     }
 
-    fn on_update_download_failed(&mut self, error: String, token: &process::CancellationToken) {
+    fn on_update_download_failed(&mut self, error: Report, token: &process::CancellationToken) {
         if !token.is_cancelled() {
             self.dialog = Some(MainViewDialog::Error(error));
         }
@@ -249,7 +252,7 @@ impl MainView {
                     Ok(_) => {
                         _ = context.close_window();
                     }
-                    Err(error) => self.show_error(error.to_string()),
+                    Err(error) => self.show_error(&error),
                 }
             } else {
                 self.info_bar = Some(MainViewInfoBar::DependencyUpdated(release));
@@ -257,7 +260,7 @@ impl MainView {
         }
     }
 
-    fn on_update_error(&mut self, error: String) {
+    fn on_update_error(&mut self, error: Report) {
         if self.update_requested {
             self.show_error(error);
         }
@@ -275,7 +278,7 @@ impl MainView {
                 placement.maximized,
             ));
         }) {
-            self.show_error(error.to_string());
+            self.show_error(&error);
         }
     }
 
@@ -289,7 +292,7 @@ impl MainView {
 
     fn reset_tours(&mut self) {
         if let Err(error) = tours::clear_all() {
-            self.show_error(error.to_string());
+            self.show_error(&error);
         }
     }
 
@@ -298,7 +301,8 @@ impl MainView {
         context.spawn_background(|_| MainViewMessage::DebuggingInformationLoaded(debug::report()));
     }
 
-    fn show_error(&mut self, error: String) {
+    fn show_error(&mut self, error: impl Into<Report>) {
+        let error = error.into();
         if self.dialog.is_none() {
             self.dialog = Some(MainViewDialog::Error(error));
             return;
@@ -336,7 +340,7 @@ impl Component for MainView {
         };
         match Tour::LegalDisclaimer.is_completed() {
             Ok(complete) => this.show_legal_disclaimer = !complete,
-            Err(error) => this.show_error(error.to_string()),
+            Err(error) => this.show_error(&error),
         }
         match Tour::Changelog.is_completed_for_version() {
             Ok(true) => {}
@@ -345,7 +349,7 @@ impl Component for MainView {
                     this.dialog = Some(MainViewDialog::Changelog);
                 }
             }
-            Err(error) => this.show_error(error.to_string()),
+            Err(error) => this.show_error(&error),
         }
         match update::Options::load() {
             Ok(options) => {
@@ -353,7 +357,7 @@ impl Component for MainView {
                     this.check_for_updates(false, context);
                 }
             }
-            Err(error) => this.show_error(error.to_string()),
+            Err(error) => this.show_error(&error),
         }
         this
     }
@@ -767,10 +771,6 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(MainViewDialog::Error(ref error)) => ErrorDialog::new()
-                    .error(Some(error))
-                    .on_closed(context.callback(MainViewMessage::DialogClosed))
-                    .into(),
                 Some(MainViewDialog::Loading) => LoadingDialog::new()
                     .title(translation::_g("Loading Debugging Information"))
                     .description(translation::_g("Scanning your environment\u{2026}"))
@@ -827,7 +827,16 @@ impl Component for MainView {
                         .on_closed(context.callback(MainViewMessage::DialogClosed))
                         .into()
                 }
-                None => ContentDialog::new(),
+                None | Some(MainViewDialog::Error(_)) => ContentDialog::new(),
             })
+            .error_dialog(
+                ErrorDialog::new()
+                    .error(if let Some(MainViewDialog::Error(ref error)) = self.dialog {
+                        Some(error)
+                    } else {
+                        None
+                    })
+                    .on_closed(context.callback(MainViewMessage::DialogClosed)),
+            )
     }
 }

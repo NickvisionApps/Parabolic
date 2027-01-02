@@ -16,6 +16,7 @@ All types of contributions are encouraged and valued. See the [Table of Contents
 - [AI/LLM Policy](#aillm-policy)
 - [I Want To Contribute](#i-want-to-contribute)
   - [Reporting Bugs](#reporting-bugs)
+  - [Error Codes](#error-codes)
   - [Suggesting Enhancements/New Features](#suggesting-enhancements)
   - [Providing Translations](#providing-translations)
     - [Via Weblate](#via-weblate)
@@ -97,7 +98,10 @@ A good bug report shouldn't leave others needing to chase you up for more inform
 - See if other users have experienced (and potentially already solved) the same issue you are having, check if there is not already a bug report existing for your bug or error in both the [Discussions](https://github.com/NickvisionApps/Parabolic/discussions) and [Issues](https://github.com/NickvisionApps/Parabolic/issues) sections.
 - Collect information about the bug:
   - Debug information provided by the application
-    - Open About Parabolic → Debugging Information and copy the information to the clipboard to paste in your issue.
+    - Copy the information from one of these places and paste it in your issue:
+      - Windows: Help button → View Debugging Information
+      - macOS: Help menu → View Debugging Information
+      - Linux: Main Menu → About Parabolic → Troubleshooting → Debugging Information
   - Stack trace (Traceback)
     - Including any error messages thrown by the application
     - You may need to start the application via the terminal/console to receive an error message for a crash.
@@ -121,6 +125,57 @@ Once it has been opened:
 - The project team will label the issue accordingly.
 - A team member will try to reproduce the issue with your provided steps. If there are no reproduction steps or no obvious way to reproduce the issue, the team will ask you for those steps.
     - Bugs that are not able to be reproduced will not be addressed until they are reproduced. Therefore, it is important to include steps to speed up the fixing process.
+
+### Error Codes
+
+Every error the app shows has one of these codes. An error's details and full report carry the technical reason. Keep this table in step with `parabolic-core`.
+
+| Code | Message | Why it occurs | Shows "Report a Bug" |
+| --- | --- | --- | --- |
+| ARG-001 | Enter the arguments. | A custom argument is saved with no arguments | No |
+| ARG-002 | Enter a name for the argument. | A custom argument is saved with no name | No |
+| ARG-003 | An argument with that name already exists. | A custom argument is saved with a name already in use | No |
+| ARG-004 | An argument with that name does not exist. | The custom argument being edited or removed no longer exists | Yes |
+| DB-001 | The app's database version is incompatible with this release. | The database was last used by a newer version of the app | Yes |
+| DENO-001 | The Deno download's zip archive is damaged. | The Deno download has no regular `deno` file in its archive | Yes |
+| DEP-001 | A tool the app needs stopped with an error. | A tool exits with an error when asked for its version | Yes |
+| DEP-002 | A tool the app needs reported an unreadable version. | A tool reports a version that cannot be parsed | Yes |
+| DEP-003 | A tool the app needs did not report its version. | A tool prints no version | Yes |
+| DISC-001 | yt-dlp could not discover media at this address. | yt-dlp fails on a link | Yes |
+| DISC-002 | yt-dlp could not parse media at this address. | yt-dlp succeeds but returns no media data | Yes |
+| DISC-003 | The batch file has no links. | A batch file has no links | No |
+| DL-001 | yt-dlp could not download the media. | yt-dlp exits with an error while downloading | Yes |
+| DL-002 | A file with this name already exists and replacing files is turned off. | The file already exists and overwriting is off | No |
+| HIST-001 | This item is no longer in the history. | The history item being read or removed no longer exists | Yes |
+| HTTP-001 | Could not connect. Check your internet connection and proxy. | A request cannot connect or times out | No |
+| HTTP-002 | A request to a website failed. | A request fails for any other reason | Yes |
+| IO-001 | The app does not have permission to use a file or folder. | The system denies access to a file or folder | No |
+| IO-002 | There is not enough free disk space. | The disk is full | No |
+| IO-003 | A file or folder could not be read or saved. | Any other file or folder failure | Yes |
+| JSON-001 | Some data was not in the expected format. | JSON, such as a release list or saved settings, cannot be parsed | Yes |
+| KEY-001 | Enter a name for the credential. | A credential is saved with an empty name | No |
+| KEY-002 | Enter a password for the credential. | A credential is saved with an empty password | No |
+| KEY-003 | A credential with that name already exists. | A credential is saved with a name already in use | No |
+| KEY-004 | This credential no longer exists. | The credential being saved or removed no longer exists | Yes |
+| M3U-001 | A playlist file cannot be made for this file type. | A download with a generic file type is added to a playlist file | Yes |
+| M3U-002 | A file could not be added to the playlist file. | A file path cannot be written to a playlist file | Yes |
+| M3U-003 | Some files could not be added to the playlist file. | Two or more files cannot be added to a playlist file | Yes |
+| OS-001 | Your system could not complete this action. | A platform action fails, such as a file picker, the clipboard or opening a disk image | Yes |
+| PROC-001 | The action was cancelled. | A running task or update download is cancelled | No |
+| REC-001 | This download to recover could not be found. | The unfinished download being removed no longer exists | Yes |
+| SQL-001 | The app's saved data could not be read or changed. | The database fails, such as when it is read-only | Yes |
+| TEXT-001 | Some text could not be read. | A tool's version output is not valid UTF-8 | Yes |
+| UPD-001 | The folder for temporary files could not be found. | The system gives no cache folder for an update | Yes |
+| UPD-002 | The folder for app data could not be found. | The system gives no data folder for a yt-dlp or Deno update | Yes |
+| UPD-003 | The downloaded update is damaged. Try again. | A downloaded update does not match its checksum | Yes |
+| UPD-004 | Updates could not be looked up. | The repository to check for updates is invalid or unknown | Yes |
+| UPD-005 | The update cannot be checked for damage, so it was not used. | A release has no SHA-256 checksum | Yes |
+| VAULT-001 | Your system's password storage could not be used. | The system password store fails | Yes |
+| VER-001 | A version number could not be read. | The saved "What's New" version cannot be parsed | Yes |
+| VID-001 | A video height is not valid. | A resolution has a height that is not a number | Yes |
+| VID-002 | A video resolution is not valid. | A resolution is not in a recognized format | Yes |
+| VID-003 | A video width is not valid. | A resolution has a width that is not a number | Yes |
+| ZIP-001 | A downloaded archive could not be opened. | The Deno download cannot be unzipped | Yes |
 
 ### Suggesting Enhancements
 
@@ -216,6 +271,10 @@ A library containing all of the platform-independent logic of the app:
 - `src/translation.rs` => Loading translations and formatting translated messages.
 - `src/app.rs` => Information about the app (id, name, version, repository, etc...), app updates and how it was deployed (Flatpak, AppImage, macOS app bundle, etc...).
 - `src/debug.rs` => The debugging report that users paste into bug reports.
+
+##### crates/parabolic-macros
+
+The `Configure` derive for `parabolic-core`'s options and the `HumanError` derive that gives each of its errors a code and description.
 
 ##### crates/parabolic-app
 
@@ -339,7 +398,7 @@ Parabolic's code is formatted with [rustfmt](https://github.com/rust-lang/rustfm
 - Add unit tests for logic in `parabolic-core`, run with `cargo test`.
 - Declare every module as `pub mod`.
 - Write one `use` per crate, grouping its paths (`use std::{env, path::PathBuf};`).
-- Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror). Error messages are lowercase with no trailing punctuation.
+- Give each module in `parabolic-core` that can fail its own `Error` enum derived with [thiserror](https://github.com/dtolnay/thiserror) and `HumanError`. Error messages are lowercase with no trailing punctuation; each variant also gets a code and a plain-language description.
 - Wrap direct rusqlite errors in a transparent `Sqlite(#[from] rusqlite::Error)` variant, separately from errors returned by `database::connect()`.
 - Construct persisted records from SQLite rows with a private `from_row` constructor on the record type, shared by single-record and list queries.
 - Keep struct fields private and expose them through getters (`name()`) and setters (`set_name(...)`), which are always `pub`, as are `from_*` constructors.

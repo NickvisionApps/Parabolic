@@ -8,7 +8,7 @@ Before planning or changing code in a folder, read its guide.
 
 - `Cargo.toml`: the workspace root. `[workspace.package]` holds the app version, the single source of truth for `app::VERSION`. `default-members` is `parabolic-app` and `parabolic-core`, so a plain `cargo build` builds only the current platform's front end. Clippy lints go in `[workspace.lints.clippy]` at `deny`, which every crate inherits with `[lints]` `workspace = true`.
 - `.cargo/config.toml`: static CRT for MSVC and, on macOS, the `cargo run` runner `resources/macos/bundle.sh` and `MACOSX_DEPLOYMENT_TARGET`, kept equal to `LSMinimumSystemVersion` in `Info.plist` and `--minimum-deployment-target` in `bundle.sh`.
-- [`crates/parabolic-core`](crates/parabolic-core/AGENTS.md): the synchronous library with all app logic.
+- [`crates/parabolic-core`](crates/parabolic-core/AGENTS.md): the synchronous library with all app logic. Its derives are in [`parabolic-macros`](crates/parabolic-macros/AGENTS.md).
 - [`crates/parabolic-app`](crates/parabolic-app/AGENTS.md): the binary crate, `build.rs`, runtime paths, packaging and CI. Also read its guide before changing `resources/`, `.github/workflows/` or the app version.
 - [`crates/parabolic-linux`](crates/parabolic-linux/AGENTS.md), [`crates/parabolic-macos`](crates/parabolic-macos/AGENTS.md), [`crates/parabolic-windows`](crates/parabolic-windows/AGENTS.md): the native front ends.
 - [`resources/`](resources/AGENTS.md): data files, never kept in `src/`: the changelog, translations (`po/`, translated through Weblate), yt-dlp plugins, per-platform packaging files and app icons.
@@ -22,7 +22,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Match what the other front ends show and do, in each platform's own style. When it is unclear whether a difference is style or a mistake, or whether a change belongs on the others too, ask with the ask question tool first. Intended differences: Windows uses a plain dialog title and saves credentials from a dialog, while Linux and macOS dialogs keep an icon and save each field as it changes.
 - Use what the platform provides first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what that is.
 - Views live in `src/views/`, a module per window or view. A dialog or pane tied to one view lives in its module; a large view may be split into submodules.
-- Reusable pieces live in `src/controls/`. They may use `translation`, and include only generic dialogs that do not rely on app logic or settings.
+- Reusable pieces live in `src/controls/`. They may use `translation`, and include only generic dialogs that do not rely on app logic or settings. The exception is the error dialog, which owns Report a Bug.
 - Name `.rs` files with one word, without underscores. Group controls by subject (`controls/icon.rs`), not a file per control.
 - Show a loading dialog as soon as slow work starts, except keyring writes (`add`, `update`, `remove`). Never time or delay a call or its dialog.
 - Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`). Never import a translation function.
@@ -114,12 +114,12 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Put defaults in `impl Default` or `#[derive(Default)]`, and have an argumentless `new()` return `Self::default()`, never the reverse.
 - Read persisted settings when needed with `Configure::load` instead of keeping updated copies. Cached derived data reloads when settings change, except the translation catalog, which loads on first use, so a new language applies after a restart.
 - Every struct and enum derives `Debug`. Value enums (no or only `Copy` payloads) derive `Debug, Clone, Copy, PartialEq, Eq`. Add other derives only when needed, and remove them with their last use.
-- Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, VariantArray`.
+- Order derives `Debug, Clone, Copy, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, VariantArray, Configure`.
 
 ### Errors
 
 - Write `Result<T, io::Error>`, not `io::Result<T>`.
-- Front ends convert errors to text only to show them.
+- Front ends pass errors to their error control, which takes a core error or a `Report`, and never turn them into text. A screen that words an error in its own controls takes the text from its `description()`.
 
 ### Types
 

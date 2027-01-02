@@ -3,11 +3,12 @@ use crate::{
         error::ErrorDialog,
         settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
     },
-    helpers::traits::ComboBoxExt,
+    helpers::traits::{ComboBoxExt, ViewExt},
 };
 use num_traits::ToPrimitive;
 use parabolic_core::{
     config::{self, Configure},
+    error::HumanError,
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
@@ -327,9 +328,7 @@ impl Component for ArgumentsView {
                             .chain(self.name_taken.then(|| {
                                 View::from(
                                     TextBlock::new()
-                                        .text(translation::_g(
-                                            "An argument with that name already exists.",
-                                        ))
+                                        .text(Error::NameTaken.description())
                                         .font_size(12.0)
                                         .foreground(ThemeBrush::SystemCritical)
                                         .text_wrapping(TextWrapping::Wrap),
@@ -365,11 +364,13 @@ impl Component for ArgumentsView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(ArgumentsViewMessage::RemoveDialogClosed))
             } else {
-                ErrorDialog::new()
-                    .error(self.error.as_ref())
-                    .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed))
-                    .into()
+                ContentDialog::new()
             },
+        )
+        .error_dialog(
+            ErrorDialog::new()
+                .error(self.error.as_ref())
+                .on_closed(context.callback(|_| ArgumentsViewMessage::ErrorDialogClosed)),
         )
     }
 }
@@ -564,11 +565,10 @@ impl Component for PostprocessingView {
                     View::component::<ArgumentsView>(*alignment),
                 ]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| PostprocessingViewMessage::DialogClosed)),
         )
     }
 }

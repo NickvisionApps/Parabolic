@@ -6,7 +6,7 @@ AppKit through the `objc2` crates, `block2` and `dispatch2`.
 
 ## Module map
 
-- `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once, and is app-modal without a window. In `loadView` and what it calls, pass the main window: the view is in no window yet.
+- `src/controls/error.rs`: `ErrorAlert`, which reports every error and handles Report a Bug. `run` returns at once, and is app-modal without a window. In `loadView` and what it calls, pass the main window: the view is in no window yet.
 - `src/controls/icon.rs`: `IconPicker`, a button that picks an SF Symbol from a searchable popover and sends `iconSelected:` up the responder chain.
 - `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`. Work that needs it runs through `run_blocking`.
 - `src/controls/markdown.rs`: `MarkdownViewController`, the Markdown sheet. Only its titled button ends it with `NSModalResponseOK`; `set_action` replaces that with an action.

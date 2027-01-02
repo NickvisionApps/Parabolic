@@ -1,8 +1,9 @@
 use crate::database;
+use parabolic_macros::HumanError;
 use rusqlite::{OptionalExtension, params};
 use serde::{Serialize, de::DeserializeOwned};
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
 pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),
