@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:19-0500\n"
+"POT-Creation-Date: 2027-01-01 20:56-0500\n"
 "PO-Revision-Date: 2026-12-05 05:15+0000\n"
 "Last-Translator: Aniplup <aniplup@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,6 +19,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
+#: crates/parabolic-core/src/app.rs:128
+#, fuzzy
+msgid "Download web video and audio"
+msgstr "Baixeu vídeo i àudio de la web"
+
 #: crates/parabolic-core/src/audio.rs:28
 #: crates/parabolic-core/src/subtitle.rs:29
 #: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
@@ -29,59 +34,19 @@ msgstr "Qualsevol"
 msgid "Audio Description"
 msgstr "Descripció de l’àudio"
 
-#: crates/parabolic-core/src/cookies.rs:189
-#: crates/parabolic-core/src/file.rs:362
-#: crates/parabolic-core/src/postprocessing.rs:170
-#: crates/parabolic-core/src/postprocessing.rs:181
+#: crates/parabolic-core/src/cookies.rs:219
+#: crates/parabolic-core/src/file.rs:347
+#: crates/parabolic-core/src/postprocessing.rs:87
+#: crates/parabolic-core/src/postprocessing.rs:98
 msgid "None"
 msgstr "Cap"
 
-#: crates/parabolic-core/src/download.rs:636
-#, fuzzy, c++-format
-msgid "{0:.2f} GB/s"
-msgstr "{0:.2f} B/s"
-
-#: crates/parabolic-core/src/download.rs:638
-#, fuzzy, c++-format
-msgid "{0:.2f} MB/s"
-msgstr "{0:.2f} B/s"
-
-#: crates/parabolic-core/src/download.rs:640
-#, fuzzy, c++-format
-msgid "{0:.2f} KB/s"
-msgstr "{0:.2f} B/s"
-
-#: crates/parabolic-core/src/download.rs:642
-#, c++-format
-msgid "{0:.2f} B/s"
-msgstr "{0:.2f} B/s"
-
-#: crates/parabolic-core/src/file.rs:350
-#, fuzzy, c++-format
-msgid "{0:.2f} GiB"
-msgstr "{0:.2f} GiB/s"
-
-#: crates/parabolic-core/src/file.rs:352
-#, fuzzy, c++-format
-msgid "{0:.2f} MiB"
-msgstr "{0:.2f} MiB/s"
-
-#: crates/parabolic-core/src/file.rs:354
-#, fuzzy, c++-format
-msgid "{0:.2f} KiB"
-msgstr "{0:.2f} KiB/s"
-
-#: crates/parabolic-core/src/file.rs:356
-#, fuzzy, c++-format
-msgid "{0:.2f} B"
-msgstr "{0:.2f} B/s"
-
-#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:106
+#: crates/parabolic-core/src/file.rs:345 crates/parabolic-core/src/video.rs:106
 #: crates/parabolic-core/src/video.rs:121
 msgid "Best"
 msgstr "Millor"
 
-#: crates/parabolic-core/src/file.rs:361 crates/parabolic-core/src/video.rs:108
+#: crates/parabolic-core/src/file.rs:346 crates/parabolic-core/src/video.rs:108
 #: crates/parabolic-core/src/video.rs:123
 msgid "Worst"
 msgstr "Pitjor"
@@ -123,10 +88,64 @@ msgstr ""
 msgid "Forever"
 msgstr "Indefinit"
 
+#: crates/parabolic-core/src/human.rs:27
+#, fuzzy, c++-format
+msgid "{0:.2f} GiB"
+msgstr "{0:.2f} GiB/s"
+
+#: crates/parabolic-core/src/human.rs:29
+#, fuzzy, c++-format
+msgid "{0:.2f} MiB"
+msgstr "{0:.2f} MiB/s"
+
+#: crates/parabolic-core/src/human.rs:31
+#, fuzzy, c++-format
+msgid "{0:.2f} KiB"
+msgstr "{0:.2f} KiB/s"
+
+#: crates/parabolic-core/src/human.rs:33
+#, fuzzy, c++-format
+msgid "{0:.2f} B"
+msgstr "{0:.2f} B/s"
+
+#: crates/parabolic-core/src/human.rs:40
+#, fuzzy, c++-format
+msgid "{0:.2f} GiB/s"
+msgstr "{0:.2f} B/s"
+
+#: crates/parabolic-core/src/human.rs:44
+#, fuzzy, c++-format
+msgid "{0:.2f} MiB/s"
+msgstr "{0:.2f} B/s"
+
+#: crates/parabolic-core/src/human.rs:46
+#, fuzzy, c++-format
+msgid "{0:.2f} KiB/s"
+msgstr "{0:.2f} B/s"
+
+#: crates/parabolic-core/src/human.rs:48
+#, c++-format
+msgid "{0:.2f} B/s"
+msgstr "{0:.2f} B/s"
+
 #: crates/parabolic-core/src/subtitle.rs:72
 #, fuzzy
 msgid "Auto-generated"
 msgstr "De generació automàtica"
+
+#: crates/parabolic-core/src/update.rs:90
+#: crates/parabolic-linux/src/views/main.rs:134
+#: crates/parabolic-linux/src/views/main.rs:175
+#: crates/parabolic-linux/src/views/main.rs:456
+#: crates/parabolic-macos/src/delegate.rs:104
+#: crates/parabolic-macos/src/views/main.rs:206
+#: crates/parabolic-windows/src/views/main.rs:449
+#: crates/parabolic-windows/src/views/main.rs:483
+#: crates/parabolic-windows/src/views/main.rs:714
+#, fuzzy
+msgctxt "AppName"
+msgid "Parabolic"
+msgstr "Parabolic"
 
 #: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
 #: crates/parabolic-core/src/video.rs:61
@@ -134,313 +153,294 @@ msgstr "De generació automàtica"
 msgid "{0} FPS"
 msgstr ""
 
-#: crates/parabolic-core/src/window.rs:39
+#: crates/parabolic-core/src/window.rs:38
 msgid "Light"
 msgstr "Clar"
 
-#: crates/parabolic-core/src/window.rs:40
+#: crates/parabolic-core/src/window.rs:39
 msgid "Dark"
 msgstr "Fosc"
 
-#: crates/parabolic-core/src/window.rs:41
+#: crates/parabolic-core/src/window.rs:40
 #: crates/parabolic-linux/src/views/preferences/general.rs:64
-#: crates/parabolic-macos/src/views/settings/translation.rs:32
-#: crates/parabolic-windows/src/views/settings/translation.rs:77
+#: crates/parabolic-macos/src/views/settings/language.rs:32
+#: crates/parabolic-windows/src/views/settings/language.rs:77
 msgid "System"
 msgstr "Del sistema"
 
-#: crates/parabolic-linux/src/controls/error.rs:41
+#: crates/parabolic-linux/src/controls/error.rs:40
 #: crates/parabolic-macos/src/controls/error.rs:19
 #: crates/parabolic-windows/src/controls/error.rs:35
 msgid "Error"
 msgstr "Error"
 
-#: crates/parabolic-linux/src/controls/error.rs:44
-#: crates/parabolic-macos/src/views/main.rs:172
-#: crates/parabolic-macos/src/views/main.rs:337
+#: crates/parabolic-linux/src/controls/error.rs:43
+#: crates/parabolic-macos/src/views/main.rs:169
+#: crates/parabolic-macos/src/views/main.rs:327
 #: crates/parabolic-windows/src/controls/error.rs:47
-#: crates/parabolic-windows/src/views/main.rs:726
-#: crates/parabolic-windows/src/views/main.rs:733
-#: crates/parabolic-windows/src/views/main.rs:741
+#: crates/parabolic-windows/src/views/main.rs:736
+#: crates/parabolic-windows/src/views/main.rs:743
+#: crates/parabolic-windows/src/views/main.rs:751
 msgid "OK"
 msgstr "D'ACORD"
 
-#: crates/parabolic-linux/src/controls/icon.rs:74
-#: crates/parabolic-macos/src/controls/icon.rs:113
-#: crates/parabolic-windows/src/controls/icon.rs:61
-#: crates/parabolic-windows/src/controls/icon.rs:62
+#: crates/parabolic-linux/src/controls/icon.rs:67
+#: crates/parabolic-macos/src/controls/icon.rs:109
+#: crates/parabolic-windows/src/controls/icon.rs:58
+#: crates/parabolic-windows/src/controls/icon.rs:59
 msgid "Search icons…"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/icon.rs:142
-#: crates/parabolic-linux/src/views/keyring.rs:481
-#: crates/parabolic-macos/src/views/keyring.rs:638
-#: crates/parabolic-windows/src/views/keyring.rs:409
+#: crates/parabolic-linux/src/controls/icon.rs:156
+#: crates/parabolic-linux/src/views/keyring.rs:480
+#: crates/parabolic-macos/src/views/keyring.rs:603
+#: crates/parabolic-windows/src/views/keyring.rs:405
 #, fuzzy
 msgid "No Results Found"
 msgstr "No s’ha trobat cap credencial"
 
-#: crates/parabolic-linux/src/controls/icon.rs:161
-#: crates/parabolic-macos/src/controls/icon.rs:220
-#: crates/parabolic-windows/src/controls/icon.rs:74
-#: crates/parabolic-windows/src/controls/icon.rs:80
+#: crates/parabolic-linux/src/controls/icon.rs:176
+#: crates/parabolic-macos/src/controls/icon.rs:216
+#: crates/parabolic-windows/src/controls/icon.rs:71
+#: crates/parabolic-windows/src/controls/icon.rs:77
 msgid "Choose Icon"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/icon.rs:166
-#: crates/parabolic-macos/src/controls/icon.rs:300
-#: crates/parabolic-macos/src/views/keyring.rs:477
+#: crates/parabolic-linux/src/controls/icon.rs:181
+#: crates/parabolic-macos/src/controls/icon.rs:239
+#: crates/parabolic-macos/src/views/keyring.rs:451
 msgid "Icon"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/loading.rs:100
-#: crates/parabolic-linux/src/controls/markdown.rs:135
-#: crates/parabolic-linux/src/views/keyring.rs:142
-#: crates/parabolic-linux/src/views/keyring.rs:753
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:130
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:439
+#: crates/parabolic-linux/src/helpers/traits.rs:43
+#: crates/parabolic-linux/src/views/keyring.rs:152
+#: crates/parabolic-linux/src/views/keyring.rs:779
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:435
 #: crates/parabolic-macos/src/controls/loading.rs:121
-#: crates/parabolic-macos/src/controls/markdown.rs:386
-#: crates/parabolic-macos/src/views/keyring.rs:1229
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:685
+#: crates/parabolic-macos/src/controls/markdown.rs:249
+#: crates/parabolic-macos/src/views/keyring.rs:1215
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
 #: crates/parabolic-windows/src/controls/loading.rs:84
 #: crates/parabolic-windows/src/views/keyring.rs:644
-#: crates/parabolic-windows/src/views/keyring.rs:670
-#: crates/parabolic-windows/src/views/main.rs:790
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:347
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
+#: crates/parabolic-windows/src/views/keyring.rs:664
+#: crates/parabolic-windows/src/views/main.rs:797
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:348
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:364
 msgid "Cancel"
 msgstr "Cancel·lar"
 
-#: crates/parabolic-linux/src/views/keyring.rs:148
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:300
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:352
-#: crates/parabolic-macos/src/views/keyring.rs:645
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/views/keyring.rs:366
-#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-linux/src/views/keyring.rs:158
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:306
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:358
+#: crates/parabolic-macos/src/views/keyring.rs:610
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:220
+#: crates/parabolic-windows/src/views/keyring.rs:357
+#: crates/parabolic-windows/src/views/keyring.rs:392
 #: crates/parabolic-windows/src/views/keyring.rs:640
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:224
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:344
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:222
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
 msgid "Add"
 msgstr "Afegeix"
 
-#: crates/parabolic-linux/src/views/keyring.rs:184
-#: crates/parabolic-windows/src/views/keyring.rs:530
+#: crates/parabolic-linux/src/views/keyring.rs:170
+#: crates/parabolic-linux/src/views/keyring.rs:780
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:436
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:537
+#: crates/parabolic-macos/src/views/keyring.rs:611
+#: crates/parabolic-macos/src/views/keyring.rs:1211
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:221
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
+#: crates/parabolic-windows/src/views/keyring.rs:458
+#: crates/parabolic-windows/src/views/keyring.rs:463
+#: crates/parabolic-windows/src/views/keyring.rs:663
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:255
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:266
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring.rs:209
+#: crates/parabolic-windows/src/views/keyring.rs:531
 msgid "Username"
 msgstr "Nom d’usuari"
 
-#: crates/parabolic-linux/src/views/keyring.rs:198
-#: crates/parabolic-windows/src/views/keyring.rs:544
+#: crates/parabolic-linux/src/views/keyring.rs:223
+#: crates/parabolic-windows/src/views/keyring.rs:545
 msgid "Password"
 msgstr "Contrasenya"
 
-#: crates/parabolic-linux/src/views/keyring.rs:197
-#: crates/parabolic-linux/src/views/keyring.rs:644
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:75
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:86
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:405
+#: crates/parabolic-linux/src/views/keyring.rs:222
+#: crates/parabolic-linux/src/views/keyring.rs:676
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:89
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:100
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
 #, c++-format
 msgid "{0} (Required)"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:219
+#: crates/parabolic-linux/src/views/keyring.rs:244
 #: crates/parabolic-windows/src/views/keyring.rs:598
 msgid "URL"
 msgstr "URL"
 
-#: crates/parabolic-linux/src/views/keyring.rs:232
+#: crates/parabolic-linux/src/views/keyring.rs:258
 msgid "Apply"
 msgstr "Aplica"
 
-#: crates/parabolic-linux/src/views/keyring.rs:241
-#: crates/parabolic-linux/src/views/keyring.rs:251
+#: crates/parabolic-linux/src/views/keyring.rs:267
+#: crates/parabolic-linux/src/views/keyring.rs:277
 #: crates/parabolic-windows/src/views/keyring.rs:609
 msgid "Note"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:266
+#: crates/parabolic-linux/src/views/keyring.rs:293
 msgid "Created"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:269
+#: crates/parabolic-linux/src/views/keyring.rs:296
 #, fuzzy
 msgid "Modified"
 msgstr "Modifica"
 
-#: crates/parabolic-linux/src/views/keyring.rs:274
-#: crates/parabolic-linux/src/views/keyring.rs:754
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:440
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:541
-#: crates/parabolic-macos/src/views/keyring.rs:646
-#: crates/parabolic-macos/src/views/keyring.rs:1225
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:226
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:681
-#: crates/parabolic-windows/src/views/keyring.rs:462
-#: crates/parabolic-windows/src/views/keyring.rs:467
-#: crates/parabolic-windows/src/views/keyring.rs:669
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:265
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:362
-msgid "Remove"
-msgstr ""
-
-#: crates/parabolic-linux/src/views/keyring.rs:293
+#: crates/parabolic-linux/src/views/keyring.rs:303
 #, fuzzy
 msgid "No Credential Selected"
 msgstr "Credencials"
 
-#: crates/parabolic-linux/src/views/keyring.rs:413
-#: crates/parabolic-linux/src/views/keyring.rs:511
-#: crates/parabolic-windows/src/views/keyring.rs:359
-#: crates/parabolic-windows/src/views/keyring.rs:370
-#: crates/parabolic-windows/src/views/keyring.rs:387
-#: crates/parabolic-windows/src/views/keyring.rs:400
-#: crates/parabolic-windows/src/views/keyring.rs:483
+#: crates/parabolic-linux/src/views/keyring.rs:486
+#: crates/parabolic-linux/src/views/keyring.rs:540
+#: crates/parabolic-windows/src/views/keyring.rs:350
+#: crates/parabolic-windows/src/views/keyring.rs:362
+#: crates/parabolic-windows/src/views/keyring.rs:385
+#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-windows/src/views/keyring.rs:484
 msgid "Add Credential"
 msgstr "Afegeix una credencial"
 
-#: crates/parabolic-linux/src/views/keyring.rs:422
+#: crates/parabolic-linux/src/views/keyring.rs:495
 #, fuzzy
 msgid "Search"
 msgstr "Història de cerca"
 
-#: crates/parabolic-linux/src/views/keyring.rs:426
-#: crates/parabolic-macos/src/views/keyring.rs:618
-#: crates/parabolic-windows/src/views/keyring.rs:349
-#: crates/parabolic-windows/src/views/keyring.rs:350
+#: crates/parabolic-linux/src/views/keyring.rs:499
+#: crates/parabolic-macos/src/views/keyring.rs:583
+#: crates/parabolic-windows/src/views/keyring.rs:341
+#: crates/parabolic-windows/src/views/keyring.rs:342
 #, fuzzy
 msgid "Search credentials…"
 msgstr "Utilitza credencials manuals"
 
-#: crates/parabolic-linux/src/views/keyring.rs:492
-#: crates/parabolic-linux/src/views/keyring.rs:532
-#: crates/parabolic-linux/src/views/keyring.rs:865
-#: crates/parabolic-linux/src/views/main.rs:109
-#: crates/parabolic-linux/src/views/main.rs:506
-#: crates/parabolic-macos/src/views/keyring.rs:604
-#: crates/parabolic-windows/src/views/keyring.rs:333
-#: crates/parabolic-windows/src/views/main.rs:597
+#: crates/parabolic-linux/src/views/keyring.rs:521
+#: crates/parabolic-linux/src/views/keyring.rs:561
+#: crates/parabolic-linux/src/views/keyring.rs:881
+#: crates/parabolic-linux/src/views/main.rs:116
+#: crates/parabolic-linux/src/views/main.rs:493
+#: crates/parabolic-macos/src/views/keyring.rs:569
+#: crates/parabolic-windows/src/views/keyring.rs:325
+#: crates/parabolic-windows/src/views/main.rs:615
 msgid "Keyring"
 msgstr "Clauer"
 
-#: crates/parabolic-linux/src/views/keyring.rs:525
-#: crates/parabolic-windows/src/views/keyring.rs:379
+#: crates/parabolic-linux/src/views/keyring.rs:554
+#: crates/parabolic-windows/src/views/keyring.rs:377
 #, fuzzy
 msgid "No Credentials"
 msgstr "Credencials"
 
-#: crates/parabolic-linux/src/views/keyring.rs:640
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
+#: crates/parabolic-linux/src/views/keyring.rs:672
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:397
 #, fuzzy
 msgid "Name (Already Exists)"
 msgstr "Nom (existeix)"
 
-#: crates/parabolic-linux/src/views/keyring.rs:645
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:76
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:406
-#: crates/parabolic-windows/src/views/keyring.rs:505
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:289
+#: crates/parabolic-linux/src/views/keyring.rs:677
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:90
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:402
+#: crates/parabolic-windows/src/views/keyring.rs:506
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
 msgid "Name"
 msgstr "Nom"
 
-#: crates/parabolic-linux/src/views/keyring.rs:747
-#: crates/parabolic-macos/src/views/keyring.rs:1219
-#: crates/parabolic-windows/src/views/keyring.rs:656
+#: crates/parabolic-linux/src/views/keyring.rs:773
+#: crates/parabolic-macos/src/views/keyring.rs:1205
+#: crates/parabolic-windows/src/views/keyring.rs:650
 #, fuzzy
 msgid "Remove Credential?"
 msgstr "Voleu suprimir la credencial?"
 
-#: crates/parabolic-linux/src/views/keyring.rs:749
-#: crates/parabolic-macos/src/views/keyring.rs:1221
-#: crates/parabolic-windows/src/views/keyring.rs:660
+#: crates/parabolic-linux/src/views/keyring.rs:775
+#: crates/parabolic-macos/src/views/keyring.rs:1207
+#: crates/parabolic-windows/src/views/keyring.rs:654
 #, c++-format
 msgid "“{0}” will be removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:936
-#: crates/parabolic-macos/src/views/keyring.rs:484
+#: crates/parabolic-linux/src/views/keyring.rs:947
+#: crates/parabolic-macos/src/views/keyring.rs:446
 msgid "New Credential"
 msgstr "Nova Credencial"
 
-#: crates/parabolic-linux/src/views/main.rs:104
-#: crates/parabolic-windows/src/views/main.rs:546
+#: crates/parabolic-linux/src/views/main.rs:111
+#: crates/parabolic-windows/src/views/main.rs:560
 msgid "Check for Updates"
-msgstr "Comprova les actualitzacions"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:113
-#: crates/parabolic-linux/src/views/main.rs:510
-#: crates/parabolic-linux/src/views/preferences.rs:36
+#: crates/parabolic-linux/src/views/main.rs:120
+#: crates/parabolic-linux/src/views/main.rs:497
+#: crates/parabolic-linux/src/views/preferences.rs:32
 msgid "Preferences"
-msgstr "Preferències"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:117
-#: crates/parabolic-linux/src/views/main.rs:514
+#: crates/parabolic-linux/src/views/main.rs:124
+#: crates/parabolic-linux/src/views/main.rs:501
 msgid "Keyboard Shortcuts"
-msgstr "Dreceres de teclat"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:121
-#: crates/parabolic-linux/src/views/main.rs:518
-#: crates/parabolic-macos/src/delegate.rs:122
-#: crates/parabolic-windows/src/views/main.rs:565
+#: crates/parabolic-linux/src/views/main.rs:128
+#: crates/parabolic-linux/src/views/main.rs:505
+#: crates/parabolic-macos/src/delegate.rs:109
+#: crates/parabolic-windows/src/views/main.rs:582
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
-msgstr "Quant al Parabolic"
-
-#: crates/parabolic-linux/src/views/main.rs:127
-#: crates/parabolic-linux/src/views/main.rs:168
-#: crates/parabolic-linux/src/views/main.rs:327
-#: crates/parabolic-linux/src/views/main.rs:470
-#: crates/parabolic-macos/src/delegate.rs:117
-#: crates/parabolic-macos/src/views/main.rs:210
-#: crates/parabolic-macos/src/views/main.rs:302
-#: crates/parabolic-windows/src/views/main.rs:439
-#: crates/parabolic-windows/src/views/main.rs:471
-#: crates/parabolic-windows/src/views/main.rs:704
-#: crates/parabolic-windows/src/views/main.rs:783
-#, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-linux/src/views/main.rs:135
+#: crates/parabolic-linux/src/views/main.rs:142
 msgid "Main Menu"
 msgstr "Menú principal"
 
-#: crates/parabolic-linux/src/views/main.rs:142
-#: crates/parabolic-macos/src/delegate.rs:307
-#: crates/parabolic-windows/src/views/main.rs:509
+#: crates/parabolic-linux/src/views/main.rs:149
+#: crates/parabolic-macos/src/delegate.rs:293
+#: crates/parabolic-windows/src/views/main.rs:525
 msgid "Mark Deno as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:146
-#: crates/parabolic-macos/src/delegate.rs:314
-#: crates/parabolic-windows/src/views/main.rs:513
+#: crates/parabolic-linux/src/views/main.rs:153
+#: crates/parabolic-macos/src/delegate.rs:300
+#: crates/parabolic-windows/src/views/main.rs:529
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:150
-#: crates/parabolic-macos/src/delegate.rs:321
-#: crates/parabolic-windows/src/views/main.rs:517
-#, fuzzy
-msgid "Reset Tours"
-msgstr "Reinicialitzar"
-
 #: crates/parabolic-linux/src/views/main.rs:157
+#: crates/parabolic-macos/src/delegate.rs:307
+#: crates/parabolic-windows/src/views/main.rs:533
+msgid "Reset Tours"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/main.rs:164
 msgid "Developer Menu"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:221
-#: crates/parabolic-macos/src/views/main.rs:405
-#: crates/parabolic-windows/src/views/main.rs:627
+#: crates/parabolic-linux/src/views/main.rs:225
+#: crates/parabolic-macos/src/views/main.rs:392
+#: crates/parabolic-windows/src/views/main.rs:645
 msgid "Legal Copyright Disclaimer"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:226
-#: crates/parabolic-macos/src/views/main.rs:411
-#: crates/parabolic-windows/src/views/main.rs:633
+#: crates/parabolic-linux/src/views/main.rs:230
+#: crates/parabolic-macos/src/views/main.rs:398
+#: crates/parabolic-windows/src/views/main.rs:651
 msgctxt "AppName"
 msgid ""
 "Videos on YouTube and other sites may be subject to DMCA protection. The "
@@ -448,103 +448,100 @@ msgid ""
 "this application in means that will violate these laws."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:230
 #: crates/parabolic-linux/src/views/main.rs:234
-#: crates/parabolic-macos/src/views/main.rs:415
-#: crates/parabolic-macos/src/views/main.rs:418
-#: crates/parabolic-windows/src/views/main.rs:639
-#: crates/parabolic-windows/src/views/main.rs:644
+#: crates/parabolic-linux/src/views/main.rs:238
+#: crates/parabolic-macos/src/views/main.rs:402
+#: crates/parabolic-macos/src/views/main.rs:405
+#: crates/parabolic-windows/src/views/main.rs:657
+#: crates/parabolic-windows/src/views/main.rs:662
 msgid "I understand"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:229
-#: crates/parabolic-macos/src/views/main.rs:414
-#: crates/parabolic-windows/src/views/main.rs:638
+#: crates/parabolic-linux/src/views/main.rs:233
+#: crates/parabolic-macos/src/views/main.rs:401
+#: crates/parabolic-windows/src/views/main.rs:656
 #, c++-format
-msgid "Clicking '{0}' is your acceptance to this disclaimer."
+msgid "Clicking “{0}” is your acceptance to this disclaimer."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:257
-#: crates/parabolic-macos/src/delegate.rs:356
-#: crates/parabolic-macos/src/views/main.rs:439
-#: crates/parabolic-windows/src/views/main.rs:542
-#: crates/parabolic-windows/src/views/main.rs:730
+#: crates/parabolic-linux/src/views/main.rs:261
+#: crates/parabolic-macos/src/delegate.rs:342
+#: crates/parabolic-macos/src/views/main.rs:426
+#: crates/parabolic-windows/src/views/main.rs:556
+#: crates/parabolic-windows/src/views/main.rs:740
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:258
-#: crates/parabolic-linux/src/views/main.rs:307
-#: crates/parabolic-macos/src/views/main.rs:289
-#: crates/parabolic-macos/src/views/main.rs:440
-#: crates/parabolic-windows/src/views/main.rs:714
-#: crates/parabolic-windows/src/views/main.rs:731
-#: crates/parabolic-windows/src/views/main.rs:756
+#: crates/parabolic-linux/src/views/main.rs:262
+#: crates/parabolic-linux/src/views/main.rs:312
+#: crates/parabolic-macos/src/views/main.rs:282
+#: crates/parabolic-macos/src/views/main.rs:427
+#: crates/parabolic-windows/src/views/main.rs:724
+#: crates/parabolic-windows/src/views/main.rs:741
+#: crates/parabolic-windows/src/views/main.rs:766
 #, c++-format
 msgid "Version {0}"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:260
-#: crates/parabolic-macos/src/views/keyring.rs:659
-#: crates/parabolic-macos/src/views/main.rs:371
-#: crates/parabolic-macos/src/views/main.rs:442
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:310
+#: crates/parabolic-linux/src/views/main.rs:264
+#: crates/parabolic-macos/src/views/keyring.rs:627
+#: crates/parabolic-macos/src/views/main.rs:359
+#: crates/parabolic-macos/src/views/main.rs:429
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:296
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:310
-#: crates/parabolic-macos/src/views/main.rs:292
-#: crates/parabolic-windows/src/views/main.rs:759
-#, fuzzy, c++-format
-msgid "A dependency has an update available to version {0}."
-msgstr "Hi ha una actualització disponible"
-
 #: crates/parabolic-linux/src/views/main.rs:315
-#: crates/parabolic-macos/src/views/main.rs:297
-#: crates/parabolic-windows/src/views/main.rs:764
+#: crates/parabolic-macos/src/views/main.rs:285
+#: crates/parabolic-windows/src/views/main.rs:769
+#, c++-format
+msgid "A dependency has an update available to version {0}."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/main.rs:320
+#: crates/parabolic-macos/src/views/main.rs:290
+#: crates/parabolic-windows/src/views/main.rs:774
 #, c++-format
 msgid "Preview | {0}"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:321
+#: crates/parabolic-linux/src/views/main.rs:326
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:333
-#: crates/parabolic-macos/src/views/main.rs:308
-#: crates/parabolic-windows/src/views/main.rs:789
+#: crates/parabolic-linux/src/views/main.rs:334
+#: crates/parabolic-macos/src/views/main.rs:297
+#: crates/parabolic-windows/src/views/main.rs:796
 msgid "Download"
 msgstr "Baixa"
 
-#: crates/parabolic-linux/src/views/main.rs:336
-#: crates/parabolic-macos/src/views/main.rs:285
-#: crates/parabolic-windows/src/views/main.rs:778
+#: crates/parabolic-linux/src/views/main.rs:337
+#: crates/parabolic-macos/src/views/main.rs:276
+#: crates/parabolic-windows/src/views/main.rs:788
 msgid "View on GitHub"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:342
-#: crates/parabolic-macos/src/views/main.rs:107
-#: crates/parabolic-windows/src/views/main.rs:797
+#: crates/parabolic-macos/src/views/main.rs:103
+#: crates/parabolic-windows/src/views/main.rs:806
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "Parabolic"
 
 #: crates/parabolic-linux/src/views/main.rs:345
-#: crates/parabolic-linux/src/views/main.rs:348
-#: crates/parabolic-macos/src/views/main.rs:108
-#: crates/parabolic-macos/src/views/main.rs:109
-#: crates/parabolic-windows/src/views/main.rs:798
-#: crates/parabolic-windows/src/views/main.rs:799
+#: crates/parabolic-macos/src/views/main.rs:105
+#: crates/parabolic-windows/src/views/main.rs:809
 #, fuzzy, c++-format
 msgid "Updating {0}"
 msgstr "Actualitzar"
 
-#: crates/parabolic-linux/src/views/main.rs:351
-#: crates/parabolic-macos/src/views/main.rs:111
-#: crates/parabolic-windows/src/views/main.rs:801
+#: crates/parabolic-linux/src/views/main.rs:349
+#: crates/parabolic-macos/src/views/main.rs:107
+#: crates/parabolic-windows/src/views/main.rs:812
 msgid "Downloading the new version…"
 msgstr ""
 
@@ -553,975 +550,909 @@ msgstr ""
 msgid "{0} was updated to {1}"
 msgstr "Actualitzar"
 
-#: crates/parabolic-linux/src/views/main.rs:441
-#: crates/parabolic-macos/src/views/main.rs:331
-#: crates/parabolic-windows/src/views/main.rs:665
+#: crates/parabolic-linux/src/views/main.rs:430
+#: crates/parabolic-macos/src/views/main.rs:320
+#: crates/parabolic-windows/src/views/main.rs:679
 #, fuzzy
 msgid "No Update Available"
 msgstr "Hi ha una actualització disponible"
 
-#: crates/parabolic-linux/src/views/main.rs:471
-#: crates/parabolic-macos/src/delegate.rs:473
-#: crates/parabolic-windows/src/views/main.rs:709
-#, fuzzy
-msgid "Download web video and audio"
-msgstr "Baixeu vídeo i àudio de la web"
-
-#: crates/parabolic-linux/src/views/main.rs:479
+#: crates/parabolic-linux/src/views/main.rs:465
 #, fuzzy
 msgid "translator-credits"
 msgstr ""
 "Roger VC <rogervilarasau@gmail.com>, 2023\n"
 "Adolfo Jayme Barrientos <fitojb@ubuntu.com>, 2024"
 
-#: crates/parabolic-linux/src/views/main.rs:482
-#: crates/parabolic-macos/src/delegate.rs:371
-#: crates/parabolic-windows/src/views/main.rs:551
+#: crates/parabolic-linux/src/views/main.rs:468
+#: crates/parabolic-macos/src/delegate.rs:357
+#: crates/parabolic-windows/src/views/main.rs:565
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "Dipòsit al GitHub"
 
-#: crates/parabolic-linux/src/views/main.rs:483
-#: crates/parabolic-macos/src/delegate.rs:385
-#: crates/parabolic-windows/src/views/main.rs:556
+#: crates/parabolic-linux/src/views/main.rs:469
+#: crates/parabolic-macos/src/delegate.rs:371
+#: crates/parabolic-windows/src/views/main.rs:573
 msgid "Discussions"
-msgstr "Debats"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:486
-#: crates/parabolic-macos/src/views/main.rs:356
-#: crates/parabolic-windows/src/views/main.rs:750
-#, fuzzy
+#: crates/parabolic-linux/src/views/main.rs:472
+#: crates/parabolic-macos/src/views/main.rs:347
+#: crates/parabolic-windows/src/views/main.rs:760
 msgid "Loading Debugging Information"
-msgstr "Copia informació de depuració"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:487
-#: crates/parabolic-macos/src/views/main.rs:357
-#: crates/parabolic-windows/src/views/main.rs:751
+#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:348
+#: crates/parabolic-windows/src/views/main.rs:761
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:504
+#: crates/parabolic-linux/src/views/main.rs:491
 msgctxt "Shortcut"
 msgid "Application"
-msgstr "Aplicació"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:522
-#: crates/parabolic-macos/src/delegate.rs:186
+#: crates/parabolic-linux/src/views/main.rs:509
+#: crates/parabolic-macos/src/delegate.rs:172
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:526
+#: crates/parabolic-linux/src/views/main.rs:513
 msgid "Quit"
-msgstr "Surt"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:27
-#: crates/parabolic-macos/src/views/settings.rs:112
-#: crates/parabolic-macos/src/views/settings.rs:116
-#: crates/parabolic-windows/src/views/settings/discovery.rs:168
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:32
+#: crates/parabolic-macos/src/views/settings.rs:99
+#: crates/parabolic-windows/src/views/settings/discovery.rs:167
 #: crates/parabolic-windows/src/views/settings.rs:109
-#, fuzzy
 msgid "Discovery"
-msgstr "Descobreix"
-
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:30
-#, fuzzy
-msgid "Formats"
-msgstr "Format de vídeo"
+msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/discovery.rs:35
-#: crates/parabolic-windows/src/views/settings/discovery.rs:172
-#: crates/parabolic-windows/src/views/settings/discovery.rs:179
-#, fuzzy
-msgid "Preferred Video Codec"
-msgstr "Còdec de vídeo preferit"
+msgid "Formats"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:37
-#: crates/parabolic-macos/src/views/settings/discovery.rs:138
-#: crates/parabolic-windows/src/views/settings/discovery.rs:174
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:38
+msgid "Media"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:41
+msgid "Advanced"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:46
+#: crates/parabolic-windows/src/views/settings/discovery.rs:171
+#: crates/parabolic-windows/src/views/settings/discovery.rs:178
+msgid "Preferred Video Codec"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:48
+#: crates/parabolic-macos/src/views/settings/discovery.rs:132
+#: crates/parabolic-windows/src/views/settings/discovery.rs:173
 msgid ""
 "Offer video formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:49
-#: crates/parabolic-windows/src/views/settings/discovery.rs:190
-#: crates/parabolic-windows/src/views/settings/discovery.rs:197
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:60
+#: crates/parabolic-windows/src/views/settings/discovery.rs:189
+#: crates/parabolic-windows/src/views/settings/discovery.rs:196
 msgid "Preferred Frame Rate"
-msgstr "Format de subtítols preferits"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:51
-#: crates/parabolic-macos/src/views/settings/discovery.rs:148
-#: crates/parabolic-windows/src/views/settings/discovery.rs:192
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:62
+#: crates/parabolic-macos/src/views/settings/discovery.rs:142
+#: crates/parabolic-windows/src/views/settings/discovery.rs:191
 msgid ""
 "Offer video formats only with this frame rate, or fall back to all frame "
 "rates when none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:63
-#: crates/parabolic-windows/src/views/settings/discovery.rs:208
-#: crates/parabolic-windows/src/views/settings/discovery.rs:215
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:74
+#: crates/parabolic-windows/src/views/settings/discovery.rs:207
+#: crates/parabolic-windows/src/views/settings/discovery.rs:214
 msgid "Preferred Audio Codec"
-msgstr "Còdec de vídeo preferit"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:65
-#: crates/parabolic-macos/src/views/settings/discovery.rs:158
-#: crates/parabolic-windows/src/views/settings/discovery.rs:210
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:76
+#: crates/parabolic-macos/src/views/settings/discovery.rs:152
+#: crates/parabolic-windows/src/views/settings/discovery.rs:209
 msgid ""
 "Offer audio formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:77
-#: crates/parabolic-windows/src/views/settings/discovery.rs:226
-#: crates/parabolic-windows/src/views/settings/discovery.rs:233
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:88
+#: crates/parabolic-windows/src/views/settings/discovery.rs:225
+#: crates/parabolic-windows/src/views/settings/discovery.rs:232
 msgid "Preferred Subtitle Format"
-msgstr "Format de subtítols preferits"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:79
-#: crates/parabolic-macos/src/views/settings/discovery.rs:170
-#: crates/parabolic-windows/src/views/settings/discovery.rs:228
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:90
+#: crates/parabolic-macos/src/views/settings/discovery.rs:164
+#: crates/parabolic-windows/src/views/settings/discovery.rs:227
 msgid ""
 "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off "
 "embedding and use VTT when a video has none."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:92
-#: crates/parabolic-macos/src/views/settings/discovery.rs:98
-#: crates/parabolic-windows/src/views/settings/discovery.rs:244
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:103
+#: crates/parabolic-macos/src/views/settings/discovery.rs:92
+#: crates/parabolic-windows/src/views/settings/discovery.rs:243
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:94
-#: crates/parabolic-macos/src/views/settings/discovery.rs:177
-#: crates/parabolic-windows/src/views/settings/discovery.rs:246
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:105
+#: crates/parabolic-macos/src/views/settings/discovery.rs:171
+#: crates/parabolic-windows/src/views/settings/discovery.rs:245
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:105
-#: crates/parabolic-macos/src/views/settings/discovery.rs:84
-#: crates/parabolic-windows/src/views/settings/discovery.rs:257
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:116
+#: crates/parabolic-macos/src/views/settings/discovery.rs:78
+#: crates/parabolic-windows/src/views/settings/discovery.rs:256
 msgid "Include Auto-Generated Subtitles"
-msgstr "Inclou subtítols generats automàticament"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:107
-#: crates/parabolic-macos/src/views/settings/discovery.rs:184
-#: crates/parabolic-windows/src/views/settings/discovery.rs:259
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:118
+#: crates/parabolic-macos/src/views/settings/discovery.rs:178
+#: crates/parabolic-windows/src/views/settings/discovery.rs:258
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:129
-#, fuzzy
-msgid "Media"
-msgstr "URL dels mitjans"
-
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:134
-#: crates/parabolic-macos/src/views/settings/discovery.rs:112
-#: crates/parabolic-windows/src/views/settings/discovery.rs:271
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:130
+#: crates/parabolic-macos/src/views/settings/discovery.rs:106
+#: crates/parabolic-windows/src/views/settings/discovery.rs:270
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:136
-#: crates/parabolic-macos/src/views/settings/discovery.rs:191
-#: crates/parabolic-windows/src/views/settings/discovery.rs:273
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:132
+#: crates/parabolic-macos/src/views/settings/discovery.rs:185
+#: crates/parabolic-windows/src/views/settings/discovery.rs:272
 msgid ""
 "Fetch community-written titles instead of the original titles of YouTube "
 "videos."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:147
-#: crates/parabolic-macos/src/views/settings/discovery.rs:91
-#: crates/parabolic-windows/src/views/settings/discovery.rs:283
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:143
+#: crates/parabolic-macos/src/views/settings/discovery.rs:85
+#: crates/parabolic-windows/src/views/settings/discovery.rs:282
 msgid "Include Media ID in Title"
-msgstr "Incloure l'identificador del medi en el títol després de la validació"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:149
-#: crates/parabolic-macos/src/views/settings/discovery.rs:198
-#: crates/parabolic-windows/src/views/settings/discovery.rs:285
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:145
+#: crates/parabolic-macos/src/views/settings/discovery.rs:192
+#: crates/parabolic-windows/src/views/settings/discovery.rs:284
 msgid "Add the media's ID to the end of its title."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:160
-#: crates/parabolic-macos/src/views/settings/discovery.rs:105
-#: crates/parabolic-windows/src/views/settings/discovery.rs:296
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:156
+#: crates/parabolic-macos/src/views/settings/discovery.rs:99
+#: crates/parabolic-windows/src/views/settings/discovery.rs:295
 msgid "Limit Filename Characters"
-msgstr "Limita els caràcters del nom del fitxer"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:162
-#: crates/parabolic-macos/src/views/settings/discovery.rs:205
-#: crates/parabolic-windows/src/views/settings/discovery.rs:298
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:158
+#: crates/parabolic-macos/src/views/settings/discovery.rs:199
+#: crates/parabolic-windows/src/views/settings/discovery.rs:297
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:173
-#: crates/parabolic-macos/src/views/settings/discovery.rs:77
-#: crates/parabolic-windows/src/views/settings/discovery.rs:308
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:169
+#: crates/parabolic-macos/src/views/settings/discovery.rs:71
+#: crates/parabolic-windows/src/views/settings/discovery.rs:307
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:175
-#: crates/parabolic-macos/src/views/settings/discovery.rs:212
-#: crates/parabolic-windows/src/views/settings/discovery.rs:310
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:171
+#: crates/parabolic-macos/src/views/settings/discovery.rs:206
+#: crates/parabolic-windows/src/views/settings/discovery.rs:309
 msgid ""
 "Discover playlists faster by skipping each video's formats, subtitles and "
 "other details."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:196
-msgid "Advanced"
-msgstr "Avançat"
-
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:201
-#: crates/parabolic-linux/src/views/preferences/download.rs:136
-#: crates/parabolic-windows/src/views/settings/discovery.rs:320
-#: crates/parabolic-windows/src/views/settings/discovery.rs:329
-#: crates/parabolic-windows/src/views/settings/download.rs:268
-#: crates/parabolic-windows/src/views/settings/download.rs:277
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:182
+#: crates/parabolic-linux/src/views/preferences/download.rs:154
+#: crates/parabolic-windows/src/views/settings/discovery.rs:319
+#: crates/parabolic-windows/src/views/settings/discovery.rs:328
+#: crates/parabolic-windows/src/views/settings/download.rs:271
+#: crates/parabolic-windows/src/views/settings/download.rs:280
 msgid "yt-dlp Arguments"
-msgstr "Baixa novament"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:203
-#: crates/parabolic-macos/src/views/settings/discovery.rs:222
-#: crates/parabolic-windows/src/views/settings/discovery.rs:322
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:184
+#: crates/parabolic-macos/src/views/settings/discovery.rs:216
+#: crates/parabolic-windows/src/views/settings/discovery.rs:321
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:32
-#: crates/parabolic-linux/src/views/preferences/download.rs:35
-#: crates/parabolic-macos/src/views/settings.rs:126
-#: crates/parabolic-macos/src/views/settings.rs:130
-#: crates/parabolic-windows/src/views/settings/download.rs:151
+#: crates/parabolic-linux/src/views/preferences/download.rs:41
+#: crates/parabolic-linux/src/views/preferences/download.rs:45
+#: crates/parabolic-macos/src/views/settings.rs:102
+#: crates/parabolic-windows/src/views/settings/download.rs:152
 #: crates/parabolic-windows/src/views/settings.rs:114
-msgid "Downloads"
-msgstr "Baixades"
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:40
-#: crates/parabolic-windows/src/views/settings/download.rs:155
-#: crates/parabolic-windows/src/views/settings/download.rs:162
 #, fuzzy
+msgid "Downloads"
+msgstr "Baixa"
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:54
+#: crates/parabolic-windows/src/views/settings/download.rs:156
+#: crates/parabolic-windows/src/views/settings/download.rs:163
 msgid "Max Number of Running Downloads"
-msgstr "Nombre màxim de descàrregues actives"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:49
-#: crates/parabolic-macos/src/views/settings/download.rs:70
-#: crates/parabolic-windows/src/views/settings/download.rs:178
-#: crates/parabolic-windows/src/views/settings/download.rs:192
+#: crates/parabolic-linux/src/views/preferences/download.rs:63
+#: crates/parabolic-macos/src/views/settings/download.rs:67
+#: crates/parabolic-windows/src/views/settings/download.rs:181
+#: crates/parabolic-windows/src/views/settings/download.rs:195
 msgid "Limit Download Speed"
-msgstr "Limita la velocitat de baixada"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:53
-#: crates/parabolic-macos/src/views/settings/download.rs:92
-#: crates/parabolic-windows/src/views/settings/download.rs:186
+#: crates/parabolic-linux/src/views/preferences/download.rs:71
+#: crates/parabolic-macos/src/views/settings/download.rs:89
+#: crates/parabolic-windows/src/views/settings/download.rs:189
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:74
-#: crates/parabolic-macos/src/views/settings/download.rs:107
-#: crates/parabolic-windows/src/views/settings/download.rs:210
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:92
+#: crates/parabolic-macos/src/views/settings/download.rs:104
+#: crates/parabolic-windows/src/views/settings/download.rs:213
 msgid "Prevent Suspend"
-msgstr "Evita la suspensió"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:76
-#: crates/parabolic-macos/src/views/settings/download.rs:162
-#: crates/parabolic-windows/src/views/settings/download.rs:212
+#: crates/parabolic-linux/src/views/preferences/download.rs:94
+#: crates/parabolic-macos/src/views/settings/download.rs:159
+#: crates/parabolic-windows/src/views/settings/download.rs:215
 msgid "Keep your computer awake while downloads are running."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:87
-#: crates/parabolic-macos/src/views/settings/download.rs:100
-#: crates/parabolic-windows/src/views/settings/download.rs:222
+#: crates/parabolic-linux/src/views/preferences/download.rs:105
+#: crates/parabolic-macos/src/views/settings/download.rs:97
+#: crates/parabolic-windows/src/views/settings/download.rs:225
 msgid "Overwrite Existing Files"
-msgstr "Sobreescriu els fitxers existents"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:97
-#: crates/parabolic-macos/src/views/settings/download.rs:132
-#: crates/parabolic-windows/src/views/settings/download.rs:232
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:115
+#: crates/parabolic-macos/src/views/settings/download.rs:129
+#: crates/parabolic-windows/src/views/settings/download.rs:235
 msgid "Use Part Files"
-msgstr "Utilitzeu el fitxer de lots"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:99
-#: crates/parabolic-macos/src/views/settings/download.rs:174
-#: crates/parabolic-windows/src/views/settings/download.rs:234
+#: crates/parabolic-linux/src/views/preferences/download.rs:117
+#: crates/parabolic-macos/src/views/settings/download.rs:171
+#: crates/parabolic-windows/src/views/settings/download.rs:237
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:110
-#: crates/parabolic-macos/src/views/settings/download.rs:139
-#: crates/parabolic-windows/src/views/settings/download.rs:244
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:128
+#: crates/parabolic-macos/src/views/settings/download.rs:136
+#: crates/parabolic-windows/src/views/settings/download.rs:247
 msgid "Use SponsorBlock"
-msgstr "Utilitza l’SponsorBlock al YouTube"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:112
-#: crates/parabolic-macos/src/views/settings/download.rs:181
-#: crates/parabolic-windows/src/views/settings/download.rs:246
+#: crates/parabolic-linux/src/views/preferences/download.rs:130
+#: crates/parabolic-macos/src/views/settings/download.rs:178
+#: crates/parabolic-windows/src/views/settings/download.rs:249
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:123
-#: crates/parabolic-macos/src/views/settings/download.rs:125
-#: crates/parabolic-windows/src/views/settings/download.rs:256
+#: crates/parabolic-linux/src/views/preferences/download.rs:141
+#: crates/parabolic-macos/src/views/settings/download.rs:122
+#: crates/parabolic-windows/src/views/settings/download.rs:259
 msgid "Translate Metadata and Chapters"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:125
-#: crates/parabolic-macos/src/views/settings/download.rs:188
-#: crates/parabolic-windows/src/views/settings/download.rs:258
+#: crates/parabolic-linux/src/views/preferences/download.rs:143
+#: crates/parabolic-macos/src/views/settings/download.rs:185
+#: crates/parabolic-windows/src/views/settings/download.rs:261
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:138
-#: crates/parabolic-macos/src/views/settings/download.rs:198
-#: crates/parabolic-windows/src/views/settings/download.rs:270
+#: crates/parabolic-linux/src/views/preferences/download.rs:156
+#: crates/parabolic-macos/src/views/settings/download.rs:195
+#: crates/parabolic-windows/src/views/settings/download.rs:273
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:159
-#: crates/parabolic-macos/src/views/settings.rs:154
-#: crates/parabolic-macos/src/views/settings.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:113
+#: crates/parabolic-linux/src/views/preferences/download.rs:171
+#: crates/parabolic-macos/src/views/settings.rs:108
+#: crates/parabolic-windows/src/views/settings/network.rs:107
 #: crates/parabolic-windows/src/views/settings.rs:129
 msgid "Network"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:164
-#: crates/parabolic-windows/src/views/settings/network.rs:117
-#: crates/parabolic-windows/src/views/settings/network.rs:124
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:176
+#: crates/parabolic-windows/src/views/settings/network.rs:111
+#: crates/parabolic-windows/src/views/settings/network.rs:118
 msgid "Cookies from Browser"
-msgstr "Galetes del navegador"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:166
-#: crates/parabolic-macos/src/views/settings/network.rs:138
-#: crates/parabolic-windows/src/views/settings/network.rs:119
+#: crates/parabolic-linux/src/views/preferences/download.rs:178
+#: crates/parabolic-macos/src/views/settings/network.rs:135
+#: crates/parabolic-windows/src/views/settings/network.rs:113
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:178
-#: crates/parabolic-linux/src/views/preferences/download.rs:336
-#: crates/parabolic-windows/src/views/settings/network.rs:36
-#: crates/parabolic-windows/src/views/settings/network.rs:136
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:190
+#: crates/parabolic-linux/src/views/preferences/download.rs:368
+#: crates/parabolic-windows/src/views/settings/network.rs:88
+#: crates/parabolic-windows/src/views/settings/network.rs:130
 msgid "Cookies File"
-msgstr "Fitxer de galetes"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:180
-#: crates/parabolic-macos/src/views/settings/network.rs:148
-#: crates/parabolic-windows/src/views/settings/network.rs:138
+#: crates/parabolic-linux/src/views/preferences/download.rs:192
+#: crates/parabolic-macos/src/views/settings/network.rs:145
+#: crates/parabolic-windows/src/views/settings/network.rs:132
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:189
-#: crates/parabolic-linux/src/views/preferences/download.rs:370
-#: crates/parabolic-macos/src/views/settings/network.rs:116
-#: crates/parabolic-windows/src/views/settings/network.rs:153
+#: crates/parabolic-linux/src/views/preferences/download.rs:201
+#: crates/parabolic-linux/src/views/preferences/download.rs:402
+#: crates/parabolic-macos/src/views/settings/network.rs:113
+#: crates/parabolic-windows/src/views/settings/network.rs:147
+#, fuzzy
 msgid "No file selected"
-msgstr "No s’ha seleccionat cap fitxer"
+msgstr "Credencials"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:199
-#: crates/parabolic-windows/src/views/settings/network.rs:161
-#: crates/parabolic-windows/src/views/settings/network.rs:168
+#: crates/parabolic-linux/src/views/preferences/download.rs:211
+#: crates/parabolic-windows/src/views/settings/network.rs:155
+#: crates/parabolic-windows/src/views/settings/network.rs:162
 msgid "Browse"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:203
-#: crates/parabolic-macos/src/views/settings/network.rs:60
-#: crates/parabolic-windows/src/views/settings/network.rs:170
-#: crates/parabolic-windows/src/views/settings/network.rs:180
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/download.rs:215
+#: crates/parabolic-macos/src/views/settings/network.rs:58
+#: crates/parabolic-windows/src/views/settings/network.rs:164
+#: crates/parabolic-windows/src/views/settings/network.rs:174
 msgid "Clear"
-msgstr "Neteja"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:227
-#: crates/parabolic-windows/src/views/settings/network.rs:186
-#: crates/parabolic-windows/src/views/settings/network.rs:195
-#, fuzzy
-msgid "Proxy URL"
-msgstr "URL del servidor intermediari"
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:229
-#: crates/parabolic-macos/src/views/settings/network.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:188
+#: crates/parabolic-linux/src/views/preferences/download.rs:242
+#: crates/parabolic-macos/src/views/settings/network.rs:155
+#: crates/parabolic-windows/src/views/settings/network.rs:182
 msgid "Connect to sites through this proxy server."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:250
-#: crates/parabolic-macos/src/views/settings.rs:98
-#: crates/parabolic-macos/src/views/settings.rs:102
-#: crates/parabolic-windows/src/views/settings/aria2.rs:79
+#: crates/parabolic-linux/src/views/preferences/download.rs:246
+#: crates/parabolic-linux/src/views/preferences/download.rs:258
+#: crates/parabolic-windows/src/views/settings/network.rs:180
+#: crates/parabolic-windows/src/views/settings/network.rs:189
+msgid "Proxy URL"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:273
+#: crates/parabolic-macos/src/views/settings.rs:95
+#: crates/parabolic-windows/src/views/settings/aria2.rs:81
 #: crates/parabolic-windows/src/views/settings.rs:134
-#, fuzzy
 msgid "aria2"
-msgstr "aria2"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:255
+#: crates/parabolic-linux/src/views/preferences/download.rs:278
 #: crates/parabolic-macos/src/views/settings/aria2.rs:39
-#: crates/parabolic-windows/src/views/settings/aria2.rs:83
-#, fuzzy
-msgid "Use aria2c"
-msgstr "Utilitza l’aria2"
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:257
-#: crates/parabolic-macos/src/views/settings/aria2.rs:110
 #: crates/parabolic-windows/src/views/settings/aria2.rs:85
+msgid "Use aria2c"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:280
+#: crates/parabolic-macos/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:87
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:263
-#: crates/parabolic-windows/src/views/settings/aria2.rs:94
-#: crates/parabolic-windows/src/views/settings/aria2.rs:104
-#, fuzzy
-msgid "Max Connections per Server"
-msgstr "Connexions màximes per servidor (-x)"
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:265
-#: crates/parabolic-macos/src/views/settings/aria2.rs:117
+#: crates/parabolic-linux/src/views/preferences/download.rs:290
 #: crates/parabolic-windows/src/views/settings/aria2.rs:96
+#: crates/parabolic-windows/src/views/settings/aria2.rs:106
+msgid "Max Connections per Server"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:292
+#: crates/parabolic-macos/src/views/settings/aria2.rs:130
+#: crates/parabolic-windows/src/views/settings/aria2.rs:98
 msgid "The most connections opened to one server at once."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:275
-#: crates/parabolic-windows/src/views/settings/aria2.rs:121
-#: crates/parabolic-windows/src/views/settings/aria2.rs:131
-#, fuzzy
-msgid "Minimum Split Size (MiB)"
-msgstr "Mida mínima de la partició (-k)"
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:277
-#: crates/parabolic-macos/src/views/settings/aria2.rs:124
+#: crates/parabolic-linux/src/views/preferences/download.rs:306
 #: crates/parabolic-windows/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:133
+msgid "Minimum Split Size (MiB)"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:308
+#: crates/parabolic-macos/src/views/settings/aria2.rs:137
+#: crates/parabolic-windows/src/views/settings/aria2.rs:125
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:31
+#: crates/parabolic-linux/src/views/preferences/general.rs:36
 msgid "General"
-msgstr "Generals"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:34
-#: crates/parabolic-macos/src/delegate.rs:328
-#: crates/parabolic-macos/src/views/settings.rs:210
-#: crates/parabolic-macos/src/views/settings.rs:214
-#: crates/parabolic-macos/src/views/settings.rs:334
+#: crates/parabolic-linux/src/views/preferences/general.rs:40
+#: crates/parabolic-macos/src/delegate.rs:314
+#: crates/parabolic-macos/src/views/settings.rs:122
+#: crates/parabolic-macos/src/views/settings.rs:251
 #: crates/parabolic-windows/src/views/settings/window.rs:63
 #: crates/parabolic-windows/src/views/settings.rs:99
 msgid "Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:39
+#: crates/parabolic-linux/src/views/preferences/general.rs:45
 #: crates/parabolic-windows/src/views/settings/window.rs:66
 #: crates/parabolic-windows/src/views/settings/window.rs:70
-#, fuzzy
 msgid "Theme"
-msgstr "Tema"
+msgstr ""
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:59
-#: crates/parabolic-macos/src/views/settings.rs:182
-#: crates/parabolic-macos/src/views/settings.rs:186
-#: crates/parabolic-windows/src/views/settings/translation.rs:66
+#: crates/parabolic-linux/src/views/preferences/general.rs:89
+#: crates/parabolic-macos/src/views/settings.rs:115
+#: crates/parabolic-windows/src/views/settings/language.rs:66
+#: crates/parabolic-windows/src/views/settings/language.rs:69
+#: crates/parabolic-windows/src/views/settings/language.rs:76
 #: crates/parabolic-windows/src/views/settings.rs:104
-#, fuzzy
-msgid "Translation"
-msgstr "Llengua de l’àudio"
-
-#: crates/parabolic-linux/src/views/preferences/general.rs:87
-#: crates/parabolic-windows/src/views/settings/translation.rs:69
-#: crates/parabolic-windows/src/views/settings/translation.rs:76
-#, fuzzy
 msgid "Language"
-msgstr "Llengua"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:88
-#: crates/parabolic-macos/src/views/settings/translation.rs:66
-#: crates/parabolic-windows/src/views/settings/translation.rs:70
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/general.rs:90
+#: crates/parabolic-macos/src/views/settings/language.rs:66
+#: crates/parabolic-windows/src/views/settings/language.rs:70
 msgid "Restart the app to use the new language."
-msgstr "Reinicieu l’aplicació per desbloquejar el clauer."
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:114
-#: crates/parabolic-macos/src/views/settings.rs:140
-#: crates/parabolic-macos/src/views/settings.rs:144
+#: crates/parabolic-linux/src/views/preferences/general.rs:111
+#: crates/parabolic-macos/src/views/settings.rs:106
 #: crates/parabolic-windows/src/views/settings/history.rs:59
 #: crates/parabolic-windows/src/views/settings.rs:124
 msgid "History"
-msgstr "Historial"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:119
+#: crates/parabolic-linux/src/views/preferences/general.rs:116
 #: crates/parabolic-windows/src/views/settings/history.rs:62
 #: crates/parabolic-windows/src/views/settings/history.rs:66
-#, fuzzy
 msgid "Download History Length"
-msgstr "Durada de l’historial de baixades"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:139
-#: crates/parabolic-macos/src/views/settings.rs:196
-#: crates/parabolic-macos/src/views/settings.rs:200
+#: crates/parabolic-linux/src/views/preferences/general.rs:130
+#: crates/parabolic-macos/src/views/settings.rs:118
 #: crates/parabolic-windows/src/views/settings/update.rs:67
 #: crates/parabolic-windows/src/views/settings.rs:139
-#, fuzzy
 msgid "Updates"
-msgstr "Actualitzar"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:144
-#: crates/parabolic-macos/src/views/settings/update.rs:28
+#: crates/parabolic-linux/src/views/preferences/general.rs:135
+#: crates/parabolic-macos/src/views/settings/update.rs:27
 #: crates/parabolic-windows/src/views/settings/update.rs:71
 msgid "Automatically Check for Updates"
-msgstr "Comprova automàticament les actualitzacions"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:154
-#: crates/parabolic-macos/src/views/settings/update.rs:35
+#: crates/parabolic-linux/src/views/preferences/general.rs:145
+#: crates/parabolic-macos/src/views/settings/update.rs:34
 #: crates/parabolic-windows/src/views/settings/update.rs:82
-#, fuzzy
 msgid "Allow Preview Updates"
-msgstr "Comprova les actualitzacions"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:156
-#: crates/parabolic-macos/src/views/settings/update.rs:52
+#: crates/parabolic-linux/src/views/preferences/general.rs:147
+#: crates/parabolic-macos/src/views/settings/update.rs:51
 #: crates/parabolic-windows/src/views/settings/update.rs:84
 msgid ""
 "Include preview versions of the app and its dependencies, such as yt-dlp "
 "nightly builds."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:80
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:298
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:94
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:299
 msgid "Postprocessor"
-msgstr "Processant"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:83
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:97
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:308
 msgid "Executable"
-msgstr "Activar"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:87
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:295
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:318
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:213
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:317
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:101
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:301
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:306
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:214
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
 msgid "Arguments"
-msgstr "Nova Credencial"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:182
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:188
 msgid "Processing"
-msgstr "Processant"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:185
-#: crates/parabolic-macos/src/views/settings.rs:168
-#: crates/parabolic-macos/src/views/settings.rs:172
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:461
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:191
+#: crates/parabolic-macos/src/views/settings.rs:111
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
 #: crates/parabolic-windows/src/views/settings.rs:119
-#, fuzzy
 msgid "Postprocessing"
-msgstr "Processant"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:194
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:465
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:474
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:200
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:466
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:475
 msgid "FFmpeg Threads"
-msgstr "Fils de postprocessament"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:196
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:512
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:467
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:202
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:498
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:206
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:457
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:444
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:490
 msgid "Embed Metadata"
-msgstr "Incrusta metadades"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:208
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:519
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:494
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:214
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:505
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:219
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:478
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:225
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:465
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
+#, fuzzy
 msgid "Remove Source Data"
-msgstr "Eliminar dades de font"
+msgstr "Voleu suprimir la credencial?"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:221
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:526
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:506
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:227
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:512
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:232
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:471
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:238
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:458
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:516
 msgid "Embed Thumbnails"
-msgstr "Incrusta miniatures"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:234
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:533
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:520
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:240
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:519
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:240
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:443
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:246
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:430
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:526
 msgid "Crop Audio Thumbnails"
-msgstr "Retalla les miniatures d’àudio"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:242
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:539
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:530
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:248
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:525
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
 msgid "Trim the cover image of audio files into a square."
 msgstr ""
-"Si està activat, Parabolic retallarà les miniatures d'arxius d'àudio a "
-"quadrats."
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:259
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:450
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:265
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:437
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:541
 msgid "Embed Chapters"
-msgstr "Incrusta capítols"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:261
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:546
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:545
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:267
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:532
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:272
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:464
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:278
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:451
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:553
 msgid "Embed Subtitles"
-msgstr "Incrusta subtítols"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:274
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:553
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:557
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:280
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:539
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:297
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:215
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:303
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:314
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:334
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:340
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:283
 msgid "Edit Argument"
-msgstr "Nova Credencial"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:335
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:341
 #: crates/parabolic-windows/src/views/keyring.rs:642
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:346
 msgid "Save"
-msgstr "Desa"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:351
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:131
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:357
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:128
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
 #, fuzzy
 msgid "New Argument"
 msgstr "Nova Credencial"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:433
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:675
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:353
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:429
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:660
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:354
 #, fuzzy
 msgid "Remove Argument?"
-msgstr "Nova Credencial"
+msgstr "Voleu suprimir la credencial?"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:435
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:677
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:357
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:431
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:358
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:532
-#: crates/parabolic-macos/src/delegate.rs:192
-#: crates/parabolic-windows/src/views/keyring.rs:454
-#: crates/parabolic-windows/src/views/keyring.rs:459
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:241
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:252
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:528
+#: crates/parabolic-macos/src/delegate.rs:178
+#: crates/parabolic-windows/src/views/keyring.rs:450
+#: crates/parabolic-windows/src/views/keyring.rs:455
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:242
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
 msgid "Edit"
-msgstr "Edita"
+msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:556
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:270
-#, fuzzy
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:271
 msgid "No saved arguments"
-msgstr "Nova Credencial"
+msgstr ""
 
-#: crates/parabolic-macos/src/controls/markdown.rs:411
-#: crates/parabolic-macos/src/delegate.rs:217
-#: crates/parabolic-windows/src/views/main.rs:740
+#: crates/parabolic-macos/src/controls/markdown.rs:275
+#: crates/parabolic-macos/src/delegate.rs:203
+#: crates/parabolic-windows/src/views/main.rs:750
 msgid "Copy"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:129
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:116
 msgid "Check for Updates…"
-msgstr "Comprova les actualitzacions"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:137
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:124
 msgid "Settings…"
-msgstr "Configuració"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:144
+#: crates/parabolic-macos/src/delegate.rs:131
 msgid "Services"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:151
+#: crates/parabolic-macos/src/delegate.rs:138
 #, fuzzy
 msgctxt "AppName"
 msgid "Hide Parabolic"
 msgstr "Parabolic"
 
-#: crates/parabolic-macos/src/delegate.rs:159
+#: crates/parabolic-macos/src/delegate.rs:145
 msgid "Hide Others"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:169
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:155
 msgid "Show All"
-msgstr "Mostra la finestra"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:177
+#: crates/parabolic-macos/src/delegate.rs:163
 #, fuzzy
 msgctxt "AppName"
 msgid "Quit Parabolic"
-msgstr "Quant al Parabolic"
+msgstr "Parabolic"
 
-#: crates/parabolic-macos/src/delegate.rs:183
+#: crates/parabolic-macos/src/delegate.rs:169
 msgid "File"
-msgstr "Fitxer"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:195
+#: crates/parabolic-macos/src/delegate.rs:181
 msgid "Undo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:202
+#: crates/parabolic-macos/src/delegate.rs:188
 msgid "Redo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:210
+#: crates/parabolic-macos/src/delegate.rs:196
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:224
+#: crates/parabolic-macos/src/delegate.rs:210
 msgid "Paste"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:232
+#: crates/parabolic-macos/src/delegate.rs:217
 msgid "Paste and Match Style"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:245
+#: crates/parabolic-macos/src/delegate.rs:229
 msgid "Delete"
-msgstr "Suprimeix"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:253
+#: crates/parabolic-macos/src/delegate.rs:240
 msgid "Select All"
-msgstr "Selecciona-ho tot"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:259
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:246
 msgid "View"
-msgstr "Mostra el registre"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:262
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:249
 msgid "Show Toolbar"
-msgstr "Mostra la finestra"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:269
+#: crates/parabolic-macos/src/delegate.rs:256
 msgid "Customize Toolbar…"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:277
+#: crates/parabolic-macos/src/delegate.rs:264
 msgid "Show Sidebar"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:285
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:271
 msgid "Enter Full Screen"
-msgstr "Introduïu l’URL ací"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:292
+#: crates/parabolic-macos/src/delegate.rs:278
 msgid "Tools"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:295
+#: crates/parabolic-macos/src/delegate.rs:281
 #, fuzzy
 msgid "Keyring…"
 msgstr "Clauer"
 
-#: crates/parabolic-macos/src/delegate.rs:302
-#: crates/parabolic-windows/src/views/main.rs:503
-#: crates/parabolic-windows/src/views/main.rs:526
+#: crates/parabolic-macos/src/delegate.rs:288
+#: crates/parabolic-windows/src/views/main.rs:517
+#: crates/parabolic-windows/src/views/main.rs:542
 msgid "Developer"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:331
+#: crates/parabolic-macos/src/delegate.rs:317
 msgid "Minimize"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:338
+#: crates/parabolic-macos/src/delegate.rs:324
 msgid "Zoom"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:346
+#: crates/parabolic-macos/src/delegate.rs:332
 msgid "Bring All to Front"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:353
-#: crates/parabolic-windows/src/views/main.rs:536
-#: crates/parabolic-windows/src/views/main.rs:574
+#: crates/parabolic-macos/src/delegate.rs:339
+#: crates/parabolic-windows/src/views/main.rs:550
+#: crates/parabolic-windows/src/views/main.rs:591
 msgid "Help"
-msgstr "Ajuda"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:363
-#: crates/parabolic-windows/src/views/main.rs:561
-#, fuzzy
+#: crates/parabolic-macos/src/delegate.rs:349
+#: crates/parabolic-windows/src/views/main.rs:578
 msgid "View Debugging Information"
-msgstr "Copia informació de depuració"
+msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:378
-#: crates/parabolic-windows/src/views/main.rs:553
+#: crates/parabolic-macos/src/delegate.rs:364
+#: crates/parabolic-windows/src/views/main.rs:569
 msgid "Report a Bug"
-msgstr "Informar d'un error"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:233
-#: crates/parabolic-macos/src/views/keyring.rs:237
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:253
-#, fuzzy
+#: crates/parabolic-macos/src/views/keyring.rs:204
+#: crates/parabolic-macos/src/views/keyring.rs:208
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:248
 msgid "Required"
-msgstr "Contrasenya"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:239
+#: crates/parabolic-macos/src/views/keyring.rs:210
 #: crates/parabolic-windows/src/views/keyring.rs:599
 msgid "https://example.com"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:242
-#, fuzzy
+#: crates/parabolic-macos/src/views/keyring.rs:213
 msgid "Optional"
-msgstr "Opcions"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:246
-#: crates/parabolic-macos/src/views/keyring.rs:390
-#: crates/parabolic-macos/src/views/keyring.rs:1120
+#: crates/parabolic-macos/src/views/keyring.rs:217
+#: crates/parabolic-macos/src/views/keyring.rs:359
+#: crates/parabolic-macos/src/views/keyring.rs:1083
 #: crates/parabolic-windows/src/views/keyring.rs:564
 #, fuzzy
 msgid "Show Password"
 msgstr "Contrasenya"
 
-#: crates/parabolic-macos/src/views/keyring.rs:275
+#: crates/parabolic-macos/src/views/keyring.rs:246
 #: crates/parabolic-windows/src/views/keyring.rs:627
-#, fuzzy
 msgid "A credential with that name already exists."
-msgstr "Ja existeix una credencial amb aquest nom."
+msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:288
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:284
+#: crates/parabolic-macos/src/views/keyring.rs:257
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:272
 #, fuzzy
 msgid "Name:"
 msgstr "Nom"
 
-#: crates/parabolic-macos/src/views/keyring.rs:289
+#: crates/parabolic-macos/src/views/keyring.rs:258
 msgid "Icon:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:290
+#: crates/parabolic-macos/src/views/keyring.rs:259
 #, fuzzy
 msgid "User Name:"
-msgstr "Nom d'usuari"
+msgstr "Nom d’usuari"
 
-#: crates/parabolic-macos/src/views/keyring.rs:291
+#: crates/parabolic-macos/src/views/keyring.rs:260
 #, fuzzy
 msgid "Password:"
 msgstr "Contrasenya"
 
-#: crates/parabolic-macos/src/views/keyring.rs:292
+#: crates/parabolic-macos/src/views/keyring.rs:261
 msgid "URL:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:293
+#: crates/parabolic-macos/src/views/keyring.rs:262
 msgid "Note:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:294
+#: crates/parabolic-macos/src/views/keyring.rs:263
 msgid "Created:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:295
+#: crates/parabolic-macos/src/views/keyring.rs:264
 #, fuzzy
 msgid "Modified:"
 msgstr "Modifica"
 
-#: crates/parabolic-macos/src/views/keyring.rs:384
+#: crates/parabolic-macos/src/views/keyring.rs:353
 #: crates/parabolic-windows/src/views/keyring.rs:562
 #, fuzzy
 msgid "Hide Password"
 msgstr "Contrasenya"
 
-#: crates/parabolic-macos/src/views/keyring.rs:612
+#: crates/parabolic-macos/src/views/keyring.rs:577
 msgid "Saved credentials can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:76
+#: crates/parabolic-macos/src/views/main.rs:74
 msgid "Update"
-msgstr "Actualitzar"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:82
-#: crates/parabolic-windows/src/views/main.rs:487
-#, fuzzy
+#: crates/parabolic-macos/src/views/main.rs:80
+#: crates/parabolic-windows/src/views/main.rs:499
 msgid "Checking for updates…"
-msgstr "Comprova les actualitzacions"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:149
-#, fuzzy
+#: crates/parabolic-macos/src/views/main.rs:147
 msgid "Unable to open the disk image"
-msgstr "No es pot reinicialitzar el clauer."
+msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:163
-#: crates/parabolic-windows/src/views/main.rs:658
+#: crates/parabolic-macos/src/views/main.rs:158
+#: crates/parabolic-windows/src/views/main.rs:677
 #, fuzzy, c++-format
 msgid "{0} Updated"
 msgstr "Actualitzar"
 
-#: crates/parabolic-macos/src/views/main.rs:167
-#: crates/parabolic-windows/src/views/main.rs:669
+#: crates/parabolic-macos/src/views/main.rs:164
+#: crates/parabolic-windows/src/views/main.rs:684
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}."
 msgstr "Actualitzar"
 
-#: crates/parabolic-macos/src/views/main.rs:215
-#: crates/parabolic-windows/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:211
+#: crates/parabolic-windows/src/views/main.rs:487
 msgid "Preview"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:278
+#: crates/parabolic-macos/src/views/main.rs:268
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
@@ -1529,1646 +1460,163 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:335
-#: crates/parabolic-windows/src/views/main.rs:681
+#: crates/parabolic-macos/src/views/main.rs:324
+#: crates/parabolic-windows/src/views/main.rs:690
 msgctxt "AppName"
 msgid "You are running the latest version of Parabolic and its dependencies."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:368
-#: crates/parabolic-windows/src/views/main.rs:738
-#, fuzzy
+#: crates/parabolic-macos/src/views/main.rs:356
+#: crates/parabolic-windows/src/views/main.rs:748
 msgid "Debugging Information"
-msgstr "Copia informació de depuració"
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:72
-#, fuzzy
 msgid "Max Connections per Server:"
-msgstr "Connexions màximes per servidor (-x)"
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/aria2.rs:76
-#, fuzzy
 msgid "Minimum Split Size (MiB):"
-msgstr "Mida mínima de la partició (-k)"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:134
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/discovery.rs:128
 msgid "Preferred Video Codec:"
-msgstr "Còdec de vídeo preferit"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:144
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/discovery.rs:138
 msgid "Preferred Frame Rate:"
-msgstr "Format de subtítols preferits"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:154
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/discovery.rs:148
 msgid "Preferred Audio Codec:"
-msgstr "Còdec de vídeo preferit"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:165
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/discovery.rs:159
 msgid "Preferred Subtitle Format:"
-msgstr "Format de subtítols preferits"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:218
-#: crates/parabolic-macos/src/views/settings/download.rs:194
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/discovery.rs:212
+#: crates/parabolic-macos/src/views/settings/download.rs:191
 msgid "yt-dlp Arguments:"
-msgstr "Baixa novament"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/download.rs:151
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/download.rs:148
 msgid "Max Number of Running Downloads:"
-msgstr "Nombre màxim de descàrregues actives"
+msgstr ""
 
 #: crates/parabolic-macos/src/views/settings/history.rs:40
-#, fuzzy
 msgid "Download History Length:"
-msgstr "Durada de l’historial de baixades"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/network.rs:134
-#, fuzzy
-msgid "Cookies from Browser:"
-msgstr "Galetes del navegador"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:144
-#, fuzzy
-msgid "Cookies File:"
-msgstr "Fitxer de galetes"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:154
-#, fuzzy
-msgid "Proxy URL:"
-msgstr "URL del servidor intermediari"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:285
-#, fuzzy
-msgid "Postprocessor:"
-msgstr "Processant"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:286
-#, fuzzy
-msgid "Executable:"
-msgstr "Activar"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:287
-#, fuzzy
-msgid "Arguments:"
-msgstr "Nova Credencial"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:497
-#, fuzzy
-msgid "Arguments…"
-msgstr "Nova Credencial"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:508
-#, fuzzy
-msgid "FFmpeg Threads:"
-msgstr "Fils de postprocessament"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:807
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:330
-#, fuzzy
-msgid "An argument with that name already exists."
-msgstr "Ja existeix una credencial amb aquest nom."
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:810
-#, fuzzy
-msgid "An argument with that name does not exist."
-msgstr "Ja existeix una credencial amb aquest nom."
-
-#: crates/parabolic-macos/src/views/settings/translation.rs:63
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/language.rs:63
 msgid "Language:"
-msgstr "Llengua"
+msgstr ""
 
-#: crates/parabolic-macos/src/views/settings/window.rs:43
-#, fuzzy
+#: crates/parabolic-macos/src/views/settings/network.rs:131
+msgid "Cookies from Browser:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/network.rs:141
+msgid "Cookies File:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/network.rs:151
+msgid "Proxy URL:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:273
+msgid "Postprocessor:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:274
+msgid "Executable:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:275
+msgid "Arguments:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:483
+msgid "Arguments…"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:494
+msgid "FFmpeg Threads:"
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:792
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
+msgid "An argument with that name already exists."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:795
+msgid "An argument with that name does not exist."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/window.rs:40
 msgid "Theme:"
-msgstr "Tema"
+msgstr ""
 
 #: crates/parabolic-windows/src/controls/settings.rs:95
 msgid "On"
-msgstr "Activat"
+msgstr ""
 
 #: crates/parabolic-windows/src/controls/settings.rs:96
 msgid "Off"
-msgstr "Desactivat"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:381
+#: crates/parabolic-windows/src/views/keyring.rs:379
 msgid "Save usernames and passwords for sites that require you to sign in."
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:428
+#: crates/parabolic-windows/src/views/keyring.rs:424
 #, c++-format
 msgid "Created: {0}"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:433
+#: crates/parabolic-windows/src/views/keyring.rs:429
 #, fuzzy, c++-format
 msgid "Modified: {0}"
 msgstr "Modifica"
 
-#: crates/parabolic-windows/src/views/keyring.rs:485
+#: crates/parabolic-windows/src/views/keyring.rs:486
 #, fuzzy
 msgid "Edit Credential"
 msgstr "Afegeix una credencial"
 
-#: crates/parabolic-windows/src/views/keyring.rs:506
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
+#: crates/parabolic-windows/src/views/keyring.rs:507
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
 #, fuzzy
 msgid "Enter a name"
-msgstr "Introduïu el nom ací"
+msgstr "Nom d’usuari"
 
-#: crates/parabolic-windows/src/views/keyring.rs:531
-#, fuzzy
+#: crates/parabolic-windows/src/views/keyring.rs:532
 msgid "Enter a username"
-msgstr "Introduïu el nom d’usuari ací"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:545
-#, fuzzy
+#: crates/parabolic-windows/src/views/keyring.rs:546
 msgid "Enter a password"
-msgstr "Introduïu la contrasenya aquí"
+msgstr ""
 
 #: crates/parabolic-windows/src/views/keyring.rs:610
-#, fuzzy
 msgid "Enter a note"
-msgstr "Introduïu l’URL ací"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/main.rs:592
+#: crates/parabolic-windows/src/views/main.rs:610
 msgid "Home"
-msgstr "Inici"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/main.rs:603
+#: crates/parabolic-windows/src/views/main.rs:621
 msgid "Settings"
-msgstr "Configuració"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/main.rs:691
-#, fuzzy
+#: crates/parabolic-windows/src/views/main.rs:701
 msgid "About"
-msgstr "Sobre"
+msgstr ""
 
-#: crates/parabolic-windows/src/views/main.rs:771
+#: crates/parabolic-windows/src/views/main.rs:780
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will open the installer and close."
 msgstr ""
-
-#, fuzzy
-#~ msgid "Search…"
-#~ msgstr "Història de cerca"
-
-#~ msgid "Back"
-#~ msgstr "Enrere"
-
-#, fuzzy
-#~ msgid "Removing Credential"
-#~ msgstr "Credencial del clauer"
-
-#, fuzzy
-#~ msgid "Saving Credential"
-#~ msgstr "Credencial del clauer"
-
-#, fuzzy
-#~ msgid "Loading Credential"
-#~ msgstr "Edita la credencial"
-
-#, fuzzy
-#~ msgid "Loading Keyring"
-#~ msgstr "Migrar clauer"
-
-#, fuzzy
-#~ msgid "Files"
-#~ msgstr "Fitxer"
-
-#, fuzzy
-#~ msgid "The arguments of the argument cannot be empty"
-#~ msgstr "El nom de credencial no pot ser buit."
-
-#, fuzzy
-#~ msgid "The name of the argument cannot be empty"
-#~ msgstr "El nom de credencial no pot ser buit."
-
-#, fuzzy
-#~ msgid "Postprocessing Arguments"
-#~ msgstr "Fils de postprocessament"
-
-#, fuzzy
-#~ msgid "Loading"
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgid "Update Downloaded"
-#~ msgstr "Baixades anteriors"
-
-#~ msgid "Close"
-#~ msgstr "Tanca"
-
-#, fuzzy
-#~ msgid "Please Wait"
-#~ msgstr "Si us plau, espereu..."
-
-#, fuzzy
-#~ msgid "Checking for updates..."
-#~ msgstr "Comprova les actualitzacions"
-
-#, fuzzy, c++-format
-#~ msgid "Downloading {0} update..."
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgctxt "AppName"
-#~ msgid "Downloading Parabolic update..."
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgid "Downloading update..."
-#~ msgstr "Descarregant"
-
-#~ msgid "Add Download"
-#~ msgstr "Afegeix baixada"
-
-#, fuzzy
-#~ msgid "Control how downloads run."
-#~ msgstr "Per a cada baixada"
-
-#, fuzzy
-#~ msgid "Edit…"
-#~ msgstr "Edita"
-
-#, fuzzy
-#~ msgid "Speed Limit (KiB/s):"
-#~ msgstr "Límit de velocitat (KiB/s)"
-
-#, fuzzy
-#~ msgid "Restrict characters in filenames to those supported only by Windows"
-#~ msgstr ""
-#~ "Restringeix els caràcters en els noms de fitxer a només aquells suportats "
-#~ "per Windows."
-
-#, fuzzy
-#~ msgid "An application restart is required for a change to take effect"
-#~ msgstr "Es requereix un reinici de l'aplicació per canviar el tema."
-
-#, c++-format
-#~ msgid "{} items"
-#~ msgstr "{} elements"
-
-#~ msgid "Media URL"
-#~ msgstr "URL dels mitjans"
-
-#~ msgid "Select Batch File"
-#~ msgstr "Seleccioneu el fitxer de lots"
-
-#~ msgid "Use Authentication"
-#~ msgstr "Fes servir l'autenticació"
-
-#~ msgid "Credential"
-#~ msgstr "Credencial"
-
-#~ msgid "Download Immediately as Video"
-#~ msgstr "Descarrega immeditatament com a vídeo"
-
-#~ msgid ""
-#~ "Media will be downloaded based off of previously configured options and "
-#~ "sensible defaults. Options will not be shown"
-#~ msgstr ""
-#~ "Els mitjans es descarregaran basant-se en les opcions prèviament "
-#~ "configurades i opcions per defecte sensates. No es mostraran els "
-#~ "paràmetres"
-
-#~ msgid "Download Immediately as Audio"
-#~ msgstr "Descarregar Immediatament com a Àudio"
-
-#~ msgid "Discovering Media"
-#~ msgstr "Descobrint Mitjans"
-
-#~ msgid "This may take some time..."
-#~ msgstr "Això pot trigar una mica..."
-
-#~ msgid "Configure"
-#~ msgstr "Configura"
-
-#~ msgid "Search Subtitles"
-#~ msgstr "Cerca Subtítols"
-
-#~ msgid "File Name"
-#~ msgstr "Nom del fitxer"
-
-#~ msgid "Revert to Title"
-#~ msgstr "Reverteix al títol"
-
-#~ msgid "Save Folder"
-#~ msgstr "Desa la carpeta"
-
-#~ msgid "Select Save Folder"
-#~ msgstr "Seleccioneu la carpeta on es desa"
-
-#~ msgid "File Type"
-#~ msgstr "Tipus de fitxer"
-
-#~ msgid "Generic types do not support embedding thumbnails and subtitles."
-#~ msgstr ""
-#~ "Els tipus genèrics no accepten incrustació de miniatures o subtítols."
-
-#~ msgid "Audio Format"
-#~ msgstr "Format d'àudio"
-
-#~ msgid "Subtitles"
-#~ msgstr "Subtítols"
-
-#~ msgid "Search subtitles"
-#~ msgstr "Cercar subtítols"
-
-#~ msgid "Available Subtitles"
-#~ msgstr "Subtítols Disponibles"
-
-#~ msgid "Deselect All"
-#~ msgstr "Desselecciona-ho tot"
-
-#~ msgid "Split into Files by Chapters"
-#~ msgstr "Parteix en arxius per capítols"
-
-#~ msgid "Export Description to File"
-#~ msgstr "Exportar descripció a l'arxiu"
-
-#~ msgid "Exclude from History"
-#~ msgstr "Excloure de l'historial"
-
-#, fuzzy
-#~ msgid "Post Processor Argument"
-#~ msgstr "Fils de postprocessament"
-
-#~ msgid "Arguments are configurable in Preferences"
-#~ msgstr "Els arguments són configurables a les Preferències"
-
-#~ msgid "Start Time"
-#~ msgstr "Temps d'inici"
-
-#~ msgid "End Time"
-#~ msgstr "Temps de finalització"
-
-#~ msgid "Suggested Video Resolution"
-#~ msgstr "Resolució de Vídeo Suggerida"
-
-#~ msgid "Suggested Audio Bitrate"
-#~ msgstr "Bitrate d'audio suggerit"
-
-#~ msgid "Items"
-#~ msgstr "Elements"
-
-#~ msgid "Reverse Download Order"
-#~ msgstr "Invertir ordre de descàrrega"
-
-#~ msgid "Number Titles"
-#~ msgstr "Nombre de títols"
-
-#, fuzzy
-#~ msgid "Available Items"
-#~ msgstr "Incrusta subtítols"
-
-#~ msgid "View Log"
-#~ msgstr "Mostra el registre"
-
-#~ msgid "Stop"
-#~ msgstr "Atura"
-
-#~ msgid "Play"
-#~ msgstr "Reprodueix"
-
-#~ msgid "Open"
-#~ msgstr "Obre"
-
-#~ msgid "Retry"
-#~ msgstr "Torna a provar"
-
-#~ msgid "Copy Log to Clipboard"
-#~ msgstr "Copia el registre al porta-retalls"
-
-#, fuzzy
-#~ msgid "Clear All"
-#~ msgstr "Neteja"
-
-#~ msgid "Credentials"
-#~ msgstr "Credencials"
-
-#, fuzzy
-#~ msgid "Stop All Remaining"
-#~ msgstr "Atura-ho tot"
-
-#, fuzzy
-#~ msgid "Retry All Failed"
-#~ msgstr "El reintent ha fallat"
-
-#, fuzzy
-#~ msgid "Clear All Queued"
-#~ msgstr "Esborrar les descàrregues en cua"
-
-#, fuzzy
-#~ msgid "Clear All Completed"
-#~ msgstr "Esborrar descàrregues completades"
-
-#, fuzzy
-#~ msgid "Updater"
-#~ msgstr "Actualitzar"
-
-#~ msgid "Download Media"
-#~ msgstr "Descarregar mitjans"
-
-#~ msgid "Add a video, audio, or playlist URL to start downloading"
-#~ msgstr ""
-#~ "Afegeix una URL de vídeo, àudio, o d'una llista de reproducció per "
-#~ "començar a descarregar"
-
-#, fuzzy
-#~ msgid "All"
-#~ msgstr "tot"
-
-#~ msgid "Running"
-#~ msgstr "En execució"
-
-#~ msgid "Queued"
-#~ msgstr "En cua"
-
-#~ msgid "Completed"
-#~ msgstr "Completat"
-
-#, fuzzy
-#~ msgid "Manage Download"
-#~ msgstr "Baixades"
-
-#, fuzzy
-#~ msgid "No Downloads"
-#~ msgstr "Baixades"
-
-#, fuzzy
-#~ msgid "There are no downloads of this type"
-#~ msgstr "Quan acabin totes les baixades"
-
-#~ msgid "User Interface"
-#~ msgstr "Interfície d’usuari"
-
-#, fuzzy
-#~ msgid "The amount of time to keep past downloads in the app's history"
-#~ msgstr "Quan acabin totes les baixades"
-
-#~ msgid "Downloader"
-#~ msgstr "Baixador"
-
-#~ msgid "Select Cookies File"
-#~ msgstr "Selecciona el fitxer de galetes"
-
-#~ msgid "Clear Cookies File"
-#~ msgstr "Neteja el fitxer de galetes"
-
-#, fuzzy
-#~ msgid "Max Connections Per Server (-x)"
-#~ msgstr "Connexions màximes per servidor (-x)"
-
-#, fuzzy
-#~ msgid "Minimum Split Size (-k)"
-#~ msgstr "Mida mínima de la partició (-k)"
-
-#, fuzzy
-#~ msgid "The minimum size of which to split a file (in MiB)"
-#~ msgstr "La mida mínima en la qual es parteix un fitxer (dins MiB)."
-
-#, fuzzy
-#~ msgid "yt-dlp Discovery Arguments"
-#~ msgstr "Fils de postprocessament"
-
-#~ msgid "Converter"
-#~ msgstr "Convertidor"
-
-#, fuzzy
-#~ msgid "Clear metadata fields containing identifying download information"
-#~ msgstr ""
-#~ "Si s’activa, el Parabolic netejarà els camps de metadades que continguin "
-#~ "informació identificatòria de la baixada."
-
-#, fuzzy
-#~ msgid ""
-#~ "If the file type does not support embedding, the thumbnail will be "
-#~ "written to a separate image file"
-#~ msgstr ""
-#~ "Si el tipus de fitxer no suporta la incrustació, la miniatura s'escriurà "
-#~ "a un fitxer d'imatge independent."
-
-#, fuzzy
-#~ msgid ""
-#~ "If disabled or if embedding is not supported, downloaded subtitles will "
-#~ "be saved to separate files"
-#~ msgstr ""
-#~ "Si es desactiva o si no s'admet la incrustació, els subtítols es "
-#~ "guardaran descarregats a un fitxer separat."
-
-#, fuzzy
-#~ msgid "Add Postprocessing Argument"
-#~ msgstr "Fils de postprocessament"
-
-#, fuzzy
-#~ msgid "Argument"
-#~ msgstr "Nova Credencial"
-
-#, fuzzy
-#~ msgid "About Application"
-#~ msgstr "Aplicació"
-
-#, fuzzy
-#~ msgid "Folder"
-#~ msgstr "Obrir Carpeta"
-
-#, fuzzy
-#~ msgid "Open Folder"
-#~ msgstr "Desa la carpeta"
-
-#, fuzzy
-#~ msgid "Close Folder"
-#~ msgstr "Desa la carpeta"
-
-#~ msgid "Starting"
-#~ msgstr "Arrencant"
-
-#~ msgid "Unknown"
-#~ msgstr "Desconegut"
-
-#~ msgid "Success"
-#~ msgstr "Èxit"
-
-#~ msgid "Stopped"
-#~ msgstr "Aturat"
-
-#~ msgid "TXT Files (*.txt)"
-#~ msgstr "Fitxers TXT (*.txt)"
-
-#~ msgid "No Subtitles Available"
-#~ msgstr "No hi ha cap subtítol disponible"
-
-#, fuzzy
-#~ msgid "Clear All History?"
-#~ msgstr "Neteja l’historial"
-
-#, fuzzy
-#~ msgid ""
-#~ "Are you sure you want to clear all download history? This action is "
-#~ "irreversible"
-#~ msgstr "Segur que voleu suprimir aquesta credencial?"
-
-#~ msgid "Download Again"
-#~ msgstr "Baixa novament"
-
-#, fuzzy, csharp-format
-#~ msgid "Downloaded On: {0}"
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgid "No History"
-#~ msgstr "Historial"
-
-#, fuzzy
-#~ msgid ""
-#~ "Are you sure you want to delete this credential? This action is "
-#~ "irreversible"
-#~ msgstr "Segur que voleu suprimir aquesta credencial?"
-
-#~ msgid "Don't show this message again"
-#~ msgstr "No mostris aquest missatge de nou"
-
-#, fuzzy
-#~ msgid "Recover Downloads?"
-#~ msgstr "{} Descàrrega recuperada"
-
-#, fuzzy
-#~ msgid ""
-#~ "There are downloads available to recover from when Parabolic crashed. "
-#~ "Would you like to download them again?"
-#~ msgstr "Hi ha baixades en curs. Segur que voleu sortir?"
-
-#~ msgid "Yes"
-#~ msgstr "Sí"
-
-#~ msgid "No"
-#~ msgstr "No"
-
-#, fuzzy
-#~ msgid ""
-#~ "There are downloads still in progress. Would you like to stop them and "
-#~ "exit?"
-#~ msgstr "Hi ha baixades en curs. Segur que voleu sortir?"
-
-#, fuzzy, csharp-format
-#~ msgid "Downloading update: {0}%"
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgid ""
-#~ "Are you sure you want to delete this post-processor argument? This action "
-#~ "is irreversible"
-#~ msgstr "Segur que voleu suprimir aquesta credencial?"
-
-#~ msgid "Video (Generic)"
-#~ msgstr "Vídeo (genèric)"
-
-#~ msgid "MP4 (Video)"
-#~ msgstr "MP4 (vídeo)"
-
-#~ msgid "WEBM (Video)"
-#~ msgstr "WEBM (vídeo)"
-
-#~ msgid "MKV (Video)"
-#~ msgstr "MKV (vídeo)"
-
-#~ msgid "MOV (Video)"
-#~ msgstr "MOV (vídeo)"
-
-#~ msgid "AVI (Video)"
-#~ msgstr "AVI (vídeo)"
-
-#~ msgid "Audio (Generic)"
-#~ msgstr "Àudio (genèric)"
-
-#~ msgid "MP3 (Audio)"
-#~ msgstr "MP3 (àudio)"
-
-#~ msgid "M4A (Audio)"
-#~ msgstr "M4A (àudio)"
-
-#~ msgid "OPUS (Audio)"
-#~ msgstr "OPUS (àudio)"
-
-#~ msgid "FLAC (Audio)"
-#~ msgstr "FLAC (àudio)"
-
-#~ msgid "WAV (Audio)"
-#~ msgstr "WAV (àudio)"
-
-#, fuzzy
-#~ msgid "OGG (Audio)"
-#~ msgstr "OPUS (àudio)"
-
-#~ msgid "Use manual credential"
-#~ msgstr "Utilitza credencials manuals"
-
-#, fuzzy
-#~ msgid "The name of the credential cannot be empty"
-#~ msgstr "El nom de credencial no pot ser buit."
-
-#, fuzzy
-#~ msgid "Either the credential username or password must be set"
-#~ msgstr "L'usuari i la contrasenya no poden estar buits."
-
-#, fuzzy
-#~ msgid "A credential with that name does not exist"
-#~ msgstr "Ja existeix una credencial amb aquest nom."
-
-#~ msgid "Matrix Chat"
-#~ msgstr "Xat al Matrix"
-
-#, fuzzy
-#~ msgid "Contributors on GitHub ❤️"
-#~ msgstr "Contribuïdors al GitHub"
-
-#~ msgid "Fyodor Sobolev"
-#~ msgstr "Fyodor Sobolev"
-
-#~ msgid "David Lapshin"
-#~ msgstr "David Lapshin"
-
-#, fuzzy, csharp-format
-#~ msgid "New {0} update available: {1}"
-#~ msgstr "Hi ha una actualització disponible"
-
-#, fuzzy, csharp-format
-#~ msgid "New yt-dlp update available: {0}"
-#~ msgstr "Hi ha una actualització disponible"
-
-#, fuzzy
-#~ msgid "No update available"
-#~ msgstr "Hi ha una actualització disponible"
-
-#, fuzzy, csharp-format
-#~ msgid "Deno {0} installed successfully"
-#~ msgstr "Esborrar descàrregues completades"
-
-#, fuzzy
-#~ msgid "Unable to download and install the Deno update"
-#~ msgstr "No s’ha pogut baixar i instal·lar l’actualització"
-
-#, fuzzy, csharp-format
-#~ msgid "Starting {0} installer..."
-#~ msgstr "S’està iniciant la baixada…"
-
-#, fuzzy
-#~ msgid "Unable to download and install the update"
-#~ msgstr "No s’ha pogut baixar i instal·lar l’actualització"
-
-#, fuzzy
-#~ msgid "Unable to download and install the yt-dlp update"
-#~ msgstr "No s’ha pogut baixar i instal·lar l’actualització"
-
-#, fuzzy
-#~ msgid "FLAC (ALAC)"
-#~ msgstr "FLAC (àudio)"
-
-#, fuzzy
-#~ msgid "WAV (AIFF)"
-#~ msgstr "WAV (àudio)"
-
-#~ msgid "Firefox"
-#~ msgstr "Firefox"
-
-#~ msgid "Brave"
-#~ msgstr "Brave"
-
-#~ msgid "Chrome"
-#~ msgstr "Chrome"
-
-#~ msgid "Chromium"
-#~ msgstr "Chromium"
-
-#~ msgid "Edge"
-#~ msgstr "Edge"
-
-#~ msgid "Opera"
-#~ msgstr "Opera"
-
-#~ msgid "Vivaldi"
-#~ msgstr "Vivaldi"
-
-#~ msgid "Whale"
-#~ msgstr "Whale"
-
-#~ msgctxt "Theme"
-#~ msgid "Light"
-#~ msgstr "Clar"
-
-#~ msgctxt "Theme"
-#~ msgid "Dark"
-#~ msgstr "Fosc"
-
-#~ msgctxt "Theme"
-#~ msgid "System"
-#~ msgstr "Del sistema"
-
-#, fuzzy
-#~ msgid "The file already exists and overwriting is disabled."
-#~ msgstr "ERROR: el fitxer ja existeix i s’ha desactivat la sobreescriptura."
-
-#~ msgid "Starting download..."
-#~ msgstr "S’està iniciant la baixada…"
-
-#, fuzzy, csharp-format
-#~ msgid "{0:0.00} GiB"
-#~ msgstr "{:.2f} GiB/s"
-
-#, fuzzy, csharp-format
-#~ msgid "{0:0.00} MiB"
-#~ msgstr "{:.2f} MiB/s"
-
-#, fuzzy, csharp-format
-#~ msgid "{0:0.00} KiB"
-#~ msgstr "{:.2f} KiB/s"
-
-#, fuzzy
-#~ msgid "Changelog"
-#~ msgstr "Novetats:"
-
-#~ msgid "Credits"
-#~ msgstr "Crèdits"
-
-#, fuzzy, csharp-format
-#~ msgid ""
-#~ "Developers:\n"
-#~ "{0}\n"
-#~ "\n"
-#~ "Designers:\n"
-#~ "{1}\n"
-#~ "\n"
-#~ "Artists:\n"
-#~ "{2}"
-#~ msgstr ""
-#~ "Desenvolupadors:\n"
-#~ "{}\n"
-#~ "Dissenyadors:\n"
-#~ "{}\n"
-#~ "Artistes:\n"
-#~ "{}"
-
-#, fuzzy, csharp-format
-#~ msgid ""
-#~ "Developers:\n"
-#~ "{0}\n"
-#~ "\n"
-#~ "Designers:\n"
-#~ "{1}\n"
-#~ "\n"
-#~ "Artists:\n"
-#~ "{2}\n"
-#~ "\n"
-#~ "Translators:\n"
-#~ "{3}"
-#~ msgstr ""
-#~ "Desenvolupadors:\n"
-#~ "{}\n"
-#~ "Dissenyadors:\n"
-#~ "{}\n"
-#~ "Artistes:\n"
-#~ "{}"
-
-#~ msgid "Log"
-#~ msgstr "Registre"
-
-#~ msgid "Enter media url here"
-#~ msgstr "Introduïu l'adreça dels mitjans aquí"
-
-#~ msgid "Warning"
-#~ msgstr "Avís"
-
-#, fuzzy
-#~ msgid ""
-#~ "Generic types do not support embedding thumbnails and subtitles. If "
-#~ "necessary, please select a specific type that is known to support "
-#~ "embedding to prevent separate files from being written."
-#~ msgstr ""
-#~ "Els tipus de fitxers genèrics no suporten les miniatures i els subtítols. "
-#~ "Si us plau, seleccioneu un tipus de fitxer específic que suporti la "
-#~ "incrustació per evitar que la imatge separada i els fitxers de subtítols "
-#~ "estiguin escrits al disc."
-
-#, fuzzy
-#~ msgid "No Subtitles"
-#~ msgstr "Subtítols"
-
-#, fuzzy
-#~ msgid "Configure Download"
-#~ msgstr "Baixades"
-
-#, fuzzy
-#~ msgid "Search..."
-#~ msgstr "Història de cerca"
-
-#, fuzzy
-#~ msgid "There are no downloads in your history"
-#~ msgstr "Quan acabin totes les baixades"
-
-#, fuzzy
-#~ msgid "There are no downloads found with the current filters"
-#~ msgstr "Quan acabin totes les baixades"
-
-#, fuzzy
-#~ msgid "There are no credentials in your keyring"
-#~ msgstr "Quan acabin totes les baixades"
-
-#~ msgid "Exit"
-#~ msgstr "Sortir"
-
-#, fuzzy
-#~ msgid "Credential Required"
-#~ msgstr "Es necessiten credencials"
-
-#, fuzzy
-#~ msgid "Max Number of Active Downloads"
-#~ msgstr "Nombre màxim de descàrregues actives"
-
-#~ msgid "Speed Limit"
-#~ msgstr "Límit de velocitat"
-
-#~ msgid "Enter proxy url here"
-#~ msgstr "Introduïu l’URL del servidor intermediari ací"
-
-#, fuzzy
-#~ msgid "Cookies from File"
-#~ msgstr "Fitxer de galetes"
-
-#, fuzzy
-#~ msgid "Post-Processor Arguments"
-#~ msgstr "Fils de postprocessament"
-
-#, fuzzy
-#~ msgid "Post-Processor"
-#~ msgstr "Processant"
-
-#, fuzzy
-#~ msgid "Download Immediately"
-#~ msgstr "Descarregar mitjans"
-
-#, fuzzy
-#~ msgid "close"
-#~ msgstr "Tanca"
-
-#, fuzzy, csharp-format
-#~ msgid "{0} downloads remaining"
-#~ msgstr "No hi ha descàrregues en procés"
-
-#, fuzzy
-#~ msgid "One Day"
-#~ msgstr "Un dia"
-
-#, fuzzy
-#~ msgid "One Week"
-#~ msgstr "Una setmana"
-
-#, fuzzy
-#~ msgid "One Month"
-#~ msgstr "Un mes"
-
-#~ msgid "Three Months"
-#~ msgstr "Tres mesos"
-
-#, fuzzy
-#~ msgid "There are no downloads added"
-#~ msgstr "Quan acabin totes les baixades"
-
-#, fuzzy
-#~ msgid "The name cannot be empty."
-#~ msgstr "El nom de credencial no pot ser buit."
-
-#, fuzzy
-#~ msgid "Add Argument"
-#~ msgstr "Nova Credencial"
-
-#, fuzzy
-#~ msgid "Delete Argument"
-#~ msgstr "Nova Credencial"
-
-#~ msgid "Download Finished"
-#~ msgstr "Descàrrega finalitzada"
-
-#~ msgid "{} has finished downloading"
-#~ msgstr "{} ha acabat de descarregar-se"
-
-#, fuzzy
-#~ msgid "Download Failed"
-#~ msgstr "Descàrrega finalitzada"
-
-#~ msgid "{} has finished with an error"
-#~ msgstr "{} ha acabat amb un error"
-
-#, fuzzy
-#~ msgid "Unable to download yt-dlp update"
-#~ msgstr "No s’ha pogut baixar i instal·lar l’actualització"
-
-#~ msgid "Validate"
-#~ msgstr "Valida"
-
-#~ msgid "Use Batch File"
-#~ msgstr "Utilitzeu el fitxer de lots"
-
-#~ msgid "Authenticate"
-#~ msgstr "Autentica"
-
-#~ msgid "Validating"
-#~ msgstr "Validant"
-
-#, fuzzy
-#~ msgid ""
-#~ "Generic file types do not fully support embedding thumbnails and "
-#~ "subtitles.\n"
-#~ "Please select a specific file type that is known to support embedding\n"
-#~ "to prevent separate files from being written."
-#~ msgstr ""
-#~ "Els tipus de fitxers genèrics no suporten les miniatures i els subtítols. "
-#~ "Si us plau, seleccioneu un tipus de fitxer específic que suporti la "
-#~ "incrustació per evitar que la imatge separada i els fitxers de subtítols "
-#~ "estiguin escrits al disc."
-
-#~ msgid "Advanced Options"
-#~ msgstr "Opcions avançades"
-
-#~ msgid "Revert to Original"
-#~ msgstr "Reverteix a l’original"
-
-#, fuzzy
-#~ msgid ""
-#~ "Generic file types do not fully support embedding thumbnails and writing "
-#~ "playlist files. Please select a specific file type that is known to "
-#~ "support embedding to prevent separate files from being written."
-#~ msgstr ""
-#~ "Els tipus de fitxers genèrics no suporten les miniatures i els subtítols. "
-#~ "Si us plau, seleccioneu un tipus de fitxer específic que suporti la "
-#~ "incrustació per evitar que la imatge separada i els fitxers de subtítols "
-#~ "estiguin escrits al disc."
-
-#~ msgid "Playlist Items"
-#~ msgstr "Elements de la llista de reproducció"
-
-#~ msgid "Use"
-#~ msgstr "Utilitza"
-
-#~ msgid "Stop All Downloads"
-#~ msgstr "Atura totes les baixades"
-
-#~ msgid "Clear Queued Downloads"
-#~ msgstr "Neteja les baixades en cua"
-
-#~ msgid "Retry Failed Downloads"
-#~ msgstr "Reintentar les descàrregues fallides"
-
-#, fuzzy
-#~ msgid "No History Available"
-#~ msgstr "No hi ha cap historial disponible"
-
-#~ msgid "No Downloads Running"
-#~ msgstr "No hi ha descàrregues en procés"
-
-#~ msgid "No Downloads Queued"
-#~ msgstr "No hi ha cap baixada en cua"
-
-#~ msgid "No Downloads Completed"
-#~ msgstr "No s’ha completat cap baixada"
-
-#, fuzzy
-#~ msgid "Log copied to clipboard"
-#~ msgstr "El registre de descàrrega s'ha copiat al porta-retalls."
-
-#~ msgid ""
-#~ "{} needs a credential to download.\n"
-#~ "Please select or enter one to use."
-#~ msgstr ""
-#~ "{} es necessiten credencials per descarregar.\n"
-#~ "Si us plau, selecciona o introdueix-ne per utilitzar-la."
-
-#~ msgid "Keyring is not saving to disk. Changes will be lost."
-#~ msgstr "El clauer no es desa al disc. Se’n perdran els canvis."
-
-#~ msgid "Name (Empty)"
-#~ msgstr "Nom (buit)"
-
-#~ msgid "Username (Empty)"
-#~ msgstr "Nom d’usuari (buit)"
-
-#~ msgid "Password (Empty)"
-#~ msgstr "Contrasenya (buida)"
-
-#~ msgid "URL (Invalid)"
-#~ msgstr "URL (no vàlid)"
-
-#~ msgid "Credential (Database Error)"
-#~ msgstr "Credencial (error de la base de dades)"
-
-#~ msgid "Exit?"
-#~ msgstr "Voleu sortir?"
-
-#, fuzzy
-#~ msgid "{} version {} is available to download and install"
-#~ msgstr "No s’ha pogut baixar i instal·lar l’actualització"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete this argument?"
-#~ msgstr "Segur que voleu suprimir aquesta credencial?"
-
-#, fuzzy
-#~ msgid "Args (Empty)"
-#~ msgstr "Nom (buit)"
-
-#, fuzzy
-#~ msgid "Open Containing Folder"
-#~ msgstr "Obrir Carpeta"
-
-#~ msgid "Split Video by Chapters"
-#~ msgstr "Parteix el vídeo en capítols"
-
-#~ msgid "Items ({})"
-#~ msgstr "Elements ({})"
-
-#~ msgid ""
-#~ "{} needs a credential to download. Please select or enter one to use."
-#~ msgstr ""
-#~ "{} es necessiten credencials per descarregar. Si us plau, selecciona o "
-#~ "introdueix-ne per utilitzar-la."
-
-#, fuzzy
-#~ msgid ""
-#~ "The keyring is not saving changes to disk. Any changes made will be lost"
-#~ msgstr ""
-#~ "No s’estan desant els canvis del clauer en el disc. Els canvis que se’n "
-#~ "facin es perdran quan es tanqui l’aplicació."
-
-#~ msgid "The credential name cannot be empty."
-#~ msgstr "El nom de credencial no pot ser buit."
-
-#~ msgid "The provided url is invalid."
-#~ msgstr "L’URL proporcionat no és vàlid."
-
-#~ msgid "There was an unknown error adding the credential to the keyring."
-#~ msgstr "S’ha produït un error desconegut en afegir la credencial al clauer."
-
-#, fuzzy
-#~ msgid "Delete Credential"
-#~ msgstr "Voleu suprimir la credencial?"
-
-#, fuzzy
-#~ msgid "Start"
-#~ msgstr "Arrencant"
-
-#~ msgid "Documentation"
-#~ msgstr "Documentació"
-
-#, fuzzy
-#~ msgid "Debug information copied to clipboard"
-#~ msgstr "El registre de descàrrega s'ha copiat al porta-retalls."
-
-#, fuzzy
-#~ msgid ""
-#~ "The url provided is invalid or unable to be reached. Check the url, the "
-#~ "authentication used, the cookies settings, and the preferred codecs "
-#~ "selected. Note that the service may have blocked your IP or the video may "
-#~ "be geo-restricted."
-#~ msgstr ""
-#~ "L'adreça no es valida o no s'hi pot arribar. Comproveu l'URL, "
-#~ "l'autenticació utilitzada i el navegador seleccionat per a les galetes en "
-#~ "les preferències."
-
-#~ msgid "Download Finished With Error"
-#~ msgstr "La descàrrega ha Acabat amb Error"
-
-#~ msgid "Safari"
-#~ msgstr "Safari"
-
-#~ msgid ""
-#~ "The update is downloading in the background and will start once it "
-#~ "finishes"
-#~ msgstr ""
-#~ "L'actualització s'està descarregant en el rerefons i arrencarà una vegada "
-#~ "acabi"
-
-#~ msgid "Copy Command to Clipboard"
-#~ msgstr "Copia l’ordre al porta-retalls"
-
-#~ msgid ""
-#~ "The authors of Nickvision Parabolic are not responsible/liable for any "
-#~ "misuse of this program that may violate local copyright/DMCA laws. Users "
-#~ "use this application at their own risk."
-#~ msgstr ""
-#~ "Els autors de Nickvision Parabòlic no és responsable de qualsevol abús "
-#~ "d'aquest programa que pugui violar lleis locals de drets d'autor/DMCA. "
-#~ "Els usuaris utilitzen aquesta aplicació al seu risc propi."
-
-#, fuzzy
-#~ msgid "Download some media to see it here"
-#~ msgstr "Descarregar mitjans"
-
-#, fuzzy
-#~ msgid "Add, delete and modify credentials for validating websites"
-#~ msgstr "Creeu, deseu i gestioneu credencials de llocs web multimèdia."
-
-#, fuzzy
-#~ msgid "Revert File Name"
-#~ msgstr "Nom del fitxer"
-
-#, fuzzy
-#~ msgid "Notification"
-#~ msgstr "Aplicació"
-
-#, fuzzy
-#~ msgid "No Download Log"
-#~ msgstr "No hi ha descàrregues en procés"
-
-#, fuzzy
-#~ msgid "No save folder selected"
-#~ msgstr "No s’ha seleccionat cap fitxer"
-
-#~ msgid "Enter file name here"
-#~ msgstr "Introduïu el nom de fitxer ací"
-
-#, fuzzy
-#~ msgid "Enter start time here"
-#~ msgstr "Introduïu el període de temps d'inici aquí"
-
-#, fuzzy
-#~ msgid "Enter end time here"
-#~ msgstr "Introduïu el període de temps de final aquí"
-
-#, fuzzy
-#~ msgid "Downloading (0)"
-#~ msgstr "Descarregant"
-
-#, fuzzy
-#~ msgid "Queued (0)"
-#~ msgstr "En cua"
-
-#, fuzzy
-#~ msgid "Completed (0)"
-#~ msgstr "Completat"
-
-#~ msgid "Parabolic (Preview)"
-#~ msgstr "Parabolic (previsualització)"
-
-#, fuzzy
-#~ msgid "Queued ({})"
-#~ msgstr "En cua"
-
-#, fuzzy
-#~ msgid "Completed ({})"
-#~ msgstr "Completat"
-
-#, fuzzy
-#~ msgid "Add, delete, and modify arguments for postprocessing"
-#~ msgstr "Creeu, deseu i gestioneu credencials de llocs web multimèdia."
-
-#~ msgid "Postprocessing Threads"
-#~ msgstr "Fils de postprocessament"
-
-#, fuzzy
-#~ msgid ""
-#~ "The url provided is invalid or unable to be reached. Check the url, the "
-#~ "authentication used, and the selected browser for cookies in settings. "
-#~ "Note that YouTube may have blocked your IP or the video may be geo-"
-#~ "restricted."
-#~ msgstr ""
-#~ "L'adreça no es valida o no s'hi pot arribar. Comproveu l'URL, "
-#~ "l'autenticació utilitzada i el navegador seleccionat per a les galetes en "
-#~ "les opcions."
-
-#, fuzzy
-#~ msgid "The limit to apply to downloads with limiting speed enabled."
-#~ msgstr ""
-#~ "Aquest límit s’aplica només a les baixades que tenen el límit de "
-#~ "velocitat activat."
-
-#~ msgid "Download Immediately After Validation"
-#~ msgstr "Baixa immediatament després de validar"
-
-#, fuzzy
-#~ msgid "No Download History"
-#~ msgstr "Durada de l’historial de baixades"
-
-#~ msgid "Downloads Finished"
-#~ msgstr "Descarregues finalitzades"
-
-#~ msgid "All downloads have finished"
-#~ msgstr "Totes les descàrregues han finalitzat"
-
-#~ msgid "Completed Notification Trigger"
-#~ msgstr "Gallet de notificació de compleció"
-
-#~ msgid "Verbose Logging"
-#~ msgstr "Registre detallat"
-
-#~ msgid "Select save folder"
-#~ msgstr "Seleccioneu la carpeta de desada"
-
-#~ msgid "Select"
-#~ msgstr "Selecciona"
-
-#~ msgid "Revert"
-#~ msgstr "Reverteix"
-
-#~ msgid "WARNING: Using aria2 to download. Progress will not be shown."
-#~ msgstr ""
-#~ "AVÍS: com que s’està usant l’aria2 per a baixar, el progrés no es mostra."
-
-#~ msgid "WARNING: Using ffmpeg to download. Progress will not be shown."
-#~ msgstr ""
-#~ "AVÍS: com que s’està usant el ffmpeg per a baixar, el progrés no es "
-#~ "mostra."
-
-#~ msgid "Quality"
-#~ msgstr "Qualitat"
-
-#~ msgid "Default"
-#~ msgstr "Per defecte"
-
-#~ msgid "Download Subtitles"
-#~ msgstr "Descàrrega els subtítols"
-
-#~ msgid "Add Download (Ctrl+N)"
-#~ msgstr "Afegir descàrrega (Ctrl+N)"
-
-#, csharp-format
-#~ msgid "{0} download — {1:f1}% ({2})"
-#~ msgid_plural "{0} downloads — {1:f1}% ({2})"
-#~ msgstr[0] "{0} descàrrega — {1:f1}% ({2})"
-#~ msgstr[1] "{0} descàrregues — {1:f1}% ({2})"
-
-#, csharp-format
-#~ msgid "{0}{1}"
-#~ msgstr "{0}{1}"
-
-#~ msgid ""
-#~ "A cookies file can be provided to yt-dlp to allow downloading media that "
-#~ "requires a login."
-#~ msgstr ""
-#~ "Es pot proporcionar un fitxer de galetes a yt-dlp per permetre "
-#~ "descarregar mitjans que requereixen una identificació."
-
-#~ msgid "Add Login"
-#~ msgstr "Afegir identificació"
-
-#~ msgid "Allow Running In Background"
-#~ msgstr "Permet córrer en segon pla"
-
-#~ msgid ""
-#~ "Clear metadata fields containing the URL and other identifying "
-#~ "information of the media source"
-#~ msgstr ""
-#~ "Esborrar els camps de metadades que contenen l'URL i altres dades "
-#~ "identificatives de la font de mitjans"
-
-#~ msgid "Close and Stop Downloads?"
-#~ msgstr "Tancar i aturar descàrregues?"
-
-#~ msgid "Comma separated list"
-#~ msgstr "Llista separada per comes"
-
-#~ msgid ""
-#~ "Cookies can be passed to yt-dlp in the form of TXT files. Export cookies "
-#~ "from your browser using the following extensions (use at your own risk):"
-#~ msgstr ""
-#~ "Es poden passar galetes a yt-dlp en la forma de fitxers TXT. Exporteu les "
-#~ "galetes des del vostre navegador utilitzant les extensions següents "
-#~ "(utilitzeu al vostre propi risc):"
-
-#~ msgid "Cookies File Information"
-#~ msgstr "Informació del fitxer de galetes"
-
-#~ msgid "Crop Thumbnail"
-#~ msgstr "Retallar miniatura"
-
-#~ msgid "DaPigGuy"
-#~ msgstr "DaPigGuy"
-
-#~ msgid ""
-#~ "Different sites can use different language code formats for the same "
-#~ "language. You may encounter one of the following three types: two-letter, "
-#~ "two-letter with region, or three-letter. For example, \"en\", \"en-US\" "
-#~ "and \"eng\" are all used for English.\n"
-#~ "Please specify all valid codes for your languages for the best results. "
-#~ "Auto-generated subtitles will also be downloaded if available.\n"
-#~ "\n"
-#~ "You can specify \"all\" instead to download all subtitles, including auto-"
-#~ "generated ones. To exclude auto-generated ones, turn off the option below."
-#~ msgstr ""
-#~ "Llocs diferents poden utilitzar formats de codi de llengua diferents per "
-#~ "la mateixa llengua. Podeu trobar un dels següents tres tipus: de dues "
-#~ "lletres, de dues lletres amb regió, o de tres lletres. Per exemple, "
-#~ "\"en\", \"en-EUA\" i \"eng\" son tot usats per a l'anglès.\n"
-#~ "Si us plau, especifiqueu tot codis vàlids per a les vostres llengües per "
-#~ "a obtenir els millors resultats. Cotxe-els subtítols generats també seran "
-#~ "descarregats si disponible.\n"
-#~ "\n"
-#~ "D'altra banda, podeu especificar \"tot\" per descarregar tots els "
-#~ "subtítols, inclosos els autogenerats. Per excloure autogenerats, "
-#~ "deshabiliteu l'opció següent."
-
-#~ msgid "Disable"
-#~ msgstr "Desactivar"
-
-#~ msgid "Disable Keyring?"
-#~ msgstr "Desactiva clauer?"
-
-#~ msgid ""
-#~ "Disabling the keyring will delete all data currently stored inside. Are "
-#~ "you sure you want to disable it?"
-#~ msgstr ""
-#~ "Desactivant el clauer s'eliminaran totes les dades emmagatzemades "
-#~ "actualment en el seu interior. Esteu segur que el voleu desactivar?"
-
-#~ msgid "Disallow Conversions"
-#~ msgstr "Denegar conversions"
-
-#~ msgid "Download Specific Timeframe"
-#~ msgstr "Descarrega un període de temps específic"
-
-#~ msgid "Download using aria2 has started"
-#~ msgstr "La descàrrega utilitzant aria2 ha iniciat"
-
-#~ msgid "Download using ffmpeg has started"
-#~ msgstr "La descàrrega utilitzant ffmpeg ha iniciat"
-
-#, csharp-format
-#~ msgid "Downloading {0:f2}% ({1})"
-#~ msgstr "Descarregant {0:f2}% ({1})"
-
-#~ msgid "Downloading..."
-#~ msgstr "Descarregant..."
-
-#~ msgid ""
-#~ "Enable to use aria2 downloader. It can be faster, but you will not see "
-#~ "download progress."
-#~ msgstr ""
-#~ "Habilita per utilitzar el descarregador aria2. Pot ser més ràpid, però no "
-#~ "veureu el progrés de descàrrega."
-
-#~ msgid "End Time (Invalid)"
-#~ msgstr "Temps de finalització (invalid)"
-
-#, fuzzy
-#~ msgid "Enter URL here"
-#~ msgstr "Introduïu l'adreça URL aquí"
-
-#~ msgid "Failed to enable keyring."
-#~ msgstr "Ha fallat l'habilitació del clauer."
-
-#~ msgid ""
-#~ "If enabled, Parabolic will download the appropriate video/audio format "
-#~ "for the selected quality without converting to other formats. (You will "
-#~ "be unable to select a file format)"
-#~ msgstr ""
-#~ "Si està activat, Parabolic descarregarà el format de vídeo/àudio adequat "
-#~ "per a la qualitat seleccionada sense convertir-se a altres formats. (No "
-#~ "podreu seleccionar el format de fitxer)"
-
-#~ msgid ""
-#~ "In combination with the trigger, completed notifications will only be "
-#~ "shown if the window is not focused."
-#~ msgstr ""
-#~ "En combinació amb el gallet, les notificacions acabades només es "
-#~ "mostraran si la finestra no està enfocada."
-
-#~ msgid "Keyring Disabled"
-#~ msgstr "Clauer desactivat"
-
-#~ msgid "Keyring locked"
-#~ msgstr "Clauer bloquejat"
-
-#, fuzzy
-#~ msgid "Keyring locked."
-#~ msgstr "Clauer bloquejat"
-
-#~ msgid "Language Code Information"
-#~ msgstr "Informació de codi de la llengua"
-
-#~ msgid "Leave empty to download from start."
-#~ msgstr "Deixeu-ho buit per a descarregar des d'inici."
-
-#~ msgid "List of supported sites"
-#~ msgstr "Llista de llocs suportats"
-
-#~ msgid "Login"
-#~ msgstr "Inici de sessió"
-
-#~ msgid "Make thumbnail square, useful when downloading music."
-#~ msgstr "Fer la miniatura quadrada, útil en descarregar música."
-
-#~ msgid "Maximum Quality"
-#~ msgstr "Qualitat màxima"
-
-#~ msgid ""
-#~ "Media can possibly be cut inaccurately.\n"
-#~ "Enabling this option will disable the use of aria2 as the downloader if "
-#~ "it is enabled."
-#~ msgstr ""
-#~ "Els mitjans poden ser tallats de forma incorrecta.\n"
-#~ "Habilitant aquesta opció desactivarà l'ús de aria2 com el descarregador "
-#~ "si està habilitat."
-
-#~ msgid "Media URL (Invalid)"
-#~ msgstr "URL dels mitjans (no vàlid)"
-
-#~ msgid ""
-#~ "Minimize to the system tray instead of quitting the application when the "
-#~ "window is closed."
-#~ msgstr ""
-#~ "Minimitzar a la safata del sistema en lloc de sortir de l’aplicació quan "
-#~ "es tanqui la finestra."
-
-#~ msgid "Nicholas Logozzo"
-#~ msgstr "Nicholas Logozzo"
-
-#~ msgid "No active internet connection"
-#~ msgstr "Cap connexió d'internet activa"
-
-#~ msgid "No Completed Downloads"
-#~ msgstr "Sense Descàrregues Finalitzades"
-
-#~ msgid "No Previous Downloads"
-#~ msgstr "No hi ha descàrregues anteriors"
-
-#~ msgid "No Queued Downloads"
-#~ msgstr "No hi ha descarregues en cua"
-
-#~ msgid "Preparing..."
-#~ msgstr "Preparant..."
-
-#~ msgid "PREVIEW"
-#~ msgstr "PREVISUALITZACIÓ"
-
-#~ msgid "Reset Keyring?"
-#~ msgstr "Reinicialitzar el clauer?"
-
-#~ msgid "Reset to default"
-#~ msgstr "Restableix els valors predeterminats"
-
-#~ msgid "Restart To Apply Theme?"
-#~ msgstr "Reiniciar per aplicar el tema?"
-
-#~ msgid "Retry Download"
-#~ msgstr "Reintentar la descàrrega"
-
-#~ msgid "Save Folder (Invalid)"
-#~ msgstr "Desa la carpeta (no vàlid)"
-
-#~ msgid "Select items to download or change file names."
-#~ msgstr ""
-#~ "Seleccioneu els elements per descarregar o canviar els noms dels fitxers."
-
-#~ msgid ""
-#~ "Some downloads are still in progress.\n"
-#~ "Are you sure you want to close Parabolic and stop the running downloads?"
-#~ msgstr ""
-#~ "Les descàrregues encara estan en curs.\n"
-#~ "Esteu segur que voleu tancar el Parabolic i aturar les descàrregues en "
-#~ "marxa?"
-
-#~ msgid "Some downloads finished with errors!"
-#~ msgstr "Algunes descàrregues han acabat amb errors!"
-
-#~ msgid "Splits the video into multiple smaller ones based on its chapters."
-#~ msgstr "Parteix el vídeo a múltiple més petits basats en els seus capítols."
-
-#~ msgid "SponsorBlock Information (opens in a web browser)"
-#~ msgstr "Informació de SponsorBlock (s'obre en un navegador web)"
-
-#~ msgid "Start Time (Invalid)"
-#~ msgstr "Temps d'inici (no vàlid)"
-
-#~ msgid "Subtitle Languages"
-#~ msgstr "Llengües dels subtítols"
-
-#~ msgid "Subtitle Languages (Comma-Separated)"
-#~ msgstr "Llengües dels subtítols (separades per comes)"
-
-#~ msgid "Subtitle Languages (Invalid)"
-#~ msgstr "Llengües dels subtítols (no vàlid)"
-
-#~ msgid ""
-#~ "This option's state will be remembered and restored for future downloads."
-#~ msgstr ""
-#~ "L'estat d'aquesta opció serà recordat i restaurat per a descàrregues "
-#~ "futures."
-
-#~ msgid ""
-#~ "This will delete the previous keyring removing all passwords with it. "
-#~ "This action is irreversible."
-#~ msgstr ""
-#~ "Això eliminarà el clauer anterior eliminant totes les contrasenyes amb el "
-#~ "mateix. Aquesta acció és irreversible."
-
-#~ msgid "Unable to disable keyring."
-#~ msgstr "No es pot desactivar el clauer."
-
-#~ msgid "Undo Title Editing"
-#~ msgstr "Desfer l'edició del títol"
-
-#~ msgid "Unlock Keyring"
-#~ msgstr "Desbloquejar el clauer"
-
-#~ msgid "Unset Cookies File"
-#~ msgstr "Treure l'arxiu de les galetes"
-
-#~ msgid ""
-#~ "Use keyring to safely store credentials for sites that require a user "
-#~ "name and password to login."
-#~ msgstr ""
-#~ "Utilitza un clauer per a guardar de forma segura les credencials per als "
-#~ "llocs que requereixen un nom d'usuari i contrasenya per a iniciar sessió."
-
-#~ msgid "Waiting..."
-#~ msgstr "Esperant..."
-
-#, csharp-format
-#~ msgid ""
-#~ "Would you like to restart {0} to apply the new theme?\n"
-#~ "Any unsaved work will be lost."
-#~ msgstr ""
-#~ "Us agradaria reiniciar {0} per a aplicar el nou tema?\n"
-#~ "Qualsevol treball no guardat es perdrà."
-
-#~ msgid "Leave empty to download to end."
-#~ msgstr "Deixar buit de descarregar fins al final."
-
-#~ msgid "Manage previously downloaded media."
-#~ msgstr "Gestionar els mitjans prèviament descarregats."
-
-#~ msgid "Disable Keyring"
-#~ msgstr "Desactiva clauer"
-
-#~ msgid "Migrate to Secret-Secured Keyring"
-#~ msgstr "Migrar a un clauer secret"
-
-#~ msgid "Skip"
-#~ msgstr "Omet"
-
-#~ msgid "Unlock"
-#~ msgstr "Desbloquejar"
-
-#~ msgid "Hide the window instead of quitting if there are downloads running."
-#~ msgstr ""
-#~ "Amaga la finestra en comptes de sortir si hi ha descàrregues en curs."
-
-#~ msgid "Copied debug info to clipboard."
-#~ msgstr "Informació de depuració copiada al porta-retalls."
-
-#~ msgid ""
-#~ "Parabolic's documentation and support channels are accessible via the "
-#~ "Help menu."
-#~ msgstr ""
-#~ "La documentació i els canals de suport de Parabolic són accessibles a "
-#~ "través del menú Ajuda."
-
-#, csharp-format
-#~ msgid "Remaining Downloads: {0}"
-#~ msgstr "Descàrregues restants: {0}"

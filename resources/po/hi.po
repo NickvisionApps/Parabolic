@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 20:19-0500\n"
+"POT-Creation-Date: 2027-01-01 20:56-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -19,6 +19,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.12.dev0\n"
 
+#: crates/parabolic-core/src/app.rs:128
+#, fuzzy
+msgid "Download web video and audio"
+msgstr "वेब वीडियो और ऑडियो डाउनलोड करें"
+
 #: crates/parabolic-core/src/audio.rs:28
 #: crates/parabolic-core/src/subtitle.rs:29
 #: crates/parabolic-core/src/video.rs:46 crates/parabolic-core/src/video.rs:58
@@ -29,59 +34,19 @@ msgstr ""
 msgid "Audio Description"
 msgstr ""
 
-#: crates/parabolic-core/src/cookies.rs:189
-#: crates/parabolic-core/src/file.rs:362
-#: crates/parabolic-core/src/postprocessing.rs:170
-#: crates/parabolic-core/src/postprocessing.rs:181
+#: crates/parabolic-core/src/cookies.rs:219
+#: crates/parabolic-core/src/file.rs:347
+#: crates/parabolic-core/src/postprocessing.rs:87
+#: crates/parabolic-core/src/postprocessing.rs:98
 msgid "None"
 msgstr ""
 
-#: crates/parabolic-core/src/download.rs:636
-#, fuzzy, c++-format
-msgid "{0:.2f} GB/s"
-msgstr "{0:f1} B/s"
-
-#: crates/parabolic-core/src/download.rs:638
-#, fuzzy, c++-format
-msgid "{0:.2f} MB/s"
-msgstr "{0:f1} B/s"
-
-#: crates/parabolic-core/src/download.rs:640
-#, fuzzy, c++-format
-msgid "{0:.2f} KB/s"
-msgstr "{0:f1} B/s"
-
-#: crates/parabolic-core/src/download.rs:642
-#, fuzzy, c++-format
-msgid "{0:.2f} B/s"
-msgstr "{0:f1} B/s"
-
-#: crates/parabolic-core/src/file.rs:350
-#, fuzzy, c++-format
-msgid "{0:.2f} GiB"
-msgstr "{0:f1} GiB/s"
-
-#: crates/parabolic-core/src/file.rs:352
-#, fuzzy, c++-format
-msgid "{0:.2f} MiB"
-msgstr "{0:f1} MiB/s"
-
-#: crates/parabolic-core/src/file.rs:354
-#, fuzzy, c++-format
-msgid "{0:.2f} KiB"
-msgstr "{0:f1} KiB/s"
-
-#: crates/parabolic-core/src/file.rs:356
-#, fuzzy, c++-format
-msgid "{0:.2f} B"
-msgstr "{0:f1} B/s"
-
-#: crates/parabolic-core/src/file.rs:360 crates/parabolic-core/src/video.rs:106
+#: crates/parabolic-core/src/file.rs:345 crates/parabolic-core/src/video.rs:106
 #: crates/parabolic-core/src/video.rs:121
 msgid "Best"
 msgstr "श्रेष्ठ"
 
-#: crates/parabolic-core/src/file.rs:361 crates/parabolic-core/src/video.rs:108
+#: crates/parabolic-core/src/file.rs:346 crates/parabolic-core/src/video.rs:108
 #: crates/parabolic-core/src/video.rs:123
 msgid "Worst"
 msgstr "सबसे खराब"
@@ -120,9 +85,63 @@ msgstr ""
 msgid "Forever"
 msgstr "कभी नहीं"
 
+#: crates/parabolic-core/src/human.rs:27
+#, fuzzy, c++-format
+msgid "{0:.2f} GiB"
+msgstr "{0:f1} GiB/s"
+
+#: crates/parabolic-core/src/human.rs:29
+#, fuzzy, c++-format
+msgid "{0:.2f} MiB"
+msgstr "{0:f1} MiB/s"
+
+#: crates/parabolic-core/src/human.rs:31
+#, fuzzy, c++-format
+msgid "{0:.2f} KiB"
+msgstr "{0:f1} KiB/s"
+
+#: crates/parabolic-core/src/human.rs:33
+#, fuzzy, c++-format
+msgid "{0:.2f} B"
+msgstr "{0:f1} B/s"
+
+#: crates/parabolic-core/src/human.rs:40
+#, fuzzy, c++-format
+msgid "{0:.2f} GiB/s"
+msgstr "{0:f1} B/s"
+
+#: crates/parabolic-core/src/human.rs:44
+#, fuzzy, c++-format
+msgid "{0:.2f} MiB/s"
+msgstr "{0:f1} B/s"
+
+#: crates/parabolic-core/src/human.rs:46
+#, fuzzy, c++-format
+msgid "{0:.2f} KiB/s"
+msgstr "{0:f1} B/s"
+
+#: crates/parabolic-core/src/human.rs:48
+#, fuzzy, c++-format
+msgid "{0:.2f} B/s"
+msgstr "{0:f1} B/s"
+
 #: crates/parabolic-core/src/subtitle.rs:72
 msgid "Auto-generated"
 msgstr ""
+
+#: crates/parabolic-core/src/update.rs:90
+#: crates/parabolic-linux/src/views/main.rs:134
+#: crates/parabolic-linux/src/views/main.rs:175
+#: crates/parabolic-linux/src/views/main.rs:456
+#: crates/parabolic-macos/src/delegate.rs:104
+#: crates/parabolic-macos/src/views/main.rs:206
+#: crates/parabolic-windows/src/views/main.rs:449
+#: crates/parabolic-windows/src/views/main.rs:483
+#: crates/parabolic-windows/src/views/main.rs:714
+#, fuzzy
+msgctxt "AppName"
+msgid "Parabolic"
+msgstr "पैराबोलिक"
 
 #: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
 #: crates/parabolic-core/src/video.rs:61
@@ -130,317 +149,299 @@ msgstr ""
 msgid "{0} FPS"
 msgstr ""
 
-#: crates/parabolic-core/src/window.rs:39
+#: crates/parabolic-core/src/window.rs:38
 #, fuzzy
 msgid "Light"
 msgstr "हल्की"
 
-#: crates/parabolic-core/src/window.rs:40
+#: crates/parabolic-core/src/window.rs:39
 #, fuzzy
 msgid "Dark"
 msgstr "गहरी"
 
-#: crates/parabolic-core/src/window.rs:41
+#: crates/parabolic-core/src/window.rs:40
 #: crates/parabolic-linux/src/views/preferences/general.rs:64
-#: crates/parabolic-macos/src/views/settings/translation.rs:32
-#: crates/parabolic-windows/src/views/settings/translation.rs:77
+#: crates/parabolic-macos/src/views/settings/language.rs:32
+#: crates/parabolic-windows/src/views/settings/language.rs:77
 #, fuzzy
 msgid "System"
 msgstr "सिस्टम"
 
-#: crates/parabolic-linux/src/controls/error.rs:41
+#: crates/parabolic-linux/src/controls/error.rs:40
 #: crates/parabolic-macos/src/controls/error.rs:19
 #: crates/parabolic-windows/src/controls/error.rs:35
 msgid "Error"
 msgstr "त्रुटि"
 
-#: crates/parabolic-linux/src/controls/error.rs:44
-#: crates/parabolic-macos/src/views/main.rs:172
-#: crates/parabolic-macos/src/views/main.rs:337
+#: crates/parabolic-linux/src/controls/error.rs:43
+#: crates/parabolic-macos/src/views/main.rs:169
+#: crates/parabolic-macos/src/views/main.rs:327
 #: crates/parabolic-windows/src/controls/error.rs:47
-#: crates/parabolic-windows/src/views/main.rs:726
-#: crates/parabolic-windows/src/views/main.rs:733
-#: crates/parabolic-windows/src/views/main.rs:741
+#: crates/parabolic-windows/src/views/main.rs:736
+#: crates/parabolic-windows/src/views/main.rs:743
+#: crates/parabolic-windows/src/views/main.rs:751
 msgid "OK"
 msgstr "ठीक है"
 
-#: crates/parabolic-linux/src/controls/icon.rs:74
-#: crates/parabolic-macos/src/controls/icon.rs:113
-#: crates/parabolic-windows/src/controls/icon.rs:61
-#: crates/parabolic-windows/src/controls/icon.rs:62
+#: crates/parabolic-linux/src/controls/icon.rs:67
+#: crates/parabolic-macos/src/controls/icon.rs:109
+#: crates/parabolic-windows/src/controls/icon.rs:58
+#: crates/parabolic-windows/src/controls/icon.rs:59
 msgid "Search icons…"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/icon.rs:142
-#: crates/parabolic-linux/src/views/keyring.rs:481
-#: crates/parabolic-macos/src/views/keyring.rs:638
-#: crates/parabolic-windows/src/views/keyring.rs:409
+#: crates/parabolic-linux/src/controls/icon.rs:156
+#: crates/parabolic-linux/src/views/keyring.rs:480
+#: crates/parabolic-macos/src/views/keyring.rs:603
+#: crates/parabolic-windows/src/views/keyring.rs:405
 #, fuzzy
 msgid "No Results Found"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/controls/icon.rs:161
-#: crates/parabolic-macos/src/controls/icon.rs:220
-#: crates/parabolic-windows/src/controls/icon.rs:74
-#: crates/parabolic-windows/src/controls/icon.rs:80
+#: crates/parabolic-linux/src/controls/icon.rs:176
+#: crates/parabolic-macos/src/controls/icon.rs:216
+#: crates/parabolic-windows/src/controls/icon.rs:71
+#: crates/parabolic-windows/src/controls/icon.rs:77
 msgid "Choose Icon"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/icon.rs:166
-#: crates/parabolic-macos/src/controls/icon.rs:300
-#: crates/parabolic-macos/src/views/keyring.rs:477
+#: crates/parabolic-linux/src/controls/icon.rs:181
+#: crates/parabolic-macos/src/controls/icon.rs:239
+#: crates/parabolic-macos/src/views/keyring.rs:451
 msgid "Icon"
 msgstr ""
 
-#: crates/parabolic-linux/src/controls/loading.rs:100
-#: crates/parabolic-linux/src/controls/markdown.rs:135
-#: crates/parabolic-linux/src/views/keyring.rs:142
-#: crates/parabolic-linux/src/views/keyring.rs:753
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:130
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:439
+#: crates/parabolic-linux/src/helpers/traits.rs:43
+#: crates/parabolic-linux/src/views/keyring.rs:152
+#: crates/parabolic-linux/src/views/keyring.rs:779
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:435
 #: crates/parabolic-macos/src/controls/loading.rs:121
-#: crates/parabolic-macos/src/controls/markdown.rs:386
-#: crates/parabolic-macos/src/views/keyring.rs:1229
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:685
+#: crates/parabolic-macos/src/controls/markdown.rs:249
+#: crates/parabolic-macos/src/views/keyring.rs:1215
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:670
 #: crates/parabolic-windows/src/controls/loading.rs:84
 #: crates/parabolic-windows/src/views/keyring.rs:644
-#: crates/parabolic-windows/src/views/keyring.rs:670
-#: crates/parabolic-windows/src/views/main.rs:790
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:347
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
+#: crates/parabolic-windows/src/views/keyring.rs:664
+#: crates/parabolic-windows/src/views/main.rs:797
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:348
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:364
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: crates/parabolic-linux/src/views/keyring.rs:148
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:300
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:352
-#: crates/parabolic-macos/src/views/keyring.rs:645
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:225
-#: crates/parabolic-windows/src/views/keyring.rs:366
-#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-linux/src/views/keyring.rs:158
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:306
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:358
+#: crates/parabolic-macos/src/views/keyring.rs:610
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:220
+#: crates/parabolic-windows/src/views/keyring.rs:357
+#: crates/parabolic-windows/src/views/keyring.rs:392
 #: crates/parabolic-windows/src/views/keyring.rs:640
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:221
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:224
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:344
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:222
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:225
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
 msgid "Add"
 msgstr "जोड़ें"
 
-#: crates/parabolic-linux/src/views/keyring.rs:184
-#: crates/parabolic-windows/src/views/keyring.rs:530
+#: crates/parabolic-linux/src/views/keyring.rs:170
+#: crates/parabolic-linux/src/views/keyring.rs:780
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:436
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:537
+#: crates/parabolic-macos/src/views/keyring.rs:611
+#: crates/parabolic-macos/src/views/keyring.rs:1211
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:221
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:666
+#: crates/parabolic-windows/src/views/keyring.rs:458
+#: crates/parabolic-windows/src/views/keyring.rs:463
+#: crates/parabolic-windows/src/views/keyring.rs:663
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:255
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:266
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:363
+msgid "Remove"
+msgstr ""
+
+#: crates/parabolic-linux/src/views/keyring.rs:209
+#: crates/parabolic-windows/src/views/keyring.rs:531
 msgid "Username"
 msgstr "उपयोगकर्ता नाम"
 
-#: crates/parabolic-linux/src/views/keyring.rs:198
-#: crates/parabolic-windows/src/views/keyring.rs:544
+#: crates/parabolic-linux/src/views/keyring.rs:223
+#: crates/parabolic-windows/src/views/keyring.rs:545
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: crates/parabolic-linux/src/views/keyring.rs:197
-#: crates/parabolic-linux/src/views/keyring.rs:644
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:75
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:86
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:405
+#: crates/parabolic-linux/src/views/keyring.rs:222
+#: crates/parabolic-linux/src/views/keyring.rs:676
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:89
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:100
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
 #, c++-format
 msgid "{0} (Required)"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:219
+#: crates/parabolic-linux/src/views/keyring.rs:244
 #: crates/parabolic-windows/src/views/keyring.rs:598
 msgid "URL"
 msgstr "URL"
 
-#: crates/parabolic-linux/src/views/keyring.rs:232
+#: crates/parabolic-linux/src/views/keyring.rs:258
 msgid "Apply"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:241
-#: crates/parabolic-linux/src/views/keyring.rs:251
+#: crates/parabolic-linux/src/views/keyring.rs:267
+#: crates/parabolic-linux/src/views/keyring.rs:277
 #: crates/parabolic-windows/src/views/keyring.rs:609
 msgid "Note"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:266
+#: crates/parabolic-linux/src/views/keyring.rs:293
 msgid "Created"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:269
+#: crates/parabolic-linux/src/views/keyring.rs:296
 msgid "Modified"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:274
-#: crates/parabolic-linux/src/views/keyring.rs:754
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:440
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:541
-#: crates/parabolic-macos/src/views/keyring.rs:646
-#: crates/parabolic-macos/src/views/keyring.rs:1225
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:226
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:681
-#: crates/parabolic-windows/src/views/keyring.rs:462
-#: crates/parabolic-windows/src/views/keyring.rs:467
-#: crates/parabolic-windows/src/views/keyring.rs:669
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:254
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:265
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:362
-msgid "Remove"
-msgstr ""
-
-#: crates/parabolic-linux/src/views/keyring.rs:293
+#: crates/parabolic-linux/src/views/keyring.rs:303
 #, fuzzy
 msgid "No Credential Selected"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/keyring.rs:413
-#: crates/parabolic-linux/src/views/keyring.rs:511
-#: crates/parabolic-windows/src/views/keyring.rs:359
-#: crates/parabolic-windows/src/views/keyring.rs:370
-#: crates/parabolic-windows/src/views/keyring.rs:387
-#: crates/parabolic-windows/src/views/keyring.rs:400
-#: crates/parabolic-windows/src/views/keyring.rs:483
+#: crates/parabolic-linux/src/views/keyring.rs:486
+#: crates/parabolic-linux/src/views/keyring.rs:540
+#: crates/parabolic-windows/src/views/keyring.rs:350
+#: crates/parabolic-windows/src/views/keyring.rs:362
+#: crates/parabolic-windows/src/views/keyring.rs:385
+#: crates/parabolic-windows/src/views/keyring.rs:396
+#: crates/parabolic-windows/src/views/keyring.rs:484
 #, fuzzy
 msgid "Add Credential"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/keyring.rs:422
+#: crates/parabolic-linux/src/views/keyring.rs:495
 #, fuzzy
 msgid "Search"
 msgstr "इतिहास खोजें"
 
-#: crates/parabolic-linux/src/views/keyring.rs:426
-#: crates/parabolic-macos/src/views/keyring.rs:618
-#: crates/parabolic-windows/src/views/keyring.rs:349
-#: crates/parabolic-windows/src/views/keyring.rs:350
+#: crates/parabolic-linux/src/views/keyring.rs:499
+#: crates/parabolic-macos/src/views/keyring.rs:583
+#: crates/parabolic-windows/src/views/keyring.rs:341
+#: crates/parabolic-windows/src/views/keyring.rs:342
 #, fuzzy
 msgid "Search credentials…"
 msgstr "मैन्युअल क्रेडेंशियल का उपयोग करें"
 
-#: crates/parabolic-linux/src/views/keyring.rs:492
-#: crates/parabolic-linux/src/views/keyring.rs:532
-#: crates/parabolic-linux/src/views/keyring.rs:865
-#: crates/parabolic-linux/src/views/main.rs:109
-#: crates/parabolic-linux/src/views/main.rs:506
-#: crates/parabolic-macos/src/views/keyring.rs:604
-#: crates/parabolic-windows/src/views/keyring.rs:333
-#: crates/parabolic-windows/src/views/main.rs:597
+#: crates/parabolic-linux/src/views/keyring.rs:521
+#: crates/parabolic-linux/src/views/keyring.rs:561
+#: crates/parabolic-linux/src/views/keyring.rs:881
+#: crates/parabolic-linux/src/views/main.rs:116
+#: crates/parabolic-linux/src/views/main.rs:493
+#: crates/parabolic-macos/src/views/keyring.rs:569
+#: crates/parabolic-windows/src/views/keyring.rs:325
+#: crates/parabolic-windows/src/views/main.rs:615
 msgid "Keyring"
 msgstr "कीरिंग"
 
-#: crates/parabolic-linux/src/views/keyring.rs:525
-#: crates/parabolic-windows/src/views/keyring.rs:379
+#: crates/parabolic-linux/src/views/keyring.rs:554
+#: crates/parabolic-windows/src/views/keyring.rs:377
 #, fuzzy
 msgid "No Credentials"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/keyring.rs:640
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:401
+#: crates/parabolic-linux/src/views/keyring.rs:672
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:397
 #, fuzzy
 msgid "Name (Already Exists)"
 msgstr "नाम (खाली)"
 
-#: crates/parabolic-linux/src/views/keyring.rs:645
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:76
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:406
-#: crates/parabolic-windows/src/views/keyring.rs:505
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:289
+#: crates/parabolic-linux/src/views/keyring.rs:677
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:90
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:402
+#: crates/parabolic-windows/src/views/keyring.rs:506
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
 msgid "Name"
 msgstr "नाम"
 
-#: crates/parabolic-linux/src/views/keyring.rs:747
-#: crates/parabolic-macos/src/views/keyring.rs:1219
-#: crates/parabolic-windows/src/views/keyring.rs:656
+#: crates/parabolic-linux/src/views/keyring.rs:773
+#: crates/parabolic-macos/src/views/keyring.rs:1205
+#: crates/parabolic-windows/src/views/keyring.rs:650
 #, fuzzy
 msgid "Remove Credential?"
 msgstr "क्रेडेंशियल मिटाएं?"
 
-#: crates/parabolic-linux/src/views/keyring.rs:749
-#: crates/parabolic-macos/src/views/keyring.rs:1221
-#: crates/parabolic-windows/src/views/keyring.rs:660
+#: crates/parabolic-linux/src/views/keyring.rs:775
+#: crates/parabolic-macos/src/views/keyring.rs:1207
+#: crates/parabolic-windows/src/views/keyring.rs:654
 #, c++-format
 msgid "“{0}” will be removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/keyring.rs:936
-#: crates/parabolic-macos/src/views/keyring.rs:484
+#: crates/parabolic-linux/src/views/keyring.rs:947
+#: crates/parabolic-macos/src/views/keyring.rs:446
 #, fuzzy
 msgid "New Credential"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/main.rs:104
-#: crates/parabolic-windows/src/views/main.rs:546
+#: crates/parabolic-linux/src/views/main.rs:111
+#: crates/parabolic-windows/src/views/main.rs:560
 msgid "Check for Updates"
 msgstr "अपडेट के लिए जांचें"
 
-#: crates/parabolic-linux/src/views/main.rs:113
-#: crates/parabolic-linux/src/views/main.rs:510
-#: crates/parabolic-linux/src/views/preferences.rs:36
+#: crates/parabolic-linux/src/views/main.rs:120
+#: crates/parabolic-linux/src/views/main.rs:497
+#: crates/parabolic-linux/src/views/preferences.rs:32
 msgid "Preferences"
 msgstr "प्राथमिकताएं"
 
-#: crates/parabolic-linux/src/views/main.rs:117
-#: crates/parabolic-linux/src/views/main.rs:514
+#: crates/parabolic-linux/src/views/main.rs:124
+#: crates/parabolic-linux/src/views/main.rs:501
 msgid "Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
-#: crates/parabolic-linux/src/views/main.rs:121
-#: crates/parabolic-linux/src/views/main.rs:518
-#: crates/parabolic-macos/src/delegate.rs:122
-#: crates/parabolic-windows/src/views/main.rs:565
+#: crates/parabolic-linux/src/views/main.rs:128
+#: crates/parabolic-linux/src/views/main.rs:505
+#: crates/parabolic-macos/src/delegate.rs:109
+#: crates/parabolic-windows/src/views/main.rs:582
 #, fuzzy
 msgctxt "AppName"
 msgid "About Parabolic"
 msgstr "पैराबोलिक के बारे में"
 
-#: crates/parabolic-linux/src/views/main.rs:127
-#: crates/parabolic-linux/src/views/main.rs:168
-#: crates/parabolic-linux/src/views/main.rs:327
-#: crates/parabolic-linux/src/views/main.rs:470
-#: crates/parabolic-macos/src/delegate.rs:117
-#: crates/parabolic-macos/src/views/main.rs:210
-#: crates/parabolic-macos/src/views/main.rs:302
-#: crates/parabolic-windows/src/views/main.rs:439
-#: crates/parabolic-windows/src/views/main.rs:471
-#: crates/parabolic-windows/src/views/main.rs:704
-#: crates/parabolic-windows/src/views/main.rs:783
-#, fuzzy
-msgctxt "AppName"
-msgid "Parabolic"
-msgstr "पैराबोलिक"
-
-#: crates/parabolic-linux/src/views/main.rs:135
+#: crates/parabolic-linux/src/views/main.rs:142
 msgid "Main Menu"
 msgstr "मुख्य मेनू"
 
-#: crates/parabolic-linux/src/views/main.rs:142
-#: crates/parabolic-macos/src/delegate.rs:307
-#: crates/parabolic-windows/src/views/main.rs:509
+#: crates/parabolic-linux/src/views/main.rs:149
+#: crates/parabolic-macos/src/delegate.rs:293
+#: crates/parabolic-windows/src/views/main.rs:525
 msgid "Mark Deno as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:146
-#: crates/parabolic-macos/src/delegate.rs:314
-#: crates/parabolic-windows/src/views/main.rs:513
+#: crates/parabolic-linux/src/views/main.rs:153
+#: crates/parabolic-macos/src/delegate.rs:300
+#: crates/parabolic-windows/src/views/main.rs:529
 msgid "Mark yt-dlp as Outdated"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:150
-#: crates/parabolic-macos/src/delegate.rs:321
-#: crates/parabolic-windows/src/views/main.rs:517
+#: crates/parabolic-linux/src/views/main.rs:157
+#: crates/parabolic-macos/src/delegate.rs:307
+#: crates/parabolic-windows/src/views/main.rs:533
 #, fuzzy
 msgid "Reset Tours"
 msgstr "रीसेट"
 
-#: crates/parabolic-linux/src/views/main.rs:157
+#: crates/parabolic-linux/src/views/main.rs:164
 msgid "Developer Menu"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:221
-#: crates/parabolic-macos/src/views/main.rs:405
-#: crates/parabolic-windows/src/views/main.rs:627
+#: crates/parabolic-linux/src/views/main.rs:225
+#: crates/parabolic-macos/src/views/main.rs:392
+#: crates/parabolic-windows/src/views/main.rs:645
 msgid "Legal Copyright Disclaimer"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:226
-#: crates/parabolic-macos/src/views/main.rs:411
-#: crates/parabolic-windows/src/views/main.rs:633
+#: crates/parabolic-linux/src/views/main.rs:230
+#: crates/parabolic-macos/src/views/main.rs:398
+#: crates/parabolic-windows/src/views/main.rs:651
 msgctxt "AppName"
 msgid ""
 "Videos on YouTube and other sites may be subject to DMCA protection. The "
@@ -448,103 +449,100 @@ msgid ""
 "this application in means that will violate these laws."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:230
 #: crates/parabolic-linux/src/views/main.rs:234
-#: crates/parabolic-macos/src/views/main.rs:415
-#: crates/parabolic-macos/src/views/main.rs:418
-#: crates/parabolic-windows/src/views/main.rs:639
-#: crates/parabolic-windows/src/views/main.rs:644
+#: crates/parabolic-linux/src/views/main.rs:238
+#: crates/parabolic-macos/src/views/main.rs:402
+#: crates/parabolic-macos/src/views/main.rs:405
+#: crates/parabolic-windows/src/views/main.rs:657
+#: crates/parabolic-windows/src/views/main.rs:662
 msgid "I understand"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:229
-#: crates/parabolic-macos/src/views/main.rs:414
-#: crates/parabolic-windows/src/views/main.rs:638
+#: crates/parabolic-linux/src/views/main.rs:233
+#: crates/parabolic-macos/src/views/main.rs:401
+#: crates/parabolic-windows/src/views/main.rs:656
 #, c++-format
-msgid "Clicking '{0}' is your acceptance to this disclaimer."
+msgid "Clicking “{0}” is your acceptance to this disclaimer."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:257
-#: crates/parabolic-macos/src/delegate.rs:356
-#: crates/parabolic-macos/src/views/main.rs:439
-#: crates/parabolic-windows/src/views/main.rs:542
-#: crates/parabolic-windows/src/views/main.rs:730
+#: crates/parabolic-linux/src/views/main.rs:261
+#: crates/parabolic-macos/src/delegate.rs:342
+#: crates/parabolic-macos/src/views/main.rs:426
+#: crates/parabolic-windows/src/views/main.rs:556
+#: crates/parabolic-windows/src/views/main.rs:740
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:258
-#: crates/parabolic-linux/src/views/main.rs:307
-#: crates/parabolic-macos/src/views/main.rs:289
-#: crates/parabolic-macos/src/views/main.rs:440
-#: crates/parabolic-windows/src/views/main.rs:714
-#: crates/parabolic-windows/src/views/main.rs:731
-#: crates/parabolic-windows/src/views/main.rs:756
+#: crates/parabolic-linux/src/views/main.rs:262
+#: crates/parabolic-linux/src/views/main.rs:312
+#: crates/parabolic-macos/src/views/main.rs:282
+#: crates/parabolic-macos/src/views/main.rs:427
+#: crates/parabolic-windows/src/views/main.rs:724
+#: crates/parabolic-windows/src/views/main.rs:741
+#: crates/parabolic-windows/src/views/main.rs:766
 #, c++-format
 msgid "Version {0}"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:260
-#: crates/parabolic-macos/src/views/keyring.rs:659
-#: crates/parabolic-macos/src/views/main.rs:371
-#: crates/parabolic-macos/src/views/main.rs:442
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:310
+#: crates/parabolic-linux/src/views/main.rs:264
+#: crates/parabolic-macos/src/views/keyring.rs:627
+#: crates/parabolic-macos/src/views/main.rs:359
+#: crates/parabolic-macos/src/views/main.rs:429
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:296
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:310
-#: crates/parabolic-macos/src/views/main.rs:292
-#: crates/parabolic-windows/src/views/main.rs:759
+#: crates/parabolic-linux/src/views/main.rs:315
+#: crates/parabolic-macos/src/views/main.rs:285
+#: crates/parabolic-windows/src/views/main.rs:769
 #, fuzzy, c++-format
 msgid "A dependency has an update available to version {0}."
 msgstr "नया अपडेट उपलब्ध है।"
 
-#: crates/parabolic-linux/src/views/main.rs:315
-#: crates/parabolic-macos/src/views/main.rs:297
-#: crates/parabolic-windows/src/views/main.rs:764
+#: crates/parabolic-linux/src/views/main.rs:320
+#: crates/parabolic-macos/src/views/main.rs:290
+#: crates/parabolic-windows/src/views/main.rs:774
 #, c++-format
 msgid "Preview | {0}"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:321
+#: crates/parabolic-linux/src/views/main.rs:326
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:333
-#: crates/parabolic-macos/src/views/main.rs:308
-#: crates/parabolic-windows/src/views/main.rs:789
+#: crates/parabolic-linux/src/views/main.rs:334
+#: crates/parabolic-macos/src/views/main.rs:297
+#: crates/parabolic-windows/src/views/main.rs:796
 msgid "Download"
 msgstr "डाउनलोड"
 
-#: crates/parabolic-linux/src/views/main.rs:336
-#: crates/parabolic-macos/src/views/main.rs:285
-#: crates/parabolic-windows/src/views/main.rs:778
+#: crates/parabolic-linux/src/views/main.rs:337
+#: crates/parabolic-macos/src/views/main.rs:276
+#: crates/parabolic-windows/src/views/main.rs:788
 msgid "View on GitHub"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:342
-#: crates/parabolic-macos/src/views/main.rs:107
-#: crates/parabolic-windows/src/views/main.rs:797
+#: crates/parabolic-macos/src/views/main.rs:103
+#: crates/parabolic-windows/src/views/main.rs:806
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "पैराबोलिक"
 
 #: crates/parabolic-linux/src/views/main.rs:345
-#: crates/parabolic-linux/src/views/main.rs:348
-#: crates/parabolic-macos/src/views/main.rs:108
-#: crates/parabolic-macos/src/views/main.rs:109
-#: crates/parabolic-windows/src/views/main.rs:798
-#: crates/parabolic-windows/src/views/main.rs:799
+#: crates/parabolic-macos/src/views/main.rs:105
+#: crates/parabolic-windows/src/views/main.rs:809
 #, fuzzy, c++-format
 msgid "Updating {0}"
 msgstr "अपडेट"
 
-#: crates/parabolic-linux/src/views/main.rs:351
-#: crates/parabolic-macos/src/views/main.rs:111
-#: crates/parabolic-windows/src/views/main.rs:801
+#: crates/parabolic-linux/src/views/main.rs:349
+#: crates/parabolic-macos/src/views/main.rs:107
+#: crates/parabolic-windows/src/views/main.rs:812
 msgid "Downloading the new version…"
 msgstr ""
 
@@ -553,468 +551,457 @@ msgstr ""
 msgid "{0} was updated to {1}"
 msgstr "अपडेट"
 
-#: crates/parabolic-linux/src/views/main.rs:441
-#: crates/parabolic-macos/src/views/main.rs:331
-#: crates/parabolic-windows/src/views/main.rs:665
+#: crates/parabolic-linux/src/views/main.rs:430
+#: crates/parabolic-macos/src/views/main.rs:320
+#: crates/parabolic-windows/src/views/main.rs:679
 #, fuzzy
 msgid "No Update Available"
 msgstr "नया अपडेट उपलब्ध है।"
 
-#: crates/parabolic-linux/src/views/main.rs:471
-#: crates/parabolic-macos/src/delegate.rs:473
-#: crates/parabolic-windows/src/views/main.rs:709
-#, fuzzy
-msgid "Download web video and audio"
-msgstr "वेब वीडियो और ऑडियो डाउनलोड करें"
-
-#: crates/parabolic-linux/src/views/main.rs:479
+#: crates/parabolic-linux/src/views/main.rs:465
 #, fuzzy
 msgid "translator-credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
 
-#: crates/parabolic-linux/src/views/main.rs:482
-#: crates/parabolic-macos/src/delegate.rs:371
-#: crates/parabolic-windows/src/views/main.rs:551
+#: crates/parabolic-linux/src/views/main.rs:468
+#: crates/parabolic-macos/src/delegate.rs:357
+#: crates/parabolic-windows/src/views/main.rs:565
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "गिटहब रेपो"
 
-#: crates/parabolic-linux/src/views/main.rs:483
-#: crates/parabolic-macos/src/delegate.rs:385
-#: crates/parabolic-windows/src/views/main.rs:556
+#: crates/parabolic-linux/src/views/main.rs:469
+#: crates/parabolic-macos/src/delegate.rs:371
+#: crates/parabolic-windows/src/views/main.rs:573
 msgid "Discussions"
 msgstr "विचार विमर्श"
 
-#: crates/parabolic-linux/src/views/main.rs:486
-#: crates/parabolic-macos/src/views/main.rs:356
-#: crates/parabolic-windows/src/views/main.rs:750
+#: crates/parabolic-linux/src/views/main.rs:472
+#: crates/parabolic-macos/src/views/main.rs:347
+#: crates/parabolic-windows/src/views/main.rs:760
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "डिबग जानकारी कॉपी करें"
 
-#: crates/parabolic-linux/src/views/main.rs:487
-#: crates/parabolic-macos/src/views/main.rs:357
-#: crates/parabolic-windows/src/views/main.rs:751
+#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:348
+#: crates/parabolic-windows/src/views/main.rs:761
 msgid "Scanning your environment…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:504
+#: crates/parabolic-linux/src/views/main.rs:491
 #, fuzzy
 msgctxt "Shortcut"
 msgid "Application"
 msgstr "अनुप्रयोग"
 
-#: crates/parabolic-linux/src/views/main.rs:522
-#: crates/parabolic-macos/src/delegate.rs:186
+#: crates/parabolic-linux/src/views/main.rs:509
+#: crates/parabolic-macos/src/delegate.rs:172
 msgid "Close Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:526
+#: crates/parabolic-linux/src/views/main.rs:513
 msgid "Quit"
 msgstr "बाहर निकलें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:27
-#: crates/parabolic-macos/src/views/settings.rs:112
-#: crates/parabolic-macos/src/views/settings.rs:116
-#: crates/parabolic-windows/src/views/settings/discovery.rs:168
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:32
+#: crates/parabolic-macos/src/views/settings.rs:99
+#: crates/parabolic-windows/src/views/settings/discovery.rs:167
 #: crates/parabolic-windows/src/views/settings.rs:109
 #, fuzzy
 msgid "Discovery"
 msgstr "खोजें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:30
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:35
 #, fuzzy
 msgid "Formats"
 msgstr "वीडियो फ़ॉर्मेट"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:35
-#: crates/parabolic-windows/src/views/settings/discovery.rs:172
-#: crates/parabolic-windows/src/views/settings/discovery.rs:179
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:38
+#, fuzzy
+msgid "Media"
+msgstr "मीडिया URL"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:41
+msgid "Advanced"
+msgstr "अन्य सेटिंग्स"
+
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:46
+#: crates/parabolic-windows/src/views/settings/discovery.rs:171
+#: crates/parabolic-windows/src/views/settings/discovery.rs:178
 #, fuzzy
 msgid "Preferred Video Codec"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:37
-#: crates/parabolic-macos/src/views/settings/discovery.rs:138
-#: crates/parabolic-windows/src/views/settings/discovery.rs:174
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:48
+#: crates/parabolic-macos/src/views/settings/discovery.rs:132
+#: crates/parabolic-windows/src/views/settings/discovery.rs:173
 msgid ""
 "Offer video formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:49
-#: crates/parabolic-windows/src/views/settings/discovery.rs:190
-#: crates/parabolic-windows/src/views/settings/discovery.rs:197
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:60
+#: crates/parabolic-windows/src/views/settings/discovery.rs:189
+#: crates/parabolic-windows/src/views/settings/discovery.rs:196
 #, fuzzy
 msgid "Preferred Frame Rate"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:51
-#: crates/parabolic-macos/src/views/settings/discovery.rs:148
-#: crates/parabolic-windows/src/views/settings/discovery.rs:192
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:62
+#: crates/parabolic-macos/src/views/settings/discovery.rs:142
+#: crates/parabolic-windows/src/views/settings/discovery.rs:191
 msgid ""
 "Offer video formats only with this frame rate, or fall back to all frame "
 "rates when none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:63
-#: crates/parabolic-windows/src/views/settings/discovery.rs:208
-#: crates/parabolic-windows/src/views/settings/discovery.rs:215
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:74
+#: crates/parabolic-windows/src/views/settings/discovery.rs:207
+#: crates/parabolic-windows/src/views/settings/discovery.rs:214
 #, fuzzy
 msgid "Preferred Audio Codec"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:65
-#: crates/parabolic-macos/src/views/settings/discovery.rs:158
-#: crates/parabolic-windows/src/views/settings/discovery.rs:210
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:76
+#: crates/parabolic-macos/src/views/settings/discovery.rs:152
+#: crates/parabolic-windows/src/views/settings/discovery.rs:209
 msgid ""
 "Offer audio formats only with this codec, or fall back to all codecs when "
 "none match."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:77
-#: crates/parabolic-windows/src/views/settings/discovery.rs:226
-#: crates/parabolic-windows/src/views/settings/discovery.rs:233
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:88
+#: crates/parabolic-windows/src/views/settings/discovery.rs:225
+#: crates/parabolic-windows/src/views/settings/discovery.rs:232
 #, fuzzy
 msgid "Preferred Subtitle Format"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:79
-#: crates/parabolic-macos/src/views/settings/discovery.rs:170
-#: crates/parabolic-windows/src/views/settings/discovery.rs:228
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:90
+#: crates/parabolic-macos/src/views/settings/discovery.rs:164
+#: crates/parabolic-windows/src/views/settings/discovery.rs:227
 msgid ""
 "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off "
 "embedding and use VTT when a video has none."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:92
-#: crates/parabolic-macos/src/views/settings/discovery.rs:98
-#: crates/parabolic-windows/src/views/settings/discovery.rs:244
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:103
+#: crates/parabolic-macos/src/views/settings/discovery.rs:92
+#: crates/parabolic-windows/src/views/settings/discovery.rs:243
 msgid "Include Super Resolution Formats"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:94
-#: crates/parabolic-macos/src/views/settings/discovery.rs:177
-#: crates/parabolic-windows/src/views/settings/discovery.rs:246
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:105
+#: crates/parabolic-macos/src/views/settings/discovery.rs:171
+#: crates/parabolic-windows/src/views/settings/discovery.rs:245
 msgid "Offer AI-upscaled video formats as well as original ones."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:105
-#: crates/parabolic-macos/src/views/settings/discovery.rs:84
-#: crates/parabolic-windows/src/views/settings/discovery.rs:257
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:116
+#: crates/parabolic-macos/src/views/settings/discovery.rs:78
+#: crates/parabolic-windows/src/views/settings/discovery.rs:256
 msgid "Include Auto-Generated Subtitles"
 msgstr "ऑटो-निर्मित उपशीर्षक शामिल करें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:107
-#: crates/parabolic-macos/src/views/settings/discovery.rs:184
-#: crates/parabolic-windows/src/views/settings/discovery.rs:259
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:118
+#: crates/parabolic-macos/src/views/settings/discovery.rs:178
+#: crates/parabolic-windows/src/views/settings/discovery.rs:258
 msgid "Offer automatically generated subtitles as well as uploaded ones."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:129
-#, fuzzy
-msgid "Media"
-msgstr "मीडिया URL"
-
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:134
-#: crates/parabolic-macos/src/views/settings/discovery.rs:112
-#: crates/parabolic-windows/src/views/settings/discovery.rs:271
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:130
+#: crates/parabolic-macos/src/views/settings/discovery.rs:106
+#: crates/parabolic-windows/src/views/settings/discovery.rs:270
 msgid "Use DeArrow"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:136
-#: crates/parabolic-macos/src/views/settings/discovery.rs:191
-#: crates/parabolic-windows/src/views/settings/discovery.rs:273
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:132
+#: crates/parabolic-macos/src/views/settings/discovery.rs:185
+#: crates/parabolic-windows/src/views/settings/discovery.rs:272
 msgid ""
 "Fetch community-written titles instead of the original titles of YouTube "
 "videos."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:147
-#: crates/parabolic-macos/src/views/settings/discovery.rs:91
-#: crates/parabolic-windows/src/views/settings/discovery.rs:283
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:143
+#: crates/parabolic-macos/src/views/settings/discovery.rs:85
+#: crates/parabolic-windows/src/views/settings/discovery.rs:282
 msgid "Include Media ID in Title"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:149
-#: crates/parabolic-macos/src/views/settings/discovery.rs:198
-#: crates/parabolic-windows/src/views/settings/discovery.rs:285
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:145
+#: crates/parabolic-macos/src/views/settings/discovery.rs:192
+#: crates/parabolic-windows/src/views/settings/discovery.rs:284
 msgid "Add the media's ID to the end of its title."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:160
-#: crates/parabolic-macos/src/views/settings/discovery.rs:105
-#: crates/parabolic-windows/src/views/settings/discovery.rs:296
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:156
+#: crates/parabolic-macos/src/views/settings/discovery.rs:99
+#: crates/parabolic-windows/src/views/settings/discovery.rs:295
 msgid "Limit Filename Characters"
 msgstr "फाइलनाम वर्ण सीमित करें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:162
-#: crates/parabolic-macos/src/views/settings/discovery.rs:205
-#: crates/parabolic-windows/src/views/settings/discovery.rs:298
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:158
+#: crates/parabolic-macos/src/views/settings/discovery.rs:199
+#: crates/parabolic-windows/src/views/settings/discovery.rs:297
 msgid "Replace characters that Windows does not allow in filenames."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:173
-#: crates/parabolic-macos/src/views/settings/discovery.rs:77
-#: crates/parabolic-windows/src/views/settings/discovery.rs:308
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:169
+#: crates/parabolic-macos/src/views/settings/discovery.rs:71
+#: crates/parabolic-windows/src/views/settings/discovery.rs:307
 msgid "Flatten Playlists"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:175
-#: crates/parabolic-macos/src/views/settings/discovery.rs:212
-#: crates/parabolic-windows/src/views/settings/discovery.rs:310
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:171
+#: crates/parabolic-macos/src/views/settings/discovery.rs:206
+#: crates/parabolic-windows/src/views/settings/discovery.rs:309
 msgid ""
 "Discover playlists faster by skipping each video's formats, subtitles and "
 "other details."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:196
-msgid "Advanced"
-msgstr "अन्य सेटिंग्स"
-
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:201
-#: crates/parabolic-linux/src/views/preferences/download.rs:136
-#: crates/parabolic-windows/src/views/settings/discovery.rs:320
-#: crates/parabolic-windows/src/views/settings/discovery.rs:329
-#: crates/parabolic-windows/src/views/settings/download.rs:268
-#: crates/parabolic-windows/src/views/settings/download.rs:277
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:182
+#: crates/parabolic-linux/src/views/preferences/download.rs:154
+#: crates/parabolic-windows/src/views/settings/discovery.rs:319
+#: crates/parabolic-windows/src/views/settings/discovery.rs:328
+#: crates/parabolic-windows/src/views/settings/download.rs:271
+#: crates/parabolic-windows/src/views/settings/download.rs:280
 #, fuzzy
 msgid "yt-dlp Arguments"
 msgstr "पुनः डाउनलोड करें"
 
-#: crates/parabolic-linux/src/views/preferences/discovery.rs:203
-#: crates/parabolic-macos/src/views/settings/discovery.rs:222
-#: crates/parabolic-windows/src/views/settings/discovery.rs:322
+#: crates/parabolic-linux/src/views/preferences/discovery.rs:184
+#: crates/parabolic-macos/src/views/settings/discovery.rs:216
+#: crates/parabolic-windows/src/views/settings/discovery.rs:321
 msgid "Extra arguments to pass to yt-dlp during discovery."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:32
-#: crates/parabolic-linux/src/views/preferences/download.rs:35
-#: crates/parabolic-macos/src/views/settings.rs:126
-#: crates/parabolic-macos/src/views/settings.rs:130
-#: crates/parabolic-windows/src/views/settings/download.rs:151
+#: crates/parabolic-linux/src/views/preferences/download.rs:41
+#: crates/parabolic-linux/src/views/preferences/download.rs:45
+#: crates/parabolic-macos/src/views/settings.rs:102
+#: crates/parabolic-windows/src/views/settings/download.rs:152
 #: crates/parabolic-windows/src/views/settings.rs:114
 msgid "Downloads"
 msgstr "डाउनलोड"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:40
-#: crates/parabolic-windows/src/views/settings/download.rs:155
-#: crates/parabolic-windows/src/views/settings/download.rs:162
+#: crates/parabolic-linux/src/views/preferences/download.rs:54
+#: crates/parabolic-windows/src/views/settings/download.rs:156
+#: crates/parabolic-windows/src/views/settings/download.rs:163
 #, fuzzy
 msgid "Max Number of Running Downloads"
 msgstr "सक्रिय डाउनलोड की अधिकतम संख्या"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:49
-#: crates/parabolic-macos/src/views/settings/download.rs:70
-#: crates/parabolic-windows/src/views/settings/download.rs:178
-#: crates/parabolic-windows/src/views/settings/download.rs:192
+#: crates/parabolic-linux/src/views/preferences/download.rs:63
+#: crates/parabolic-macos/src/views/settings/download.rs:67
+#: crates/parabolic-windows/src/views/settings/download.rs:181
+#: crates/parabolic-windows/src/views/settings/download.rs:195
 #, fuzzy
 msgid "Limit Download Speed"
 msgstr "मीडिया डाउनलोड करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:53
-#: crates/parabolic-macos/src/views/settings/download.rs:92
-#: crates/parabolic-windows/src/views/settings/download.rs:186
+#: crates/parabolic-linux/src/views/preferences/download.rs:71
+#: crates/parabolic-macos/src/views/settings/download.rs:89
+#: crates/parabolic-windows/src/views/settings/download.rs:189
 msgid "KiB/s"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:74
-#: crates/parabolic-macos/src/views/settings/download.rs:107
-#: crates/parabolic-windows/src/views/settings/download.rs:210
+#: crates/parabolic-linux/src/views/preferences/download.rs:92
+#: crates/parabolic-macos/src/views/settings/download.rs:104
+#: crates/parabolic-windows/src/views/settings/download.rs:213
 #, fuzzy
 msgid "Prevent Suspend"
 msgstr "निलंबन रोकें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:76
-#: crates/parabolic-macos/src/views/settings/download.rs:162
-#: crates/parabolic-windows/src/views/settings/download.rs:212
+#: crates/parabolic-linux/src/views/preferences/download.rs:94
+#: crates/parabolic-macos/src/views/settings/download.rs:159
+#: crates/parabolic-windows/src/views/settings/download.rs:215
 msgid "Keep your computer awake while downloads are running."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:87
-#: crates/parabolic-macos/src/views/settings/download.rs:100
-#: crates/parabolic-windows/src/views/settings/download.rs:222
+#: crates/parabolic-linux/src/views/preferences/download.rs:105
+#: crates/parabolic-macos/src/views/settings/download.rs:97
+#: crates/parabolic-windows/src/views/settings/download.rs:225
 msgid "Overwrite Existing Files"
 msgstr "मौजूदा फाइलें अधिलेखित करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:97
-#: crates/parabolic-macos/src/views/settings/download.rs:132
-#: crates/parabolic-windows/src/views/settings/download.rs:232
+#: crates/parabolic-linux/src/views/preferences/download.rs:115
+#: crates/parabolic-macos/src/views/settings/download.rs:129
+#: crates/parabolic-windows/src/views/settings/download.rs:235
 #, fuzzy
 msgid "Use Part Files"
 msgstr "aria2 का प्रयोग करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:99
-#: crates/parabolic-macos/src/views/settings/download.rs:174
-#: crates/parabolic-windows/src/views/settings/download.rs:234
+#: crates/parabolic-linux/src/views/preferences/download.rs:117
+#: crates/parabolic-macos/src/views/settings/download.rs:171
+#: crates/parabolic-windows/src/views/settings/download.rs:237
 msgid "Keep unfinished downloads in separate .part files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:110
-#: crates/parabolic-macos/src/views/settings/download.rs:139
-#: crates/parabolic-windows/src/views/settings/download.rs:244
+#: crates/parabolic-linux/src/views/preferences/download.rs:128
+#: crates/parabolic-macos/src/views/settings/download.rs:136
+#: crates/parabolic-windows/src/views/settings/download.rs:247
 #, fuzzy
 msgid "Use SponsorBlock"
 msgstr "YouTube के लिए स्पॉन्सरब्लॉक का उपयोग करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:112
-#: crates/parabolic-macos/src/views/settings/download.rs:181
-#: crates/parabolic-windows/src/views/settings/download.rs:246
+#: crates/parabolic-linux/src/views/preferences/download.rs:130
+#: crates/parabolic-macos/src/views/settings/download.rs:178
+#: crates/parabolic-windows/src/views/settings/download.rs:249
 msgid "Cut sponsors, intros and other extras out of YouTube videos."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:123
-#: crates/parabolic-macos/src/views/settings/download.rs:125
-#: crates/parabolic-windows/src/views/settings/download.rs:256
+#: crates/parabolic-linux/src/views/preferences/download.rs:141
+#: crates/parabolic-macos/src/views/settings/download.rs:122
+#: crates/parabolic-windows/src/views/settings/download.rs:259
 msgid "Translate Metadata and Chapters"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:125
-#: crates/parabolic-macos/src/views/settings/download.rs:188
-#: crates/parabolic-windows/src/views/settings/download.rs:258
+#: crates/parabolic-linux/src/views/preferences/download.rs:143
+#: crates/parabolic-macos/src/views/settings/download.rs:185
+#: crates/parabolic-windows/src/views/settings/download.rs:261
 msgid "Request YouTube titles and chapters in the app's language."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:138
-#: crates/parabolic-macos/src/views/settings/download.rs:198
-#: crates/parabolic-windows/src/views/settings/download.rs:270
+#: crates/parabolic-linux/src/views/preferences/download.rs:156
+#: crates/parabolic-macos/src/views/settings/download.rs:195
+#: crates/parabolic-windows/src/views/settings/download.rs:273
 msgid "Extra arguments to pass to yt-dlp while downloading."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:159
-#: crates/parabolic-macos/src/views/settings.rs:154
-#: crates/parabolic-macos/src/views/settings.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:113
+#: crates/parabolic-linux/src/views/preferences/download.rs:171
+#: crates/parabolic-macos/src/views/settings.rs:108
+#: crates/parabolic-windows/src/views/settings/network.rs:107
 #: crates/parabolic-windows/src/views/settings.rs:129
 msgid "Network"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:164
-#: crates/parabolic-windows/src/views/settings/network.rs:117
-#: crates/parabolic-windows/src/views/settings/network.rs:124
+#: crates/parabolic-linux/src/views/preferences/download.rs:176
+#: crates/parabolic-windows/src/views/settings/network.rs:111
+#: crates/parabolic-windows/src/views/settings/network.rs:118
 #, fuzzy
 msgid "Cookies from Browser"
 msgstr "कुकीज़ फाइल"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:166
-#: crates/parabolic-macos/src/views/settings/network.rs:138
-#: crates/parabolic-windows/src/views/settings/network.rs:119
+#: crates/parabolic-linux/src/views/preferences/download.rs:178
+#: crates/parabolic-macos/src/views/settings/network.rs:135
+#: crates/parabolic-windows/src/views/settings/network.rs:113
 msgid ""
 "Use your sign-ins from this browser to reach private or age-restricted media."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:178
-#: crates/parabolic-linux/src/views/preferences/download.rs:336
-#: crates/parabolic-windows/src/views/settings/network.rs:36
-#: crates/parabolic-windows/src/views/settings/network.rs:136
+#: crates/parabolic-linux/src/views/preferences/download.rs:190
+#: crates/parabolic-linux/src/views/preferences/download.rs:368
+#: crates/parabolic-windows/src/views/settings/network.rs:88
+#: crates/parabolic-windows/src/views/settings/network.rs:130
 #, fuzzy
 msgid "Cookies File"
 msgstr "कुकीज़ फाइल"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:180
-#: crates/parabolic-macos/src/views/settings/network.rs:148
-#: crates/parabolic-windows/src/views/settings/network.rs:138
+#: crates/parabolic-linux/src/views/preferences/download.rs:192
+#: crates/parabolic-macos/src/views/settings/network.rs:145
+#: crates/parabolic-windows/src/views/settings/network.rs:132
 msgid "Use sign-ins from a cookies.txt file. Ignored when a browser is chosen."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:189
-#: crates/parabolic-linux/src/views/preferences/download.rs:370
-#: crates/parabolic-macos/src/views/settings/network.rs:116
-#: crates/parabolic-windows/src/views/settings/network.rs:153
+#: crates/parabolic-linux/src/views/preferences/download.rs:201
+#: crates/parabolic-linux/src/views/preferences/download.rs:402
+#: crates/parabolic-macos/src/views/settings/network.rs:113
+#: crates/parabolic-windows/src/views/settings/network.rs:147
 #, fuzzy
 msgid "No file selected"
 msgstr "कोई फाइल चयनित नहीं"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:199
-#: crates/parabolic-windows/src/views/settings/network.rs:161
-#: crates/parabolic-windows/src/views/settings/network.rs:168
+#: crates/parabolic-linux/src/views/preferences/download.rs:211
+#: crates/parabolic-windows/src/views/settings/network.rs:155
+#: crates/parabolic-windows/src/views/settings/network.rs:162
 msgid "Browse"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:203
-#: crates/parabolic-macos/src/views/settings/network.rs:60
-#: crates/parabolic-windows/src/views/settings/network.rs:170
-#: crates/parabolic-windows/src/views/settings/network.rs:180
+#: crates/parabolic-linux/src/views/preferences/download.rs:215
+#: crates/parabolic-macos/src/views/settings/network.rs:58
+#: crates/parabolic-windows/src/views/settings/network.rs:164
+#: crates/parabolic-windows/src/views/settings/network.rs:174
 #, fuzzy
 msgid "Clear"
 msgstr "साफ़ करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:227
-#: crates/parabolic-windows/src/views/settings/network.rs:186
-#: crates/parabolic-windows/src/views/settings/network.rs:195
+#: crates/parabolic-linux/src/views/preferences/download.rs:242
+#: crates/parabolic-macos/src/views/settings/network.rs:155
+#: crates/parabolic-windows/src/views/settings/network.rs:182
+msgid "Connect to sites through this proxy server."
+msgstr ""
+
+#: crates/parabolic-linux/src/views/preferences/download.rs:246
+#: crates/parabolic-linux/src/views/preferences/download.rs:258
+#: crates/parabolic-windows/src/views/settings/network.rs:180
+#: crates/parabolic-windows/src/views/settings/network.rs:189
 #, fuzzy
 msgid "Proxy URL"
 msgstr "प्रॉक्सी URL"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:229
-#: crates/parabolic-macos/src/views/settings/network.rs:158
-#: crates/parabolic-windows/src/views/settings/network.rs:188
-msgid "Connect to sites through this proxy server."
-msgstr ""
-
-#: crates/parabolic-linux/src/views/preferences/download.rs:250
-#: crates/parabolic-macos/src/views/settings.rs:98
-#: crates/parabolic-macos/src/views/settings.rs:102
-#: crates/parabolic-windows/src/views/settings/aria2.rs:79
+#: crates/parabolic-linux/src/views/preferences/download.rs:273
+#: crates/parabolic-macos/src/views/settings.rs:95
+#: crates/parabolic-windows/src/views/settings/aria2.rs:81
 #: crates/parabolic-windows/src/views/settings.rs:134
 #, fuzzy
 msgid "aria2"
 msgstr "aria2 का प्रयोग करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:255
+#: crates/parabolic-linux/src/views/preferences/download.rs:278
 #: crates/parabolic-macos/src/views/settings/aria2.rs:39
-#: crates/parabolic-windows/src/views/settings/aria2.rs:83
+#: crates/parabolic-windows/src/views/settings/aria2.rs:85
 #, fuzzy
 msgid "Use aria2c"
 msgstr "aria2 का प्रयोग करें"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:257
-#: crates/parabolic-macos/src/views/settings/aria2.rs:110
-#: crates/parabolic-windows/src/views/settings/aria2.rs:85
+#: crates/parabolic-linux/src/views/preferences/download.rs:280
+#: crates/parabolic-macos/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:87
 msgid "Download with aria2c, which can be faster in some regions."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:263
-#: crates/parabolic-windows/src/views/settings/aria2.rs:94
-#: crates/parabolic-windows/src/views/settings/aria2.rs:104
+#: crates/parabolic-linux/src/views/preferences/download.rs:290
+#: crates/parabolic-windows/src/views/settings/aria2.rs:96
+#: crates/parabolic-windows/src/views/settings/aria2.rs:106
 #, fuzzy
 msgid "Max Connections per Server"
 msgstr "प्रति सर्वर अधिकतम कनेक्शन (-x)"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:265
-#: crates/parabolic-macos/src/views/settings/aria2.rs:117
-#: crates/parabolic-windows/src/views/settings/aria2.rs:96
+#: crates/parabolic-linux/src/views/preferences/download.rs:292
+#: crates/parabolic-macos/src/views/settings/aria2.rs:130
+#: crates/parabolic-windows/src/views/settings/aria2.rs:98
 msgid "The most connections opened to one server at once."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:275
-#: crates/parabolic-windows/src/views/settings/aria2.rs:121
-#: crates/parabolic-windows/src/views/settings/aria2.rs:131
+#: crates/parabolic-linux/src/views/preferences/download.rs:306
+#: crates/parabolic-windows/src/views/settings/aria2.rs:123
+#: crates/parabolic-windows/src/views/settings/aria2.rs:133
 #, fuzzy
 msgid "Minimum Split Size (MiB)"
 msgstr "न्यूनतम विभाजन आकार (-k)"
 
-#: crates/parabolic-linux/src/views/preferences/download.rs:277
-#: crates/parabolic-macos/src/views/settings/aria2.rs:124
-#: crates/parabolic-windows/src/views/settings/aria2.rs:123
+#: crates/parabolic-linux/src/views/preferences/download.rs:308
+#: crates/parabolic-macos/src/views/settings/aria2.rs:137
+#: crates/parabolic-windows/src/views/settings/aria2.rs:125
 msgid "Files smaller than twice this size are not split."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:31
+#: crates/parabolic-linux/src/views/preferences/general.rs:36
 msgid "General"
 msgstr "सामान्य"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:34
-#: crates/parabolic-macos/src/delegate.rs:328
-#: crates/parabolic-macos/src/views/settings.rs:210
-#: crates/parabolic-macos/src/views/settings.rs:214
-#: crates/parabolic-macos/src/views/settings.rs:334
+#: crates/parabolic-linux/src/views/preferences/general.rs:40
+#: crates/parabolic-macos/src/delegate.rs:314
+#: crates/parabolic-macos/src/views/settings.rs:122
+#: crates/parabolic-macos/src/views/settings.rs:251
 #: crates/parabolic-windows/src/views/settings/window.rs:63
 #: crates/parabolic-windows/src/views/settings.rs:99
 msgid "Window"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:39
+#: crates/parabolic-linux/src/views/preferences/general.rs:45
 #: crates/parabolic-windows/src/views/settings/window.rs:66
 #: crates/parabolic-windows/src/views/settings/window.rs:70
 #, fuzzy
@@ -1022,507 +1009,499 @@ msgid "Theme"
 msgstr "थीम"
 
 #: crates/parabolic-linux/src/views/preferences/general.rs:59
-#: crates/parabolic-macos/src/views/settings.rs:182
-#: crates/parabolic-macos/src/views/settings.rs:186
-#: crates/parabolic-windows/src/views/settings/translation.rs:66
+#: crates/parabolic-linux/src/views/preferences/general.rs:89
+#: crates/parabolic-macos/src/views/settings.rs:115
+#: crates/parabolic-windows/src/views/settings/language.rs:66
+#: crates/parabolic-windows/src/views/settings/language.rs:69
+#: crates/parabolic-windows/src/views/settings/language.rs:76
 #: crates/parabolic-windows/src/views/settings.rs:104
-#, fuzzy
-msgid "Translation"
-msgstr "ऑडियो भाषा"
-
-#: crates/parabolic-linux/src/views/preferences/general.rs:87
-#: crates/parabolic-windows/src/views/settings/translation.rs:69
-#: crates/parabolic-windows/src/views/settings/translation.rs:76
 #, fuzzy
 msgid "Language"
 msgstr "ऑडियो भाषा"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:88
-#: crates/parabolic-macos/src/views/settings/translation.rs:66
-#: crates/parabolic-windows/src/views/settings/translation.rs:70
+#: crates/parabolic-linux/src/views/preferences/general.rs:90
+#: crates/parabolic-macos/src/views/settings/language.rs:66
+#: crates/parabolic-windows/src/views/settings/language.rs:70
 #, fuzzy
 msgid "Restart the app to use the new language."
 msgstr "कीरिंग को अनलॉक करने के लिए ऐप को पुनरारंभ करें।"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:114
-#: crates/parabolic-macos/src/views/settings.rs:140
-#: crates/parabolic-macos/src/views/settings.rs:144
+#: crates/parabolic-linux/src/views/preferences/general.rs:111
+#: crates/parabolic-macos/src/views/settings.rs:106
 #: crates/parabolic-windows/src/views/settings/history.rs:59
 #: crates/parabolic-windows/src/views/settings.rs:124
 msgid "History"
 msgstr "इतिहास"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:119
+#: crates/parabolic-linux/src/views/preferences/general.rs:116
 #: crates/parabolic-windows/src/views/settings/history.rs:62
 #: crates/parabolic-windows/src/views/settings/history.rs:66
 #, fuzzy
 msgid "Download History Length"
 msgstr "डाउनलोड हो रहा है"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:139
-#: crates/parabolic-macos/src/views/settings.rs:196
-#: crates/parabolic-macos/src/views/settings.rs:200
+#: crates/parabolic-linux/src/views/preferences/general.rs:130
+#: crates/parabolic-macos/src/views/settings.rs:118
 #: crates/parabolic-windows/src/views/settings/update.rs:67
 #: crates/parabolic-windows/src/views/settings.rs:139
 #, fuzzy
 msgid "Updates"
 msgstr "अपडेट"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:144
-#: crates/parabolic-macos/src/views/settings/update.rs:28
+#: crates/parabolic-linux/src/views/preferences/general.rs:135
+#: crates/parabolic-macos/src/views/settings/update.rs:27
 #: crates/parabolic-windows/src/views/settings/update.rs:71
 msgid "Automatically Check for Updates"
 msgstr "अपडेट के लिए स्वचालित रूप से जांचे"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:154
-#: crates/parabolic-macos/src/views/settings/update.rs:35
+#: crates/parabolic-linux/src/views/preferences/general.rs:145
+#: crates/parabolic-macos/src/views/settings/update.rs:34
 #: crates/parabolic-windows/src/views/settings/update.rs:82
 #, fuzzy
 msgid "Allow Preview Updates"
 msgstr "अपडेट के लिए जांचें"
 
-#: crates/parabolic-linux/src/views/preferences/general.rs:156
-#: crates/parabolic-macos/src/views/settings/update.rs:52
+#: crates/parabolic-linux/src/views/preferences/general.rs:147
+#: crates/parabolic-macos/src/views/settings/update.rs:51
 #: crates/parabolic-windows/src/views/settings/update.rs:84
 msgid ""
 "Include preview versions of the app and its dependencies, such as yt-dlp "
 "nightly builds."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:80
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:298
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:94
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:299
 #, fuzzy
 msgid "Postprocessor"
 msgstr "प्रसंस्करण…"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:83
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:307
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:97
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:308
 #, fuzzy
 msgid "Executable"
 msgstr "सक्षम"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:87
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:295
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:318
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:213
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:317
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:101
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:301
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:306
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:214
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:318
 #, fuzzy
 msgid "Arguments"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:182
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:188
 #, fuzzy
 msgid "Processing"
 msgstr "प्रसंस्करण…"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:185
-#: crates/parabolic-macos/src/views/settings.rs:168
-#: crates/parabolic-macos/src/views/settings.rs:172
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:461
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:191
+#: crates/parabolic-macos/src/views/settings.rs:111
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:462
 #: crates/parabolic-windows/src/views/settings.rs:119
 #, fuzzy
 msgid "Postprocessing"
 msgstr "प्रसंस्करण…"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:194
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:465
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:474
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:200
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:466
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:475
 #, fuzzy
 msgid "FFmpeg Threads"
 msgstr "प्रसंस्करण…"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:196
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:512
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:467
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:202
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:498
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:468
 msgid "Limit how much of your processor is used while converting files."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:206
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:457
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:212
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:444
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:490
 msgid "Embed Metadata"
 msgstr "मेटाडेटा सन्निहित करें"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:208
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:519
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:494
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:214
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:505
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:492
 msgid "Save details such as the title and artist inside a file."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:219
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:478
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:225
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:465
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:502
 msgid "Remove Source Data"
 msgstr "स्रोत डेटा हटाएं"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:221
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:526
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:506
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:227
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:512
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:504
 msgid ""
 "Delete details in a file's metadata that show where it came from, such as "
 "its web address."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:232
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:471
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:238
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:458
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:516
 #, fuzzy
 msgid "Embed Thumbnails"
 msgstr "उपशीर्षक सन्निहित करें"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:234
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:533
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:520
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:240
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:519
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:518
 msgid ""
 "Add the cover image to a file, or save it separately if the file type cannot "
 "hold it."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:240
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:443
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:246
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:430
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:526
 msgid "Crop Audio Thumbnails"
 msgstr "ऑडियो थंबनेल काटें"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:242
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:539
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:530
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:248
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:525
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:528
 #, fuzzy
 msgid "Trim the cover image of audio files into a square."
 msgstr ""
 "यदि सक्षम किया गया है, तो पैराबोलिक स्वचालित रूप से ऑडियो डाउनलोड के लिए क्रॉप थंबनेल "
 "उन्नत विकल्प चालू कर देगा"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:259
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:450
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:265
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:437
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:541
 msgid "Embed Chapters"
 msgstr "अध्याय सन्निहित करें"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:261
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:546
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:545
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:267
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:532
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:543
 msgid "Add chapter markers to a file so you can jump between sections."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:272
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:464
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:278
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:451
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:553
 msgid "Embed Subtitles"
 msgstr "उपशीर्षक सन्निहित करें"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:274
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:553
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:557
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:280
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:539
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:555
 msgid ""
 "Subtitles are saved as separate files when this is off or the file type "
 "cannot hold them."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:297
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:326
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:215
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:303
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:314
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:216
 msgid "Saved arguments can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:334
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:340
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:283
 #, fuzzy
 msgid "Edit Argument"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:335
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:341
 #: crates/parabolic-windows/src/views/keyring.rs:642
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:345
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:346
 msgid "Save"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:351
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:131
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:281
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:357
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:128
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:282
 #, fuzzy
 msgid "New Argument"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:433
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:675
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:353
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:429
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:660
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:354
 #, fuzzy
 msgid "Remove Argument?"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:435
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:677
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:357
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:431
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:662
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:358
 #, c++-format
 msgid "\"{0}\" will be permanently removed."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:532
-#: crates/parabolic-macos/src/delegate.rs:192
-#: crates/parabolic-windows/src/views/keyring.rs:454
-#: crates/parabolic-windows/src/views/keyring.rs:459
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:241
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:252
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:528
+#: crates/parabolic-macos/src/delegate.rs:178
+#: crates/parabolic-windows/src/views/keyring.rs:450
+#: crates/parabolic-windows/src/views/keyring.rs:455
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:242
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:253
 msgid "Edit"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:556
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:270
+#: crates/parabolic-linux/src/views/preferences/postprocessing.rs:552
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:271
 #, fuzzy
 msgid "No saved arguments"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-macos/src/controls/markdown.rs:411
-#: crates/parabolic-macos/src/delegate.rs:217
-#: crates/parabolic-windows/src/views/main.rs:740
+#: crates/parabolic-macos/src/controls/markdown.rs:275
+#: crates/parabolic-macos/src/delegate.rs:203
+#: crates/parabolic-windows/src/views/main.rs:750
 msgid "Copy"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:129
+#: crates/parabolic-macos/src/delegate.rs:116
 #, fuzzy
 msgid "Check for Updates…"
 msgstr "अपडेट के लिए जांचें"
 
-#: crates/parabolic-macos/src/delegate.rs:137
+#: crates/parabolic-macos/src/delegate.rs:124
 #, fuzzy
 msgid "Settings…"
 msgstr "सेटिंग्स"
 
-#: crates/parabolic-macos/src/delegate.rs:144
+#: crates/parabolic-macos/src/delegate.rs:131
 msgid "Services"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:151
+#: crates/parabolic-macos/src/delegate.rs:138
 #, fuzzy
 msgctxt "AppName"
 msgid "Hide Parabolic"
 msgstr "पैराबोलिक"
 
-#: crates/parabolic-macos/src/delegate.rs:159
+#: crates/parabolic-macos/src/delegate.rs:145
 msgid "Hide Others"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:169
+#: crates/parabolic-macos/src/delegate.rs:155
 #, fuzzy
 msgid "Show All"
 msgstr "विंडो दिखाएं"
 
-#: crates/parabolic-macos/src/delegate.rs:177
+#: crates/parabolic-macos/src/delegate.rs:163
 #, fuzzy
 msgctxt "AppName"
 msgid "Quit Parabolic"
 msgstr "पैराबोलिक के बारे में"
 
-#: crates/parabolic-macos/src/delegate.rs:183
+#: crates/parabolic-macos/src/delegate.rs:169
 #, fuzzy
 msgid "File"
 msgstr "फाइल नाम"
 
-#: crates/parabolic-macos/src/delegate.rs:195
+#: crates/parabolic-macos/src/delegate.rs:181
 msgid "Undo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:202
+#: crates/parabolic-macos/src/delegate.rs:188
 msgid "Redo"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:210
+#: crates/parabolic-macos/src/delegate.rs:196
 msgid "Cut"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:224
+#: crates/parabolic-macos/src/delegate.rs:210
 msgid "Paste"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:232
+#: crates/parabolic-macos/src/delegate.rs:217
 msgid "Paste and Match Style"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:245
+#: crates/parabolic-macos/src/delegate.rs:229
 msgid "Delete"
 msgstr "मिटाएं"
 
-#: crates/parabolic-macos/src/delegate.rs:253
+#: crates/parabolic-macos/src/delegate.rs:240
 msgid "Select All"
 msgstr "सभी का चयन करें"
 
-#: crates/parabolic-macos/src/delegate.rs:259
+#: crates/parabolic-macos/src/delegate.rs:246
 #, fuzzy
 msgid "View"
 msgstr "लॉग देखें"
 
-#: crates/parabolic-macos/src/delegate.rs:262
+#: crates/parabolic-macos/src/delegate.rs:249
 #, fuzzy
 msgid "Show Toolbar"
 msgstr "विंडो दिखाएं"
 
-#: crates/parabolic-macos/src/delegate.rs:269
+#: crates/parabolic-macos/src/delegate.rs:256
 msgid "Customize Toolbar…"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:277
+#: crates/parabolic-macos/src/delegate.rs:264
 msgid "Show Sidebar"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:285
+#: crates/parabolic-macos/src/delegate.rs:271
 #, fuzzy
 msgid "Enter Full Screen"
 msgstr "यहां मीडिया URL दर्ज करें"
 
-#: crates/parabolic-macos/src/delegate.rs:292
+#: crates/parabolic-macos/src/delegate.rs:278
 msgid "Tools"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:295
+#: crates/parabolic-macos/src/delegate.rs:281
 #, fuzzy
 msgid "Keyring…"
 msgstr "कीरिंग"
 
-#: crates/parabolic-macos/src/delegate.rs:302
-#: crates/parabolic-windows/src/views/main.rs:503
-#: crates/parabolic-windows/src/views/main.rs:526
+#: crates/parabolic-macos/src/delegate.rs:288
+#: crates/parabolic-windows/src/views/main.rs:517
+#: crates/parabolic-windows/src/views/main.rs:542
 msgid "Developer"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:331
+#: crates/parabolic-macos/src/delegate.rs:317
 msgid "Minimize"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:338
+#: crates/parabolic-macos/src/delegate.rs:324
 msgid "Zoom"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:346
+#: crates/parabolic-macos/src/delegate.rs:332
 msgid "Bring All to Front"
 msgstr ""
 
-#: crates/parabolic-macos/src/delegate.rs:353
-#: crates/parabolic-windows/src/views/main.rs:536
-#: crates/parabolic-windows/src/views/main.rs:574
+#: crates/parabolic-macos/src/delegate.rs:339
+#: crates/parabolic-windows/src/views/main.rs:550
+#: crates/parabolic-windows/src/views/main.rs:591
 msgid "Help"
 msgstr "सहायता"
 
-#: crates/parabolic-macos/src/delegate.rs:363
-#: crates/parabolic-windows/src/views/main.rs:561
+#: crates/parabolic-macos/src/delegate.rs:349
+#: crates/parabolic-windows/src/views/main.rs:578
 #, fuzzy
 msgid "View Debugging Information"
 msgstr "डिबग जानकारी कॉपी करें"
 
-#: crates/parabolic-macos/src/delegate.rs:378
-#: crates/parabolic-windows/src/views/main.rs:553
+#: crates/parabolic-macos/src/delegate.rs:364
+#: crates/parabolic-windows/src/views/main.rs:569
 msgid "Report a Bug"
 msgstr "खराबी की जानकारी दें"
 
-#: crates/parabolic-macos/src/views/keyring.rs:233
-#: crates/parabolic-macos/src/views/keyring.rs:237
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:253
+#: crates/parabolic-macos/src/views/keyring.rs:204
+#: crates/parabolic-macos/src/views/keyring.rs:208
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:248
 #, fuzzy
 msgid "Required"
 msgstr "पासवर्ड"
 
-#: crates/parabolic-macos/src/views/keyring.rs:239
+#: crates/parabolic-macos/src/views/keyring.rs:210
 #: crates/parabolic-windows/src/views/keyring.rs:599
 msgid "https://example.com"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:242
+#: crates/parabolic-macos/src/views/keyring.rs:213
 #, fuzzy
 msgid "Optional"
 msgstr "विकल्प"
 
-#: crates/parabolic-macos/src/views/keyring.rs:246
-#: crates/parabolic-macos/src/views/keyring.rs:390
-#: crates/parabolic-macos/src/views/keyring.rs:1120
+#: crates/parabolic-macos/src/views/keyring.rs:217
+#: crates/parabolic-macos/src/views/keyring.rs:359
+#: crates/parabolic-macos/src/views/keyring.rs:1083
 #: crates/parabolic-windows/src/views/keyring.rs:564
 #, fuzzy
 msgid "Show Password"
 msgstr "पासवर्ड"
 
-#: crates/parabolic-macos/src/views/keyring.rs:275
+#: crates/parabolic-macos/src/views/keyring.rs:246
 #: crates/parabolic-windows/src/views/keyring.rs:627
 msgid "A credential with that name already exists."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:288
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:284
+#: crates/parabolic-macos/src/views/keyring.rs:257
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:272
 #, fuzzy
 msgid "Name:"
 msgstr "नाम"
 
-#: crates/parabolic-macos/src/views/keyring.rs:289
+#: crates/parabolic-macos/src/views/keyring.rs:258
 msgid "Icon:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:290
+#: crates/parabolic-macos/src/views/keyring.rs:259
 #, fuzzy
 msgid "User Name:"
 msgstr "उपयोगकर्ता का नाम"
 
-#: crates/parabolic-macos/src/views/keyring.rs:291
+#: crates/parabolic-macos/src/views/keyring.rs:260
 #, fuzzy
 msgid "Password:"
 msgstr "पासवर्ड"
 
-#: crates/parabolic-macos/src/views/keyring.rs:292
+#: crates/parabolic-macos/src/views/keyring.rs:261
 msgid "URL:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:293
+#: crates/parabolic-macos/src/views/keyring.rs:262
 msgid "Note:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:294
+#: crates/parabolic-macos/src/views/keyring.rs:263
 msgid "Created:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:295
+#: crates/parabolic-macos/src/views/keyring.rs:264
 msgid "Modified:"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/keyring.rs:384
+#: crates/parabolic-macos/src/views/keyring.rs:353
 #: crates/parabolic-windows/src/views/keyring.rs:562
 #, fuzzy
 msgid "Hide Password"
 msgstr "पासवर्ड"
 
-#: crates/parabolic-macos/src/views/keyring.rs:612
+#: crates/parabolic-macos/src/views/keyring.rs:577
 msgid "Saved credentials can be chosen when adding a download."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:76
+#: crates/parabolic-macos/src/views/main.rs:74
 msgid "Update"
 msgstr "अपडेट"
 
-#: crates/parabolic-macos/src/views/main.rs:82
-#: crates/parabolic-windows/src/views/main.rs:487
+#: crates/parabolic-macos/src/views/main.rs:80
+#: crates/parabolic-windows/src/views/main.rs:499
 #, fuzzy
 msgid "Checking for updates…"
 msgstr "अपडेट के लिए जांचें"
 
-#: crates/parabolic-macos/src/views/main.rs:149
+#: crates/parabolic-macos/src/views/main.rs:147
 #, fuzzy
 msgid "Unable to open the disk image"
 msgstr "कीरिंग रीसेट करने में असमर्थ।"
 
-#: crates/parabolic-macos/src/views/main.rs:163
-#: crates/parabolic-windows/src/views/main.rs:658
+#: crates/parabolic-macos/src/views/main.rs:158
+#: crates/parabolic-windows/src/views/main.rs:677
 #, fuzzy, c++-format
 msgid "{0} Updated"
 msgstr "अपडेट"
 
-#: crates/parabolic-macos/src/views/main.rs:167
-#: crates/parabolic-windows/src/views/main.rs:669
+#: crates/parabolic-macos/src/views/main.rs:164
+#: crates/parabolic-windows/src/views/main.rs:684
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}."
 msgstr "अपडेट"
 
-#: crates/parabolic-macos/src/views/main.rs:215
-#: crates/parabolic-windows/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:211
+#: crates/parabolic-windows/src/views/main.rs:487
 msgid "Preview"
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:278
+#: crates/parabolic-macos/src/views/main.rs:268
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
@@ -1530,14 +1509,14 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:335
-#: crates/parabolic-windows/src/views/main.rs:681
+#: crates/parabolic-macos/src/views/main.rs:324
+#: crates/parabolic-windows/src/views/main.rs:690
 msgctxt "AppName"
 msgid "You are running the latest version of Parabolic and its dependencies."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:368
-#: crates/parabolic-windows/src/views/main.rs:738
+#: crates/parabolic-macos/src/views/main.rs:356
+#: crates/parabolic-windows/src/views/main.rs:748
 #, fuzzy
 msgid "Debugging Information"
 msgstr "डिबग जानकारी कॉपी करें"
@@ -1552,33 +1531,33 @@ msgstr "प्रति सर्वर अधिकतम कनेक्शन
 msgid "Minimum Split Size (MiB):"
 msgstr "न्यूनतम विभाजन आकार (-k)"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:134
+#: crates/parabolic-macos/src/views/settings/discovery.rs:128
 #, fuzzy
 msgid "Preferred Video Codec:"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:144
+#: crates/parabolic-macos/src/views/settings/discovery.rs:138
 #, fuzzy
 msgid "Preferred Frame Rate:"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:154
+#: crates/parabolic-macos/src/views/settings/discovery.rs:148
 #, fuzzy
 msgid "Preferred Audio Codec:"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:165
+#: crates/parabolic-macos/src/views/settings/discovery.rs:159
 #, fuzzy
 msgid "Preferred Subtitle Format:"
 msgstr "AV1 कोडेक को प्राथमिकता दें"
 
-#: crates/parabolic-macos/src/views/settings/discovery.rs:218
-#: crates/parabolic-macos/src/views/settings/download.rs:194
+#: crates/parabolic-macos/src/views/settings/discovery.rs:212
+#: crates/parabolic-macos/src/views/settings/download.rs:191
 #, fuzzy
 msgid "yt-dlp Arguments:"
 msgstr "पुनः डाउनलोड करें"
 
-#: crates/parabolic-macos/src/views/settings/download.rs:151
+#: crates/parabolic-macos/src/views/settings/download.rs:148
 #, fuzzy
 msgid "Max Number of Running Downloads:"
 msgstr "सक्रिय डाउनलोड की अधिकतम संख्या"
@@ -1588,61 +1567,61 @@ msgstr "सक्रिय डाउनलोड की अधिकतम स�
 msgid "Download History Length:"
 msgstr "डाउनलोड हो रहा है"
 
-#: crates/parabolic-macos/src/views/settings/network.rs:134
-#, fuzzy
-msgid "Cookies from Browser:"
-msgstr "कुकीज़ फाइल"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:144
-#, fuzzy
-msgid "Cookies File:"
-msgstr "कुकीज़ फाइल"
-
-#: crates/parabolic-macos/src/views/settings/network.rs:154
-#, fuzzy
-msgid "Proxy URL:"
-msgstr "प्रॉक्सी URL"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:285
-#, fuzzy
-msgid "Postprocessor:"
-msgstr "प्रसंस्करण…"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:286
-#, fuzzy
-msgid "Executable:"
-msgstr "सक्षम"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:287
-#, fuzzy
-msgid "Arguments:"
-msgstr "कोई क्रेडेंशियल नहीं"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:497
-#, fuzzy
-msgid "Arguments…"
-msgstr "कोई क्रेडेंशियल नहीं"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:508
-#, fuzzy
-msgid "FFmpeg Threads:"
-msgstr "प्रसंस्करण…"
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:807
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:330
-msgid "An argument with that name already exists."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/postprocessing.rs:810
-msgid "An argument with that name does not exist."
-msgstr ""
-
-#: crates/parabolic-macos/src/views/settings/translation.rs:63
+#: crates/parabolic-macos/src/views/settings/language.rs:63
 #, fuzzy
 msgid "Language:"
 msgstr "ऑडियो भाषा"
 
-#: crates/parabolic-macos/src/views/settings/window.rs:43
+#: crates/parabolic-macos/src/views/settings/network.rs:131
+#, fuzzy
+msgid "Cookies from Browser:"
+msgstr "कुकीज़ फाइल"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:141
+#, fuzzy
+msgid "Cookies File:"
+msgstr "कुकीज़ फाइल"
+
+#: crates/parabolic-macos/src/views/settings/network.rs:151
+#, fuzzy
+msgid "Proxy URL:"
+msgstr "प्रॉक्सी URL"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:273
+#, fuzzy
+msgid "Postprocessor:"
+msgstr "प्रसंस्करण…"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:274
+#, fuzzy
+msgid "Executable:"
+msgstr "सक्षम"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:275
+#, fuzzy
+msgid "Arguments:"
+msgstr "कोई क्रेडेंशियल नहीं"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:483
+#, fuzzy
+msgid "Arguments…"
+msgstr "कोई क्रेडेंशियल नहीं"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:494
+#, fuzzy
+msgid "FFmpeg Threads:"
+msgstr "प्रसंस्करण…"
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:792
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:331
+msgid "An argument with that name already exists."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/postprocessing.rs:795
+msgid "An argument with that name does not exist."
+msgstr ""
+
+#: crates/parabolic-macos/src/views/settings/window.rs:40
 #, fuzzy
 msgid "Theme:"
 msgstr "थीम"
@@ -1655,37 +1634,37 @@ msgstr "चालू"
 msgid "Off"
 msgstr "बंद"
 
-#: crates/parabolic-windows/src/views/keyring.rs:381
+#: crates/parabolic-windows/src/views/keyring.rs:379
 msgid "Save usernames and passwords for sites that require you to sign in."
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:428
+#: crates/parabolic-windows/src/views/keyring.rs:424
 #, c++-format
 msgid "Created: {0}"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:433
+#: crates/parabolic-windows/src/views/keyring.rs:429
 #, c++-format
 msgid "Modified: {0}"
 msgstr ""
 
-#: crates/parabolic-windows/src/views/keyring.rs:485
+#: crates/parabolic-windows/src/views/keyring.rs:486
 #, fuzzy
 msgid "Edit Credential"
 msgstr "कोई क्रेडेंशियल नहीं"
 
-#: crates/parabolic-windows/src/views/keyring.rs:506
-#: crates/parabolic-windows/src/views/settings/postprocessing.rs:290
+#: crates/parabolic-windows/src/views/keyring.rs:507
+#: crates/parabolic-windows/src/views/settings/postprocessing.rs:291
 #, fuzzy
 msgid "Enter a name"
 msgstr "यहां उपयोगकर्ता नाम दर्ज करें"
 
-#: crates/parabolic-windows/src/views/keyring.rs:531
+#: crates/parabolic-windows/src/views/keyring.rs:532
 #, fuzzy
 msgid "Enter a username"
 msgstr "यहां उपयोगकर्ता नाम दर्ज करें"
 
-#: crates/parabolic-windows/src/views/keyring.rs:545
+#: crates/parabolic-windows/src/views/keyring.rs:546
 #, fuzzy
 msgid "Enter a password"
 msgstr "यहां पासवर्ड डालें"
@@ -1695,25 +1674,29 @@ msgstr "यहां पासवर्ड डालें"
 msgid "Enter a note"
 msgstr "यहां मीडिया URL दर्ज करें"
 
-#: crates/parabolic-windows/src/views/main.rs:592
+#: crates/parabolic-windows/src/views/main.rs:610
 msgid "Home"
 msgstr "गृह"
 
-#: crates/parabolic-windows/src/views/main.rs:603
+#: crates/parabolic-windows/src/views/main.rs:621
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: crates/parabolic-windows/src/views/main.rs:691
+#: crates/parabolic-windows/src/views/main.rs:701
 #, fuzzy
 msgid "About"
 msgstr "परिचय"
 
-#: crates/parabolic-windows/src/views/main.rs:771
+#: crates/parabolic-windows/src/views/main.rs:780
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will open the installer and close."
 msgstr ""
+
+#, fuzzy
+#~ msgid "Translation"
+#~ msgstr "ऑडियो भाषा"
 
 #, fuzzy
 #~ msgid "Search…"
