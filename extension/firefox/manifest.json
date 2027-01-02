@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Parabolic Extension",
-  "version": "1.4",
+  "version": "1.5",
   "description": "Opens specified links in Parabolic for download",
   "author": "NickvisionApps & OwlRoyalty",
   "homepage_url": "https://github.com/NickvisionApps/Parabolic",
@@ -16,7 +16,19 @@
   "permissions": [
     "activeTab",
     "contextMenus",
-    "storage"
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://*.sharepoint.com/*",
+    "*://*.svc.ms/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["youtube.js"]
+    }
   ],
   "background": {
     "scripts": ["utils.js", "background.js"]

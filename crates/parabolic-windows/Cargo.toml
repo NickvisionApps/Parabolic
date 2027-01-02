@@ -1,0 +1,19 @@
+[package]
+name = "parabolic-windows"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+num-traits = { workspace = true }
+parabolic-core = { workspace = true }
+pulldown-cmark = { workspace = true }
+strum = { workspace = true }
+windows = { workspace = true, features = ["ApplicationModel_DataTransfer", "Foundation", "Globalization_DateTimeFormatting", "System"] }
+windows-pickers =  { version = "0.101", features = ["reactor"] }
+windows-reactor = "0.101"

@@ -1,0 +1,8 @@
+[env]
+MACOSX_DEPLOYMENT_TARGET = "26.0"
+
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.'cfg(target_os = "macos")']
+runner = "resources/macos/bundle.sh"

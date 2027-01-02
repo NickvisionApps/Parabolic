@@ -1,0 +1,49 @@
+[package]
+name = "parabolic-core"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes = { workspace = true }
+dirs = { workspace = true }
+gettext = { workspace = true }
+image = { workspace = true }
+keyring = { workspace = true }
+num-traits = { workspace = true }
+process-wrap = { workspace = true }
+reqwest = { workspace = true, features = ["socks"] }
+resvg = { workspace = true }
+rusqlite = { workspace = true }
+rust-ini = { workspace = true, features = ["case-insensitive"] }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_repr = { workspace = true }
+serde_with = { workspace = true }
+sha2 = { workspace = true }
+strum = { workspace = true }
+sys-locale = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+whoami = { workspace = true }
+zip = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gio = { workspace = true }
+process-wrap = { workspace = true, features = ["propagate-thread-death"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { workspace = true, features = ["CFDictionary", "CFNumber", "CFString"] }
+objc2-system-configuration = { workspace = true, features = ["SCDynamicStore", "SCDynamicStoreCopySpecific", "SCSchemaDefinitions"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }
+windows-registry = { workspace = true }

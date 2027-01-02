@@ -1,163 +1,82 @@
-<div align="center">
+[![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License](https://img.shields.io/github/license/NickvisionApps/Parabolic?label=License)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/NickvisionApps/Parabolic?label=Release)](https://github.com/NickvisionApps/Parabolic/releases/latest)
+[![Translation status](https://img.shields.io/weblate/progress/nickvision-tube-converter?server=https%3A%2F%2Fhosted.weblate.org&label=Translated)](https://hosted.weblate.org/engage/nickvision-tube-converter/)
+[![Flathub installs](https://img.shields.io/flathub/downloads/org.nickvision.tubeconverter?label=Flathub%20installs)](https://flathub.org/apps/details/org.nickvision.tubeconverter)
+[![GitHub downloads](https://img.shields.io/github/downloads/NickvisionApps/Parabolic/total?label=GitHub%20downloads)](https://github.com/NickvisionApps/Parabolic/releases)
 
-![](resources/banner.png)
+<img src="resources/org.nickvision.tubeconverter.svg" alt="Parabolic icon" width="128" height="128">
 
-# 🎬 Parabolic
+# Parabolic
 
-### *A powerful yt-dlp frontend*
-
-[![Translation status](https://hosted.weblate.org/widgets/nickvision-tube-converter/-/app/svg-badge.svg)](https://hosted.weblate.org/engage/nickvision-tube-converter/)
-[![Powered by Weblate](https://img.shields.io/badge/Powered%20by-Weblate-blue?style=flat-square)](https://weblate.org/en/)
+**Download video and audio from the web on Linux, Windows and macOS**
 
 [Features](#-features) •
-[Installation](#-installation) •
+[Install](#-install) •
 [Screenshots](#-screenshots) •
-[Building](#-building-manually) •
-[Contributing](#-contributing)
+[Translate](#-translate) •
+[Build](#-build) •
+[Contribute](#-contribute)
 
-</div>
-
-## ✨ Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 🌐 Versatile Downloads
-Powerful frontend for **yt-dlp** with support for [hundreds of sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-
-### 🎵 Multiple Formats
-Download in **mp4**, **webm**, **mp3**, **opus**, **flac**, and **wav**
-
-</td>
-<td width="50%">
-
-### ⚡ Concurrent Downloads
-Run **multiple downloads** at the same time
-
-### 📝 Complete Metadata
-Support for downloading **metadata** and **video subtitles**
-
-</td>
-</tr>
-</table>
+Parabolic is an easy-to-use app for [yt-dlp](https://github.com/yt-dlp/yt-dlp). Give it a link, choose what you want and download.
 
 ## ⚖️ Legal Copyright Disclaimer
 
 > [!CAUTION]
 > Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.
 
-## 📥 Installation
+## ✨ Features
 
-### Choose your platform
+- 🌐 Download from [hundreds of sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
+- 🎵 Save video as mp4, webm, mkv, mov or avi, and audio as mp3, m4a, opus, flac, wav or ogg
+- 📃 Download playlists, or many links at once from a batch file
+- ⚡ Run several downloads at once, with an optional speed limit and aria2 support
+- 📝 Embed metadata, subtitles, chapters and thumbnails
+- ✂️ Download only part of a video, or skip sponsored segments with SponsorBlock
+- 🍪 Use cookies from your browser or a file, or a saved username and password, for sites that need a sign-in
+- 🧩 Built-in yt-dlp plugins fix problems on some sites and add DeArrow titles
+- 🛠️ Add your own yt-dlp arguments or use a proxy
+- 🖥️ Native interface on each platform: GTK/libadwaita (Linux), WinUI 3 (Windows) and AppKit (macOS)
 
-<table>
-<tr>
-<td width="25%">
+## 📥 Install
 
-#### Linux
+### Linux
 
-<a href='https://flathub.org/apps/details/org.nickvision.tubeconverter'>
-<img width='200' alt='Download on Flathub' src='https://flathub.org/api/badge?locale=en'/>
+<a href="https://flathub.org/apps/details/org.nickvision.tubeconverter">
+<img width="200" alt="Get it on Flathub" src="https://flathub.org/api/badge?locale=en">
 </a>
 
-</td>
-<td width="25%">
-
-#### Windows
-
-<a href="https://github.com/NickvisionApps/Parabolic/releases">
-<img width='180' alt="Download from Releases" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Windows_logo_and_wordmark_-_2021.svg"/>
+<a href="https://github.com/NickvisionApps/Parabolic/releases/latest">
+<img width="200" alt="Get AppImage" src="https://raw.githubusercontent.com/srevinsaju/get-appimage/master/static/badges/get-appimage-branding-blue.png">
 </a>
 
-Download the latest version from **Releases**
+### Windows
 
-</td>
-<td width="25%">
-
-#### macOS
-
-<a href="https://github.com/NickvisionApps/Parabolic/releases">
-<img width='80' alt="Download from Releases" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Apple_Computer_Logo_rainbow.svg/250px-Apple_Computer_Logo_rainbow.svg.png"/>
+<a href="https://github.com/NickvisionApps/Parabolic/releases/latest">
+<img width="180" alt="Download for Windows" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Windows_logo_and_wordmark_-_2021.svg">
 </a>
 
-Download the latest version from **Releases**
+Download from **Releases**
 
-</td>
-<td width="25%">
+### macOS
 
-#### Browser Extensions
-
-[![get-the-addon](extension/resources/firefox.png)](https://addons.mozilla.org/en-US/firefox/addon/parabolic/)
-
-**Chrome:** See [extension folder](https://github.com/NickvisionApps/Parabolic/tree/main/extension) for manual installation instructions
-
-</td>
-</tr>
-</table>
-
-### 🌍 Translation Status
-
-<div align="center">
-
-[![Translation Status](https://hosted.weblate.org/widget/nickvision-tube-converter/multi-auto.svg)](https://hosted.weblate.org/engage/nickvision-tube-converter/)
-
-**Help us translate Parabolic!** [Click here to contribute](https://hosted.weblate.org/projects/nickvision-tube-converter/)
-
-</div>
-
-## 💬 Chat & Community
-
-<div align="center">
-
-Join our community on Matrix!
-
-<a href='https://matrix.to/#/#nickvision:matrix.org'>
-<img width='160' alt='Join our room' src='https://user-images.githubusercontent.com/17648453/196094077-c896527d-af6d-4b43-a5d8-e34a00ffd8f6.png'/>
+<a href="https://github.com/NickvisionApps/Parabolic/releases/latest">
+<img width="80" alt="Download for macOS" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Apple_Computer_Logo_rainbow.svg/250px-Apple_Computer_Logo_rainbow.svg.png">
 </a>
 
-</div>
+Download from **Releases**
 
-## 🤝 Contributing
+### Browser extensions
 
-We'd love your contribution! See [**CONTRIBUTING.md**](CONTRIBUTING.md) for details on:
+Send links from your browser straight to Parabolic.
 
-- 🐛 How to report bugs
-- 💡 How to suggest new features
-- 🔧 How to contribute code
-- 📖 How to improve documentation
+<a href="https://addons.mozilla.org/en-US/firefox/addon/parabolic/">
+<img alt="Get the Firefox add-on" src="extension/resources/firefox.png">
+</a>
+
+**Chrome:** [install manually from the extension folder](extension)
 
 ## 📸 Screenshots
-
-<details>
-<summary><b>🖥️ GNOME Interface</b></summary>
-
-<br>
-
-| Home Page | Active Downloads |
-|:---:|:---:|
-| ![Home Page](Nickvision.Parabolic.GNOME/Screenshots/Home.png) | ![Downloading](Nickvision.Parabolic.GNOME/Screenshots/Downloading.png) |
-
-| Dark Mode | Add Download |
-|:---:|:---:|
-| ![Dark Mode](Nickvision.Parabolic.GNOME/Screenshots/DarkMode.png) | ![Add Download Dialog](Nickvision.Parabolic.GNOME/Screenshots/AddDownloadDialog.png) |
-
-</details>
-
-<details>
-<summary><b>🪟 Windows Interface (WinUI)</b></summary>
-
-<br>
-
-| Home Page | Active Downloads |
-|:---:|:---:|
-| ![Home Page](Nickvision.Parabolic.WinUI/Screenshots/Home.png) | ![Downloading](Nickvision.Parabolic.WinUI/Screenshots/Downloading.png) |
-
-| Dark Mode | Add Download |
-|:---:|:---:|
-| ![Dark Mode](Nickvision.Parabolic.WinUI/Screenshots/DarkMode.png) | ![Add Download Dialog](Nickvision.Parabolic.WinUI/Screenshots/AddDownloadDialog.png) |
-
-</details>
 
 <details>
 <summary><b>🧩 Chrome Extension</b></summary>
@@ -165,7 +84,7 @@ We'd love your contribution! See [**CONTRIBUTING.md**](CONTRIBUTING.md) for deta
 <br>
 
 | Options Page | Right Click Menu |
-|:---:|:---:|
+|:---|:---|
 | ![Options Page](extension/resources/Options.png) | ![Right Click Menu](extension/resources/ChromiumContextMenu.png) |
 
 https://github.com/user-attachments/assets/9bd47723-8623-4e47-8e69-d21ac68bdef8
@@ -178,48 +97,59 @@ https://github.com/user-attachments/assets/9bd47723-8623-4e47-8e69-d21ac68bdef8
 <br>
 
 | Options Page | Right Click Menu |
-|:---:|:---:|
+|:---|:---|
 | ![Options Page](extension/resources/Options.png) | ![Right Click Menu](extension/resources/FirefoxContextMenu.png) |
 
 https://github.com/user-attachments/assets/866cc587-e9c9-4cc0-bb81-e628e9fc2373
 
 </details>
 
-## 🔨 Building
+## 🌍 Translate
 
-Parabolic is a .NET 10 project and can easily be built on any platform. Besides .NET 10, the following are required system dependencies for building each project:
+Help bring Parabolic to your language on [Weblate](https://hosted.weblate.org/engage/nickvision-tube-converter/).
 
-### 📦 Dependencies
+[![Translation status by language](https://hosted.weblate.org/widget/nickvision-tube-converter/app/matrix-auto.svg)](https://hosted.weblate.org/engage/nickvision-tube-converter/)
 
-#### Shared
-- [gettext](https://www.gnu.org/software/gettext/)
-  - Can be installed on Windows using `msys2`
+## 🔨 Build
 
-#### WinUI
-- [WindowsAppSDK](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/)
+Parabolic is written in Rust, with a shared core library and a native interface for each platform.
 
-#### GNOME
-- [Gtk4](https://docs.gtk.org/gtk4/)
-- [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita)
-- [blueprint-compiler](https://gitlab.gnome.org/GNOME/blueprint-compiler)
-  - Can be installed on Windows using `msys2`
+You need:
 
-### 🏗️ Build Process
+- The stable [Rust](https://www.rust-lang.org/tools/install) toolchain
+- [gettext](https://www.gnu.org/software/gettext/) (`msys2` on Windows, `brew install gettext` on macOS)
+- A platform toolchain:
+  - **Linux:** a C compiler and the GTK 4, libadwaita and GLib development files
+  - **Windows:** Visual Studio Build Tools with the "Desktop development with C++" workload
+  - **macOS:** Xcode 26 or later
 
-Once all dependencies are available on the system, simply run:
+Then run:
 
-**WinUI:**
 ```bash
-dotnet run --project Nickvision.Parabolic.WinUI
+cargo run
 ```
 
-**GNOME:**
-```bash
-dotnet run --project Nickvision.Parabolic.GNOME
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md#prerequisites) for details.
 
-## 📜 Code of Conduct
+## 🤝 Contribute
 
-This project follows the [**GNOME Code of Conduct**](https://conduct.gnome.org/).
+Bug reports, ideas, code and documentation are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-We expect all participants to treat each other with respect and contribute to a welcoming and inclusive community.
+Want to chat? Join us on [Matrix](https://matrix.to/#/#nickvision:matrix.org).
+
+### Code of Conduct
+
+We follow the [GNOME Code of Conduct](https://conduct.gnome.org/). Please treat everyone with respect.
+
+### AI/LLM policy
+
+The Nickvision community develops this project with the help of [Claude](https://claude.com/product/claude-code) AI. Development is directed and tested by humans, who take full responsibility for what is published and released.
+
+If you use AI to contribute:
+
+- Write all communication yourself. Documentation may be AI-written.
+- You are responsible for what the AI does and must be able to explain it.
+- Private AI use is fine when the output is not shared.
+- Follow the `AGENTS.md` files and style guides.
+
+Read the [full policy](CONTRIBUTING.md#aillm-policy) before contributing. Issues and pull requests that do not follow it may be closed without comment.

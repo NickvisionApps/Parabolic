@@ -1,27 +1,37 @@
-// Import shared utilities
 importScripts('utils.js');
 
-// Function to format the URL and open the scheme link
-function openParabolicUrl(url) {
-  chrome.storage.sync.get(['trimPlaylist'], (result) => {
-    if (chrome.runtime.lastError) {
-      console.error('Storage error:', chrome.runtime.lastError);
-    }
-    let processedUrl = url;
-    if (result && result.trimPlaylist) {
-      processedUrl = trimPlaylistFromUrl(url);
-    }
-    // Remove "https://" or "http://" from the URL
-    let formattedUrl = processedUrl.replace(/^https?:\/\//, '');
-    // Construct the final scheme URL
-    let schemeUrl = `parabolic://${formattedUrl}`;
+const MAX_LINK_LENGTH = 2048;
 
-    // Use the chrome.tabs API to open the URL scheme
-    chrome.tabs.update({ url: schemeUrl });
-  });
+function showError(tabId, message) {
+  chrome.action.setBadgeBackgroundColor({ tabId, color: '#e63a3f' });
+  chrome.action.setBadgeText({ tabId, text: '!' });
+  chrome.action.setTitle({ tabId, title: message });
 }
 
-// Function to create the context menu item
+async function openParabolicUrl(url, tab) {
+  const settings = await chrome.storage.sync.get(['trimPlaylist']);
+  const key = `stream-${tab.id}`;
+  const stream = (await chrome.storage.session.get(key))[key];
+  let processedUrl = url;
+  if (stream && url === tab.url && stream.video === videoKey(url)) {
+    processedUrl = stream.manifest;
+  } else if (settings.trimPlaylist) {
+    processedUrl = trimPlaylistFromUrl(url);
+  }
+  if (!/^https?:\/\//.test(processedUrl)) {
+    showError(tab.id, 'Parabolic can only open web pages and links.');
+    return;
+  }
+  const schemeUrl = processedUrl.replace(/^https?:\/\//, 'parabolic://');
+  if (schemeUrl.length > MAX_LINK_LENGTH) {
+    showError(tab.id, 'This link is too long to send to Parabolic.');
+    return;
+  }
+  chrome.action.setBadgeText({ tabId: tab.id, text: '' });
+  chrome.action.setTitle({ tabId: tab.id, title: 'Parabolic Extension' });
+  chrome.tabs.update(tab.id, { url: schemeUrl });
+}
+
 function createContextMenu() {
   chrome.contextMenus.create({
     id: "openParabolicLink",
@@ -30,12 +40,10 @@ function createContextMenu() {
   });
 }
 
-// Function to remove the context menu item
 function removeContextMenu() {
   chrome.contextMenus.remove("openParabolicLink");
 }
 
-// Initialize context menu based on stored settings
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.sync.get('showContextMenu', (result) => {
     if (result.showContextMenu !== false) {
@@ -44,7 +52,6 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-// Listen for changes in storage to update the context menu
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace === 'sync' && changes.showContextMenu) {
     if (changes.showContextMenu.newValue) {
@@ -55,28 +62,21 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
   }
 });
 
-// Listener for context menu: Open link in Parabolic clicks
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === "openParabolicLink") {
-    // If the right click was on a link, use the link's URL.
-    // Otherwise, use the current tab's URL.
-    const urlToOpen = info.linkUrl || info.pageUrl;
-    openParabolicUrl(urlToOpen);
+    openParabolicUrl(info.linkUrl || info.pageUrl, tab);
   }
 });
 
-// Listener for action (Extension icon) clicks
 chrome.action.onClicked.addListener((tab) => {
-  // Use the current tab's URL for the action button
-  openParabolicUrl(tab.url);
+  openParabolicUrl(tab.url, tab);
 });
 
-// Listener for Keyboard shorcut command(Alt+P, Alt+O)
 chrome.commands.onCommand.addListener((command) => {
   if (command === "open-parabolic-current-tab") {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs.length > 0) {
-        openParabolicUrl(tabs[0].url);
+        openParabolicUrl(tabs[0].url, tabs[0]);
       }
     });
   };
@@ -84,3 +84,22 @@ chrome.commands.onCommand.addListener((command) => {
     chrome.runtime.openOptionsPage();
   }
 });
+
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message.type === "openCurrentPage") {
+    openParabolicUrl(sender.tab.url, sender.tab);
+  }
+});
+
+chrome.webRequest.onBeforeRequest.addListener(async (details) => {
+  if (details.tabId < 0) {
+    return;
+  }
+  const tab = await chrome.tabs.get(details.tabId);
+  await chrome.storage.session.set({
+    [`stream-${details.tabId}`]: {
+      video: videoKey(tab.url),
+      manifest: details.url.replace(/([?&]format=dash)&.*$/, '$1')
+    }
+  });
+}, { urls: ['*://*.svc.ms/transform/videomanifest*'] });

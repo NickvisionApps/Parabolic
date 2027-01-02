@@ -1,0 +1,5 @@
+CREATE TABLE tours (
+    key INTEGER PRIMARY KEY NOT NULL,
+    completed INTEGER NOT NULL DEFAULT FALSE,
+    version TEXT NOT NULL
+);

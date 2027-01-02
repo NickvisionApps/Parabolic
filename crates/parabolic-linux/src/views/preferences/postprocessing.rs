@@ -1,0 +1,564 @@
+use crate::{
+    controls::error::PrbErrorDialog,
+    helpers::traits::{PrbButtonExt, PrbComboRowExt},
+};
+use adw::{
+    glib::{self, Object, clone},
+    prelude::*,
+    subclass::prelude::*,
+};
+use num_traits::ToPrimitive;
+use parabolic_core::{
+    config::Configure,
+    postprocessing::{self, Argument, Error},
+    translation,
+};
+
+pub mod imp {
+    use crate::{
+        controls::error::PrbErrorDialog,
+        helpers::traits::{PrbButtonExt, PrbComboRowExt, PrbEntryRowExt},
+    };
+    use adw::{
+        glib::{self, clone},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::{
+        config::Configure,
+        postprocessing::{self, Executable, Step},
+        translation,
+    };
+    use std::cell::RefCell;
+
+    #[derive(Debug, Default)]
+    pub struct PrbArgumentDialog {
+        args_row: adw::EntryRow,
+        button: gtk::Button,
+        executable_row: adw::ComboRow,
+        name_row: adw::EntryRow,
+        original: RefCell<Option<String>>,
+        step_row: adw::ComboRow,
+    }
+
+    impl PrbArgumentDialog {
+        pub const fn args_row(&self) -> &adw::EntryRow {
+            &self.args_row
+        }
+
+        pub const fn button(&self) -> &gtk::Button {
+            &self.button
+        }
+
+        pub const fn executable_row(&self) -> &adw::ComboRow {
+            &self.executable_row
+        }
+
+        pub const fn name_row(&self) -> &adw::EntryRow {
+            &self.name_row
+        }
+
+        pub fn original(&self) -> Option<String> {
+            self.original.borrow().clone()
+        }
+
+        pub fn set_original(&self, value: impl Into<String>) {
+            self.original.replace(Some(value.into()));
+        }
+
+        pub const fn step_row(&self) -> &adw::ComboRow {
+            &self.step_row
+        }
+    }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for PrbArgumentDialog {
+        type ParentType = adw::Dialog;
+        type Type = super::PrbArgumentDialog;
+
+        const NAME: &'static str = "PrbArgumentDialog";
+    }
+
+    impl AdwDialogImpl for PrbArgumentDialog {}
+
+    impl ObjectImpl for PrbArgumentDialog {
+        fn constructed(&self) {
+            self.parent_constructed();
+            let dialog = self.obj().clone();
+            self.name_row.set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Name")],
+            ));
+            self.name_row.mark_required();
+            self.name_row.set_activates_default(true);
+            self.step_row.set_title(&translation::_g("Postprocessor"));
+            self.step_row.set_variants(Step::default());
+            self.executable_row
+                .set_title(&translation::_g("Executable"));
+            self.executable_row.set_variants(Executable::default());
+            self.args_row.set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Arguments")],
+            ));
+            self.args_row.mark_required();
+            self.args_row.set_activates_default(true);
+            self.name_row.connect_changed(clone!(
+                #[weak]
+                dialog,
+                move |_| dialog.validate()
+            ));
+            self.step_row.connect_selected_notify(clone!(
+                #[weak]
+                dialog,
+                move |_| dialog.validate()
+            ));
+            self.executable_row.connect_selected_notify(clone!(
+                #[weak]
+                dialog,
+                move |_| dialog.validate()
+            ));
+            self.args_row.connect_changed(clone!(
+                #[weak]
+                dialog,
+                move |_| dialog.validate()
+            ));
+            self.button.connect_clicked(clone!(
+                #[weak]
+                dialog,
+                move |_| dialog.save()
+            ));
+            self.button.add_css_class("suggested-action");
+            let group = adw::PreferencesGroup::new();
+            group.add(&self.name_row);
+            group.add(&self.step_row);
+            group.add(&self.executable_row);
+            group.add(&self.args_row);
+            group.set_margin_bottom(12);
+            group.set_margin_end(12);
+            group.set_margin_start(12);
+            group.set_margin_top(12);
+            let toolbar_view = adw::ToolbarView::new();
+            let header_bar = adw::HeaderBar::new();
+            header_bar.set_show_end_title_buttons(false);
+            header_bar.set_show_start_title_buttons(false);
+            header_bar.pack_start(&gtk::Button::with_cancel(&dialog));
+            header_bar.pack_end(&self.button);
+            toolbar_view.add_top_bar(&header_bar);
+            toolbar_view.set_content(Some(&group));
+            dialog.set_child(Some(&toolbar_view));
+            dialog.set_default_widget(Some(&self.button));
+            dialog.set_focus(Some(&self.name_row));
+        }
+    }
+
+    impl WidgetImpl for PrbArgumentDialog {}
+
+    #[derive(Debug, Default)]
+    pub struct PrbPostprocessingPage {
+        argument_rows: RefCell<Vec<adw::ActionRow>>,
+        arguments_group: adw::PreferencesGroup,
+    }
+
+    impl PrbPostprocessingPage {
+        pub fn add_argument_row(&self, row: adw::ActionRow) {
+            self.argument_rows.borrow_mut().push(row);
+        }
+
+        pub const fn arguments_group(&self) -> &adw::PreferencesGroup {
+            &self.arguments_group
+        }
+
+        pub fn take_argument_rows(&self) -> Vec<adw::ActionRow> {
+            self.argument_rows.take()
+        }
+    }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for PrbPostprocessingPage {
+        type ParentType = adw::PreferencesPage;
+        type Type = super::PrbPostprocessingPage;
+
+        const NAME: &'static str = "PrbPostprocessingPage";
+    }
+
+    impl ObjectImpl for PrbPostprocessingPage {
+        fn constructed(&self) {
+            self.parent_constructed();
+            let page = self.obj().clone();
+            page.set_title(&translation::_g("Processing"));
+            page.set_icon_name(Some("wrench-symbolic"));
+            let postprocessing_group = adw::PreferencesGroup::builder()
+                .title(translation::_g("Postprocessing"))
+                .build();
+            match postprocessing::Options::load() {
+                Ok(options) => {
+                    let threads_row = adw::SpinRow::with_range(
+                        1.0,
+                        f64::from(postprocessing::Options::max_threads()),
+                        1.0,
+                    );
+                    threads_row.set_title(&translation::_g("FFmpeg Threads"));
+                    threads_row.set_subtitle(&translation::_g(
+                        "Limit how much of your processor is used while converting files.",
+                    ));
+                    threads_row.set_value(f64::from(options.threads()));
+                    threads_row.connect_value_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_threads_changed(row.value())
+                    ));
+                    postprocessing_group.add(&threads_row);
+                    let metadata_row = adw::SwitchRow::builder()
+                        .title(translation::_g("Embed Metadata"))
+                        .subtitle(translation::_g(
+                            "Save details such as the title and artist inside a file.",
+                        ))
+                        .build();
+                    metadata_row.set_active(options.embed_metadata());
+                    metadata_row.connect_active_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_embed_metadata_toggled(row.is_active())
+                    ));
+                    postprocessing_group.add(&metadata_row);
+                    let source_data_row = adw::SwitchRow::builder()
+                        .title(translation::_g("Remove Source Data"))
+                        .subtitle(translation::_g(
+                            "Delete details in a file's metadata that show where it came from, such as its web address.",
+                        ))
+                        .build();
+                    source_data_row.set_active(options.remove_source_data());
+                    source_data_row.connect_active_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_remove_source_data_toggled(row.is_active())
+                    ));
+                    postprocessing_group.add(&source_data_row);
+                    let thumbnails_row = adw::ExpanderRow::builder()
+                        .title(translation::_g("Embed Thumbnails"))
+                        .subtitle(translation::_g(
+                            "Add the cover image to a file, or save it separately if the file type cannot hold it.",
+                        ))
+                        .show_enable_switch(true)
+                        .build();
+                    thumbnails_row.set_enable_expansion(options.embed_thumbnails());
+                    let crop_row = adw::SwitchRow::builder()
+                        .title(translation::_g("Crop Audio Thumbnails"))
+                        .subtitle(translation::_g(
+                            "Trim the cover image of audio files into a square.",
+                        ))
+                        .build();
+                    crop_row.set_active(options.crop_audio_thumbnails());
+                    crop_row.connect_active_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_crop_audio_thumbnails_toggled(row.is_active())
+                    ));
+                    thumbnails_row.add_row(&crop_row);
+                    thumbnails_row.connect_enable_expansion_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_embed_thumbnails_toggled(row.enables_expansion())
+                    ));
+                    postprocessing_group.add(&thumbnails_row);
+                    let chapters_row = adw::SwitchRow::builder()
+                        .title(translation::_g("Embed Chapters"))
+                        .subtitle(translation::_g(
+                            "Add chapter markers to a file so you can jump between sections.",
+                        ))
+                        .build();
+                    chapters_row.set_active(options.embed_chapters());
+                    chapters_row.connect_active_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_embed_chapters_toggled(row.is_active())
+                    ));
+                    postprocessing_group.add(&chapters_row);
+                    let subtitles_row = adw::SwitchRow::builder()
+                        .title(translation::_g("Embed Subtitles"))
+                        .subtitle(translation::_g(
+                            "Subtitles are saved as separate files when this is off or the file type cannot hold them.",
+                        ))
+                        .build();
+                    subtitles_row.set_active(options.embed_subtitles());
+                    subtitles_row.connect_active_notify(clone!(
+                        #[weak]
+                        page,
+                        move |row| page.on_embed_subtitles_toggled(row.is_active())
+                    ));
+                    postprocessing_group.add(&subtitles_row);
+                }
+                Err(error) => {
+                    glib::idle_add_local_once(clone!(
+                        #[weak]
+                        page,
+                        move || PrbErrorDialog::new(&error).present(Some(&page))
+                    ));
+                }
+            }
+            page.add(&postprocessing_group);
+            self.arguments_group
+                .set_title(&translation::_g("Arguments"));
+            self.arguments_group.set_description(Some(&translation::_g(
+                "Saved arguments can be chosen when adding a download.",
+            )));
+            let add_button = gtk::Button::from_icon_name("list-add-symbolic");
+            add_button.set_tooltip_text(Some(&translation::_g("Add")));
+            add_button.add_css_class("flat");
+            add_button.connect_clicked(clone!(
+                #[weak]
+                page,
+                move |_| page.add_argument()
+            ));
+            self.arguments_group.set_header_suffix(Some(&add_button));
+            page.add(&self.arguments_group);
+            page.reload_arguments();
+        }
+    }
+
+    impl PreferencesPageImpl for PrbPostprocessingPage {}
+
+    impl WidgetImpl for PrbPostprocessingPage {}
+}
+
+glib::wrapper! {
+    pub struct PrbArgumentDialog(ObjectSubclass<imp::PrbArgumentDialog>)
+        @extends adw::Dialog, gtk::Widget,
+        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::ShortcutManager;
+}
+
+glib::wrapper! {
+    pub struct PrbPostprocessingPage(ObjectSubclass<imp::PrbPostprocessingPage>)
+        @extends adw::PreferencesPage, gtk::Widget,
+        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
+}
+
+impl PrbArgumentDialog {
+    pub fn new(name: Option<&str>) -> Self {
+        let this: Self = Object::builder().property("content-width", 400).build();
+        if let Some(name) = name {
+            this.set_title(&translation::_g("Edit Argument"));
+            this.imp().button().set_label(&translation::_g("Save"));
+            this.imp().set_original(name);
+            if let Ok(options) = postprocessing::Options::load()
+                && let Some(argument) = options
+                    .arguments()
+                    .iter()
+                    .find(|argument| argument.name() == name)
+            {
+                this.imp().name_row().set_text(argument.name());
+                this.imp().step_row().set_variants(argument.step());
+                this.imp()
+                    .executable_row()
+                    .set_variants(argument.executable());
+                this.imp().args_row().set_text(argument.args());
+            }
+        } else {
+            this.set_title(&translation::_g("New Argument"));
+            this.imp().button().set_label(&translation::_g("Add"));
+        }
+        this.validate();
+        this
+    }
+
+    fn apply_argument(&self, options: &mut postprocessing::Options) -> Result<(), Error> {
+        let argument = Argument::new(
+            self.imp().name_row().text().to_string(),
+            self.imp().step_row().selected_variant().unwrap_or_default(),
+            self.imp()
+                .executable_row()
+                .selected_variant()
+                .unwrap_or_default(),
+            self.imp().args_row().text().to_string(),
+        );
+        match self.imp().original() {
+            Some(name) => options.update_argument(&name, argument),
+            None => options.add_argument(argument),
+        }
+    }
+
+    fn save(&self) {
+        match postprocessing::Options::try_configure(|options| self.apply_argument(options)) {
+            Ok(()) => {
+                self.close();
+            }
+            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
+        }
+    }
+
+    fn validate(&self) {
+        let mut options = postprocessing::Options::load().unwrap_or_default();
+        let result = self.apply_argument(&mut options);
+        self.imp().button().set_sensitive(result.is_ok());
+        if matches!(result, Err(Error::NameTaken)) {
+            self.imp().name_row().add_css_class("error");
+            self.imp()
+                .name_row()
+                .set_title(&translation::_g("Name (Already Exists)"));
+        } else {
+            self.imp().name_row().remove_css_class("error");
+            self.imp().name_row().set_title(&translation::_f(
+                "{0} (Required)",
+                &[&translation::_g("Name")],
+            ));
+        }
+    }
+}
+
+impl PrbPostprocessingPage {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    fn add_argument(&self) {
+        let dialog = PrbArgumentDialog::new(None);
+        dialog.connect_closed(clone!(
+            #[weak(rename_to = page)]
+            self,
+            move |_| page.reload_arguments()
+        ));
+        dialog.present(Some(self));
+    }
+
+    fn confirm_argument_removal(&self, name: String) {
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = page)]
+            self,
+            async move {
+                let dialog = adw::AlertDialog::new(
+                    Some(&translation::_g("Remove Argument?")),
+                    Some(&translation::_f(
+                        "\"{0}\" will be permanently removed.",
+                        &[&name],
+                    )),
+                );
+                dialog.add_response("cancel", &translation::_g("Cancel"));
+                dialog.add_response("remove", &translation::_g("Remove"));
+                dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
+                dialog.set_default_response(Some("cancel"));
+                dialog.set_close_response("cancel");
+                if dialog.choose_future(Some(&page)).await == "remove" {
+                    if let Err(error) = postprocessing::Options::try_configure(|options| {
+                        options.remove_argument(&name)
+                    }) {
+                        PrbErrorDialog::new(&error).present(Some(&page));
+                    }
+                    page.reload_arguments();
+                }
+            }
+        ));
+    }
+
+    fn edit_argument(&self, name: &str) {
+        let dialog = PrbArgumentDialog::new(Some(name));
+        dialog.connect_closed(clone!(
+            #[weak(rename_to = page)]
+            self,
+            move |_| page.reload_arguments()
+        ));
+        dialog.present(Some(self));
+    }
+
+    fn on_crop_audio_thumbnails_toggled(&self, value: bool) {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_crop_audio_thumbnails(value);
+        }) {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_embed_chapters_toggled(&self, value: bool) {
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_chapters(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_embed_metadata_toggled(&self, value: bool) {
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_metadata(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_embed_subtitles_toggled(&self, value: bool) {
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_subtitles(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_embed_thumbnails_toggled(&self, value: bool) {
+        if let Err(error) =
+            postprocessing::Options::configure(|options| options.set_embed_thumbnails(value))
+        {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_remove_source_data_toggled(&self, value: bool) {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_remove_source_data(value);
+        }) {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn on_threads_changed(&self, value: f64) {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_threads(value.round().to_i32().unwrap_or_default());
+        }) {
+            PrbErrorDialog::new(&error).present(Some(self));
+        }
+    }
+
+    fn reload_arguments(&self) {
+        for row in self.imp().take_argument_rows() {
+            self.imp().arguments_group().remove(&row);
+        }
+        let options = postprocessing::Options::load().unwrap_or_default();
+        for argument in options.arguments() {
+            let row = adw::ActionRow::builder().use_markup(false).build();
+            row.set_title(argument.name());
+            row.set_subtitle(&argument.to_argument_string());
+            let edit_button =
+                gtk::Button::with_flat_icon("document-edit-symbolic", &translation::_g("Edit"));
+            edit_button.connect_clicked(clone!(
+                #[weak(rename_to = this)]
+                self,
+                #[strong(rename_to = name)]
+                argument.name().to_owned(),
+                move |_| this.edit_argument(&name)
+            ));
+            let remove_button =
+                gtk::Button::with_flat_icon("list-remove-symbolic", &translation::_g("Remove"));
+            remove_button.connect_clicked(clone!(
+                #[weak(rename_to = this)]
+                self,
+                #[strong(rename_to = name)]
+                argument.name().to_owned(),
+                move |_| this.confirm_argument_removal(name.clone())
+            ));
+            row.add_suffix(&edit_button);
+            row.add_suffix(&remove_button);
+            self.imp().arguments_group().add(&row);
+            self.imp().add_argument_row(row);
+        }
+        if options.arguments().is_empty() {
+            let row = adw::ActionRow::builder()
+                .title(translation::_g("No saved arguments"))
+                .build();
+            self.imp().arguments_group().add(&row);
+            self.imp().add_argument_row(row);
+        }
+    }
+}
+
+impl Default for PrbPostprocessingPage {
+    fn default() -> Self {
+        Object::new()
+    }
+}

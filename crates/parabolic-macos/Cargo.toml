@@ -1,0 +1,20 @@
+[package]
+name = "parabolic-macos"
+edition.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+block2 = "0.6"
+dispatch2 = "0.3"
+num-traits = { workspace = true }
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+parabolic-core = { workspace = true }
+strum = { workspace = true }

@@ -1,0 +1,113 @@
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    types: [ "review_requested", "ready_for_review" ]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Git ref to check out"
+        type: string
+        required: true
+name: Linux
+permissions:
+  id-token: write
+  contents: read
+env:
+  APP_ID: org.nickvision.tubeconverter
+  ASSET_NAME: NickvisionParabolic
+jobs:
+  linux:
+    name: "Build on Linux"
+    if: ${{ github.event.pull_request.user.login != 'weblate' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - arch: x86_64
+            asset: x64
+            runner: ubuntu-latest
+            ffmpeg: linux64
+            ytdlp: ""
+            ytdlp_sha256: 57fb976d662123be366065e364f0f4a8924007c2988c7b1ca3b309201333cc7a
+            ffmpeg_sha256: 277bb718f3ce204f97609c134aa19b67a1f281459f51c2ccdfb79bb82c6e24a8
+            deno_sha256: 8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63
+            aria2_sha256: e0a09b12ef67f35f8a8e4fdddbec851d235b7c31da549d0578bff459032b499a
+            linuxdeploy_sha256: c20cd71e3a4e3b80c3483cef793cda3f4e990aca14014d23c544ca3ce1270b4d
+            appimagetool_sha256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+          - arch: aarch64
+            asset: arm64
+            runner: ubuntu-26.04-arm
+            ffmpeg: linuxarm64
+            ytdlp: _aarch64
+            ytdlp_sha256: 13bfe554bc33a4c476a57f95484ddc3003a67d57381002ce2193005b84cbb81a
+            ffmpeg_sha256: f668b19627d88dbbbeacb72017077a270eb3b3221c5d72e6194d072f4347921d
+            deno_sha256: 1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c
+            aria2_sha256: 0c681a89a40e0f82d1f5137608e86257eb0af201459c002941ea098f2b8c26b6
+            linuxdeploy_sha256: 620095110d693282b8ebeb244a95b5e911cf8f65f76c88b4b47d16ae6346fcff
+            appimagetool_sha256: f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
+    runs-on: ${{ matrix.variant.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - name: "Setup environment"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends adwaita-icon-theme build-essential gettext libadwaita-1-dev libglib2.0-bin libglib2.0-dev libgtk-4-bin libgtk-4-dev librsvg2-common librsvg2-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ (inputs.tag != '' && 'release-') || '' }}${{ matrix.variant.arch }}
+      - name: "Build"
+        run: cargo build --release --locked -p parabolic-app
+      - name: "AppDir"
+        run: |
+          APP_DIR="${{ env.APP_ID }}.AppDir"
+          mkdir -p "$APP_DIR/usr/bin" "$APP_DIR/usr/share/${{ env.APP_ID }}" "$APP_DIR/usr/share/applications" "$APP_DIR/usr/share/icons/hicolor/scalable/apps" "$APP_DIR/usr/share/metainfo"
+          cp target/release/parabolic "$APP_DIR/usr/bin/"
+          cp -R target/release/locale "$APP_DIR/usr/share/locale"
+          cp -R target/release/plugins "$APP_DIR/usr/share/${{ env.APP_ID }}/plugins"
+          cp "resources/linux/${{ env.APP_ID }}.desktop" "$APP_DIR/usr/share/applications/"
+          cp "resources/linux/${{ env.APP_ID }}.desktop" "$APP_DIR/"
+          cp "resources/linux/${{ env.APP_ID }}.metainfo.xml" "$APP_DIR/usr/share/metainfo/${{ env.APP_ID }}.appdata.xml"
+          cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/usr/share/icons/hicolor/scalable/apps/"
+          cp "resources/${{ env.APP_ID }}.svg" "$APP_DIR/"
+          cp "resources/${{ env.APP_ID }}.png" "$APP_DIR/"
+          cp "target/release/${{ env.APP_ID }}.gresource" "$APP_DIR/usr/share/${{ env.APP_ID }}/"
+          curl -fL "https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-${{ matrix.variant.arch }}.AppImage" -o linuxdeploy
+          echo "${{ matrix.variant.linuxdeploy_sha256 }}  linuxdeploy" | sha256sum -c -
+          curl -fL "https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/87d45fbe85bfcb31d885c4c66baba34b26443997/linuxdeploy-plugin-gtk.sh" -o linuxdeploy-plugin-gtk.sh
+          chmod +x linuxdeploy linuxdeploy-plugin-gtk.sh
+          sudo mkdir -p "$(pkg-config --variable=libdir gtk4)/gtk-4.0"
+          APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 DEPLOY_GTK_VERSION=4 ./linuxdeploy --appdir "$APP_DIR" --plugin gtk
+          sed -i '/GDK_BACKEND\|GTK_THEME/d' "$APP_DIR/apprun-hooks/linuxdeploy-plugin-gtk.sh"
+          curl -fL "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux${{ matrix.variant.ytdlp }}" -o "$APP_DIR/usr/bin/yt-dlp"
+          echo "${{ matrix.variant.ytdlp_sha256 }}  $APP_DIR/usr/bin/yt-dlp" | sha256sum -c -
+          curl -fL "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.tar.xz" -o ffmpeg.tar.xz
+          echo "${{ matrix.variant.ffmpeg_sha256 }}  ffmpeg.tar.xz" | sha256sum -c -
+          tar -xf ffmpeg.tar.xz
+          cp ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1/bin/* "$APP_DIR/usr/bin/"
+          curl -fL "https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.arch }}-unknown-linux-gnu.zip" -o deno.zip
+          echo "${{ matrix.variant.deno_sha256 }}  deno.zip" | sha256sum -c -
+          unzip -o deno.zip -d "$APP_DIR/usr/bin"
+          curl -fL "https://github.com/abcfy2/aria2-static-build/releases/download/1.37.0/aria2-${{ matrix.variant.arch }}-linux-musl_static.zip" -o aria2.zip
+          echo "${{ matrix.variant.aria2_sha256 }}  aria2.zip" | sha256sum -c -
+          unzip -o -j aria2.zip -d aria2
+          cp aria2/aria2c "$APP_DIR/usr/bin/aria2c"
+          chmod +x "$APP_DIR"/usr/bin/*
+      - name: "AppImage"
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          ARCH: ${{ matrix.variant.arch }}
+        run: |
+          curl -fL "https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-${{ matrix.variant.arch }}.AppImage" -o appimagetool
+          echo "${{ matrix.variant.appimagetool_sha256 }}  appimagetool" | sha256sum -c -
+          chmod +x appimagetool
+          ./appimagetool "${{ env.APP_ID }}.AppDir" "${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage
+          name: ${{ env.ASSET_NAME }}-${{ matrix.variant.asset }}.AppImage

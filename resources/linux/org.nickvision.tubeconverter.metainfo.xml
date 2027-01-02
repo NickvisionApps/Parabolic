@@ -21,19 +21,19 @@
   <screenshots>
     <screenshot type="default">
       <caption>Downloading files</caption>
-      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/Nickvision.Parabolic.GNOME/Screenshots/Downloading.png</image>
+      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/resources/screenshots/Downloading.png</image>
     </screenshot>
     <screenshot>
       <caption>Home page</caption>
-      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/Nickvision.Parabolic.GNOME/Screenshots/Home.png</image>
+      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/resources/screenshots/Home.png</image>
     </screenshot>
     <screenshot>
       <caption>Dark mode</caption>
-      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/Nickvision.Parabolic.GNOME/Screenshots/DarkMode.png</image>
+      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/resources/screenshots/DarkMode.png</image>
     </screenshot>
     <screenshot>
       <caption>Adding a download</caption>
-      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/Nickvision.Parabolic.GNOME/Screenshots/AddDownloadDialog.png</image>
+      <image>https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/resources/screenshots/AddDownloadDialog.png</image>
     </screenshot>
   </screenshots>
   <branding>
@@ -43,12 +43,12 @@
   <url type="homepage">https://nickvision.org/parabolic.html</url>
   <url type="bugtracker">https://github.com/NickvisionApps/Parabolic/issues</url>
   <url type="donation">https://github.com/sponsors/nlogozzo</url>
-  <url type="translate">https://github.com/NickvisionApps/Parabolic/blob/master/CONTRIBUTING.md#providing-translations</url>
+  <url type="translate">https://github.com/NickvisionApps/Parabolic/blob/main/CONTRIBUTING.md#providing-translations</url>
   <url type="contribute">https://github.com/NickvisionApps/Parabolic/blob/main/CONTRIBUTING.md</url>
   <url type="contact">https://matrix.to/#/#nickvision:matrix.org</url>
   <url type="vcs-browser">https://github.com/NickvisionApps/Parabolic</url>
   <provides>
-    <binary>org.nickvision.tubeconverter</binary>
+    <binary>parabolic</binary>
   </provides>
   <content_rating type="oars-1.1" />
   <supports>
@@ -60,17 +60,9 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
-    <release version="2026.5.0" date="2026-05-24">
+    <release version="2027.1.0" date="2027-01-01">
       <description translate="no">
-        <p>- Improved time frame downloads to cut with ffmpeg instead of using yt-dlp's broken --download-sections option</p>
-        <p>- Fixed an issue where some playlists throw a requested format not available error</p>
-        <p>- Fixed an issue where the macOS configuration directory was incorrect</p>
-        <p>- Fixed an issue where None post processor argument would not be saved</p>
-        <p>- Fixed an issue where format strings were not translated correctly</p>
-        <p>- Fixed an issue where the application would not start on KDE</p>
-        <p>- Fixed an issue where the application would not start if the database file was invalid</p>
-        <p>- Fixed an issue where dependencies were missing from the macOS bundle</p>
-        <p>- Updated bundled deno</p>
+        <p>-</p>
       </description>
     </release>
   </releases>
