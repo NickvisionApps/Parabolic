@@ -411,7 +411,7 @@ impl PrbMainWindow {
                                         } else {
                                             this.imp().toast_overlay().add_toast(
                                                 adw::Toast::builder()
-                                                    .title(&translation::_f(
+                                                    .title(translation::_f(
                                                         "{0} was updated to {1}",
                                                         &[
                                                             &release.component().to_string(),
@@ -432,7 +432,7 @@ impl PrbMainWindow {
                         if requested {
                             this.imp().toast_overlay().add_toast(
                                 adw::Toast::builder()
-                                    .title(&translation::_g("No Update Available"))
+                                    .title(translation::_g("No Update Available"))
                                     .use_markup(false)
                                     .build(),
                             );

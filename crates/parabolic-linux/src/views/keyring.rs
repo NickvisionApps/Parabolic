@@ -629,7 +629,9 @@ impl PrbCredentialPage {
     fn on_entry_activated(&self) {
         if !self.imp().is_draft() {
             self.save_name();
-        } else if self.imp().add_button().is_sensitive() {
+            return;
+        }
+        if self.imp().add_button().is_sensitive() {
             self.add();
         }
     }

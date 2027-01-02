@@ -127,7 +127,9 @@ define_class!(
                         let name = value.trim();
                         if name.is_empty() {
                             name_field.setStringValue(&NSString::from_str(credential.name()));
-                        } else if name != credential.name() {
+                            return;
+                        }
+                        if name != credential.name() {
                             credential.set_name(name);
                             if !matches!(
                                 keyring::validate(&credential),
@@ -136,18 +138,20 @@ define_class!(
                                 self.update(credential);
                             }
                         }
-                    } else if *field == ***password_field || *field == **plain_password_field {
-                        let blank = value.trim().is_empty();
-                        if blank {
-                            password_field
-                                .setStringValue(&NSString::from_str(credential.password()));
-                            plain_password_field
-                                .setStringValue(&NSString::from_str(credential.password()));
-                        }
-                        if !blank && password_field.isEnabled() && value != credential.password() {
-                            credential.set_password(value);
-                            self.save(credential);
-                        }
+                        return;
+                    }
+                    if *field != ***password_field && *field != **plain_password_field {
+                        return;
+                    }
+                    if value.trim().is_empty() {
+                        password_field.setStringValue(&NSString::from_str(credential.password()));
+                        plain_password_field
+                            .setStringValue(&NSString::from_str(credential.password()));
+                        return;
+                    }
+                    if password_field.isEnabled() && value != credential.password() {
+                        credential.set_password(value);
+                        self.save(credential);
                     }
                 } else {
                     self.save_draft();
