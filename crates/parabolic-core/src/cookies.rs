@@ -1,10 +1,12 @@
+#[cfg(target_os = "linux")]
+use crate::app;
 use crate::translation;
 use ini::{Ini, ParseOption};
 use serde_repr::{Deserialize_repr, Serialize_repr};
+#[cfg(target_os = "linux")]
+use std::path::Path;
 use std::{fmt, fs, path::PathBuf};
 use strum::VariantArray;
-#[cfg(target_os = "linux")]
-use {crate::app, std::path::Path};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
@@ -68,7 +70,6 @@ impl Browser {
             dirs::config_dir().unwrap_or_else(|| home.join(".config"))
         };
         match self {
-            Self::None => {}
             Self::Brave => roots.push(config.join("BraveSoftware/Brave-Browser")),
             Self::Chrome => roots.push(config.join("google-chrome")),
             Self::Chromium => roots.push(config.join("chromium")),
@@ -80,7 +81,7 @@ impl Browser {
             Self::Opera => roots.push(config.join("opera")),
             Self::Vivaldi => roots.push(config.join("vivaldi")),
             Self::Whale => roots.push(config.join("naver-whale")),
-            Self::Safari => {}
+            Self::None | Self::Safari => {}
         }
     }
 
