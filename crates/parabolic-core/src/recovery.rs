@@ -95,15 +95,12 @@ pub fn get(id: u32) -> Result<Record, Error> {
             .entry()
             .credential()
             .map(|credential| credential.id().to_owned())
+        && let Some(credential) = keyring::all()?.into_iter().find(|credential| {
+            credential.id() == credential_id && !credential.password().is_empty()
+        })
     {
-        match keyring::get(&credential_id) {
-            Ok(credential) => {
-                record.entry_mut().set_credential(Some(credential));
-                record.set_credential_required(false);
-            }
-            Err(keyring::Error::NotFound) => {}
-            Err(error) => return Err(error.into()),
-        }
+        record.entry_mut().set_credential(Some(credential));
+        record.set_credential_required(false);
     }
     Ok(record)
 }

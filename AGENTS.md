@@ -24,7 +24,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Views live in `src/views/`, a module per window or view. A dialog or pane tied to one view lives in its module; a large view may be split into submodules.
 - Reusable pieces live in `src/controls/`. They may use `translation`, and include only generic dialogs that do not rely on app logic or settings.
 - Name `.rs` files with one word, without underscores. Group controls by subject (`controls/icon.rs`), not a file per control.
-- Show a loading dialog as soon as slow work starts, except keyring calls. Never time or delay a call or its dialog.
+- Show a loading dialog as soon as slow work starts, except keyring writes (`save`, `remove`). Never time or delay a call or its dialog.
 - Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`). Never import a translation function.
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.

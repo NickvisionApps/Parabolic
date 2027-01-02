@@ -1,5 +1,5 @@
 use crate::{app, database};
-use rusqlite::{OptionalExtension, params};
+use rusqlite::params;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use uuid::Uuid;
@@ -176,26 +176,13 @@ pub fn all() -> Result<Vec<Credential>, Error> {
     let mut statement = connection.prepare(
         "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
     )?;
-    Ok(statement
+    let mut credentials = statement
         .query_map([], Credential::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
-}
-
-pub fn get(id: &str) -> Result<Credential, Error> {
-    let mut credential = database::connect()?
-        .query_row(
-            "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials WHERE id = ?",
-            params![id],
-            Credential::from_row,
-        )
-        .optional()?
-        .ok_or(Error::NotFound)?;
-    credential.set_password(secret(id)?.ok_or(Error::NotFound)?);
-    Ok(credential)
-}
-
-pub fn names_match(first: &str, second: &str) -> bool {
-    first.trim().to_lowercase() == second.trim().to_lowercase()
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    for credential in &mut credentials {
+        credential.set_password(secret(credential.id())?.unwrap_or_default());
+    }
+    Ok(credentials)
 }
 
 pub fn remove(id: &str) -> Result<(), Error> {
@@ -207,18 +194,7 @@ pub fn remove(id: &str) -> Result<(), Error> {
 }
 
 pub fn save(credential: &Credential) -> Result<(), Error> {
-    if credential.name().trim().is_empty() {
-        return Err(Error::EmptyName);
-    }
-    if all()?
-        .iter()
-        .any(|other| other.id() != credential.id() && names_match(other.name(), credential.name()))
-    {
-        return Err(Error::NameTaken);
-    }
-    if credential.password().trim().is_empty() {
-        return Err(Error::EmptyPassword);
-    }
+    validate(credential)?;
     let previous = secret(credential.id())?;
     set_secret(credential.id(), Some(credential.password()))?;
     if let Err(error) = database::connect()
@@ -242,6 +218,30 @@ pub fn save(credential: &Credential) -> Result<(), Error> {
     {
         set_secret(credential.id(), previous.as_deref()).ok();
         return Err(error);
+    }
+    Ok(())
+}
+
+pub fn validate(credential: &Credential) -> Result<(), Error> {
+    if credential.name().trim().is_empty() {
+        return Err(Error::EmptyName);
+    }
+    if database::connect()?
+        .prepare(
+            "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
+        )?
+        .query_map([], Credential::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .iter()
+        .any(|other| {
+            other.id() != credential.id()
+                && other.name().trim().to_lowercase() == credential.name().trim().to_lowercase()
+        })
+    {
+        return Err(Error::NameTaken);
+    }
+    if credential.password().trim().is_empty() {
+        return Err(Error::EmptyPassword);
     }
     Ok(())
 }

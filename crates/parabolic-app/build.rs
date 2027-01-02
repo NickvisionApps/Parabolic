@@ -81,8 +81,13 @@ fn main() -> Result<(), Box<dyn Error>> {
                 .map(|path| path.to_string_lossy().replace('\\', "/")),
         ))?;
     let template = po.join("parabolic.pot");
-    let changed = messages(&fs::read_to_string(&new_template)?)
-        .ne(messages(&fs::read_to_string(&template).unwrap_or_default()));
+    let changed = fs::read_to_string(&new_template)?
+        .lines()
+        .filter(|line| !line.starts_with("\"POT-Creation-Date:"))
+        .ne(fs::read_to_string(&template)
+            .unwrap_or_default()
+            .lines()
+            .filter(|line| !line.starts_with("\"POT-Creation-Date:")));
     for language in fs::read_to_string(po.join("LINGUAS"))?
         .lines()
         .map(str::trim)
@@ -154,12 +159,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         windows_reactor_setup::as_self_contained();
     }
     Ok(())
-}
-
-fn messages(template: &str) -> impl Iterator<Item = &str> {
-    template
-        .lines()
-        .filter(|line| !line.starts_with("\"POT-Creation-Date:"))
 }
 
 fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {

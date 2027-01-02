@@ -41,6 +41,7 @@ pub mod imp {
         form: gtk::Box,
         header_bar: adw::HeaderBar,
         icon_row: PrbIconRow,
+        loaded: RefCell<Option<Vec<Credential>>>,
         modified_row: adw::ActionRow,
         name_row: adw::EntryRow,
         note_button: gtk::Button,
@@ -48,7 +49,6 @@ pub mod imp {
         password_row: adw::PasswordEntryRow,
         remove_button: gtk::Button,
         stack: gtk::Stack,
-        taken_names: RefCell<Vec<String>>,
         url_row: adw::EntryRow,
         username_row: adw::EntryRow,
     }
@@ -82,16 +82,16 @@ pub mod imp {
             self.draft.set(value);
         }
 
-        pub const fn form(&self) -> &gtk::Box {
-            &self.form
-        }
-
         pub const fn header_bar(&self) -> &adw::HeaderBar {
             &self.header_bar
         }
 
         pub const fn icon_row(&self) -> &PrbIconRow {
             &self.icon_row
+        }
+
+        pub const fn loaded(&self) -> &RefCell<Option<Vec<Credential>>> {
+            &self.loaded
         }
 
         pub const fn modified_row(&self) -> &adw::ActionRow {
@@ -120,10 +120,6 @@ pub mod imp {
 
         pub const fn stack(&self) -> &gtk::Stack {
             &self.stack
-        }
-
-        pub const fn taken_names(&self) -> &RefCell<Vec<String>> {
-            &self.taken_names
         }
 
         pub const fn url_row(&self) -> &adw::EntryRow {
@@ -327,7 +323,7 @@ pub mod imp {
                 ))),
             ));
             this.add_controller(escape_controller);
-            this.show_credential(None, Vec::new());
+            this.show_credential(None);
         }
 
         fn signals() -> &'static [Signal] {
@@ -601,7 +597,7 @@ impl PrbCredentialPage {
     }
 
     fn cancel_draft(&self) {
-        self.show_credential(None, Vec::new());
+        self.show_credential(None);
         self.emit_by_name::<()>("closed", &[]);
     }
 
@@ -624,14 +620,6 @@ impl PrbCredentialPage {
             callback();
             None
         });
-    }
-
-    fn is_name_taken(&self, name: &str) -> bool {
-        self.imp()
-            .taken_names()
-            .borrow()
-            .iter()
-            .any(|taken| keyring::names_match(taken, name))
     }
 
     fn name(&self) -> Option<String> {
@@ -664,9 +652,11 @@ impl PrbCredentialPage {
     }
 
     fn on_fields_changed(&self) {
-        let name = self.imp().name_row().text().trim().to_owned();
-        let taken = self.is_name_taken(&name);
-        if taken {
+        let mut credential = self.imp().credential().borrow().clone().unwrap_or_default();
+        credential.set_name(self.imp().name_row().text().trim());
+        credential.set_password(self.imp().password_row().text());
+        let result = keyring::validate(&credential);
+        if matches!(result, Err(keyring::Error::NameTaken)) {
             self.imp()
                 .name_row()
                 .set_title(&translation::_g("Name (Already Exists)"));
@@ -678,9 +668,7 @@ impl PrbCredentialPage {
             ));
             self.imp().name_row().remove_css_class("error");
         }
-        self.imp().add_button().set_sensitive(
-            !taken && !name.is_empty() && !self.imp().password_row().text().trim().is_empty(),
-        );
+        self.imp().add_button().set_sensitive(result.is_ok());
     }
 
     fn on_icon_selected(&self) {
@@ -697,13 +685,16 @@ impl PrbCredentialPage {
             self.restore_text(self.imp().name_row(), &self.name().unwrap_or_default());
             return;
         }
-        if self.is_name_taken(&name) {
-            return;
-        }
         let Some(mut credential) = self.imp().credential().borrow().clone() else {
             return;
         };
         credential.set_name(name);
+        if matches!(
+            keyring::validate(&credential),
+            Err(keyring::Error::NameTaken)
+        ) {
+            return;
+        }
         self.save(credential);
     }
 
@@ -787,14 +778,22 @@ impl PrbCredentialPage {
             async move {
                 if dialog.choose_future(Some(&this)).await == "remove" {
                     this.set_busy(true);
-                    let result = gio::spawn_blocking(move || keyring::remove(credential.id()))
-                        .await
-                        .expect("the credential removal panicked");
+                    let (result, credentials) = gio::spawn_blocking(move || {
+                        (keyring::remove(credential.id()), keyring::all())
+                    })
+                    .await
+                    .expect("the credential removal panicked");
                     this.set_busy(false);
                     if let Err(error) = result {
                         PrbErrorDialog::new(&error).present(Some(&this));
                     }
-                    this.show_credential(None, Vec::new());
+                    match credentials {
+                        Ok(credentials) => {
+                            this.imp().loaded().replace(Some(credentials));
+                        }
+                        Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
+                    }
+                    this.show_credential(None);
                     this.emit_by_name::<()>("closed", &[]);
                 }
             }
@@ -814,13 +813,20 @@ impl PrbCredentialPage {
             #[weak(rename_to = this)]
             self,
             async move {
-                let (result, credential) =
-                    gio::spawn_blocking(move || (keyring::save(&credential), credential))
-                        .await
-                        .expect("the credential save panicked");
+                let (result, credentials, credential) = gio::spawn_blocking(move || {
+                    (keyring::save(&credential), keyring::all(), credential)
+                })
+                .await
+                .expect("the credential save panicked");
                 this.set_busy(false);
                 match result {
                     Ok(()) => {
+                        match credentials {
+                            Ok(credentials) => {
+                                this.imp().loaded().replace(Some(credentials));
+                            }
+                            Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
+                        }
                         if added {
                             this.imp().set_draft(false);
                             this.set_can_pop(true);
@@ -849,10 +855,9 @@ impl PrbCredentialPage {
         }
     }
 
-    fn set_drafting(&self, draft: bool, taken_names: Vec<String>) {
+    fn set_drafting(&self, draft: bool) {
         self.imp().set_draft(draft);
         self.set_can_pop(!draft);
-        self.imp().taken_names().replace(taken_names);
         self.imp().cancel_button().set_visible(draft);
         self.imp().add_button().set_visible(draft);
         self.imp().header_bar().set_show_end_title_buttons(!draft);
@@ -869,10 +874,10 @@ impl PrbCredentialPage {
         }
     }
 
-    fn show_credential(&self, credential: Option<&Credential>, taken_names: Vec<String>) {
+    fn show_credential(&self, credential: Option<&Credential>) {
         let is_current =
             !self.imp().is_draft() && credential.map(Credential::name) == self.name().as_deref();
-        self.set_drafting(false, taken_names);
+        self.set_drafting(false);
         self.imp().remove_button().set_visible(credential.is_some());
         let Some(credential) = credential else {
             self.imp().credential().replace(None);
@@ -881,16 +886,7 @@ impl PrbCredentialPage {
             self.set_title(&translation::_g("Keyring"));
             return;
         };
-        let password = self
-            .imp()
-            .credential()
-            .borrow()
-            .as_ref()
-            .filter(|_| is_current)
-            .map(|current| current.password().to_owned());
-        let mut shown = credential.clone();
-        shown.set_password(password.unwrap_or_default());
-        self.imp().credential().replace(Some(shown));
+        self.imp().credential().replace(Some(credential.clone()));
         self.imp().header_bar().set_show_title(true);
         self.set_title(credential.name());
         self.imp().stack().set_visible_child_name("form");
@@ -906,48 +902,16 @@ impl PrbCredentialPage {
             return;
         }
         self.show_fields(credential);
-        self.imp().form().set_sensitive(false);
-        let id = credential.id().to_owned();
-        let name = credential.name().to_owned();
-        glib::spawn_future_local(clone!(
-            #[weak(rename_to = this)]
-            self,
-            async move {
-                let result = gio::spawn_blocking(move || keyring::get(&id))
-                    .await
-                    .expect("the credential load panicked");
-                if this.name().as_deref() != Some(&name)
-                    || !this.imp().password_row().text().is_empty()
-                {
-                    return;
-                }
-                match result {
-                    Ok(credential) => {
-                        if let Some(current) = this.imp().credential().borrow_mut().as_mut() {
-                            current.set_password(credential.password());
-                        }
-                        this.imp().password_row().set_show_apply_button(false);
-                        this.imp().password_row().set_text(credential.password());
-                        this.imp().password_row().set_show_apply_button(true);
-                        this.imp().form().set_sensitive(true);
-                    }
-                    Err(error) => {
-                        PrbErrorDialog::new(&error).present(Some(&this));
-                    }
-                }
-            }
-        ));
     }
 
-    fn show_draft(&self, taken_names: Vec<String>) {
-        self.set_drafting(true, taken_names);
+    fn show_draft(&self) {
+        self.set_drafting(true);
         self.imp().credential().replace(None);
         self.imp().header_bar().set_show_title(true);
         self.set_title(&translation::_g("New Credential"));
         self.imp().stack().set_visible_child_name("form");
         self.imp().date_group().set_visible(false);
         self.imp().remove_button().set_visible(false);
-        self.imp().form().set_sensitive(true);
         self.show_fields(&Credential::default());
         self.imp().name_row().grab_focus();
     }
@@ -957,7 +921,7 @@ impl PrbCredentialPage {
         self.imp().icon_row().set_icon(credential.icon());
         self.imp().name_row().set_text(credential.name());
         self.imp().username_row().set_text(credential.username());
-        self.imp().password_row().set_text("");
+        self.imp().password_row().set_text(credential.password());
         self.imp().url_row().set_text(credential.url());
         self.imp().note_view().buffer().set_text(credential.note());
         self.on_note_changed();
@@ -992,14 +956,7 @@ impl PrbKeyringDialog {
         self.imp().stack().set_visible_child_name("credentials");
         self.imp().split_view().set_show_content(true);
         self.imp().sidebar_view().set_sensitive(false);
-        self.imp().credential_page().show_draft(
-            self.imp()
-                .credentials()
-                .borrow()
-                .iter()
-                .map(|credential| credential.name().to_owned())
-                .collect(),
-        );
+        self.imp().credential_page().show_draft();
     }
 
     fn on_credential_added(&self) {
@@ -1060,13 +1017,8 @@ impl PrbKeyringDialog {
     }
 
     fn reload(&self, selected_name: Option<&str>) {
-        match keyring::all() {
-            Ok(credentials) => {
-                self.imp().credentials().replace(credentials);
-            }
-            Err(error) => {
-                PrbErrorDialog::new(&error).present(Some(self));
-            }
+        if let Some(credentials) = self.imp().credential_page().imp().loaded().take() {
+            self.imp().credentials().replace(credentials);
         }
         self.show_loaded(selected_name);
     }
@@ -1085,11 +1037,6 @@ impl PrbKeyringDialog {
             credentials
                 .iter()
                 .find(|credential| credential.name() == name),
-            credentials
-                .iter()
-                .filter(|credential| credential.name() != name)
-                .map(|credential| credential.name().to_owned())
-                .collect(),
         );
     }
 
@@ -1145,10 +1092,7 @@ impl PrbKeyringDialog {
         self.show_credentials(name);
         match name {
             Some(name) => self.show_credential(name),
-            None => self
-                .imp()
-                .credential_page()
-                .show_credential(None, Vec::new()),
+            None => self.imp().credential_page().show_credential(None),
         }
     }
 }

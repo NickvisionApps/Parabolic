@@ -376,16 +376,25 @@ impl MainWindowController {
 
     pub fn show_keyring(&self) {
         if let Some(window) = self.window() {
-            match keyring::all() {
-                Ok(credentials) => window.beginSheet_completionHandler(
-                    &NSWindow::windowWithContentViewController(&KeyringViewController::new(
-                        credentials,
-                        self.mtm(),
-                    )),
-                    None,
-                ),
-                Err(error) => ErrorAlert::new(&error, self.mtm()).run(Some(&window)),
-            }
+            LoadingViewController::new(
+                ns_string!("key"),
+                translation::_g("Loading Keyring"),
+                translation::_g("Reading your saved passwords\u{2026}"),
+                self.mtm(),
+                None,
+            )
+            .run_blocking(window.clone(), keyring::all, move |credentials, mtm| {
+                match credentials {
+                    Ok(credentials) => window.beginSheet_completionHandler(
+                        &NSWindow::windowWithContentViewController(&KeyringViewController::new(
+                            credentials,
+                            mtm,
+                        )),
+                        None,
+                    ),
+                    Err(error) => ErrorAlert::new(&error, mtm).run(Some(&window)),
+                }
+            });
         }
     }
 

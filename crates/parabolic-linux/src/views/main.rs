@@ -409,13 +409,18 @@ impl PrbMainWindow {
                                                 }
                                             }
                                         } else {
-                                            this.show_toast(&translation::_f(
-                                                "{0} was updated to {1}",
-                                                &[
-                                                    &release.component().to_string(),
-                                                    release.version(),
-                                                ],
-                                            ));
+                                            this.imp().toast_overlay().add_toast(
+                                                adw::Toast::builder()
+                                                    .title(&translation::_f(
+                                                        "{0} was updated to {1}",
+                                                        &[
+                                                            &release.component().to_string(),
+                                                            release.version(),
+                                                        ],
+                                                    ))
+                                                    .use_markup(false)
+                                                    .build(),
+                                            );
                                         }
                                     }
                                     Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
@@ -425,7 +430,12 @@ impl PrbMainWindow {
                     }
                     Ok(None) => {
                         if requested {
-                            this.show_toast(&translation::_g("No Update Available"));
+                            this.imp().toast_overlay().add_toast(
+                                adw::Toast::builder()
+                                    .title(&translation::_g("No Update Available"))
+                                    .use_markup(false)
+                                    .build(),
+                            );
                         }
                     }
                     Err(error) => {
@@ -517,19 +527,29 @@ impl PrbMainWindow {
     }
 
     fn show_keyring(&self) {
-        match keyring::all() {
-            Ok(credentials) => PrbKeyringDialog::new(credentials).present(Some(self)),
-            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
-        }
+        let loading_dialog = PrbLoadingDialog::new(
+            "dialog-password-symbolic",
+            &translation::_g("Loading Keyring"),
+            &translation::_g("Reading your saved passwords\u{2026}"),
+        );
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = this)]
+            self,
+            async move {
+                loading_dialog.present(Some(&this));
+                let credentials = gio::spawn_blocking(keyring::all)
+                    .await
+                    .expect("the keyring load panicked");
+                loading_dialog.force_close();
+                match credentials {
+                    Ok(credentials) => PrbKeyringDialog::new(credentials).present(Some(&this)),
+                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
+                }
+            }
+        ));
     }
 
     fn show_preferences(&self) {
         PrbPreferencesDialog::new().present(Some(self));
-    }
-
-    fn show_toast(&self, title: &str) {
-        self.imp()
-            .toast_overlay()
-            .add_toast(adw::Toast::builder().title(title).use_markup(false).build());
     }
 }

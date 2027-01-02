@@ -14,7 +14,7 @@ bytes = "1.12"
 dirs = "7.0"
 gettext = "0.4"
 gio = "0.22"
-image = { version = "0.25", default-features = false, features = ["png", "webp"] }
+image = { version = "0.25", default-features = false, features = ["gif", "png", "webp"] }
 keyring = "4.2"
 num-traits = "0.2"
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std"] }
@@ -23,6 +23,7 @@ parabolic-core = { path = "crates/parabolic-core" }
 process-wrap = { version = "11.1", features = ["std"] }
 pulldown-cmark = { version = "0.13", default-features = false }
 reqwest = { version = "0.13", features = ["blocking"] }
+resvg = "0.51"
 rusqlite = { version = "0.44", features = ["bundled", "chrono", "serde_json", "time", "url", "uuid"] }
 rust-ini = "0.21"
 semver = "1.0"

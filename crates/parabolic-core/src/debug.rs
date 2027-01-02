@@ -3,7 +3,6 @@ use crate::{
     config::{self, Configure},
     database, deno, ffmpeg, network, translation, ytdlp,
 };
-use rusqlite::Connection;
 use semver::Version;
 use serde_json::Value;
 use std::{
@@ -95,10 +94,18 @@ pub fn report() -> String {
             writeln!(
                 report,
                 "- Schema Version: `{}`\n- History Records: `{}`\n- Recoverable Downloads: `{}`\n- Credentials: `{}`",
-                query_number(&connection, "PRAGMA user_version"),
-                query_number(&connection, "SELECT COUNT(*) FROM history"),
-                query_number(&connection, "SELECT COUNT(*) FROM recovery"),
-                query_number(&connection, "SELECT COUNT(*) FROM credentials")
+                connection
+                    .query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))
+                    .map_or_else(|error| error.to_string(), |value| value.to_string()),
+                connection
+                    .query_row("SELECT COUNT(*) FROM history", [], |row| row.get::<_, i64>(0))
+                    .map_or_else(|error| error.to_string(), |value| value.to_string()),
+                connection
+                    .query_row("SELECT COUNT(*) FROM recovery", [], |row| row.get::<_, i64>(0))
+                    .map_or_else(|error| error.to_string(), |value| value.to_string()),
+                connection
+                    .query_row("SELECT COUNT(*) FROM credentials", [], |row| row.get::<_, i64>(0))
+                    .map_or_else(|error| error.to_string(), |value| value.to_string())
             )
             .ok();
         }
@@ -162,12 +169,6 @@ fn append_tool(
         path.display()
     )
     .ok();
-}
-
-fn query_number(connection: &Connection, query: &str) -> String {
-    connection
-        .query_row(query, [], |row| row.get::<_, i64>(0))
-        .map_or_else(|error| error.to_string(), |value| value.to_string())
 }
 
 fn redact(value: &mut Value) {
