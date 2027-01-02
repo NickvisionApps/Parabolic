@@ -1,10 +1,11 @@
+use crate::controls::error::ErrorDialog;
 use std::{
     fmt::Display,
     time::{SystemTime, UNIX_EPOCH},
 };
 use strum::VariantArray;
 use windows::{Globalization::DateTimeFormatting::DateTimeFormatter, core::HSTRING};
-use windows_reactor::{ComboBox, DateTime, FontIcon};
+use windows_reactor::{ComboBox, DateTime, FontIcon, Grid, View};
 
 pub trait ComboBoxExt {
     fn selected_variant<T: Copy + VariantArray>(index: Option<usize>) -> Option<T>;
@@ -18,6 +19,12 @@ pub trait DateTimeFormatterExt {
 
 pub trait FontIconExt {
     fn code_or(self, code: &str, fallback: &str) -> Self;
+}
+
+pub trait ViewExt: Into<View> + Sized {
+    fn error_dialog(self, dialog: ErrorDialog) -> View {
+        Grid::new().children((self.into(), dialog.view())).into()
+    }
 }
 
 impl ComboBoxExt for ComboBox {
@@ -57,3 +64,5 @@ impl FontIconExt for FontIcon {
         )
     }
 }
+
+impl<T> ViewExt for T where T: Into<View> {}

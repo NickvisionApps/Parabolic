@@ -1,3 +1,4 @@
+use parabolic_macros::HumanError;
 #[cfg(target_family = "unix")]
 use process_wrap::std::ProcessGroup;
 #[cfg(target_os = "linux")]
@@ -21,9 +22,11 @@ use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
 pub type OutputCallback<'a> = dyn Fn(&str) + Sync + 'a;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "PROC")]
 pub enum Error {
     #[error("the operation was cancelled")]
+    #[human(code = 1, description = translation::_g("The action was cancelled."), expected)]
     Cancelled,
     #[error(transparent)]
     Io(#[from] io::Error),

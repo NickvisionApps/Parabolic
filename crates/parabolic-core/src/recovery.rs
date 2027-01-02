@@ -1,8 +1,10 @@
 use crate::{database, download, keyring};
+use parabolic_macros::HumanError;
 use rusqlite::params;
 use std::slice;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "REC")]
 pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),
@@ -11,6 +13,7 @@ pub enum Error {
     #[error(transparent)]
     Keyring(#[from] keyring::Error),
     #[error("the recovered download could not be found")]
+    #[human(code = 1, description = translation::_g("This download to recover could not be found."))]
     NotFound,
     #[error(transparent)]
     Sqlite(#[from] rusqlite::Error),

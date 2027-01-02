@@ -4,6 +4,20 @@ title: "[Bug] "
 labels:
   - bug
 body:
+  - type: input
+    id: error-code
+    attributes:
+      label: Error Code
+      description: If the app showed an error, the code in its dialog. Report a Bug fills this in.
+      placeholder: KEY-003
+
+  - type: textarea
+    id: error-details
+    attributes:
+      label: Error Details
+      description: The text under View Details in the error dialog. Report a Bug fills this in.
+      render: text
+
   - type: textarea
     id: description
     attributes:
@@ -47,9 +61,11 @@ body:
     attributes:
       label: Debugging Information
       description: |
-        1. Open `About Parabolic`
-        2. Click `Debugging Information`
-        3. Copy and paste the information here
+        Report a Bug in an error dialog fills this in. Otherwise, copy and paste it from:
+
+        - Windows: `Help` button → `View Debugging Information`
+        - macOS: `Help` menu → `View Debugging Information`
+        - Linux: `Main Menu` → `About Parabolic` → `Troubleshooting` → `Debugging Information`
       render: shell
       placeholder: |
         [Identification: App ID, OS, Version]

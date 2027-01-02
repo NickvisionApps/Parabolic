@@ -5,7 +5,9 @@ use adw::{
     prelude::*,
 };
 use num_traits::ToPrimitive;
-use parabolic_core::{aria2, config::Configure, cookies, download, network, translation};
+use parabolic_core::{
+    aria2, config::Configure, cookies, download, error::Report, network, translation,
+};
 use std::path::PathBuf;
 
 pub mod imp {
@@ -387,7 +389,7 @@ impl PrbDownloadPage {
                     }
                     Err(error) => {
                         if !error.matches(gtk::DialogError::Dismissed) {
-                            PrbErrorDialog::new(&error).present(Some(&page));
+                            PrbErrorDialog::new(Report::from_platform(&error)).present(Some(&page));
                         }
                     }
                 }

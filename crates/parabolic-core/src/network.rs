@@ -4,6 +4,7 @@ use crate::{
 };
 #[cfg(target_os = "linux")]
 use gio::prelude::ProxyResolverExt;
+use parabolic_macros::{Configure, HumanError};
 use reqwest::{Proxy, blocking::Client};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -22,7 +23,7 @@ use {
     },
 };
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
@@ -30,8 +31,9 @@ pub enum Error {
     Request(#[from] reqwest::Error),
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "network_options")]
 pub struct Options {
     cookies_browser: cookies::Browser,
     cookies_path: PathBuf,
@@ -66,10 +68,6 @@ impl Options {
     pub fn set_proxy_url(&mut self, value: impl Into<String>) {
         self.proxy_url = value.into();
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "network_options";
 }
 
 impl Default for Options {
@@ -147,7 +145,7 @@ pub fn normalize_url(url: &str) -> Option<String> {
     (domain.contains('.') || has_port && domain == "localhost").then_some(url)
 }
 
-pub fn proxy_url() -> Result<String, Error> {
+pub fn proxy_url() -> Result<String, config::Error> {
     let options = Options::load()?;
     if options.proxy_url().is_empty() {
         Ok(system_proxy_url().unwrap_or_default())

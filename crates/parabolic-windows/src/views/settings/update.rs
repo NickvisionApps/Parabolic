@@ -1,12 +1,15 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsLayout},
+    },
+    helpers::traits::ViewExt,
 };
 use parabolic_core::{
     config::{self, Configure},
     translation, update,
 };
-use windows_reactor::{Component, ComponentContext, ContentDialogExt, View, ViewContext};
+use windows_reactor::{Component, ComponentContext, View, ViewContext};
 
 #[derive(Debug)]
 pub enum UpdateViewMessage {
@@ -91,11 +94,10 @@ impl Component for UpdateView {
                     ),
                 ]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| UpdateViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| UpdateViewMessage::DialogClosed)),
         )
     }
 }

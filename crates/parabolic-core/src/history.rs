@@ -2,6 +2,7 @@ use crate::{
     config::{self, Configure},
     database, translation,
 };
+use parabolic_macros::{Configure, HumanError};
 use rusqlite::{OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
@@ -13,13 +14,15 @@ use std::{
 };
 use strum::VariantArray;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "HIST")]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error(transparent)]
     Database(#[from] database::Error),
     #[error("the history record could not be found")]
+    #[human(code = 1, description = translation::_g("This item is no longer in the history."))]
     NotFound,
     #[error(transparent)]
     Sqlite(#[from] rusqlite::Error),
@@ -38,8 +41,9 @@ pub enum Length {
     Forever = -1,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "history_options")]
 pub struct Options {
     length: Length,
     sort_newest: bool,
@@ -84,10 +88,6 @@ impl Options {
     pub const fn set_sort_newest(&mut self, value: bool) {
         self.sort_newest = value;
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "history_options";
 }
 
 impl Default for Options {

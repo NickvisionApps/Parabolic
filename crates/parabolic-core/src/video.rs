@@ -1,4 +1,5 @@
 use crate::translation;
+use parabolic_macros::HumanError;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::{cmp, fmt, str::FromStr};
@@ -14,13 +15,17 @@ pub enum Codec {
     H264,
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "VID")]
 pub enum Error {
     #[error("invalid height: {0}")]
+    #[human(code = 1, description = translation::_g("A video height is not valid."))]
     InvalidHeight(String),
     #[error("invalid resolution format: {0}")]
+    #[human(code = 2, description = translation::_g("A video resolution is not valid."))]
     InvalidResolution(String),
     #[error("invalid width: {0}")]
+    #[human(code = 3, description = translation::_g("A video width is not valid."))]
     InvalidWidth(String),
 }
 

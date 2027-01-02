@@ -2516,6 +2516,7 @@ dependencies = [
  "num-traits",
  "objc2-core-foundation",
  "objc2-system-configuration",
+ "parabolic-macros",
  "process-wrap",
  "reqwest",
  "resvg",
@@ -2564,6 +2565,15 @@ dependencies = [
  "objc2-foundation",
  "parabolic-core",
  "strum",
+]
+
+[[package]]
+name = "parabolic-macros"
+version = "2027.1.0-alpha.1"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.15",
 ]
 
 [[package]]

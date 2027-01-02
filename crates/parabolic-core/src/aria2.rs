@@ -1,4 +1,5 @@
-use crate::{config::Configure, dependencies};
+use crate::dependencies;
+use parabolic_macros::Configure;
 use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -10,14 +11,9 @@ use std::{
 pub const MAX_CONNECTIONS_RANGE: RangeInclusive<i32> = 1..=16;
 pub const MIN_SPLIT_SIZE_RANGE: RangeInclusive<i32> = 1..=1024;
 
-#[derive(Debug, thiserror::Error)]
-pub enum Error {
-    #[error(transparent)]
-    Dependencies(#[from] dependencies::Error),
-}
-
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "aria2_options")]
 pub struct Options {
     max_connections_per_server: i32,
     min_split_size: i32,
@@ -64,10 +60,6 @@ impl Options {
     pub const fn set_use_aria(&mut self, value: bool) {
         self.use_aria = value;
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "aria2_options";
 }
 
 impl Default for Options {
@@ -142,8 +134,8 @@ pub fn executable_path() -> &'static Path {
     &EXECUTABLE_PATH
 }
 
-pub fn version() -> Result<Version, Error> {
-    dependencies::version(executable_path(), "--version", 2).map_err(Error::from)
+pub fn version() -> Result<Version, dependencies::Error> {
+    dependencies::version(executable_path(), "--version", 2)
 }
 
 fn parse_size(value: &str) -> f64 {

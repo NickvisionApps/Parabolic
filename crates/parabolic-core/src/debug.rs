@@ -1,7 +1,9 @@
 use crate::{
     app, aria2,
     config::{self, Configure},
-    database, deno, ffmpeg, network, translation, ytdlp,
+    database, deno, ffmpeg,
+    human::Privacy,
+    network, translation, ytdlp,
 };
 use semver::Version;
 use serde_json::Value;
@@ -137,19 +139,7 @@ pub fn report() -> String {
             writeln!(report, "- `{error}`").ok();
         }
     }
-    if let Some(home) = dirs::home_dir().filter(|home| home.parent().is_some()) {
-        let home = home.to_string_lossy();
-        if cfg!(windows) {
-            for home in [home.replace('\\', "\\\\"), home.into_owned()] {
-                let home = home.replace('/', "\\").to_ascii_lowercase();
-                while let Some(index) = report.replace('/', "\\").to_ascii_lowercase().find(&home) {
-                    report.replace_range(index..index + home.len(), "~");
-                }
-            }
-        } else {
-            report = report.replace(home.as_ref(), "~");
-        }
-    }
+    report.redact_home();
     report
 }
 

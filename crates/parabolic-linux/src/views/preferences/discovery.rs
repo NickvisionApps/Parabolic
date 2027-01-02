@@ -87,7 +87,7 @@ pub mod imp {
                     let subtitle_format_row = adw::ComboRow::builder()
                         .title(translation::_g("Preferred Subtitle Format"))
                         .subtitle(translation::_g(
-                            "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off embedding and use VTT when a video has none.",
+                            "Save subtitles in this format (VTT for Any). SRV3 and TTML turn off embedding, and VTT is saved when a video lacks the chosen one.",
                         ))
                         .build();
                     subtitle_format_row.unellipsize();

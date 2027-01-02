@@ -5,12 +5,6 @@ use std::{
     sync::LazyLock,
 };
 
-#[derive(Debug, thiserror::Error)]
-pub enum Error {
-    #[error(transparent)]
-    Dependencies(#[from] dependencies::Error),
-}
-
 pub fn executable_path() -> &'static Path {
     static EXECUTABLE_PATH: LazyLock<PathBuf> = LazyLock::new(|| {
         dependencies::find("ffmpeg", dependencies::SearchOption::Global)
@@ -19,6 +13,6 @@ pub fn executable_path() -> &'static Path {
     &EXECUTABLE_PATH
 }
 
-pub fn version() -> Result<Version, Error> {
-    dependencies::version(executable_path(), "-version", 2).map_err(Error::from)
+pub fn version() -> Result<Version, dependencies::Error> {
+    dependencies::version(executable_path(), "-version", 2)
 }

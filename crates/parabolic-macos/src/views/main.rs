@@ -22,7 +22,8 @@ use objc2_foundation::{
     NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, NSURL, ns_string,
 };
 use parabolic_core::{
-    app, debug, keyring, process::CancellationToken, tours::Tour, translation, update,
+    app, debug, error::Report, keyring, process::CancellationToken, tours::Tour, translation,
+    update,
 };
 use std::{
     cell::{Cell, RefCell},
@@ -145,7 +146,9 @@ define_class!(
                                             NSApplication::sharedApplication(mtm).terminate(None);
                                         } else {
                                             ErrorAlert::new(
-                                                &translation::_g("Unable to open the disk image"),
+                                                Report::from_platform(&translation::_g(
+                                                    "Unable to open the disk image",
+                                                )),
                                                 mtm,
                                             )
                                             .run(this.window().as_deref());

@@ -4,6 +4,7 @@ use crate::{
     cookies, file, keyring, network, process, subtitle, video, ytdlp,
 };
 use num_traits::ToPrimitive;
+use parabolic_macros::{Configure, HumanError};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
@@ -18,19 +19,21 @@ use url::Url;
 
 pub type ProgressCallback = dyn Fn(&Progress) + Sync;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "DISC")]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
     #[error("{0}")]
+    #[human(code = 1, description = translation::_g("yt-dlp could not discover media at this address."))]
     Failed(String),
     #[error("yt-dlp did not return a valid json")]
+    #[human(code = 2, description = translation::_g("yt-dlp could not parse media at this address."))]
     InvalidOutput,
     #[error(transparent)]
     Json(#[from] serde_json::Error),
-    #[error(transparent)]
-    Network(#[from] network::Error),
     #[error("no urls were found in the batch file")]
+    #[human(code = 3, description = translation::_g("The batch file has no links."), expected)]
     NoUrls,
     #[error(transparent)]
     Process(#[from] process::Error),
@@ -50,8 +53,9 @@ pub struct Entry {
     url: String,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "discovery_options")]
 pub struct Options {
     flatten_playlists: bool,
     include_auto_generated_subtitles: bool,
@@ -416,10 +420,6 @@ impl Options {
     pub fn set_ytdlp_arguments(&mut self, value: impl Into<String>) {
         self.ytdlp_arguments = value.into();
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "discovery_options";
 }
 
 impl Default for Options {

@@ -1,5 +1,6 @@
 use crate::{app, config::Configure};
 use gettext::Catalog;
+use parabolic_macros::Configure;
 use serde::{Deserialize, Serialize};
 use std::{
     env,
@@ -64,8 +65,9 @@ static CATALOG: LazyLock<(Catalog, String)> = LazyLock::new(|| {
     (catalog, language)
 });
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "translation_options")]
 pub struct Options {
     language: String,
 }
@@ -89,10 +91,6 @@ impl Options {
             value
         };
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "translation_options";
 }
 
 impl Default for Options {

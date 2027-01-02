@@ -5,6 +5,7 @@ use crate::{
     process::CancellationToken,
     update,
 };
+use parabolic_macros::HumanError;
 use semver::Version;
 use serde::{Deserialize, de::IgnoredAny};
 use serde_with::{DefaultOnError, VecSkipError, serde_as};
@@ -25,14 +26,10 @@ pub const YOUTUBE_COOKIES_PLAYER_CLIENTS: &str = "youtube:player_client=default,
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
 static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
 pub enum Error {
     #[error(transparent)]
     Config(#[from] config::Error),
-    #[error("the data directory could not be determined")]
-    DataDirectory,
-    #[error(transparent)]
-    Dependencies(#[from] dependencies::Error),
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
@@ -390,7 +387,7 @@ pub fn download_update(
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
-    let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
+    let directory = dirs::data_dir().ok_or(update::Error::DataDirectory)?;
     let temporary = update::download_update(update, &directory, progress, cancellation_token)?;
     let destination = dependencies::install(temporary, &directory, "yt-dlp")?;
     *EXECUTABLE_PATH
@@ -494,6 +491,6 @@ pub fn plugins_path() -> Option<PathBuf> {
         .filter(|plugins| plugins.exists())
 }
 
-pub fn version() -> Result<Version, Error> {
-    dependencies::version(executable_path(), "--version", 0).map_err(Error::from)
+pub fn version() -> Result<Version, dependencies::Error> {
+    dependencies::version(executable_path(), "--version", 0)
 }

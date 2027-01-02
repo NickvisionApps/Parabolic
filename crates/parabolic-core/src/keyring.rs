@@ -1,20 +1,26 @@
 use crate::{app, database};
+use parabolic_macros::HumanError;
 use rusqlite::params;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use uuid::Uuid;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "KEY")]
 pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),
     #[error("the credential name cannot be empty")]
+    #[human(code = 1, description = translation::_g("Enter a name for the credential."), expected)]
     EmptyName,
     #[error("the credential password cannot be empty")]
+    #[human(code = 2, description = translation::_g("Enter a password for the credential."), expected)]
     EmptyPassword,
     #[error("a credential with this name already exists")]
+    #[human(code = 3, description = translation::_g("A credential with that name already exists."), expected)]
     NameTaken,
     #[error("the credential could not be found")]
+    #[human(code = 4, description = translation::_g("This credential no longer exists."))]
     NotFound,
     #[error(transparent)]
     Platform(#[from] ::keyring::Error),

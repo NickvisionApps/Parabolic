@@ -1,4 +1,5 @@
 use crate::process;
+use parabolic_macros::HumanError;
 use semver::Version;
 #[cfg(target_family = "unix")]
 use std::os::unix::fs::PermissionsExt;
@@ -12,13 +13,17 @@ use std::{
 };
 use tempfile::{Builder, NamedTempFile};
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
+#[human(prefix = "DEP")]
 pub enum Error {
     #[error("the executable exited unsuccessfully: {0}")]
+    #[human(code = 1, description = translation::_g("A tool the app needs stopped with an error."))]
     Failed(ExitStatus),
     #[error("the version is invalid: {0}")]
+    #[human(code = 2, description = translation::_g("A tool the app needs reported an unreadable version."))]
     InvalidVersion(String),
     #[error("the executable did not report a version")]
+    #[human(code = 3, description = translation::_g("A tool the app needs did not report its version."))]
     MissingVersion,
     #[error(transparent)]
     Process(#[from] process::Error),

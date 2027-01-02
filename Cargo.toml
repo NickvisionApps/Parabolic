@@ -20,8 +20,11 @@ num-traits = "0.2"
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std"] }
 objc2-system-configuration = { version = "0.3", default-features = false, features = ["std"] }
 parabolic-core = { path = "crates/parabolic-core" }
+parabolic-macros = { path = "crates/parabolic-macros" }
+proc-macro2 = "1.0"
 process-wrap = { version = "11.1", features = ["std"] }
 pulldown-cmark = { version = "0.13", default-features = false }
+quote = "1.0"
 reqwest = { version = "0.13", features = ["blocking"] }
 resvg = "0.51"
 rusqlite = { version = "0.44", features = ["bundled", "chrono", "serde_json", "time", "url", "uuid"] }
@@ -33,6 +36,7 @@ serde_repr = "0.1"
 serde_with = "3.25"
 sha2 = "0.11"
 strum = { version = "0.28", features = ["derive"] }
+syn = "3.0"
 sys-locale = "0.3"
 tempfile = "3.27"
 thiserror = "2.0"

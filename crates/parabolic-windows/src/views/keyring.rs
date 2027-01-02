@@ -6,9 +6,10 @@ use crate::{
         settings::{ContentAlignment, SettingsCard},
         status::StatusPage,
     },
-    helpers::traits::{DateTimeFormatterExt, FontIconExt},
+    helpers::traits::{DateTimeFormatterExt, FontIconExt, ViewExt},
 };
 use parabolic_core::{
+    error::{HumanError, Report},
     keyring::{self, Credential},
     translation,
 };
@@ -25,23 +26,23 @@ use windows_reactor::{
 #[derive(Debug)]
 enum KeyringPageDialog {
     Add,
-    AddError(String),
+    AddError(Report),
     Edit(String),
-    Error(String),
+    Error(Report),
     Loading,
     Remove(String),
 }
 
 #[derive(Debug, Clone)]
 pub enum KeyringPageMessage {
-    Added(Result<(), String>, Result<Vec<Credential>, String>),
+    Added(Result<(), Report>, Result<Vec<Credential>, Report>),
     AddRequested,
-    Changed(Result<(), String>, Result<Vec<Credential>, String>),
+    Changed(Result<(), Report>, Result<Vec<Credential>, Report>),
     DialogClosed(ContentDialogResult),
     EditRequested(String),
     IconSearchChanged(String),
     IconSelected(String),
-    Loaded(Result<Vec<Credential>, String>),
+    Loaded(Result<Vec<Credential>, Report>),
     NameChanged(String),
     NoteChanged(String),
     PasswordChanged(String),
@@ -72,7 +73,7 @@ pub struct KeyringPage {
 #[derive(Debug, Clone, PartialEq)]
 pub struct KeyringPageInput {
     alignment: ContentAlignment,
-    load_failed: Callback<String>,
+    load_failed: Callback<Report>,
 }
 
 impl KeyringPage {
@@ -109,8 +110,8 @@ impl KeyringPage {
         self.search.clear();
         context.spawn_background(move |_| {
             KeyringPageMessage::Added(
-                keyring::add(&credential).map_err(|error| error.to_string()),
-                keyring::all().map_err(|error| error.to_string()),
+                keyring::add(&credential).map_err(|error| Report::from(&error)),
+                keyring::all().map_err(|error| Report::from(&error)),
             )
         });
     }
@@ -129,8 +130,8 @@ impl KeyringPage {
 
     fn on_added(
         &mut self,
-        result: Result<(), String>,
-        credentials: Result<Vec<Credential>, String>,
+        result: Result<(), Report>,
+        credentials: Result<Vec<Credential>, Report>,
     ) {
         self.busy = false;
         self.show_credentials(credentials);
@@ -141,8 +142,8 @@ impl KeyringPage {
 
     fn on_changed(
         &mut self,
-        result: Result<(), String>,
-        credentials: Result<Vec<Credential>, String>,
+        result: Result<(), Report>,
+        credentials: Result<Vec<Credential>, Report>,
     ) {
         self.busy = false;
         self.show_credentials(credentials);
@@ -162,7 +163,7 @@ impl KeyringPage {
 
     fn on_loaded(
         &mut self,
-        credentials: Result<Vec<Credential>, String>,
+        credentials: Result<Vec<Credential>, Report>,
         context: &ComponentContext<Self>,
     ) {
         self.busy = false;
@@ -212,8 +213,8 @@ impl KeyringPage {
             self.busy = true;
             context.spawn_background(move |_| {
                 KeyringPageMessage::Changed(
-                    keyring::remove(&id).map_err(|error| error.to_string()),
-                    keyring::all().map_err(|error| error.to_string()),
+                    keyring::remove(&id).map_err(|error| Report::from(&error)),
+                    keyring::all().map_err(|error| Report::from(&error)),
                 )
             });
         }
@@ -260,15 +261,15 @@ impl KeyringPage {
                 context.spawn_background(move |_| {
                     KeyringPageMessage::Changed(
                         keyring::update(&mut credential, &previous)
-                            .map_err(|error| error.to_string()),
-                        keyring::all().map_err(|error| error.to_string()),
+                            .map_err(|error| Report::from(&error)),
+                        keyring::all().map_err(|error| Report::from(&error)),
                     )
                 });
             }
         }
     }
 
-    fn show_credentials(&mut self, credentials: Result<Vec<Credential>, String>) {
+    fn show_credentials(&mut self, credentials: Result<Vec<Credential>, Report>) {
         match credentials {
             Ok(credentials) => self.credentials = credentials,
             Err(error) => self.dialog = Some(KeyringPageDialog::Error(error)),
@@ -293,7 +294,7 @@ impl KeyringPage {
 }
 
 impl KeyringPageInput {
-    pub const fn new(alignment: ContentAlignment, load_failed: Callback<String>) -> Self {
+    pub const fn new(alignment: ContentAlignment, load_failed: Callback<Report>) -> Self {
         Self {
             alignment,
             load_failed,
@@ -304,7 +305,7 @@ impl KeyringPageInput {
         self.alignment
     }
 
-    pub const fn load_failed(&self) -> &Callback<String> {
+    pub const fn load_failed(&self) -> &Callback<Report> {
         &self.load_failed
     }
 }
@@ -315,7 +316,7 @@ impl Component for KeyringPage {
 
     fn create(_input: &Self::Input, context: &ComponentContext<Self>) -> Self {
         context.spawn_background(|_| {
-            KeyringPageMessage::Loaded(keyring::all().map_err(|error| error.to_string()))
+            KeyringPageMessage::Loaded(keyring::all().map_err(|error| Report::from(&error)))
         });
         Self {
             busy: true,
@@ -509,10 +510,6 @@ impl Component for KeyringPage {
                 },
             ))
             .content_dialog(match self.dialog {
-                Some(KeyringPageDialog::AddError(ref error) | KeyringPageDialog::Error(ref error)) => ErrorDialog::new()
-                    .error(Some(error))
-                    .on_closed(context.callback(KeyringPageMessage::DialogClosed))
-                    .into(),
                 Some(KeyringPageDialog::Add | KeyringPageDialog::Edit(_)) => {
                     let is_new = matches!(self.dialog, Some(KeyringPageDialog::Add));
                     ContentDialog::new()
@@ -658,9 +655,7 @@ impl Component for KeyringPage {
                                             .chain(self.name_taken.then(|| {
                                                 View::from(
                                                     TextBlock::new()
-                                                        .text(translation::_g(
-                                                            "A credential with that name already exists.",
-                                                        ))
+                                                        .text(keyring::Error::NameTaken.description())
                                                         .font_size(12.0)
                                                         .foreground(ThemeBrush::SystemCritical)
                                                         .text_wrapping(TextWrapping::Wrap),
@@ -704,7 +699,20 @@ impl Component for KeyringPage {
                     .close_button_text(translation::_g("Cancel"))
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(KeyringPageMessage::DialogClosed)),
-                None => ContentDialog::new(),
+                None | Some(KeyringPageDialog::AddError(_) | KeyringPageDialog::Error(_)) => {
+                    ContentDialog::new()
+                }
             })
+            .error_dialog(
+                ErrorDialog::new()
+                    .error(match self.dialog {
+                        Some(
+                            KeyringPageDialog::AddError(ref error)
+                            | KeyringPageDialog::Error(ref error),
+                        ) => Some(error),
+                        _ => None,
+                    })
+                    .on_closed(context.callback(KeyringPageMessage::DialogClosed)),
+            )
     }
 }

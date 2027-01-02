@@ -6,7 +6,7 @@ WinUI 3 through `windows-reactor` and `windows-pickers`. Keep `parabolic-app`'s 
 
 ## Module map
 
-- `src/controls/error.rs`: `ErrorDialog`, which shows every error.
+- `src/controls/error.rs`: `ErrorDialog`, which shows every error and handles Report a Bug. Attach it with `.error_dialog(…)`.
 - `src/controls/icon.rs`: `IconPicker`, a button that picks a glyph from `resources/windows/glyphs.txt` (a code and name per line) in a searchable flyout.
 - `src/controls/loading.rs`: `LoadingDialog`, a spinner, or a progress bar once `progress` is above 0.
 - `src/controls/markdown.rs`: `MarkdownLabel`, Markdown as native text, and `MarkdownDialog`, which scrolls it under a title and description.
@@ -32,7 +32,7 @@ WinUI 3 through `windows-reactor` and `windows-pickers`. Keep `parabolic-app`'s 
   - run `cargo fmt --all`, then check only whitespace, commas, braces and semicolons changed.
 - Use `context.message(...)` for events without a value and `context.callback(...)` for ones with.
 - Name message variants for what happened (`DialogClosed`).
-- Run slow work with `context.spawn_background`, or for a non-`Send` message a thread ending in `context.completion().complete_with`. Map its `Result` to a message: the value or `error.to_string()`.
+- Run slow work with `context.spawn_background`, or for a non-`Send` message a thread ending in `context.completion().complete_with`. Map its `Result` to a message: the value or `Report::from(&error)`.
 - A setting view reads its options in `view` with `unwrap_or_default()` and reports load errors from `create` and `update`. Setting methods call `configure`; `on_dialog_closed` only clears the error, so a failing load's dialog can close.
 - Menu item keys and navigation tags are lowercase (`"about"`); separators are `"separator-1"`.
 

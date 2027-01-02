@@ -1,8 +1,9 @@
 use crate::{app, database};
+use parabolic_macros::HumanError;
 use rusqlite::{OptionalExtension, params};
 use semver::Version;
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, HumanError)]
 pub enum Error {
     #[error(transparent)]
     Database(#[from] database::Error),

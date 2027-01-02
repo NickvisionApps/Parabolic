@@ -1,6 +1,9 @@
-use crate::controls::{
-    error::ErrorDialog,
-    settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+use crate::{
+    controls::{
+        error::ErrorDialog,
+        settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
+    },
+    helpers::traits::ViewExt,
 };
 use num_traits::ToPrimitive;
 use parabolic_core::{
@@ -9,8 +12,8 @@ use parabolic_core::{
     translation,
 };
 use windows_reactor::{
-    Component, ComponentContext, ContentDialogExt, HorizontalAlignment, NumberBox,
-    NumberBoxSpinButtonPlacementMode, View, ViewContext,
+    Component, ComponentContext, HorizontalAlignment, NumberBox, NumberBoxSpinButtonPlacementMode,
+    View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -149,11 +152,10 @@ impl Component for Aria2View {
                         ]),
                 )]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| Aria2ViewMessage::DialogClosed))
-                .into(),
+                .on_closed(context.callback(|_| Aria2ViewMessage::DialogClosed)),
         )
     }
 }

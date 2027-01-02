@@ -17,6 +17,7 @@ Parabolic has been **rewritten in Rust**, with a native interface for each platf
 - YouTube Translations of titles and chapters using the closest supported language
 - Download Speed by enforcing sleep delays only on YouTube videos
 - Cookie Detection by scanning more browser paths across platforms
+- Error Messages by explaining them in plain words, with a code, their details and a button to report a bug
 
 ## 🛠️ Fixed
 ### 📥 Downloads

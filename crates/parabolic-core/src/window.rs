@@ -1,4 +1,5 @@
-use crate::{config::Configure, translation};
+use crate::translation;
+use parabolic_macros::Configure;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 use std::fmt;
@@ -15,8 +16,9 @@ pub enum Theme {
     System,
 }
 
-#[derive(Debug, Default, Serialize, Deserialize)]
+#[derive(Debug, Default, Serialize, Deserialize, Configure)]
 #[serde(default, rename_all = "camelCase")]
+#[configure(key = "window_options")]
 pub struct Options {
     geometry: WindowGeometry,
     theme: Theme,
@@ -61,10 +63,6 @@ impl Options {
     pub const fn set_theme(&mut self, value: Theme) {
         self.theme = value;
     }
-}
-
-impl Configure for Options {
-    const KEY: &str = "window_options";
 }
 
 impl WindowGeometry {

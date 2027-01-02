@@ -3,7 +3,7 @@ use crate::{
         error::ErrorDialog,
         settings::{ContentAlignment, SettingsCard, SettingsLayout},
     },
-    helpers::traits::ComboBoxExt,
+    helpers::traits::{ComboBoxExt, ViewExt},
 };
 use parabolic_core::{
     config::{self, Configure},
@@ -11,8 +11,7 @@ use parabolic_core::{
 };
 use std::rc::Rc;
 use windows_reactor::{
-    ComboBox, Component, ComponentContext, ContentDialogExt, HorizontalAlignment, TextBox, View,
-    ViewContext,
+    ComboBox, Component, ComponentContext, HorizontalAlignment, TextBox, View, ViewContext,
 };
 
 #[derive(Debug)]
@@ -224,7 +223,7 @@ impl Component for DiscoveryView {
                         SettingsCard::new()
                             .header(translation::_g("Preferred Subtitle Format"))
                             .description(translation::_g(
-                                "Save subtitles in this format, with Any meaning VTT. SRV3 and TTML turn off embedding and use VTT when a video has none.",
+                                "Save subtitles in this format (VTT for Any). SRV3 and TTML turn off embedding, and VTT is saved when a video lacks the chosen one.",
                             ))
                             .content_alignment(*alignment)
                             .content(
@@ -335,11 +334,10 @@ impl Component for DiscoveryView {
                     ),
                 ]),
         )
-        .content_dialog(
+        .error_dialog(
             ErrorDialog::new()
                 .error(self.error.as_ref())
-                .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed))
-                .view(),
+                .on_closed(context.callback(|_| DiscoveryViewMessage::DialogClosed)),
         )
     }
 }
