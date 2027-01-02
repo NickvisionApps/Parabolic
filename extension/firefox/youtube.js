@@ -1,4 +1,3 @@
-// Adds a Parabolic button next to the Subscribe button of YouTube videos
 let showButton = false;
 
 function updateButton() {
@@ -35,5 +34,4 @@ browser.storage.onChanged.addListener((changes, namespace) => {
   }
 });
 
-// YouTube builds and replaces its pages without reloading them
 new MutationObserver(updateButton).observe(document.documentElement, { childList: true, subtree: true });

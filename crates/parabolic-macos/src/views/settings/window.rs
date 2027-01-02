@@ -3,13 +3,10 @@ use crate::{
         error::ErrorAlert,
         settings::{SettingsDialogControllerRow, settings_view},
     },
-    helpers::traits::NSPopUpButtonExt,
+    helpers::traits::{NSApplicationExt, NSPopUpButtonExt},
 };
 use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
-use objc2_app_kit::{
-    NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication, NSPopUpButton,
-    NSTextField, NSViewController,
-};
+use objc2_app_kit::{NSApplication, NSPopUpButton, NSTextField, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol, NSString};
 use parabolic_core::{
     config::Configure,
@@ -47,7 +44,7 @@ define_class!(
                         )],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -55,7 +52,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -65,16 +62,7 @@ define_class!(
             if let Err(error) = window::Options::configure(|options| {
                 let app = NSApplication::sharedApplication(self.mtm());
                 let theme = sender.selected_variant::<Theme>().unwrap_or(Theme::System);
-                match theme {
-                    Theme::Light => app.setAppearance(
-                        NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }).as_deref(),
-                    ),
-                    Theme::Dark => app.setAppearance(
-                        NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
-                            .as_deref(),
-                    ),
-                    Theme::System => app.setAppearance(None),
-                }
+                app.set_theme(theme);
                 options.set_theme(theme);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());

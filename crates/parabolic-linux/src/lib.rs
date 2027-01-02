@@ -19,7 +19,9 @@ pub fn run() {
                 app::DeploymentMode::AppImage | app::DeploymentMode::Flatpak => {
                     directory.join("..").join("share").join(app::ID)
                 }
-                _ => directory.to_owned(),
+                app::DeploymentMode::Local
+                | app::DeploymentMode::MacOsBundle
+                | app::DeploymentMode::Wsl => directory.to_owned(),
             }
             .join(format!("{}.gresource", app::ID)),
         )

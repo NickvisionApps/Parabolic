@@ -21,3 +21,18 @@ All front ends take their icon from here: Linux from the SVGs, Windows from the 
 - [GNOME](https://developer.gnome.org/hig/guidelines/app-icons.html): keep a darker bottom profile at most 4px tall, light from above and draw no shadow outside the silhouette.
 - [Windows](https://learn.microsoft.com/windows/apps/design/iconography/app-icon-design): a simple silhouette, subtle gradients and a glyph with strong contrast on light and dark.
 - Windows draws the SVG with Direct2D, so use only what [its SVG support](https://learn.microsoft.com/windows/win32/direct2d/svg-support) lists: no filters, masks, text or `<style>` elements.
+
+## Changelog
+
+`resources/CHANGELOG.md` is shown in What's New (`app::CHANGELOG`). Keep this layout and leave out empty sections:
+
+- `## 🚀 Highlights`: a short paragraph on the release's biggest change.
+- `## ✨ New`: each item is an action to try. A new setting says it is turned on and where (`by turning on DeArrow in Settings → Discovery`). Bundled tool updates go here, yt-dlp first.
+- `## 💪 Improved`: each item starts with a title-case name and reads on as one phrase (`Proxy Support by using ...`).
+- `## 🛠️ Fixed`: plain items naming what was broken, under `### 📥 Downloads` and `### 🔍 Discovery`.
+- Never bold anything in a list item or put a colon after an item's name. Emojis go on headings only. Use plain words, and drop an item another line covers.
+
+## Upkeep
+
+- Always keep this file current: update or remove affected guidance in the same change that affects it.
+- Keep this file under 10,000 characters. The root guide's Upkeep says what belongs in a guide.

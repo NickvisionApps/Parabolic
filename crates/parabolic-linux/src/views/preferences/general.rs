@@ -1,8 +1,7 @@
-use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbStyleManagerExt};
 use adw::{
-    glib::{self, Object, clone},
+    glib::{self, Object},
     prelude::*,
-    subclass::prelude::*,
 };
 use parabolic_core::{
     config::Configure,
@@ -11,7 +10,13 @@ use parabolic_core::{
 };
 
 pub mod imp {
-    use super::*;
+    use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+    use adw::{
+        glib::{self, clone},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::{config::Configure, history, translation, update, window};
 
     #[derive(Debug, Default)]
     pub struct PrbGeneralPage;
@@ -30,6 +35,7 @@ pub mod imp {
             let page = self.obj().clone();
             page.set_title(&translation::_g("General"));
             page.set_icon_name(Some("emblem-system-symbolic"));
+            let mut result = Ok(());
             let window_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Window"))
                 .build();
@@ -46,17 +52,11 @@ pub mod imp {
                     ));
                     window_group.add(&theme_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = Err(error),
             }
             page.add(&window_group);
             let translation_group = adw::PreferencesGroup::builder()
-                .title(translation::_g("Translation"))
+                .title(translation::_g("Language"))
                 .build();
             match translation::Options::load() {
                 Ok(options) => {
@@ -64,24 +64,26 @@ pub mod imp {
                     language_model.append(&translation::_g("System"));
                     for language in translation::available_languages() {
                         let base = language.split('-').next().unwrap_or_default();
-                        language_model.append(&match isolang::Language::from_639_1(base)
-                            .or_else(|| isolang::Language::from_639_3(base))
-                            .and_then(|value| value.to_autonym())
-                        {
-                            Some(name) => {
-                                if translation::available_languages()
-                                    .iter()
-                                    .filter(|other| other.split('-').next() == Some(base))
-                                    .count()
-                                    > 1
-                                {
-                                    format!("{name} ({language})")
-                                } else {
-                                    name.to_owned()
-                                }
-                            }
-                            None => language.clone(),
-                        });
+                        language_model.append(
+                            &isolang::Language::from_639_1(base)
+                                .or_else(|| isolang::Language::from_639_3(base))
+                                .and_then(|value| value.to_autonym())
+                                .map_or_else(
+                                    || language.clone(),
+                                    |name| {
+                                        if translation::available_languages()
+                                            .iter()
+                                            .filter(|other| other.split('-').next() == Some(base))
+                                            .count()
+                                            > 1
+                                        {
+                                            format!("{name} ({language})")
+                                        } else {
+                                            name.to_owned()
+                                        }
+                                    },
+                                ),
+                        );
                     }
                     let language_row = adw::ComboRow::builder()
                         .title(translation::_g("Language"))
@@ -92,7 +94,8 @@ pub mod imp {
                         translation::available_languages()
                             .iter()
                             .position(|language| language == options.language())
-                            .map_or(0, |index| index + 1) as u32,
+                            .and_then(|index| u32::try_from(index + 1).ok())
+                            .unwrap_or_default(),
                     );
                     language_row.connect_selected_notify(clone!(
                         #[weak]
@@ -101,13 +104,7 @@ pub mod imp {
                     ));
                     translation_group.add(&language_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = result.and(Err(error)),
             }
             page.add(&translation_group);
             let history_group = adw::PreferencesGroup::builder()
@@ -126,13 +123,7 @@ pub mod imp {
                     ));
                     history_group.add(&length_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = result.and(Err(error)),
             }
             page.add(&history_group);
             let updates_group = adw::PreferencesGroup::builder()
@@ -164,15 +155,16 @@ pub mod imp {
                     ));
                     updates_group.add(&preview_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = result.and(Err(error)),
             }
             page.add(&updates_group);
+            if let Err(error) = result {
+                glib::idle_add_local_once(clone!(
+                    #[weak]
+                    page,
+                    move || PrbErrorDialog::new(&error).present(Some(&page))
+                ));
+            }
         }
     }
 
@@ -201,9 +193,9 @@ impl PrbGeneralPage {
     }
 
     fn on_automatically_check_for_updates_toggled(&self, value: bool) {
-        if let Err(error) =
-            update::Options::configure(|options| options.set_automatically_check_for_updates(value))
-        {
+        if let Err(error) = update::Options::configure(|options| {
+            options.set_automatically_check_for_updates(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
@@ -215,7 +207,7 @@ impl PrbGeneralPage {
                     .checked_sub(1)
                     .and_then(|index| translation::available_languages().get(index))
                     .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
-            )
+            );
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -232,11 +224,7 @@ impl PrbGeneralPage {
     fn on_theme_selected(&self, theme: Option<Theme>) {
         if let Some(theme) = theme {
             match window::Options::configure(|options| options.set_theme(theme)) {
-                Ok(()) => adw::StyleManager::default().set_color_scheme(match theme {
-                    Theme::Dark => adw::ColorScheme::ForceDark,
-                    Theme::Light => adw::ColorScheme::ForceLight,
-                    Theme::System => adw::ColorScheme::Default,
-                }),
+                Ok(()) => adw::StyleManager::default().set_theme(theme),
                 Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
             }
         }

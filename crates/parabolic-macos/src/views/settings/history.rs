@@ -44,7 +44,7 @@ define_class!(
                         )],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -52,7 +52,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -64,7 +64,7 @@ define_class!(
                     sender
                         .selected_variant::<Length>()
                         .unwrap_or(Length::OneWeek),
-                )
+                );
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }

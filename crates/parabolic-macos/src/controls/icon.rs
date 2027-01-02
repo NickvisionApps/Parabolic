@@ -45,7 +45,7 @@ define_class!(
             _collection_view: &NSCollectionView,
             _section: NSInteger,
         ) -> NSInteger {
-            self.ivars().visible.borrow().len() as NSInteger
+            NSInteger::try_from(self.ivars().visible.borrow().len()).unwrap_or_default()
         }
 
         #[unsafe(method_id(collectionView:itemForRepresentedObjectAtIndexPath:))]
@@ -56,11 +56,8 @@ define_class!(
         ) -> Retained<NSCollectionViewItem> {
             let item =
                 collection_view.makeItemWithIdentifier_forIndexPath(ns_string!("icon"), index_path);
-            if let Some(name) = self
-                .ivars()
-                .visible
-                .borrow()
-                .get(index_path.item() as usize)
+            if let Ok(index) = usize::try_from(index_path.item())
+                && let Some(name) = self.ivars().visible.borrow().get(index)
                 && let Some(image_view) = item.imageView()
             {
                 image_view.setImage(Some(&NSImage::symbol_or(
@@ -85,7 +82,7 @@ define_class!(
                 self.ivars()
                     .visible
                     .borrow()
-                    .get(index_path.item() as usize)
+                    .get(usize::try_from(index_path.item()).ok()?)
                     .cloned()
             });
             if let Some(name) = name {
@@ -107,13 +104,12 @@ define_class!(
         #[unsafe(method(showIcons:))]
         fn show_icons(&self, _sender: &NSButton) {
             let popover = self.ivars().popover.get_or_init(|| {
-                let target: &AnyObject = self;
                 let search_field = NSSearchField::new(self.mtm());
                 search_field.setPlaceholderString(Some(&NSString::from_str(&translation::_g(
-                    "Search icons…",
+                    "Search icons\u{2026}",
                 ))));
                 search_field.setSendsSearchStringImmediately(true);
-                search_field.set_target_action(target, sel!(searchChanged:));
+                search_field.set_target_action(self, sel!(searchChanged:));
                 let layout = NSCollectionViewFlowLayout::new(self.mtm());
                 layout.setItemSize(NSSize::new(32.0, 32.0));
                 layout.setMinimumInteritemSpacing(4.0);
@@ -125,7 +121,7 @@ define_class!(
                     collection_view.registerClass_forItemWithIdentifier(
                         Some(IconPickerItem::class()),
                         ns_string!("icon"),
-                    )
+                    );
                 };
                 collection_view.setDataSource(Some(ProtocolObject::from_ref(self)));
                 collection_view.setDelegate(Some(ProtocolObject::from_ref(self)));
@@ -140,7 +136,7 @@ define_class!(
                     NSView::alloc(self.mtm()),
                     NSRect::new(NSPoint::new(0.0, 0.0), NSSize::new(280.0, 320.0)),
                 );
-                for subview in [&*search_field as &NSView, &scroll_view] {
+                for subview in [&search_field as &NSView, &scroll_view] {
                     subview.setTranslatesAutoresizingMaskIntoConstraints(false);
                     view.addSubview(subview);
                 }
@@ -226,6 +222,24 @@ impl IconPicker {
         this
     }
 
+    pub fn icon_name(&self) -> String {
+        self.ivars().icon.borrow().clone()
+    }
+
+    pub fn set_icon_name(&self, value: &str) {
+        let value = if value.is_empty() {
+            &self.ivars().default_icon
+        } else {
+            value
+        };
+        *self.ivars().icon.borrow_mut() = value.to_owned();
+        self.setImage(Some(&NSImage::symbol_or(
+            value,
+            &self.ivars().default_icon,
+            &translation::_g("Icon"),
+        )));
+    }
+
     fn filter(&self) {
         let symbols = self.ivars().symbols.get_or_init(|| {
             let mut symbols = Vec::new();
@@ -274,30 +288,12 @@ impl IconPicker {
             let search = search_field.stringValue().to_string().to_lowercase();
             *self.ivars().visible.borrow_mut() = symbols
                 .iter()
-                .filter(|(_, keywords)| keywords.contains(&search))
-                .map(|(name, _)| name.clone())
+                .filter(|pair| pair.1.contains(&search))
+                .map(|pair| pair.0.clone())
                 .collect();
         }
         if let Some(collection_view) = self.ivars().collection_view.get() {
             collection_view.reloadData();
         }
-    }
-
-    pub fn icon_name(&self) -> String {
-        self.ivars().icon.borrow().clone()
-    }
-
-    pub fn set_icon_name(&self, value: &str) {
-        let value = if value.is_empty() {
-            &self.ivars().default_icon
-        } else {
-            value
-        };
-        *self.ivars().icon.borrow_mut() = value.to_owned();
-        self.setImage(Some(&NSImage::symbol_or(
-            value,
-            &self.ivars().default_icon,
-            &translation::_g("Icon"),
-        )));
     }
 }

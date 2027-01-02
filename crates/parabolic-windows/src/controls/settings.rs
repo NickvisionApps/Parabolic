@@ -56,7 +56,7 @@ impl SettingsCard {
         self
     }
 
-    pub fn content_alignment(mut self, content_alignment: ContentAlignment) -> Self {
+    pub const fn content_alignment(mut self, content_alignment: ContentAlignment) -> Self {
         self.content_alignment = content_alignment;
         self
     }
@@ -76,7 +76,7 @@ impl SettingsCard {
         self
     }
 
-    pub fn is_enabled(mut self, is_enabled: bool) -> Self {
+    pub const fn is_enabled(mut self, is_enabled: bool) -> Self {
         self.is_enabled = is_enabled;
         self
     }
@@ -113,28 +113,28 @@ impl SettingsCard {
                     .grid_column(1)
                     .vertical_alignment(VerticalAlignment::Center)
                     .children(
-                        iter::once(
+                        iter::once(View::from(
                             TextBlock::new()
                                 .text(self.header)
-                                .text_wrapping(TextWrapping::Wrap)
-                                .into(),
-                        )
+                                .text_wrapping(TextWrapping::Wrap),
+                        ))
                         .chain(
                             self.description
                                 .filter(|description| !description.is_empty())
                                 .map(|description| {
-                                    TextBlock::new()
-                                        .text(description)
-                                        .font_size(12.0)
-                                        .opacity(0.7)
-                                        .text_wrapping(TextWrapping::Wrap)
-                                        .into()
+                                    View::from(
+                                        TextBlock::new()
+                                            .text(description)
+                                            .font_size(12.0)
+                                            .opacity(0.7)
+                                            .text_wrapping(TextWrapping::Wrap),
+                                    )
                                 }),
                         )
                         .collect::<Vec<View>>(),
                     ),
             ));
-        match style {
+        let border = match style {
             SettingsCardStyle::Card => Border::new()
                 .background(ThemeBrush::CardBackground)
                 .border_brush(ThemeBrush::CardStroke)
@@ -149,31 +149,32 @@ impl SettingsCard {
                 .border_brush(ThemeBrush::CardStroke)
                 .border_thickness(Thickness::new(0.0, 1.0, 0.0, 0.0))
                 .padding(Thickness::new(16.0, 12.0, 44.0, 12.0)),
-        }
-        .min_height(68.0)
-        .opacity(if self.is_enabled { 1.0 } else { 0.55 })
-        .content(match self.content_alignment {
-            ContentAlignment::Right => View::from(
-                Grid::new()
-                    .columns([GridLength::STAR, GridLength::Auto])
-                    .column_spacing(16.0)
-                    .vertical_alignment(VerticalAlignment::Center)
-                    .children((
-                        heading,
-                        Border::new()
-                            .grid_column(1)
-                            .vertical_alignment(VerticalAlignment::Center)
-                            .content(content),
-                    )),
-            ),
-            ContentAlignment::Vertical => View::from(
-                StackPanel::new()
-                    .spacing(8.0)
-                    .vertical_alignment(VerticalAlignment::Center)
-                    .children((heading, content)),
-            ),
-        })
-        .into()
+        };
+        border
+            .min_height(68.0)
+            .opacity(if self.is_enabled { 1.0 } else { 0.55 })
+            .content(match self.content_alignment {
+                ContentAlignment::Right => View::from(
+                    Grid::new()
+                        .columns([GridLength::STAR, GridLength::Auto])
+                        .column_spacing(16.0)
+                        .vertical_alignment(VerticalAlignment::Center)
+                        .children((
+                            heading,
+                            Border::new()
+                                .grid_column(1)
+                                .vertical_alignment(VerticalAlignment::Center)
+                                .content(content),
+                        )),
+                ),
+                ContentAlignment::Vertical => View::from(
+                    StackPanel::new()
+                        .spacing(8.0)
+                        .vertical_alignment(VerticalAlignment::Center)
+                        .children((heading, content)),
+                ),
+            })
+            .into()
     }
 }
 
@@ -216,7 +217,7 @@ impl SettingsExpander {
         self
     }
 
-    pub fn is_expanded(mut self, is_expanded: bool) -> Self {
+    pub const fn is_expanded(mut self, is_expanded: bool) -> Self {
         self.is_expanded = is_expanded;
         self
     }

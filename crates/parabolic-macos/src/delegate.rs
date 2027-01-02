@@ -1,6 +1,6 @@
 use crate::{
     controls::error::ErrorAlert,
-    helpers::traits::NSMenuExt,
+    helpers::traits::{NSApplicationExt, NSMenuExt},
     views::{main::MainWindowController, settings::SettingsDialogController},
 };
 use objc2::{
@@ -8,10 +8,10 @@ use objc2::{
     rc::Retained, runtime::AnyObject, sel,
 };
 use objc2_app_kit::{
-    NSAboutPanelOptionCredits, NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua,
-    NSApplication, NSApplicationDelegate, NSBackspaceCharacter, NSColor, NSEventModifierFlags,
-    NSFont, NSFontAttributeName, NSForegroundColorAttributeName, NSMenu, NSMenuItem,
-    NSMutableParagraphStyle, NSParagraphStyleAttributeName, NSTextAlignment, NSWorkspace,
+    NSAboutPanelOptionCredits, NSApplication, NSApplicationDelegate, NSBackspaceCharacter, NSColor,
+    NSEventModifierFlags, NSFont, NSFontAttributeName, NSForegroundColorAttributeName, NSMenu,
+    NSMenuItem, NSMutableParagraphStyle, NSParagraphStyleAttributeName, NSTextAlignment,
+    NSWorkspace,
 };
 use objc2_foundation::{
     NSAttributedString, NSDictionary, NSNotification, NSObject, NSObjectProtocol, NSString, NSURL,
@@ -22,9 +22,7 @@ use parabolic_core::{
     config::Configure,
     deno,
     tours::{self, Tour},
-    translation, update,
-    window::{self, Theme},
-    ytdlp,
+    translation, update, window, ytdlp,
 };
 use std::cell::OnceCell;
 
@@ -48,7 +46,7 @@ define_class!(
         fn on_did_finish_launching(&self, _notification: &NSNotification) {
             unsafe { self.ivars().main_window.showWindow(None) };
             NSApplication::sharedApplication(self.mtm()).activate();
-            match tours::is_completed(Tour::LegalDisclaimer, false) {
+            match Tour::LegalDisclaimer.is_completed() {
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_legal_disclaimer(),
                 Err(error) => {
@@ -59,7 +57,7 @@ define_class!(
                     );
                 }
             }
-            match tours::is_completed(Tour::Changelog, true) {
+            match Tour::Changelog.is_completed_for_version() {
                 Ok(true) => {}
                 Ok(false) => self.ivars().main_window.show_whats_new(),
                 Err(error) => {
@@ -91,18 +89,7 @@ define_class!(
             let app = NSApplication::sharedApplication(self.mtm());
             match window::Options::load() {
                 Ok(options) => {
-                    app.setAppearance(
-                        match options.theme() {
-                            Theme::Light => {
-                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua })
-                            }
-                            Theme::Dark => {
-                                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua })
-                            }
-                            Theme::System => None,
-                        }
-                        .as_deref(),
-                    );
+                    app.set_theme(options.theme());
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -111,7 +98,7 @@ define_class!(
                             .as_deref(),
                     );
                 }
-            };
+            }
             let main_menu = NSMenu::new(self.mtm());
             let app_menu = main_menu.add_submenu(
                 &NSString::from_str(&translation::_p("AppName", "Parabolic")),
@@ -126,7 +113,7 @@ define_class!(
             };
             unsafe {
                 app_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Check for Updates…")),
+                    &NSString::from_str(&translation::_g("Check for Updates\u{2026}")),
                     Some(sel!(checkForUpdates:)),
                     ns_string!(""),
                 )
@@ -134,7 +121,7 @@ define_class!(
             app_menu.addItem(&NSMenuItem::separatorItem(self.mtm()));
             unsafe {
                 app_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Settings…")),
+                    &NSString::from_str(&translation::_g("Settings\u{2026}")),
                     Some(sel!(showSettings:)),
                     ns_string!(","),
                 )
@@ -154,16 +141,15 @@ define_class!(
                 )
             };
             unsafe {
-                app_menu
-                    .addItemWithTitle_action_keyEquivalent(
-                        &NSString::from_str(&translation::_g("Hide Others")),
-                        Some(sel!(hideOtherApplications:)),
-                        ns_string!("h"),
-                    )
-                    .setKeyEquivalentModifierMask(
-                        NSEventModifierFlags::Command | NSEventModifierFlags::Option,
-                    );
-            };
+                app_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Hide Others")),
+                    Some(sel!(hideOtherApplications:)),
+                    ns_string!("h"),
+                )
+            }
+            .setKeyEquivalentModifierMask(
+                NSEventModifierFlags::Command | NSEventModifierFlags::Option,
+            );
             unsafe {
                 app_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Show All")),
@@ -227,27 +213,28 @@ define_class!(
                 )
             };
             unsafe {
-                edit_menu
-                    .addItemWithTitle_action_keyEquivalent(
-                        &NSString::from_str(&translation::_g("Paste and Match Style")),
-                        Some(sel!(pasteAsPlainText:)),
-                        ns_string!("V"),
-                    )
-                    .setKeyEquivalentModifierMask(
-                        NSEventModifierFlags::Command
-                            | NSEventModifierFlags::Option
-                            | NSEventModifierFlags::Shift,
-                    );
-            };
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Paste and Match Style")),
+                    Some(sel!(pasteAsPlainText:)),
+                    ns_string!("V"),
+                )
+            }
+            .setKeyEquivalentModifierMask(
+                NSEventModifierFlags::Command
+                    | NSEventModifierFlags::Option
+                    | NSEventModifierFlags::Shift,
+            );
             unsafe {
-                edit_menu
-                    .addItemWithTitle_action_keyEquivalent(
-                        &NSString::from_str(&translation::_g("Delete")),
-                        Some(sel!(delete:)),
-                        &NSString::from_str(&char::from(NSBackspaceCharacter as u8).to_string()),
-                    )
-                    .setKeyEquivalentModifierMask(NSEventModifierFlags::empty());
-            };
+                edit_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Delete")),
+                    Some(sel!(delete:)),
+                    &NSString::from_str(
+                        &char::from(u8::try_from(NSBackspaceCharacter).unwrap_or_default())
+                            .to_string(),
+                    ),
+                )
+            }
+            .setKeyEquivalentModifierMask(NSEventModifierFlags::empty());
             unsafe {
                 edit_menu.addItemWithTitle_action_keyEquivalent(
                     &NSString::from_str(&translation::_g("Select All")),
@@ -266,7 +253,7 @@ define_class!(
             };
             unsafe {
                 view_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Customize Toolbar…")),
+                    &NSString::from_str(&translation::_g("Customize Toolbar\u{2026}")),
                     Some(sel!(runToolbarCustomizationPalette:)),
                     ns_string!(""),
                 )
@@ -280,19 +267,18 @@ define_class!(
                 )
             };
             unsafe {
-                view_menu
-                    .addItemWithTitle_action_keyEquivalent(
-                        &NSString::from_str(&translation::_g("Enter Full Screen")),
-                        Some(sel!(toggleFullScreen:)),
-                        ns_string!("f"),
-                    )
-                    .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
+                view_menu.addItemWithTitle_action_keyEquivalent(
+                    &NSString::from_str(&translation::_g("Enter Full Screen")),
+                    Some(sel!(toggleFullScreen:)),
+                    ns_string!("f"),
+                )
             }
+            .setKeyEquivalentModifierMask(NSEventModifierFlags::Function);
             let tools_menu =
                 main_menu.add_submenu(&NSString::from_str(&translation::_g("Tools")), self.mtm());
             unsafe {
                 tools_menu.addItemWithTitle_action_keyEquivalent(
-                    &NSString::from_str(&translation::_g("Keyring…")),
+                    &NSString::from_str(&translation::_g("Keyring\u{2026}")),
                     Some(sel!(showKeyring:)),
                     ns_string!("K"),
                 )
@@ -470,7 +456,7 @@ define_class!(
             let credits = unsafe {
                 NSAttributedString::initWithString_attributes(
                     NSAttributedString::alloc(),
-                    &NSString::from_str(&translation::_g("Download web video and audio")),
+                    &NSString::from_str(&app::description()),
                     Some(&NSDictionary::from_slices(
                         &[
                             NSFontAttributeName,
@@ -491,7 +477,7 @@ define_class!(
             );
             unsafe {
                 NSApplication::sharedApplication(self.mtm())
-                    .orderFrontStandardAboutPanelWithOptions(&options)
+                    .orderFrontStandardAboutPanelWithOptions(&options);
             };
         }
 
@@ -526,13 +512,6 @@ define_class!(
 
 impl AppDelegate {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        if let Err(error) = translation::use_user_language() {
-            ErrorAlert::new(&error, mtm).run(
-                NSApplication::sharedApplication(mtm)
-                    .mainWindow()
-                    .as_deref(),
-            );
-        }
         let this = Self::alloc(mtm).set_ivars(Ivars {
             main_window: MainWindowController::new(mtm),
             settings_dialog: OnceCell::new(),

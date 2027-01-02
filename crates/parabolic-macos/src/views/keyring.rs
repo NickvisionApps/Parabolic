@@ -5,10 +5,8 @@ use crate::{
 use block2::RcBlock;
 use dispatch2::{DispatchQueue, MainThreadBound};
 use objc2::{
-    DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
-    sel,
+    DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send, rc::Retained,
+    runtime::ProtocolObject, sel,
 };
 use objc2_app_kit::{
     NSAccessibility, NSAlert, NSAlertFirstButtonReturn, NSBorderType, NSBox, NSButton, NSColor,
@@ -45,7 +43,6 @@ struct CredentialViewControllerIvars {
     plain_password_field: OnceCell<Retained<NSTextField>>,
     reveal_button: OnceCell<Retained<NSButton>>,
     saving: Cell<bool>,
-    taken_names: RefCell<Vec<String>>,
     url_field: OnceCell<Retained<NSTextField>>,
     username_field: OnceCell<Retained<NSTextField>>,
 }
@@ -76,51 +73,29 @@ define_class!(
     unsafe impl NSControlTextEditingDelegate for CredentialViewController {
         #[unsafe(method(controlTextDidChange:))]
         fn on_control_text_did_change(&self, notification: &NSNotification) {
-            if let Some(password_field) = self.ivars().password_field.get()
+            if let Some(field) = notification
+                .object()
+                .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Some(password_field) = self.ivars().password_field.get()
                 && let Some(plain_password_field) = self.ivars().plain_password_field.get()
-                && let Some(field) = notification
-                    .object()
-                    .and_then(|object| object.downcast::<NSTextField>().ok())
             {
                 if *field == ***password_field {
                     plain_password_field.setStringValue(&field.stringValue());
-                } else if *field == **plain_password_field {
+                }
+                if *field == **plain_password_field {
                     password_field.setStringValue(&field.stringValue());
                 }
                 if self.is_draft()
-                    && self.ivars().name_field.get() == Some(&field)
+                    && self
+                        .ivars()
+                        .name_field
+                        .get()
+                        .is_some_and(|name_field| **name_field == *field)
                     && let Some(keyring_view_controller) = self
                         .parentViewController()
-                        .as_ref()
-                        .and_then(|parent| parent.downcast_ref::<KeyringViewController>())
+                        .and_then(|parent| parent.downcast::<KeyringViewController>().ok())
                 {
                     keyring_view_controller.reload_table();
-                }
-            }
-            let current = self.ivars().credential.borrow().clone();
-            if let Some(current) = current
-                && let Some(name_field) = self.ivars().name_field.get()
-                && let Some(url_field) = self.ivars().url_field.get()
-                && let Some(username_field) = self.ivars().username_field.get()
-            {
-                let mut credential = current.clone();
-                let name = name_field.stringValue().to_string().trim().to_owned();
-                if !name.is_empty()
-                    && !self
-                        .ivars()
-                        .taken_names
-                        .borrow()
-                        .contains(&name.to_lowercase())
-                {
-                    credential.set_name(name);
-                }
-                credential.set_url(url_field.stringValue().to_string().trim());
-                credential.set_username(username_field.stringValue().to_string());
-                if credential.name() != current.name()
-                    || credential.url() != current.url()
-                    || credential.username() != current.username()
-                {
-                    self.save(credential);
                 }
             }
             self.validate();
@@ -128,30 +103,35 @@ define_class!(
 
         #[unsafe(method(controlTextDidEndEditing:))]
         fn on_control_text_did_end_editing(&self, notification: &NSNotification) {
-            if let Some(name_field) = self.ivars().name_field.get()
+            if let Some(field) = notification
+                .object()
+                .and_then(|object| object.downcast::<NSTextField>().ok())
+                && let Some(name_field) = self.ivars().name_field.get()
                 && let Some(password_field) = self.ivars().password_field.get()
                 && let Some(plain_password_field) = self.ivars().plain_password_field.get()
-                && let Some(field) = notification
-                    .object()
-                    .and_then(|object| object.downcast::<NSTextField>().ok())
             {
                 let current = self.ivars().credential.borrow().clone();
-                if let Some(current) = current {
+                if let Some(mut credential) = current {
                     let value = field.stringValue().to_string();
-                    if field == *name_field {
+                    if *field == **name_field {
                         if value.trim().is_empty() {
-                            name_field.setStringValue(&NSString::from_str(current.name()));
+                            name_field.setStringValue(&NSString::from_str(credential.name()));
                         }
-                    } else if *field == ***password_field || field == *plain_password_field {
-                        if value.trim().is_empty() {
-                            password_field.setStringValue(&NSString::from_str(current.password()));
+                        self.save_edited_details();
+                    } else if *field == ***password_field || *field == **plain_password_field {
+                        let blank = value.trim().is_empty();
+                        if blank {
+                            password_field
+                                .setStringValue(&NSString::from_str(credential.password()));
                             plain_password_field
-                                .setStringValue(&NSString::from_str(current.password()));
-                        } else if password_field.isEnabled() && value != current.password() {
-                            let mut credential = current.clone();
-                            credential.set_password(value);
-                            self.save_password(credential);
+                                .setStringValue(&NSString::from_str(credential.password()));
                         }
+                        if !blank && password_field.isEnabled() && value != credential.password() {
+                            credential.set_password(value);
+                            self.save(credential);
+                        }
+                    } else {
+                        self.save_edited_details();
                     }
                 } else {
                     self.save_draft();
@@ -165,22 +145,15 @@ define_class!(
     unsafe impl NSTextDelegate for CredentialViewController {
         #[unsafe(method(textDidEndEditing:))]
         fn on_text_did_end_editing(&self, _notification: &NSNotification) {
-            self.save_draft();
+            if self.is_draft() {
+                self.save_draft();
+            } else {
+                self.save_edited_details();
+            }
         }
 
         #[unsafe(method(textDidChange:))]
         fn on_text_did_change(&self, _notification: &NSNotification) {
-            let current = self.ivars().credential.borrow().clone();
-            if let Some(current) = current
-                && let Some(note_view) = self.ivars().note_view.get()
-            {
-                let note = note_view.string().to_string();
-                if note != current.note() {
-                    let mut credential = current.clone();
-                    credential.set_note(note);
-                    self.save(credential);
-                }
-            }
             self.validate();
         }
     }
@@ -191,15 +164,13 @@ define_class!(
         #[unsafe(method(iconSelected:))]
         fn on_icon_selected(&self, sender: &IconPicker) {
             let current = self.ivars().credential.borrow().clone();
-            if let Some(current) = current {
-                let mut credential = current.clone();
+            if let Some(mut credential) = current {
                 credential.set_icon(sender.icon_name());
                 self.save(credential);
             } else {
                 if let Some(keyring_view_controller) = self
                     .parentViewController()
-                    .as_ref()
-                    .and_then(|parent| parent.downcast_ref::<KeyringViewController>())
+                    .and_then(|parent| parent.downcast::<KeyringViewController>().ok())
                 {
                     keyring_view_controller.reload_table();
                 }
@@ -209,22 +180,21 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             let icon_picker = IconPicker::new("key", self.mtm());
             let [name_field, plain_password_field, url_field, username_field] = [(); 4].map(|_| {
                 let field = NSTextField::textFieldWithString(ns_string!(""), self.mtm());
                 unsafe { field.setDelegate(Some(ProtocolObject::from_ref(self))) };
                 field
             });
+            let password_field = NSSecureTextField::new(self.mtm());
+            unsafe { password_field.setDelegate(Some(ProtocolObject::from_ref(self))) };
             for field in [&name_field, &url_field, &username_field] {
                 field
                     .widthAnchor()
                     .constraintEqualToConstant(250.0)
                     .setActive(true);
             }
-            let password_field = NSSecureTextField::new(self.mtm());
-            unsafe { password_field.setDelegate(Some(ProtocolObject::from_ref(self))) };
-            for field in [&*password_field as &NSTextField, &plain_password_field] {
+            for field in [&password_field as &NSTextField, &plain_password_field] {
                 field
                     .widthAnchor()
                     .constraintEqualToConstant(214.0)
@@ -244,7 +214,7 @@ define_class!(
             let reveal_button = unsafe {
                 NSButton::buttonWithImage_target_action(
                     &NSImage::symbol_or("eye", "key", &translation::_g("Show Password")),
-                    Some(target),
+                    Some(self),
                     Some(sel!(togglePassword:)),
                     self.mtm(),
                 )
@@ -282,26 +252,24 @@ define_class!(
             error_label.setPreferredMaxLayoutWidth(250.0);
             error_label.setSelectable(false);
             error_label.setTextColor(Some(&NSColor::systemRedColor()));
+            let rows: [(String, &NSView); 9] = [
+                (translation::_g("Name:"), &name_field),
+                (translation::_g("Icon:"), &icon_picker),
+                (translation::_g("User Name:"), &username_field),
+                (translation::_g("Password:"), &password_row),
+                (translation::_g("URL:"), &url_field),
+                (translation::_g("Note:"), &note_scroll_view),
+                (translation::_g("Created:"), &created_label),
+                (translation::_g("Modified:"), &modified_label),
+                (String::new(), &error_label),
+            ];
             let grid_view = NSGridView::gridViewWithViews(
-                &NSArray::from_retained_slice(
-                    &[
-                        (translation::_g("Name:"), &*name_field as &NSView),
-                        (translation::_g("Icon:"), &icon_picker),
-                        (translation::_g("User Name:"), &username_field),
-                        (translation::_g("Password:"), &password_row),
-                        (translation::_g("URL:"), &url_field),
-                        (translation::_g("Note:"), &note_scroll_view),
-                        (translation::_g("Created:"), &created_label),
-                        (translation::_g("Modified:"), &modified_label),
-                        (String::new(), &error_label),
-                    ]
-                    .map(|(title, control)| {
-                        let title_label =
-                            NSTextField::labelWithString(&NSString::from_str(&title), self.mtm());
-                        title_label.setTextColor(Some(&NSColor::secondaryLabelColor()));
-                        NSArray::from_slice(&[&*title_label as &NSView, control])
-                    }),
-                ),
+                &NSArray::from_retained_slice(&rows.map(|(title, control)| {
+                    let title_label =
+                        NSTextField::labelWithString(&NSString::from_str(&title), self.mtm());
+                    title_label.setTextColor(Some(&NSColor::secondaryLabelColor()));
+                    NSArray::from_slice(&[&*title_label as &NSView, control])
+                })),
                 self.mtm(),
             );
             grid_view
@@ -409,12 +377,13 @@ define_class!(
     unsafe impl NSTableViewDataSource for KeyringViewController {
         #[unsafe(method(numberOfRowsInTableView:))]
         fn number_of_rows(&self, _table_view: &NSTableView) -> isize {
-            self.ivars().visible.borrow().len() as isize
-                + self
-                    .ivars()
-                    .credential_view_controller
-                    .get()
-                    .is_some_and(|controller| controller.is_draft()) as isize
+            isize::try_from(self.ivars().visible.borrow().len()).unwrap_or_default()
+                + isize::from(
+                    self.ivars()
+                        .credential_view_controller
+                        .get()
+                        .is_some_and(|controller| controller.is_draft()),
+                )
         }
     }
 
@@ -424,16 +393,14 @@ define_class!(
             if !self.ivars().reloading.get()
                 && let Some(table_view) = self.ivars().table_view.get()
             {
-                let name = self
-                    .ivars()
-                    .visible
-                    .borrow()
-                    .get(table_view.selectedRow() as usize)
+                let name = usize::try_from(table_view.selectedRow())
+                    .ok()
+                    .and_then(|row| self.ivars().visible.borrow().get(row).copied())
                     .and_then(|index| {
                         self.ivars()
                             .credentials
                             .borrow()
-                            .get(*index)
+                            .get(index)
                             .map(|credential| credential.name().to_owned())
                     });
                 let leaves_draft = name.is_some()
@@ -463,89 +430,85 @@ define_class!(
             if let Some(icon_name) = controller.and_then(|controller| controller.icon_name()) {
                 draft.set_icon(icon_name);
             }
-            let is_draft_row = row as usize == self.ivars().visible.borrow().len()
+            let row = usize::try_from(row).unwrap_or(usize::MAX);
+            let is_draft_row = row == self.ivars().visible.borrow().len()
                 && controller.is_some_and(|controller| controller.is_draft());
-            if let Some(credential) = self
-                .ivars()
-                .visible
-                .borrow()
-                .get(row as usize)
+            let visible = self.ivars().visible.borrow();
+            visible
+                .get(row)
                 .and_then(|index| credentials.get(*index))
                 .or_else(|| is_draft_row.then_some(&draft))
-            {
-                let image_view = NSImageView::imageViewWithImage(
-                    &NSImage::symbol_or(credential.icon(), "key", &translation::_g("Icon")),
-                    self.mtm(),
-                );
-                let name_label = NSTextField::labelWithString(
-                    &NSString::from_str(&if is_draft_row {
+                .map(|credential| {
+                    let name = if is_draft_row {
                         controller
                             .and_then(|controller| controller.draft_name())
                             .unwrap_or_else(|| translation::_g("New Credential"))
                     } else {
                         credential.name().to_owned()
-                    }),
-                    self.mtm(),
-                );
-                name_label.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
-                name_label.setContentCompressionResistancePriority_forOrientation(
-                    NSLayoutPriorityDefaultLow,
-                    NSLayoutConstraintOrientation::Horizontal,
-                );
-                let labels = NSStackView::stackViewWithViews(
-                    &NSArray::from_slice(&[&*name_label as &NSView]),
-                    self.mtm(),
-                );
-                labels.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
-                labels.setAlignment(NSLayoutAttribute::Leading);
-                labels.setSpacing(1.0);
-                if !credential.username().is_empty() {
-                    let username_label = NSTextField::labelWithString(
-                        &NSString::from_str(credential.username()),
+                    };
+                    let image_view = NSImageView::imageViewWithImage(
+                        &NSImage::symbol_or(credential.icon(), "key", &translation::_g("Icon")),
                         self.mtm(),
                     );
-                    username_label.setFont(Some(&NSFont::systemFontOfSize(
-                        NSFont::smallSystemFontSize(),
-                    )));
-                    username_label.setTextColor(Some(&NSColor::secondaryLabelColor()));
-                    username_label.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
-                    username_label.setContentCompressionResistancePriority_forOrientation(
+                    let name_label =
+                        NSTextField::labelWithString(&NSString::from_str(&name), self.mtm());
+                    name_label.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
+                    name_label.setContentCompressionResistancePriority_forOrientation(
                         NSLayoutPriorityDefaultLow,
                         NSLayoutConstraintOrientation::Horizontal,
                     );
-                    labels.addArrangedSubview(&username_label);
-                }
-                let cell = NSTableCellView::new(self.mtm());
-                for subview in [&*image_view as &NSView, &labels] {
-                    subview.setTranslatesAutoresizingMaskIntoConstraints(false);
-                    cell.addSubview(subview);
-                }
-                unsafe { cell.setImageView(Some(&image_view)) };
-                unsafe { cell.setTextField(Some(&name_label)) };
-                for constraint in [
-                    image_view
-                        .centerYAnchor()
-                        .constraintEqualToAnchor(&cell.centerYAnchor()),
-                    image_view
-                        .leadingAnchor()
-                        .constraintEqualToAnchor_constant(&cell.leadingAnchor(), 2.0),
-                    image_view.widthAnchor().constraintEqualToConstant(20.0),
-                    labels
-                        .centerYAnchor()
-                        .constraintEqualToAnchor(&cell.centerYAnchor()),
-                    labels
-                        .leadingAnchor()
-                        .constraintEqualToAnchor_constant(&image_view.trailingAnchor(), 8.0),
-                    labels
-                        .trailingAnchor()
-                        .constraintEqualToAnchor_constant(&cell.trailingAnchor(), -2.0),
-                ] {
-                    constraint.setActive(true);
-                }
-                Some(Retained::into_super(cell))
-            } else {
-                None
-            }
+                    let labels = NSStackView::stackViewWithViews(
+                        &NSArray::from_slice(&[&*name_label as &NSView]),
+                        self.mtm(),
+                    );
+                    labels.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
+                    labels.setAlignment(NSLayoutAttribute::Leading);
+                    labels.setSpacing(1.0);
+                    if !credential.username().is_empty() {
+                        let username_label = NSTextField::labelWithString(
+                            &NSString::from_str(credential.username()),
+                            self.mtm(),
+                        );
+                        username_label.setFont(Some(&NSFont::systemFontOfSize(
+                            NSFont::smallSystemFontSize(),
+                        )));
+                        username_label.setTextColor(Some(&NSColor::secondaryLabelColor()));
+                        username_label.setLineBreakMode(NSLineBreakMode::ByTruncatingTail);
+                        username_label.setContentCompressionResistancePriority_forOrientation(
+                            NSLayoutPriorityDefaultLow,
+                            NSLayoutConstraintOrientation::Horizontal,
+                        );
+                        labels.addArrangedSubview(&username_label);
+                    }
+                    let cell = NSTableCellView::new(self.mtm());
+                    for subview in [&*image_view as &NSView, &labels] {
+                        subview.setTranslatesAutoresizingMaskIntoConstraints(false);
+                        cell.addSubview(subview);
+                    }
+                    unsafe { cell.setImageView(Some(&image_view)) };
+                    unsafe { cell.setTextField(Some(&name_label)) };
+                    for constraint in [
+                        image_view
+                            .centerYAnchor()
+                            .constraintEqualToAnchor(&cell.centerYAnchor()),
+                        image_view
+                            .leadingAnchor()
+                            .constraintEqualToAnchor_constant(&cell.leadingAnchor(), 2.0),
+                        image_view.widthAnchor().constraintEqualToConstant(20.0),
+                        labels
+                            .centerYAnchor()
+                            .constraintEqualToAnchor(&cell.centerYAnchor()),
+                        labels
+                            .leadingAnchor()
+                            .constraintEqualToAnchor_constant(&image_view.trailingAnchor(), 8.0),
+                        labels
+                            .trailingAnchor()
+                            .constraintEqualToAnchor_constant(&cell.trailingAnchor(), -2.0),
+                    ] {
+                        constraint.setActive(true);
+                    }
+                    Retained::into_super(cell)
+                })
         }
     }
 
@@ -591,7 +554,9 @@ define_class!(
                     && credential_view_controller.is_saving()
                 {
                     credential_view_controller.close_after_save();
-                } else if sheet.attachedSheet().is_none() {
+                    return;
+                }
+                if sheet.attachedSheet().is_none() {
                     parent.endSheet(&sheet);
                 }
             }
@@ -599,7 +564,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             let heading = NSTextField::labelWithString(
                 &NSString::from_str(&translation::_g("Keyring")),
                 self.mtm(),
@@ -615,10 +579,10 @@ define_class!(
             );
             let search_field = NSSearchField::new(self.mtm());
             search_field.setPlaceholderString(Some(&NSString::from_str(&translation::_g(
-                "Search credentials…",
+                "Search credentials\u{2026}",
             ))));
             search_field.setSendsSearchStringImmediately(true);
-            search_field.set_target_action(target, sel!(searchChanged:));
+            search_field.set_target_action(self, sel!(searchChanged:));
             let table_view = NSTableView::new(self.mtm());
             let column = NSTableColumn::initWithIdentifier(
                 NSTableColumn::alloc(self.mtm()),
@@ -646,18 +610,21 @@ define_class!(
                         NSImage::symbol_or("minus", "key", &translation::_g("Remove")),
                     ]),
                     NSSegmentSwitchTracking::Momentary,
-                    Some(target),
+                    Some(self),
                     Some(sel!(addOrRemoveCredential:)),
                     self.mtm(),
                 )
             };
-            let credential_view_controller = CredentialViewController::new(self.mtm());
+            let this = CredentialViewController::alloc(self.mtm())
+                .set_ivars(CredentialViewControllerIvars::default());
+            let credential_view_controller: Retained<CredentialViewController> =
+                unsafe { msg_send![super(this), init] };
             self.addChildViewController(&credential_view_controller);
             let detail_view = credential_view_controller.view();
             let done_button = unsafe {
                 NSButton::buttonWithTitle_target_action(
                     &NSString::from_str(&translation::_g("Done")),
-                    Some(target),
+                    Some(self),
                     Some(sel!(done:)),
                     self.mtm(),
                 )
@@ -716,6 +683,10 @@ define_class!(
                 no_results_label
                     .centerYAnchor()
                     .constraintEqualToAnchor(&scroll_view.centerYAnchor()),
+            ] {
+                constraint.setActive(true);
+            }
+            for constraint in [
                 form_box
                     .topAnchor()
                     .constraintEqualToAnchor(&search_field.topAnchor()),
@@ -775,7 +746,7 @@ define_class!(
         }
 
         #[unsafe(method(viewDidAppear))]
-        fn on_view_did_appear(&self) {
+        fn view_did_appear(&self) {
             let _: () = unsafe { msg_send![super(self), viewDidAppear] };
             self.show_details();
         }
@@ -783,20 +754,15 @@ define_class!(
 );
 
 impl CredentialViewController {
-    fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let this = Self::alloc(mtm).set_ivars(CredentialViewControllerIvars::default());
-        unsafe { msg_send![super(this), init] }
-    }
-
-    fn close_after_save(&self) {
+    pub fn close_after_save(&self) {
         self.ivars().closing.set(true);
     }
 
-    fn discard_draft(&self) {
+    pub fn discard_draft(&self) {
         self.ivars().draft.set(false);
     }
 
-    fn draft_name(&self) -> Option<String> {
+    pub fn draft_name(&self) -> Option<String> {
         self.ivars()
             .name_field
             .get()
@@ -804,79 +770,44 @@ impl CredentialViewController {
             .filter(|name| !name.is_empty() && self.is_draft())
     }
 
-    fn icon_name(&self) -> Option<String> {
+    pub fn icon_name(&self) -> Option<String> {
         self.ivars()
             .icon_picker
             .get()
             .map(|icon_picker| icon_picker.icon_name())
     }
 
-    fn is_draft(&self) -> bool {
+    pub fn is_draft(&self) -> bool {
         self.ivars().draft.get()
     }
 
-    fn is_saving(&self) -> bool {
+    pub fn is_saving(&self) -> bool {
         self.ivars().saving.get()
     }
 
-    fn save(&self, credential: Credential) {
-        let mut written = credential.clone();
-        written.set_password("");
-        let parent = self.parentViewController();
-        let keyring_view_controller = parent
-            .as_ref()
-            .and_then(|parent| parent.downcast_ref::<KeyringViewController>());
-        match keyring::update(&written) {
-            Ok(()) => {
-                let name = credential.name().to_owned();
-                *self.ivars().credential.borrow_mut() = Some(credential);
-                if let Some(keyring_view_controller) = keyring_view_controller {
-                    keyring_view_controller.show_saved(name, false);
-                }
-            }
-            Err(error) => {
-                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
-                if let Some(keyring_view_controller) = keyring_view_controller {
-                    *self.ivars().credential.borrow_mut() = None;
-                    keyring_view_controller.reload();
-                }
-            }
-        }
-    }
-
-    fn save_draft(&self) {
-        if self.is_draft()
-            && let Some(icon_picker) = self.ivars().icon_picker.get()
+    pub fn set_enabled(&self, enabled: bool) {
+        if let Some(icon_picker) = self.ivars().icon_picker.get()
             && let Some(name_field) = self.ivars().name_field.get()
             && let Some(note_view) = self.ivars().note_view.get()
             && let Some(password_field) = self.ivars().password_field.get()
+            && let Some(plain_password_field) = self.ivars().plain_password_field.get()
+            && let Some(reveal_button) = self.ivars().reveal_button.get()
             && let Some(url_field) = self.ivars().url_field.get()
             && let Some(username_field) = self.ivars().username_field.get()
         {
-            let name = name_field.stringValue().to_string().trim().to_owned();
-            let password = password_field.stringValue().to_string();
-            if !name.is_empty()
-                && !password.trim().is_empty()
-                && !self
-                    .ivars()
-                    .taken_names
-                    .borrow()
-                    .contains(&name.to_lowercase())
-            {
-                let mut credential = Credential::new(
-                    name,
-                    url_field.stringValue().to_string().trim(),
-                    username_field.stringValue().to_string(),
-                    password,
-                );
-                credential.set_icon(icon_picker.icon_name());
-                credential.set_note(note_view.string().to_string());
-                self.save_password(credential);
-            }
+            icon_picker.setEnabled(enabled);
+            name_field.setEnabled(enabled);
+            note_view.setEditable(enabled);
+            note_view.setSelectable(enabled);
+            password_field.setEnabled(enabled);
+            plain_password_field.setEnabled(enabled);
+            reveal_button.setEnabled(enabled);
+            url_field.setEnabled(enabled);
+            username_field.setEnabled(enabled);
         }
     }
 
-    fn save_password(&self, credential: Credential) {
+    fn save(&self, credential: Credential) {
         if !self.is_saving() {
             let added = self.is_draft();
             if !added {
@@ -886,8 +817,7 @@ impl CredentialViewController {
             self.ivars().saving.set(true);
             if let Some(keyring_view_controller) = self
                 .parentViewController()
-                .as_ref()
-                .and_then(|parent| parent.downcast_ref::<KeyringViewController>())
+                .and_then(|parent| parent.downcast::<KeyringViewController>().ok())
             {
                 keyring_view_controller.set_busy(true);
             }
@@ -910,21 +840,14 @@ impl CredentialViewController {
                     .find(|field| field.currentEditor().is_some());
                     this.set_enabled(false);
                     DispatchQueue::run_blocking(
-                        move || {
-                            if added {
-                                (keyring::add(&credential), credential)
-                            } else {
-                                (keyring::update(&credential), credential)
-                            }
-                        },
-                        move |(result, credential), mtm| {
+                        move || (keyring::save(&credential), keyring::all(), credential),
+                        move |(result, credentials, credential), mtm| {
                             this.set_enabled(true);
                             this.ivars().saving.set(false);
-                            let parent = this.parentViewController();
-                            let keyring_view_controller = parent
-                                .as_ref()
-                                .and_then(|parent| parent.downcast_ref::<KeyringViewController>());
-                            if let Some(keyring_view_controller) = keyring_view_controller {
+                            let keyring_view_controller = this
+                                .parentViewController()
+                                .and_then(|parent| parent.downcast::<KeyringViewController>().ok());
+                            if let Some(ref keyring_view_controller) = keyring_view_controller {
                                 keyring_view_controller.set_busy(false);
                             }
                             match result {
@@ -941,7 +864,11 @@ impl CredentialViewController {
                                         if let Some(keyring_view_controller) =
                                             keyring_view_controller
                                         {
-                                            keyring_view_controller.show_saved(name, added);
+                                            keyring_view_controller.show_saved(
+                                                name,
+                                                added,
+                                                credentials,
+                                            );
                                         }
                                     }
                                 }
@@ -954,7 +881,7 @@ impl CredentialViewController {
                                             this.validate();
                                         } else {
                                             *this.ivars().credential.borrow_mut() = None;
-                                            keyring_view_controller.reload();
+                                            keyring_view_controller.reload(credentials);
                                         }
                                     }
                                 }
@@ -972,46 +899,66 @@ impl CredentialViewController {
         }
     }
 
-    fn set_enabled(&self, enabled: bool) {
-        if let Some(icon_picker) = self.ivars().icon_picker.get()
+    fn save_draft(&self) {
+        if self.is_draft()
+            && let Some(icon_picker) = self.ivars().icon_picker.get()
             && let Some(name_field) = self.ivars().name_field.get()
             && let Some(note_view) = self.ivars().note_view.get()
             && let Some(password_field) = self.ivars().password_field.get()
-            && let Some(plain_password_field) = self.ivars().plain_password_field.get()
-            && let Some(reveal_button) = self.ivars().reveal_button.get()
             && let Some(url_field) = self.ivars().url_field.get()
             && let Some(username_field) = self.ivars().username_field.get()
         {
-            icon_picker.setEnabled(enabled);
-            name_field.setEnabled(enabled);
-            note_view.setEditable(enabled);
-            note_view.setSelectable(enabled);
-            password_field.setEnabled(enabled);
-            plain_password_field.setEnabled(enabled);
-            reveal_button.setEnabled(enabled);
-            url_field.setEnabled(enabled);
-            username_field.setEnabled(enabled);
+            let mut credential = Credential::new(
+                name_field.stringValue().to_string().trim(),
+                url_field.stringValue().to_string().trim(),
+                username_field.stringValue().to_string(),
+                password_field.stringValue().to_string(),
+            );
+            credential.set_icon(icon_picker.icon_name());
+            credential.set_note(note_view.string().to_string());
+            if keyring::validate(&credential).is_ok() {
+                self.save(credential);
+            }
         }
     }
 
-    fn show_credential(&self, credential: Option<&Credential>, taken_names: Vec<String>) {
+    fn save_edited_details(&self) {
+        let current = self.ivars().credential.borrow().clone();
+        if let Some(current) = current
+            && let Some(name_field) = self.ivars().name_field.get()
+            && let Some(note_view) = self.ivars().note_view.get()
+            && let Some(url_field) = self.ivars().url_field.get()
+            && let Some(username_field) = self.ivars().username_field.get()
+        {
+            let mut credential = current.clone();
+            credential.set_name(name_field.stringValue().to_string().trim());
+            if matches!(
+                keyring::validate(&credential),
+                Err(keyring::Error::EmptyName | keyring::Error::NameTaken)
+            ) {
+                credential.set_name(current.name());
+            }
+            credential.set_note(note_view.string().to_string());
+            credential.set_url(url_field.stringValue().to_string().trim());
+            credential.set_username(username_field.stringValue().to_string());
+            if credential.name() != current.name()
+                || credential.note() != current.note()
+                || credential.url() != current.url()
+                || credential.username() != current.username()
+            {
+                self.save(credential);
+            }
+        }
+    }
+
+    fn show_credential(&self, credential: Option<&Credential>) {
         if let Some(created_label) = self.ivars().created_label.get()
             && let Some(date_rows) = self.ivars().date_rows.get()
             && let Some(modified_label) = self.ivars().modified_label.get()
-            && let Some(password_field) = self.ivars().password_field.get()
-            && let Some(plain_password_field) = self.ivars().plain_password_field.get()
         {
             let is_current =
                 !self.is_draft() && self.ivars().credential.borrow().as_ref() == credential;
-            let password = self
-                .ivars()
-                .credential
-                .borrow()
-                .as_ref()
-                .filter(|_| is_current)
-                .map(|current| current.password().to_owned());
             self.ivars().draft.set(false);
-            *self.ivars().taken_names.borrow_mut() = taken_names;
             let Some(credential) = credential else {
                 *self.ivars().credential.borrow_mut() = None;
                 for row in date_rows {
@@ -1021,9 +968,7 @@ impl CredentialViewController {
                 self.set_enabled(false);
                 return;
             };
-            let mut shown = credential.clone();
-            shown.set_password(password.unwrap_or_default());
-            *self.ivars().credential.borrow_mut() = Some(shown);
+            *self.ivars().credential.borrow_mut() = Some(credential.clone());
             for row in date_rows {
                 row.setHidden(false);
             }
@@ -1035,57 +980,15 @@ impl CredentialViewController {
             }
             self.show_fields(credential);
             self.set_enabled(true);
-            password_field.setEnabled(false);
-            plain_password_field.setEnabled(false);
-            let id = credential.id().to_owned();
-            let loaded_id = id.clone();
-            let this = self.retain();
-            DispatchQueue::run_blocking(
-                move || match keyring::get(&id) {
-                    Ok(credential) => Ok(credential.password().to_owned()),
-                    Err(keyring::Error::NotFound) => Ok(String::new()),
-                    Err(error) => Err(error),
-                },
-                move |result, mtm| {
-                    if this
-                        .ivars()
-                        .credential
-                        .borrow()
-                        .as_ref()
-                        .is_some_and(|current| current.id() == loaded_id)
-                        && let Some(password_field) = this.ivars().password_field.get()
-                        && let Some(plain_password_field) = this.ivars().plain_password_field.get()
-                        && password_field.stringValue().is_empty()
-                    {
-                        match result {
-                            Ok(password) => {
-                                password_field.setStringValue(&NSString::from_str(&password));
-                                plain_password_field.setStringValue(&NSString::from_str(&password));
-                                if let Some(current) = this.ivars().credential.borrow_mut().as_mut()
-                                {
-                                    current.set_password(password);
-                                }
-                                password_field.setEnabled(true);
-                                plain_password_field.setEnabled(true);
-                            }
-                            Err(error) => {
-                                ErrorAlert::new(&error, mtm).run(this.view().window().as_deref());
-                            }
-                        }
-                    }
-                },
-                self.mtm(),
-            );
         }
     }
 
-    fn show_draft(&self, taken_names: Vec<String>) {
+    fn show_draft(&self) {
         if let Some(date_rows) = self.ivars().date_rows.get()
             && let Some(name_field) = self.ivars().name_field.get()
         {
             self.ivars().draft.set(true);
             *self.ivars().credential.borrow_mut() = None;
-            *self.ivars().taken_names.borrow_mut() = taken_names;
             for row in date_rows {
                 row.setHidden(true);
             }
@@ -1110,8 +1013,8 @@ impl CredentialViewController {
             icon_picker.set_icon_name(credential.icon());
             name_field.setStringValue(&NSString::from_str(credential.name()));
             note_view.setString(&NSString::from_str(credential.note()));
-            password_field.setStringValue(ns_string!(""));
-            plain_password_field.setStringValue(ns_string!(""));
+            password_field.setStringValue(&NSString::from_str(credential.password()));
+            plain_password_field.setStringValue(&NSString::from_str(credential.password()));
             password_field.setHidden(false);
             plain_password_field.setHidden(true);
             reveal_button.setImage(Some(&NSImage::symbol_or(
@@ -1133,18 +1036,21 @@ impl CredentialViewController {
             && let Some(url_field) = self.ivars().url_field.get()
             && let Some(username_field) = self.ivars().username_field.get()
         {
-            let name = name_field.stringValue().to_string().trim().to_lowercase();
-            let name_taken = self.ivars().taken_names.borrow().contains(&name);
+            let name = name_field.stringValue().to_string().trim().to_owned();
             let password = password_field.stringValue().to_string();
+            let mut credential = self.ivars().credential.borrow().clone().unwrap_or_default();
+            credential.set_name(name.as_str());
+            credential.set_password(password.as_str());
+            let result = keyring::validate(&credential);
+            let name_taken = matches!(result, Err(keyring::Error::NameTaken));
             error_row.setHidden(!name_taken);
             if let Some(keyring_view_controller) = self
                 .parentViewController()
-                .as_ref()
-                .and_then(|parent| parent.downcast_ref::<KeyringViewController>())
+                .and_then(|parent| parent.downcast::<KeyringViewController>().ok())
             {
                 keyring_view_controller.set_done_enabled(
                     !self.is_draft()
-                        || (!name.is_empty() && !name_taken && !password.trim().is_empty())
+                        || result.is_ok()
                         || (name.is_empty()
                             && password.trim().is_empty()
                             && note_view.string().to_string().trim().is_empty()
@@ -1169,20 +1075,32 @@ impl KeyringViewController {
         unsafe { msg_send![super(this), init] }
     }
 
+    pub fn set_busy(&self, busy: bool) {
+        if let Some(done_button) = self.ivars().done_button.get()
+            && let Some(list_control) = self.ivars().list_control.get()
+            && let Some(search_field) = self.ivars().search_field.get()
+            && let Some(table_view) = self.ivars().table_view.get()
+        {
+            done_button.setEnabled(!busy);
+            list_control.setEnabled(!busy);
+            search_field.setEnabled(!busy);
+            table_view.setEnabled(!busy);
+        }
+    }
+
+    pub fn set_done_enabled(&self, enabled: bool) {
+        if let Some(done_button) = self.ivars().done_button.get() {
+            done_button.setEnabled(enabled);
+        }
+    }
+
     fn add_credential(&self) {
         if let Some(credential_view_controller) = self.ivars().credential_view_controller.get() {
             *self.ivars().selected.borrow_mut() = None;
             if let Some(search_field) = self.ivars().search_field.get() {
                 search_field.setStringValue(ns_string!(""));
             }
-            let taken_names = self
-                .ivars()
-                .credentials
-                .borrow()
-                .iter()
-                .map(|credential| credential.name().to_lowercase())
-                .collect();
-            credential_view_controller.show_draft(taken_names);
+            credential_view_controller.show_draft();
             self.reload_table();
         }
     }
@@ -1218,7 +1136,7 @@ impl KeyringViewController {
             let alert = NSAlert::new(self.mtm());
             alert.setMessageText(&NSString::from_str(&translation::_g("Remove Credential?")));
             alert.setInformativeText(&NSString::from_str(&translation::_f(
-                "“{0}” will be removed.",
+                "\u{201C}{0}\u{201D} will be removed.",
                 &[&credential.name()],
             )));
             let remove_button =
@@ -1233,31 +1151,30 @@ impl KeyringViewController {
                 &window,
                 Some(&RcBlock::new(move |response| {
                     if response == NSAlertFirstButtonReturn {
-                        let id = credential.id().to_owned();
                         this.set_busy(true);
                         if let Some(controller) = this.ivars().credential_view_controller.get() {
                             controller.set_enabled(false);
                         }
+                        let mtm = this.mtm();
+                        let this = this.retain();
+                        let id = credential.id().to_owned();
                         DispatchQueue::run_blocking(
-                            move || keyring::remove(&id),
-                            {
-                                let this = this.clone();
-                                move |result, mtm| {
-                                    this.set_busy(false);
-                                    if let Some(controller) =
-                                        this.ivars().credential_view_controller.get()
-                                    {
-                                        controller.set_enabled(true);
-                                    }
-                                    if let Err(error) = result {
-                                        ErrorAlert::new(&error, mtm)
-                                            .run(this.view().window().as_deref());
-                                    }
-                                    *this.ivars().selected.borrow_mut() = None;
-                                    this.reload();
+                            move || (keyring::remove(&id), keyring::all()),
+                            move |(result, credentials), mtm| {
+                                this.set_busy(false);
+                                if let Some(controller) =
+                                    this.ivars().credential_view_controller.get()
+                                {
+                                    controller.set_enabled(true);
                                 }
+                                if let Err(error) = result {
+                                    ErrorAlert::new(&error, mtm)
+                                        .run(this.view().window().as_deref());
+                                }
+                                *this.ivars().selected.borrow_mut() = None;
+                                this.reload(credentials);
                             },
-                            this.mtm(),
+                            mtm,
                         );
                     }
                 })),
@@ -1265,8 +1182,8 @@ impl KeyringViewController {
         }
     }
 
-    fn reload(&self) {
-        match keyring::all() {
+    fn reload(&self, credentials: Result<Vec<Credential>, keyring::Error>) {
+        match credentials {
             Ok(credentials) => *self.ivars().credentials.borrow_mut() = credentials,
             Err(error) => ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref()),
         }
@@ -1287,7 +1204,7 @@ impl KeyringViewController {
                 .borrow()
                 .iter()
                 .enumerate()
-                .filter(|(_, credential)| credential.contains(&search))
+                .filter(|&(_, credential)| credential.contains(&search))
                 .map(|(index, _)| index)
                 .collect();
             let is_empty = self.ivars().credentials.borrow().is_empty();
@@ -1298,46 +1215,27 @@ impl KeyringViewController {
             unsafe { table_view.deselectAll(None) };
             table_view.reloadData();
             let selected = self.ivars().selected.borrow().clone();
-            let row = if credential_view_controller.is_draft() {
+            let selected_row = if credential_view_controller.is_draft() {
                 Some(self.ivars().visible.borrow().len())
             } else {
-                self.ivars().visible.borrow().iter().position(|index| {
+                self.ivars().visible.borrow().iter().position(|&index| {
                     self.ivars()
                         .credentials
                         .borrow()
-                        .get(*index)
+                        .get(index)
                         .map(Credential::name)
                         == selected.as_deref()
                 })
             };
-            if let Some(row) = row {
+            if let Some(row) = selected_row {
                 table_view.selectRowIndexes_byExtendingSelection(
                     &NSIndexSet::indexSetWithIndex(row),
                     false,
                 );
-                table_view.scrollRowToVisible(row as isize);
+                table_view.scrollRowToVisible(isize::try_from(row).unwrap_or_default());
             }
             self.ivars().reloading.set(false);
             self.show_details();
-        }
-    }
-
-    fn set_busy(&self, busy: bool) {
-        if let Some(done_button) = self.ivars().done_button.get()
-            && let Some(list_control) = self.ivars().list_control.get()
-            && let Some(search_field) = self.ivars().search_field.get()
-            && let Some(table_view) = self.ivars().table_view.get()
-        {
-            done_button.setEnabled(!busy);
-            list_control.setEnabled(!busy);
-            search_field.setEnabled(!busy);
-            table_view.setEnabled(!busy);
-        }
-    }
-
-    fn set_done_enabled(&self, enabled: bool) {
-        if let Some(done_button) = self.ivars().done_button.get() {
-            done_button.setEnabled(enabled);
         }
     }
 
@@ -1356,24 +1254,21 @@ impl KeyringViewController {
             let is_draft = credential_view_controller.is_draft();
             list_control.setEnabled_forSegment(credential.is_some() || is_draft, 1);
             if credential.is_some() || !is_draft {
-                let taken_names = self
-                    .ivars()
-                    .credentials
-                    .borrow()
-                    .iter()
-                    .filter(|other| Some(other.name()) != selected.as_deref())
-                    .map(|other| other.name().to_lowercase())
-                    .collect();
-                credential_view_controller.show_credential(credential.as_ref(), taken_names);
+                credential_view_controller.show_credential(credential.as_ref());
             }
         }
     }
 
-    fn show_saved(&self, name: String, added: bool) {
+    fn show_saved(
+        &self,
+        name: String,
+        added: bool,
+        credentials: Result<Vec<Credential>, keyring::Error>,
+    ) {
         if added && let Some(search_field) = self.ivars().search_field.get() {
             search_field.setStringValue(ns_string!(""));
         }
         *self.ivars().selected.borrow_mut() = Some(name);
-        self.reload();
+        self.reload(credentials);
     }
 }

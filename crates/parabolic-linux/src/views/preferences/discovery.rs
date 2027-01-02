@@ -1,13 +1,18 @@
-use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+use crate::controls::error::PrbErrorDialog;
 use adw::{
-    glib::{self, Object, clone},
+    glib::{self, Object},
     prelude::*,
-    subclass::prelude::*,
 };
-use parabolic_core::{audio, config::Configure, discovery, subtitle, translation, video};
+use parabolic_core::{audio, config::Configure, discovery, subtitle, video};
 
 pub mod imp {
-    use super::*;
+    use crate::{controls::error::PrbErrorDialog, helpers::traits::PrbComboRowExt};
+    use adw::{
+        glib::{self, clone},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::{config::Configure, discovery, translation};
 
     #[derive(Debug, Default)]
     pub struct PrbDiscoveryPage;
@@ -28,6 +33,12 @@ pub mod imp {
             page.set_icon_name(Some("edit-find-symbolic"));
             let formats_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Formats"))
+                .build();
+            let media_group = adw::PreferencesGroup::builder()
+                .title(translation::_g("Media"))
+                .build();
+            let advanced_group = adw::PreferencesGroup::builder()
+                .title(translation::_g("Advanced"))
                 .build();
             match discovery::Options::load() {
                 Ok(options) => {
@@ -115,21 +126,6 @@ pub mod imp {
                             .on_include_auto_generated_subtitles_toggled(row.is_active())
                     ));
                     formats_group.add(&auto_subtitles_row);
-                }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
-            }
-            page.add(&formats_group);
-            let media_group = adw::PreferencesGroup::builder()
-                .title(translation::_g("Media"))
-                .build();
-            match discovery::Options::load() {
-                Ok(options) => {
                     let dearrow_row = adw::SwitchRow::builder()
                         .title(translation::_g("Use DeArrow"))
                         .subtitle(translation::_g(
@@ -182,21 +178,6 @@ pub mod imp {
                         move |row| page.on_flatten_playlists_toggled(row.is_active())
                     ));
                     media_group.add(&flatten_row);
-                }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
-            }
-            page.add(&media_group);
-            let advanced_group = adw::PreferencesGroup::builder()
-                .title(translation::_g("Advanced"))
-                .build();
-            match discovery::Options::load() {
-                Ok(options) => {
                     let arguments_row = adw::EntryRow::builder()
                         .title(translation::_g("yt-dlp Arguments"))
                         .tooltip_text(translation::_g(
@@ -219,6 +200,8 @@ pub mod imp {
                     ));
                 }
             }
+            page.add(&formats_group);
+            page.add(&media_group);
             page.add(&advanced_group);
         }
     }
@@ -249,24 +232,24 @@ impl PrbDiscoveryPage {
 
     fn on_include_auto_generated_subtitles_toggled(&self, value: bool) {
         if let Err(error) = discovery::Options::configure(|options| {
-            options.set_include_auto_generated_subtitles(value)
+            options.set_include_auto_generated_subtitles(value);
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_include_media_id_in_title_toggled(&self, value: bool) {
-        if let Err(error) =
-            discovery::Options::configure(|options| options.set_include_media_id_in_title(value))
-        {
+        if let Err(error) = discovery::Options::configure(|options| {
+            options.set_include_media_id_in_title(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_include_super_resolutions_toggled(&self, value: bool) {
-        if let Err(error) =
-            discovery::Options::configure(|options| options.set_include_super_resolutions(value))
-        {
+        if let Err(error) = discovery::Options::configure(|options| {
+            options.set_include_super_resolutions(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
@@ -282,7 +265,7 @@ impl PrbDiscoveryPage {
     fn on_preferred_audio_codec_selected(&self, audio_codec: Option<audio::Codec>) {
         if let Some(audio_codec) = audio_codec
             && let Err(error) = discovery::Options::configure(|options| {
-                options.set_preferred_audio_codec(audio_codec)
+                options.set_preferred_audio_codec(audio_codec);
             })
         {
             PrbErrorDialog::new(&error).present(Some(self));
@@ -292,7 +275,7 @@ impl PrbDiscoveryPage {
     fn on_preferred_frame_rate_selected(&self, frame_rate: Option<video::FrameRate>) {
         if let Some(frame_rate) = frame_rate
             && let Err(error) = discovery::Options::configure(|options| {
-                options.set_preferred_frame_rate(frame_rate)
+                options.set_preferred_frame_rate(frame_rate);
             })
         {
             PrbErrorDialog::new(&error).present(Some(self));
@@ -302,7 +285,7 @@ impl PrbDiscoveryPage {
     fn on_preferred_subtitle_format_selected(&self, subtitle_format: Option<subtitle::Type>) {
         if let Some(subtitle_format) = subtitle_format
             && let Err(error) = discovery::Options::configure(|options| {
-                options.set_preferred_subtitle_format(subtitle_format)
+                options.set_preferred_subtitle_format(subtitle_format);
             })
         {
             PrbErrorDialog::new(&error).present(Some(self));
@@ -312,7 +295,7 @@ impl PrbDiscoveryPage {
     fn on_preferred_video_codec_selected(&self, video_codec: Option<video::Codec>) {
         if let Some(video_codec) = video_codec
             && let Err(error) = discovery::Options::configure(|options| {
-                options.set_preferred_video_codec(video_codec)
+                options.set_preferred_video_codec(video_codec);
             })
         {
             PrbErrorDialog::new(&error).present(Some(self));

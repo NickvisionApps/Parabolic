@@ -24,7 +24,7 @@ pub struct Record {
 }
 
 impl Record {
-    pub fn new(id: u32, entry: download::Entry) -> Self {
+    pub const fn new(id: u32, entry: download::Entry) -> Self {
         Self {
             credential_required: entry.credential().is_some(),
             entry,
@@ -32,7 +32,7 @@ impl Record {
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             credential_required: row.get(2)?,
             entry: serde_json::from_value(row.get(1)?).or_else(|error| {
@@ -46,49 +46,25 @@ impl Record {
         })
     }
 
-    pub fn credential_required(&self) -> bool {
+    pub const fn credential_required(&self) -> bool {
         self.credential_required
     }
 
-    fn set_credential_required(&mut self, value: bool) {
+    pub const fn set_credential_required(&mut self, value: bool) {
         self.credential_required = value;
     }
 
-    pub fn entry(&self) -> &download::Entry {
+    pub const fn entry(&self) -> &download::Entry {
         &self.entry
     }
 
-    fn entry_mut(&mut self) -> &mut download::Entry {
+    pub const fn entry_mut(&mut self) -> &mut download::Entry {
         &mut self.entry
     }
 
-    pub fn id(&self) -> u32 {
+    pub const fn id(&self) -> u32 {
         self.id
     }
-}
-
-pub fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record))
-}
-
-pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
-    if records.is_empty() {
-        return Ok(());
-    }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    for record in records {
-        transaction.execute(
-            "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
-            params![
-                record.id(),
-                serde_json::to_value(record.entry())?,
-                record.credential_required()
-            ],
-        )?;
-    }
-    transaction.commit()?;
-    Ok(())
 }
 
 pub fn all() -> Result<Vec<Record>, Error> {
@@ -119,15 +95,12 @@ pub fn get(id: u32) -> Result<Record, Error> {
             .entry()
             .credential()
             .map(|credential| credential.id().to_owned())
+        && let Some(credential) = keyring::all()?.into_iter().find(|credential| {
+            credential.id() == credential_id && !credential.password().is_empty()
+        })
     {
-        match keyring::get(&credential_id) {
-            Ok(credential) => {
-                record.entry_mut().set_credential(Some(credential));
-                record.set_credential_required(false);
-            }
-            Err(keyring::Error::NotFound) => {}
-            Err(error) => return Err(error.into()),
-        }
+        record.entry_mut().set_credential(Some(credential));
+        record.set_credential_required(false);
     }
     Ok(record)
 }
@@ -147,6 +120,30 @@ pub fn remove_all(ids: &[u32]) -> Result<(), Error> {
     let transaction = connection.transaction()?;
     for id in ids {
         transaction.execute("DELETE FROM recovery WHERE id = ?", params![id])?;
+    }
+    transaction.commit()?;
+    Ok(())
+}
+
+pub fn save(record: &Record) -> Result<(), Error> {
+    save_all(slice::from_ref(record))
+}
+
+pub fn save_all(records: &[Record]) -> Result<(), Error> {
+    if records.is_empty() {
+        return Ok(());
+    }
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
+    for record in records {
+        transaction.execute(
+            "INSERT OR REPLACE INTO recovery (id, entry, credential_required) VALUES (?, ?, ?)",
+            params![
+                record.id(),
+                serde_json::to_value(record.entry())?,
+                record.credential_required() || record.entry().credential().is_some()
+            ],
+        )?;
     }
     transaction.commit()?;
     Ok(())

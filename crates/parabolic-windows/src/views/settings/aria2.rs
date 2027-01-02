@@ -2,6 +2,7 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     aria2,
     config::{self, Configure},
@@ -33,7 +34,7 @@ impl Aria2View {
     fn on_max_connections_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = aria2::Options::configure(|options| {
-                options.set_max_connections_per_server(value as i32)
+                options.set_max_connections_per_server(value.round().to_i32().unwrap_or_default());
             })
             .err();
         }
@@ -41,8 +42,10 @@ impl Aria2View {
 
     fn on_min_split_size_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error =
-                aria2::Options::configure(|options| options.set_min_split_size(value as i32)).err();
+            self.error = aria2::Options::configure(|options| {
+                options.set_min_split_size(value.round().to_i32().unwrap_or_default());
+            })
+            .err();
         }
     }
 
@@ -65,7 +68,7 @@ impl Component for Aria2View {
         match message {
             Aria2ViewMessage::DialogClosed => self.on_dialog_closed(),
             Aria2ViewMessage::MaxConnectionsChanged(value) => {
-                self.on_max_connections_changed(value)
+                self.on_max_connections_changed(value);
             }
             Aria2ViewMessage::MinSplitSizeChanged(value) => self.on_min_split_size_changed(value),
             Aria2ViewMessage::UseAriaToggled(value) => self.on_use_aria_toggled(value),
@@ -107,8 +110,8 @@ impl Component for Aria2View {
                                         .spin_button_placement_mode(
                                             NumberBoxSpinButtonPlacementMode::Inline,
                                         )
-                                        .minimum(1.0)
-                                        .maximum(16.0)
+                                        .minimum(f64::from(*aria2::MAX_CONNECTIONS_RANGE.start()))
+                                        .maximum(f64::from(*aria2::MAX_CONNECTIONS_RANGE.end()))
                                         .small_change(1.0)
                                         .value(f64::from(options.max_connections_per_server()))
                                         .on_value_changed(
@@ -134,8 +137,8 @@ impl Component for Aria2View {
                                         .spin_button_placement_mode(
                                             NumberBoxSpinButtonPlacementMode::Inline,
                                         )
-                                        .minimum(1.0)
-                                        .maximum(1024.0)
+                                        .minimum(f64::from(*aria2::MIN_SPLIT_SIZE_RANGE.start()))
+                                        .maximum(f64::from(*aria2::MIN_SPLIT_SIZE_RANGE.end()))
                                         .small_change(1.0)
                                         .value(f64::from(options.min_split_size()))
                                         .on_value_changed(

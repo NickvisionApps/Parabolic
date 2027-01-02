@@ -5,7 +5,7 @@ use crate::{
     },
     helpers::traits::NSButtonExt,
 };
-use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, runtime::AnyObject, sel};
+use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
 use objc2_app_kit::{NSApplication, NSButton, NSControlStateValueOn, NSViewController};
 use objc2_foundation::{MainThreadMarker, NSObjectProtocol};
 use parabolic_core::{config::Configure, translation, update};
@@ -21,20 +21,19 @@ define_class!(
     impl UpdateViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match update::Options::load() {
                 Ok(options) => {
                     let automatically_check_for_updates_checkbox = NSButton::checkbox(
                         &translation::_g("Automatically Check for Updates"),
                         options.automatically_check_for_updates(),
-                        target,
+                        self,
                         sel!(automaticallyCheckForUpdatesChanged:),
                         self.mtm(),
                     );
                     let allow_preview_updates_checkbox = NSButton::checkbox(
                         &translation::_g("Allow Preview Updates"),
                         options.allow_preview_updates(),
-                        target,
+                        self,
                         sel!(allowPreviewUpdatesChanged:),
                         self.mtm(),
                     );
@@ -55,7 +54,7 @@ define_class!(
                         ],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -63,7 +62,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -71,7 +70,7 @@ define_class!(
         #[unsafe(method(allowPreviewUpdatesChanged:))]
         fn on_allow_preview_updates_changed(&self, sender: &NSButton) {
             if let Err(error) = update::Options::configure(|options| {
-                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn)
+                options.set_allow_preview_updates(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }

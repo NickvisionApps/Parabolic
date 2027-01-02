@@ -32,6 +32,9 @@ jobs:
             ffmpeg: win64
             deno: x86_64
             ytdlp: ""
+            ytdlp_sha256: 4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6
+            ffmpeg_sha256: 09f222b108e971bc9da1b045fb288b42067df26727a74ca68e6897b4a14357bd
+            deno_sha256: a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d
           - arch: arm64
             runner: windows-11-arm
             subsys: clangarm64
@@ -39,6 +42,9 @@ jobs:
             ffmpeg: winarm64
             deno: aarch64
             ytdlp: _arm64
+            ytdlp_sha256: 3d672ebda85418e572033f6239c9f93f1c93b0db4f85460a84e62333e3e2a229
+            ffmpeg_sha256: 4ed477b111f5990376f443dedbb62f88ccb30e19f6fd7236965bfe4f0f69270e
+            deno_sha256: e596785f62cff5b634258f31b09bb13dc4ed5d545e8a6daad387d48821ca009f
     runs-on: ${{ matrix.variant.runner }}
     steps:
       - uses: actions/checkout@v7
@@ -67,6 +73,10 @@ jobs:
           Invoke-WebRequest https://github.com/Elypha/aria2-mod/releases/download/aria2c-1.37.0-b4fd7cb-20251126/aria2c-windows-x86_64-wintls.zip -OutFile aria2.zip
           Invoke-WebRequest https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-22-12-44/ffmpeg-n9.1-55-g7b14643730-${{ matrix.variant.ffmpeg }}-gpl-9.1.zip -OutFile ffmpeg.zip
           Invoke-WebRequest https://github.com/denoland/deno/releases/download/v2.9.10/deno-${{ matrix.variant.deno }}-pc-windows-msvc.zip -OutFile deno.zip
+          if ((Get-FileHash yt-dlp.exe).Hash -ne '${{ matrix.variant.ytdlp_sha256 }}') { throw 'Checksum mismatch: yt-dlp.exe' }
+          if ((Get-FileHash aria2.zip).Hash -ne '691ad8102cc4f00010ae6d8b2815a5e19fb70e0f0a95f38d0bfd206149dfe002') { throw 'Checksum mismatch: aria2.zip' }
+          if ((Get-FileHash ffmpeg.zip).Hash -ne '${{ matrix.variant.ffmpeg_sha256 }}') { throw 'Checksum mismatch: ffmpeg.zip' }
+          if ((Get-FileHash deno.zip).Hash -ne '${{ matrix.variant.deno_sha256 }}') { throw 'Checksum mismatch: deno.zip' }
           Expand-Archive -Force 'aria2.zip'
           Expand-Archive -Force 'ffmpeg.zip'
           Expand-Archive -Force 'deno.zip'

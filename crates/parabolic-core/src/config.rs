@@ -1,7 +1,6 @@
 use crate::database;
 use rusqlite::{OptionalExtension, params};
 use serde::{Serialize, de::DeserializeOwned};
-use serde_json::Value;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -37,10 +36,6 @@ pub trait Configure: Default + DeserializeOwned + Serialize {
         }
     }
 
-    fn saved() -> Result<(), Error> {
-        Ok(())
-    }
-
     fn try_configure<E: From<Error>>(
         change: impl FnOnce(&mut Self) -> Result<(), E>,
     ) -> Result<(), E> {
@@ -53,14 +48,6 @@ pub trait Configure: Default + DeserializeOwned + Serialize {
                 params![Self::KEY, serde_json::to_value(options).map_err(Error::from)?],
             )
             .map_err(Error::from)?;
-        Ok(Self::saved()?)
+        Ok(())
     }
-}
-
-pub fn all_rows() -> Result<Vec<(String, Value)>, Error> {
-    let connection = database::connect()?;
-    let mut statement = connection.prepare("SELECT key, value FROM config ORDER BY key")?;
-    Ok(statement
-        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
-        .collect::<Result<_, _>>()?)
 }

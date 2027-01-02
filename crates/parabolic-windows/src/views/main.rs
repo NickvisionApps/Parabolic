@@ -12,13 +12,13 @@ use crate::{
 use parabolic_core::{
     app,
     config::Configure,
-    deno, process,
+    debug, deno, process,
     tours::{self, Tour},
     translation, update,
     window::{self, Theme, WindowGeometry},
     ytdlp,
 };
-use std::{env, path::PathBuf, process::Command, rc::Rc};
+use std::{collections::VecDeque, env, fmt::Write, path::PathBuf, process::Command, rc::Rc};
 use windows::{
     ApplicationModel::DataTransfer::{Clipboard, DataPackage},
     Foundation::Uri,
@@ -48,13 +48,13 @@ enum MainViewDialog {
     Debug(String),
     Error(String),
     Loading,
-    UpdateAvailable(Box<update::Info>),
-    UpdateDownloading(Box<update::Info>, u64),
+    UpdateAvailable(Box<update::Release>),
+    UpdateDownloading(Box<update::Release>, u64),
 }
 
 #[derive(Debug)]
 enum MainViewInfoBar {
-    DependencyUpdated(Box<update::Info>),
+    DependencyUpdated(Box<update::Release>),
     UpToDate,
 }
 
@@ -71,8 +71,8 @@ pub enum MainViewMessage {
     NavigationPaneTagChanged(Option<String>),
     NavigationPaneToggleRequested,
     ThemeChanged,
-    UpdateChecked(Option<update::Info>),
-    UpdateDownloaded(Box<update::Info>, PathBuf, process::CancellationToken),
+    UpdateChecked(Option<update::Release>),
+    UpdateDownloaded(Box<update::Release>, PathBuf, process::CancellationToken),
     UpdateDownloadFailed(String, process::CancellationToken),
     UpdateDownloadProgressed(u64, process::CancellationToken),
     UpdateError(String),
@@ -97,7 +97,8 @@ pub struct MainView {
     navigation_current_page: MainViewPage,
     navigation_page_history: Vec<MainViewPage>,
     navigation_pane_open: bool,
-    pending_update: Option<Box<update::Info>>,
+    pending_errors: VecDeque<String>,
+    pending_update: Option<Box<update::Release>>,
     show_legal_disclaimer: bool,
     update_requested: bool,
 }
@@ -113,40 +114,39 @@ impl MainView {
         }
         self.checking_for_updates = true;
         context.spawn_background(|_| match app::check_for_updates() {
-            Ok(info) => MainViewMessage::UpdateChecked(info),
+            Ok(release) => MainViewMessage::UpdateChecked(release),
             Err(error) => MainViewMessage::UpdateError(error.to_string()),
         });
     }
 
     fn complete_changelog_tour(&mut self) {
-        if let Err(error) = tours::complete(Tour::Changelog) {
-            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+        if let Err(error) = Tour::Changelog.complete() {
+            self.show_error(error.to_string());
         }
     }
 
-    fn copy_debugging_information(&mut self, information: String) {
+    fn copy_debugging_information(&mut self, information: &str) {
         if let Err(error) = DataPackage::new().and_then(|package| {
             package.SetText(&HSTRING::from(information))?;
             Clipboard::SetContent(&package).map(|()| {
-                let _ = Clipboard::Flush();
+                Clipboard::Flush().ok();
             })
         }) {
-            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+            self.show_error(error.to_string());
         }
     }
 
-    fn download_update(&mut self, info: Box<update::Info>, context: &ComponentContext<Self>) {
-        let update = info.as_ref().clone();
+    fn download_update(&mut self, release: Box<update::Release>, context: &ComponentContext<Self>) {
+        let update = release.as_ref().clone();
         self.download_token = process::CancellationToken::new();
         let token = self.download_token.clone();
         let completion = context.completion();
         context.spawn_background(move |_| {
-            let progress = completion.clone();
             let progress_token = token.clone();
             match app::download_update(
                 &update,
                 &move |value| {
-                    let _ = progress
+                    _ = completion
                         .clone()
                         .complete(MainViewMessage::UpdateDownloadProgressed(
                             value,
@@ -159,7 +159,7 @@ impl MainView {
                 Err(error) => MainViewMessage::UpdateDownloadFailed(error.to_string(), token),
             }
         });
-        self.dialog = Some(MainViewDialog::UpdateDownloading(info, 0));
+        self.dialog = Some(MainViewDialog::UpdateDownloading(release, 0));
     }
 
     fn go_back(&mut self) {
@@ -169,7 +169,7 @@ impl MainView {
     }
 
     fn on_debugging_information_loaded(&mut self, information: String) {
-        if let Some(MainViewDialog::Loading) = self.dialog {
+        if matches!(self.dialog, Some(MainViewDialog::Loading)) {
             self.dialog = Some(MainViewDialog::Debug(information));
         }
     }
@@ -181,18 +181,18 @@ impl MainView {
     fn on_legal_disclaimer_closed(&mut self, result: ContentDialogResult) {
         self.show_legal_disclaimer = false;
         if result == ContentDialogResult::Primary
-            && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+            && let Err(error) = Tour::LegalDisclaimer.complete()
         {
-            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+            self.show_error(error.to_string());
         }
     }
 
-    fn on_navigation_pane_open_changed(&mut self, open: bool) {
+    const fn on_navigation_pane_open_changed(&mut self, open: bool) {
         self.navigation_pane_open = open;
     }
 
-    fn on_navigation_pane_tag_changed(&mut self, tag: Option<String>) {
-        let page = match tag.as_deref() {
+    fn on_navigation_pane_tag_changed(&mut self, tag: Option<&str>) {
+        let page = match tag {
             Some("home") => MainViewPage::Home,
             Some("keyring") => MainViewPage::Keyring,
             Some("settings") => MainViewPage::Settings,
@@ -206,24 +206,24 @@ impl MainView {
         self.navigation_current_page = page;
     }
 
-    fn on_update_checked(&mut self, info: Option<update::Info>) {
-        if self.update_requested && info.is_none() {
+    fn on_update_checked(&mut self, release: Option<update::Release>) {
+        if self.update_requested && release.is_none() {
             self.info_bar = Some(MainViewInfoBar::UpToDate);
         }
-        self.pending_update = info.map(Box::new);
+        self.pending_update = release.map(Box::new);
         self.checking_for_updates = false;
         self.update_requested = false;
     }
 
-    fn on_update_download_failed(&mut self, error: String, token: process::CancellationToken) {
+    fn on_update_download_failed(&mut self, error: String, token: &process::CancellationToken) {
         if !token.is_cancelled() {
             self.dialog = Some(MainViewDialog::Error(error));
         }
     }
 
-    fn on_update_download_progressed(&mut self, value: u64, token: process::CancellationToken) {
+    fn on_update_download_progressed(&mut self, value: u64, token: &process::CancellationToken) {
         if !token.is_cancelled()
-            && let Some(MainViewDialog::UpdateDownloading(_, progress)) = &mut self.dialog
+            && let Some(MainViewDialog::UpdateDownloading(_, ref mut progress)) = self.dialog
         {
             *progress = value;
         }
@@ -231,29 +231,29 @@ impl MainView {
 
     fn on_update_downloaded(
         &mut self,
-        info: Box<update::Info>,
+        release: Box<update::Release>,
         path: PathBuf,
         context: &ComponentContext<Self>,
-        token: process::CancellationToken,
+        token: &process::CancellationToken,
     ) {
         if !token.is_cancelled() {
             self.dialog = None;
-            if info.component() == app::Component::App {
+            if release.component() == update::Component::App {
                 match Command::new(path).spawn() {
                     Ok(_) => {
-                        let _ = context.close_window();
+                        _ = context.close_window();
                     }
-                    Err(error) => self.dialog = Some(MainViewDialog::Error(error.to_string())),
+                    Err(error) => self.show_error(error.to_string()),
                 }
             } else {
-                self.info_bar = Some(MainViewInfoBar::DependencyUpdated(info));
+                self.info_bar = Some(MainViewInfoBar::DependencyUpdated(release));
             }
         }
     }
 
     fn on_update_error(&mut self, error: String) {
         if self.update_requested {
-            self.dialog = Some(MainViewDialog::Error(error));
+            self.show_error(error);
         }
         self.checking_for_updates = false;
         self.update_requested = false;
@@ -267,9 +267,9 @@ impl MainView {
                 placement.x,
                 placement.y,
                 placement.maximized,
-            ))
+            ));
         }) {
-            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+            self.show_error(error.to_string());
         }
     }
 
@@ -281,38 +281,30 @@ impl MainView {
         };
     }
 
-    fn open_discussions(&mut self) {
-        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
-            let _ = Launcher::LaunchUriAsync(&uri);
-        }
-    }
-
-    fn open_issues(&mut self) {
-        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
-            let _ = Launcher::LaunchUriAsync(&uri);
-        }
-    }
-
-    fn open_repository(&mut self) {
-        if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
-            let _ = Launcher::LaunchUriAsync(&uri);
-        }
-    }
-
     fn reset_tours(&mut self) {
         if let Err(error) = tours::clear_all() {
-            self.dialog = Some(MainViewDialog::Error(error.to_string()));
+            self.show_error(error.to_string());
         }
     }
 
     fn show_debugging_information(&mut self, context: &ComponentContext<Self>) {
         self.dialog = Some(MainViewDialog::Loading);
-        context.spawn_background(|_| {
-            MainViewMessage::DebuggingInformationLoaded(app::debugging_information())
-        });
+        context.spawn_background(|_| MainViewMessage::DebuggingInformationLoaded(debug::report()));
     }
 
-    fn toggle_navigation_pane(&mut self) {
+    fn show_error(&mut self, error: String) {
+        if self.dialog.is_none() {
+            self.dialog = Some(MainViewDialog::Error(error));
+            return;
+        }
+        if !matches!(self.dialog, Some(MainViewDialog::Error(ref shown)) if *shown == error)
+            && !self.pending_errors.contains(&error)
+        {
+            self.pending_errors.push_back(error);
+        }
+    }
+
+    const fn toggle_navigation_pane(&mut self) {
         self.navigation_pane_open = !self.navigation_pane_open;
     }
 }
@@ -331,25 +323,23 @@ impl Component for MainView {
             navigation_current_page: MainViewPage::Home,
             navigation_page_history: Vec::new(),
             navigation_pane_open: true,
+            pending_errors: VecDeque::new(),
             pending_update: None,
             show_legal_disclaimer: false,
             update_requested: false,
         };
-        if let Err(error) = translation::use_user_language() {
-            this.dialog = Some(MainViewDialog::Error(error.to_string()));
-        }
-        match tours::is_completed(Tour::LegalDisclaimer, false) {
+        match Tour::LegalDisclaimer.is_completed() {
             Ok(complete) => this.show_legal_disclaimer = !complete,
-            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
+            Err(error) => this.show_error(error.to_string()),
         }
-        match tours::is_completed(Tour::Changelog, true) {
+        match Tour::Changelog.is_completed_for_version() {
             Ok(true) => {}
             Ok(false) => {
                 if this.dialog.is_none() {
                     this.dialog = Some(MainViewDialog::Changelog);
                 }
             }
-            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
+            Err(error) => this.show_error(error.to_string()),
         }
         match update::Options::load() {
             Ok(options) => {
@@ -357,7 +347,7 @@ impl Component for MainView {
                     this.check_for_updates(false, context);
                 }
             }
-            Err(error) => this.dialog = Some(MainViewDialog::Error(error.to_string())),
+            Err(error) => this.show_error(error.to_string()),
         }
         this
     }
@@ -365,7 +355,7 @@ impl Component for MainView {
     fn update(&mut self, message: Self::Message, context: &ComponentContext<Self>) {
         match message {
             MainViewMessage::DebuggingInformationLoaded(information) => {
-                self.on_debugging_information_loaded(information)
+                self.on_debugging_information_loaded(information);
             }
             MainViewMessage::DeveloperMenuItemClicked(key) => match key.as_str() {
                 "mark-deno-outdated" => deno::mark_outdated(),
@@ -375,68 +365,89 @@ impl Component for MainView {
             },
             MainViewMessage::DialogClosed(result) => match self.dialog.take() {
                 Some(MainViewDialog::Changelog) => self.complete_changelog_tour(),
-                Some(MainViewDialog::Debug(information))
-                    if result == ContentDialogResult::Primary =>
-                {
-                    self.copy_debugging_information(information)
+                Some(MainViewDialog::Debug(information)) => {
+                    if result == ContentDialogResult::Primary {
+                        self.copy_debugging_information(&information);
+                    }
                 }
-                Some(MainViewDialog::UpdateAvailable(info))
-                    if result == ContentDialogResult::Primary =>
-                {
-                    self.download_update(info, context)
+                Some(MainViewDialog::UpdateAvailable(release)) => {
+                    if result == ContentDialogResult::Primary {
+                        self.download_update(release, context);
+                    }
                 }
                 Some(MainViewDialog::UpdateDownloading(..)) => self.download_token.cancel(),
-                _ => {}
+                Some(
+                    MainViewDialog::About | MainViewDialog::Error(_) | MainViewDialog::Loading,
+                )
+                | None => {}
             },
             MainViewMessage::HelpMenuItemClicked(key) => match key.as_str() {
                 "about" => self.dialog = Some(MainViewDialog::About),
                 "changelog" => self.dialog = Some(MainViewDialog::Changelog),
                 "debugging" => self.show_debugging_information(context),
-                "github" => self.open_repository(),
-                "bug" => self.open_issues(),
-                "discussions" => self.open_discussions(),
+                "github" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::REPO_URL)) {
+                        Launcher::LaunchUriAsync(&uri).ok();
+                    }
+                }
+                "bug" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::ISSUES_URL)) {
+                        Launcher::LaunchUriAsync(&uri).ok();
+                    }
+                }
+                "discussions" => {
+                    if let Ok(uri) = Uri::CreateUri(&HSTRING::from(app::DISCUSSIONS_URL)) {
+                        Launcher::LaunchUriAsync(&uri).ok();
+                    }
+                }
                 "updates" => self.check_for_updates(true, context),
                 _ => {}
             },
             MainViewMessage::InfoBarClosed => self.on_info_bar_closed(),
             MainViewMessage::LegalDisclaimerClosed(result) => {
-                self.on_legal_disclaimer_closed(result)
+                self.on_legal_disclaimer_closed(result);
             }
             MainViewMessage::NavigationPaneBackRequested => self.go_back(),
             MainViewMessage::NavigationPaneOpenChanged(open) => {
-                self.on_navigation_pane_open_changed(open)
+                self.on_navigation_pane_open_changed(open);
             }
             MainViewMessage::NavigationPaneTagChanged(tag) => {
-                self.on_navigation_pane_tag_changed(tag)
+                self.on_navigation_pane_tag_changed(tag.as_deref());
             }
             MainViewMessage::NavigationPaneToggleRequested => self.toggle_navigation_pane(),
             MainViewMessage::ThemeChanged => {}
-            MainViewMessage::UpdateChecked(info) => self.on_update_checked(info),
-            MainViewMessage::UpdateDownloaded(info, path, token) => {
-                self.on_update_downloaded(info, path, context, token)
+            MainViewMessage::UpdateChecked(release) => self.on_update_checked(release),
+            MainViewMessage::UpdateDownloaded(release, path, token) => {
+                self.on_update_downloaded(release, path, context, &token);
             }
             MainViewMessage::UpdateDownloadFailed(error, token) => {
-                self.on_update_download_failed(error, token)
+                self.on_update_download_failed(error, &token);
             }
             MainViewMessage::UpdateDownloadProgressed(value, token) => {
-                self.on_update_download_progressed(value, token)
+                self.on_update_download_progressed(value, &token);
             }
             MainViewMessage::UpdateError(error) => self.on_update_error(error),
             MainViewMessage::WindowPlacementChanged(placement) => {
-                self.on_window_placement_changed(placement)
+                self.on_window_placement_changed(placement);
             }
             MainViewMessage::WindowResized(width) => self.on_window_resized(width),
         }
-        if self.dialog.is_none()
-            && let Some(info) = self.pending_update.take()
-        {
-            self.dialog = Some(MainViewDialog::UpdateAvailable(info));
+        if self.dialog.is_none() {
+            self.dialog = self
+                .pending_errors
+                .pop_front()
+                .map(MainViewDialog::Error)
+                .or_else(|| {
+                    self.pending_update
+                        .take()
+                        .map(MainViewDialog::UpdateAvailable)
+                });
         }
     }
 
     fn view(&self, _input: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        let window_options = window::Options::load().unwrap_or_default();
         context.window_title(translation::_p("AppName", "Parabolic"));
+        let window_options = window::Options::load().unwrap_or_default();
         context.window_visuals(
             WindowVisuals::new()
                 .backdrop(SystemBackdrop::Mica)
@@ -466,120 +477,127 @@ impl Component for MainView {
         Grid::new()
             .rows([GridLength::Auto, GridLength::STAR])
             .children((
-                TitleBar::new()
-                    .grid_row(0)
-                    .title(translation::_p("AppName", "Parabolic"))
-                    .subtitle(if !app::VERSION.pre.is_empty() {
-                        translation::_g("Preview")
-                    } else {
-                        String::new()
-                    })
-                    .is_pane_toggle_button_visible(true)
-                    .is_back_button_visible(true)
-                    .is_back_button_enabled(!self.navigation_page_history.is_empty())
-                    .icon(Icon::image_svg(EncodedImage::from_static(ICON_SVG)))
-                    .preferred_height(WindowTitleBarHeight::Tall)
-                    .left_header(if self.update_requested {
-                        ProgressRing::new()
-                            .width(20.0)
-                            .height(20.0)
-                            .is_indeterminate(true)
-                            .tooltip(translation::_g("Checking for updates…"))
-                    } else {
-                        View::from(Border::new())
-                    })
-                    .right_header(
-                        StackPanel::new()
-                            .orientation(Orientation::Horizontal)
-                            .spacing(8.0)
-                            .children((
-                                if !app::VERSION.pre.is_empty() {
+                View::from(
+                    TitleBar::new()
+                        .grid_row(0)
+                        .title(translation::_p("AppName", "Parabolic"))
+                        .subtitle(if app::VERSION.pre.is_empty() {
+                            String::new()
+                        } else {
+                            translation::_g("Preview")
+                        })
+                        .is_pane_toggle_button_visible(true)
+                        .is_back_button_visible(true)
+                        .is_back_button_enabled(!self.navigation_page_history.is_empty())
+                        .icon(Icon::image_svg(EncodedImage::from_static(ICON_SVG)))
+                        .preferred_height(WindowTitleBarHeight::Tall)
+                        .left_header(if self.update_requested {
+                            ProgressRing::new()
+                                .width(20.0)
+                                .height(20.0)
+                                .is_indeterminate(true)
+                                .tooltip(translation::_g("Checking for updates\u{2026}"))
+                        } else {
+                            View::from(Border::new())
+                        })
+                        .right_header(
+                            StackPanel::new()
+                                .orientation(Orientation::Horizontal)
+                                .spacing(8.0)
+                                .children((
+                                    if app::VERSION.pre.is_empty() {
+                                        View::from(Border::new())
+                                    } else {
+                                        Button::new()
+                                            .style(ButtonStyle::Subtle)
+                                            .width(40.0)
+                                            .height(44.0)
+                                            .margin(2.0)
+                                            .padding(0.0)
+                                            .automation_name(translation::_g("Developer"))
+                                            .content(
+                                                FontIcon::new().glyph("\u{E90F}").font_size(16.0),
+                                            )
+                                            .menu(Menu::new(
+                                                [
+                                                    MenuItem::item(
+                                                        "mark-deno-outdated",
+                                                        translation::_g("Mark Deno as Outdated"),
+                                                    ),
+                                                    MenuItem::item(
+                                                        "mark-ytdlp-outdated",
+                                                        translation::_g("Mark yt-dlp as Outdated"),
+                                                    ),
+                                                    MenuItem::item(
+                                                        "reset-tours",
+                                                        translation::_g("Reset Tours"),
+                                                    ),
+                                                ],
+                                                context.callback(|key: Key| {
+                                                    MainViewMessage::DeveloperMenuItemClicked(
+                                                        key.as_str().map_or_default(str::to_owned),
+                                                    )
+                                                }),
+                                            ))
+                                            .tooltip(translation::_g("Developer"))
+                                    },
                                     Button::new()
                                         .style(ButtonStyle::Subtle)
                                         .width(40.0)
                                         .height(44.0)
                                         .margin(2.0)
                                         .padding(0.0)
-                                        .automation_name(translation::_g("Developer"))
-                                        .content(FontIcon::new().glyph("\u{E90F}").font_size(16.0))
+                                        .automation_name(translation::_g("Help"))
+                                        .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
                                         .menu(Menu::new(
                                             [
                                                 MenuItem::item(
-                                                    "mark-deno-outdated",
-                                                    translation::_g("Mark Deno as Outdated"),
+                                                    "changelog",
+                                                    translation::_g("What's New?"),
                                                 ),
                                                 MenuItem::item(
-                                                    "mark-ytdlp-outdated",
-                                                    translation::_g("Mark yt-dlp as Outdated"),
+                                                    "updates",
+                                                    translation::_g("Check for Updates"),
+                                                ),
+                                                MenuItem::separator("separator-1"),
+                                                MenuItem::item(
+                                                    "github",
+                                                    translation::_g("GitHub Repository"),
                                                 ),
                                                 MenuItem::item(
-                                                    "reset-tours",
-                                                    translation::_g("Reset Tours"),
+                                                    "bug",
+                                                    translation::_g("Report a Bug"),
+                                                ),
+                                                MenuItem::item(
+                                                    "discussions",
+                                                    translation::_g("Discussions"),
+                                                ),
+                                                MenuItem::separator("separator-2"),
+                                                MenuItem::item(
+                                                    "debugging",
+                                                    translation::_g("View Debugging Information"),
+                                                ),
+                                                MenuItem::item(
+                                                    "about",
+                                                    translation::_p("AppName", "About Parabolic"),
                                                 ),
                                             ],
                                             context.callback(|key: Key| {
-                                                MainViewMessage::DeveloperMenuItemClicked(
-                                                    key.as_str().map_or_default(|s| s.to_owned()),
+                                                MainViewMessage::HelpMenuItemClicked(
+                                                    key.as_str().map_or_default(str::to_owned),
                                                 )
                                             }),
                                         ))
-                                        .tooltip(translation::_g("Developer"))
-                                } else {
-                                    View::from(Border::new())
-                                },
-                                Button::new()
-                                    .style(ButtonStyle::Subtle)
-                                    .width(40.0)
-                                    .height(44.0)
-                                    .margin(2.0)
-                                    .padding(0.0)
-                                    .automation_name(translation::_g("Help"))
-                                    .content(FontIcon::new().glyph("\u{E897}").font_size(16.0))
-                                    .menu(Menu::new(
-                                        [
-                                            MenuItem::item(
-                                                "changelog",
-                                                translation::_g("What's New?"),
-                                            ),
-                                            MenuItem::item(
-                                                "updates",
-                                                translation::_g("Check for Updates"),
-                                            ),
-                                            MenuItem::separator("separator-1"),
-                                            MenuItem::item(
-                                                "github",
-                                                translation::_g("GitHub Repository"),
-                                            ),
-                                            MenuItem::item("bug", translation::_g("Report a Bug")),
-                                            MenuItem::item(
-                                                "discussions",
-                                                translation::_g("Discussions"),
-                                            ),
-                                            MenuItem::separator("separator-2"),
-                                            MenuItem::item(
-                                                "debugging",
-                                                translation::_g("View Debugging Information"),
-                                            ),
-                                            MenuItem::item(
-                                                "about",
-                                                translation::_p("AppName", "About Parabolic"),
-                                            ),
-                                        ],
-                                        context.callback(|key: Key| {
-                                            MainViewMessage::HelpMenuItemClicked(
-                                                key.as_str().map_or_default(|s| s.to_owned()),
-                                            )
-                                        }),
-                                    ))
-                                    .tooltip(translation::_g("Help")),
-                            )),
-                    )
-                    .on_back_requested(
-                        context.message(MainViewMessage::NavigationPaneBackRequested),
-                    )
-                    .on_pane_toggle_requested(
-                        context.message(MainViewMessage::NavigationPaneToggleRequested),
-                    ),
+                                        .tooltip(translation::_g("Help")),
+                                )),
+                        )
+                        .on_back_requested(
+                            context.message(MainViewMessage::NavigationPaneBackRequested),
+                        )
+                        .on_pane_toggle_requested(
+                            context.message(MainViewMessage::NavigationPaneToggleRequested),
+                        ),
+                ),
                 NavigationView::new()
                     .grid_row(1)
                     .is_pane_toggle_button_visible(false)
@@ -635,7 +653,7 @@ impl Component for MainView {
                                         .text_wrapping(TextWrapping::Wrap),
                                     TextBlock::new()
                                         .text(translation::_f(
-                                            "Clicking '{0}' is your acceptance to this disclaimer.",
+                                            "Clicking \u{201C}{0}\u{201D} is your acceptance to this disclaimer.",
                                             &[&translation::_g("I understand")],
                                         ))
                                         .text_wrapping(TextWrapping::Wrap),
@@ -647,45 +665,37 @@ impl Component for MainView {
                     } else {
                         ContentDialog::new()
                     }),
-                InfoBar::new()
-                    .grid_row(1)
-                    .horizontal_alignment(HorizontalAlignment::Center)
-                    .vertical_alignment(VerticalAlignment::Bottom)
-                    .margin(Thickness::new(0.0, 0.0, 0.0, 12.0))
-                    .severity(InfoBarSeverity::Success)
-                    .title(match &self.info_bar {
-                        Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
-                            "{0} Updated",
-                            &[&if info.component() == app::Component::Deno {
-                                "Deno"
-                            } else {
-                                "yt-dlp"
-                            }],
-                        ),
-                        _ => translation::_g("No Update Available"),
-                    })
-                    .message(match &self.info_bar {
-                        Some(MainViewInfoBar::DependencyUpdated(info)) => translation::_f(
-                            "{0} was updated to {1}.",
-                            &[
-                                &if info.component() == app::Component::Deno {
-                                    "Deno"
-                                } else {
-                                    "yt-dlp"
-                                },
-                                info.version(),
-                            ],
-                        ),
-                        _ => translation::_p(
-                            "AppName",
-                            "You are running the latest version of Parabolic and its dependencies.",
-                        ),
-                    })
-                    .is_closable(true)
-                    .is_open(self.info_bar.is_some())
-                    .on_closed(context.message(MainViewMessage::InfoBarClosed)),
+                View::from(
+                    InfoBar::new()
+                        .grid_row(1)
+                        .horizontal_alignment(HorizontalAlignment::Center)
+                        .vertical_alignment(VerticalAlignment::Bottom)
+                        .margin(Thickness::new(0.0, 0.0, 0.0, 12.0))
+                        .severity(InfoBarSeverity::Success)
+                        .title(match self.info_bar {
+                            Some(MainViewInfoBar::DependencyUpdated(ref release)) => {
+                                translation::_f("{0} Updated", &[&release.component()])
+                            }
+                            _ => translation::_g("No Update Available"),
+                        })
+                        .message(match self.info_bar {
+                            Some(MainViewInfoBar::DependencyUpdated(ref release)) => {
+                                translation::_f(
+                                    "{0} was updated to {1}.",
+                                    &[&release.component(), &release.version()],
+                                )
+                            }
+                            _ => translation::_p(
+                                "AppName",
+                                "You are running the latest version of Parabolic and its dependencies.",
+                            ),
+                        })
+                        .is_closable(true)
+                        .is_open(self.info_bar.is_some())
+                        .on_closed(context.message(MainViewMessage::InfoBarClosed)),
+                ),
             ))
-            .content_dialog(match &self.dialog {
+            .content_dialog(match self.dialog {
                 Some(MainViewDialog::About) => ContentDialog::new()
                     .is_open(true)
                     .title(translation::_g("About"))
@@ -706,7 +716,7 @@ impl Component for MainView {
                                     .font_weight(FontWeight::SEMI_BOLD)
                                     .horizontal_alignment(HorizontalAlignment::Center),
                                 TextBlock::new()
-                                    .text(translation::_g("Download web video and audio"))
+                                    .text(app::description())
                                     .text_wrapping(TextWrapping::Wrap)
                                     .text_alignment(TextAlignment::Center)
                                     .horizontal_alignment(HorizontalAlignment::Center),
@@ -734,7 +744,7 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(MainViewDialog::Debug(information)) => MarkdownDialog::new()
+                Some(MainViewDialog::Debug(ref information)) => MarkdownDialog::new()
                     .title(translation::_g("Debugging Information"))
                     .text(information.clone())
                     .primary_button_text(translation::_g("Copy"))
@@ -742,48 +752,45 @@ impl Component for MainView {
                     .default_button(ContentDialogButton::Close)
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(MainViewDialog::Error(error)) => ErrorDialog::new()
+                Some(MainViewDialog::Error(ref error)) => ErrorDialog::new()
                     .error(Some(error))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(MainViewDialog::Loading) => LoadingDialog::new()
                     .title(translation::_g("Loading Debugging Information"))
-                    .description(translation::_g("Scanning your environment…"))
+                    .description(translation::_g("Scanning your environment\u{2026}"))
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
-                Some(MainViewDialog::UpdateAvailable(info)) => {
-                    let mut description = if info.component() == app::Component::App {
-                        translation::_f("Version {0}", &[info.version()])
+                Some(MainViewDialog::UpdateAvailable(ref release)) => {
+                    let mut description = if release.component() == update::Component::App {
+                        translation::_f("Version {0}", &[release.version()])
                     } else {
                         translation::_f(
                             "A dependency has an update available to version {0}.",
-                            &[info.version()],
+                            &[release.version()],
                         )
                     };
-                    if info.is_prerelease() {
+                    if release.is_prerelease() {
                         description = translation::_f("Preview | {0}", &[&description]);
                     }
                     let mut text = String::new();
-                    if info.component() == app::Component::App {
-                        text +=
-                            &translation::_p(
-                                "AppName",
-                                "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
-                            );
-                        text += "\n\n";
+                    if release.component() == update::Component::App {
+                        text.push_str(&translation::_p(
+                            "AppName",
+                            "Save your work before downloading. When the download finishes, Parabolic will open the installer and close.",
+                        ));
+                        text.push_str("\n\n");
                     }
-                    text += info.changelog();
-                    text += &format!(
+                    text.push_str(release.changelog());
+                    write!(
+                        text,
                         "\n\n[{}]({})",
                         translation::_g("View on GitHub"),
-                        info.release_url()
-                    );
+                        release.release_url()
+                    )
+                    .ok();
                     MarkdownDialog::new()
-                        .title(match info.component() {
-                            app::Component::App => translation::_p("AppName", "Parabolic"),
-                            app::Component::Deno => "Deno".to_owned(),
-                            app::Component::Ytdlp => "yt-dlp".to_owned(),
-                        })
+                        .title(release.component().to_string())
                         .description(description)
                         .text(text)
                         .primary_button_text(translation::_g("Download"))
@@ -792,17 +799,22 @@ impl Component for MainView {
                         .on_closed(context.callback(MainViewMessage::DialogClosed))
                         .into()
                 }
-                Some(MainViewDialog::UpdateDownloading(info, progress)) => LoadingDialog::new()
-                    .title(match info.component() {
-                        app::Component::App => translation::_p("AppName", "Updating Parabolic"),
-                        app::Component::Deno => translation::_f("Updating {0}", &[&"Deno"]),
-                        app::Component::Ytdlp => translation::_f("Updating {0}", &[&"yt-dlp"]),
-                    })
-                    .description(translation::_g("Downloading the new version…"))
-                    .progress(*progress)
-                    .cancellable(true)
-                    .on_closed(context.callback(MainViewMessage::DialogClosed))
-                    .into(),
+                Some(MainViewDialog::UpdateDownloading(ref release, ref progress)) => {
+                    LoadingDialog::new()
+                        .title(match release.component() {
+                            update::Component::App => {
+                                translation::_p("AppName", "Updating Parabolic")
+                            }
+                            component @ (update::Component::Deno | update::Component::Ytdlp) => {
+                                translation::_f("Updating {0}", &[&component])
+                            }
+                        })
+                        .description(translation::_g("Downloading the new version\u{2026}"))
+                        .progress(*progress)
+                        .cancellable(true)
+                        .on_closed(context.callback(MainViewMessage::DialogClosed))
+                        .into()
+                }
                 None => ContentDialog::new(),
             })
     }

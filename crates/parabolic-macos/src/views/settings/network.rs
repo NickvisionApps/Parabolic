@@ -6,9 +6,7 @@ use crate::{
     helpers::traits::{NSControlExt, NSPopUpButtonExt},
 };
 use objc2::{
-    DefinedClass, MainThreadOnly, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
+    DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, runtime::ProtocolObject,
     sel,
 };
 use objc2_app_kit::{
@@ -43,7 +41,7 @@ define_class!(
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
                 && let Err(error) = network::Options::configure(|options| {
-                    options.set_proxy_url(field.stringValue().to_string())
+                    options.set_proxy_url(field.stringValue().to_string());
                 })
             {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
@@ -81,7 +79,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match network::Options::load() {
                 Ok(options) => {
                     let proxy_url_field = NSTextField::textFieldWithString(
@@ -100,7 +97,7 @@ define_class!(
                         .setActive(true);
                     let cookies_browser_popup = NSPopUpButton::with_variant(
                         options.cookies_browser(),
-                        target,
+                        self,
                         sel!(cookiesBrowserChanged:),
                         self.mtm(),
                     );
@@ -121,7 +118,7 @@ define_class!(
                         )));
                     }
                     cookies_path_control.setDelegate(Some(ProtocolObject::from_ref(self)));
-                    cookies_path_control.set_target_action(target, sel!(cookiesFileChanged:));
+                    cookies_path_control.set_target_action(self, sel!(cookiesFileChanged:));
                     cookies_path_control
                         .widthAnchor()
                         .constraintEqualToConstant(250.0)
@@ -161,7 +158,7 @@ define_class!(
                         ],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -169,7 +166,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -181,7 +178,7 @@ define_class!(
                     sender
                         .selected_variant::<cookies::Browser>()
                         .unwrap_or(cookies::Browser::None),
-                )
+                );
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -194,9 +191,8 @@ define_class!(
                     sender
                         .URL()
                         .and_then(|url| url.path())
-                        .map(|path| path.to_string())
-                        .unwrap_or_default(),
-                )
+                        .map_or_else(String::new, |path| path.to_string()),
+                );
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }

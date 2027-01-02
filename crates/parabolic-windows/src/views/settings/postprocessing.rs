@@ -5,12 +5,13 @@ use crate::{
     },
     helpers::traits::ComboBoxExt,
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     config::{self, Configure},
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
-use std::{rc::Rc, thread};
+use std::rc::Rc;
 use windows_reactor::{
     Button, ComboBox, Component, ComponentContext, ContentDialog, ContentDialogButton,
     ContentDialogExt, ContentDialogResult, FontIcon, HorizontalAlignment, NumberBox,
@@ -101,8 +102,8 @@ impl ArgumentsView {
         }
     }
 
-    fn on_args_changed(&mut self, args: Rc<str>) {
-        self.args = args.to_string();
+    fn on_args_changed(&mut self, args: &str) {
+        self.args = args.to_owned();
     }
 
     fn on_dialog_closed(&mut self, result: ContentDialogResult) {
@@ -120,9 +121,9 @@ impl ArgumentsView {
                 self.executable,
                 self.args.clone(),
             );
-            match &selection {
+            match selection {
                 ArgumentsViewSelection::New => options.add_argument(argument),
-                ArgumentsViewSelection::Saved(name) => options.update_argument(name, argument),
+                ArgumentsViewSelection::Saved(ref name) => options.update_argument(name, argument),
             }
         }) {
             if matches!(error, Error::NameTaken) {
@@ -149,12 +150,12 @@ impl ArgumentsView {
         }
     }
 
-    fn on_expanded_changed(&mut self, expanded: bool) {
+    const fn on_expanded_changed(&mut self, expanded: bool) {
         self.expanded = expanded;
     }
 
-    fn on_name_changed(&mut self, name: Rc<str>) {
-        self.name = name.to_string();
+    fn on_name_changed(&mut self, name: &str) {
+        self.name = name.to_owned();
         self.name_taken = false;
     }
 
@@ -190,15 +191,15 @@ impl Component for ArgumentsView {
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
             ArgumentsViewMessage::AddRequested => self.add_argument(),
-            ArgumentsViewMessage::ArgsChanged(args) => self.on_args_changed(args),
+            ArgumentsViewMessage::ArgsChanged(args) => self.on_args_changed(&args),
             ArgumentsViewMessage::DialogClosed(result) => self.on_dialog_closed(result),
             ArgumentsViewMessage::EditRequested(name) => self.edit_argument(name),
             ArgumentsViewMessage::ErrorDialogClosed => self.on_error_dialog_closed(),
             ArgumentsViewMessage::ExecutableSelected(index) => self.on_executable_selected(index),
             ArgumentsViewMessage::ExpandedChanged(expanded) => self.on_expanded_changed(expanded),
-            ArgumentsViewMessage::NameChanged(name) => self.on_name_changed(name),
+            ArgumentsViewMessage::NameChanged(name) => self.on_name_changed(&name),
             ArgumentsViewMessage::RemoveDialogClosed(result) => {
-                self.on_remove_dialog_closed(result)
+                self.on_remove_dialog_closed(result);
             }
             ArgumentsViewMessage::RemoveRequested(name) => self.confirm_argument_removal(name),
             ArgumentsViewMessage::StepSelected(index) => self.on_step_selected(index),
@@ -273,11 +274,11 @@ impl Component for ArgumentsView {
         )
         .content_dialog(
             if self.error.is_none()
-                && let Some(selection) = &self.selection
+                && let Some(ref selection) = self.selection
             {
                 ContentDialog::new()
                     .is_open(true)
-                    .title(match selection {
+                    .title(match *selection {
                         ArgumentsViewSelection::New => translation::_g("New Argument"),
                         ArgumentsViewSelection::Saved(_) => translation::_g("Edit Argument"),
                     })
@@ -340,14 +341,14 @@ impl Component for ArgumentsView {
                     .is_primary_button_enabled(
                         !self.name.trim().is_empty() && !self.args.trim().is_empty(),
                     )
-                    .primary_button_text(match selection {
+                    .primary_button_text(match *selection {
                         ArgumentsViewSelection::New => translation::_g("Add"),
                         ArgumentsViewSelection::Saved(_) => translation::_g("Save"),
                     })
                     .close_button_text(translation::_g("Cancel"))
                     .default_button(ContentDialogButton::Primary)
                     .on_closed(context.callback(ArgumentsViewMessage::DialogClosed))
-            } else if let Some(name) = &self.removing {
+            } else if let Some(ref name) = self.removing {
                 ContentDialog::new()
                     .is_open(true)
                     .title(translation::_g("Remove Argument?"))
@@ -355,7 +356,7 @@ impl Component for ArgumentsView {
                         TextBlock::new()
                             .text(translation::_f(
                                 "\"{0}\" will be permanently removed.",
-                                &[name],
+                                &[&name],
                             ))
                             .text_wrapping(TextWrapping::Wrap),
                     )
@@ -412,9 +413,10 @@ impl PostprocessingView {
 
     fn on_threads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error =
-                postprocessing::Options::configure(|options| options.set_threads(value as i32))
-                    .err();
+            self.error = postprocessing::Options::configure(|options| {
+                options.set_threads(value.round().to_i32().unwrap_or_default());
+            })
+            .err();
         }
     }
 }
@@ -432,23 +434,23 @@ impl Component for PostprocessingView {
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
             PostprocessingViewMessage::CropAudioThumbnailsToggled(value) => {
-                self.on_crop_audio_thumbnails_toggled(value)
+                self.on_crop_audio_thumbnails_toggled(value);
             }
             PostprocessingViewMessage::DialogClosed => self.on_dialog_closed(),
             PostprocessingViewMessage::EmbedChaptersToggled(value) => {
-                self.on_embed_chapters_toggled(value)
+                self.on_embed_chapters_toggled(value);
             }
             PostprocessingViewMessage::EmbedMetadataToggled(value) => {
-                self.on_embed_metadata_toggled(value)
+                self.on_embed_metadata_toggled(value);
             }
             PostprocessingViewMessage::EmbedSubtitlesToggled(value) => {
-                self.on_embed_subtitles_toggled(value)
+                self.on_embed_subtitles_toggled(value);
             }
             PostprocessingViewMessage::EmbedThumbnailsToggled(value) => {
-                self.on_embed_thumbnails_toggled(value)
+                self.on_embed_thumbnails_toggled(value);
             }
             PostprocessingViewMessage::RemoveSourceDataToggled(value) => {
-                self.on_remove_source_data_toggled(value)
+                self.on_remove_source_data_toggled(value);
             }
             PostprocessingViewMessage::ThreadsChanged(value) => self.on_threads_changed(value),
         }
@@ -476,10 +478,7 @@ impl Component for PostprocessingView {
                                         NumberBoxSpinButtonPlacementMode::Inline,
                                     )
                                     .minimum(1.0)
-                                    .maximum(f64::from(
-                                        thread::available_parallelism()
-                                            .map_or(1, |threads| threads.get() as i32),
-                                    ))
+                                    .maximum(f64::from(postprocessing::Options::max_threads()))
                                     .small_change(1.0)
                                     .value(f64::from(options.threads()))
                                     .on_value_changed(

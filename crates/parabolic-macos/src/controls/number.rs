@@ -86,7 +86,7 @@ impl NumberControl {
         unsafe {
             this.ivars()
                 .field
-                .setDelegate(Some(ProtocolObject::from_ref(&*this)))
+                .setDelegate(Some(ProtocolObject::from_ref(&*this)));
         };
         this.setOrientation(NSUserInterfaceLayoutOrientation::Horizontal);
         this.setTranslatesAutoresizingMaskIntoConstraints(false);

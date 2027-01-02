@@ -6,6 +6,7 @@ Parabolic has been **rewritten in Rust**, with a native interface for each platf
 - Get community-made YouTube titles by turning on DeArrow in Settings → Discovery
 - Download styled YouTube subtitles by choosing SRV3 or TTML as the preferred subtitle format in Settings → Discovery
 - Discover playlists faster by turning on Flatten Playlists in Settings → Discovery
+- Use your Safari sign-ins on macOS by choosing Safari for Cookies from Browser in Settings → Network
 - Paste links without `https://` in the Add Download dialog
 - Process files with FFmpeg 9.1
 

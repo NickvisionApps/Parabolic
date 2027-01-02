@@ -28,7 +28,7 @@ impl UpdateView {
 
     fn on_automatically_check_for_updates_toggled(&mut self, value: bool) {
         self.error = update::Options::configure(|options| {
-            options.set_automatically_check_for_updates(value)
+            options.set_automatically_check_for_updates(value);
         })
         .err();
     }
@@ -51,10 +51,10 @@ impl Component for UpdateView {
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
             UpdateViewMessage::AllowPreviewUpdatesToggled(value) => {
-                self.on_allow_preview_updates_toggled(value)
+                self.on_allow_preview_updates_toggled(value);
             }
             UpdateViewMessage::AutomaticallyCheckForUpdatesToggled(value) => {
-                self.on_automatically_check_for_updates_toggled(value)
+                self.on_automatically_check_for_updates_toggled(value);
             }
             UpdateViewMessage::DialogClosed => self.on_dialog_closed(),
         }

@@ -1,5 +1,5 @@
 use crate::{app, database};
-use rusqlite::{OptionalExtension, params};
+use rusqlite::params;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use uuid::Uuid;
@@ -53,7 +53,7 @@ impl Credential {
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             created_on: row.get(6)?,
             icon: row.get(4)?,
@@ -79,7 +79,7 @@ impl Credential {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.created_on).unwrap_or_default())
     }
 
-    fn created_on_seconds(&self) -> i64 {
+    pub const fn created_on_seconds(&self) -> i64 {
         self.created_on
     }
 
@@ -99,7 +99,7 @@ impl Credential {
         UNIX_EPOCH + Duration::from_secs(u64::try_from(self.modified_on).unwrap_or_default())
     }
 
-    fn modified_on_seconds(&self) -> i64 {
+    pub const fn modified_on_seconds(&self) -> i64 {
         self.modified_on
     }
 
@@ -148,8 +148,7 @@ impl Default for Credential {
     fn default() -> Self {
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .map(|duration| duration.as_secs() as i64)
-            .unwrap_or_default();
+            .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default());
         Self {
             created_on: now,
             icon: String::new(),
@@ -172,28 +171,37 @@ impl PartialEq for Credential {
     }
 }
 
-pub fn add(credential: &Credential) -> Result<(), Error> {
-    if credential.name().is_empty() {
-        return Err(Error::EmptyName);
+pub fn all() -> Result<Vec<Credential>, Error> {
+    let connection = database::connect()?;
+    let mut statement = connection.prepare(
+        "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
+    )?;
+    let mut credentials = statement
+        .query_map([], Credential::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    for credential in &mut credentials {
+        credential.set_password(secret(credential.id())?.unwrap_or_default());
     }
-    if credential.password().is_empty() {
-        return Err(Error::EmptyPassword);
+    Ok(credentials)
+}
+
+pub fn remove(id: &str) -> Result<(), Error> {
+    set_secret(id, None)?;
+    if database::connect()?.execute("DELETE FROM credentials WHERE id = ?", params![id])? == 0 {
+        return Err(Error::NotFound);
     }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    if transaction
-        .query_row(
-            "SELECT 1 FROM credentials WHERE name = ? COLLATE NOCASE",
-            params![credential.name()],
-            |_| Ok(()),
-        )
-        .optional()?
-        .is_some()
-    {
-        return Err(Error::NameTaken);
-    }
-    transaction.execute(
-        "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    Ok(())
+}
+
+pub fn save(credential: &Credential) -> Result<(), Error> {
+    validate(credential)?;
+    let previous = secret(credential.id())?;
+    set_secret(credential.id(), Some(credential.password()))?;
+    if let Err(error) = database::connect()
+        .map_err(Error::from)
+        .and_then(|connection| {
+    connection.execute(
+        "INSERT INTO credentials (id, name, url, username, icon, note, created_on, modified_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, url = excluded.url, username = excluded.username, icon = excluded.icon, note = excluded.note, modified_on = unixepoch()",
         params![
             credential.id(),
             credential.name(),
@@ -205,95 +213,54 @@ pub fn add(credential: &Credential) -> Result<(), Error> {
             credential.modified_on_seconds()
         ],
     )?;
-    ::keyring::Entry::new(app::ID, credential.id())?.set_password(credential.password())?;
-    transaction.commit()?;
+            Ok(())
+        })
+    {
+        set_secret(credential.id(), previous.as_deref()).ok();
+        return Err(error);
+    }
     Ok(())
 }
 
-pub fn all() -> Result<Vec<Credential>, Error> {
-    let connection = database::connect()?;
-    let mut statement = connection.prepare(
-        "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
-    )?;
-    Ok(statement
-        .query_map([], Credential::from_row)?
-        .collect::<rusqlite::Result<Vec<_>>>()?)
-}
-
-pub fn clear() -> Result<(), Error> {
-    for credential in all()? {
-        match ::keyring::Entry::new(app::ID, credential.id())
-            .and_then(|entry| entry.delete_credential())
-        {
-            Ok(()) | Err(::keyring::Error::NoEntry) => {}
-            Err(e) => return Err(Error::Platform(e)),
-        }
-    }
-    database::connect()?.execute("DELETE FROM credentials", [])?;
-    Ok(())
-}
-
-pub fn get(id: &str) -> Result<Credential, Error> {
-    let mut credential = database::connect()?
-        .query_row(
-            "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials WHERE id = ?",
-            params![id],
-            Credential::from_row,
-        )
-        .optional()?
-        .ok_or(Error::NotFound)?;
-    credential.set_password(match ::keyring::Entry::new(app::ID, id)?.get_password() {
-        Ok(password) => password,
-        Err(::keyring::Error::NoEntry) => return Err(Error::NotFound),
-        Err(e) => return Err(Error::Platform(e)),
-    });
-    Ok(credential)
-}
-
-pub fn remove(id: &str) -> Result<(), Error> {
-    if database::connect()?.execute("DELETE FROM credentials WHERE id = ?", params![id])? == 0 {
-        return Err(Error::NotFound);
-    }
-    match ::keyring::Entry::new(app::ID, id).and_then(|entry| entry.delete_credential()) {
-        Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
-        Err(e) => Err(Error::Platform(e)),
-    }
-}
-
-pub fn update(credential: &Credential) -> Result<(), Error> {
-    if credential.name().is_empty() {
+pub fn validate(credential: &Credential) -> Result<(), Error> {
+    if credential.name().trim().is_empty() {
         return Err(Error::EmptyName);
     }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    if transaction
-        .query_row(
-            "SELECT 1 FROM credentials WHERE name = ? COLLATE NOCASE AND id <> ?",
-            params![credential.name(), credential.id()],
-            |_| Ok(()),
-        )
-        .optional()?
-        .is_some()
+    if database::connect()?
+        .prepare(
+            "SELECT id, name, url, username, icon, note, created_on, modified_on FROM credentials ORDER BY name COLLATE NOCASE",
+        )?
+        .query_map([], Credential::from_row)?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .iter()
+        .any(|other| {
+            other.id() != credential.id()
+                && other.name().trim().to_lowercase() == credential.name().trim().to_lowercase()
+        })
     {
         return Err(Error::NameTaken);
     }
-    if transaction.execute(
-        "UPDATE credentials SET name = ?, url = ?, username = ?, icon = ?, note = ?, modified_on = unixepoch() WHERE id = ?",
-        params![
-            credential.name(),
-            credential.url(),
-            credential.username(),
-            credential.icon(),
-            credential.note(),
-            credential.id()
-        ],
-    )? == 0
-    {
-        return Err(Error::NotFound);
+    if credential.password().trim().is_empty() {
+        return Err(Error::EmptyPassword);
     }
-    if !credential.password().is_empty() {
-        ::keyring::Entry::new(app::ID, credential.id())?.set_password(credential.password())?;
-    }
-    transaction.commit()?;
     Ok(())
+}
+
+fn secret(id: &str) -> Result<Option<String>, Error> {
+    match ::keyring::Entry::new(app::ID, id)?.get_password() {
+        Ok(password) => Ok(Some(password)),
+        Err(::keyring::Error::BadEncoding(_) | ::keyring::Error::NoEntry) => Ok(None),
+        Err(error) => Err(Error::Platform(error)),
+    }
+}
+
+fn set_secret(id: &str, password: Option<&str>) -> Result<(), Error> {
+    let entry = ::keyring::Entry::new(app::ID, id)?;
+    match password {
+        Some(password) => Ok(entry.set_password(password)?),
+        None => match entry.delete_credential() {
+            Ok(()) | Err(::keyring::Error::NoEntry) => Ok(()),
+            Err(error) => Err(Error::Platform(error)),
+        },
+    }
 }

@@ -55,33 +55,33 @@ pub struct Record {
 
 impl fmt::Display for Length {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Length::Never => f.write_str(&translation::_g("Never")),
-            Length::OneDay => f.write_str(&translation::_g("1 Day")),
-            Length::OneWeek => f.write_str(&translation::_g("1 Week")),
-            Length::OneMonth => f.write_str(&translation::_g("1 Month")),
-            Length::ThreeMonths => f.write_str(&translation::_g("3 Months")),
-            Length::SixMonths => f.write_str(&translation::_g("6 Months")),
-            Length::OneYear => f.write_str(&translation::_g("1 Year")),
-            Length::Forever => f.write_str(&translation::_g("Forever")),
+        match *self {
+            Self::Never => f.write_str(&translation::_g("Never")),
+            Self::OneDay => f.write_str(&translation::_g("1 Day")),
+            Self::OneWeek => f.write_str(&translation::_g("1 Week")),
+            Self::OneMonth => f.write_str(&translation::_g("1 Month")),
+            Self::ThreeMonths => f.write_str(&translation::_g("3 Months")),
+            Self::SixMonths => f.write_str(&translation::_g("6 Months")),
+            Self::OneYear => f.write_str(&translation::_g("1 Year")),
+            Self::Forever => f.write_str(&translation::_g("Forever")),
         }
     }
 }
 
 impl Options {
-    pub fn length(&self) -> Length {
+    pub const fn length(&self) -> Length {
         self.length
     }
 
-    pub fn set_length(&mut self, value: Length) {
+    pub const fn set_length(&mut self, value: Length) {
         self.length = value;
     }
 
-    pub fn sort_newest(&self) -> bool {
+    pub const fn sort_newest(&self) -> bool {
         self.sort_newest
     }
 
-    pub fn set_sort_newest(&mut self, value: bool) {
+    pub const fn set_sort_newest(&mut self, value: bool) {
         self.sort_newest = value;
     }
 }
@@ -104,15 +104,14 @@ impl Record {
         Self {
             downloaded_on: SystemTime::now()
                 .duration_since(UNIX_EPOCH)
-                .map(|duration| duration.as_secs() as i64)
-                .unwrap_or_default(),
+                .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default()),
             path: PathBuf::new(),
             title: String::new(),
             url: url.into(),
         }
     }
 
-    fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+    pub fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             downloaded_on: row.get(3)?,
             path: PathBuf::from(row.get::<_, String>(2)?),
@@ -128,11 +127,10 @@ impl Record {
     pub fn set_downloaded_on(&mut self, value: SystemTime) {
         self.downloaded_on = value
             .duration_since(UNIX_EPOCH)
-            .map(|duration| duration.as_secs() as i64)
-            .unwrap_or_default();
+            .map_or_default(|duration| i64::try_from(duration.as_secs()).unwrap_or_default());
     }
 
-    fn downloaded_on_seconds(&self) -> i64 {
+    pub const fn downloaded_on_seconds(&self) -> i64 {
         self.downloaded_on
     }
 
@@ -163,32 +161,6 @@ impl PartialEq for Record {
     fn eq(&self, other: &Self) -> bool {
         self.url == other.url
     }
-}
-
-pub fn add_or_update(record: &Record) -> Result<(), Error> {
-    add_or_update_all(slice::from_ref(record))
-}
-
-pub fn add_or_update_all(records: &[Record]) -> Result<(), Error> {
-    prune_expired()?;
-    if records.is_empty() || Options::load()?.length() == Length::Never {
-        return Ok(());
-    }
-    let mut connection = database::connect()?;
-    let transaction = connection.transaction()?;
-    for record in records {
-        transaction.execute(
-            "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
-            params![
-                record.url(),
-                record.title(),
-                record.path().to_string_lossy().into_owned(),
-                record.downloaded_on_seconds()
-            ],
-        )?;
-    }
-    transaction.commit()?;
-    Ok(())
 }
 
 pub fn all() -> Result<Vec<Record>, Error> {
@@ -227,6 +199,32 @@ pub fn remove(url: &str) -> Result<(), Error> {
     if database::connect()?.execute("DELETE FROM history WHERE url = ?", params![url])? == 0 {
         return Err(Error::NotFound);
     }
+    Ok(())
+}
+
+pub fn save(record: &Record) -> Result<(), Error> {
+    save_all(slice::from_ref(record))
+}
+
+pub fn save_all(records: &[Record]) -> Result<(), Error> {
+    prune_expired()?;
+    if records.is_empty() || Options::load()?.length() == Length::Never {
+        return Ok(());
+    }
+    let mut connection = database::connect()?;
+    let transaction = connection.transaction()?;
+    for record in records {
+        transaction.execute(
+            "INSERT OR REPLACE INTO history (url, title, path, downloaded_on) VALUES (?, ?, ?, ?)",
+            params![
+                record.url(),
+                record.title(),
+                record.path().to_string_lossy(),
+                record.downloaded_on_seconds()
+            ],
+        )?;
+    }
+    transaction.commit()?;
     Ok(())
 }
 

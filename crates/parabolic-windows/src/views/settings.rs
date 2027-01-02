@@ -2,9 +2,9 @@ pub mod aria2;
 pub mod discovery;
 pub mod download;
 pub mod history;
+pub mod language;
 pub mod network;
 pub mod postprocessing;
-pub mod translation;
 pub mod update;
 pub mod window;
 
@@ -12,11 +12,11 @@ use crate::{
     controls::settings::ContentAlignment,
     views::settings::{
         aria2::Aria2View, discovery::DiscoveryView, download::DownloadView, history::HistoryView,
-        network::NetworkView, postprocessing::PostprocessingView, translation::TranslationView,
+        language::TranslationView, network::NetworkView, postprocessing::PostprocessingView,
         update::UpdateView, window::WindowView,
     },
 };
-use parabolic_core::translation::_g;
+use parabolic_core::translation;
 use std::rc::Rc;
 use windows_reactor::{
     Callback, Component, ComponentContext, Icon, NavigationView, NavigationViewBackButtonVisible,
@@ -53,8 +53,8 @@ pub struct SettingsPageInput {
 }
 
 impl SettingsPage {
-    fn on_section_selected(&mut self, tag: Option<Rc<str>>) {
-        self.section = match tag.as_deref() {
+    fn on_section_selected(&mut self, tag: Option<&str>) {
+        self.section = match tag {
             Some("aria2") => SettingsPageSection::Aria2,
             Some("discovery") => SettingsPageSection::Discovery,
             Some("download") => SettingsPageSection::Download,
@@ -81,7 +81,7 @@ impl Component for SettingsPage {
 
     fn update(&mut self, message: Self::Message, _context: &ComponentContext<Self>) {
         match message {
-            SettingsPageMessage::SectionSelected(tag) => self.on_section_selected(tag),
+            SettingsPageMessage::SectionSelected(tag) => self.on_section_selected(tag.as_deref()),
         }
     }
 
@@ -96,47 +96,47 @@ impl Component for SettingsPage {
             .menu_items((
                 NavigationViewItem::new()
                     .tag("window")
-                    .content(_g("Window"))
+                    .content(translation::_g("Window"))
                     .icon(Icon::font("\u{E771}"))
                     .is_selected(self.section == SettingsPageSection::Window),
                 NavigationViewItem::new()
                     .tag("translation")
-                    .content(_g("Translation"))
+                    .content(translation::_g("Language"))
                     .icon(Icon::font("\u{F2B7}"))
                     .is_selected(self.section == SettingsPageSection::Translation),
                 NavigationViewItem::new()
                     .tag("discovery")
-                    .content(_g("Discovery"))
+                    .content(translation::_g("Discovery"))
                     .icon(Icon::font("\u{E721}"))
                     .is_selected(self.section == SettingsPageSection::Discovery),
                 NavigationViewItem::new()
                     .tag("download")
-                    .content(_g("Downloads"))
+                    .content(translation::_g("Downloads"))
                     .icon(Icon::font("\u{E896}"))
                     .is_selected(self.section == SettingsPageSection::Download),
                 NavigationViewItem::new()
                     .tag("postprocessing")
-                    .content(_g("Postprocessing"))
+                    .content(translation::_g("Postprocessing"))
                     .icon(Icon::font("\u{E90F}"))
                     .is_selected(self.section == SettingsPageSection::Postprocessing),
                 NavigationViewItem::new()
                     .tag("history")
-                    .content(_g("History"))
+                    .content(translation::_g("History"))
                     .icon(Icon::font("\u{E81C}"))
                     .is_selected(self.section == SettingsPageSection::History),
                 NavigationViewItem::new()
                     .tag("network")
-                    .content(_g("Network"))
+                    .content(translation::_g("Network"))
                     .icon(Icon::font("\u{E774}"))
                     .is_selected(self.section == SettingsPageSection::Network),
                 NavigationViewItem::new()
                     .tag("aria2")
-                    .content(_g("aria2"))
+                    .content(translation::_g("aria2"))
                     .icon(Icon::font("\u{E756}"))
                     .is_selected(self.section == SettingsPageSection::Aria2),
                 NavigationViewItem::new()
                     .tag("update")
-                    .content(_g("Updates"))
+                    .content(translation::_g("Updates"))
                     .icon(Icon::font("\u{E895}"))
                     .is_selected(self.section == SettingsPageSection::Update),
             ))
@@ -163,18 +163,18 @@ impl Component for SettingsPage {
 }
 
 impl SettingsPageInput {
-    pub fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
+    pub const fn new(alignment: ContentAlignment, theme_changed: Callback<()>) -> Self {
         Self {
             alignment,
             theme_changed,
         }
     }
 
-    pub fn alignment(&self) -> ContentAlignment {
+    pub const fn alignment(&self) -> ContentAlignment {
         self.alignment
     }
 
-    pub fn theme_changed(&self) -> &Callback<()> {
+    pub const fn theme_changed(&self) -> &Callback<()> {
         &self.theme_changed
     }
 }

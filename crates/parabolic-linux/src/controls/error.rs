@@ -1,13 +1,12 @@
 use adw::{
     glib::{self, Object},
     prelude::*,
-    subclass::prelude::*,
 };
 use parabolic_core::translation;
 use std::fmt::Display;
 
 pub mod imp {
-    use super::*;
+    use adw::{glib, subclass::prelude::*};
 
     #[derive(Debug, Default)]
     pub struct PrbErrorDialog;

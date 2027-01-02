@@ -1,14 +1,18 @@
 use crate::helpers::traits::PrbImageExt;
 use adw::{
-    glib::{self, Object, clone, subclass::Signal},
+    glib::{self, Object},
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::translation;
-use std::{cell::RefCell, sync::OnceLock};
 
 pub mod imp {
-    use super::*;
+    use adw::{
+        glib::{self, clone, subclass::Signal},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::translation;
+    use std::{cell::RefCell, sync::OnceLock};
 
     #[derive(Debug, Default)]
     pub struct PrbIconRow {
@@ -35,11 +39,11 @@ pub mod imp {
             self.icon.replace(value.into());
         }
 
-        pub fn image(&self) -> &gtk::Image {
+        pub const fn image(&self) -> &gtk::Image {
             &self.image
         }
 
-        pub fn menu_button(&self) -> &gtk::MenuButton {
+        pub const fn menu_button(&self) -> &gtk::MenuButton {
             &self.menu_button
         }
     }
@@ -59,19 +63,8 @@ pub mod imp {
     impl ObjectImpl for PrbIconRow {
         fn constructed(&self) {
             self.parent_constructed();
-            let this = self.obj().clone();
-            let mut names: Vec<_> = gtk::IconTheme::for_display(&this.display())
-                .icon_names()
-                .into_iter()
-                .filter(|name| name.ends_with("-symbolic"))
-                .collect();
-            names.sort();
-            let model = gtk::StringList::new(&[]);
-            for name in &names {
-                model.append(name);
-            }
             let search_entry = gtk::SearchEntry::builder()
-                .placeholder_text(translation::_g("Search icons…"))
+                .placeholder_text(translation::_g("Search icons\u{2026}"))
                 .build();
             let filter = gtk::CustomFilter::new(clone!(
                 #[weak]
@@ -90,30 +83,51 @@ pub mod imp {
                         })
                 }
             ));
+            let mut names: Vec<_> = gtk::IconTheme::for_display(&self.obj().display())
+                .icon_names()
+                .into_iter()
+                .filter(|name| name.ends_with("-symbolic"))
+                .collect();
+            names.sort();
+            let model = gtk::StringList::new(&[]);
+            for name in &names {
+                model.append(name);
+            }
             let filter_model = gtk::FilterListModel::new(Some(model), Some(filter.clone()));
             let stack = gtk::Stack::new();
             search_entry.connect_search_changed(clone!(
-                #[weak]
-                this,
                 #[weak]
                 filter,
                 #[weak]
                 filter_model,
                 #[weak]
                 stack,
-                move |_| this.on_search_changed(&filter, &filter_model, &stack)
+                move |_| {
+                    filter.changed(gtk::FilterChange::Different);
+                    stack.set_visible_child_name(if filter_model.n_items() == 0 {
+                        "no-results"
+                    } else {
+                        "icons"
+                    });
+                }
             ));
+            let this = self.obj().clone();
             let factory = gtk::SignalListItemFactory::new();
-            factory.connect_setup(clone!(
-                #[weak]
-                this,
-                move |_, item| this.on_item_setup(item)
-            ));
-            factory.connect_bind(clone!(
-                #[weak]
-                this,
-                move |_, item| this.on_item_bound(item)
-            ));
+            factory.connect_setup(|_, item| {
+                if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
+                    item.set_child(Some(&gtk::Image::new()));
+                }
+            });
+            factory.connect_bind(|_, item| {
+                if let Some(item) = item.downcast_ref::<gtk::ListItem>()
+                    && let Some(name) = item.item().and_downcast::<gtk::StringObject>()
+                    && let Some(image) = item.child().and_downcast::<gtk::Image>()
+                {
+                    image.set_icon_name(Some(&name.string()));
+                    image.set_tooltip_text(Some(&name.string()));
+                    item.set_accessible_label(&name.string());
+                }
+            });
             let grid_view = gtk::GridView::new(
                 Some(gtk::NoSelection::new(Some(filter_model))),
                 Some(factory),
@@ -137,20 +151,21 @@ pub mod imp {
                     .build(),
                 Some("icons"),
             );
-            let no_results_page = adw::StatusPage::builder()
+            let no_results = adw::StatusPage::builder()
                 .icon_name("edit-find-symbolic")
                 .title(translation::_g("No Results Found"))
                 .build();
-            no_results_page.add_css_class("compact");
-            stack.add_named(&no_results_page, Some("no-results"));
+            no_results.add_css_class("compact");
+            stack.add_named(&no_results, Some("no-results"));
             content.append(&stack);
             let popover = gtk::Popover::builder().child(&content).build();
             popover.connect_show(clone!(
                 #[weak]
-                this,
-                #[weak]
                 search_entry,
-                move |_| this.on_popover_shown(&search_entry)
+                move |_| {
+                    search_entry.set_text("");
+                    search_entry.grab_focus();
+                }
             ));
             let button_content = gtk::Box::new(gtk::Orientation::Horizontal, 12);
             button_content.append(&self.image);
@@ -204,42 +219,6 @@ impl PrbIconRow {
         };
         self.imp().set_icon(value);
         self.imp().image().set_icon_name_or(value, &default_icon);
-    }
-
-    fn on_item_bound(&self, item: &Object) {
-        if let Some(item) = item.downcast_ref::<gtk::ListItem>()
-            && let Some(name) = item.item().and_downcast::<gtk::StringObject>()
-            && let Some(image) = item.child().and_downcast::<gtk::Image>()
-        {
-            image.set_icon_name(Some(&name.string()));
-            image.set_tooltip_text(Some(&name.string()));
-            item.set_accessible_label(&name.string());
-        }
-    }
-
-    fn on_item_setup(&self, item: &Object) {
-        if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
-            item.set_child(Some(&gtk::Image::new()));
-        }
-    }
-
-    fn on_popover_shown(&self, search_entry: &gtk::SearchEntry) {
-        search_entry.set_text("");
-        search_entry.grab_focus();
-    }
-
-    fn on_search_changed(
-        &self,
-        filter: &gtk::CustomFilter,
-        filter_model: &gtk::FilterListModel,
-        stack: &gtk::Stack,
-    ) {
-        filter.changed(gtk::FilterChange::Different);
-        stack.set_visible_child_name(if filter_model.n_items() == 0 {
-            "no-results"
-        } else {
-            "icons"
-        });
     }
 
     fn select_icon(&self, grid_view: &gtk::GridView, position: u32) {

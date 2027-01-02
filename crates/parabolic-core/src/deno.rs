@@ -1,7 +1,5 @@
 use crate::{dependencies, process::CancellationToken, update};
 use semver::Version;
-#[cfg(target_family = "unix")]
-use std::os::unix::fs::PermissionsExt;
 use std::{
     env, io,
     path::PathBuf,
@@ -11,9 +9,10 @@ use std::{
     },
 };
 use tempfile::NamedTempFile;
+use zip::{ZipArchive, result::ZipError};
 
-static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 static EXECUTABLE_PATH: Mutex<Option<PathBuf>> = Mutex::new(None);
+static MARKED_OUTDATED: AtomicBool = AtomicBool::new(false);
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -28,10 +27,10 @@ pub enum Error {
     #[error(transparent)]
     Update(#[from] update::Error),
     #[error(transparent)]
-    Zip(#[from] zip::result::ZipError),
+    Zip(#[from] ZipError),
 }
 
-pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
+pub fn check_for_updates() -> Result<Option<update::Release>, Error> {
     let latest = update::check_for_updates(
         "denoland",
         "deno",
@@ -65,24 +64,19 @@ pub fn check_for_updates() -> Result<Option<update::Info>, Error> {
 }
 
 pub fn download_update(
-    update: &update::Info,
+    update: &update::Release,
     progress: &update::ProgressCallback,
     cancellation_token: &CancellationToken,
 ) -> Result<PathBuf, Error> {
     let directory = dirs::data_dir().ok_or(Error::DataDirectory)?;
     let downloaded = update::download_update(update, &directory, progress, cancellation_token)?;
-    let mut archive = zip::ZipArchive::new(downloaded.reopen()?)?;
+    let mut archive = ZipArchive::new(downloaded.reopen()?)?;
     let mut executable = archive.by_name(&format!("deno{}", env::consts::EXE_SUFFIX))?;
     if !executable.is_file() {
         return Err(Error::InvalidArchive);
     }
     let mut temporary = NamedTempFile::new_in(&directory)?;
     io::copy(&mut executable, temporary.as_file_mut())?;
-    #[cfg(target_family = "unix")]
-    temporary
-        .as_file()
-        .set_permissions(std::fs::Permissions::from_mode(0o755))?;
-    temporary.as_file_mut().sync_all()?;
     let destination = dependencies::install(temporary, &directory, "deno")?;
     *EXECUTABLE_PATH
         .lock()
@@ -97,18 +91,9 @@ pub fn executable_path() -> PathBuf {
         .unwrap_or_else(PoisonError::into_inner);
     path.take_if(|path| !path.is_file());
     path.get_or_insert_with(|| {
-        let global = dependencies::find("deno", dependencies::SearchOption::Global);
-        match dependencies::find("deno", dependencies::SearchOption::Local) {
-            Some(local)
-                if global.as_ref().is_none_or(|global| {
-                    dependencies::version(global, "--version", 1).ok()
-                        <= dependencies::version(&local, "--version", 1).ok()
-                }) =>
-            {
-                local
-            }
-            _ => global.unwrap_or_else(|| PathBuf::from("deno")),
-        }
+        dependencies::find_newest("deno", |path| {
+            dependencies::version(path, "--version", 1).ok()
+        })
     })
     .clone()
 }

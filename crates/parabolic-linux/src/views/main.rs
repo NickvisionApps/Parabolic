@@ -13,20 +13,28 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     app,
     config::Configure,
-    deno, keyring,
+    debug, keyring,
     process::CancellationToken,
     tours::{self, Tour},
     translation, update,
-    window::{self, WindowGeometry},
-    ytdlp,
 };
-use std::{cell::Cell, env, fs, io, os::unix::fs::PermissionsExt, path::PathBuf};
+use std::{env, fs, io, os::unix::fs::PermissionsExt, path::PathBuf};
 
 pub mod imp {
-    use super::*;
+    use crate::controls::error::PrbErrorDialog;
+    use adw::{glib, gtk::gio, prelude::*, subclass::prelude::*};
+    use parabolic_core::{
+        app,
+        config::Configure,
+        deno, translation,
+        window::{self, WindowGeometry},
+        ytdlp,
+    };
+    use std::cell::Cell;
 
     #[derive(Debug, Default)]
     pub struct PrbMainWindow {
@@ -37,7 +45,7 @@ pub mod imp {
     }
 
     impl PrbMainWindow {
-        pub fn is_checking_for_updates(&self) -> bool {
+        pub const fn is_checking_for_updates(&self) -> bool {
             self.checking_for_updates.get()
         }
 
@@ -45,15 +53,15 @@ pub mod imp {
             self.checking_for_updates.set(value);
         }
 
-        pub fn spinner(&self) -> &adw::Spinner {
+        pub const fn spinner(&self) -> &adw::Spinner {
             &self.spinner
         }
 
-        pub fn toast_overlay(&self) -> &adw::ToastOverlay {
+        pub const fn toast_overlay(&self) -> &adw::ToastOverlay {
             &self.toast_overlay
         }
 
-        pub fn is_update_requested(&self) -> bool {
+        pub const fn is_update_requested(&self) -> bool {
             self.update_requested.get()
         }
 
@@ -72,20 +80,20 @@ pub mod imp {
         fn class_init(klass: &mut Self::Class) {
             klass.install_action("win.about", None, |window, _, _| window.show_about());
             klass.install_action("win.check-for-updates", None, |window, _, _| {
-                window.check_for_updates(true)
+                window.check_for_updates(true);
             });
             klass.install_action("win.keyboard-shortcuts", None, |window, _, _| {
-                window.show_keyboard_shortcuts()
+                window.show_keyboard_shortcuts();
             });
             klass.install_action("win.keyring", None, |window, _, _| window.show_keyring());
             klass.install_action("win.mark-deno-outdated", None, |_, _, _| {
-                deno::mark_outdated()
+                deno::mark_outdated();
             });
             klass.install_action("win.mark-ytdlp-outdated", None, |_, _, _| {
-                ytdlp::mark_outdated()
+                ytdlp::mark_outdated();
             });
             klass.install_action("win.preferences", None, |window, _, _| {
-                window.show_preferences()
+                window.show_preferences();
             });
             klass.install_action("win.reset-tours", None, |window, _, _| window.reset_tours());
         }
@@ -182,13 +190,14 @@ pub mod imp {
 
     impl WindowImpl for PrbMainWindow {
         fn close_request(&self) -> glib::Propagation {
-            let _ = window::Options::configure(|options| {
+            window::Options::configure(|options| {
                 options.set_geometry(WindowGeometry::new(
                     self.obj().default_width(),
                     self.obj().default_height(),
                     self.obj().is_maximized(),
-                ))
-            });
+                ));
+            })
+            .ok();
             self.parent_close_request()
         }
     }
@@ -203,18 +212,14 @@ glib::wrapper! {
 
 impl PrbMainWindow {
     pub fn new(application: &PrbApplication) -> Self {
-        let language = translation::use_user_language();
         let this: Self = Object::builder()
             .property("application", application)
             .build();
-        if let Err(error) = language {
-            PrbErrorDialog::new(&error).present(Some(&this));
-        }
         glib::spawn_future_local(clone!(
             #[weak]
             this,
             async move {
-                match tours::is_completed(Tour::LegalDisclaimer, false) {
+                match Tour::LegalDisclaimer.is_completed() {
                     Ok(true) => {}
                     Ok(false) => {
                         let dialog = adw::AlertDialog::new(
@@ -226,7 +231,7 @@ impl PrbMainWindow {
                                     "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
                                 ),
                                 translation::_f(
-                                    "Clicking '{0}' is your acceptance to this disclaimer.",
+                                    "Clicking \u{201C}{0}\u{201D} is your acceptance to this disclaimer.",
                                     &[&translation::_g("I understand")],
                                 ),
                             )),
@@ -238,14 +243,14 @@ impl PrbMainWindow {
                             adw::ResponseAppearance::Suggested,
                         );
                         if dialog.choose_future(Some(&this)).await == "understand"
-                            && let Err(error) = tours::complete(Tour::LegalDisclaimer)
+                            && let Err(error) = Tour::LegalDisclaimer.complete()
                         {
                             PrbErrorDialog::new(&error).present(Some(&this));
                         }
                     }
                     Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
                 }
-                match tours::is_completed(Tour::Changelog, true) {
+                match Tour::Changelog.is_completed_for_version() {
                     Ok(true) => {}
                     Ok(false) => {
                         PrbMarkdownDialog::new(
@@ -261,8 +266,9 @@ impl PrbMainWindow {
                             false,
                         )
                         .choose(&this)
-                        .await;
-                        if let Err(error) = tours::complete(Tour::Changelog) {
+                        .await
+                        .ok();
+                        if let Err(error) = Tour::Changelog.complete() {
                             PrbErrorDialog::new(&error).present(Some(&this));
                         }
                     }
@@ -302,19 +308,19 @@ impl PrbMainWindow {
                 this.imp().set_update_requested(false);
                 this.imp().spinner().set_visible(false);
                 match result {
-                    Ok(Some(info)) => {
-                        let mut message = if info.component() == app::Component::App {
-                            translation::_f("Version {0}", &[info.version()])
+                    Ok(Some(release)) => {
+                        let mut message = if release.component() == update::Component::App {
+                            translation::_f("Version {0}", &[release.version()])
                         } else {
                             translation::_f(
                                 "A dependency has an update available to version {0}.",
-                                &[info.version()],
+                                &[release.version()],
                             )
                         };
-                        if info.is_prerelease() {
+                        if release.is_prerelease() {
                             message = translation::_f("Preview | {0}", &[&message]);
                         }
-                        if info.component() == app::Component::App {
+                        if release.component() == update::Component::App {
                             message += "\n\n";
                             message += &translation::_p(
                                 "AppName",
@@ -323,32 +329,25 @@ impl PrbMainWindow {
                         }
                         let dialog = PrbMarkdownDialog::new(
                             "software-update-available-symbolic",
-                            &match info.component() {
-                                app::Component::App => translation::_p("AppName", "Parabolic"),
-                                app::Component::Deno => "Deno".to_owned(),
-                                app::Component::Ytdlp => "yt-dlp".to_owned(),
-                            },
+                            &release.component().to_string(),
                             &message,
-                            info.changelog(),
+                            release.changelog(),
                             &translation::_g("Download"),
                             true,
                         );
-                        dialog.set_link(&translation::_g("View on GitHub"), info.release_url());
-                        if dialog.choose(&this).await {
+                        dialog.set_link(&translation::_g("View on GitHub"), release.release_url());
+                        if dialog.choose(&this).await.unwrap_or_default() {
                             let dialog = PrbLoadingDialog::new(
                                 "folder-download-symbolic",
-                                &match info.component() {
-                                    app::Component::App => {
-                                        translation::_p("AppName", "Updating Parabolic")
-                                    }
-                                    app::Component::Deno => {
-                                        translation::_f("Updating {0}", &[&"Deno"])
-                                    }
-                                    app::Component::Ytdlp => {
-                                        translation::_f("Updating {0}", &[&"yt-dlp"])
-                                    }
+                                &if release.component() == update::Component::App {
+                                    translation::_p("AppName", "Updating Parabolic")
+                                } else {
+                                    translation::_f(
+                                        "Updating {0}",
+                                        &[&release.component().to_string()],
+                                    )
                                 },
-                                &translation::_g("Downloading the new version…"),
+                                &translation::_g("Downloading the new version\u{2026}"),
                             );
                             let token = CancellationToken::new();
                             dialog.connect_cancel(clone!(
@@ -357,36 +356,36 @@ impl PrbMainWindow {
                                 move || token.cancel()
                             ));
                             let progress = glib::SendWeakRef::from(dialog.downgrade());
-                            let result = dialog
-                                .run_blocking(
-                                    &this,
-                                    clone!(
-                                        #[strong]
-                                        info,
-                                        #[strong]
-                                        token,
-                                        move || {
-                                            app::download_update(
-                                                &info,
-                                                &move |value| {
-                                                    let progress = progress.clone();
-                                                    glib::idle_add_once(move || {
-                                                        if let Some(dialog) = progress.upgrade() {
-                                                            dialog
-                                                                .set_fraction(value as f64 / 100.0);
-                                                        }
-                                                    });
-                                                },
-                                                &token,
-                                            )
-                                        }
-                                    ),
-                                )
-                                .await;
+                            dialog.present(Some(&this));
+                            let result = gio::spawn_blocking(clone!(
+                                #[strong]
+                                release,
+                                #[strong]
+                                token,
+                                move || {
+                                    app::download_update(
+                                        &release,
+                                        &move |value| {
+                                            let progress = progress.clone();
+                                            glib::idle_add_once(move || {
+                                                if let Some(dialog) = progress.upgrade() {
+                                                    dialog.set_fraction(
+                                                        value.to_f64().unwrap_or_default() / 100.0,
+                                                    );
+                                                }
+                                            });
+                                        },
+                                        &token,
+                                    )
+                                }
+                            ))
+                            .await
+                            .expect("the update download panicked");
+                            dialog.force_close();
                             if !token.is_cancelled() {
                                 match result {
                                     Ok(path) => {
-                                        if info.component() == app::Component::App {
+                                        if release.component() == update::Component::App {
                                             match gio::spawn_blocking(move || {
                                                 let target = PathBuf::from(
                                                     env::var_os("APPIMAGE")
@@ -405,23 +404,18 @@ impl PrbMainWindow {
                                             {
                                                 Ok(()) => this.close(),
                                                 Err(error) => {
-                                                    PrbErrorDialog::new(&error).present(Some(&this))
+                                                    PrbErrorDialog::new(&error)
+                                                        .present(Some(&this));
                                                 }
                                             }
                                         } else {
                                             this.imp().toast_overlay().add_toast(
                                                 adw::Toast::builder()
-                                                    .title(translation::_f(
+                                                    .title(&translation::_f(
                                                         "{0} was updated to {1}",
                                                         &[
-                                                            &if info.component()
-                                                                == app::Component::Deno
-                                                            {
-                                                                "Deno"
-                                                            } else {
-                                                                "yt-dlp"
-                                                            },
-                                                            info.version(),
+                                                            &release.component().to_string(),
+                                                            release.version(),
                                                         ],
                                                     ))
                                                     .use_markup(false)
@@ -438,7 +432,7 @@ impl PrbMainWindow {
                         if requested {
                             this.imp().toast_overlay().add_toast(
                                 adw::Toast::builder()
-                                    .title(translation::_g("No Update Available"))
+                                    .title(&translation::_g("No Update Available"))
                                     .use_markup(false)
                                     .build(),
                             );
@@ -468,7 +462,7 @@ impl PrbMainWindow {
                 format!("{}-devel", app::ID)
             })
             .application_name(translation::_p("AppName", "Parabolic"))
-            .comments(translation::_g("Download web video and audio"))
+            .comments(app::description())
             .copyright(app::COPYRIGHT)
             .debug_info_filename("parabolic-debugging-information.md")
             .developer_name("Nickvision")
@@ -484,17 +478,18 @@ impl PrbMainWindow {
         let loading_dialog = PrbLoadingDialog::new(
             "utilities-terminal-symbolic",
             &translation::_g("Loading Debugging Information"),
-            &translation::_g("Scanning your environment…"),
+            &translation::_g("Scanning your environment\u{2026}"),
         );
         glib::spawn_future_local(clone!(
             #[weak(rename_to = this)]
             self,
             async move {
-                dialog.set_debug_info(
-                    &loading_dialog
-                        .run_blocking(&this, app::debugging_information)
-                        .await,
-                );
+                loading_dialog.present(Some(&this));
+                let report = gio::spawn_blocking(debug::report)
+                    .await
+                    .expect("the debugging report panicked");
+                loading_dialog.force_close();
+                dialog.set_debug_info(&report);
                 dialog.present(Some(&this));
             }
         ));
@@ -532,12 +527,26 @@ impl PrbMainWindow {
     }
 
     fn show_keyring(&self) {
-        match keyring::all() {
-            Ok(credentials) => PrbKeyringDialog::new(credentials).present(Some(self)),
-            Err(error) => {
-                PrbErrorDialog::new(&error).present(Some(self));
+        let loading_dialog = PrbLoadingDialog::new(
+            "dialog-password-symbolic",
+            &translation::_g("Loading Keyring"),
+            &translation::_g("Reading your saved passwords\u{2026}"),
+        );
+        glib::spawn_future_local(clone!(
+            #[weak(rename_to = this)]
+            self,
+            async move {
+                loading_dialog.present(Some(&this));
+                let credentials = gio::spawn_blocking(keyring::all)
+                    .await
+                    .expect("the keyring load panicked");
+                loading_dialog.force_close();
+                match credentials {
+                    Ok(credentials) => PrbKeyringDialog::new(credentials).present(Some(&this)),
+                    Err(error) => PrbErrorDialog::new(&error).present(Some(&this)),
+                }
             }
-        }
+        ));
     }
 
     fn show_preferences(&self) {

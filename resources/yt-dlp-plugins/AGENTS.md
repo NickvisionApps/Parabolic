@@ -29,3 +29,8 @@ These rules add to the [root guide](../../AGENTS.md).
 - Update a plugin against the plugin file in its upstream repository. Upstream may fix other copies of the same code (`srt_fix` also has `simplesrt.py` for its command line tool) without changing the plugin, so check those too and ask before porting a fix.
 - Remove a plugin, and the code that passes its arguments, once yt-dlp does the same job.
 - These are Python files from other projects: keep their structure and comments so they stay comparable with upstream. The Rust style rules do not apply to them.
+
+## Upkeep
+
+- Always keep this file current: update or remove affected guidance in the same change that affects it.
+- Keep this file under 10,000 characters. The root guide's Upkeep says what belongs in a guide.

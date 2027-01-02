@@ -36,7 +36,7 @@ impl TranslationView {
                         .checked_sub(1)
                         .and_then(|index| translation::available_languages().get(index))
                         .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str),
-                )
+                );
             })
             .err();
         }
@@ -63,7 +63,7 @@ impl Component for TranslationView {
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         View::from(
             SettingsLayout::new()
-                .title(translation::_g("Translation"))
+                .title(translation::_g("Language"))
                 .cards([View::from(
                     SettingsCard::new()
                         .header(translation::_g("Language"))
@@ -79,7 +79,7 @@ impl Component for TranslationView {
                                         Language::CreateLanguage(&HSTRING::from(language))
                                             .and_then(|value| value.NativeName())
                                             .map_or_else(
-                                                |_| language.clone(),
+                                                |_| language.to_owned(),
                                                 |name| name.to_string_lossy(),
                                             )
                                     }),

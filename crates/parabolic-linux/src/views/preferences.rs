@@ -3,19 +3,15 @@ pub mod download;
 pub mod general;
 pub mod postprocessing;
 
-use crate::views::preferences::{
-    discovery::PrbDiscoveryPage, download::PrbDownloadPage, general::PrbGeneralPage,
-    postprocessing::PrbPostprocessingPage,
-};
-use adw::{
-    glib::{self, Object},
-    prelude::*,
-    subclass::prelude::*,
-};
-use parabolic_core::translation;
+use adw::glib::{self, Object};
 
 pub mod imp {
-    use super::*;
+    use crate::views::preferences::{
+        discovery::PrbDiscoveryPage, download::PrbDownloadPage, general::PrbGeneralPage,
+        postprocessing::PrbPostprocessingPage,
+    };
+    use adw::{glib, prelude::*, subclass::prelude::*};
+    use parabolic_core::translation;
 
     #[derive(Debug, Default)]
     pub struct PrbPreferencesDialog;

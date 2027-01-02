@@ -10,7 +10,7 @@ pub enum Error {
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error("multiple playlist entries could not be added: {0:?}")]
-    Multiple(Vec<Error>),
+    Multiple(Vec<Self>),
 }
 
 #[derive(Debug)]
@@ -23,12 +23,13 @@ pub struct M3uFile {
 impl M3uFile {
     pub fn new(title: impl Into<String>, use_relative_paths: bool) -> Self {
         let title = title.into();
+        let content = if title.is_empty() {
+            "#EXTM3U\n".to_owned()
+        } else {
+            format!("#EXTM3U\n#PLAYLIST:{}\n", title.replace(['\r', '\n'], " "))
+        };
         Self {
-            content: if title.is_empty() {
-                "#EXTM3U\n".to_owned()
-            } else {
-                format!("#EXTM3U\n#PLAYLIST:{title}\n")
-            },
+            content,
             title,
             use_relative_paths,
         }
@@ -41,14 +42,18 @@ impl M3uFile {
         let path = entry.path();
         let path = if self.use_relative_paths {
             path.strip_prefix(entry.save_folder())
-                .map_err(|_| Error::InvalidPath(path.clone()))?
+                .map_err(|_error| Error::InvalidPath(path.clone()))?
         } else {
             &path
         };
-        self.content.push_str(
-            path.to_str()
-                .ok_or_else(|| Error::InvalidPath(path.to_path_buf()))?,
-        );
+        let line = path
+            .to_str()
+            .filter(|line| !line.contains(['\r', '\n']))
+            .ok_or_else(|| Error::InvalidPath(path.to_path_buf()))?;
+        if line.starts_with(['#', ' ', '\t']) {
+            self.content.push_str("./");
+        }
+        self.content.push_str(line);
         self.content.push('\n');
         Ok(())
     }
@@ -71,7 +76,7 @@ impl M3uFile {
         &self.title
     }
 
-    pub fn use_relative_paths(&self) -> bool {
+    pub const fn use_relative_paths(&self) -> bool {
         self.use_relative_paths
     }
 

@@ -3,14 +3,14 @@ use crate::{
     config::{self, Configure},
     cookies, file, keyring, network, process, subtitle, video, ytdlp,
 };
+use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use std::{
     collections::HashMap,
     ffi::{OsStr, OsString},
     ops,
     path::{Path, PathBuf},
-    slice,
+    result, slice,
     sync::atomic::{self, AtomicU32, AtomicUsize},
     time::Duration,
 };
@@ -84,53 +84,51 @@ pub struct Result {
 
 impl Entry {
     pub fn new(
-        json: &Value,
+        media: &ytdlp::Media,
         options: &Options,
         suggested_save_folder: impl Into<PathBuf>,
         suggested_filename: impl Into<String>,
     ) -> Self {
-        let playlist_index = json["playlist_index"].as_u64();
-        let url = json["url"].as_str().unwrap_or_default();
-        let webpage_url = json["webpage_url"].as_str().unwrap_or_default();
-        let mut title: String = suggested_filename.into();
+        let playlist_index = media.playlist_index();
+        let url = media.url().unwrap_or_default();
+        let webpage_url = media.webpage_url().unwrap_or_default();
+        let mut title = suggested_filename.into();
         if title.is_empty() {
-            title = json["title"]
-                .as_str()
+            title = media
+                .title()
                 .map(str::to_owned)
                 .or_else(|| {
-                    Url::parse(url).ok().and_then(|parsed| {
-                        parsed.path_segments().and_then(|mut segments| {
-                            segments
-                                .rfind(|segment| !segment.is_empty())
-                                .map(str::to_owned)
-                        })
-                    })
+                    let parsed = Url::parse(url).ok()?;
+                    let mut segments = parsed.path_segments()?;
+                    segments
+                        .rfind(|segment| !segment.is_empty())
+                        .map(str::to_owned)
                 })
                 .unwrap_or_default();
         }
         if options.include_media_id_in_title()
-            && let Some(id) = json["display_id"]
-                .as_str()
+            && let Some(id) = media
+                .display_id()
                 .or_else(|| {
-                    json["id"].as_str().filter(|_| {
-                        json["_type"]
-                            .as_str()
-                            .is_some_and(|kind| kind.starts_with("url"))
-                    })
+                    media
+                        .id()
+                        .filter(|_| media.kind().is_some_and(|kind| kind.starts_with("url")))
                 })
                 .filter(|id| !id.is_empty())
         {
-            title += &format!(" [{id}]");
+            title.push_str(" [");
+            title.push_str(id);
+            title.push(']');
         }
         let mut has_audio_formats = false;
         let mut has_video_formats = false;
         let mut formats = Vec::new();
         let mut skipped_formats = Vec::new();
-        for format in json["formats"]
-            .as_array()
+        for format in media
+            .formats()
             .into_iter()
             .flatten()
-            .map(file::Format::from_ytdlp_json)
+            .map(file::Format::from_ytdlp)
         {
             if format.kind() == file::Kind::Image
                 || (!options.include_super_resolutions()
@@ -141,7 +139,7 @@ impl Entry {
             match format.kind() {
                 file::Kind::Audio => has_audio_formats = true,
                 file::Kind::Video => has_video_formats = true,
-                _ => {}
+                file::Kind::Image | file::Kind::Unknown => {}
             }
             if format.has_preferred_video_codec(options.preferred_video_codec())
                 && format.has_preferred_audio_codec(options.preferred_audio_codec())
@@ -152,8 +150,41 @@ impl Entry {
                 skipped_formats.push(format);
             }
         }
-        if formats.is_empty() && !skipped_formats.is_empty() {
-            let preferred_codec_formats: Vec<file::Format> = skipped_formats
+        if !formats.is_empty()
+            && let Some(kind) = [file::Kind::Video, file::Kind::Audio]
+                .into_iter()
+                .find(|kind| {
+                    !formats.iter().any(|format| {
+                        format.kind() == *kind
+                            && *format != file::Format::none_video()
+                            && *format != file::Format::none_audio()
+                    }) && skipped_formats.iter().any(|format| format.kind() == *kind)
+                })
+        {
+            let skipped_of_kind: Vec<file::Format> = skipped_formats
+                .iter()
+                .filter(|format| format.kind() == kind)
+                .cloned()
+                .collect();
+            let preferred: Vec<file::Format> = skipped_of_kind
+                .iter()
+                .filter(|format| {
+                    if kind == file::Kind::Video {
+                        format.has_preferred_video_codec(options.preferred_video_codec())
+                    } else {
+                        format.has_preferred_audio_codec(options.preferred_audio_codec())
+                    }
+                })
+                .cloned()
+                .collect();
+            if preferred.is_empty() {
+                formats.extend(skipped_of_kind);
+            } else {
+                formats.extend(preferred);
+            }
+        }
+        if formats.is_empty() {
+            formats = skipped_formats
                 .iter()
                 .filter(|format| {
                     format.has_preferred_video_codec(options.preferred_video_codec())
@@ -161,41 +192,8 @@ impl Entry {
                 })
                 .cloned()
                 .collect();
-            formats = if preferred_codec_formats.is_empty() {
-                skipped_formats
-            } else {
-                preferred_codec_formats
-            };
-        } else if let Some(kind) = [file::Kind::Video, file::Kind::Audio]
-            .into_iter()
-            .find(|kind| {
-                !formats.iter().any(|format| {
-                    format.kind() == *kind
-                        && *format != file::Format::none_video()
-                        && *format != file::Format::none_audio()
-                }) && skipped_formats.iter().any(|format| format.kind() == *kind)
-            })
-        {
-            let preferred_codec_formats: Vec<file::Format> = skipped_formats
-                .iter()
-                .filter(|format| {
-                    format.kind() == kind
-                        && if kind == file::Kind::Video {
-                            format.has_preferred_video_codec(options.preferred_video_codec())
-                        } else {
-                            format.has_preferred_audio_codec(options.preferred_audio_codec())
-                        }
-                })
-                .cloned()
-                .collect();
-            if preferred_codec_formats.is_empty() {
-                formats.extend(
-                    skipped_formats
-                        .into_iter()
-                        .filter(|format| format.kind() == kind),
-                );
-            } else {
-                formats.extend(preferred_codec_formats);
+            if formats.is_empty() {
+                formats = skipped_formats;
             }
         }
         formats.sort();
@@ -206,28 +204,31 @@ impl Entry {
         if has_audio_formats || !has_video_formats {
             formats.extend([file::Format::best_audio(), file::Format::worst_audio()]);
         }
-        let mut subtitle_languages: Vec<subtitle::Language> = json["automatic_captions"]
-            .as_object()
+        let mut subtitle_languages: Vec<subtitle::Language> = media
+            .automatic_captions()
             .filter(|_| options.include_auto_generated_subtitles())
-            .into_iter()
-            .flat_map(|captions| {
-                captions
-                    .keys()
-                    .map(|language| subtitle::Language::new(language, true))
-            })
+            .map(|language| subtitle::Language::new(language, true))
             .chain(
-                json["subtitles"]
-                    .as_object()
-                    .into_iter()
-                    .flat_map(|subtitles| {
-                        subtitles
-                            .keys()
-                            .filter(|language| *language != "live_chat")
-                            .map(|language| subtitle::Language::new(language, false))
-                    }),
+                media
+                    .subtitles()
+                    .filter(|language| *language != "live_chat")
+                    .map(|language| subtitle::Language::new(language, false)),
             )
             .collect();
         subtitle_languages.sort();
+        let url = if Url::parse(webpage_url).is_ok() {
+            webpage_url
+        } else if Url::parse(url).is_ok()
+            && (playlist_index.is_none()
+                || ![".m3u8", ".mpd", ".f4m", ".ism"]
+                    .iter()
+                    .any(|manifest| url.contains(manifest)))
+        {
+            url
+        } else {
+            ""
+        }
+        .to_owned();
         Self {
             formats,
             kind: if has_audio_formats && !has_video_formats {
@@ -239,23 +240,23 @@ impl Entry {
             requires_playlist_items_option: false,
             subtitle_languages,
             suggested_save_folder: suggested_save_folder.into(),
-            thumbnail_url: json["thumbnail"]
-                .as_str()
+            thumbnail_url: media
+                .thumbnail()
                 .or_else(|| {
-                    json["thumbnails"]
-                        .as_array()
+                    media
+                        .thumbnails()
                         .and_then(|thumbnails| thumbnails.last())
-                        .and_then(|thumbnail| thumbnail["url"].as_str())
+                        .and_then(ytdlp::Thumbnail::url)
                 })
                 .filter(|thumbnail| Url::parse(thumbnail).is_ok())
                 .unwrap_or_default()
                 .to_owned(),
-            time_frame: json["duration"]
-                .as_f64()
-                .map(|duration| {
-                    file::TimeFrame::new(Duration::ZERO, Duration::from_secs(duration as u64))
-                })
-                .unwrap_or_default(),
+            time_frame: media.duration().map_or_default(|duration| {
+                file::TimeFrame::new(
+                    Duration::ZERO,
+                    Duration::from_secs(duration.to_u64().unwrap_or_default()),
+                )
+            }),
             title: title
                 .chars()
                 .map(|c| {
@@ -270,19 +271,7 @@ impl Entry {
                     }
                 })
                 .collect(),
-            url: if Url::parse(webpage_url).is_ok() {
-                webpage_url
-            } else if Url::parse(url).is_ok()
-                && (playlist_index.is_none()
-                    || ![".m3u8", ".mpd", ".f4m", ".ism"]
-                        .iter()
-                        .any(|manifest| url.contains(manifest)))
-            {
-                url
-            } else {
-                ""
-            }
-            .to_owned(),
+            url,
         }
     }
 
@@ -290,19 +279,19 @@ impl Entry {
         &self.formats
     }
 
-    pub fn kind(&self) -> file::Kind {
+    pub const fn kind(&self) -> file::Kind {
         self.kind
     }
 
-    pub fn playlist_index(&self) -> Option<u64> {
+    pub const fn playlist_index(&self) -> Option<u64> {
         self.playlist_index
     }
 
-    pub fn requires_playlist_items_option(&self) -> bool {
+    pub const fn requires_playlist_items_option(&self) -> bool {
         self.requires_playlist_items_option
     }
 
-    fn set_requires_playlist_items_option(&mut self, value: bool) {
+    pub const fn set_requires_playlist_items_option(&mut self, value: bool) {
         self.requires_playlist_items_option = value;
     }
 
@@ -318,7 +307,7 @@ impl Entry {
         &self.thumbnail_url
     }
 
-    pub fn time_frame(&self) -> &file::TimeFrame {
+    pub const fn time_frame(&self) -> &file::TimeFrame {
         &self.time_frame
     }
 
@@ -340,83 +329,83 @@ impl PartialEq for Entry {
 }
 
 impl Options {
-    pub fn flatten_playlists(&self) -> bool {
+    pub const fn flatten_playlists(&self) -> bool {
         self.flatten_playlists
     }
 
-    pub fn set_flatten_playlists(&mut self, value: bool) {
+    pub const fn set_flatten_playlists(&mut self, value: bool) {
         self.flatten_playlists = value;
     }
 
-    pub fn include_auto_generated_subtitles(&self) -> bool {
+    pub const fn include_auto_generated_subtitles(&self) -> bool {
         self.include_auto_generated_subtitles
     }
 
-    pub fn set_include_auto_generated_subtitles(&mut self, value: bool) {
+    pub const fn set_include_auto_generated_subtitles(&mut self, value: bool) {
         self.include_auto_generated_subtitles = value;
     }
 
-    pub fn include_media_id_in_title(&self) -> bool {
+    pub const fn include_media_id_in_title(&self) -> bool {
         self.include_media_id_in_title
     }
 
-    pub fn set_include_media_id_in_title(&mut self, value: bool) {
+    pub const fn set_include_media_id_in_title(&mut self, value: bool) {
         self.include_media_id_in_title = value;
     }
 
-    pub fn include_super_resolutions(&self) -> bool {
+    pub const fn include_super_resolutions(&self) -> bool {
         self.include_super_resolutions
     }
 
-    pub fn set_include_super_resolutions(&mut self, value: bool) {
+    pub const fn set_include_super_resolutions(&mut self, value: bool) {
         self.include_super_resolutions = value;
     }
 
-    pub fn limit_characters(&self) -> bool {
+    pub const fn limit_characters(&self) -> bool {
         self.limit_characters
     }
 
-    pub fn set_limit_characters(&mut self, value: bool) {
+    pub const fn set_limit_characters(&mut self, value: bool) {
         self.limit_characters = value;
     }
 
-    pub fn preferred_audio_codec(&self) -> audio::Codec {
+    pub const fn preferred_audio_codec(&self) -> audio::Codec {
         self.preferred_audio_codec
     }
 
-    pub fn set_preferred_audio_codec(&mut self, value: audio::Codec) {
+    pub const fn set_preferred_audio_codec(&mut self, value: audio::Codec) {
         self.preferred_audio_codec = value;
     }
 
-    pub fn preferred_frame_rate(&self) -> video::FrameRate {
+    pub const fn preferred_frame_rate(&self) -> video::FrameRate {
         self.preferred_frame_rate
     }
 
-    pub fn set_preferred_frame_rate(&mut self, value: video::FrameRate) {
+    pub const fn set_preferred_frame_rate(&mut self, value: video::FrameRate) {
         self.preferred_frame_rate = value;
     }
 
-    pub fn preferred_subtitle_format(&self) -> subtitle::Type {
+    pub const fn preferred_subtitle_format(&self) -> subtitle::Type {
         self.preferred_subtitle_format
     }
 
-    pub fn set_preferred_subtitle_format(&mut self, value: subtitle::Type) {
+    pub const fn set_preferred_subtitle_format(&mut self, value: subtitle::Type) {
         self.preferred_subtitle_format = value;
     }
 
-    pub fn preferred_video_codec(&self) -> video::Codec {
+    pub const fn preferred_video_codec(&self) -> video::Codec {
         self.preferred_video_codec
     }
 
-    pub fn set_preferred_video_codec(&mut self, value: video::Codec) {
+    pub const fn set_preferred_video_codec(&mut self, value: video::Codec) {
         self.preferred_video_codec = value;
     }
 
-    pub fn use_dearrow(&self) -> bool {
+    pub const fn use_dearrow(&self) -> bool {
         self.use_dearrow
     }
 
-    pub fn set_use_dearrow(&mut self, value: bool) {
+    pub const fn set_use_dearrow(&mut self, value: bool) {
         self.use_dearrow = value;
     }
 
@@ -460,7 +449,7 @@ impl Progress {
         }
     }
 
-    pub fn completed(&self) -> usize {
+    pub const fn completed(&self) -> usize {
         self.completed
     }
 
@@ -468,7 +457,7 @@ impl Progress {
         &self.log
     }
 
-    pub fn total(&self) -> usize {
+    pub const fn total(&self) -> usize {
         self.total
     }
 }
@@ -488,7 +477,7 @@ impl Result {
     pub fn from_results(
         url: impl Into<String>,
         title: impl Into<String>,
-        results: Vec<Result>,
+        results: Vec<Self>,
     ) -> Self {
         let mut result = Self::new(url, title);
         for other in results {
@@ -498,23 +487,23 @@ impl Result {
         result
     }
 
-    pub fn from_ytdlp_json(
-        json: &Value,
+    pub fn from_ytdlp(
+        media: &ytdlp::Media,
         options: &Options,
         url: impl Into<String>,
         suggested_save_folder: &Path,
         suggested_filename: impl Into<String>,
     ) -> Self {
         let suggested_filename = suggested_filename.into();
-        let mut result = Self::new(url, json["title"].as_str().unwrap_or(&suggested_filename));
+        let mut result = Self::new(url, media.title().unwrap_or(&suggested_filename));
         result.has_suggested_save_folder = !suggested_save_folder.as_os_str().is_empty();
-        match json["entries"].as_array() {
+        match media.entries() {
             Some(entries) => {
-                let mut pending: Vec<&Value> = entries.iter().rev().collect();
+                let mut pending: Vec<&ytdlp::Media> = entries.iter().rev().collect();
                 while let Some(entry) = pending.pop() {
-                    if let Some(entries) = entry["entries"].as_array() {
+                    if let Some(entries) = entry.entries() {
                         pending.extend(entries.iter().rev());
-                    } else if entry.is_object() {
+                    } else {
                         result
                             .entries
                             .push(Entry::new(entry, options, suggested_save_folder, ""));
@@ -536,7 +525,7 @@ impl Result {
                 }
             }
             None => result.entries.push(Entry::new(
-                json,
+                media,
                 options,
                 suggested_save_folder,
                 suggested_filename,
@@ -549,23 +538,27 @@ impl Result {
         &self.entries
     }
 
-    pub fn has_suggested_save_folder(&self) -> bool {
+    pub const fn has_suggested_save_folder(&self) -> bool {
         self.has_suggested_save_folder
     }
 
-    pub fn id(&self) -> u32 {
+    pub const fn id(&self) -> u32 {
         self.id
     }
 
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.entries.is_empty()
     }
 
-    pub fn is_playlist(&self) -> bool {
+    pub const fn is_playlist(&self) -> bool {
         self.entries.len() > 1
     }
 
-    pub fn len(&self) -> usize {
+    pub fn iter(&self) -> slice::Iter<'_, Entry> {
+        self.entries.iter()
+    }
+
+    pub const fn len(&self) -> usize {
         self.entries.len()
     }
 
@@ -595,7 +588,7 @@ impl<'a> IntoIterator for &'a Result {
     type IntoIter = slice::Iter<'a, Entry>;
 
     fn into_iter(self) -> Self::IntoIter {
-        self.entries.iter()
+        self.iter()
     }
 }
 
@@ -604,7 +597,7 @@ pub fn run_for_file(
     credential: Option<&keyring::Credential>,
     progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let mut error = Error::NoUrls;
     let mut results = Vec::new();
     let items = batch::read_file(path);
@@ -642,7 +635,7 @@ pub fn run_for_url(
     credential: Option<&keyring::Credential>,
     progress: &ProgressCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let url: String = url.into();
     let completed = AtomicUsize::new(0);
     let total = AtomicUsize::new(1);
@@ -654,8 +647,9 @@ pub fn run_for_url(
         &|line| {
             if let Some((item, count)) = line
                 .strip_prefix("[download] Downloading item ")
-                .and_then(|rest| rest.split_once(" of "))
-                .and_then(|(item, count)| Some((item.parse::<usize>().ok()?, count.parse().ok()?)))
+                .and_then(|items| items.split_once(" of "))
+                && let Ok(item) = item.parse::<usize>()
+                && let Ok(count) = count.parse()
             {
                 completed.store(item.saturating_sub(1), atomic::Ordering::Relaxed);
                 total.store(count, atomic::Ordering::Relaxed);
@@ -683,7 +677,7 @@ fn run(
     credential: Option<&keyring::Credential>,
     output_callback: &process::OutputCallback,
     cancellation_token: &process::CancellationToken,
-) -> std::result::Result<Result, Error> {
+) -> result::Result<Result, Error> {
     let url: String = url.into();
     let discovery_options = Options::load()?;
     let network_options = network::Options::load()?;
@@ -721,7 +715,10 @@ fn run(
                 .to_argument_string()
                 .into(),
         );
-    } else if network_options.cookies_path().is_file() {
+    }
+    if network_options.cookies_browser() == cookies::Browser::None
+        && network_options.cookies_path().is_file()
+    {
         additional.push("--cookies".into());
         additional.push(network_options.cookies_path().into());
     }
@@ -764,18 +761,18 @@ fn run(
             String::from_utf8_lossy(&output.stderr).into_owned(),
         ));
     };
-    let json = serde_json::from_str::<Value>(line)?;
+    let media: ytdlp::Media = serde_json::from_str(line)?;
     if is_flat
-        && let Some(entries) = json["entries"].as_array()
+        && let Some(entries) = media.entries()
         && entries
             .iter()
-            .any(|entry| entry["ie_key"].as_str() == Some("YoutubeTab"))
+            .any(|entry| entry.ie_key() == Some("YoutubeTab"))
     {
         let mut error = None;
         let mut results = Vec::new();
         for entry in entries {
-            if entry["ie_key"].as_str() == Some("YoutubeTab")
-                && let Some(tab) = entry["url"].as_str()
+            if entry.ie_key() == Some("YoutubeTab")
+                && let Some(tab) = entry.url()
             {
                 match run(
                     tab,
@@ -792,8 +789,8 @@ fn run(
                     }
                     Err(e) => error = Some(e),
                 }
-            } else if entry.is_object() {
-                results.push(Result::from_ytdlp_json(
+            } else {
+                results.push(Result::from_ytdlp(
                     entry,
                     &discovery_options,
                     &url,
@@ -809,12 +806,12 @@ fn run(
         }
         return Ok(Result::from_results(
             url,
-            json["title"].as_str().unwrap_or(suggested_filename),
+            media.title().unwrap_or(suggested_filename),
             results,
         ));
     }
-    Ok(Result::from_ytdlp_json(
-        &json,
+    Ok(Result::from_ytdlp(
+        &media,
         &discovery_options,
         url,
         suggested_save_folder,

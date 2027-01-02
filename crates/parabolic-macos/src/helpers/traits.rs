@@ -5,10 +5,12 @@ use objc2::{
     runtime::{AnyObject, Sel},
 };
 use objc2_app_kit::{
-    NSButton, NSControl, NSControlStateValueOff, NSControlStateValueOn, NSImage, NSMenu,
-    NSMenuItem, NSPopUpButton,
+    NSAppearance, NSAppearanceNameAqua, NSAppearanceNameDarkAqua, NSApplication, NSButton,
+    NSControl, NSControlStateValueOff, NSControlStateValueOn, NSImage, NSMenu, NSMenuItem,
+    NSPopUpButton,
 };
 use objc2_foundation::{NSDate, NSDateFormatter, NSDateFormatterStyle, NSRect, NSString};
+use parabolic_core::window::Theme;
 use std::{
     fmt::Display,
     thread,
@@ -22,6 +24,10 @@ pub trait DispatchQueueExt {
         completion: impl FnOnce(T, MainThreadMarker) + 'static,
         mtm: MainThreadMarker,
     );
+}
+
+pub trait NSApplicationExt {
+    fn set_theme(&self, theme: Theme);
 }
 
 pub trait NSButtonExt {
@@ -70,12 +76,26 @@ impl DispatchQueueExt for DispatchQueue {
         let completion = MainThreadBound::new(completion, mtm);
         thread::spawn(move || {
             let result = work();
-            DispatchQueue::main().exec_async(move || {
+            Self::main().exec_async(move || {
                 if let Some(mtm) = MainThreadMarker::new() {
                     completion.into_inner(mtm)(result, mtm);
                 }
             });
         });
+    }
+}
+
+impl NSApplicationExt for NSApplication {
+    fn set_theme(&self, theme: Theme) {
+        match theme {
+            Theme::Dark => self.setAppearance(
+                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameDarkAqua }).as_deref(),
+            ),
+            Theme::Light => self.setAppearance(
+                NSAppearance::appearanceNamed(unsafe { NSAppearanceNameAqua }).as_deref(),
+            ),
+            Theme::System => self.setAppearance(None),
+        }
     }
 }
 
@@ -86,9 +106,9 @@ impl NSButtonExt for NSButton {
         target: &AnyObject,
         action: Sel,
         mtm: MainThreadMarker,
-    ) -> Retained<NSButton> {
+    ) -> Retained<Self> {
         let this = unsafe {
-            NSButton::checkboxWithTitle_target_action(
+            Self::checkboxWithTitle_target_action(
                 &NSString::from_str(title),
                 Some(target),
                 Some(action),
@@ -113,7 +133,7 @@ impl NSControlExt for NSControl {
 
 impl NSDateFormatterExt for NSDateFormatter {
     fn date_text(time: SystemTime) -> Retained<NSString> {
-        NSDateFormatter::localizedStringFromDate_dateStyle_timeStyle(
+        Self::localizedStringFromDate_dateStyle_timeStyle(
             &NSDate::dateWithTimeIntervalSince1970(
                 time.duration_since(UNIX_EPOCH)
                     .unwrap_or_default()
@@ -126,14 +146,14 @@ impl NSDateFormatterExt for NSDateFormatter {
 }
 
 impl NSImageExt for NSImage {
-    fn symbol_or(name: &str, fallback: &str, description: &str) -> Retained<NSImage> {
+    fn symbol_or(name: &str, fallback: &str, description: &str) -> Retained<Self> {
         let description = NSString::from_str(description);
-        NSImage::imageWithSystemSymbolName_accessibilityDescription(
+        Self::imageWithSystemSymbolName_accessibilityDescription(
             &NSString::from_str(name),
             Some(&description),
         )
         .or_else(|| {
-            NSImage::imageWithSystemSymbolName_accessibilityDescription(
+            Self::imageWithSystemSymbolName_accessibilityDescription(
                 &NSString::from_str(fallback),
                 Some(&description),
             )
@@ -143,9 +163,9 @@ impl NSImageExt for NSImage {
 }
 
 impl NSMenuExt for NSMenu {
-    fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<NSMenu> {
+    fn add_submenu(&self, title: &NSString, mtm: MainThreadMarker) -> Retained<Self> {
         let item = NSMenuItem::new(mtm);
-        let menu = NSMenu::initWithTitle(NSMenu::alloc(mtm), title);
+        let menu = Self::initWithTitle(Self::alloc(mtm), title);
         item.setTitle(title);
         item.setSubmenu(Some(&menu));
         self.addItem(&item);
@@ -159,12 +179,8 @@ impl NSPopUpButtonExt for NSPopUpButton {
         target: &AnyObject,
         action: Sel,
         mtm: MainThreadMarker,
-    ) -> Retained<NSPopUpButton> {
-        let this = NSPopUpButton::initWithFrame_pullsDown(
-            NSPopUpButton::alloc(mtm),
-            NSRect::default(),
-            false,
-        );
+    ) -> Retained<Self> {
+        let this = Self::initWithFrame_pullsDown(Self::alloc(mtm), NSRect::default(), false);
         for value in T::VARIANTS {
             this.addItemWithTitle(&NSString::from_str(&value.to_string()));
         }
@@ -172,7 +188,8 @@ impl NSPopUpButtonExt for NSPopUpButton {
             T::VARIANTS
                 .iter()
                 .position(|value| *value == selected)
-                .unwrap_or_default() as isize,
+                .and_then(|index| isize::try_from(index).ok())
+                .unwrap_or_default(),
         );
         this.set_target_action(target, action);
         this.widthAnchor()
@@ -183,7 +200,7 @@ impl NSPopUpButtonExt for NSPopUpButton {
 
     fn selected_variant<T: Copy + VariantArray>(&self) -> Option<T> {
         T::VARIANTS
-            .get(self.indexOfSelectedItem() as usize)
+            .get(usize::try_from(self.indexOfSelectedItem()).ok()?)
             .copied()
     }
 }

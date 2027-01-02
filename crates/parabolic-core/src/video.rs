@@ -42,23 +42,23 @@ pub struct Resolution {
 
 impl fmt::Display for Codec {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Codec::Any => f.write_str(&translation::_g("Any")),
-            Codec::H265 => f.write_str("H.265"),
-            Codec::Vp9 => f.write_str("VP9"),
-            Codec::Av01 => f.write_str("AV1"),
-            Codec::H264 => f.write_str("H.264"),
+        match *self {
+            Self::Any => f.write_str(&translation::_g("Any")),
+            Self::H265 => f.write_str("H.265"),
+            Self::Vp9 => f.write_str("VP9"),
+            Self::Av01 => f.write_str("AV1"),
+            Self::H264 => f.write_str("H.264"),
         }
     }
 }
 
 impl fmt::Display for FrameRate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&match self {
-            FrameRate::Any => translation::_g("Any"),
-            FrameRate::Fps24 => translation::_f("{0} FPS", &[&24]),
-            FrameRate::Fps30 => translation::_f("{0} FPS", &[&30]),
-            FrameRate::Fps60 => translation::_f("{0} FPS", &[&60]),
+        f.write_str(&match *self {
+            Self::Any => translation::_g("Any"),
+            Self::Fps24 => translation::_f("{0} FPS", &[&24]),
+            Self::Fps30 => translation::_f("{0} FPS", &[&30]),
+            Self::Fps60 => translation::_f("{0} FPS", &[&60]),
         })
     }
 }
@@ -71,25 +71,25 @@ impl Resolution {
         }
     }
 
-    pub fn best() -> Self {
+    pub const fn best() -> Self {
         Self {
             height: i32::MAX,
             width: i32::MAX,
         }
     }
 
-    pub fn worst() -> Self {
+    pub const fn worst() -> Self {
         Self {
             height: -1,
             width: -1,
         }
     }
 
-    pub fn height(&self) -> i32 {
+    pub const fn height(&self) -> i32 {
         self.height
     }
 
-    pub fn width(&self) -> i32 {
+    pub const fn width(&self) -> i32 {
         self.width
     }
 }
@@ -126,7 +126,7 @@ impl FromStr for Resolution {
             Ok(Self {
                 height: height
                     .parse()
-                    .map_err(|_| Error::InvalidHeight(height.to_owned()))?,
+                    .map_err(|_error| Error::InvalidHeight(height.to_owned()))?,
                 width: 0,
             })
         } else {
@@ -136,10 +136,10 @@ impl FromStr for Resolution {
             }
             let width = parts[0]
                 .parse()
-                .map_err(|_| Error::InvalidWidth(parts[0].to_owned()))?;
+                .map_err(|_error| Error::InvalidWidth(parts[0].to_owned()))?;
             let height = parts[1]
                 .parse()
-                .map_err(|_| Error::InvalidHeight(parts[1].to_owned()))?;
+                .map_err(|_error| Error::InvalidHeight(parts[1].to_owned()))?;
             Ok(Self::new(width, height))
         }
     }

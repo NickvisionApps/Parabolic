@@ -32,7 +32,7 @@ define_class!(
     impl LoadingViewController {
         #[unsafe(method(cancel:))]
         fn cancel(&self, _sender: &NSButton) {
-            if let Some(cancellation_token) = &self.ivars().cancellation_token {
+            if let Some(ref cancellation_token) = self.ivars().cancellation_token {
                 cancellation_token.cancel();
             }
             if let Some(sheet) = self.view().window()

@@ -6,6 +6,19 @@ use std::{
     process::Command,
 };
 
+fn files(directory: &Path) -> Result<Vec<PathBuf>, io::Error> {
+    let mut files = Vec::new();
+    for entry in fs::read_dir(directory)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            files.extend(self::files(&path)?);
+        } else {
+            files.push(path);
+        }
+    }
+    Ok(files)
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
     let po = root.join("resources").join("po");
@@ -19,6 +32,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     for path in [&root.join("crates"), &po, &plugins] {
         println!("cargo:rerun-if-changed={}", path.display());
     }
+    let new_template = out.join("parabolic.pot");
     let mut sources: Vec<_> = files(&root.join("crates"))?
         .into_iter()
         .filter_map(|path| path.strip_prefix(&root).ok().map(Path::to_owned))
@@ -28,9 +42,23 @@ fn main() -> Result<(), Box<dyn Error>> {
         })
         .collect();
     sources.sort();
-    let new_template = out.join("parabolic.pot");
+    let copies = out.join("sources");
+    for path in &sources {
+        let copy = copies.join(path);
+        if let Some(parent) = copy.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::write(
+            copy,
+            fs::read_to_string(root.join(path))?
+                .replace(r"\u{201C}", "\u{201C}")
+                .replace(r"\u{201D}", "\u{201D}")
+                .replace(r"\u{2022}", "\u{2022}")
+                .replace(r"\u{2026}", "\u{2026}"),
+        )?;
+    }
     run(Command::new("xgettext")
-        .current_dir(&root)
+        .current_dir(&copies)
         .args([
             "--from-code=utf-8",
             "--language=C++",
@@ -89,7 +117,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             if let Some(parent) = destination.parent() {
                 fs::create_dir_all(parent)?;
             }
-            fs::copy(source.as_path(), destination)?;
+            fs::copy(&source, destination)?;
         }
     }
     #[cfg(target_os = "linux")]
@@ -131,19 +159,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         windows_reactor_setup::as_self_contained();
     }
     Ok(())
-}
-
-fn files(directory: &Path) -> io::Result<Vec<PathBuf>> {
-    let mut files = Vec::new();
-    for entry in fs::read_dir(directory)? {
-        let path = entry?.path();
-        if path.is_dir() {
-            files.extend(self::files(&path)?);
-        } else {
-            files.push(path);
-        }
-    }
-    Ok(files)
 }
 
 fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {

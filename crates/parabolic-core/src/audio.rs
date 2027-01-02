@@ -24,13 +24,13 @@ pub struct Language {
 
 impl fmt::Display for Codec {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Codec::Any => f.write_str(&translation::_g("Any")),
-            Codec::Flac => f.write_str("FLAC"),
-            Codec::Wav => f.write_str("WAV"),
-            Codec::Opus => f.write_str("OPUS"),
-            Codec::Aac => f.write_str("AAC"),
-            Codec::Mp3 => f.write_str("MP3"),
+        match *self {
+            Self::Any => f.write_str(&translation::_g("Any")),
+            Self::Flac => f.write_str("FLAC"),
+            Self::Wav => f.write_str("WAV"),
+            Self::Opus => f.write_str("OPUS"),
+            Self::Aac => f.write_str("AAC"),
+            Self::Mp3 => f.write_str("MP3"),
         }
     }
 }
@@ -43,7 +43,7 @@ impl Language {
         }
     }
 
-    pub fn has_audio_description(&self) -> bool {
+    pub const fn has_audio_description(&self) -> bool {
         self.audio_description
     }
 

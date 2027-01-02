@@ -5,7 +5,7 @@ These rules add to the [root guide](../../AGENTS.md).
 ## Build script
 
 - `crates/parabolic-app/build.rs`, when the crates, translations, plugins, icons or Linux resources change:
-  - runs `xgettext --language=C++` over every `crates/*/src/**/*.rs` (the Rust parser misses method calls), with the keywords `_g _n:1,2 _p:1c,2 _pn:1c,2,3 _f _fn:1,2 _fp:1c,2 _fpn:1c,2,3`;
+  - runs `xgettext --language=C++` over copies of every `crates/*/src/**/*.rs` in `OUT_DIR` (the Rust parser misses method calls; C++ cannot read Rust's `\u{…}`, so `build.rs` decodes the ones it lists in the copies; add any new one there), with the keywords `_g _n:1,2 _p:1c,2 _pn:1c,2,3 _f _fn:1,2 _fp:1c,2 _fpn:1c,2,3`;
   - replaces `resources/po/parabolic.pot` and runs `msgmerge --update` on every `.po` only when the extracted messages changed (ignoring `POT-Creation-Date`);
   - compiles each `LINGUAS` language with `msgfmt` into `target/<profile>/locale/<lang>/LC_MESSAGES/parabolic.mo`;
   - copies `resources/yt-dlp-plugins` (without `AGENTS.md` and `README.md`) to `target/<profile>/plugins`;
@@ -27,6 +27,7 @@ ffmpeg and aria2c are searched next to the executable and then on `PATH`; yt-dlp
 ## Packaging and CI
 
 - `format.yml`: `cargo fmt --check`, and `cargo clippy --all-targets --locked -- -D warnings` on Linux, macOS and Windows, which checks `parabolic-core`, `parabolic-app` and that platform's front end.
+- Every download is a fixed version checked against its SHA-256 (the GTK plugin and flatpak-pip-generator are pinned by commit), so a version change updates its checksum too.
 - `linux.yml`: AppImages `NickvisionParabolic-{x64,arm64}.AppImage`, built on Ubuntu 26.04 (GTK 4.22, libadwaita 1.9): x64 on `ubuntu-latest`, arm64 on `ubuntu-26.04-arm`. `linuxdeploy` and its GTK plugin bundle the libraries before yt-dlp, ffmpeg, deno and a static aria2c are added, so it does not patch those binaries. The GTK plugin's `GTK_THEME` and `GDK_BACKEND` overrides are removed, so the app follows the system theme and runs natively on Wayland. The bundled glibc requirement is that of Ubuntu 26.04.
 - `macos.yml`: `bundle.sh` (which fills `@VERSION@` and, from `resources/po/LINGUAS`, `@LOCALIZATIONS@` in `Info.plist`) plus yt-dlp, deno, ffmpeg and aria2c (with dylibbundler), ad-hoc signed, as `NickvisionParabolic-{x64,arm64}.dmg`. `bundle.sh` compiles the icon with `actool`, so it needs Xcode 26 or later; the runners are `macos-latest` and `macos-26-intel`.
 - `windows.yml`: `iscc /DMyAppArch=<arch> setup.iss` with the downloaded tools in `resources/windows/`, as `NickvisionParabolicSetup-{x64,arm64}.exe`. The installer ships everything in `target/release` except Cargo's build directories and files, which includes the staged Windows App Runtime and `icon.ico`. It installs into `{app}\Release` and wipes only that folder, so a shared `{app}` is safe; `UninstallLogMode=overwrite` drops the whole-`{app}` wipe older installers logged.
