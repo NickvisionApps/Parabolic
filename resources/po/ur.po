@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:14-0500\n"
+"POT-Creation-Date: 2027-01-01 22:30-0500\n"
 "PO-Revision-Date: 2026-11-26 15:51+0000\n"
 "Last-Translator: Matey-prog <matey-prog@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Urdu <https://hosted.weblate.org/projects/nickvision-tube-"
@@ -23,6 +23,14 @@ msgstr ""
 #, fuzzy
 msgid "Download web video and audio"
 msgstr "وئیب آڈیو اور ویدیو ڈاؤن لوڈ کریں"
+
+#: crates/parabolic-core/src/app.rs:134
+msgctxt "AppName"
+msgid ""
+"Videos on YouTube and other sites may be subject to DMCA protection. The "
+"authors of Parabolic do not endorse, and are not responsible for, the use of "
+"this application in means that will violate these laws."
+msgstr ""
 
 #: crates/parabolic-core/src/audio.rs:28
 #: crates/parabolic-core/src/subtitle.rs:29
@@ -133,15 +141,20 @@ msgstr ""
 #: crates/parabolic-core/src/update.rs:90
 #: crates/parabolic-linux/src/views/main.rs:135
 #: crates/parabolic-linux/src/views/main.rs:176
-#: crates/parabolic-linux/src/views/main.rs:464
+#: crates/parabolic-linux/src/views/main.rs:458
 #: crates/parabolic-macos/src/delegate.rs:104
 #: crates/parabolic-macos/src/views/main.rs:207
 #: crates/parabolic-windows/src/views/main.rs:456
 #: crates/parabolic-windows/src/views/main.rs:490
-#: crates/parabolic-windows/src/views/main.rs:724
+#: crates/parabolic-windows/src/views/main.rs:721
 #, fuzzy
 msgctxt "AppName"
 msgid "Parabolic"
+msgstr "پیرابولک"
+
+#: crates/parabolic-core/src/update.rs:199
+#, fuzzy, c++-format
+msgid "{0} (Preview)"
 msgstr "پیرابولک"
 
 #: crates/parabolic-core/src/video.rs:59 crates/parabolic-core/src/video.rs:60
@@ -176,11 +189,11 @@ msgstr "خرابی"
 
 #: crates/parabolic-linux/src/controls/error.rs:43
 #: crates/parabolic-macos/src/views/main.rs:170
-#: crates/parabolic-macos/src/views/main.rs:334
+#: crates/parabolic-macos/src/views/main.rs:331
 #: crates/parabolic-windows/src/controls/error.rs:47
-#: crates/parabolic-windows/src/views/main.rs:746
-#: crates/parabolic-windows/src/views/main.rs:753
-#: crates/parabolic-windows/src/views/main.rs:761
+#: crates/parabolic-windows/src/views/main.rs:751
+#: crates/parabolic-windows/src/views/main.rs:758
+#: crates/parabolic-windows/src/views/main.rs:766
 msgid "OK"
 msgstr "ٹھیک"
 
@@ -224,7 +237,7 @@ msgstr ""
 #: crates/parabolic-windows/src/controls/loading.rs:85
 #: crates/parabolic-windows/src/views/keyring.rs:679
 #: crates/parabolic-windows/src/views/keyring.rs:704
-#: crates/parabolic-windows/src/views/main.rs:807
+#: crates/parabolic-windows/src/views/main.rs:809
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:348
 #: crates/parabolic-windows/src/views/settings/postprocessing.rs:364
 msgid "Cancel"
@@ -432,158 +445,142 @@ msgid "Developer Menu"
 msgstr ""
 
 #: crates/parabolic-linux/src/views/main.rs:226
-#: crates/parabolic-macos/src/views/main.rs:408
+#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-macos/src/views/main.rs:405
 #: crates/parabolic-windows/src/views/main.rs:655
 msgid "Legal Copyright Disclaimer"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:231
-#: crates/parabolic-macos/src/views/main.rs:414
-#: crates/parabolic-windows/src/views/main.rs:661
-msgctxt "AppName"
-msgid ""
-"Videos on YouTube and other sites may be subject to DMCA protection. The "
-"authors of Parabolic do not endorse, and are not responsible for, the use of "
-"this application in means that will violate these laws."
-msgstr ""
-
-#: crates/parabolic-linux/src/views/main.rs:235
-#: crates/parabolic-linux/src/views/main.rs:239
-#: crates/parabolic-macos/src/views/main.rs:418
-#: crates/parabolic-macos/src/views/main.rs:421
-#: crates/parabolic-windows/src/views/main.rs:667
-#: crates/parabolic-windows/src/views/main.rs:672
+#: crates/parabolic-linux/src/views/main.rs:232
+#: crates/parabolic-linux/src/views/main.rs:236
+#: crates/parabolic-macos/src/views/main.rs:412
+#: crates/parabolic-macos/src/views/main.rs:415
+#: crates/parabolic-windows/src/views/main.rs:664
+#: crates/parabolic-windows/src/views/main.rs:669
 msgid "I understand"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:234
-#: crates/parabolic-macos/src/views/main.rs:417
-#: crates/parabolic-windows/src/views/main.rs:666
+#: crates/parabolic-linux/src/views/main.rs:231
+#: crates/parabolic-macos/src/views/main.rs:411
+#: crates/parabolic-windows/src/views/main.rs:663
 #, c++-format
 msgid "Clicking “{0}” is your acceptance to this disclaimer."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:262
+#: crates/parabolic-linux/src/views/main.rs:259
 #: crates/parabolic-macos/src/delegate.rs:342
-#: crates/parabolic-macos/src/views/main.rs:442
+#: crates/parabolic-macos/src/views/main.rs:436
 #: crates/parabolic-windows/src/views/main.rs:563
-#: crates/parabolic-windows/src/views/main.rs:750
+#: crates/parabolic-windows/src/views/main.rs:755
 msgid "What's New?"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:263
-#: crates/parabolic-linux/src/views/main.rs:313
+#: crates/parabolic-linux/src/views/main.rs:260
+#: crates/parabolic-linux/src/views/main.rs:312
 #: crates/parabolic-macos/src/views/main.rs:289
-#: crates/parabolic-macos/src/views/main.rs:443
-#: crates/parabolic-windows/src/views/main.rs:734
-#: crates/parabolic-windows/src/views/main.rs:751
-#: crates/parabolic-windows/src/views/main.rs:776
+#: crates/parabolic-macos/src/views/main.rs:437
+#: crates/parabolic-windows/src/views/main.rs:731
+#: crates/parabolic-windows/src/views/main.rs:756
+#: crates/parabolic-windows/src/views/main.rs:781
 #, fuzzy, c++-format
 msgid "Version {0}"
 msgstr "ورثزن : [0]"
 
-#: crates/parabolic-linux/src/views/main.rs:265
+#: crates/parabolic-linux/src/views/main.rs:262
 #: crates/parabolic-macos/src/views/keyring.rs:647
-#: crates/parabolic-macos/src/views/main.rs:366
-#: crates/parabolic-macos/src/views/main.rs:445
+#: crates/parabolic-macos/src/views/main.rs:363
+#: crates/parabolic-macos/src/views/main.rs:439
 #: crates/parabolic-macos/src/views/settings/postprocessing.rs:296
 msgid "Done"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:316
-#: crates/parabolic-macos/src/views/main.rs:292
-#: crates/parabolic-windows/src/views/main.rs:779
-#, fuzzy, c++-format
-msgid "A dependency has an update available to version {0}."
-msgstr "سب ٹائٹل کی زبانیں (غلط)"
-
-#: crates/parabolic-linux/src/views/main.rs:321
-#: crates/parabolic-macos/src/views/main.rs:297
-#: crates/parabolic-windows/src/views/main.rs:784
-#, c++-format
-msgid "Preview | {0}"
-msgstr ""
-
-#: crates/parabolic-linux/src/views/main.rs:327
+#: crates/parabolic-linux/src/views/main.rs:315
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
 "will replace itself and close."
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:335
-#: crates/parabolic-macos/src/views/main.rs:304
-#: crates/parabolic-windows/src/views/main.rs:806
+#: crates/parabolic-linux/src/views/main.rs:320
+#: crates/parabolic-macos/src/views/main.rs:292
+#: crates/parabolic-windows/src/views/main.rs:784
+#, fuzzy, c++-format
+msgid "A dependency has an update available to version {0}."
+msgstr "سب ٹائٹل کی زبانیں (غلط)"
+
+#: crates/parabolic-linux/src/views/main.rs:329
+#: crates/parabolic-macos/src/views/main.rs:301
+#: crates/parabolic-windows/src/views/main.rs:808
 msgid "Download"
 msgstr "ڈاؤن لوڈ کریں"
 
-#: crates/parabolic-linux/src/views/main.rs:338
+#: crates/parabolic-linux/src/views/main.rs:332
 #: crates/parabolic-macos/src/views/main.rs:283
-#: crates/parabolic-windows/src/views/main.rs:798
+#: crates/parabolic-windows/src/views/main.rs:800
 msgid "View on GitHub"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:343
+#: crates/parabolic-linux/src/views/main.rs:337
 #: crates/parabolic-macos/src/views/main.rs:104
-#: crates/parabolic-windows/src/views/main.rs:816
+#: crates/parabolic-windows/src/views/main.rs:818
 #, fuzzy
 msgctxt "AppName"
 msgid "Updating Parabolic"
 msgstr "پیرابولک"
 
-#: crates/parabolic-linux/src/views/main.rs:346
+#: crates/parabolic-linux/src/views/main.rs:340
 #: crates/parabolic-macos/src/views/main.rs:106
-#: crates/parabolic-windows/src/views/main.rs:819
+#: crates/parabolic-windows/src/views/main.rs:821
 #, fuzzy, c++-format
 msgid "Updating {0}"
 msgstr "توثیق کی جا رہی ہے"
 
-#: crates/parabolic-linux/src/views/main.rs:350
+#: crates/parabolic-linux/src/views/main.rs:344
 #: crates/parabolic-macos/src/views/main.rs:108
-#: crates/parabolic-windows/src/views/main.rs:822
+#: crates/parabolic-windows/src/views/main.rs:824
 msgid "Downloading the new version…"
 msgstr ""
 
-#: crates/parabolic-linux/src/views/main.rs:415
+#: crates/parabolic-linux/src/views/main.rs:409
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}"
 msgstr "توثیق کی جا رہی ہے"
 
-#: crates/parabolic-linux/src/views/main.rs:435
-#: crates/parabolic-macos/src/views/main.rs:327
-#: crates/parabolic-windows/src/views/main.rs:689
+#: crates/parabolic-linux/src/views/main.rs:429
+#: crates/parabolic-macos/src/views/main.rs:324
+#: crates/parabolic-windows/src/views/main.rs:686
 #, fuzzy
 msgid "No Update Available"
 msgstr "سب ٹائٹل کی زبانیں (غلط)"
 
-#: crates/parabolic-linux/src/views/main.rs:473
+#: crates/parabolic-linux/src/views/main.rs:467
 #, fuzzy
 msgid "translator-credits"
 msgstr "مترجمین کی خدمات کا اعتراف"
 
-#: crates/parabolic-linux/src/views/main.rs:476
+#: crates/parabolic-linux/src/views/main.rs:470
 #: crates/parabolic-macos/src/delegate.rs:357
 #: crates/parabolic-windows/src/views/main.rs:572
 #, fuzzy
 msgid "GitHub Repository"
 msgstr "گٹ ہب رجسٹر(ریپوسٹری)"
 
-#: crates/parabolic-linux/src/views/main.rs:477
+#: crates/parabolic-linux/src/views/main.rs:471
 #: crates/parabolic-macos/src/delegate.rs:371
 #: crates/parabolic-windows/src/views/main.rs:580
 msgid "Discussions"
 msgstr "بات چیت"
 
 #: crates/parabolic-linux/src/views/main.rs:480
-#: crates/parabolic-macos/src/views/main.rs:354
-#: crates/parabolic-windows/src/views/main.rs:770
+#: crates/parabolic-macos/src/views/main.rs:351
+#: crates/parabolic-windows/src/views/main.rs:775
 #, fuzzy
 msgid "Loading Debugging Information"
 msgstr "کوکیز فائل کی معلومات"
 
 #: crates/parabolic-linux/src/views/main.rs:481
-#: crates/parabolic-macos/src/views/main.rs:355
-#: crates/parabolic-windows/src/views/main.rs:771
+#: crates/parabolic-macos/src/views/main.rs:352
+#: crates/parabolic-windows/src/views/main.rs:776
 msgid "Scanning your environment…"
 msgstr ""
 
@@ -603,14 +600,14 @@ msgid "Quit"
 msgstr "بند کریں"
 
 #: crates/parabolic-linux/src/views/main.rs:532
-#: crates/parabolic-macos/src/views/main.rs:381
+#: crates/parabolic-macos/src/views/main.rs:378
 #: crates/parabolic-windows/src/views/keyring.rs:684
 #, fuzzy
 msgid "Loading Keyring"
 msgstr "کیرنگ کو منتقل کریں"
 
 #: crates/parabolic-linux/src/views/main.rs:533
-#: crates/parabolic-macos/src/views/main.rs:382
+#: crates/parabolic-macos/src/views/main.rs:379
 #: crates/parabolic-windows/src/views/keyring.rs:685
 msgid "Reading your saved passwords…"
 msgstr ""
@@ -1261,7 +1258,7 @@ msgstr "کوئی اسناد نہیں"
 
 #: crates/parabolic-macos/src/controls/markdown.rs:276
 #: crates/parabolic-macos/src/delegate.rs:203
-#: crates/parabolic-windows/src/views/main.rs:760
+#: crates/parabolic-windows/src/views/main.rs:765
 msgid "Copy"
 msgstr ""
 
@@ -1491,13 +1488,13 @@ msgid "Unable to open the disk image"
 msgstr "کیرنگ کو دوبارہ ترتیب دینے سے قاصر۔"
 
 #: crates/parabolic-macos/src/views/main.rs:159
-#: crates/parabolic-windows/src/views/main.rs:687
+#: crates/parabolic-windows/src/views/main.rs:684
 #, fuzzy, c++-format
 msgid "{0} Updated"
 msgstr "توثیق کی جا رہی ہے"
 
 #: crates/parabolic-macos/src/views/main.rs:165
-#: crates/parabolic-windows/src/views/main.rs:694
+#: crates/parabolic-windows/src/views/main.rs:691
 #, fuzzy, c++-format
 msgid "{0} was updated to {1}."
 msgstr "توثیق کی جا رہی ہے"
@@ -1515,14 +1512,14 @@ msgid ""
 "updating."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:331
-#: crates/parabolic-windows/src/views/main.rs:700
+#: crates/parabolic-macos/src/views/main.rs:328
+#: crates/parabolic-windows/src/views/main.rs:697
 msgctxt "AppName"
 msgid "You are running the latest version of Parabolic and its dependencies."
 msgstr ""
 
-#: crates/parabolic-macos/src/views/main.rs:363
-#: crates/parabolic-windows/src/views/main.rs:758
+#: crates/parabolic-macos/src/views/main.rs:360
+#: crates/parabolic-windows/src/views/main.rs:763
 #, fuzzy
 msgid "Debugging Information"
 msgstr "کوکیز فائل کی معلومات"
@@ -1686,12 +1683,12 @@ msgstr "ھوم"
 msgid "Settings"
 msgstr "ترتیبات"
 
-#: crates/parabolic-windows/src/views/main.rs:711
+#: crates/parabolic-windows/src/views/main.rs:708
 #, fuzzy
 msgid "About"
 msgstr "متعلق"
 
-#: crates/parabolic-windows/src/views/main.rs:790
+#: crates/parabolic-windows/src/views/main.rs:792
 msgctxt "AppName"
 msgid ""
 "Save your work before downloading. When the download finishes, Parabolic "
@@ -2495,10 +2492,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Completed (0)"
 #~ msgstr "مکمل"
-
-#, fuzzy
-#~ msgid "Parabolic (Preview)"
-#~ msgstr "پیرابولک"
 
 #, fuzzy
 #~ msgid "Queued ({})"

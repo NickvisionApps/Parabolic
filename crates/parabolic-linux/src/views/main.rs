@@ -226,10 +226,7 @@ impl PrbMainWindow {
                             Some(&translation::_g("Legal Copyright Disclaimer")),
                             Some(&format!(
                                 "{}\n\n{}",
-                                translation::_p(
-                                    "AppName",
-                                    "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
-                                ),
+                                app::disclaimer(),
                                 translation::_f(
                                     "Clicking \u{201C}{0}\u{201D} is your acceptance to this disclaimer.",
                                     &[&translation::_g("I understand")],
@@ -309,27 +306,24 @@ impl PrbMainWindow {
                 this.imp().spinner().set_visible(false);
                 match result {
                     Ok(Some(release)) => {
-                        let mut message = if release.component() == update::Component::App {
-                            translation::_f("Version {0}", &[release.version()])
+                        let message = if release.component() == update::Component::App {
+                            format!(
+                                "{}\n\n{}",
+                                translation::_f("Version {0}", &[release.version()]),
+                                translation::_p(
+                                    "AppName",
+                                    "Save your work before downloading. When the download finishes, Parabolic will replace itself and close.",
+                                ),
+                            )
                         } else {
                             translation::_f(
                                 "A dependency has an update available to version {0}.",
                                 &[release.version()],
                             )
                         };
-                        if release.is_prerelease() {
-                            message = translation::_f("Preview | {0}", &[&message]);
-                        }
-                        if release.component() == update::Component::App {
-                            message += "\n\n";
-                            message += &translation::_p(
-                                "AppName",
-                                "Save your work before downloading. When the download finishes, Parabolic will replace itself and close.",
-                            );
-                        }
                         let dialog = PrbMarkdownDialog::new(
                             "software-update-available-symbolic",
-                            &release.component().to_string(),
+                            &release.title(),
                             &message,
                             release.changelog(),
                             &translation::_g("Download"),
@@ -475,6 +469,12 @@ impl PrbMainWindow {
             .build();
         dialog.add_link(&translation::_g("GitHub Repository"), app::REPO_URL);
         dialog.add_link(&translation::_g("Discussions"), app::DISCUSSIONS_URL);
+        dialog.add_legal_section(
+            &translation::_g("Legal Copyright Disclaimer"),
+            None,
+            gtk::License::Custom,
+            Some(&glib::markup_escape_text(&app::disclaimer())),
+        );
         let loading_dialog = PrbLoadingDialog::new(
             "utilities-terminal-symbolic",
             &translation::_g("Loading Debugging Information"),

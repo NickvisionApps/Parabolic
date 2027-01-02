@@ -128,6 +128,13 @@ pub fn description() -> String {
     translation::_g("Download web video and audio")
 }
 
+pub fn disclaimer() -> String {
+    translation::_p(
+        "AppName",
+        "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
+    )
+}
+
 pub fn download_update(
     update: &update::Release,
     progress: &update::ProgressCallback,

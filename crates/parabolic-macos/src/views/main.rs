@@ -284,7 +284,7 @@ impl MainWindowController {
                                     release.release_url()
                                 )
                                 .ok();
-                                let mut description =
+                                let description =
                                     if release.component() == update::Component::App {
                                         translation::_f("Version {0}", &[release.version()])
                                     } else {
@@ -293,12 +293,9 @@ impl MainWindowController {
                                             &[release.version()],
                                         )
                                     };
-                                if release.is_prerelease() {
-                                    description = translation::_f("Preview | {0}", &[&description]);
-                                }
                                 let view_controller = MarkdownViewController::new(
                                     ns_string!("arrow.down.circle"),
-                                    release.component().to_string(),
+                                    release.title(),
                                     Some(description),
                                     markdown,
                                     translation::_g("Download"),
@@ -409,10 +406,7 @@ impl MainWindowController {
                     None,
                     format!(
                         "{}\n\n{}",
-                        translation::_p(
-                            "AppName",
-                            "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
-                        ),
+                        app::disclaimer(),
                         translation::_f(
                             "Clicking \u{201C}{0}\u{201D} is your acceptance to this disclaimer.",
                             &[&translation::_g("I understand")],

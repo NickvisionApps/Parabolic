@@ -456,7 +456,11 @@ define_class!(
             let credits = unsafe {
                 NSAttributedString::initWithString_attributes(
                     NSAttributedString::alloc(),
-                    &NSString::from_str(&app::description()),
+                    &NSString::from_str(&format!(
+                        "{}\n\n{}",
+                        app::description(),
+                        app::disclaimer()
+                    )),
                     Some(&NSDictionary::from_slices(
                         &[
                             NSFontAttributeName,

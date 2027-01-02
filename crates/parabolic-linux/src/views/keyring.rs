@@ -520,7 +520,7 @@ pub mod imp {
                 move || this.on_credential_closed()
             ));
             self.split_view.set_content(Some(&self.credential_page));
-            self.split_view.set_max_sidebar_width(280.0);
+            self.split_view.set_min_sidebar_width(240.0);
             let empty_button = gtk::Button::with_label(&translation::_g("Add Credential"));
             empty_button.set_halign(gtk::Align::Center);
             empty_button.add_css_class("pill");

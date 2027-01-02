@@ -656,10 +656,7 @@ impl Component for MainView {
                             .content(
                                 StackPanel::new().spacing(12.0).children((
                                     TextBlock::new()
-                                        .text(translation::_p(
-                                            "AppName",
-                                            "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
-                                        ))
+                                        .text(app::disclaimer())
                                         .text_wrapping(TextWrapping::Wrap),
                                     TextBlock::new()
                                         .text(translation::_f(
@@ -741,6 +738,14 @@ impl Component for MainView {
                                     .font_size(12.0)
                                     .opacity(0.7)
                                     .horizontal_alignment(HorizontalAlignment::Center),
+                                TextBlock::new()
+                                    .text(app::disclaimer())
+                                    .text_wrapping(TextWrapping::Wrap)
+                                    .text_alignment(TextAlignment::Center)
+                                    .font_size(12.0)
+                                    .margin(Thickness::new(0.0, 10.0, 0.0, 0.0))
+                                    .opacity(0.7)
+                                    .horizontal_alignment(HorizontalAlignment::Center),
                             )),
                     )
                     .close_button_text(translation::_g("OK"))
@@ -772,7 +777,7 @@ impl Component for MainView {
                     .on_closed(context.callback(MainViewMessage::DialogClosed))
                     .into(),
                 Some(MainViewDialog::UpdateAvailable(ref release)) => {
-                    let mut description = if release.component() == update::Component::App {
+                    let description = if release.component() == update::Component::App {
                         translation::_f("Version {0}", &[release.version()])
                     } else {
                         translation::_f(
@@ -780,9 +785,6 @@ impl Component for MainView {
                             &[release.version()],
                         )
                     };
-                    if release.is_prerelease() {
-                        description = translation::_f("Preview | {0}", &[&description]);
-                    }
                     let mut text = String::new();
                     if release.component() == update::Component::App {
                         text.push_str(&translation::_p(
@@ -800,7 +802,7 @@ impl Component for MainView {
                     )
                     .ok();
                     MarkdownDialog::new()
-                        .title(release.component().to_string())
+                        .title(release.title())
                         .description(description)
                         .text(text)
                         .primary_button_text(translation::_g("Download"))

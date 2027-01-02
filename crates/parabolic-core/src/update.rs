@@ -194,6 +194,13 @@ impl Release {
         &self.url
     }
 
+    pub fn title(&self) -> String {
+        if self.is_prerelease {
+            return translation::_f("{0} (Preview)", &[&self.component]);
+        }
+        self.component.to_string()
+    }
+
     pub const fn version(&self) -> &Version {
         &self.version
     }
