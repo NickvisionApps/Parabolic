@@ -1,6 +1,6 @@
 use crate::{
     controls::error::PrbErrorDialog,
-    helpers::traits::{PrbButtonExt, PrbComboRowExt, PrbEntryRowExt},
+    helpers::traits::{PrbButtonExt, PrbComboRowExt},
 };
 use adw::{
     glib::{self, Object, clone},
@@ -9,13 +9,27 @@ use adw::{
 };
 use parabolic_core::{
     config::Configure,
-    postprocessing::{self, Argument, Error, Executable, Step},
+    number::F64Ext,
+    postprocessing::{self, Argument, Error},
     translation,
 };
-use std::{cell::RefCell, thread};
 
 pub mod imp {
-    use super::*;
+    use crate::{
+        controls::error::PrbErrorDialog,
+        helpers::traits::{PrbButtonExt, PrbComboRowExt, PrbEntryRowExt},
+    };
+    use adw::{
+        glib::{self, clone},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::{
+        config::Configure,
+        postprocessing::{self, Executable, Step},
+        translation,
+    };
+    use std::cell::RefCell;
 
     #[derive(Debug, Default)]
     pub struct PrbArgumentDialog {
@@ -28,19 +42,19 @@ pub mod imp {
     }
 
     impl PrbArgumentDialog {
-        pub fn args_row(&self) -> &adw::EntryRow {
+        pub const fn args_row(&self) -> &adw::EntryRow {
             &self.args_row
         }
 
-        pub fn button(&self) -> &gtk::Button {
+        pub const fn button(&self) -> &gtk::Button {
             &self.button
         }
 
-        pub fn executable_row(&self) -> &adw::ComboRow {
+        pub const fn executable_row(&self) -> &adw::ComboRow {
             &self.executable_row
         }
 
-        pub fn name_row(&self) -> &adw::EntryRow {
+        pub const fn name_row(&self) -> &adw::EntryRow {
             &self.name_row
         }
 
@@ -52,7 +66,7 @@ pub mod imp {
             self.original.replace(Some(value.into()));
         }
 
-        pub fn step_row(&self) -> &adw::ComboRow {
+        pub const fn step_row(&self) -> &adw::ComboRow {
             &self.step_row
         }
     }
@@ -108,12 +122,12 @@ pub mod imp {
                 dialog,
                 move |_| dialog.validate()
             ));
-            self.button.add_css_class("suggested-action");
             self.button.connect_clicked(clone!(
                 #[weak]
                 dialog,
                 move |_| dialog.save()
             ));
+            self.button.add_css_class("suggested-action");
             let group = adw::PreferencesGroup::new();
             group.add(&self.name_row);
             group.add(&self.step_row);
@@ -127,15 +141,7 @@ pub mod imp {
             let header_bar = adw::HeaderBar::new();
             header_bar.set_show_end_title_buttons(false);
             header_bar.set_show_start_title_buttons(false);
-            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
-            cancel_button.connect_clicked(clone!(
-                #[weak]
-                dialog,
-                move |_| {
-                    dialog.close();
-                }
-            ));
-            header_bar.pack_start(&cancel_button);
+            header_bar.pack_start(&gtk::Button::with_cancel(&dialog));
             header_bar.pack_end(&self.button);
             toolbar_view.add_top_bar(&header_bar);
             toolbar_view.set_content(Some(&group));
@@ -158,12 +164,12 @@ pub mod imp {
             self.argument_rows.borrow_mut().push(row);
         }
 
-        pub fn take_argument_rows(&self) -> Vec<adw::ActionRow> {
-            self.argument_rows.take()
+        pub const fn arguments_group(&self) -> &adw::PreferencesGroup {
+            &self.arguments_group
         }
 
-        pub fn arguments_group(&self) -> &adw::PreferencesGroup {
-            &self.arguments_group
+        pub fn take_argument_rows(&self) -> Vec<adw::ActionRow> {
+            self.argument_rows.take()
         }
     }
 
@@ -188,7 +194,7 @@ pub mod imp {
                 Ok(options) => {
                     let threads_row = adw::SpinRow::with_range(
                         1.0,
-                        thread::available_parallelism().map_or(1, |threads| threads.get()) as f64,
+                        f64::from(postprocessing::Options::max_threads()),
                         1.0,
                     );
                     threads_row.set_title(&translation::_g("FFmpeg Threads"));
@@ -355,31 +361,7 @@ impl PrbArgumentDialog {
         this
     }
 
-    fn save(&self) {
-        match postprocessing::Options::try_configure(|options| {
-            let argument = Argument::new(
-                self.imp().name_row().text().to_string(),
-                self.imp().step_row().selected_variant().unwrap_or_default(),
-                self.imp()
-                    .executable_row()
-                    .selected_variant()
-                    .unwrap_or_default(),
-                self.imp().args_row().text().to_string(),
-            );
-            match self.imp().original() {
-                Some(name) => options.update_argument(&name, argument),
-                None => options.add_argument(argument),
-            }
-        }) {
-            Ok(()) => {
-                self.close();
-            }
-            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
-        }
-    }
-
-    fn validate(&self) {
-        let mut options = postprocessing::Options::load().unwrap_or_default();
+    fn apply_argument(&self, options: &mut postprocessing::Options) -> Result<(), Error> {
         let argument = Argument::new(
             self.imp().name_row().text().to_string(),
             self.imp().step_row().selected_variant().unwrap_or_default(),
@@ -389,10 +371,24 @@ impl PrbArgumentDialog {
                 .unwrap_or_default(),
             self.imp().args_row().text().to_string(),
         );
-        let result = match self.imp().original() {
+        match self.imp().original() {
             Some(name) => options.update_argument(&name, argument),
             None => options.add_argument(argument),
-        };
+        }
+    }
+
+    fn save(&self) {
+        match postprocessing::Options::try_configure(|options| self.apply_argument(options)) {
+            Ok(()) => {
+                self.close();
+            }
+            Err(error) => PrbErrorDialog::new(&error).present(Some(self)),
+        }
+    }
+
+    fn validate(&self) {
+        let mut options = postprocessing::Options::load().unwrap_or_default();
+        let result = self.apply_argument(&mut options);
         self.imp().button().set_sensitive(result.is_ok());
         if matches!(result, Err(Error::NameTaken)) {
             self.imp().name_row().add_css_class("error");
@@ -464,9 +460,9 @@ impl PrbPostprocessingPage {
     }
 
     fn on_crop_audio_thumbnails_toggled(&self, value: bool) {
-        if let Err(error) =
-            postprocessing::Options::configure(|options| options.set_crop_audio_thumbnails(value))
-        {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_crop_audio_thumbnails(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
@@ -504,17 +500,17 @@ impl PrbPostprocessingPage {
     }
 
     fn on_remove_source_data_toggled(&self, value: bool) {
-        if let Err(error) =
-            postprocessing::Options::configure(|options| options.set_remove_source_data(value))
-        {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_remove_source_data(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_threads_changed(&self, value: f64) {
-        if let Err(error) =
-            postprocessing::Options::configure(|options| options.set_threads(value as i32))
-        {
+        if let Err(error) = postprocessing::Options::configure(|options| {
+            options.set_threads(value.rounded());
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }

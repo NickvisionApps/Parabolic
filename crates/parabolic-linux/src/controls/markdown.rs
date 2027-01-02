@@ -1,15 +1,16 @@
+use crate::helpers::traits::PrbButtonExt;
 use adw::{
     gio,
     glib::{self, Object},
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::translation;
 use pulldown_cmark::{Event, Parser, Tag, TagEnd, html};
-use std::{cell::Cell, rc::Rc};
+use std::{cell::Cell, fmt::Write, rc::Rc};
 
 pub mod imp {
-    use super::*;
+    use adw::{glib, prelude::*, subclass::prelude::*};
+    use gtk::pango;
 
     #[derive(Debug, Default)]
     pub struct PrbMarkdownDialog {
@@ -21,23 +22,23 @@ pub mod imp {
     }
 
     impl PrbMarkdownDialog {
-        pub fn button(&self) -> &gtk::Button {
+        pub const fn button(&self) -> &gtk::Button {
             &self.button
         }
 
-        pub fn header_bar(&self) -> &adw::HeaderBar {
+        pub const fn header_bar(&self) -> &adw::HeaderBar {
             &self.header_bar
         }
 
-        pub fn label(&self) -> &gtk::Label {
+        pub const fn label(&self) -> &gtk::Label {
             &self.label
         }
 
-        pub fn link_button(&self) -> &gtk::LinkButton {
+        pub const fn link_button(&self) -> &gtk::LinkButton {
             &self.link_button
         }
 
-        pub fn status_page(&self) -> &adw::StatusPage {
+        pub const fn status_page(&self) -> &adw::StatusPage {
             &self.status_page
         }
     }
@@ -59,7 +60,7 @@ pub mod imp {
             self.header_bar.set_show_start_title_buttons(false);
             self.header_bar.set_show_title(false);
             self.label.set_wrap(true);
-            self.label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+            self.label.set_wrap_mode(pango::WrapMode::WordChar);
             self.label.set_xalign(0.0);
             let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
             content.append(&self.label);
@@ -107,39 +108,40 @@ impl PrbMarkdownDialog {
         for event in Parser::new(markdown) {
             match event {
                 Event::Code(text) => {
-                    markup += &format!("<tt>{}</tt>", glib::markup_escape_text(&text));
+                    write!(markup, "<tt>{}</tt>", glib::markup_escape_text(&text)).ok();
                 }
-                Event::End(TagEnd::CodeBlock) => markup += "\n",
+                Event::End(TagEnd::CodeBlock | TagEnd::Item | TagEnd::List(_)) => {
+                    markup += "\n";
+                }
                 Event::End(TagEnd::Emphasis) => markup += "</i>",
                 Event::End(TagEnd::Heading(_)) => markup += "</b>\n\n",
-                Event::End(TagEnd::Item) => markup += "\n",
-                Event::End(TagEnd::List(_)) => markup += "\n",
                 Event::End(TagEnd::Paragraph) => markup += "\n\n",
                 Event::End(TagEnd::Strong) => markup += "</b>",
                 Event::HardBreak | Event::SoftBreak => markup += " ",
                 Event::Start(Tag::Emphasis) => markup += "<i>",
                 Event::Start(Tag::Heading { .. } | Tag::Strong) => markup += "<b>",
-                Event::Start(Tag::Item) => markup += "• ",
+                Event::Start(Tag::Item) => markup += "\u{2022} ",
                 Event::Start(Tag::List(_)) => {
                     if !markup.is_empty() && !markup.ends_with('\n') {
                         markup += "\n";
                     }
                 }
                 Event::Text(text) => markup += &glib::markup_escape_text(&text),
-                _ => {}
+                Event::DisplayMath(_)
+                | Event::End(_)
+                | Event::FootnoteReference(_)
+                | Event::Html(_)
+                | Event::InlineHtml(_)
+                | Event::InlineMath(_)
+                | Event::Rule
+                | Event::Start(_)
+                | Event::TaskListMarker(_) => {}
             }
         }
         this.imp().label().set_markup(markup.trim_end());
         this.imp().button().set_label(button_label);
         if cancellable {
-            let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
-            cancel_button.connect_clicked(glib::clone!(
-                #[weak]
-                this,
-                move |_| {
-                    this.close();
-                }
-            ));
+            let cancel_button = gtk::Button::with_cancel(&this);
             this.imp().header_bar().pack_start(&cancel_button);
             this.set_focus(Some(&cancel_button));
         } else {
@@ -148,7 +150,7 @@ impl PrbMarkdownDialog {
         this
     }
 
-    pub async fn choose(&self, parent: &impl IsA<gtk::Widget>) -> bool {
+    pub fn choose(&self, parent: &impl IsA<gtk::Widget>) -> glib::JoinHandle<bool> {
         let response = gio::GioFuture::new(self, |this, _, result| {
             let result = Rc::new(Cell::new(Some(result)));
             this.imp().button().connect_clicked(glib::clone!(
@@ -158,10 +160,14 @@ impl PrbMarkdownDialog {
                 result,
                 move |_| this.confirm(&result)
             ));
-            this.connect_closed(move |this| this.on_closed(&result));
+            this.connect_closed(move |_| {
+                if let Some(result) = result.take() {
+                    result.resolve(false);
+                }
+            });
         });
         self.present(Some(parent));
-        response.await
+        glib::spawn_future_local(response)
     }
 
     fn confirm(&self, result: &Cell<Option<gio::GioFutureResult<bool>>>) {
@@ -169,12 +175,6 @@ impl PrbMarkdownDialog {
             result.resolve(true);
         }
         self.close();
-    }
-
-    fn on_closed(&self, result: &Cell<Option<gio::GioFutureResult<bool>>>) {
-        if let Some(result) = result.take() {
-            result.resolve(false);
-        }
     }
 
     pub fn set_link(&self, label: &str, url: &str) {
@@ -197,7 +197,15 @@ pub fn appstream(markdown: &str) -> String {
             Event::HardBreak | Event::SoftBreak => Some(Event::Text(" ".into())),
             Event::Start(Tag::Heading { .. }) => Some(Event::Start(Tag::Paragraph)),
             Event::Start(Tag::List(start)) => Some(Event::Start(Tag::List(start.map(|_| 1)))),
-            _ => None,
+            Event::DisplayMath(_)
+            | Event::End(_)
+            | Event::FootnoteReference(_)
+            | Event::Html(_)
+            | Event::InlineHtml(_)
+            | Event::InlineMath(_)
+            | Event::Rule
+            | Event::Start(_)
+            | Event::TaskListMarker(_) => None,
         }),
     );
     markup

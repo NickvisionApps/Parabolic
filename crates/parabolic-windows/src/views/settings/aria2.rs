@@ -2,10 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
-use crate::helpers::traits::F64Ext;
 use parabolic_core::{
     aria2,
     config::{self, Configure},
+    number::F64Ext,
     translation,
 };
 use windows_reactor::{

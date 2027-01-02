@@ -17,6 +17,7 @@ pub mod human;
 pub mod keyring;
 pub mod m3u;
 pub mod network;
+pub mod number;
 pub mod postprocessing;
 pub mod process;
 pub mod recovery;

@@ -1,18 +1,27 @@
-use crate::{
-    controls::error::PrbErrorDialog,
-    helpers::traits::{PrbButtonExt, PrbComboRowExt},
-};
+use crate::controls::error::PrbErrorDialog;
 use adw::{
     glib::{self, Object, clone},
     gtk::gio,
     prelude::*,
-    subclass::prelude::*,
 };
-use parabolic_core::{aria2, config::Configure, cookies, download, network, translation};
+use parabolic_core::{
+    aria2, config::Configure, cookies, download, network, number::F64Ext, translation,
+};
 use std::path::PathBuf;
 
 pub mod imp {
-    use super::*;
+    use crate::{
+        controls::error::PrbErrorDialog,
+        helpers::traits::{PrbButtonExt, PrbComboRowExt},
+    };
+    use adw::{
+        glib::{self, clone},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use gtk::pango;
+    use parabolic_core::{aria2, config::Configure, download, network, translation};
+    use std::fmt::Write;
 
     #[derive(Debug, Default)]
     pub struct PrbDownloadPage;
@@ -31,12 +40,17 @@ pub mod imp {
             let page = self.obj().clone();
             page.set_title(&translation::_g("Downloads"));
             page.set_icon_name(Some("folder-download-symbolic"));
+            let mut result = Ok(());
             let downloads_group = adw::PreferencesGroup::builder()
                 .title(translation::_g("Downloads"))
                 .build();
             match download::Options::load() {
                 Ok(options) => {
-                    let running_row = adw::SpinRow::with_range(1.0, 10.0, 1.0);
+                    let running_row = adw::SpinRow::with_range(
+                        f64::from(*download::MAX_ACTIVE_DOWNLOADS_RANGE.start()),
+                        f64::from(*download::MAX_ACTIVE_DOWNLOADS_RANGE.end()),
+                        1.0,
+                    );
                     running_row.set_title(&translation::_g("Max Number of Running Downloads"));
                     running_row.set_value(f64::from(options.max_number_of_active_downloads()));
                     running_row.connect_value_notify(clone!(
@@ -49,7 +63,11 @@ pub mod imp {
                         .title(translation::_g("Limit Download Speed"))
                         .show_enable_switch(true)
                         .build();
-                    let speed_row = adw::SpinRow::with_range(512.0, 10240.0, 512.0);
+                    let speed_row = adw::SpinRow::with_range(
+                        f64::from(*download::SPEED_LIMIT_RANGE.start()),
+                        f64::from(*download::SPEED_LIMIT_RANGE.end()),
+                        512.0,
+                    );
                     speed_row.set_title(&translation::_g("KiB/s"));
                     speed_row.set_value(f64::from(options.speed_limit().unwrap_or(1024)));
                     limit_row.set_enable_expansion(options.speed_limit().is_some());
@@ -146,13 +164,7 @@ pub mod imp {
                     ));
                     downloads_group.add(&arguments_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = Err(error),
             }
             page.add(&downloads_group);
             let network_group = adw::PreferencesGroup::builder()
@@ -190,7 +202,7 @@ pub mod imp {
                                 |name| name.to_string_lossy().into_owned(),
                             ),
                     ));
-                    file_label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+                    file_label.set_ellipsize(pango::EllipsizeMode::Middle);
                     file_label.set_max_width_chars(16);
                     file_label.set_width_chars(16);
                     file_label.add_css_class("dimmed");
@@ -223,27 +235,38 @@ pub mod imp {
                     file_row.add_suffix(&browse_button);
                     file_row.add_suffix(&clear_button);
                     network_group.add(&file_row);
+                    let system_proxy_url = network::system_proxy_url();
                     let proxy_row = adw::EntryRow::builder()
-                        .title(translation::_g("Proxy URL"))
+                        .use_markup(false)
                         .tooltip_text(translation::_g(
                             "Connect to sites through this proxy server.",
                         ))
                         .build();
                     proxy_row.set_text(options.proxy_url());
+                    let mut title = translation::_g("Proxy URL");
+                    if proxy_row.text().is_empty()
+                        && let Some(url) = system_proxy_url.as_deref()
+                    {
+                        write!(title, " ({url})").ok();
+                    }
+                    proxy_row.set_title(&title);
                     proxy_row.connect_changed(clone!(
                         #[weak]
                         page,
-                        move |row| page.on_proxy_url_changed(&row.text())
+                        move |row| {
+                            page.on_proxy_url_changed(&row.text());
+                            let mut title = translation::_g("Proxy URL");
+                            if row.text().is_empty()
+                                && let Some(url) = system_proxy_url.as_deref()
+                            {
+                                write!(title, " ({url})").ok();
+                            }
+                            row.set_title(&title);
+                        }
                     ));
                     network_group.add(&proxy_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = result.and(Err(error)),
             }
             page.add(&network_group);
             let aria_group = adw::PreferencesGroup::builder()
@@ -259,7 +282,11 @@ pub mod imp {
                         .show_enable_switch(true)
                         .build();
                     aria_row.set_enable_expansion(options.use_aria());
-                    let connections_row = adw::SpinRow::with_range(1.0, 16.0, 1.0);
+                    let connections_row = adw::SpinRow::with_range(
+                        f64::from(*aria2::MAX_CONNECTIONS_RANGE.start()),
+                        f64::from(*aria2::MAX_CONNECTIONS_RANGE.end()),
+                        1.0,
+                    );
                     connections_row.set_title(&translation::_g("Max Connections per Server"));
                     connections_row.set_subtitle(&translation::_g(
                         "The most connections opened to one server at once.",
@@ -271,7 +298,11 @@ pub mod imp {
                         move |row| page.on_max_connections_changed(row.value())
                     ));
                     aria_row.add_row(&connections_row);
-                    let split_size_row = adw::SpinRow::with_range(1.0, 1024.0, 1.0);
+                    let split_size_row = adw::SpinRow::with_range(
+                        f64::from(*aria2::MIN_SPLIT_SIZE_RANGE.start()),
+                        f64::from(*aria2::MIN_SPLIT_SIZE_RANGE.end()),
+                        1.0,
+                    );
                     split_size_row.set_title(&translation::_g("Minimum Split Size (MiB)"));
                     split_size_row.set_subtitle(&translation::_g(
                         "Files smaller than twice this size are not split.",
@@ -290,15 +321,16 @@ pub mod imp {
                     ));
                     aria_group.add(&aria_row);
                 }
-                Err(error) => {
-                    glib::idle_add_local_once(clone!(
-                        #[weak]
-                        page,
-                        move || PrbErrorDialog::new(&error).present(Some(&page))
-                    ));
-                }
+                Err(error) => result = result.and(Err(error)),
             }
             page.add(&aria_group);
+            if let Err(error) = result {
+                glib::idle_add_local_once(clone!(
+                    #[weak]
+                    page,
+                    move || PrbErrorDialog::new(&error).present(Some(&page))
+                ));
+            }
         }
     }
 
@@ -342,7 +374,7 @@ impl PrbDownloadPage {
                     Ok(file) => {
                         if let Some(path) = file.path() {
                             match network::Options::configure(|options| {
-                                options.set_cookies_path(&path)
+                                options.set_cookies_path(&path);
                             }) {
                                 Ok(()) => {
                                     file_label.set_label(
@@ -385,7 +417,7 @@ impl PrbDownloadPage {
 
     fn on_limit_download_speed_toggled(&self, value: bool, speed_limit: f64) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_speed_limit(value.then_some(speed_limit as i32))
+            options.set_speed_limit(value.then_some(speed_limit.rounded()));
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -393,7 +425,7 @@ impl PrbDownloadPage {
 
     fn on_max_connections_changed(&self, value: f64) {
         if let Err(error) = aria2::Options::configure(|options| {
-            options.set_max_connections_per_server(value as i32)
+            options.set_max_connections_per_server(value.rounded());
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -401,7 +433,7 @@ impl PrbDownloadPage {
 
     fn on_max_downloads_changed(&self, value: f64) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_max_number_of_active_downloads(value as i32)
+            options.set_max_number_of_active_downloads(value.rounded());
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -409,16 +441,16 @@ impl PrbDownloadPage {
 
     fn on_min_split_size_changed(&self, value: f64) {
         if let Err(error) =
-            aria2::Options::configure(|options| options.set_min_split_size(value as i32))
+            aria2::Options::configure(|options| options.set_min_split_size(value.rounded()))
         {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_overwrite_existing_files_toggled(&self, value: bool) {
-        if let Err(error) =
-            download::Options::configure(|options| options.set_overwrite_existing_files(value))
-        {
+        if let Err(error) = download::Options::configure(|options| {
+            options.set_overwrite_existing_files(value);
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
@@ -438,16 +470,16 @@ impl PrbDownloadPage {
     }
 
     fn on_speed_limit_changed(&self, value: f64) {
-        if let Err(error) =
-            download::Options::configure(|options| options.set_speed_limit(Some(value as i32)))
-        {
+        if let Err(error) = download::Options::configure(|options| {
+            options.set_speed_limit(Some(value.rounded()));
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_translate_metadata_toggled(&self, value: bool) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_translate_metadata_and_chapters(value)
+            options.set_translate_metadata_and_chapters(value);
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }

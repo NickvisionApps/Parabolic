@@ -12,7 +12,7 @@ WinUI 3 through `windows-reactor` and `windows-pickers`. Keep `parabolic-app`'s 
 - `src/controls/markdown.rs`: `MarkdownLabel`, Markdown as native text, and `MarkdownDialog`, which scrolls it under a title and description.
 - `src/controls/settings.rs`: `SettingsLayout`, `SettingsCard` and `SettingsExpander`, adapted from [reactor-settings-controls](https://github.com/luojunyuan/reactor-settings-controls).
 - `src/controls/status.rs`: `StatusPage`, a centered icon, title, subtitle and content for empty states.
-- `src/helpers/traits.rs`: extension traits on `windows-reactor` types, and `F64Ext::rounded` for number box values.
+- `src/helpers/traits.rs`: extension traits on `windows-reactor` types.
 - `src/views/home.rs`: `HomePage`.
 - `src/views/keyring.rs`: `KeyringPage`, a card per credential, added and edited in a dialog.
 - `src/views/main.rs`: `MainView`, the window, title bar, navigation, menus (Developer for prerelease only, items alphabetical), dialogs, info bar, update flow and tours. The legal disclaimer is attached to the `NavigationView` so other dialogs cannot replace it. Only an update check from Help shows a spinner, "No Update Available" or an error.
@@ -22,6 +22,7 @@ WinUI 3 through `windows-reactor` and `windows-pickers`. Keep `parabolic-app`'s 
 
 - Each view is a `Component` with a `...Message` enum, handled in `update` and built in `view`.
 - `update` only matches and calls a method per message, passing its values and `context` if needed, even for one line. Name a command's method after what it does (`add_argument` for `AddRequested`), else `on_` and the variant (`on_dialog_closed`). A message covering several actions, such as a menu key, is matched in `update`, each arm calling its own method. A single-step arm stays inline, as does work that does not use `self` (`unused_self`), and an empty one stays `{}`.
+- Inline a private method with one caller, even one taking `self`, unless `update` calls it to handle a message or it is a step of a parser.
 - A control in `src/controls/` is a struct with private fields, `new()` returning `Self::default()`, a chained setter per property, `view()` and a `From` impl calling it, never a free function returning an element.
 - Elements are builder chains, so the root rule on shared setup does not apply to repeated properties, such as an icon button's glyph, name and tooltip. A trait is for logic, such as `ComboBoxExt` listing `VARIANTS`.
 - `view` draws the whole page as one nested chain, even when that repeats a piece. Only a page or component with its own state is drawn separately. Keep `let` for data, and for builders that change conditionally. A one-off piece is not a control unless generic.

@@ -1,4 +1,3 @@
-use crate::helpers::traits::F64Ext;
 use crate::{
     controls::{
         error::ErrorDialog,
@@ -8,6 +7,7 @@ use crate::{
 };
 use parabolic_core::{
     config::{self, Configure},
+    number::F64Ext,
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };

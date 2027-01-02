@@ -1,13 +1,12 @@
+use crate::helpers::traits::PrbButtonExt;
 use adw::{
     glib::{self, Object},
-    gtk::gio,
     prelude::*,
     subclass::prelude::*,
 };
-use parabolic_core::translation;
 
 pub mod imp {
-    use super::*;
+    use adw::{glib, prelude::*, subclass::prelude::*};
 
     #[derive(Debug, Default)]
     pub struct PrbLoadingDialog {
@@ -18,19 +17,19 @@ pub mod imp {
     }
 
     impl PrbLoadingDialog {
-        pub fn header_bar(&self) -> &adw::HeaderBar {
+        pub const fn header_bar(&self) -> &adw::HeaderBar {
             &self.header_bar
         }
 
-        pub fn progress_bar(&self) -> &gtk::ProgressBar {
+        pub const fn progress_bar(&self) -> &gtk::ProgressBar {
             &self.progress_bar
         }
 
-        pub fn spinner(&self) -> &adw::Spinner {
+        pub const fn spinner(&self) -> &adw::Spinner {
             &self.spinner
         }
 
-        pub fn status_page(&self) -> &adw::StatusPage {
+        pub const fn status_page(&self) -> &adw::StatusPage {
             &self.status_page
         }
     }
@@ -97,26 +96,9 @@ impl PrbLoadingDialog {
 
     pub fn connect_cancel(&self, callback: impl Fn() + 'static) {
         self.connect_close_attempt(move |dialog| dialog.cancel(&callback));
-        let cancel_button = gtk::Button::with_label(&translation::_g("Cancel"));
-        cancel_button.connect_clicked(glib::clone!(
-            #[weak(rename_to = this)]
-            self,
-            move |_| {
-                this.close();
-            }
-        ));
-        self.imp().header_bar().pack_start(&cancel_button);
-    }
-
-    pub async fn run_blocking<T: Send + 'static>(
-        &self,
-        parent: &impl IsA<gtk::Widget>,
-        work: impl FnOnce() -> T + Send + 'static,
-    ) -> T {
-        self.present(Some(parent));
-        let result = gio::spawn_blocking(work).await;
-        self.force_close();
-        result.expect("the background work panicked")
+        self.imp()
+            .header_bar()
+            .pack_start(&gtk::Button::with_cancel(self));
     }
 
     pub fn set_fraction(&self, value: f64) {

@@ -16,10 +16,6 @@ pub trait DateTimeFormatterExt {
     fn date_text(time: SystemTime) -> String;
 }
 
-pub trait F64Ext {
-    fn rounded(self) -> i32;
-}
-
 pub trait FontIconExt {
     fn code_or(self, code: &str, fallback: &str) -> Self;
 }
@@ -47,12 +43,6 @@ impl DateTimeFormatterExt for DateTimeFormatter {
                 })
             })
             .map_or_default(|text| text.to_string_lossy())
-    }
-}
-
-impl F64Ext for f64 {
-    fn rounded(self) -> i32 {
-        self.round().to_string().parse().unwrap_or_default()
     }
 }
 

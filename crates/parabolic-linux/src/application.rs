@@ -1,18 +1,19 @@
-use crate::views::main::PrbMainWindow;
 use adw::{
     glib::{self, Object},
-    gtk::gio::{self, ActionEntry, ApplicationFlags},
+    gtk::gio::{self, ApplicationFlags},
     prelude::*,
-    subclass::prelude::*,
 };
-use parabolic_core::{
-    app,
-    config::Configure,
-    window::{self, Theme},
-};
+use parabolic_core::app;
 
 pub mod imp {
-    use super::*;
+    use crate::{helpers::traits::PrbStyleManagerExt, views::main::PrbMainWindow};
+    use adw::{
+        glib,
+        gtk::gio::{self, ActionEntry},
+        prelude::*,
+        subclass::prelude::*,
+    };
+    use parabolic_core::{config::Configure, window};
 
     #[derive(Debug, Default)]
     pub struct PrbApplication;
@@ -42,11 +43,7 @@ pub mod imp {
         fn startup(&self) {
             self.parent_startup();
             if let Ok(options) = window::Options::load() {
-                adw::StyleManager::default().set_color_scheme(match options.theme() {
-                    Theme::Dark => adw::ColorScheme::ForceDark,
-                    Theme::Light => adw::ColorScheme::ForceLight,
-                    Theme::System => adw::ColorScheme::Default,
-                });
+                adw::StyleManager::default().set_theme(options.theme());
             }
             self.obj().add_action_entries([ActionEntry::builder("quit")
                 .activate(|application: &super::PrbApplication, _, _| application.quit())
