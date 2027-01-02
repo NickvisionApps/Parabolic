@@ -46,7 +46,7 @@ define_class!(
                         self.ivars().max_connections_control.get_or_init(|| {
                             NumberControl::new(
                                 options.max_connections_per_server(),
-                                1..=16,
+                                aria2::MAX_CONNECTIONS_RANGE,
                                 1,
                                 90.0,
                                 self,
@@ -58,7 +58,7 @@ define_class!(
                         self.ivars().min_split_size_control.get_or_init(|| {
                             NumberControl::new(
                                 options.min_split_size(),
-                                1..=1024,
+                                aria2::MIN_SPLIT_SIZE_RANGE,
                                 1,
                                 90.0,
                                 self,
@@ -80,26 +80,39 @@ define_class!(
                         .intrinsicContentSize()
                         .width
                         .max(min_split_size_label.intrinsicContentSize().width);
-                    let [max_connections_row, min_split_size_row] = [
-                        (&max_connections_label, max_connections_control),
-                        (&min_split_size_label, min_split_size_control),
-                    ]
-                    .map(|(label, control)| {
-                        label
-                            .widthAnchor()
-                            .constraintEqualToConstant(label_width)
-                            .setActive(true);
-                        let row = NSStackView::stackViewWithViews(
-                            &NSArray::from_slice(&[label as &NSView, control]),
-                            self.mtm(),
-                        );
-                        row.setEdgeInsets(NSEdgeInsets {
-                            bottom: 0.0,
-                            left: 22.0,
-                            right: 0.0,
-                            top: 0.0,
-                        });
-                        row
+                    max_connections_label
+                        .widthAnchor()
+                        .constraintEqualToConstant(label_width)
+                        .setActive(true);
+                    let max_connections_row = NSStackView::stackViewWithViews(
+                        &NSArray::from_slice(&[
+                            &*max_connections_label as &NSView,
+                            max_connections_control,
+                        ]),
+                        self.mtm(),
+                    );
+                    max_connections_row.setEdgeInsets(NSEdgeInsets {
+                        bottom: 0.0,
+                        left: 22.0,
+                        right: 0.0,
+                        top: 0.0,
+                    });
+                    min_split_size_label
+                        .widthAnchor()
+                        .constraintEqualToConstant(label_width)
+                        .setActive(true);
+                    let min_split_size_row = NSStackView::stackViewWithViews(
+                        &NSArray::from_slice(&[
+                            &*min_split_size_label as &NSView,
+                            min_split_size_control,
+                        ]),
+                        self.mtm(),
+                    );
+                    min_split_size_row.setEdgeInsets(NSEdgeInsets {
+                        bottom: 0.0,
+                        left: 22.0,
+                        right: 0.0,
+                        top: 0.0,
                     });
                     self.setView(&settings_view(
                         &[
@@ -127,7 +140,7 @@ define_class!(
                         ],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -135,7 +148,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -143,7 +156,7 @@ define_class!(
         #[unsafe(method(maxConnectionsChanged:))]
         fn on_max_connections_changed(&self, sender: &NumberControl) {
             if let Err(error) = aria2::Options::configure(|options| {
-                options.set_max_connections_per_server(sender.value())
+                options.set_max_connections_per_server(sender.value());
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -160,18 +173,14 @@ define_class!(
 
         #[unsafe(method(useAriaChanged:))]
         fn on_use_aria_changed(&self, sender: &NSButton) {
-            for control in [
-                self.ivars().max_connections_control.get(),
-                self.ivars().min_split_size_control.get(),
-            ]
-            .into_iter()
-            .flatten()
-            {
-                control.set_enabled(sender.state() == NSControlStateValueOn);
+            let enabled = sender.state() == NSControlStateValueOn;
+            if let Some(control) = self.ivars().max_connections_control.get() {
+                control.set_enabled(enabled);
             }
-            if let Err(error) = aria2::Options::configure(|options| {
-                options.set_use_aria(sender.state() == NSControlStateValueOn)
-            }) {
+            if let Some(control) = self.ivars().min_split_size_control.get() {
+                control.set_enabled(enabled);
+            }
+            if let Err(error) = aria2::Options::configure(|options| options.set_use_aria(enabled)) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
         }

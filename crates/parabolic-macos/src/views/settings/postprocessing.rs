@@ -4,14 +4,12 @@ use crate::{
         number::NumberControl,
         settings::{SettingsDialogControllerRow, settings_view},
     },
-    helpers::traits::{NSButtonExt, NSControlExt, NSPopUpButtonExt},
+    helpers::traits::{NSButtonExt, NSPopUpButtonExt},
 };
 use block2::RcBlock;
 use objc2::{
-    DefinedClass, MainThreadOnly, Message, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
-    sel,
+    DefinedClass, MainThreadOnly, Message, define_class, msg_send, rc::Retained,
+    runtime::ProtocolObject, sel,
 };
 use objc2_app_kit::{
     NSAccessibility, NSAlert, NSAlertFirstButtonReturn, NSApplication, NSBorderType, NSBox,
@@ -24,18 +22,14 @@ use objc2_app_kit::{
     NSViewController,
 };
 use objc2_foundation::{
-    MainThreadMarker, NSArray, NSIndexSet, NSNotification, NSObjectProtocol, NSRect, NSString,
-    ns_string,
+    MainThreadMarker, NSArray, NSIndexSet, NSNotification, NSObjectProtocol, NSString, ns_string,
 };
 use parabolic_core::{
     config::Configure,
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
-use std::{
-    cell::{Cell, OnceCell, RefCell},
-    thread,
-};
+use std::cell::{Cell, OnceCell, RefCell};
 use strum::VariantArray;
 
 #[derive(Debug)]
@@ -84,7 +78,10 @@ define_class!(
     unsafe impl NSTableViewDataSource for ArgumentsViewController {
         #[unsafe(method(numberOfRowsInTableView:))]
         fn number_of_rows(&self, _table_view: &NSTableView) -> isize {
-            (self.ivars().options.borrow().arguments().len() + usize::from(self.is_new())) as isize
+            isize::try_from(
+                self.ivars().options.borrow().arguments().len() + usize::from(self.is_new()),
+            )
+            .unwrap_or_default()
         }
     }
 
@@ -96,12 +93,12 @@ define_class!(
             {
                 let row = table_view.selectedRow();
                 let drafting = self.is_new();
-                let selection = self.saved_selection(row as usize);
+                let index = usize::try_from(row).unwrap_or(usize::MAX);
+                let selection = self.saved_selection(index);
                 if !drafting || selection.is_some() {
                     self.show(selection);
                 }
-                if drafting
-                    && (row < 0 || (row as usize) < self.ivars().options.borrow().arguments().len())
+                if drafting && (row < 0 || index < self.ivars().options.borrow().arguments().len())
                 {
                     self.reload_table();
                 }
@@ -116,22 +113,21 @@ define_class!(
             row: isize,
         ) -> Option<Retained<NSView>> {
             let options = self.ivars().options.borrow();
-            let argument = options.arguments().get(row as usize);
-            let name_label = NSTextField::labelWithString(
-                &NSString::from_str(
-                    &argument
-                        .map(|argument| argument.name().to_owned())
-                        .or_else(|| {
-                            self.ivars()
-                                .name_field
-                                .get()
-                                .map(|field| field.stringValue().to_string())
-                                .filter(|name| !name.is_empty())
-                        })
-                        .unwrap_or_else(|| translation::_g("New Argument")),
-                ),
-                self.mtm(),
-            );
+            let argument = usize::try_from(row)
+                .ok()
+                .and_then(|row| options.arguments().get(row));
+            let row_name = argument
+                .map(|argument| argument.name().to_owned())
+                .or_else(|| {
+                    self.ivars()
+                        .name_field
+                        .get()
+                        .map(|field| field.stringValue().to_string())
+                        .filter(|name| !name.is_empty())
+                })
+                .unwrap_or_else(|| translation::_g("New Argument"));
+            let name_label =
+                NSTextField::labelWithString(&NSString::from_str(&row_name), self.mtm());
             let labels = NSStackView::stackViewWithViews(
                 &NSArray::from_slice(&[&*name_label as &NSView]),
                 self.mtm(),
@@ -202,7 +198,6 @@ define_class!(
 
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             let table_view = NSTableView::new(self.mtm());
             let column = NSTableColumn::initWithIdentifier(
                 NSTableColumn::alloc(self.mtm()),
@@ -234,7 +229,7 @@ define_class!(
                         }),
                     ),
                     NSSegmentSwitchTracking::Momentary,
-                    Some(target),
+                    Some(self),
                     Some(sel!(addOrRemoveArgument:)),
                     self.mtm(),
                 )
@@ -252,25 +247,18 @@ define_class!(
             name_field
                 .setPlaceholderString(Some(&NSString::from_str(&translation::_g("Required"))));
             args_field.setPlaceholderString(Some(ns_string!("-c:v libx264")));
-            let [executable_popup, step_popup] = [(); 2].map(|_| {
-                let popup = NSPopUpButton::initWithFrame_pullsDown(
-                    NSPopUpButton::alloc(self.mtm()),
-                    NSRect::default(),
-                    false,
-                );
-                popup.set_target_action(target, sel!(argumentChanged:));
-                popup
-                    .widthAnchor()
-                    .constraintEqualToConstant(250.0)
-                    .setActive(true);
-                popup
-            });
-            for executable in Executable::VARIANTS {
-                executable_popup.addItemWithTitle(&NSString::from_str(&executable.to_string()));
-            }
-            for step in Step::VARIANTS {
-                step_popup.addItemWithTitle(&NSString::from_str(&step.to_string()));
-            }
+            let executable_popup = NSPopUpButton::with_variant(
+                Executable::default(),
+                self,
+                sel!(argumentChanged:),
+                self.mtm(),
+            );
+            let step_popup = NSPopUpButton::with_variant(
+                Step::default(),
+                self,
+                sel!(argumentChanged:),
+                self.mtm(),
+            );
             let error_label = NSTextField::wrappingLabelWithString(ns_string!(""), self.mtm());
             error_label.setFont(Some(&NSFont::systemFontOfSize(
                 NSFont::smallSystemFontSize(),
@@ -303,17 +291,17 @@ define_class!(
             grid_view.setRowAlignment(NSGridRowAlignment::FirstBaseline);
             grid_view.setRowSpacing(10.0);
             let error_row = grid_view.rowAtIndex(4);
-            let form_box = NSBox::new(self.mtm());
-            form_box.setTitlePosition(NSTitlePosition::NoTitle);
             let done_button = unsafe {
                 NSButton::buttonWithTitle_target_action(
                     &NSString::from_str(&translation::_g("Done")),
-                    Some(target),
+                    Some(self),
                     Some(sel!(done:)),
                     self.mtm(),
                 )
             };
             done_button.setKeyEquivalent(ns_string!("\r"));
+            let form_box = NSBox::new(self.mtm());
+            form_box.setTitlePosition(NSTitlePosition::NoTitle);
             let heading = NSTextField::labelWithString(
                 &NSString::from_str(&translation::_g("Arguments")),
                 self.mtm(),
@@ -436,56 +424,54 @@ define_class!(
     impl PostprocessingViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match postprocessing::Options::load() {
                 Ok(options) => {
                     let crop_audio_thumbnails_checkbox = NSButton::checkbox(
                         &translation::_g("Crop Audio Thumbnails"),
                         options.crop_audio_thumbnails(),
-                        target,
+                        self,
                         sel!(cropAudioThumbnailsChanged:),
                         self.mtm(),
                     );
                     let embed_chapters_checkbox = NSButton::checkbox(
                         &translation::_g("Embed Chapters"),
                         options.embed_chapters(),
-                        target,
+                        self,
                         sel!(embedChaptersChanged:),
                         self.mtm(),
                     );
                     let embed_metadata_checkbox = NSButton::checkbox(
                         &translation::_g("Embed Metadata"),
                         options.embed_metadata(),
-                        target,
+                        self,
                         sel!(embedMetadataChanged:),
                         self.mtm(),
                     );
                     let embed_subtitles_checkbox = NSButton::checkbox(
                         &translation::_g("Embed Subtitles"),
                         options.embed_subtitles(),
-                        target,
+                        self,
                         sel!(embedSubtitlesChanged:),
                         self.mtm(),
                     );
                     let embed_thumbnails_checkbox = NSButton::checkbox(
                         &translation::_g("Embed Thumbnails"),
                         options.embed_thumbnails(),
-                        target,
+                        self,
                         sel!(embedThumbnailsChanged:),
                         self.mtm(),
                     );
                     let remove_source_data_checkbox = NSButton::checkbox(
                         &translation::_g("Remove Source Data"),
                         options.remove_source_data(),
-                        target,
+                        self,
                         sel!(removeSourceDataChanged:),
                         self.mtm(),
                     );
                     crop_audio_thumbnails_checkbox.setEnabled(options.embed_thumbnails());
                     let threads_control = NumberControl::new(
                         options.threads(),
-                        1..=thread::available_parallelism()
-                            .map_or(1, |threads| threads.get() as i32),
+                        1..=postprocessing::Options::max_threads(),
                         1,
                         250.0,
                         self,
@@ -494,8 +480,8 @@ define_class!(
                     );
                     let arguments_button = unsafe {
                         NSButton::buttonWithTitle_target_action(
-                            &NSString::from_str(&translation::_g("Arguments…")),
-                            Some(target),
+                            &NSString::from_str(&translation::_g("Arguments\u{2026}")),
+                            Some(self),
                             Some(sel!(showArguments:)),
                             self.mtm(),
                         )
@@ -567,7 +553,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -575,7 +561,7 @@ define_class!(
         #[unsafe(method(cropAudioThumbnailsChanged:))]
         fn on_crop_audio_thumbnails_changed(&self, sender: &NSButton) {
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn)
+                options.set_crop_audio_thumbnails(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -584,7 +570,7 @@ define_class!(
         #[unsafe(method(embedChaptersChanged:))]
         fn on_embed_chapters_changed(&self, sender: &NSButton) {
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_embed_chapters(sender.state() == NSControlStateValueOn)
+                options.set_embed_chapters(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -593,7 +579,7 @@ define_class!(
         #[unsafe(method(embedMetadataChanged:))]
         fn on_embed_metadata_changed(&self, sender: &NSButton) {
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_embed_metadata(sender.state() == NSControlStateValueOn)
+                options.set_embed_metadata(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -602,7 +588,7 @@ define_class!(
         #[unsafe(method(embedSubtitlesChanged:))]
         fn on_embed_subtitles_changed(&self, sender: &NSButton) {
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_embed_subtitles(sender.state() == NSControlStateValueOn)
+                options.set_embed_subtitles(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -614,7 +600,7 @@ define_class!(
                 checkbox.setEnabled(sender.state() == NSControlStateValueOn);
             }
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn)
+                options.set_embed_thumbnails(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -623,7 +609,7 @@ define_class!(
         #[unsafe(method(removeSourceDataChanged:))]
         fn on_remove_source_data_changed(&self, sender: &NSButton) {
             if let Err(error) = postprocessing::Options::configure(|options| {
-                options.set_remove_source_data(sender.state() == NSControlStateValueOn)
+                options.set_remove_source_data(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -640,17 +626,16 @@ define_class!(
 
         #[unsafe(method(showArguments:))]
         fn show_arguments(&self, _sender: &NSButton) {
-            self.presentViewControllerAsSheet(&ArgumentsViewController::new(self.mtm()));
+            let this = ArgumentsViewController::alloc(self.mtm())
+                .set_ivars(ArgumentsViewControllerIvars::default());
+            let arguments_view_controller: Retained<ArgumentsViewController> =
+                unsafe { msg_send![super(this), init] };
+            self.presentViewControllerAsSheet(&arguments_view_controller);
         }
     }
 );
 
 impl ArgumentsViewController {
-    fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let this = Self::alloc(mtm).set_ivars(ArgumentsViewControllerIvars::default());
-        unsafe { msg_send![super(this), init] }
-    }
-
     fn add_argument(&self) {
         self.show(Some(ArgumentsViewControllerSelection::New));
         self.reload_table();
@@ -663,9 +648,9 @@ impl ArgumentsViewController {
 
     fn confirm_argument_removal(&self) {
         if let Some(table_view) = self.ivars().table_view.get() {
-            let row = table_view.selectedRow() as usize;
-            let name = match &*self.ivars().selection.borrow() {
-                Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
+            let row = usize::try_from(table_view.selectedRow()).unwrap_or(usize::MAX);
+            let name = match *self.ivars().selection.borrow() {
+                Some(ArgumentsViewControllerSelection::Saved(ref name)) => Some(name.clone()),
                 _ => None,
             };
             if let Some(name) = name
@@ -729,11 +714,11 @@ impl ArgumentsViewController {
             self.ivars().reloading.set(true);
             unsafe { table_view.deselectAll(None) };
             table_view.reloadData();
-            if let Some(index) = match &*self.ivars().selection.borrow() {
+            if let Some(index) = match *self.ivars().selection.borrow() {
                 Some(ArgumentsViewControllerSelection::New) => {
                     Some(self.ivars().options.borrow().arguments().len())
                 }
-                Some(ArgumentsViewControllerSelection::Saved(name)) => self
+                Some(ArgumentsViewControllerSelection::Saved(ref name)) => self
                     .ivars()
                     .options
                     .borrow()
@@ -746,7 +731,7 @@ impl ArgumentsViewController {
                     &NSIndexSet::indexSetWithIndex(index),
                     false,
                 );
-                table_view.scrollRowToVisible(index as isize);
+                table_view.scrollRowToVisible(isize::try_from(index).unwrap_or_default());
             }
             self.ivars().reloading.set(false);
         }
@@ -761,9 +746,9 @@ impl ArgumentsViewController {
             && let Some(name_field) = self.ivars().name_field.get()
             && let Some(step_popup) = self.ivars().step_popup.get()
         {
-            let previous_name = match &*self.ivars().selection.borrow() {
+            let previous_name = match *self.ivars().selection.borrow() {
                 Some(ArgumentsViewControllerSelection::New) => None,
-                Some(ArgumentsViewControllerSelection::Saved(name)) => Some(name.clone()),
+                Some(ArgumentsViewControllerSelection::Saved(ref name)) => Some(name.clone()),
                 None => return,
             };
             let args = args_field.stringValue().to_string();
@@ -779,13 +764,13 @@ impl ArgumentsViewController {
                         .unwrap_or_default(),
                     args.clone(),
                 );
-                if let Some(previous_name) = &previous_name {
+                if let Some(ref previous_name) = previous_name {
                     options.update_argument(previous_name, argument)
                 } else {
                     options.add_argument(argument)
                 }
             });
-            if !loaded && let Err(error) = &result {
+            if !loaded && let Err(ref error) = result {
                 ErrorAlert::new(error, self.mtm()).run(self.view().window().as_deref());
                 return;
             }
@@ -840,8 +825,8 @@ impl ArgumentsViewController {
             && let Some(step_popup) = self.ivars().step_popup.get()
         {
             let options = self.ivars().options.borrow();
-            let argument = match &selection {
-                Some(ArgumentsViewControllerSelection::Saved(name)) => {
+            let argument = match selection {
+                Some(ArgumentsViewControllerSelection::Saved(ref name)) => {
                     options.arguments().iter().find(|a| a.name() == name)
                 }
                 _ => None,
@@ -852,13 +837,15 @@ impl ArgumentsViewController {
                 Executable::VARIANTS
                     .iter()
                     .position(|e| argument.is_some_and(|a| a.executable() == *e))
-                    .unwrap_or_default() as isize,
+                    .and_then(|index| isize::try_from(index).ok())
+                    .unwrap_or_default(),
             );
             step_popup.selectItemAtIndex(
                 Step::VARIANTS
                     .iter()
                     .position(|s| argument.is_some_and(|a| a.step() == *s))
-                    .unwrap_or_default() as isize,
+                    .and_then(|index| isize::try_from(index).ok())
+                    .unwrap_or_default(),
             );
             args_field.setEnabled(selection.is_some());
             executable_popup.setEnabled(selection.is_some());

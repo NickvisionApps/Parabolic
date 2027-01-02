@@ -63,7 +63,7 @@ impl Component for TranslationView {
     fn view(&self, alignment: &Self::Input, context: &mut ViewContext<Self>) -> View {
         View::from(
             SettingsLayout::new()
-                .title(translation::_g("Translation"))
+                .title(translation::_g("Language"))
                 .cards([View::from(
                     SettingsCard::new()
                         .header(translation::_g("Language"))

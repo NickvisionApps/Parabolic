@@ -47,8 +47,8 @@ define_class!(
                             translation::available_languages()
                                 .iter()
                                 .position(|language| language == options.language())
-                                .map(|index| (index + 1) as isize)
-                                .unwrap_or(0)
+                                .and_then(|index| isize::try_from(index + 1).ok())
+                                .unwrap_or_default()
                         },
                     );
                     language_popup.set_target_action(self, sel!(languageChanged:));
@@ -67,7 +67,7 @@ define_class!(
                         )],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -75,7 +75,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -87,10 +87,10 @@ define_class!(
                 options.set_language(if index <= 0 {
                     translation::FOLLOW_SYSTEM_LANGUAGE
                 } else {
-                    translation::available_languages()
-                        .get((index - 1) as usize)
-                        .map(String::as_str)
-                        .unwrap_or(translation::FOLLOW_SYSTEM_LANGUAGE)
+                    usize::try_from(index - 1)
+                        .ok()
+                        .and_then(|index| translation::available_languages().get(index))
+                        .map_or(translation::FOLLOW_SYSTEM_LANGUAGE, String::as_str)
                 });
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());

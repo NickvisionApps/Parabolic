@@ -7,9 +7,7 @@ use crate::{
     helpers::traits::NSButtonExt,
 };
 use objc2::{
-    DefinedClass, MainThreadOnly, define_class, msg_send,
-    rc::Retained,
-    runtime::{AnyObject, ProtocolObject},
+    DefinedClass, MainThreadOnly, define_class, msg_send, rc::Retained, runtime::ProtocolObject,
     sel,
 };
 use objc2_app_kit::{
@@ -41,7 +39,7 @@ define_class!(
                 .object()
                 .and_then(|object| object.downcast::<NSTextField>().ok())
                 && let Err(error) = download::Options::configure(|options| {
-                    options.set_ytdlp_arguments(field.stringValue().to_string())
+                    options.set_ytdlp_arguments(field.stringValue().to_string());
                 })
             {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
@@ -54,12 +52,11 @@ define_class!(
     impl DownloadViewController {
         #[unsafe(method(loadView))]
         fn load_view(&self) {
-            let target: &AnyObject = self;
             match download::Options::load() {
                 Ok(options) => {
                     let max_downloads_control = NumberControl::new(
                         options.max_number_of_active_downloads(),
-                        1..=10,
+                        download::MAX_ACTIVE_DOWNLOADS_RANGE,
                         1,
                         250.0,
                         self,
@@ -69,14 +66,14 @@ define_class!(
                     let limit_download_speed_checkbox = NSButton::checkbox(
                         &translation::_g("Limit Download Speed"),
                         options.speed_limit().is_some(),
-                        target,
+                        self,
                         sel!(limitDownloadSpeedChanged:),
                         self.mtm(),
                     );
                     let speed_limit_control = self.ivars().speed_limit_control.get_or_init(|| {
                         NumberControl::new(
                             options.speed_limit().unwrap_or(1024),
-                            512..=10240,
+                            download::SPEED_LIMIT_RANGE,
                             512,
                             90.0,
                             self,
@@ -99,14 +96,14 @@ define_class!(
                     let overwrite_existing_files_checkbox = NSButton::checkbox(
                         &translation::_g("Overwrite Existing Files"),
                         options.overwrite_existing_files(),
-                        target,
+                        self,
                         sel!(overwriteExistingFilesChanged:),
                         self.mtm(),
                     );
                     let prevent_suspend_checkbox = NSButton::checkbox(
                         &translation::_g("Prevent Suspend"),
                         options.prevent_suspend(),
-                        target,
+                        self,
                         sel!(preventSuspendChanged:),
                         self.mtm(),
                     );
@@ -115,7 +112,7 @@ define_class!(
                         self.mtm(),
                     );
                     unsafe {
-                        ytdlp_arguments_field.setDelegate(Some(ProtocolObject::from_ref(self)))
+                        ytdlp_arguments_field.setDelegate(Some(ProtocolObject::from_ref(self)));
                     };
                     ytdlp_arguments_field
                         .widthAnchor()
@@ -124,21 +121,21 @@ define_class!(
                     let translate_metadata_checkbox = NSButton::checkbox(
                         &translation::_g("Translate Metadata and Chapters"),
                         options.translate_metadata_and_chapters(),
-                        target,
+                        self,
                         sel!(translateMetadataChanged:),
                         self.mtm(),
                     );
                     let use_part_files_checkbox = NSButton::checkbox(
                         &translation::_g("Use Part Files"),
                         options.use_part_files(),
-                        target,
+                        self,
                         sel!(usePartFilesChanged:),
                         self.mtm(),
                     );
                     let use_sponsorblock_checkbox = NSButton::checkbox(
                         &translation::_g("Use SponsorBlock"),
                         options.use_sponsorblock(),
-                        target,
+                        self,
                         sel!(useSponsorblockChanged:),
                         self.mtm(),
                     );
@@ -201,7 +198,7 @@ define_class!(
                         ],
                         None,
                         self.mtm(),
-                    ))
+                    ));
                 }
                 Err(error) => {
                     ErrorAlert::new(&error, self.mtm()).run(
@@ -209,7 +206,7 @@ define_class!(
                             .mainWindow()
                             .as_deref(),
                     );
-                    self.setView(&settings_view(&[], None, self.mtm()))
+                    self.setView(&settings_view(&[], None, self.mtm()));
                 }
             }
         }
@@ -219,14 +216,18 @@ define_class!(
             if let Some(speed_limit_control) = self.ivars().speed_limit_control.get() {
                 let enabled = sender.state() == NSControlStateValueOn;
                 speed_limit_control.set_enabled(enabled);
-                self.save_speed_limit(enabled.then(|| speed_limit_control.value()));
+                if let Err(error) = download::Options::configure(|options| {
+                    options.set_speed_limit(enabled.then(|| speed_limit_control.value()));
+                }) {
+                    ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
+                }
             }
         }
 
         #[unsafe(method(maxDownloadsChanged:))]
         fn on_max_downloads_changed(&self, sender: &NumberControl) {
             if let Err(error) = download::Options::configure(|options| {
-                options.set_max_number_of_active_downloads(sender.value())
+                options.set_max_number_of_active_downloads(sender.value());
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -235,7 +236,7 @@ define_class!(
         #[unsafe(method(overwriteExistingFilesChanged:))]
         fn on_overwrite_existing_files_changed(&self, sender: &NSButton) {
             if let Err(error) = download::Options::configure(|options| {
-                options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn)
+                options.set_overwrite_existing_files(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -244,7 +245,7 @@ define_class!(
         #[unsafe(method(preventSuspendChanged:))]
         fn on_prevent_suspend_changed(&self, sender: &NSButton) {
             if let Err(error) = download::Options::configure(|options| {
-                options.set_prevent_suspend(sender.state() == NSControlStateValueOn)
+                options.set_prevent_suspend(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -252,7 +253,11 @@ define_class!(
 
         #[unsafe(method(speedLimitChanged:))]
         fn on_speed_limit_changed(&self, sender: &NumberControl) {
-            self.save_speed_limit(Some(sender.value()));
+            if let Err(error) = download::Options::configure(|options| {
+                options.set_speed_limit(Some(sender.value()));
+            }) {
+                ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
+            }
         }
 
         #[unsafe(method(translateMetadataChanged:))]
@@ -268,7 +273,7 @@ define_class!(
         #[unsafe(method(usePartFilesChanged:))]
         fn on_use_part_files_changed(&self, sender: &NSButton) {
             if let Err(error) = download::Options::configure(|options| {
-                options.set_use_part_files(sender.state() == NSControlStateValueOn)
+                options.set_use_part_files(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -277,7 +282,7 @@ define_class!(
         #[unsafe(method(useSponsorblockChanged:))]
         fn on_use_sponsorblock_changed(&self, sender: &NSButton) {
             if let Err(error) = download::Options::configure(|options| {
-                options.set_use_sponsorblock(sender.state() == NSControlStateValueOn)
+                options.set_use_sponsorblock(sender.state() == NSControlStateValueOn);
             }) {
                 ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
             }
@@ -289,11 +294,5 @@ impl DownloadViewController {
     pub fn new(mtm: MainThreadMarker) -> Retained<Self> {
         let this = Self::alloc(mtm).set_ivars(Ivars::default());
         unsafe { msg_send![super(this), init] }
-    }
-
-    fn save_speed_limit(&self, value: Option<i32>) {
-        if let Err(error) = download::Options::configure(|options| options.set_speed_limit(value)) {
-            ErrorAlert::new(&error, self.mtm()).run(self.view().window().as_deref());
-        }
     }
 }

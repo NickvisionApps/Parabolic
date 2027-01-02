@@ -25,7 +25,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Reusable pieces live in `src/controls/`. They may use `translation`, and include only generic dialogs that do not rely on app logic or settings.
 - Name `.rs` files with one word, without underscores. Group controls by subject (`controls/icon.rs`), not a file per control.
 - Show a loading dialog as soon as slow work starts, except keyring calls. Never time or delay a call or its dialog.
-- Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`).
+- Import core modules and call through them (`window::Options::load()`, `translation::_g("Help")`). Never import a translation function.
 - Strings that name the app use the `AppName` context: `_p("AppName", "About Parabolic")`.
 - Menu items, buttons and titles use title case.
 - Write an ellipsis as `…`, never three periods. It ends a menu item or button that needs more input before it acts, and text describing work in progress, but not a title.
@@ -75,7 +75,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 - Do not write a private function that only reads a module's const or static, even with many callers: read it where it is used.
 - A function that works mainly on one of our own structs or enums is a method of that type, not a free function that takes it. A module's entry points, such as `download::run`, stay free.
 - Inline a private helper that is a single expression, at every caller. Getters, setters and trait impls are exempt.
-- Write alerts and dialogs at each call site, but put setup shared by many system controls in an extension trait. Building a control and setting a few of its properties is not such setup: write it at each call site.
+- Write alerts and dialogs at each call site, but put setup shared by many system controls in an extension trait. Building a control and setting a few of its properties is not such setup, and neither is wrapping one call, even as a trait method: write it at each call site.
 - Add to a toolkit type with an extension trait in `src/helpers/traits.rs`, not a free function or an empty struct, named `<Type>Ext` ([RFC 445](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html); add `Prb` if the toolkit has that name).
 - Name other traits with a verb, else a noun, then an adjective, without suffixes such as `-able`; a trait with one main method may share its name ([RFC 344](https://rust-lang.github.io/rfcs/0344-conventions-galore.html)).
 - No variable that only renames a simple value. One used once must name a step, fix the order or flatten a long expression.

@@ -14,7 +14,7 @@ pub struct SettingsDialogControllerRow<'a> {
 }
 
 impl<'a> SettingsDialogControllerRow<'a> {
-    pub fn new(
+    pub const fn new(
         control: &'a NSView,
         label: Option<&'a NSTextField>,
         subtitle: Option<String>,
@@ -27,7 +27,7 @@ impl<'a> SettingsDialogControllerRow<'a> {
         }
     }
 
-    pub fn new_indented(control: &'a NSView, subtitle: Option<String>) -> Self {
+    pub const fn new_indented(control: &'a NSView, subtitle: Option<String>) -> Self {
         Self {
             control,
             indented: true,
@@ -36,15 +36,15 @@ impl<'a> SettingsDialogControllerRow<'a> {
         }
     }
 
-    pub fn control(&self) -> &'a NSView {
+    pub const fn control(&self) -> &'a NSView {
         self.control
     }
 
-    pub fn indented(&self) -> bool {
+    pub const fn indented(&self) -> bool {
         self.indented
     }
 
-    pub fn label(&self) -> Option<&'a NSTextField> {
+    pub const fn label(&self) -> Option<&'a NSTextField> {
         self.label
     }
 
@@ -65,13 +65,10 @@ pub fn settings_view(
         let mut padded_rows = Vec::new();
         for row in rows {
             if !grid_rows.is_empty() {
-                padded_rows.push(grid_rows.len() as isize);
+                padded_rows.extend(isize::try_from(grid_rows.len()).ok());
             }
-            match row.label() {
-                Some(label) => {
-                    grid_rows.push(NSArray::from_slice(&[label as &NSView, row.control()]))
-                }
-                None => {
+            grid_rows.push(row.label().map_or_else(
+                || {
                     if row.indented() {
                         let control_view = NSStackView::stackViewWithViews(
                             &NSArray::from_slice(&[row.control()]),
@@ -83,18 +80,13 @@ pub fn settings_view(
                             right: 0.0,
                             top: 0.0,
                         });
-                        grid_rows.push(NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(mtm),
-                            &*control_view,
-                        ]))
+                        NSArray::from_slice(&[&*NSGridCell::emptyContentView(mtm), &*control_view])
                     } else {
-                        grid_rows.push(NSArray::from_slice(&[
-                            &*NSGridCell::emptyContentView(mtm),
-                            row.control(),
-                        ]))
+                        NSArray::from_slice(&[&*NSGridCell::emptyContentView(mtm), row.control()])
                     }
-                }
-            }
+                },
+                |label| NSArray::from_slice(&[label as &NSView, row.control()]),
+            ));
             if let Some(subtitle) = row.subtitle() {
                 let indent = if row.indented() {
                     44.0

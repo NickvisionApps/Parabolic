@@ -2,75 +2,72 @@
 
 These rules add to the [root guide](../../AGENTS.md).
 
-AppKit through `objc2` 0.6, `objc2-foundation`, `objc2-app-kit`, `block2` 0.6 and `dispatch2` 0.3.
-
-Match what the other front ends show and do, but in this platform's own style, which may differ. When it is unclear whether a difference is platform style or a mistake, or whether a change here should be made on them too, ask with the ask question tool before changing anything: information and progress sheets here keep a symbol, while Windows dialogs use a plain title.
-
-Choose what the platform provides (AppKit, Foundation and the other macOS frameworks) first. Use another crate or your own code only when the platform has nothing for the job or the alternative is a real improvement, and say what the improvement is.
+AppKit through the `objc2` crates, `block2` and `dispatch2`.
 
 ## Module map
 
-- `src/delegate.rs`: `AppDelegate` builds the menu, applies the language and theme, owns the window controllers and runs the launch flow (legal disclaimer, What's New, update check). Developer menu items (prerelease only) are alphabetical. The app stays running when its last window closes. `new` loads the language first; build nothing translated before it.
-- `src/views/main.rs`: `MainWindowController`, the main window, its toolbar, the update flow and the main window's sheets. Only an update check the user asked for reports progress, "no update" or an error.
-- `src/views/settings.rs`: `SettingsDialogController`, one toolbar tab per options group. Each tab is an `NSViewController` subclass in `src/views/settings/<group>.rs`, and a sheet only that tab opens is a private class there.
-- `src/controls/settings.rs`: `SettingsDialogControllerRow` and `settings_view`, which lay out every tab. `settings_view` stays a function rather than an `…Ext` method: it is a control with its own row type, not an addition to `NSView`.
-- `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
-- `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`. Work that needs it runs through `run_blocking`.
+- `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` returns at once, and is app-modal without a window. In `loadView` and what it calls, pass the main window: the view is in no window yet.
 - `src/controls/icon.rs`: `IconPicker`, a button that picks an SF Symbol from a searchable popover and sends `iconSelected:` up the responder chain.
+- `src/controls/loading.rs`: `LoadingViewController`, the progress sheet, indeterminate until `set_value`. Work that needs it runs through `run_blocking`.
+- `src/controls/markdown.rs`: `MarkdownViewController`, the Markdown sheet. Only its titled button ends it with `NSModalResponseOK`; `set_action` replaces that with an action.
+- `src/controls/number.rs`: `NumberControl`, a field with a stepper for a number in a range.
+- `src/controls/settings.rs`: `SettingsDialogControllerRow` and `settings_view`, which lay out every tab. `settings_view` is a function, not an `…Ext` method, as it is a control with its own row type.
+- `src/delegate.rs`: `AppDelegate` builds the menu, applies the language and theme, owns the window controllers and runs the launch flow. Developer items (prerelease only) are alphabetical. The app keeps running when its last window closes. `new` loads the language first; build nothing translated before it.
+- `src/helpers/traits.rs`: `…Ext` traits for toolkit types. Constraints are an exception to the root rule on shared setup: write a fixed width as its `widthAnchor()` chain at each view.
 - `src/views/keyring.rs`: `KeyringViewController`, the credential list sheet, with `CredentialViewController` as its detail pane.
-- `src/controls/markdown.rs`: `MarkdownViewController`, the sheet for Markdown. Only its titled button ends the sheet with `NSModalResponseOK`; `set_action` replaces that closing with an action.
-- `src/helpers/traits.rs`: `…Ext` traits for toolkit types (`DispatchQueueExt` runs background work): `NSButtonExt` builds a checkbox in a given state, `NSControlExt` sets a control's target and action, `NSMenuExt` adds a submenu, `NSPopUpButtonExt` builds a pop-up listing an enum's `VARIANTS` and reads the selected one. Constraints are not wrapped in one: write a fixed width as its `widthAnchor()` chain at each view. This is an exception to the root rule on shared control setup.
-- `src/controls/error.rs`: `ErrorAlert`, which reports every error. `run` takes the window to attach to and returns at once; with `None` it is app-modal. In `loadView` and what it calls, fall back to the main window: the view is in no window yet.
+- `src/views/main.rs`: `MainWindowController`, the main window, its toolbar, update flow and sheets. Only a requested update check reports progress, "no update" or an error.
+- `src/views/settings.rs`: `SettingsDialogController`, one toolbar tab per options group, each an `NSViewController` in `settings/<group>.rs` (the translation group is `language.rs`, as `translation` is the core module) that holds its own sheets.
 
 ## Classes
 
-- Declare classes with `define_class!`. Instance variables are a struct named `Ivars` in the same file (`<Class>Ivars` for a private class sharing a module). A class without any has no `Ivars` and calls `set_ivars(())`.
-- Inside `define_class!`, declare the protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` with the class's action methods. Rust methods go in a separate `impl` after the macro.
+- Declare classes with `define_class!`, with instance variables in a struct `Ivars` (`<Class>Ivars` for a private class sharing a module). A class without any calls `set_ivars(())`.
+- Inside `define_class!`, declare protocol impls first (`NSObjectProtocol`, then delegates), then an `impl` of action methods. Rust methods go in an `impl` after the macro.
 - Name a Rust method after its selector in snake_case. A command's selector says what it does (`showAbout:` is `show_about`); any other names the event, and its method adds `on_` (`themeChanged:` is `on_theme_changed`).
-- Each selector is handled in its own action method, even if it is short or used once, an exception to the root rule on single-use helpers. An action that covers several jobs, such as a segmented control's buttons, only picks one, each in its own method (`add_argument`). Code that finishes work a method started stays inline in its completion block or main-queue closure, never in a method of its own.
+- Each selector is handled in its own method inside `define_class!`, with no second method behind it. It calls a Rust method only when that method has other callers. A `method_id` method cannot use `return` or `?`, so build its `Option` as one expression. One covering several jobs, such as a segmented control's, only picks one, each in its own method (`add_argument`). Completion blocks stay in the method that started the work.
+- Inline a private method with one caller, even one taking `self`, unless it is a job such an action picks or a step of a parser.
 - A constructor takes `mtm: MainThreadMarker` and returns `Retained<Self>`.
-- Views created on demand are `OnceCell<Retained<...>>` instance variables filled with `get_or_init`.
+- A private class made in one place is allocated there, without a `new` (`single_call_fn`).
+- Views created on demand are `OnceCell<Retained<...>>` instance variables.
 - Keep each `unsafe` block around a single call.
 - Pass `self.mtm()` inline; store it only for a moved closure that cannot use `self`.
-- Use `ns_string!` for literals (identifiers, key equivalents, symbol names) and `NSString::from_str(&translation::_g(...))` for translated text.
-- `cargo fmt` does not format inside `define_class!`. After changing code in one, and before Clippy, format it with rustfmt through a temporary file, using a script kept outside the repository:
-  - for each `define_class!(` block, put everything between the macro's parentheses inside `mod m {` and `}`, run `rustfmt --edition 2024` on that, then put the result back without the wrapper;
-  - rustfmt silently leaves code it cannot fit, usually because of a long string, so swap strings over 60 characters for 60-character placeholders first and restore them afterwards;
-  - check that only whitespace, commas, braces and semicolons changed, run `cargo fmt --all`, then recheck every `define_class!` block in the crate: no unindented code, and nothing over 100 characters except a string.
+- Use `ns_string!` for literals and `NSString::from_str(&translation::_g(...))` for translated text.
+- `cargo fmt` skips `define_class!`. After changing one, and before Clippy, format it with a script kept outside the repository:
+  - wrap each macro's contents in `mod m {}`, run `rustfmt --edition 2024` and unwrap;
+  - rustfmt silently leaves code it cannot fit, so swap strings over 60 characters for 60-character placeholders and restore them;
+  - check only whitespace, commas, braces and semicolons changed, run `cargo fmt --all`, then check every block is indented with nothing over 100 characters except strings.
 
 ## Menus, toolbars and settings
 
-- Build menus item by item in `applicationWillFinishLaunching:`, with the standard AppKit selectors where one exists.
-- App features such as Keyring go in the Tools menu, between View and Window, not in the app menu.
-- A menu item without a target sends its action along the responder chain up to `AppDelegate`. Set a target and action on toolbar items and controls.
+- Build menus item by item in `applicationWillFinishLaunching:`, with standard AppKit selectors where they exist.
+- App features such as Keyring go in the Tools menu, between View and Window.
+- A menu item without a target reaches `AppDelegate` through the responder chain. Set a target and action on toolbar items and controls.
 - Toolbar images are SF Symbols with an accessibility description. Form labels end with a colon, and setting subtitles with a period.
-- Toolbar items and settings tabs have a deliberate on-screen order: never reorder it unless asked. The allowed, default and selectable identifier lists follow it; alphabetize only their code.
-- A tab reads its options in `loadView`; if that fails it shows an error and passes `settings_view` no rows.
-- Save a change with `configure`, so load and save errors are handled once.
-- A setting that depends on a checkbox is disabled while it is off and sits with it: on the same row when there is one, else in indented rows below it (`SettingsDialogControllerRow::new_indented` for a checkbox).
-- A tab with more than one text field of its own tells them apart by identifier.
-- Window frame and toolbar layout are saved by AppKit autosave names, not by `window::Options`.
+- Never reorder toolbar items or settings tabs unless asked. Identifier lists follow the on-screen order.
+- A tab reads its options in `loadView`; on failure it shows an error and passes `settings_view` no rows.
+- Save a change with `configure`.
+- A setting that depends on a checkbox is disabled while it is off, on the same row or in indented rows below (`new_indented`).
+- A tab with several text fields tells them apart by identifier.
+- AppKit autosave names save the window frame and toolbar layout, not `window::Options`.
 
 ## Windows and sheets
 
-- A top-level window is managed by an `NSWindowController` subclass, which is also its window and toolbar delegate. The contents of a tab, pane or sheet are an `NSViewController` subclass.
-- A window holds its delegate and window controller weakly, so something else must keep the controller alive. Call `setReleasedWhenClosed(false)` on a window that is shown again after closing.
-- A sheet is an `NSWindow` attached to another window. While one is up, it is the key window and its parent stays the main window.
-- Open a sheet according to what presents it, and close it the matching way:
-  - from a window controller: `NSWindow::windowWithContentViewController`, `beginSheet` and `endSheet` (the sheet's own buttons call `endSheet` on its `sheetParent`);
-  - from a view controller: `presentViewControllerAsSheet` and `dismissViewController` on the presenter (the sheet's buttons reach it through `presentingViewController`).
-- Follow Apple's [Human Interface Guidelines for sheets](https://developer.apple.com/design/human-interface-guidelines/sheets):
-  - let sheets queue: call `beginSheet` even while another is up and never skip one by checking `attachedSheet`;
-  - when one sheet leads to another, close the first before showing the second;
-  - attach a sheet to its window so others stay usable, and use `runModal` only when there is no window;
-  - bring the parent window forward when a menu command opens a sheet;
-  - use a panel instead when people need to give input repeatedly and watch the results.
-- Information sheets use a large symbol and extra-large buttons; progress sheets use an icon beside the bar and regular buttons.
-- A sheet that only shows information is dismissed with `"Done"`, never `"OK"`.
-- A sheet field's placeholder is an example of its format, else "Required" or "Optional". A required one also calls `setAccessibilityRequired`. A missing value gets no message: disable the default button until the required fields hold more than spaces. A wrong value, such as a name already taken, shows a message with a period as it is typed, disabling that button. The Arguments and Keyring sheets save as they change: Done stays enabled for a blank draft, which it discards, and the Add segment is disabled while a draft is open.
-- A list-and-detail sheet looks like the Arguments sheet: a heading and description without a symbol, the list, the form in an `NSBox`, disabled while nothing is selected, and one row of buttons.
-- A sheet's closing buttons sit at the bottom right, Cancel left of the default; others, such as Copy, at the bottom left.
-- A removal confirmation is an `NSAlert` sheet on the window or sheet holding the item: the action button first (with `hasDestructiveAction`), then Cancel, neither the default. Alerts may show over an open sheet.
+- A top-level window has an `NSWindowController` subclass as its window and toolbar delegate; a tab, pane or sheet's content is an `NSViewController` subclass.
+- A window holds its delegate and controller weakly, so keep the controller alive. Call `setReleasedWhenClosed(false)` on a window shown again.
+- From a window controller, open a sheet with `windowWithContentViewController` and `beginSheet`, closing it with `endSheet` on its `sheetParent`. From a view controller, use `presentViewControllerAsSheet` and `dismissViewController` on the `presentingViewController`.
+- Follow Apple's [sheet guidelines](https://developer.apple.com/design/human-interface-guidelines/sheets):
+  - attach a sheet to its window so others stay usable, and alerts may show over one;
+  - let sheets queue: never skip one by checking `attachedSheet`;
+  - close a sheet before showing the one it leads to;
+  - use `runModal` only when there is no window;
+  - bring the parent forward when a menu command opens a sheet;
+  - use a panel for repeated input with visible results.
+- Information sheets use a large symbol and extra-large buttons; progress sheets an icon beside the bar and regular buttons.
+- An information-only sheet is dismissed with `"Done"`, never `"OK"`.
+- A field's placeholder is an example, else "Required" or "Optional". A required one calls `setAccessibilityRequired`, and disables the default button until filled with more than spaces, with no message. A wrong value, such as a taken name, shows a message with a period as typed and disables that button.
+- The Arguments and Keyring sheets save as they change: Done stays enabled for a blank draft, which it discards, and Add is disabled while a draft is open.
+- A list-and-detail sheet follows Arguments: heading and description without a symbol, list, form in an `NSBox` disabled with no selection, and one button row.
+- Closing buttons sit bottom right, Cancel left of the default; others bottom left.
+- A removal confirmation is an `NSAlert` sheet on the holding window or sheet: the action first (with `hasDestructiveAction`), then Cancel, neither default.
 
 ## Upkeep
 

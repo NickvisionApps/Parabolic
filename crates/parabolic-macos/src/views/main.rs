@@ -21,13 +21,11 @@ use objc2_foundation::{
     NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, NSURL, ns_string,
 };
 use parabolic_core::{
-    app, keyring,
-    process::CancellationToken,
-    tours::{self, Tour},
-    translation, update,
+    app, debug, keyring, process::CancellationToken, tours::Tour, translation, update,
 };
 use std::{
     cell::{Cell, RefCell},
+    fmt::Write,
     sync::Arc,
     thread,
 };
@@ -35,7 +33,7 @@ use std::{
 #[derive(Debug, Default)]
 pub struct Ivars {
     checking_for_updates: Cell<bool>,
-    update: RefCell<Option<update::Info>>,
+    update: RefCell<Option<update::Release>>,
     update_requested: Cell<bool>,
 }
 
@@ -68,7 +66,7 @@ define_class!(
             identifier: &NSString,
             _will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
-            if identifier == ns_string!("update") && self.ivars().update_requested.get() {
+            (identifier == ns_string!("update") && self.ivars().update_requested.get()).then(|| {
                 let item = NSToolbarItem::initWithItemIdentifier(
                     NSToolbarItem::alloc(self.mtm()),
                     identifier,
@@ -79,14 +77,12 @@ define_class!(
                 spinner.setControlSize(NSControlSize::Small);
                 unsafe { spinner.startAnimation(None) };
                 item.setToolTip(Some(&NSString::from_str(&translation::_g(
-                    "Checking for updates…",
+                    "Checking for updates\u{2026}",
                 ))));
                 item.setView(Some(&spinner));
                 item.setBordered(false);
-                Some(item)
-            } else {
-                None
-            }
+                item
+            })
         }
     }
 
@@ -97,24 +93,24 @@ define_class!(
         fn download_update(&self, sender: &NSButton) {
             if let Some(sheet) = sender.window()
                 && let Some(window) = sheet.sheetParent()
-                && let Some(info) = self.ivars().update.borrow().clone()
+                && let Some(release) = self.ivars().update.borrow().clone()
             {
                 window.endSheet_returnCode(&sheet, NSModalResponseOK);
                 let token = CancellationToken::new();
                 let view_controller = LoadingViewController::new(
                     ns_string!("desktopcomputer.and.arrow.down"),
-                    match info.component() {
-                        app::Component::App => translation::_p("AppName", "Updating Parabolic"),
-                        app::Component::Deno => translation::_f("Updating {0}", &[&"Deno"]),
-                        app::Component::Ytdlp => translation::_f("Updating {0}", &[&"yt-dlp"]),
+                    if release.component() == update::Component::App {
+                        translation::_p("AppName", "Updating Parabolic")
+                    } else {
+                        translation::_f("Updating {0}", &[&release.component()])
                     },
-                    translation::_g("Downloading the new version…"),
+                    translation::_g("Downloading the new version\u{2026}"),
                     self.mtm(),
                     Some(token.clone()),
                 );
                 let progress = Arc::new(MainThreadBound::new(view_controller.clone(), self.mtm()));
                 let this = self.retain();
-                let update = info.clone();
+                let update = release.clone();
                 view_controller.run_blocking(
                     window,
                     {
@@ -126,7 +122,9 @@ define_class!(
                                     let progress = Arc::clone(&progress);
                                     DispatchQueue::main().exec_async(move || {
                                         if let Some(mtm) = MainThreadMarker::new() {
-                                            progress.get(mtm).set_value(value as f64);
+                                            progress.get(mtm).set_value(f64::from(
+                                                u32::try_from(value).unwrap_or_default(),
+                                            ));
                                         }
                                     });
                                 },
@@ -139,7 +137,7 @@ define_class!(
                         if !token.is_cancelled() {
                             match result {
                                 Ok(path) => {
-                                    if info.component() == app::Component::App {
+                                    if release.component() == update::Component::App {
                                         if NSURL::from_file_path(&path).is_some_and(|url| {
                                             NSWorkspace::sharedWorkspace().openURL(&url)
                                         }) {
@@ -151,34 +149,32 @@ define_class!(
                                             )
                                             .run(this.window().as_deref());
                                         }
-                                    } else {
-                                        let name = if info.component() == app::Component::Deno {
-                                            "Deno"
-                                        } else {
-                                            "yt-dlp"
-                                        };
-                                        if let Some(window) = this.window() {
-                                            let alert = NSAlert::new(mtm);
-                                            alert.setMessageText(&NSString::from_str(
-                                                &translation::_f("{0} Updated", &[&name]),
-                                            ));
-                                            alert.setInformativeText(&NSString::from_str(
-                                                &translation::_f(
-                                                    "{0} was updated to {1}.",
-                                                    &[&name, info.version()],
-                                                ),
-                                            ));
-                                            alert.addButtonWithTitle(&NSString::from_str(
-                                                &translation::_g("OK"),
-                                            ));
-                                            alert.beginSheetModalForWindow_completionHandler(
-                                                &window, None,
-                                            );
-                                        }
+                                        return;
+                                    }
+                                    if let Some(window) = this.window() {
+                                        let alert = NSAlert::new(mtm);
+                                        alert.setMessageText(&NSString::from_str(
+                                            &translation::_f(
+                                                "{0} Updated",
+                                                &[&release.component()],
+                                            ),
+                                        ));
+                                        alert.setInformativeText(&NSString::from_str(
+                                            &translation::_f(
+                                                "{0} was updated to {1}.",
+                                                &[&release.component(), release.version()],
+                                            ),
+                                        ));
+                                        alert.addButtonWithTitle(&NSString::from_str(
+                                            &translation::_g("OK"),
+                                        ));
+                                        alert.beginSheetModalForWindow_completionHandler(
+                                            &window, None,
+                                        );
                                     }
                                 }
                                 Err(error) => {
-                                    ErrorAlert::new(&error, mtm).run(this.window().as_deref())
+                                    ErrorAlert::new(&error, mtm).run(this.window().as_deref());
                                 }
                             }
                         }
@@ -266,43 +262,42 @@ impl MainWindowController {
                             .iter()
                             .position(|item| *item.itemIdentifier() == *ns_string!("update"))
                     {
-                        toolbar.removeItemAtIndex(index as isize);
+                        toolbar.removeItemAtIndex(isize::try_from(index).unwrap_or_default());
                     }
                     match update {
-                        Ok(Some(info)) => {
+                        Ok(Some(release)) => {
                             if let Some(window) = this.window() {
                                 let mut markdown = String::new();
-                                if info.component() == app::Component::App {
+                                if release.component() == update::Component::App {
                                     markdown += &translation::_p(
                                         "AppName",
                                         "Save your work before downloading. When the download finishes, Parabolic will open the disk image and quit. Drag Parabolic to Applications to finish updating.",
                                     );
                                     markdown += "\n\n";
                                 }
-                                markdown += info.changelog();
-                                markdown += &format!(
+                                markdown += release.changelog();
+                                write!(
+                                    markdown,
                                     "\n\n[{}]({})",
                                     translation::_g("View on GitHub"),
-                                    info.release_url()
-                                );
-                                let mut description = if info.component() == app::Component::App {
-                                    translation::_f("Version {0}", &[info.version()])
-                                } else {
-                                    translation::_f(
-                                        "A dependency has an update available to version {0}.",
-                                        &[info.version()],
-                                    )
-                                };
-                                if info.is_prerelease() {
+                                    release.release_url()
+                                )
+                                .ok();
+                                let mut description =
+                                    if release.component() == update::Component::App {
+                                        translation::_f("Version {0}", &[release.version()])
+                                    } else {
+                                        translation::_f(
+                                            "A dependency has an update available to version {0}.",
+                                            &[release.version()],
+                                        )
+                                    };
+                                if release.is_prerelease() {
                                     description = translation::_f("Preview | {0}", &[&description]);
                                 }
                                 let view_controller = MarkdownViewController::new(
                                     ns_string!("arrow.down.circle"),
-                                    match info.component() {
-                                        app::Component::App => translation::_p("AppName", "Parabolic"),
-                                        app::Component::Deno => "Deno".to_owned(),
-                                        app::Component::Ytdlp => "yt-dlp".to_owned(),
-                                    },
+                                    release.component().to_string(),
                                     Some(description),
                                     markdown,
                                     translation::_g("Download"),
@@ -311,7 +306,7 @@ impl MainWindowController {
                                     mtm,
                                 );
                                 view_controller.set_action(this, sel!(downloadUpdate:));
-                                this.ivars().update.replace(Some(info));
+                                this.ivars().update.replace(Some(release));
                                 let this = this.retain();
                                 unsafe { this.showWindow(None) };
                                 window.beginSheet_completionHandler(
@@ -334,7 +329,9 @@ impl MainWindowController {
                                     "AppName",
                                     "You are running the latest version of Parabolic and its dependencies.",
                                 )));
-                                alert.addButtonWithTitle(&NSString::from_str(&translation::_g("OK")));
+                                alert.addButtonWithTitle(&NSString::from_str(&translation::_g(
+                                    "OK",
+                                )));
                                 alert.beginSheetModalForWindow_completionHandler(&window, None);
                             }
                         }
@@ -354,29 +351,25 @@ impl MainWindowController {
             LoadingViewController::new(
                 ns_string!("apple.terminal"),
                 translation::_g("Loading Debugging Information"),
-                translation::_g("Scanning your environment…"),
+                translation::_g("Scanning your environment\u{2026}"),
                 self.mtm(),
                 None,
             )
-            .run_blocking(
-                window.clone(),
-                app::debugging_information,
-                move |information, mtm| {
-                    window.beginSheet_completionHandler(
-                        &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
-                            ns_string!("ladybug"),
-                            translation::_g("Debugging Information"),
-                            None,
-                            information,
-                            translation::_g("Done"),
-                            false,
-                            true,
-                            mtm,
-                        )),
+            .run_blocking(window.clone(), debug::report, move |information, mtm| {
+                window.beginSheet_completionHandler(
+                    &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
+                        ns_string!("ladybug"),
+                        translation::_g("Debugging Information"),
                         None,
-                    );
-                },
-            );
+                        information,
+                        translation::_g("Done"),
+                        false,
+                        true,
+                        mtm,
+                    )),
+                    None,
+                );
+            });
         }
     }
 
@@ -398,7 +391,7 @@ impl MainWindowController {
     pub fn show_legal_disclaimer(&self) {
         if let Some(window) = self.window() {
             let mtm = self.mtm();
-            let parent = window.clone();
+            let parent = window.retain();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("hammer"),
@@ -411,7 +404,7 @@ impl MainWindowController {
                             "Videos on YouTube and other sites may be subject to DMCA protection. The authors of Parabolic do not endorse, and are not responsible for, the use of this application in means that will violate these laws.",
                         ),
                         translation::_f(
-                            "Clicking '{0}' is your acceptance to this disclaimer.",
+                            "Clicking \u{201C}{0}\u{201D} is your acceptance to this disclaimer.",
                             &[&translation::_g("I understand")],
                         ),
                     ),
@@ -421,7 +414,7 @@ impl MainWindowController {
                     self.mtm(),
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
-                    if let Err(error) = tours::complete(Tour::LegalDisclaimer) {
+                    if let Err(error) = Tour::LegalDisclaimer.complete() {
                         ErrorAlert::new(&error, mtm).run(Some(&parent));
                     }
                 })),
@@ -432,7 +425,7 @@ impl MainWindowController {
     pub fn show_whats_new(&self) {
         if let Some(window) = self.window() {
             let mtm = self.mtm();
-            let parent = window.clone();
+            let parent = window.retain();
             window.beginSheet_completionHandler(
                 &NSWindow::windowWithContentViewController(&MarkdownViewController::new(
                     ns_string!("sparkles"),
@@ -445,7 +438,7 @@ impl MainWindowController {
                     self.mtm(),
                 )),
                 Some(&RcBlock::new(move |_: NSModalResponse| {
-                    if let Err(error) = tours::complete(Tour::Changelog) {
+                    if let Err(error) = Tour::Changelog.complete() {
                         ErrorAlert::new(&error, mtm).run(Some(&parent));
                     }
                 })),

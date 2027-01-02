@@ -16,7 +16,7 @@ WinUI 3 through `windows-reactor` and `windows-pickers`. Keep `parabolic-app`'s 
 - `src/views/home.rs`: `HomePage`.
 - `src/views/keyring.rs`: `KeyringPage`, a card per credential, added and edited in a dialog.
 - `src/views/main.rs`: `MainView`, the window, title bar, navigation, menus (Developer for prerelease only, items alphabetical), dialogs, info bar, update flow and tours. The legal disclaimer is attached to the `NavigationView` so other dialogs cannot replace it. Only an update check from Help shows a spinner, "No Update Available" or an error.
-- `src/views/settings.rs`: `SettingsPage`, an inner `NavigationView` with a component per options group in `settings/<group>.rs`, which holds its own dialogs.
+- `src/views/settings.rs`: `SettingsPage`, an inner `NavigationView` with a component per options group in `settings/<group>.rs` (the translation group is `language.rs`, as `translation` is the core module), which holds its own dialogs.
 
 ## Components
 

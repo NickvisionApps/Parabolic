@@ -56,7 +56,7 @@ pub mod imp {
             }
             page.add(&window_group);
             let translation_group = adw::PreferencesGroup::builder()
-                .title(translation::_g("Translation"))
+                .title(translation::_g("Language"))
                 .build();
             match translation::Options::load() {
                 Ok(options) => {

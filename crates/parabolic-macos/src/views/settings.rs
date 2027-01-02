@@ -2,17 +2,17 @@ pub mod aria2;
 pub mod discovery;
 pub mod download;
 pub mod history;
+pub mod language;
 pub mod network;
 pub mod postprocessing;
-pub mod translation;
 pub mod update;
 pub mod window;
 
 use crate::views::settings::{
     aria2::Aria2ViewController, discovery::DiscoveryViewController,
     download::DownloadViewController, history::HistoryViewController,
-    network::NetworkViewController, postprocessing::PostprocessingViewController,
-    translation::TranslationViewController, update::UpdateViewController,
+    language::TranslationViewController, network::NetworkViewController,
+    postprocessing::PostprocessingViewController, update::UpdateViewController,
     window::WindowViewController,
 };
 use objc2::{
@@ -27,20 +27,20 @@ use objc2_app_kit::{
 use objc2_foundation::{
     MainThreadMarker, NSArray, NSObjectProtocol, NSPoint, NSRect, NSSize, NSString, ns_string,
 };
-use parabolic_core::translation::_g;
+use parabolic_core::translation;
 use std::cell::OnceCell;
 
 #[derive(Debug, Default)]
 pub struct Ivars {
-    aria2_view_controller: OnceCell<Retained<Aria2ViewController>>,
-    discovery_view_controller: OnceCell<Retained<DiscoveryViewController>>,
-    download_view_controller: OnceCell<Retained<DownloadViewController>>,
-    history_view_controller: OnceCell<Retained<HistoryViewController>>,
-    network_view_controller: OnceCell<Retained<NetworkViewController>>,
-    postprocessing_view_controller: OnceCell<Retained<PostprocessingViewController>>,
-    translation_view_controller: OnceCell<Retained<TranslationViewController>>,
-    update_view_controller: OnceCell<Retained<UpdateViewController>>,
-    window_view_controller: OnceCell<Retained<WindowViewController>>,
+    aria2: OnceCell<Retained<Aria2ViewController>>,
+    discovery: OnceCell<Retained<DiscoveryViewController>>,
+    download: OnceCell<Retained<DownloadViewController>>,
+    history: OnceCell<Retained<HistoryViewController>>,
+    network: OnceCell<Retained<NetworkViewController>>,
+    postprocessing: OnceCell<Retained<PostprocessingViewController>>,
+    translation: OnceCell<Retained<TranslationViewController>>,
+    update: OnceCell<Retained<UpdateViewController>>,
+    window: OnceCell<Retained<WindowViewController>>,
 }
 
 define_class!(
@@ -90,140 +90,56 @@ define_class!(
             identifier: &NSString,
             _will_be_inserted: bool,
         ) -> Option<Retained<NSToolbarItem>> {
-            let item = if identifier == ns_string!("aria2") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("aria2")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("apple.terminal.on.rectangle"),
-                        Some(&NSString::from_str(&_g("aria2"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+            let details = if identifier == ns_string!("aria2") {
+                Some((
+                    translation::_g("aria2"),
+                    ns_string!("apple.terminal.on.rectangle"),
+                ))
             } else if identifier == ns_string!("discovery") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Discovery")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("magnifyingglass"),
-                        Some(&NSString::from_str(&_g("Discovery"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((translation::_g("Discovery"), ns_string!("magnifyingglass")))
             } else if identifier == ns_string!("download") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Downloads")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("square.and.arrow.down"),
-                        Some(&NSString::from_str(&_g("Downloads"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((
+                    translation::_g("Downloads"),
+                    ns_string!("square.and.arrow.down"),
+                ))
             } else if identifier == ns_string!("history") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("History")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("clock"),
-                        Some(&NSString::from_str(&_g("History"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((translation::_g("History"), ns_string!("clock")))
             } else if identifier == ns_string!("network") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Network")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("globe"),
-                        Some(&NSString::from_str(&_g("Network"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((translation::_g("Network"), ns_string!("globe")))
             } else if identifier == ns_string!("postprocessing") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Postprocessing")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("wrench.and.screwdriver"),
-                        Some(&NSString::from_str(&_g("Postprocessing"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((
+                    translation::_g("Postprocessing"),
+                    ns_string!("wrench.and.screwdriver"),
+                ))
             } else if identifier == ns_string!("translation") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Translation")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("translate"),
-                        Some(&NSString::from_str(&_g("Translation"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((translation::_g("Language"), ns_string!("translate")))
             } else if identifier == ns_string!("update") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Updates")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("arrow.trianglehead.2.clockwise.rotate.90"),
-                        Some(&NSString::from_str(&_g("Updates"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((
+                    translation::_g("Updates"),
+                    ns_string!("arrow.trianglehead.2.clockwise.rotate.90"),
+                ))
             } else if identifier == ns_string!("window") {
-                let item = NSToolbarItem::initWithItemIdentifier(
-                    NSToolbarItem::alloc(self.mtm()),
-                    identifier,
-                );
-                item.setLabel(&NSString::from_str(&_g("Window")));
-                item.setImage(
-                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
-                        ns_string!("interface.window"),
-                        Some(&NSString::from_str(&_g("Window"))),
-                    )
-                    .as_deref(),
-                );
-                Some(item)
+                Some((translation::_g("Window"), ns_string!("interface.window")))
             } else {
                 None
             };
-            if let Some(item) = &item {
+            details.map(|(label, symbol)| {
+                let item = NSToolbarItem::initWithItemIdentifier(
+                    NSToolbarItem::alloc(self.mtm()),
+                    identifier,
+                );
+                item.setLabel(&NSString::from_str(&label));
+                item.setImage(
+                    NSImage::imageWithSystemSymbolName_accessibilityDescription(
+                        symbol,
+                        Some(&NSString::from_str(&label)),
+                    )
+                    .as_deref(),
+                );
                 unsafe { item.setTarget(Some(self)) };
                 unsafe { item.setAction(Some(sel!(selectTab:))) };
-            }
-            item
+                item
+            })
         }
 
         #[unsafe(method_id(toolbarSelectableItemIdentifiers:))]
@@ -247,72 +163,73 @@ define_class!(
     impl SettingsDialogController {
         #[unsafe(method(selectTab:))]
         fn select_tab(&self, sender: &NSToolbarItem) {
-            if let Some(window) = self.window() {
-                let identifier = &*sender.itemIdentifier();
-                let view_controller: &NSViewController = if identifier == ns_string!("aria2") {
-                    self.ivars()
-                        .aria2_view_controller
-                        .get_or_init(|| Aria2ViewController::new(self.mtm()))
-                } else if identifier == ns_string!("discovery") {
-                    self.ivars()
-                        .discovery_view_controller
-                        .get_or_init(|| DiscoveryViewController::new(self.mtm()))
-                } else if identifier == ns_string!("download") {
-                    self.ivars()
-                        .download_view_controller
-                        .get_or_init(|| DownloadViewController::new(self.mtm()))
-                } else if identifier == ns_string!("history") {
-                    self.ivars()
-                        .history_view_controller
-                        .get_or_init(|| HistoryViewController::new(self.mtm()))
-                } else if identifier == ns_string!("network") {
-                    self.ivars()
-                        .network_view_controller
-                        .get_or_init(|| NetworkViewController::new(self.mtm()))
-                } else if identifier == ns_string!("postprocessing") {
-                    self.ivars()
-                        .postprocessing_view_controller
-                        .get_or_init(|| PostprocessingViewController::new(self.mtm()))
-                } else if identifier == ns_string!("translation") {
-                    self.ivars()
-                        .translation_view_controller
-                        .get_or_init(|| TranslationViewController::new(self.mtm()))
-                } else if identifier == ns_string!("update") {
-                    self.ivars()
-                        .update_view_controller
-                        .get_or_init(|| UpdateViewController::new(self.mtm()))
-                } else if identifier == ns_string!("window") {
-                    self.ivars()
-                        .window_view_controller
-                        .get_or_init(|| WindowViewController::new(self.mtm()))
-                } else {
-                    return;
-                };
-                let frame = window.frame();
-                let view = view_controller.view();
-                let content_size = NSSize::new(
-                    window.contentRectForFrameRect(frame).size.width,
-                    view.fittingSize()
-                        .height
-                        .max(window.contentMinSize().height),
-                );
-                let height = window
-                    .frameRectForContentRect(NSRect::new(NSPoint::new(0.0, 0.0), content_size))
-                    .size
-                    .height;
-                window.setTitle(&sender.label());
-                window.setContentView(Some(&NSView::new(self.mtm())));
-                window.setFrame_display_animate(
-                    NSRect::new(
-                        NSPoint::new(frame.origin.x, frame.origin.y + frame.size.height - height),
-                        NSSize::new(frame.size.width, height),
-                    ),
-                    true,
-                    true,
-                );
-                view.setFrameSize(content_size);
-                window.setContentViewController(Some(view_controller));
-            }
+            let Some(window) = self.window() else {
+                return;
+            };
+            let identifier = sender.itemIdentifier();
+            let view_controller: &NSViewController = if *identifier == *ns_string!("aria2") {
+                self.ivars()
+                    .aria2
+                    .get_or_init(|| Aria2ViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("discovery") {
+                self.ivars()
+                    .discovery
+                    .get_or_init(|| DiscoveryViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("download") {
+                self.ivars()
+                    .download
+                    .get_or_init(|| DownloadViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("history") {
+                self.ivars()
+                    .history
+                    .get_or_init(|| HistoryViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("network") {
+                self.ivars()
+                    .network
+                    .get_or_init(|| NetworkViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("postprocessing") {
+                self.ivars()
+                    .postprocessing
+                    .get_or_init(|| PostprocessingViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("translation") {
+                self.ivars()
+                    .translation
+                    .get_or_init(|| TranslationViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("update") {
+                self.ivars()
+                    .update
+                    .get_or_init(|| UpdateViewController::new(self.mtm()))
+            } else if *identifier == *ns_string!("window") {
+                self.ivars()
+                    .window
+                    .get_or_init(|| WindowViewController::new(self.mtm()))
+            } else {
+                return;
+            };
+            let frame = window.frame();
+            let view = view_controller.view();
+            let content_size = NSSize::new(
+                window.contentRectForFrameRect(frame).size.width,
+                view.fittingSize()
+                    .height
+                    .max(window.contentMinSize().height),
+            );
+            let height = window
+                .frameRectForContentRect(NSRect::new(NSPoint::new(0.0, 0.0), content_size))
+                .size
+                .height;
+            window.setTitle(&sender.label());
+            window.setContentView(Some(&NSView::new(self.mtm())));
+            window.setFrame_display_animate(
+                NSRect::new(
+                    NSPoint::new(frame.origin.x, frame.origin.y + frame.size.height - height),
+                    NSSize::new(frame.size.width, height),
+                ),
+                true,
+                true,
+            );
+            view.setFrameSize(content_size);
+            window.setContentViewController(Some(view_controller));
         }
     }
 );
@@ -331,7 +248,7 @@ impl SettingsDialogController {
             )
         };
         unsafe { window.setReleasedWhenClosed(false) };
-        window.setTitle(&NSString::from_str(&_g("Window")));
+        window.setTitle(&NSString::from_str(&translation::_g("Window")));
         window.setToolbarStyle(NSWindowToolbarStyle::Preference);
         window.setContentMinSize(NSSize::new(700.0, 150.0));
         window.center();
@@ -345,7 +262,7 @@ impl SettingsDialogController {
         window.setToolbar(Some(&toolbar));
         let window_view_controller = this
             .ivars()
-            .window_view_controller
+            .window
             .get_or_init(|| WindowViewController::new(mtm));
         window.setContentViewController(Some(window_view_controller));
         this
