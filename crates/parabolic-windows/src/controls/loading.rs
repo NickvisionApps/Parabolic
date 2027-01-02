@@ -1,3 +1,4 @@
+use num_traits::ToPrimitive;
 use parabolic_core::translation;
 use windows_reactor::{
     Callback, ContentDialog, ContentDialogResult, HorizontalAlignment, IntoPayloadCallback,
@@ -61,7 +62,7 @@ impl LoadingDialog {
                     .margin(Thickness::xy(0.0, 12.0))
                     .horizontal_alignment(HorizontalAlignment::Stretch)
                     .maximum(100.0)
-                    .value(f64::from(u32::try_from(self.progress).unwrap_or(100)))
+                    .value(self.progress.to_f64().unwrap_or_default())
                     .into(),
             );
         } else {

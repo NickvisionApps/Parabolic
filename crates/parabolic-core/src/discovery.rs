@@ -3,6 +3,7 @@ use crate::{
     config::{self, Configure},
     cookies, file, keyring, network, process, subtitle, video, ytdlp,
 };
+use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
@@ -251,10 +252,10 @@ impl Entry {
                 .unwrap_or_default()
                 .to_owned(),
             time_frame: media.duration().map_or_default(|duration| {
-                let seconds = Duration::try_from_secs_f64(duration)
-                    .unwrap_or_default()
-                    .as_secs();
-                file::TimeFrame::new(Duration::ZERO, Duration::from_secs(seconds))
+                file::TimeFrame::new(
+                    Duration::ZERO,
+                    Duration::from_secs(duration.to_u64().unwrap_or_default()),
+                )
             }),
             title: title
                 .chars()

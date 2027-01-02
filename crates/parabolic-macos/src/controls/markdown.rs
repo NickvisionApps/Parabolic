@@ -1,4 +1,5 @@
 use crate::helpers::traits::NSControlExt;
+use num_traits::ToPrimitive;
 use objc2::{
     AllocAnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class,
     msg_send,
@@ -467,9 +468,9 @@ impl MarkdownViewControllerBlock {
     }
 
     fn indent(&self) -> f64 {
-        20.0 * f64::from(
-            u32::try_from(self.list_depth + usize::from(self.quote)).unwrap_or(u32::MAX),
-        )
+        20.0 * (self.list_depth + usize::from(self.quote))
+            .to_f64()
+            .unwrap_or_default()
     }
 
     fn marker(&self, item: &NSPresentationIntent) -> String {

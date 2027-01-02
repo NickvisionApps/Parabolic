@@ -107,6 +107,19 @@ pub fn blocking_http_client() -> Result<Client, Error> {
     Ok(client)
 }
 
+pub fn has_proxy_environment_variable() -> bool {
+    [
+        "ALL_PROXY",
+        "all_proxy",
+        "HTTPS_PROXY",
+        "https_proxy",
+        "HTTP_PROXY",
+        "http_proxy",
+    ]
+    .iter()
+    .any(|name| env::var_os(name).is_some_and(|value| !value.is_empty()))
+}
+
 pub fn normalize_url(url: &str) -> Option<String> {
     let url = url.trim().trim_matches('"').trim();
     let url = url
@@ -144,17 +157,7 @@ pub fn proxy_url() -> Result<String, Error> {
 }
 
 pub fn system_proxy_url() -> Option<String> {
-    if [
-        "ALL_PROXY",
-        "all_proxy",
-        "HTTPS_PROXY",
-        "https_proxy",
-        "HTTP_PROXY",
-        "http_proxy",
-    ]
-    .iter()
-    .any(|name| env::var_os(name).is_some_and(|value| !value.is_empty()))
-    {
+    if has_proxy_environment_variable() {
         return None;
     }
     #[cfg(target_os = "linux")]

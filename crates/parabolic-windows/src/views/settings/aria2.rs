@@ -2,10 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     aria2,
     config::{self, Configure},
-    number::F64Ext,
     translation,
 };
 use windows_reactor::{
@@ -34,7 +34,7 @@ impl Aria2View {
     fn on_max_connections_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = aria2::Options::configure(|options| {
-                options.set_max_connections_per_server(value.rounded());
+                options.set_max_connections_per_server(value.round().to_i32().unwrap_or_default());
             })
             .err();
         }
@@ -42,9 +42,10 @@ impl Aria2View {
 
     fn on_min_split_size_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error =
-                aria2::Options::configure(|options| options.set_min_split_size(value.rounded()))
-                    .err();
+            self.error = aria2::Options::configure(|options| {
+                options.set_min_split_size(value.round().to_i32().unwrap_or_default());
+            })
+            .err();
         }
     }
 

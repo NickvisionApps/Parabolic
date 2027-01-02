@@ -4,9 +4,8 @@ use adw::{
     gtk::gio,
     prelude::*,
 };
-use parabolic_core::{
-    aria2, config::Configure, cookies, download, network, number::F64Ext, translation,
-};
+use num_traits::ToPrimitive;
+use parabolic_core::{aria2, config::Configure, cookies, download, network, translation};
 use std::path::PathBuf;
 
 pub mod imp {
@@ -417,7 +416,8 @@ impl PrbDownloadPage {
 
     fn on_limit_download_speed_toggled(&self, value: bool, speed_limit: f64) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_speed_limit(value.then_some(speed_limit.rounded()));
+            options
+                .set_speed_limit(value.then_some(speed_limit.round().to_i32().unwrap_or_default()));
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -425,7 +425,7 @@ impl PrbDownloadPage {
 
     fn on_max_connections_changed(&self, value: f64) {
         if let Err(error) = aria2::Options::configure(|options| {
-            options.set_max_connections_per_server(value.rounded());
+            options.set_max_connections_per_server(value.round().to_i32().unwrap_or_default());
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
@@ -433,16 +433,16 @@ impl PrbDownloadPage {
 
     fn on_max_downloads_changed(&self, value: f64) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_max_number_of_active_downloads(value.rounded());
+            options.set_max_number_of_active_downloads(value.round().to_i32().unwrap_or_default());
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
 
     fn on_min_split_size_changed(&self, value: f64) {
-        if let Err(error) =
-            aria2::Options::configure(|options| options.set_min_split_size(value.rounded()))
-        {
+        if let Err(error) = aria2::Options::configure(|options| {
+            options.set_min_split_size(value.round().to_i32().unwrap_or_default());
+        }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }
     }
@@ -471,7 +471,7 @@ impl PrbDownloadPage {
 
     fn on_speed_limit_changed(&self, value: f64) {
         if let Err(error) = download::Options::configure(|options| {
-            options.set_speed_limit(Some(value.rounded()));
+            options.set_speed_limit(Some(value.round().to_i32().unwrap_or_default()));
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }

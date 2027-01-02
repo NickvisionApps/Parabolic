@@ -29,10 +29,14 @@ pub fn report() -> String {
     .ok();
     match network::Options::load() {
         Ok(options) => {
-            let source = if options.proxy_url().is_empty() {
+            let source = if !options.proxy_url().is_empty() {
+                "settings"
+            } else if network::has_proxy_environment_variable() {
+                "environment"
+            } else if network::system_proxy_url().is_some() {
                 "system"
             } else {
-                "settings"
+                "not detected"
             };
             writeln!(report, "- Proxy Source: `{source}`").ok();
         }

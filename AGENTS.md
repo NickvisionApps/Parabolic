@@ -123,6 +123,7 @@ Core calls are synchronous, so a front end must not run slow ones (network, proc
 
 ### Types
 
+- Convert numbers with `From` or `TryFrom`, or with `num-traits`' `ToPrimitive` where the standard library has neither, such as float to integer or `u64` to float. Never go through another type, such as `Duration`, `String` or a narrower integer, to get around a cast lint.
 - Write a turbofish only when nothing else fixes the type, not when a return type, `match` arm, other branch, `try_join!` or format argument does.
 - Keep it when the value is used before anything fixes its type: a field access, index or method call on it, a `for` loop over a `collect`, or a comparison that accepts several types.
 

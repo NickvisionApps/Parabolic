@@ -4,6 +4,7 @@ use crate::{
     cookies, discovery, ffmpeg, file, human, keyring, network, postprocessing, process, subtitle,
     translation, video, ytdlp,
 };
+use num_traits::ToPrimitive;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
@@ -1215,9 +1216,7 @@ pub fn run(
                 .and_then(|rest| rest.split_once(" second"))
                 .and_then(|(seconds, _)| seconds.parse::<f64>().ok())
             {
-                let seconds = Duration::try_from_secs_f64(seconds)
-                    .unwrap_or_default()
-                    .as_secs();
+                let seconds = seconds.to_u64().unwrap_or_default();
                 let mut sleeping = Progress::default();
                 sleeping.set_log(line);
                 sleeping.set_sleep_countdown(Some(seconds));

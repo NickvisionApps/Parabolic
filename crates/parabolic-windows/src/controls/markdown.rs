@@ -1,3 +1,4 @@
+use num_traits::ToPrimitive;
 use pulldown_cmark::{CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag, TagEnd};
 use std::mem;
 use windows::{Foundation::Uri, core::HSTRING};
@@ -174,7 +175,7 @@ impl MarkdownLabelState {
             Some(_) => 15.0,
             None => 14.0,
         };
-        let indent = 20.0 * f64::from(u32::try_from(self.lists.len()).unwrap_or(u32::MAX));
+        let indent = 20.0 * self.lists.len().to_f64().unwrap_or_default();
         let top = if self.heading.is_some() && !self.blocks.is_empty() {
             12.0
         } else {

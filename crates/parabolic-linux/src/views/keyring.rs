@@ -929,13 +929,12 @@ impl PrbCredentialPage {
                         this.imp().password_row().set_show_apply_button(false);
                         this.imp().password_row().set_text(credential.password());
                         this.imp().password_row().set_show_apply_button(true);
+                        this.imp().form().set_sensitive(true);
                     }
-                    Err(keyring::Error::NotFound) => {}
                     Err(error) => {
                         PrbErrorDialog::new(&error).present(Some(&this));
                     }
                 }
-                this.imp().form().set_sensitive(true);
             }
         ));
     }

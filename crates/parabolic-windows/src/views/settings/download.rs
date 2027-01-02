@@ -2,11 +2,10 @@ use crate::controls::{
     error::ErrorDialog,
     settings::{ContentAlignment, SettingsCard, SettingsExpander, SettingsLayout},
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     config::{self, Configure},
-    download,
-    number::F64Ext,
-    translation,
+    download, translation,
 };
 use std::rc::Rc;
 use windows_reactor::{
@@ -49,7 +48,8 @@ impl DownloadView {
     fn on_max_downloads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = download::Options::configure(|options| {
-                options.set_max_number_of_active_downloads(value.rounded());
+                options
+                    .set_max_number_of_active_downloads(value.round().to_i32().unwrap_or_default());
             })
             .err();
         }
@@ -69,7 +69,7 @@ impl DownloadView {
     fn on_speed_limit_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
             self.error = download::Options::configure(|options| {
-                self.speed_limit = value.rounded();
+                self.speed_limit = value.round().to_i32().unwrap_or_default();
                 options.set_speed_limit(Some(self.speed_limit));
             })
             .err();

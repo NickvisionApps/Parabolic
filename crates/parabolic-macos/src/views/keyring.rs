@@ -1005,11 +1005,7 @@ impl CredentialViewController {
             let loaded_id = id.clone();
             let this = self.retain();
             DispatchQueue::run_blocking(
-                move || match keyring::get(&id) {
-                    Ok(credential) => Ok(credential.password().to_owned()),
-                    Err(keyring::Error::NotFound) => Ok(String::new()),
-                    Err(error) => Err(error),
-                },
+                move || keyring::get(&id).map(|credential| credential.password().to_owned()),
                 move |result: Result<String, keyring::Error>, mtm| {
                     if this
                         .ivars()
@@ -1029,12 +1025,12 @@ impl CredentialViewController {
                                 {
                                     current.set_password(password);
                                 }
+                                this.set_enabled(true);
                             }
                             Err(error) => {
                                 ErrorAlert::new(&error, mtm).run(this.view().window().as_deref());
                             }
                         }
-                        this.set_enabled(true);
                     }
                 },
                 self.mtm(),

@@ -6,6 +6,7 @@ use crate::{
 };
 use block2::RcBlock;
 use dispatch2::{DispatchQueue, MainThreadBound};
+use num_traits::ToPrimitive;
 use objc2::{
     DefinedClass, MainThreadMarker, MainThreadOnly, Message, define_class, msg_send, rc::Retained,
     runtime::ProtocolObject, sel,
@@ -122,9 +123,9 @@ define_class!(
                                     let progress = Arc::clone(&progress);
                                     DispatchQueue::main().exec_async(move || {
                                         if let Some(mtm) = MainThreadMarker::new() {
-                                            progress.get(mtm).set_value(f64::from(
-                                                u32::try_from(value).unwrap_or_default(),
-                                            ));
+                                            progress
+                                                .get(mtm)
+                                                .set_value(value.to_f64().unwrap_or_default());
                                         }
                                     });
                                 },

@@ -112,11 +112,9 @@ impl KeyringPage {
             self.show_fields(&credential);
             self.dialog = Some(KeyringPageDialog::Edit(id.clone()));
             context.spawn_background(move |_| {
-                let password = match keyring::get(&id) {
-                    Ok(credential) => Ok(credential.password().to_owned()),
-                    Err(keyring::Error::NotFound) => Ok(String::new()),
-                    Err(error) => Err(error.to_string()),
-                };
+                let password = keyring::get(&id)
+                    .map(|credential| credential.password().to_owned())
+                    .map_err(|error| error.to_string());
                 KeyringPageMessage::PasswordLoaded(id, password)
             });
         }

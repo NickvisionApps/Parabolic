@@ -5,9 +5,9 @@ use crate::{
     },
     helpers::traits::ComboBoxExt,
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     config::{self, Configure},
-    number::F64Ext,
     postprocessing::{self, Argument, Error, Executable, Step},
     translation,
 };
@@ -413,9 +413,10 @@ impl PostprocessingView {
 
     fn on_threads_changed(&mut self, value: Option<f64>) {
         if let Some(value) = value {
-            self.error =
-                postprocessing::Options::configure(|options| options.set_threads(value.rounded()))
-                    .err();
+            self.error = postprocessing::Options::configure(|options| {
+                options.set_threads(value.round().to_i32().unwrap_or_default());
+            })
+            .err();
         }
     }
 }

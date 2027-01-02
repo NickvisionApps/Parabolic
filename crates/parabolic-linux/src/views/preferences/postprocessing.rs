@@ -7,9 +7,9 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     config::Configure,
-    number::F64Ext,
     postprocessing::{self, Argument, Error},
     translation,
 };
@@ -509,7 +509,7 @@ impl PrbPostprocessingPage {
 
     fn on_threads_changed(&self, value: f64) {
         if let Err(error) = postprocessing::Options::configure(|options| {
-            options.set_threads(value.rounded());
+            options.set_threads(value.round().to_i32().unwrap_or_default());
         }) {
             PrbErrorDialog::new(&error).present(Some(self));
         }

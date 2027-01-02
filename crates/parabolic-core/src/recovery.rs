@@ -144,7 +144,7 @@ pub fn save_all(records: &[Record]) -> Result<(), Error> {
             params![
                 record.id(),
                 serde_json::to_value(record.entry())?,
-                record.entry().credential().is_some()
+                record.credential_required() || record.entry().credential().is_some()
             ],
         )?;
     }

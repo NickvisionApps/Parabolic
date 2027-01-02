@@ -13,6 +13,7 @@ use adw::{
     prelude::*,
     subclass::prelude::*,
 };
+use num_traits::ToPrimitive;
 use parabolic_core::{
     app,
     config::Configure,
@@ -369,10 +370,7 @@ impl PrbMainWindow {
                                             glib::idle_add_once(move || {
                                                 if let Some(dialog) = progress.upgrade() {
                                                     dialog.set_fraction(
-                                                        f64::from(
-                                                            u32::try_from(value)
-                                                                .unwrap_or_default(),
-                                                        ) / 100.0,
+                                                        value.to_f64().unwrap_or_default() / 100.0,
                                                     );
                                                 }
                                             });
