@@ -63,39 +63,36 @@ impl PrbErrorDialog {
         if report.is_reportable() {
             this.add_response("report", &translation::_g("Report a Bug"));
             this.connect_response(Some("report"), move |_, _| {
-                Self::report_bug(report.clone());
+                let Some(window) = gio::Application::default()
+                    .and_downcast::<gtk::Application>()
+                    .and_then(|application| application.active_window())
+                else {
+                    return;
+                };
+                let loading_dialog = PrbLoadingDialog::new(
+                    "utilities-terminal-symbolic",
+                    &translation::_g("Loading Debugging Information"),
+                    &translation::_g("Scanning your environment\u{2026}"),
+                );
+                let report = report.clone();
+                glib::spawn_future_local(async move {
+                    loading_dialog.present(Some(&window));
+                    let information = gio::spawn_blocking(debug::report)
+                        .await
+                        .expect("the debugging report panicked");
+                    loading_dialog.force_close();
+                    let issue = report.issue(&information);
+                    if let Some(text) = issue.clipboard() {
+                        window.clipboard().set_text(text);
+                    }
+                    gtk::UriLauncher::new(issue.url()).launch(
+                        Some(&window),
+                        gio::Cancellable::NONE,
+                        |_| {},
+                    );
+                });
             });
         }
         this
-    }
-
-    fn report_bug(report: Report) {
-        let Some(window) = gio::Application::default()
-            .and_downcast::<gtk::Application>()
-            .and_then(|application| application.active_window())
-        else {
-            return;
-        };
-        let loading_dialog = PrbLoadingDialog::new(
-            "utilities-terminal-symbolic",
-            &translation::_g("Loading Debugging Information"),
-            &translation::_g("Scanning your environment\u{2026}"),
-        );
-        glib::spawn_future_local(async move {
-            loading_dialog.present(Some(&window));
-            let information = gio::spawn_blocking(debug::report)
-                .await
-                .expect("the debugging report panicked");
-            loading_dialog.force_close();
-            let issue = report.issue(&information);
-            if let Some(text) = issue.clipboard() {
-                window.clipboard().set_text(text);
-            }
-            gtk::UriLauncher::new(issue.url()).launch(
-                Some(&window),
-                gio::Cancellable::NONE,
-                |_| {},
-            );
-        });
     }
 }
